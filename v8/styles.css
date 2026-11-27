@@ -1070,7 +1070,7 @@ body.previewing .canvas-stage:before{display:none}
 }
 @media(max-width:520px){
   .studio-topbar{height:62px;padding:0 8px}
-  .sidebar,.inspector{top:62px!important}
+  .sidebar,.inspector{top:62px}
   
   .mobile-edit-group button{padding:0 8px}
   .mobile-edit-group button span:last-child{display:none}
@@ -1354,7 +1354,7 @@ html.embed-preview body.previewing .canvas:not(.mobile){height:100%}
   .sidebar input,.sidebar textarea,.sidebar select,
   .publish-dialog input,.publish-dialog textarea{font-size:16px!important}
   .inspector button{min-height:40px}
-  .sidebar,.inspector{top:auto!important}
+  .sidebar,.inspector{top:auto}
   .sidebar{top:64px;height:calc(100dvh - 64px)}
 }
 
