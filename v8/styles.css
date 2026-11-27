@@ -1779,7 +1779,7 @@ body.m-native-open{overflow:hidden!important}
 #mNativeApp [data-remove-media],#mNativeApp [data-custom-item-image-remove]{display:none!important}
 
 /* global image plus buttons */
-#mNativeApp .inspector-body [data-media-path],#mNativeApp .inspector-body [data-custom-item-image]{width:44px!important;height:44px!important;min-width:44px!important;border:1px solid #e3e3e9!important;border-radius:10px!important;background:#fff!important;color:transparent!important;font-size:0!important;line-height:0!important;padding:0!important;display:grid!important;place-items:center!important;position:relative!important;text-indent:-9999px!important;overflow:hidden!important}
+#mNativeApp .inspector-body [data-media-path],#mNativeApp .inspector-body [data-custom-item-image]{width:44px;height:44px;min-width:44px;border:1px solid #e3e3e9;border-radius:10px;background:#fff;color:transparent;font-size:0;line-height:0;padding:0;display:grid;place-items:center;position:relative;text-indent:-9999px;overflow:hidden}
 #mNativeApp .inspector-body [data-media-path]:after,#mNativeApp .inspector-body [data-custom-item-image]:after{content:'＋';font-size:22px!important;line-height:1!important;color:#576b95!important;font-weight:500!important;text-indent:0!important;display:block!important}
 
 /* mobile view bar: only back and edit */
