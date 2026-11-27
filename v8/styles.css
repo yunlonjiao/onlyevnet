@@ -1843,7 +1843,7 @@ body.m-native-view .canvas-stage,body.m-native-view .canvas{height:100%!importan
 #mNativeApp .preset-add button,#mNativeApp .guest-type-presets button{width:100%;min-height:34px;height:34px;padding:0 6px!important;border-radius:8px!important;font-size:12px!important;font-weight:600!important;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;border:1px solid #ddd9f4;background:#f7f5ff;color:#6657be}
 #mNativeApp .guest-type-presets button.active{background:#6c5ce7!important;color:#fff!important;border-color:#6c5ce7!important}
 
-#mNativeApp .inspector-body [data-cover-kv]{width:44px!important;height:44px!important;min-width:44px!important;border:1px solid #e3e3e9!important;border-radius:10px!important;background:#fff!important;color:transparent!important;font-size:0!important;padding:0!important;display:grid!important;place-items:center!important;text-indent:-9999px!important;overflow:hidden!important}
+#mNativeApp .inspector-body [data-cover-kv]{width:44px;height:44px;min-width:44px;border:1px solid #e3e3e9;border-radius:10px;background:#fff;color:transparent;font-size:0;padding:0;display:grid;place-items:center;text-indent:-9999px;overflow:hidden}
 #mNativeApp .inspector-body [data-cover-kv]:after{content:'＋';font-size:22px!important;color:#576b95!important;text-indent:0!important}
 #mNativeApp .guide-media-hint{display:block!important;margin-top:6px!important;font-size:12px!important;color:#9a9aa4!important;text-align:left!important}
 #mNativeApp .product-manager-entry b,#mNativeApp .product-editor b,#mNativeApp .product-direct-head b{white-space:nowrap!important;overflow:hidden!important;text-overflow:ellipsis!important}
