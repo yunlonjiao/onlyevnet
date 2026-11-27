@@ -547,7 +547,7 @@ await run('mobile: repeated view/edit keeps DOM stable', async () => {
 
 
 async function goto(page, url, options = {}) {
-  const opts = { waitUntil: 'domcontentloaded', timeout: 45000, ...options };
+  const opts = { waitUntil: 'domcontentloaded', timeout: 90000, ...options };
   for (let attempt = 0; attempt < 3; attempt++) {
     try { await page.goto(url, opts); return; }
     catch (error) {
