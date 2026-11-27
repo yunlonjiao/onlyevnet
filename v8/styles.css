@@ -1291,7 +1291,7 @@ html.embed-preview body.previewing .canvas:not(.mobile){height:100%}
 .inspector .check-row{padding:6px 0!important;display:flex!important;align-items:center!important;gap:9px!important;padding:7px 2px!important}
 
 /* final inspector surface: pinned to the measured baseline */
-.inspector{background:#f4f2f7!important;border:0!important;border-left:0!important}
+.inspector{background:#f4f2f7;border:0;border-left:0}
 
 /* mobile editor toolbar: keep publish reachable, drop non-essential actions */
 @media(max-width:520px){
