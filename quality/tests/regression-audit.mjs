@@ -155,7 +155,8 @@ await run('mobile: image upload and remove refresh', async () => {
       input.dataset.returnIndex = '0';
     });
     await page.setInputFiles('#imageInput', IMG);
-    await page.waitForTimeout(1500);
+    await page.waitForSelector('cropper-selection', { timeout: 10000 });
+    await page.waitForTimeout(400);
     assert(await page.evaluate(() => document.querySelector('#imageCropDialog').open), 'crop did not open');
     await page.click('#cropApply');
     await page.waitForTimeout(4500);
