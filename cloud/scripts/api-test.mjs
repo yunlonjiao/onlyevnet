@@ -115,6 +115,7 @@ test('deleted projects are inaccessible until restored',async()=>{
   const owner=await signUp(env,'trash-owner');
   const other=await signUp(env,'trash-other');
   const projectId=await newProject(env,owner.token,'TRASH');
+  assert.equal((await call(env,'/api/projects/'+projectId+'/members',{method:'POST',token:owner.token,body:{username:'trash-other'}})).status,200);
   assert.equal((await call(env,'/api/projects/'+projectId+'/restore',{method:'POST',token:owner.token})).status,404);
   assert.equal((await call(env,'/api/projects/'+projectId,{method:'DELETE',token:owner.token})).status,200);
   assert.equal((await call(env,'/api/projects/'+projectId+'/restore',{method:'POST',token:other.token})).status,404);
@@ -125,6 +126,8 @@ test('deleted projects are inaccessible until restored',async()=>{
   assert.equal(write.status,404,JSON.stringify(write.data));
   const fallback=await call(env,'/api/config',{token:owner.token});
   assert.equal(fallback.status,404,JSON.stringify(fallback.data));
+  const memberRead=await call(env,'/api/config',{token:other.token,project:projectId});
+  assert.equal(memberRead.status,404,JSON.stringify(memberRead.data));
   const fd=new FormData();fd.append('file',new File([new Uint8Array([71,73,70,56,57,97])],'a.gif',{type:'image/gif'}));
   const upload=await worker.fetch(new Request(API+'/api/upload',{method:'POST',body:fd,headers:{authorization:'Bearer '+owner.token,'x-onlyevent-project':projectId}}),env);
   assert.equal(upload.status,404,await upload.text());
@@ -138,6 +141,8 @@ test('deleted projects are inaccessible until restored',async()=>{
   assert.equal((await call(env,'/api/projects/'+projectId+'/restore',{method:'POST',token:owner.token})).status,404);
   const restored=await call(env,'/api/config',{token:owner.token,project:projectId});
   assert.equal(restored.status,200,JSON.stringify(restored.data));
+  const memberRestored=await call(env,'/api/config',{token:other.token,project:projectId});
+  assert.equal(memberRestored.status,200,JSON.stringify(memberRestored.data));
   assert.equal((await call(env,'/api/projects/'+projectId+'/duplicate',{method:'POST',token:owner.token})).status,201);
 });
 
