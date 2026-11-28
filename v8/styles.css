@@ -1034,17 +1034,17 @@ body.previewing .canvas-stage:before{display:none}
   .studio-shell{display:block}
   .canvas-wrap{padding:10px!important}
   .sidebar,.inspector{
-    display:flex!important;
-    position:fixed!important;
-    top:68px!important;
-    bottom:0!important;
-    height:auto!important;
-    width:min(88vw,340px)!important;
-    z-index:125!important;
-    background:#fbfbfd!important;
+    display:flex;
+    position:fixed;
+    top:68px;
+    bottom:0;
+    height:auto;
+    width:min(88vw,340px);
+    z-index:125;
+    background:#fbfbfd;
     border:1px solid #e3e3e9!important;
-    box-shadow:0 24px 70px rgba(20,20,30,.22)!important;
-    transition:transform .2s ease,opacity .2s ease!important;
+    box-shadow:0 24px 70px rgba(20,20,30,.22);
+    transition:transform .2s ease,opacity .2s ease;
     opacity:0;
     visibility:hidden;
     pointer-events:none;
