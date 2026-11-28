@@ -153,6 +153,21 @@ test('deleted projects are inaccessible until restored',async()=>{
   assert.equal((await call(env,'/api/projects/'+projectId+'/duplicate',{method:'POST',token:owner.token})).status,201);
 });
 
+test('local project id reuse does not revive a trashed project',async()=>{
+  const env=createEnv();
+  const owner=await signUp(env,'reuse-owner');
+  const body={name:'REUSE',template:'blank',localProjectId:'local-reuse'};
+  const first=await call(env,'/api/projects',{method:'POST',token:owner.token,body});
+  assert.equal(first.status,201,JSON.stringify(first.data));
+  const firstId=first.data.project.id;
+  assert.equal((await call(env,'/api/projects/'+firstId,{method:'DELETE',token:owner.token})).status,200);
+  const second=await call(env,'/api/projects',{method:'POST',token:owner.token,body});
+  assert.equal(second.status,201,JSON.stringify(second.data));
+  assert.notEqual(second.data.project.id,firstId);
+  assert.equal((await call(env,'/api/config',{token:owner.token,project:firstId})).status,404);
+  assert.equal((await call(env,'/api/config',{token:owner.token,project:second.data.project.id})).status,200);
+});
+
 test('purging a trashed project removes its site, media and project rows',async()=>{
   const env=createEnv();
   const owner=await signUp(env,'purge-owner');
