@@ -181,7 +181,7 @@ async function restorePublishFromCloud(){
 let renamingSite=false;
 // Sharing starts from defaults (event name, intro, key visual); the organizer only decides whether to change them.
 $('#publishShareEdit').onclick=()=>openShareDialog();
-$('#publishShareReset').onclick=()=>{checkpoint();state.seo??={};state.seo.ogTitle='';state.seo.ogDescription='';state.seo.ogImage='';save();send({type:'OE_REPLACE_STATE',state});renderPublishShare()};
+$('#publishShareReset').onclick=()=>{checkpoint();state.seo??={};state.seo.ogTitle='';state.seo.ogDescription='';state.seo.ogImage='';projectStore.commit({structural:false});renderPublishShare()};
 $('#shareDialog').addEventListener('close',renderPublishShare);
 $('#publishRecap').onclick=()=>{publishDialog.close();openRecapDialog()};
 function renderPublishDialog(){publishUi.render()}
@@ -356,9 +356,9 @@ function setStudioPage(page,{openContent=true}={}){
 }
 function bindModuleControls(){
  /** @type {NodeListOf<HTMLInputElement>} */ (document.querySelectorAll('[data-module]')).forEach(input=>input.addEventListener('change',()=>{
-   checkpoint();state.modules??={};state.modules[input.dataset.module]=input.checked;save();
+   checkpoint();state.modules??={};state.modules[input.dataset.module]=input.checked;projectStore.commit({structural:false});
    if(!input.checked&&currentPage===input.dataset.module)setStudioPage('home');
-   syncModuleControls();send({type:'OE_REPLACE_STATE',state});
+   syncModuleControls();
  }));
 }
 
@@ -444,7 +444,7 @@ function shareText(){return shareTextFor(state,publishRecord)}
 function renderShareDialog(){shareUi.render()}
 function openShareDialog(){shareUi.open()}
 function openSeoInspector(){shareUi.openSeo()}
-const recapCommit=({structural=false}={})=>{save();send({type:'OE_REPLACE_STATE',state});if(structural)renderRecapDialog()};
+const recapCommit=({structural=false}={})=>{projectStore.commit({structural:false});if(structural)renderRecapDialog()};
 
 function openFieldInspector(path){fieldInspectorUi.open(path)}
 
@@ -478,14 +478,14 @@ function moveBoothProduct(boothIndex,productIndex,dir){
  const booth=state.booths?.[boothIndex],products=booth?.products||[],next=productIndex+Number(dir||0);
  if(!booth||productIndex<0||next<0||next>=products.length||productIndex===next)return;
  checkpoint();[products[productIndex],products[next]]=[products[next],products[productIndex]];
- save();send({type:'OE_REPLACE_STATE',state});openBoothProductManager(boothIndex);
+ projectStore.commit();openBoothProductManager(boothIndex);
 }
 function addBoothProduct(boothIndex){
  const booth=state.booths?.[boothIndex];if(!booth)return;
  checkpoint();booth.products??=[];
  booth.products.push({id:uid('p'),name:'新制品',tag:'',price:'',note:'',image:''});
  const productIndex=booth.products.length-1;
- save();send({type:'OE_REPLACE_STATE',state});
+ projectStore.commit();
  openProductInspector(boothIndex,productIndex);
 }
 function clearExploreItemRef(itemType,itemId){
@@ -528,11 +528,11 @@ function moreMapsMarkup(){
 }
 function bindMoreMaps(){
  const pick=i=>{$('#imageInput').dataset.path='venueMap.more.'+i+'.image';$('#imageInput').click()};
- const refresh=()=>{send({type:'OE_REPLACE_STATE',state});openImageInspector('venueMap.image')};
+ const refresh=()=>openImageInspector('venueMap.image');
  inspector.querySelectorAll('[data-more-map-replace]').forEach(b=>b.addEventListener('click',()=>pick(Number(b.dataset.moreMapReplace))));
- inspector.querySelectorAll('[data-more-map-remove]').forEach(b=>b.addEventListener('click',()=>{checkpoint();state.venueMap.more.splice(Number(b.dataset.moreMapRemove),1);save();refresh()}));
- inspector.querySelectorAll('[data-more-map-title]').forEach(input=>input.addEventListener('change',()=>{checkpoint();setDeep('venueMap.more.'+input.dataset.moreMapTitle+'.title',input.value);send({type:'OE_REPLACE_STATE',state})}));
- $('#addMoreMap')?.addEventListener('click',()=>{checkpoint();state.venueMap.more??=[];state.venueMap.more.push({id:uid('map'),title:'',image:''});save();openImageInspector('venueMap.image');pick(state.venueMap.more.length-1)});
+ inspector.querySelectorAll('[data-more-map-remove]').forEach(b=>b.addEventListener('click',()=>{checkpoint();state.venueMap.more.splice(Number(b.dataset.moreMapRemove),1);projectStore.commit({structural:false});refresh()}));
+ inspector.querySelectorAll('[data-more-map-title]').forEach(input=>input.addEventListener('change',()=>{checkpoint();setDeep('venueMap.more.'+input.dataset.moreMapTitle+'.title',input.value)}));
+ $('#addMoreMap')?.addEventListener('click',()=>{checkpoint();state.venueMap.more??=[];state.venueMap.more.push({id:uid('map'),title:'',image:''});projectStore.commit({structural:false});openImageInspector('venueMap.image');pick(state.venueMap.more.length-1)});
 }
 function openImageInspector(path){imageInspectorUi.open(path)}
 function openImageCropper(src,path,returnCollection,returnIndex,ownedUrl){cropperUi.open(src,path,returnCollection,returnIndex,ownedUrl)}
@@ -565,10 +565,10 @@ function reconcilePageAfterHistory(){
  if(String(currentPage).startsWith('custom-')&&!customPageByKey(currentPage)){setStudioPage('home');return}
  if(String(currentPage).startsWith('custom-'))renderPageContentNav(currentPage,{openDefault:false});
 }
-$('#undoBtn').onclick=()=>{const next=studioHistory.undo(state);if(!next)return;state=next;renderCustomPageRows();send({type:'OE_REPLACE_STATE',state});save();syncHistory();syncContentCounts();reconcilePageAfterHistory()
+$('#undoBtn').onclick=()=>{const next=studioHistory.undo(state);if(!next)return;projectStore.replace(next);renderCustomPageRows();syncHistory();reconcilePageAfterHistory()
   try{const rows=collectionArray(lastCollection);if(lastCollection&&Array.isArray(rows)){if(lastItemIndex>=0&&lastItemIndex<rows.length){openCollectionManager(lastCollection,lastItemIndex);openItemInspector(lastCollection,lastItemIndex)}else{openCollectionManager(lastCollection)}}}catch(e){}
 };
-$('#redoBtn').onclick=()=>{const next=studioHistory.redo(state);if(!next)return;state=next;renderCustomPageRows();send({type:'OE_REPLACE_STATE',state});save();syncHistory();syncContentCounts();reconcilePageAfterHistory()
+$('#redoBtn').onclick=()=>{const next=studioHistory.redo(state);if(!next)return;projectStore.replace(next);renderCustomPageRows();syncHistory();reconcilePageAfterHistory()
   try{const rows=collectionArray(lastCollection);if(lastCollection&&Array.isArray(rows)){if(lastItemIndex>=0&&lastItemIndex<rows.length){openCollectionManager(lastCollection,lastItemIndex);openItemInspector(lastCollection,lastItemIndex)}else{openCollectionManager(lastCollection)}}}catch(e){console.warn("[history refresh]",e&&e.message||e)}
 };
 $('#backAdminBtn')?.addEventListener('click',()=>{location.href='/admin/'});
