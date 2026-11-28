@@ -417,6 +417,47 @@ await run('flow: ticket edit + crop + save + reopen + publish entry', async () =
   } finally { await context.close(); }
 });
 
+// 9c. booth + product create -> delete -> directory/export no stale product
+await run('flow: booth product delete + directory export', async () => {
+  const { context, page } = await mobilePage('suite-flow-booth');
+  try {
+    const productName = '流程制品';
+    await page.evaluate(() => document.querySelector('#mNativeApp .page-tree-row [data-page="booths"]')?.click());
+    await page.waitForTimeout(500);
+    await page.evaluate(() => document.querySelector('#mNativeApp #pageContentNav button')?.click());
+    await page.waitForTimeout(400);
+    await page.evaluate(() => document.querySelector('#mNativeApp .sidebar-content-rows .sidebar-content-row')?.click());
+    await page.waitForTimeout(700);
+    const before = await page.evaluate(() => window.frames[0]?.document?.querySelectorAll('[data-directory-card][data-kind="booth"]').length || 0);
+    await page.evaluate(() => document.querySelector('#mNativeApp #inspector [data-booth-products-manage]')?.click());
+    await page.waitForTimeout(400);
+    await page.evaluate(() => document.querySelector('#mNativeApp #inspector [data-booth-product-add]')?.click());
+    await page.waitForTimeout(700);
+    await page.evaluate((value) => {
+      const input = document.querySelector('#mNativeApp #inspector [data-direct-product-key="name"]');
+      input.value = value;
+      input.dispatchEvent(new Event('input', { bubbles: true }));
+      input.dispatchEvent(new Event('change', { bubbles: true }));
+    }, productName);
+    await page.waitForTimeout(900);
+    await page.evaluate(() => document.querySelector('#mNativeApp #inspector [data-direct-product-back]')?.click());
+    await page.waitForTimeout(350);
+    await page.evaluate(() => document.querySelector('#mNativeApp #inspector [data-booth-product-back]')?.click());
+    await page.waitForTimeout(350);
+    await page.evaluate(() => document.querySelector('#mNativeApp #inspector [data-op="delete"]')?.click());
+    await page.waitForTimeout(1200);
+    const after = await page.evaluate(() => ({
+      booths: window.frames[0]?.document?.querySelectorAll('[data-directory-card][data-kind="booth"]').length || 0,
+      stale: String(window.frames[0]?.document?.body?.innerText || '').includes('流程制品'),
+      favoriteButtons: window.frames[0]?.document?.querySelectorAll('[data-favorite-booth]').length || 0
+    }));
+    assert(after.booths < before, `booth delete did not refresh directory ${before}->${after.booths}`);
+    assert(!after.stale, 'deleted product still visible in directory');
+    assert(after.favoriteButtons === after.booths, 'favorite buttons still reference deleted booths');
+    return JSON.stringify({ before, after });
+  } finally { await context.close(); }
+});
+
 // 10. template previews all load sample content, no loader
 await run('templates: all eight preview pages', async () => {
   const context = await browser.newContext({ viewport: { width: 900, height: 700 } });
