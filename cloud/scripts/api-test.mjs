@@ -113,8 +113,11 @@ test('an explicit inaccessible project id never falls back to another project',a
 test('deleted projects are inaccessible until restored',async()=>{
   const env=createEnv();
   const owner=await signUp(env,'trash-owner');
+  const other=await signUp(env,'trash-other');
   const projectId=await newProject(env,owner.token,'TRASH');
+  assert.equal((await call(env,'/api/projects/'+projectId+'/restore',{method:'POST',token:owner.token})).status,404);
   assert.equal((await call(env,'/api/projects/'+projectId,{method:'DELETE',token:owner.token})).status,200);
+  assert.equal((await call(env,'/api/projects/'+projectId+'/restore',{method:'POST',token:other.token})).status,404);
 
   const read=await call(env,'/api/config',{token:owner.token,project:projectId});
   assert.equal(read.status,404,JSON.stringify(read.data));
@@ -132,6 +135,7 @@ test('deleted projects are inaccessible until restored',async()=>{
   assert.equal((await call(env,'/api/projects/'+projectId+'/duplicate',{method:'POST',token:owner.token})).status,404);
 
   assert.equal((await call(env,'/api/projects/'+projectId+'/restore',{method:'POST',token:owner.token})).status,200);
+  assert.equal((await call(env,'/api/projects/'+projectId+'/restore',{method:'POST',token:owner.token})).status,404);
   const restored=await call(env,'/api/config',{token:owner.token,project:projectId});
   assert.equal(restored.status,200,JSON.stringify(restored.data));
   assert.equal((await call(env,'/api/projects/'+projectId+'/duplicate',{method:'POST',token:owner.token})).status,201);
