@@ -458,6 +458,64 @@ await run('flow: booth product delete + directory favorites', async () => {
   } finally { await context.close(); }
 });
 
+// 9d. staged publish contract: add stage -> publish -> reopen keeps site/stage record
+await run('flow: staged publish record survives reopen', async () => {
+  const context = await browser.newContext({ viewport: { width: 393, height: 852 }, isMobile: true, hasTouch: true, deviceScaleFactor: 2 });
+  await context.addInitScript(() => {
+    localStorage.setItem('onlyevent-cloud-session-v1', JSON.stringify({ token: 'flow-token', username: 'flow-owner' }));
+  });
+  const page = await context.newPage();
+  page.setDefaultTimeout(30000);
+  try {
+    await page.route('**/api/**', async (route) => {
+      const url = new URL(route.request().url());
+      const method = route.request().method();
+      const path = url.pathname;
+      let body = { ok: true };
+      if (path === '/api/projects' && method === 'GET') body = { ok: true, projects: [] };
+      else if (path === '/api/projects' && method === 'POST') body = { ok: true, project: { id: 'prj_flow' } };
+      else if (path === '/api/sites' && method === 'GET') body = { ok: true, sites: [{ id: 'site_flow', slug: 'flow-stage', url: 'https://flow-stage.onlyevent.cn' }] };
+      else if (path === '/api/sites' && method === 'POST') body = { ok: true, site: { id: 'site_flow', slug: 'flow-stage', url: 'https://flow-stage.onlyevent.cn' } };
+      else if (path.startsWith('/api/sites/') && method === 'PUT') body = { ok: true, site: { id: 'site_flow', slug: 'flow-stage', url: 'https://flow-stage.onlyevent.cn' } };
+      return route.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify(body) });
+    });
+    await goto(page, `${BASE}/v8/?template=01-ip-only&project=suite-flow-stages`, { waitUntil: 'domcontentloaded' });
+    await page.waitForTimeout(6500);
+    await page.evaluate(() => document.querySelector('#publishBtn')?.click());
+    await page.waitForTimeout(400);
+    await page.evaluate(() => document.querySelector('#stageAdd')?.click());
+    await page.waitForTimeout(300);
+    await page.evaluate(() => {
+      const at = document.querySelector('.stage-row .stage-at');
+      if (at) {
+        at.value = '2030-01-02T10:00';
+        at.dispatchEvent(new Event('input', { bubbles: true }));
+      }
+      const cb = document.querySelector('.stage-row [data-mod]');
+      if (cb && !cb.checked) {
+        cb.checked = true;
+        cb.dispatchEvent(new Event('change', { bubbles: true }));
+      }
+    });
+    await page.waitForTimeout(500);
+    await page.evaluate(() => document.querySelector('#publishPrimary')?.click());
+    await page.waitForTimeout(4500);
+    const status = await page.evaluate(() => document.querySelector('#publishStatus')?.textContent || '');
+    assert(/上线|发布|分批/.test(status), `publish did not complete: ${status}`);
+    await page.reload({ waitUntil: 'domcontentloaded' });
+    await page.waitForTimeout(6500);
+    await page.evaluate(() => document.querySelector('#publishBtn')?.click());
+    await page.waitForTimeout(500);
+    const reopened = await page.evaluate(() => ({
+      primary: document.querySelector('#publishPrimary')?.textContent || '',
+      stages: document.querySelectorAll('.stage-row').length
+    }));
+    assert(/更新网站/.test(reopened.primary), `publish record lost: ${reopened.primary}`);
+    assert(reopened.stages >= 1, 'stage record lost after reopen');
+    return JSON.stringify({ status, reopened });
+  } finally { await context.close(); }
+});
+
 // 10. template previews all load sample content, no loader
 await run('templates: all eight preview pages', async () => {
   const context = await browser.newContext({ viewport: { width: 900, height: 700 } });
