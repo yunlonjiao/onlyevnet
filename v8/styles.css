@@ -500,10 +500,6 @@ background:#f4f2f7;border:0;border-left:0}
 .inspector-section-head h3{margin:0;font-size:12px}
 .inspector-section-head small{font-size:9px;color:#9a9aa4;font-weight:720}
 .inspector-section-head>b{font-size:10px;color:#6f5ee7;background:#f0edff;border:1px solid #e1dcff;border-radius:999px;padding:4px 7px}
-.segmented-count{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:3px;padding:3px;border:1px solid #dedee5;background:#f1f1f5;border-radius:11px}
-.segmented-count button{min-width:0;border:0!important;border-radius:8px!important;padding:8px 4px!important;background:transparent!important;color:#777780;font-size:10px!important;font-weight:850!important;box-shadow:none!important}
-.segmented-count button:hover{background:#e8e8ee!important}
-.segmented-count button.active{background:#fff!important;color:#26262d;box-shadow:0 1px 4px rgba(28,28,36,.10)!important}
 
 /* connected content inspector */
 .reference-panel{margin-top:10px;padding:11px;border:1px solid #e7e7ec;border-radius:13px;background:#fff}
