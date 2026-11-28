@@ -6,7 +6,7 @@ const source = readFileSync(new URL('../../v8/editor/studio-publish-flow.js', im
 const moduleUrl = 'data:text/javascript;base64,' + Buffer.from(source).toString('base64');
 const { createPublishFlow } = await import(moduleUrl);
 
-function harness({ stageError = null } = {}) {
+function harness({ stageError = null, publishError = null } = {}) {
   const calls = [];
   const state = { eventName: 'STARDUST ONLY', templateId: '01-ip-only' };
   const slugInput = { value: 'stardust-only', focus() {} };
@@ -25,7 +25,10 @@ function harness({ stageError = null } = {}) {
     syncButton: () => calls.push(['syncButton']),
     cleanSlug: (value) => value,
     isValidSlug: () => true,
-    publishStudioSite: async () => ({ siteId: 'site-1', slug: 'stardust-only' }),
+    publishStudioSite: async () => {
+      if (publishError) throw publishError;
+      return { siteId: 'site-1', slug: 'stardust-only' };
+    },
     getPending: () => [{ at: '2026-12-01T00:00:00Z', html: '<p>stage</p>' }],
     setPending: (value) => calls.push(['setPending', value]),
     setSiteStages: async () => {
@@ -60,4 +63,20 @@ test('successful stages mark the record as staged', async () => {
   const saves = calls.filter(([name]) => name === 'saveRecord');
   assert.equal(saves.at(-1)[1].staged, true);
   assert.ok(calls.some(([name]) => name === 'setSiteStages'));
+});
+
+test('SITE_NOT_FOUND clears the stale publish record', async () => {
+  const error = Object.assign(new Error('网站不存在'), { status: 404, data: { code: 'SITE_NOT_FOUND' } });
+  const { flow, calls, statusEl } = harness({ publishError: error });
+  await flow.publish('<html></html>');
+  assert.ok(calls.some(([name]) => name === 'clearRecord'));
+  assert.match(statusEl.textContent, /已经被删除/);
+});
+
+test('an unrelated 404 does not clear the publish record', async () => {
+  const error = Object.assign(new Error('404 网站不存在'), { status: 404, data: { code: 'NOT_FOUND' } });
+  const { flow, calls, statusEl } = harness({ publishError: error });
+  await flow.publish('<html></html>');
+  assert.ok(!calls.some(([name]) => name === 'clearRecord'));
+  assert.doesNotMatch(statusEl.textContent, /已经被删除/);
 });

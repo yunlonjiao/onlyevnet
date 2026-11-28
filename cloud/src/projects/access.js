@@ -1,4 +1,4 @@
-﻿import { ApiError } from '../core/errors.js';
+import { ApiError } from '../core/errors.js';
 import { cookie } from '../core/http.js';
 import { cleanText } from '../core/validation.js';
 import { parseCookies, requireUser } from '../auth/session.js';
@@ -10,7 +10,7 @@ export function currentProjectId(req) {
 }
 
 export async function projectWithAccess(env, user, projectId) {
-  return env.DB.prepare('SELECT p.* FROM projects p LEFT JOIN project_members m ON m.project_id=p.id AND m.user_id=? WHERE p.id=? AND (p.user_id=? OR m.user_id IS NOT NULL)').bind(user.id, projectId, user.id).first();
+  return env.DB.prepare('SELECT p.* FROM projects p LEFT JOIN project_members m ON m.project_id=p.id AND m.user_id=? LEFT JOIN project_state s ON s.project_id=p.id WHERE p.id=? AND (p.user_id=? OR m.user_id IS NOT NULL) AND (s.project_id IS NULL OR s.deleted_at IS NULL)').bind(user.id, projectId, user.id).first();
 }
 
 export async function projectFor(req, env, user) {
@@ -20,7 +20,7 @@ export async function projectFor(req, env, user) {
     if (!p) throw new ApiError(404, 'PROJECT_NOT_FOUND', '活动不存在');
     return p;
   }
-  return await env.DB.prepare('SELECT * FROM projects WHERE user_id=? ORDER BY updated_at DESC LIMIT 1').bind(user.id).first();
+  return await env.DB.prepare('SELECT p.* FROM projects p LEFT JOIN project_state s ON s.project_id=p.id WHERE p.user_id=? AND (s.project_id IS NULL OR s.deleted_at IS NULL) ORDER BY p.updated_at DESC LIMIT 1').bind(user.id).first();
 }
 
 export function projectCookie(projectId) {

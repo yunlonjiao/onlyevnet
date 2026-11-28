@@ -48,6 +48,9 @@ forbidden(desktopFiles, (spec) => spec.includes('/v8/mobile/'), 'desktop must no
 
 const templateStorage = templateFiles.filter((path) => /\blocalStorage\s*[.\[]/.test(read(path)));
 for (const path of templateStorage) errors.push(`template must not access localStorage: ${rel(path)}`);
+if (/\b(?:localStorage|sessionStorage)\s*[.\[]/.test(read(join(ROOT, 'v8/app.js')))) {
+  errors.push('app.js must not access browser storage directly; use studio-storage');
+}
 
 const css = read(join(ROOT, 'v8/styles.css'));
 const important = (css.match(/!important/g) || []).length;

@@ -48,7 +48,7 @@ export function createPublishFlow({
         toast(renamed ? '网址已修改' : '网站已发布');
       } catch (error) {
         const msg = String(error?.message || '');
-        if (/404|网站不存在|不属于当前活动项目/.test(msg)) {
+        if (error?.data?.code === 'SITE_NOT_FOUND') {
           setRecord({});
           clearRecord();
           syncButton();

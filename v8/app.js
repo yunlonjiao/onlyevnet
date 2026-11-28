@@ -12,7 +12,7 @@ import {cleanSlug,suggestSlug,isValidSlug,readCloudSession,ensureCloudProjectFor
 import {migrateCreatorMarketState} from '/v8/templates/creator-market-migration.js';
 import {GUIDE_OLD_PLACEHOLDER_TEXT,CUSTOM_PAGE_LAYOUTS} from '/v8/editor/studio-constants.js';
 import {esc} from '/v8/editor/studio-format.js';
-import {readJson,writeJson,removeKey} from '/v8/editor/studio-storage.js';
+import {readJson,writeJson,removeKey,loadStudioProject} from '/v8/editor/studio-storage.js';
 import {upsertAdminProject} from '/v8/editor/studio-admin-cache.js';
 import {createToast} from '/v8/editor/studio-toast.js';
 import {revealStages,stateAtStage} from '/v8/editor/studio-stage-state.js';
@@ -116,10 +116,9 @@ const projectStorageSuffix=projectId==='default'?activeTemplate.id:(activeTempla
 const STORAGE=embedPreview?'onlyevent-preview-scratch:'+activeTemplate.id:`onlyevent-studio-v8:${projectStorageSuffix}:iframe`,LEGACY_STORAGE='onlyevent-studio-v8:01:iframe',PUBLISH_STORAGE=`onlyevent-studio-publish:${projectStorageSuffix}:iframe`,ORIGIN=location.origin;
 let state=structuredClone(activeTemplate.defaults),preview=embedPreview,saveTimer=null,iframe=null,frameReady=false,focusCheckpointTaken=false,currentPage='home',publishIntent='site',publishRecord={};
 let hasSavedProject=false;
-// The retired creator editor (03/04) stored project-less sessions under ':default:'; move them once.
-try{const legacyDefaultKey='onlyevent-studio-v8:'+activeTemplate.id+':default:iframe',legacyDefault=projectId==='default'&&!embedPreview?localStorage.getItem(legacyDefaultKey):null;if(legacyDefault){localStorage.setItem(STORAGE,legacyDefault);localStorage.removeItem(legacyDefaultKey)}}catch{}
-if(embedPreview){try{localStorage.removeItem(STORAGE)}catch{}}
-try{const saved=localStorage.getItem(STORAGE)||(projectId==='default'&&!embedPreview&&activeTemplate.id===DEFAULT_TEMPLATE_ID?localStorage.getItem(LEGACY_STORAGE):null);if(saved){let parsed=JSON.parse(saved);if(activeTemplate.id==='03-creator-market'||activeTemplate.id==='04-creator-catalogue')parsed=migrateCreatorMarketState(parsed,activeTemplate.defaults);state={...state,...parsed};hasSavedProject=true}}catch{}
+// Storage migration and loading live in studio-storage; boot only consumes the result.
+const storedProject=loadStudioProject({storageKey:STORAGE,legacyDefaultKey:'onlyevent-studio-v8:'+activeTemplate.id+':default:iframe',legacyStorageKey:LEGACY_STORAGE,projectId,templateId:activeTemplate.id,defaultTemplateId:DEFAULT_TEMPLATE_ID,embedPreview});
+if(storedProject.raw){try{let parsed=JSON.parse(storedProject.raw);if(activeTemplate.id==='03-creator-market'||activeTemplate.id==='04-creator-catalogue')parsed=migrateCreatorMarketState(parsed,activeTemplate.defaults);state={...state,...parsed};hasSavedProject=true}catch{}}
 if(!hasSavedProject&&initialProjectName)state.eventName=initialProjectName;
 migrateDemoEventName(state,projectId);
 state.templateId=activeTemplate.id;

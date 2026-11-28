@@ -110,6 +110,27 @@ test('an explicit inaccessible project id never falls back to another project',a
   assert.equal(r.status,404,JSON.stringify(r.data));
 });
 
+test('deleted projects are inaccessible until restored',async()=>{
+  const env=createEnv();
+  const owner=await signUp(env,'trash-owner');
+  const projectId=await newProject(env,owner.token,'TRASH');
+  assert.equal((await call(env,'/api/projects/'+projectId,{method:'DELETE',token:owner.token})).status,200);
+
+  const read=await call(env,'/api/config',{token:owner.token,project:projectId});
+  assert.equal(read.status,404,JSON.stringify(read.data));
+  const write=await call(env,'/api/config',{method:'PUT',token:owner.token,project:projectId,body:{config:{eventName:'不应写入'}}});
+  assert.equal(write.status,404,JSON.stringify(write.data));
+  const fallback=await call(env,'/api/config',{token:owner.token});
+  assert.equal(fallback.status,404,JSON.stringify(fallback.data));
+  const fd=new FormData();fd.append('file',new File([new Uint8Array([71,73,70,56,57,97])],'a.gif',{type:'image/gif'}));
+  const upload=await worker.fetch(new Request(API+'/api/upload',{method:'POST',body:fd,headers:{authorization:'Bearer '+owner.token,'x-onlyevent-project':projectId}}),env);
+  assert.equal(upload.status,404,await upload.text());
+
+  assert.equal((await call(env,'/api/projects/'+projectId+'/restore',{method:'POST',token:owner.token})).status,200);
+  const restored=await call(env,'/api/config',{token:owner.token,project:projectId});
+  assert.equal(restored.status,200,JSON.stringify(restored.data));
+});
+
 test('a collaborator sees the owner project publish state',async()=>{
   const env=createEnv();
   const owner=await signUp(env,'collab-owner');
@@ -131,7 +152,9 @@ test('a site can only be changed through its own project and account',async()=>{
   const projectA=await newProject(env,a.token),projectA2=await newProject(env,a.token,'Second');
   const {data}=await call(env,'/api/sites',{method:'POST',token:a.token,project:projectA,body:{html:'<p>a</p>',slug:'site-a'}});
   const id=data.site.id;
-  assert.equal((await call(env,'/api/sites/'+id,{method:'PUT',token:a.token,project:projectA2,body:{html:'<p>x</p>'}})).status,403);
+  const wrongProject=await call(env,'/api/sites/'+id,{method:'PUT',token:a.token,project:projectA2,body:{html:'<p>x</p>'}});
+  assert.equal(wrongProject.status,404);
+  assert.equal(wrongProject.data.code,'SITE_NOT_FOUND');
   assert.equal((await call(env,'/api/sites/'+id,{method:'DELETE',token:b.token,project:projectA})).status,404);
   assert.equal((await call(env,'/api/sites/'+id,{method:'PUT',body:{html:'<p>x</p>'},project:projectA})).status,401);
 });
