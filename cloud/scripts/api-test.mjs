@@ -137,6 +137,27 @@ test('deleted projects are inaccessible until restored',async()=>{
   assert.equal((await call(env,'/api/projects/'+projectId+'/duplicate',{method:'POST',token:owner.token})).status,201);
 });
 
+test('purging a trashed project removes its site, media and project rows',async()=>{
+  const env=createEnv();
+  const owner=await signUp(env,'purge-owner');
+  const projectId=await newProject(env,owner.token,'PURGE');
+  const created=await call(env,'/api/sites',{method:'POST',token:owner.token,project:projectId,body:{html:'<!doctype html><h1>purge</h1>',title:'PURGE',slug:'purge-site'}});
+  assert.equal(created.status,201,JSON.stringify(created.data));
+  const fd=new FormData();fd.append('file',new File([new Uint8Array([71,73,70,56,57,97])],'p.gif',{type:'image/gif'}));
+  const up=await worker.fetch(new Request(API+'/api/upload',{method:'POST',body:fd,headers:{authorization:'Bearer '+owner.token,'x-onlyevent-project':projectId}}),env);
+  const upText=await up.text();
+  assert.equal(up.status,201,upText);
+  const mediaUrl=JSON.parse(upText).url;
+  assert.equal((await call(env,'/api/projects/'+projectId,{method:'DELETE',token:owner.token})).status,200);
+  assert.equal((await call(env,'/api/projects/'+projectId+'/purge',{method:'DELETE',token:owner.token})).status,200);
+
+  assert.equal((await call(env,'/api/config',{token:owner.token,project:projectId})).status,404);
+  assert.equal((await call(env,'/',{host:'purge-site.onlyevent.cn'})).status,404);
+  assert.equal((await worker.fetch(new Request(API+mediaUrl),env)).status,404);
+  const trash=await call(env,'/api/projects/trash',{token:owner.token});
+  assert.ok(!trash.data.projects.some(p=>p.id===projectId),'purged project still in trash');
+});
+
 test('a collaborator sees the owner project publish state',async()=>{
   const env=createEnv();
   const owner=await signUp(env,'collab-owner');
