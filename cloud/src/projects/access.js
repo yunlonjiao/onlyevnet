@@ -20,7 +20,7 @@ export async function projectFor(req, env, user) {
     if (!p) throw new ApiError(404, 'PROJECT_NOT_FOUND', '活动不存在');
     return p;
   }
-  return await env.DB.prepare('SELECT p.* FROM projects p LEFT JOIN project_state s ON s.project_id=p.id WHERE p.user_id=? AND (s.project_id IS NULL OR s.deleted_at IS NULL) ORDER BY p.updated_at DESC LIMIT 1').bind(user.id).first();
+  return await env.DB.prepare('SELECT p.* FROM projects p LEFT JOIN project_state s ON s.project_id=p.id WHERE (p.user_id=? OR EXISTS(SELECT 1 FROM project_members m WHERE m.project_id=p.id AND m.user_id=?)) AND (s.project_id IS NULL OR s.deleted_at IS NULL) ORDER BY p.updated_at DESC LIMIT 1').bind(user.id, user.id).first();
 }
 
 export function projectCookie(projectId) {

@@ -186,6 +186,8 @@ test('a collaborator sees the owner project publish state',async()=>{
   const config=await call(env,'/api/config',{token:member.token,project:projectId});
   assert.equal(config.status,200,JSON.stringify(config.data));
   assert.ok(config.data.project.publishedAt, 'collaborator publish state should not be empty');
+  const fallback=await call(env,'/api/config',{token:member.token});
+  assert.equal(fallback.status,200,JSON.stringify(fallback.data));
 });
 
 test('a site can only be changed through its own project and account',async()=>{
