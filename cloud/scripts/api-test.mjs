@@ -134,8 +134,10 @@ test('deleted projects are inaccessible until restored',async()=>{
   assert.equal(upload.status,404,await upload.text());
   const trash=await call(env,'/api/projects/trash',{token:owner.token});
   assert.ok(trash.data.projects.some(p=>p.id===projectId),'trash route must list deleted project');
-  const otherTrash=await call(env,'/api/projects/trash',{token:stranger.token});
-  assert.ok(!otherTrash.data.projects.some(p=>p.id===projectId),'stranger account must not see the trashed project');
+  const collaboratorTrash=await call(env,'/api/projects/trash',{token:other.token});
+  assert.ok(!collaboratorTrash.data.projects.some(p=>p.id===projectId),'collaborator must not see the owner trash');
+  const strangerTrash=await call(env,'/api/projects/trash',{token:stranger.token});
+  assert.ok(!strangerTrash.data.projects.some(p=>p.id===projectId),'stranger account must not see the trashed project');
   const active=await call(env,'/api/projects',{token:owner.token});
   assert.ok(!active.data.projects.some(p=>p.id===projectId),'active list must exclude deleted project');
   assert.equal((await call(env,'/api/projects/'+projectId+'/duplicate',{method:'POST',token:owner.token})).status,404);
@@ -146,6 +148,8 @@ test('deleted projects are inaccessible until restored',async()=>{
   assert.equal(restored.status,200,JSON.stringify(restored.data));
   const memberRestored=await call(env,'/api/config',{token:other.token,project:projectId});
   assert.equal(memberRestored.status,200,JSON.stringify(memberRestored.data));
+  const collaboratorActive=await call(env,'/api/projects',{token:other.token});
+  assert.ok(collaboratorActive.data.projects.some(p=>p.id===projectId),'collaborator must still see the restored shared project');
   assert.equal((await call(env,'/api/projects/'+projectId+'/duplicate',{method:'POST',token:owner.token})).status,201);
 });
 
