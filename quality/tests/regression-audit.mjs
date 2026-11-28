@@ -378,6 +378,45 @@ await run('mobile: guide image label', async () => {
   } finally { await context.close(); }
 });
 
+// 9b. create/edit -> crop image -> save -> reopen -> publish dialog
+await run('flow: ticket edit + crop + save + reopen + publish entry', async () => {
+  const { context, page } = await mobilePage('suite-flow-ticket');
+  try {
+    const name = '流程票种';
+    await openHomeContent(page);
+    await clickContentText(page, '票务');
+    await openFirstItem(page);
+    await page.evaluate((value) => {
+      const input = document.querySelector('#mNativeApp #inspector input[data-key="name"]');
+      input.value = value;
+      input.dispatchEvent(new Event('input', { bubbles: true }));
+      input.dispatchEvent(new Event('change', { bubbles: true }));
+    }, name);
+    await page.waitForTimeout(1200);
+    await page.evaluate(() => document.querySelector('#mNativeApp #inspector [data-media-path="tickets.0.image"]')?.click());
+    await page.setInputFiles('#imageInput', IMG);
+    await page.waitForSelector('cropper-selection', { timeout: 10000 });
+    await page.click('#cropApply');
+    await page.waitForTimeout(2500);
+    await page.reload({ waitUntil: 'domcontentloaded' });
+    await page.waitForTimeout(6500);
+    await openHomeContent(page);
+    await clickContentText(page, '票务');
+    await openFirstItem(page);
+    const saved = await page.evaluate(() => ({
+      name: document.querySelector('#mNativeApp #inspector input[data-key="name"]')?.value || '',
+      images: [...document.querySelectorAll('#mNativeApp #inspector .item-media img')].length
+    }));
+    assert(saved.name === name, `ticket name not persisted: ${saved.name}`);
+    assert(saved.images >= 1, 'ticket image not persisted');
+    await page.evaluate(() => document.querySelector('#publishBtn')?.click());
+    await page.waitForTimeout(500);
+    const publishOpen = await page.evaluate(() => !!document.querySelector('#mNativeApp #publishDialog')?.open || !!document.querySelector('#publishDialog')?.open);
+    assert(publishOpen, 'publish dialog did not open after reopen');
+    return JSON.stringify({ ...saved, publishOpen });
+  } finally { await context.close(); }
+});
+
 // 10. template previews all load sample content, no loader
 await run('templates: all eight preview pages', async () => {
   const context = await browser.newContext({ viewport: { width: 900, height: 700 } });
