@@ -619,7 +619,7 @@ body.previewing .canvas-stage:before{display:none}
 .preset-add{margin:0 0 10px;padding:10px;border:1px solid #e7e7ec;border-radius:11px;background:#fff}
 .preset-add>span{display:block;margin-bottom:7px;font-size:8px;font-weight:850;color:#8b8b95}
 .preset-add>div{display:flex;flex-wrap:wrap;gap:5px}
-.preset-add button{border:1px solid #ddd9f4!important;background:#f7f5ff!important;color:#6657be!important;border-radius:999px!important;padding:6px 8px!important;font-size:8px!important;font-weight:800!important}
+.preset-add button{border:1px solid #ddd9f4;background:#f7f5ff;color:#6657be;border-radius:999px;padding:6px 8px;font-size:8px;font-weight:800}
 
 .page-workspace{padding-bottom:20px}
 .page-tree{display:grid;gap:4px}
