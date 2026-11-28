@@ -127,6 +127,10 @@ test('deleted projects are inaccessible until restored',async()=>{
   assert.equal(read.status,404,JSON.stringify(read.data));
   const write=await call(env,'/api/config',{method:'PUT',token:owner.token,project:projectId,body:{config:{eventName:'不应写入'}}});
   assert.equal(write.status,404,JSON.stringify(write.data));
+  for(const path of ['stats','questions','collect','signups','members']){
+    const r=await call(env,'/api/projects/'+projectId+'/'+path,{token:owner.token});
+    assert.equal(r.status,404,path+' must reject a trashed project');
+  }
   const fallback=await call(env,'/api/config',{token:owner.token});
   assert.equal(fallback.status,404,JSON.stringify(fallback.data));
   const memberRead=await call(env,'/api/config',{token:other.token,project:projectId});
