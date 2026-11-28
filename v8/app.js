@@ -1,6 +1,7 @@
 import {setStudioDevice,setStudioPreviewChrome} from '/v8/editor/studio-controls.js';
 import {renderStudioCollectionRows} from '/v8/editor/studio-collections.js';
 import {createStudioHistory} from '/v8/editor/studio-history.js';
+import {createProjectStore} from '/v8/editor/studio-project-store.js';
 import {publishChecks} from '/v8/editor/publish-checks.js';
 import {downloadStudioHtml,publishStudioSite,hasLiveSite} from '/v8/editor/studio-publish.js';
 import {loadStudioCropper,createStudioCropper} from '/v8/editor/studio-crop.js';
@@ -17,7 +18,6 @@ import {upsertAdminProject} from '/v8/editor/studio-admin-cache.js';
 import {createToast} from '/v8/editor/studio-toast.js';
 import {revealStages,stateAtStage} from '/v8/editor/studio-stage-state.js';
 import {loadPublishRecord,persistPublishRecord,clearPublishRecord} from '/v8/editor/studio-publish-record.js';
-import {setDeepState,getDeepState} from '/v8/editor/studio-state-paths.js';
 import {guideLabelFor} from '/v8/editor/studio-guide-label.js';
 import {stageRowsHtml} from '/v8/editor/studio-stage-html.js';
 import {contentThumb} from '/v8/editor/studio-content-thumb.js';
@@ -234,6 +234,7 @@ const {available:cloudSyncAvailable, schedule:scheduleCloudSync, sync:syncToClou
 let saveImpl;
 function save(){saveImpl()}
 saveImpl=createSaveController({getState:()=>state,saveStateEl:saveState,storageKey:STORAGE,syncContentCounts,syncStudioIdentity,syncAdminProject,scheduleCloudSync});
+const projectStore=createProjectStore({getState:()=>state,replaceState:next=>{state=next},save,send,syncContentCounts});
 const storeCroppedImageImpl=createCroppedImageStore({
   cloudAvailable:cloudSyncAvailable, getTemplateId:()=>activeTemplate.id, getProjectId:()=>projectId, getEventName:()=>state.eventName,
   ensureCloudProjectFor, uploadCloudImage, toast, blobToDataUrl
@@ -251,7 +252,7 @@ function addPresetItem(collection,key){panelUi.addPresetItem(collection,key)}
 const historyUi=createHistoryUi(studioHistory,$('#undoBtn'),$('#redoBtn'));
 function checkpoint(){historyUi.checkpoint(state)}
 function syncHistory(){historyUi.sync()}
-function setDeep(path,value){setDeepState(state,path,value);save()}
+function setDeep(path,value){projectStore.set(path,value)}
 function getDeep(path){return path.split('.').reduce((o,k)=>o?.[/^\d+$/.test(k)?Number(k):k],state)}
 function send(message){if(frameReady&&iframe?.contentWindow)iframe.contentWindow.postMessage(message,ORIGIN)}
 function setInspector(kicker,title,html){
@@ -592,7 +593,7 @@ const imageInspectorUi=createImageInspector({$,getState:()=>state,getDeep,setIns
 const entryAnimationUi=createEntryAnimationInspector({$,getState:()=>state,setInspector,inspector,esc,checkpoint,save,send});
 const streetUi=createStreetManager({$,getState:()=>state,setInspector,inspector,esc,checkpoint,save,send});
 const productUi=createProductInspector({$,getState:()=>state,setInspector,inspector,esc,fitTextarea,checkpoint,save,send,cleanValue,openBoothProductManager,openImageCropper,openItemInspector,moveBoothProduct,addBoothProduct});
-const itemMutations=createItemMutations({getState:()=>state,collectionArray,checkpoint,cleanupDeletedReferences,save,send,syncContentCounts,openCollectionManager,openItemInspector,showInspectorEmpty,uid,syncModuleControls:()=>syncModuleControls()});
+const itemMutations=createItemMutations({getState:()=>state,collectionArray,checkpoint,cleanupDeletedReferences,commit:projectStore.commit,save,send,syncContentCounts,openCollectionManager,openItemInspector,showInspectorEmpty,uid,syncModuleControls:()=>syncModuleControls()});
 const itemInspectorUi=createItemInspector({$,getState:()=>state,setLast:(c,i)=>{lastCollection=c;lastItemIndex=i},collectionMeta,collectionArray,isItemLongField,participationInspectorFields,itemMediaPanels,contentManagerMeta,itemActionsHtml,setInspector,esc,itemInspectorHeadHtml,itemFieldsHtml,extraInspector,fitTextarea,inspector,send,checkpoint,save,collectionPath,cleanValue,setDeep,openCollectionManager,setPageContentActive,mutateItem,addBoothProduct,openBoothProductManager,uid,guestPlatformName});
 const panelUi=createCollectionPanel({$,state,contentManagerMeta,collectionArray,setInspector,setPageContentActive,renderStudioCollectionRows,esc,presetEntriesFor,contentThumb,openItemInspector,checkpoint,uid,save,send,GUIDE_PRESETS,PARTICIPATION_PRESETS,setLast:(c,i)=>{lastCollection=c;if(i>=0)lastItemIndex=i},syncContentCounts,syncModuleControls:()=>syncModuleControls(),mutateItem});
 const fieldInspectorUi=createFieldInspector({$,getState:()=>state,setInspector,inspector,esc,setWorkspace,syncStudioPageUI,renderPageContentNav,openCollectionManager,setPageContentActive,openItemInspector,openTicketSettingsInspector,openAddressInspector,openLifecycleInspector,openSeoInspector,openHeroTitleInspector,setDeep,send,getDeep,fitTextarea,cleanValue,save,checkpoint});

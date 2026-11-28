@@ -1,7 +1,12 @@
 export function createItemMutations({
-  getState, collectionArray, checkpoint, cleanupDeletedReferences, save, send,
+  getState, collectionArray, checkpoint, cleanupDeletedReferences, commit, save, send,
   syncContentCounts, openCollectionManager, openItemInspector, showInspectorEmpty, uid, syncModuleControls
 }) {
+  const commitProject = commit || (() => {
+    save();
+    send({ type: 'OE_REPLACE_STATE', state: getState() });
+    syncContentCounts();
+  });
   return function mutateItem(collection, index, op) {
     const state = getState();
     const arr = collectionArray(collection);
@@ -14,7 +19,7 @@ export function createItemMutations({
       cleanupDeletedReferences(collection, removed);
       arr.splice(index, 1);
       if (!arr.length) {
-        save(); send({type: 'OE_REPLACE_STATE', state}); syncContentCounts();
+        commitProject();
         openCollectionManager(collection); showInspectorEmpty(); return;
       }
       index = Math.max(0, index - 1);
@@ -38,7 +43,7 @@ export function createItemMutations({
         syncModuleControls();
       }
     }
-    save(); send({type: 'OE_REPLACE_STATE', state}); syncContentCounts();
+    commitProject();
     openCollectionManager(collection, index); openItemInspector(collection, index);
   };
 }

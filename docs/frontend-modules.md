@@ -53,6 +53,7 @@ The editor entry is still `v8/app.js`, but presentation and pure helpers are bei
 | `studio-preset-entries.js` | Guide/activity preset lists |
 | `studio-presets.js` | Preset data |
 | `studio-product-inspector-html.js` | Product inspector HTML |
+| `studio-project-store.js` | Single project write/commit path |
 | `studio-publish-flow.js` | Publish network flow |
 | `studio-publish-record.js` | Publish record persistence |
 | `studio-publish-share.js` | Share preview |
@@ -64,7 +65,7 @@ The editor entry is still `v8/app.js`, but presentation and pure helpers are bei
 | `studio-stage-state.js` | Staged publish state |
 | `studio-stage-ui.js` | Stage UI controller |
 | `studio-state-paths.js` | Deep get/set |
-| `studio-storage.js` | localStorage helpers |
+| `studio-storage.js` | localStorage helpers + startup project load/migration |
 | `studio-street-manager-html.js` | Street manager HTML |
 | `studio-ticket-inspector-html.js` | Ticket settings HTML |
 | `studio-toast.js` | Toast helper |
