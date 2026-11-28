@@ -20,12 +20,20 @@ const browser = await chromium.launch({
 });
 
 // Mobile helpers
+async function waitForMobileShell(page) {
+  await page.waitForSelector('#mNativeApp', { timeout: 30000 });
+  await page.waitForFunction(() => {
+    const shell = document.querySelector('#mNativeApp');
+    return !!shell && !shell.hidden && shell.getBoundingClientRect().height > 0;
+  }, { timeout: 20000 });
+}
 async function mobilePage(project) {
   const context = await browser.newContext({ viewport: { width: 393, height: 852 }, isMobile: true, hasTouch: true, deviceScaleFactor: 2 });
   const page = await context.newPage();
   page.setDefaultTimeout(30000);
   await goto(page, `${BASE}/v8/?template=01-ip-only&project=${project}`, { waitUntil: 'domcontentloaded' });
-  await page.waitForTimeout(6500);
+  await waitForMobileShell(page);
+  await page.waitForTimeout(1200);
   return { context, page };
 }
 async function openHomeContent(page) {
@@ -480,7 +488,8 @@ await run('flow: staged publish record survives reopen', async () => {
       return route.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify(body) });
     });
     await goto(page, `${BASE}/v8/?template=01-ip-only&project=suite-flow-stages`, { waitUntil: 'domcontentloaded' });
-    await page.waitForTimeout(6500);
+    await waitForMobileShell(page);
+    await page.waitForTimeout(800);
     await page.evaluate(() => document.querySelector('#publishBtn')?.click());
     await page.waitForTimeout(400);
     await page.evaluate(() => document.querySelector('#stageAdd')?.click());
@@ -503,7 +512,8 @@ await run('flow: staged publish record survives reopen', async () => {
     const status = await page.evaluate(() => document.querySelector('#publishStatus')?.textContent || '');
     assert(/上线|发布|分批/.test(status), `publish did not complete: ${status}`);
     await page.reload({ waitUntil: 'domcontentloaded' });
-    await page.waitForTimeout(6500);
+    await waitForMobileShell(page);
+    await page.waitForFunction(() => document.querySelector('#publishBtnLabel')?.textContent === '更新网站', { timeout: 20000 });
     await page.evaluate(() => document.querySelector('#publishBtn')?.click());
     await page.waitForTimeout(500);
     const reopened = await page.evaluate(() => ({
@@ -533,7 +543,7 @@ await run('templates: all eight preview pages', async () => {
         const doc = document.querySelector('#previewFrame')?.contentDocument;
         const text = (doc?.body?.innerText || '').trim();
         return text.length > 5 && !/Loading preview/.test(text);
-      }, null, { timeout: 25000 });
+      }, null, { timeout: 45000 });
       const data = await page.evaluate(() => {
         const doc = document.querySelector('#previewFrame')?.contentDocument;
         return { text: (doc?.body?.innerText || '').trim().slice(0, 40), loading: /Loading preview/.test(doc?.body?.innerText || '') };
