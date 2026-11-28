@@ -1679,7 +1679,7 @@ body.m-native-open{overflow:hidden!important}
 #mNativeApp .inspector-body label:first-of-type{border-radius:14px 14px 0 0!important}
 #mNativeApp .inspector-body label:last-of-type{border-bottom:0!important;border-radius:0 0 14px 14px!important}
 
-#mNativeApp .inspector-body input:not([type=checkbox]):not([type=radio]),#mNativeApp .inspector-body select{text-align:right!important;border:0!important;background:transparent!important;padding:0!important;min-height:30px!important;font-size:15px!important;box-shadow:none!important}
+#mNativeApp .inspector-body input:not([type=checkbox]):not([type=radio]),#mNativeApp .inspector-body select{text-align:right;border:0;background:transparent;padding:0;min-height:30px;font-size:15px;box-shadow:none}
 
 /* green page switches */
 
