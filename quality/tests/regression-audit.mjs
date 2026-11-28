@@ -418,7 +418,7 @@ await run('flow: ticket edit + crop + save + reopen + publish entry', async () =
 });
 
 // 9c. booth + product create -> delete -> directory/export no stale product
-await run('flow: booth product delete + directory export', async () => {
+await run('flow: booth product delete + directory favorites', async () => {
   const { context, page } = await mobilePage('suite-flow-booth');
   try {
     const productName = '流程制品';
