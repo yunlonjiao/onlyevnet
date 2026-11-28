@@ -524,7 +524,6 @@ background:#f4f2f7;border:0;border-left:0}
 .collection-manager-head{display:flex;align-items:flex-end;justify-content:space-between;margin:8px 0 12px}.collection-manager-head span{font-size:9px;color:#9898a2;font-weight:800}.collection-manager-head h3{margin:2px 0 0;font-size:15px}.collection-manager-head>b{font-size:9px;padding:5px 8px;border-radius:999px;background:#f0edff;color:#6758c2}
 .collection-list{display:grid;gap:6px}.content-row{width:100%;display:flex;align-items:center;justify-content:space-between;gap:10px;border:1px solid #e5e5eb;background:#fff;border-radius:11px;padding:10px;text-align:left;cursor:pointer}.content-row:hover{border-color:#cbc5f0;background:#fbfaff}.content-row>span{display:grid;gap:2px;min-width:0}.content-row b{font-size:10px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.content-row small{font-size:9px;color:#92929b;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.content-row i{font-style:normal;color:#aaa}
 .collection-empty{border:1px dashed #d8d8df;border-radius:11px;padding:18px;text-align:center;font-size:9px;color:#999}
-.collection-add{width:100%;margin-top:10px;border:1px solid #cfc9f3!important;background:#f4f1ff!important;color:#6555c7!important;border-radius:10px!important;padding:9px!important;font-size:10px!important;font-weight:850!important;cursor:pointer}
 .inspector-back{border:0;background:transparent;padding:2px 0 8px;color:#8173d8;font-size:9px;font-weight:850;cursor:pointer}
 
 /* Studio 8.16 — workspace architecture inspired by mature visual editors */
