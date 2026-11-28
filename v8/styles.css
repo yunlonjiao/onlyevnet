@@ -1342,10 +1342,10 @@ html.embed-preview body.previewing .canvas:not(.mobile){height:100%}
   .page-nav button,.page-tree-row button,#pageContentNav button{min-height:44px}
   .inspector{
     left:0!important;right:0!important;top:auto!important;bottom:0!important;
-    width:100%!important;max-width:100%!important;height:auto!important;max-height:min(78vh,640px)!important;
-    transform:translateY(105%)!important;border-radius:18px 18px 0 0!important;
-    padding-bottom:calc(16px + env(safe-area-inset-bottom))!important;
-    box-shadow:0 -18px 50px rgba(20,20,30,.24)!important;
+    width:100%!important;max-width:100%;height:auto;max-height:min(78vh,640px);
+    transform:translateY(105%);border-radius:18px 18px 0 0;
+    padding-bottom:calc(16px + env(safe-area-inset-bottom));
+    box-shadow:0 -18px 50px rgba(20,20,30,.24);
   }
 
 
