@@ -118,7 +118,9 @@ test('deleted projects are inaccessible until restored',async()=>{
   const projectId=await newProject(env,owner.token,'TRASH');
   assert.equal((await call(env,'/api/projects/'+projectId+'/members',{method:'POST',token:owner.token,body:{username:'trash-other'}})).status,200);
   assert.equal((await call(env,'/api/projects/'+projectId+'/restore',{method:'POST',token:owner.token})).status,404);
-  assert.equal((await call(env,'/api/projects/'+projectId,{method:'DELETE',token:owner.token})).status,200);
+  const removed=await call(env,'/api/projects/'+projectId,{method:'DELETE',token:owner.token,project:projectId});
+  assert.equal(removed.status,200);
+  assert.match(removed.headers.get('set-cookie')||'', /onlyevent_project=;/);
   assert.equal((await call(env,'/api/projects/'+projectId+'/restore',{method:'POST',token:other.token})).status,404);
 
   const read=await call(env,'/api/config',{token:owner.token,project:projectId});
