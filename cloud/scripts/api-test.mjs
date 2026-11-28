@@ -129,10 +129,12 @@ test('deleted projects are inaccessible until restored',async()=>{
   assert.ok(trash.data.projects.some(p=>p.id===projectId),'trash route must list deleted project');
   const active=await call(env,'/api/projects',{token:owner.token});
   assert.ok(!active.data.projects.some(p=>p.id===projectId),'active list must exclude deleted project');
+  assert.equal((await call(env,'/api/projects/'+projectId+'/duplicate',{method:'POST',token:owner.token})).status,404);
 
   assert.equal((await call(env,'/api/projects/'+projectId+'/restore',{method:'POST',token:owner.token})).status,200);
   const restored=await call(env,'/api/config',{token:owner.token,project:projectId});
   assert.equal(restored.status,200,JSON.stringify(restored.data));
+  assert.equal((await call(env,'/api/projects/'+projectId+'/duplicate',{method:'POST',token:owner.token})).status,201);
 });
 
 test('a collaborator sees the owner project publish state',async()=>{
