@@ -190,6 +190,25 @@ test('a collaborator sees the owner project publish state',async()=>{
   assert.equal(fallback.status,200,JSON.stringify(fallback.data));
 });
 
+test('project members can leave but only the owner can remove others',async()=>{
+  const env=createEnv();
+  const owner=await signUp(env,'member-owner');
+  const a=await signUp(env,'member-a');
+  const b=await signUp(env,'member-b');
+  const projectId=await newProject(env,owner.token,'MEMBERS');
+  assert.equal((await call(env,'/api/projects/'+projectId+'/members',{method:'POST',token:owner.token,body:{username:'member-a'}})).status,200);
+  assert.equal((await call(env,'/api/projects/'+projectId+'/members',{method:'POST',token:owner.token,body:{username:'member-b'}})).status,200);
+  const list=await call(env,'/api/projects/'+projectId+'/members',{token:owner.token});
+  const memberA=list.data.members.find(m=>m.username==='member-a');
+  const memberB=list.data.members.find(m=>m.username==='member-b');
+  assert.ok(memberA&&memberB);
+  assert.equal((await call(env,'/api/projects/'+projectId+'/members/'+memberB.id,{method:'DELETE',token:a.token})).status,403);
+  assert.equal((await call(env,'/api/projects/'+projectId+'/members/'+memberA.id,{method:'DELETE',token:a.token})).status,200);
+  assert.equal((await call(env,'/api/projects/'+projectId+'/members/'+memberB.id,{method:'DELETE',token:owner.token})).status,200);
+  const left=await call(env,'/api/projects/'+projectId+'/members',{token:b.token});
+  assert.equal(left.status,404);
+});
+
 test('a site can only be changed through its own project and account',async()=>{
   const env=createEnv();
   const a=await signUp(env,'organizer-a');
