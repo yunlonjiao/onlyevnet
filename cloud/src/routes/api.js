@@ -33,7 +33,7 @@ export async function handleApi(req,env,path){
   if(path==='/api/session'&&req.method==='GET')return sessionInfo(req,env);
   if(path==='/api/projects'&&req.method==='GET')return listProjects(req,env);
   if(path==='/api/projects'&&req.method==='POST')return createProject(req,env);
-  if(path==='/api/projects/trash'&&req.method==='GET')return listProjects(req,env);
+  if(path==='/api/projects/trash'&&req.method==='GET')return listProjects(req,env,true);
   if(path==='/api/overview'&&req.method==='GET')return accountOverview(req,env);
   if(path==='/api/feedback'&&req.method==='POST')return sendFeedback(req,env);
   if(path==='/api/feedback'&&req.method==='GET')return listFeedback(req,env);

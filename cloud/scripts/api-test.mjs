@@ -125,6 +125,10 @@ test('deleted projects are inaccessible until restored',async()=>{
   const fd=new FormData();fd.append('file',new File([new Uint8Array([71,73,70,56,57,97])],'a.gif',{type:'image/gif'}));
   const upload=await worker.fetch(new Request(API+'/api/upload',{method:'POST',body:fd,headers:{authorization:'Bearer '+owner.token,'x-onlyevent-project':projectId}}),env);
   assert.equal(upload.status,404,await upload.text());
+  const trash=await call(env,'/api/projects/trash',{token:owner.token});
+  assert.ok(trash.data.projects.some(p=>p.id===projectId),'trash route must list deleted project');
+  const active=await call(env,'/api/projects',{token:owner.token});
+  assert.ok(!active.data.projects.some(p=>p.id===projectId),'active list must exclude deleted project');
 
   assert.equal((await call(env,'/api/projects/'+projectId+'/restore',{method:'POST',token:owner.token})).status,200);
   const restored=await call(env,'/api/config',{token:owner.token,project:projectId});
