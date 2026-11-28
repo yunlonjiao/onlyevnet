@@ -5,9 +5,10 @@
  * Baselines may only be lowered: delete old rules instead of raising limits.
  */
 import { readdirSync, readFileSync, statSync } from 'node:fs';
-import { join } from 'node:path';
+import { dirname, join, resolve } from 'node:path';
+import { fileURLToPath } from 'node:url';
 
-const ROOT = process.cwd();
+const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const BASELINE_IMPORTANT = 932;
 const BASELINE_GENERIC_INSPECTOR = 24;
 
