@@ -1745,7 +1745,7 @@ body.m-native-open{overflow:hidden!important}
 /* keep add button above the item rows */
 
 /* product manager entry no wrap */
-#mNativeApp .product-manager-entry{display:flex!important;align-items:center!important;width:100%!important;min-height:56px!important;padding:0 14px!important;background:#fff!important;border:0!important;border-radius:12px!important}
+#mNativeApp .product-manager-entry{display:flex;align-items:center;width:100%;min-height:56px;padding:0 14px;background:#fff;border:0!important;border-radius:12px}
 #mNativeApp .product-manager-entry .sidebar-content-copy{flex:1 1 auto!important;width:auto!important;min-width:0!important;display:block!important}
 
 /* items list clean layout */
@@ -1907,7 +1907,7 @@ body.m-native-open.m-native-fields .canvas-wrap{bottom:30dvh!important;display:n
 body.m-native-open .canvas-wrap,body.m-native-open.m-native-fields .canvas-wrap{bottom:32dvh!important;height:auto!important}
 #mNativeApp.is-fields{height:100dvh!important;border-radius:0!important}
 #mNativeApp .sidebar-content-add{order:-1;margin:0 0 8px;width:100%;min-height:44px;border-radius:12px;background:#fff;display:flex;align-items:center;justify-content:center;height:44px;padding:0;border:1px dashed #d7d7de;color:#576b95;font-size:13px;position:static;float:none}
-#mNativeApp .product-manager-entry .sidebar-content-copy b{white-space:nowrap!important;word-break:keep-all!important;overflow-wrap:normal!important;font-size:15px!important;line-height:1.2!important;overflow:visible!important;text-overflow:clip!important;max-width:none!important}
+#mNativeApp .product-manager-entry .sidebar-content-copy b{white-space:nowrap;word-break:keep-all;overflow-wrap:normal;font-size:15px;line-height:1.2;overflow:visible!important;text-overflow:clip!important;max-width:none}
 #mNativeApp .sidebar-content-head{display:flex;align-items:center;justify-content:space-between;min-height:22px;height:auto;margin:0 0 8px;padding:0 2px;font-size:12px;width:100%;gap:8px}
 #mNativeApp .sidebar-content-head b{font-size:14px!important;font-weight:700!important;color:#222!important;flex:0 0 auto!important;white-space:nowrap!important}
 #mNativeApp .sidebar-content-head span{font-size:11px!important;color:#9a9aa4!important;margin-left:auto!important;white-space:nowrap!important;flex:0 0 auto!important}
