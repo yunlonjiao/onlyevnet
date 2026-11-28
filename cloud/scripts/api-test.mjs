@@ -188,6 +188,9 @@ test('a collaborator sees the owner project publish state',async()=>{
   assert.ok(config.data.project.publishedAt, 'collaborator publish state should not be empty');
   const fallback=await call(env,'/api/config',{token:member.token});
   assert.equal(fallback.status,200,JSON.stringify(fallback.data));
+  assert.equal((await call(env,'/api/projects/'+projectId+'/open',{method:'POST',token:member.token})).status,200);
+  const stranger=await signUp(env,'collab-stranger');
+  assert.equal((await call(env,'/api/projects/'+projectId+'/open',{method:'POST',token:stranger.token})).status,404);
 });
 
 test('project members can leave but only the owner can remove others',async()=>{
