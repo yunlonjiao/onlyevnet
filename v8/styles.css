@@ -549,7 +549,7 @@ background:#f4f2f7;border:0;border-left:0}
 
 .device-group button.active,.preview-group button.active{background:#fff;color:#1d1d22;box-shadow:0 1px 4px rgba(0,0,0,.08)}
 
-body.previewing .sidebar,body.previewing .inspector,body.previewing .canvas-toolbar{display:none!important}
+body.previewing .sidebar,body.previewing .inspector,body.previewing .canvas-toolbar{display:none}
 body.previewing .studio-shell{display:block;min-height:calc(100vh - 64px)}
 body.previewing .brand-zone,body.previewing .history-group,body.previewing .action-separator,body.previewing #publishBtn{display:none!important}
 body.previewing .studio-topbar{justify-content:center}
@@ -1470,7 +1470,7 @@ html,body{touch-action:manipulation;-webkit-text-size-adjust:100%;text-size-adju
 /* compact mobile sheet close */
 
 /* preview-safe layout: avoids the legacy full-screen grid that froze the renderer */
-body.previewing-safe .sidebar,body.previewing-safe .inspector,body.previewing-safe .canvas-toolbar{display:none!important}
+body.previewing-safe .sidebar,body.previewing-safe .inspector,body.previewing-safe .canvas-toolbar{display:none}
 body.previewing-safe .studio-shell{display:block;min-height:calc(100vh - 64px)}
 body.previewing-safe .canvas-wrap{position:fixed;inset:64px 0 0 0;padding:0;margin:0;display:block;background:#fff;z-index:40;min-height:0}
 body.previewing-safe .canvas-stage{width:100%!important;max-width:none!important;height:100%!important}
