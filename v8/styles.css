@@ -1401,8 +1401,8 @@ html.embed-preview body.previewing .canvas:not(.mobile){height:100%}
   .studio-topbar .device-group{display:none!important}
   .studio-shell{display:block!important}
   .sidebar{
-    display:flex!important;position:fixed!important;left:0;top:64px;bottom:0;
-    width:min(88vw,340px)!important;height:auto!important;z-index:125;
+    display:flex;position:fixed;left:0;top:64px;bottom:0;
+    width:min(88vw,340px);height:auto;z-index:125;
     background:#fbfbfd;border-radius:0 16px 16px 0;overflow:auto;
     transform:translateX(-104%);transition:transform .2s ease;visibility:hidden;
   }
