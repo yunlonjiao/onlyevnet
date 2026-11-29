@@ -771,13 +771,13 @@ body.previewing .canvas-stage:before{display:none}
   font-size:9px;
   font-weight:850;
 }
-.guest-social-editor-row input{
+#mNativeApp .guest-social-editor-row input:not(#oe-none),.guest-social-editor-row input{
   width:100%;
   min-width:0;
   height:34px;
   margin:0;
-  padding:0 10px!important;
-  border-radius:10px!important;
+  padding:0 10px;
+  border-radius:10px;
   font-size:9px;
   line-height:34px;
 }
