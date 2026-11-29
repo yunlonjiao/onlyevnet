@@ -963,6 +963,7 @@ body.previewing .canvas-stage:before{display:none}
   .studio-topbar{z-index:130}
   .studio-shell{display:block}
   .canvas-wrap{padding:10px}
+  #mNativeApp .sidebar,#mNativeApp .inspector.inspector.inspector{border:1px solid #e3e3e9}
   .sidebar,.inspector{
     display:flex;
     position:fixed;
@@ -972,7 +973,7 @@ body.previewing .canvas-stage:before{display:none}
     width:min(88vw,340px);
     z-index:125;
     background:#fbfbfd;
-    border:1px solid #e3e3e9!important;
+    border:1px solid #e3e3e9;
     box-shadow:0 24px 70px rgba(20,20,30,.22);
     transition:transform .2s ease,opacity .2s ease;
     opacity:0;
