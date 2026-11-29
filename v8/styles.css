@@ -1733,7 +1733,7 @@ body.m-native-view .canvas-stage,body.m-native-view .canvas{height:100%;margin:0
 
 /* align header tools with reference panel content */
 
-#mNativeApp .mn-screen:has(.reference-panel) .item-inspector-head{padding-right:0!important}
+#mNativeApp .mn-screen:has(.reference-panel) .item-inspector-head{padding-right:0}
 
 /* uniform inner content edge */
 
