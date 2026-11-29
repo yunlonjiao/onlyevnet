@@ -742,7 +742,7 @@ body.previewing .canvas-stage:before{display:none}
 .product-direct-fields input,.product-direct-fields textarea{width:100%}
 
 /* Studio 8.33.80 — featured slot image */
-.featured-slot-panel{background:#fff!important}.featured-slot-media{margin:0 0 12px!important;padding:0 0 12px!important;border-bottom:1px solid #ececf1}.featured-slot-media>small{display:block;margin-top:7px;font-size:8px;line-height:1.5;color:#8b8b94}
+.featured-slot-panel{background:#fff!important}.featured-slot-media{margin:0 0 12px;padding:0 0 12px;border-bottom:1px solid #ececf1}.featured-slot-media>small{display:block;margin-top:7px;font-size:8px;line-height:1.5;color:#8b8b94}
 
 /* v8.34.26 guest relations: standard white relation editor */
 .guest-link-panel{background:#fff;border-color:#e7e7ec}
