@@ -1834,7 +1834,7 @@ body.m-native-open.m-native-fields .canvas-wrap{bottom:30dvh!important;display:n
 body.m-native-open .canvas-wrap,body.m-native-open.m-native-fields .canvas-wrap{bottom:32dvh;height:auto}
 #mNativeApp.is-fields{height:100dvh!important;border-radius:0!important}
 #mNativeApp .sidebar-content-add{order:-1;margin:0 0 8px;width:100%;min-height:44px;border-radius:12px;background:#fff;display:flex;align-items:center;justify-content:center;height:44px;padding:0;border:1px dashed #d7d7de;color:#576b95;font-size:13px;position:static;float:none}
-#mNativeApp .product-manager-entry .sidebar-content-copy b{white-space:nowrap;word-break:keep-all;overflow-wrap:normal;font-size:15px;line-height:1.2;overflow:visible!important;text-overflow:clip!important;max-width:none}
+#mNativeApp .product-manager-entry .sidebar-content-copy b{white-space:nowrap;word-break:keep-all;overflow-wrap:normal;font-size:15px;line-height:1.2;overflow:visible;text-overflow:clip;max-width:none}
 #mNativeApp .sidebar-content-head{display:flex;align-items:center;justify-content:space-between;min-height:22px;height:auto;margin:0 0 8px;padding:0 2px;font-size:12px;width:100%;gap:8px}
 #mNativeApp .sidebar-content-head b{font-size:14px;font-weight:700;color:#222;flex:0 0 auto;white-space:nowrap}
 #mNativeApp .sidebar-content-head span{font-size:11px;color:#9a9aa4;margin-left:auto;white-space:nowrap;flex:0 0 auto}
