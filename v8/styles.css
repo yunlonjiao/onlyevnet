@@ -741,7 +741,7 @@ body.previewing .canvas-stage:before{display:none}
 .guest-link-panel{background:#fff;border-color:#e7e7ec}
 .guest-link-panel>b{color:#7b7b85}
 .guest-link-panel .reference-list{margin-top:8px}
-.guest-link-panel .check-row{padding:6px 8px!important;border:1px solid #ececf1!important;border-radius:9px;background:#fff}
+.guest-link-panel .check-row{padding:6px 8px;border:1px solid #ececf1!important;border-radius:9px;background:#fff}
 
 
 /* v8.34.27 guest personal platform editor */
