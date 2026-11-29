@@ -1832,7 +1832,7 @@ body.m-native-open .canvas-wrap,body.m-native-open.m-native-fields .canvas-wrap{
 #mNativeApp .sidebar-content-head span{font-size:11px;color:#9a9aa4;margin-left:auto;white-space:nowrap;flex:0 0 auto}
 #mNativeApp .item-media-empty{display:none!important}
 #mNativeApp [data-remove-media],#mNativeApp [data-custom-item-image-remove],#mNativeApp #removeImage{display:inline-flex!important;align-items:center;justify-content:center;width:auto;min-width:0;height:44px;padding:0 12px;margin-left:0;border:0;background:transparent;color:#c2374e;font-size:13px;font-weight:600;white-space:nowrap}
-#mNativeApp .mn-screen:has(.reference-panel) .item-tools{margin-right:0!important;padding-right:0!important}
+#mNativeApp .mn-screen:has(.reference-panel) .item-tools{margin-right:0;padding-right:0}
 
 
 
