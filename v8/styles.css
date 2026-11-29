@@ -1742,9 +1742,9 @@ body.m-native-view .canvas-stage,body.m-native-view .canvas{height:100%;margin:0
 
 /* uniform property gutter */
 #mNativeApp .mn-screen{padding-left:12px;padding-right:12px;box-sizing:border-box;scrollbar-width:none}
-#mNativeApp .mn-screen::-webkit-scrollbar{width:0!important;height:0!important;display:none!important}
+#mNativeApp .mn-screen::-webkit-scrollbar{width:0;height:0;display:none}
 
-#mNativeApp .inspector-body::-webkit-scrollbar{width:0!important;height:0!important;display:none!important}
+#mNativeApp .inspector-body::-webkit-scrollbar{width:0;height:0;display:none}
 #mNativeApp .item-inspector-head,#mNativeApp .inspector-header{width:100%;padding:0 0 8px!important;margin:0;box-sizing:border-box}
 #mNativeApp .item-inspector-head .item-tools,#mNativeApp .inspector-header .item-tools{margin-left:auto!important;padding-right:0!important}
 #mNativeApp .item-fields,#mNativeApp .reference-panel,#mNativeApp .sidebar-content-list{width:100%;margin-left:0;margin-right:0;box-sizing:border-box}
