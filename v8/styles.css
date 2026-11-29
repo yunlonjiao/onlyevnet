@@ -345,13 +345,6 @@ background:#f4f2f7;border:0;border-left:0}
 .context-copy{display:grid;gap:2px;min-width:0}
 .context-copy span{font-size:8px;text-transform:uppercase;letter-spacing:.11em;color:#aaaab3;font-weight:850}
 .context-copy b{font-size:10.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.context-action{
-  width:28px;height:28px;padding:0!important;
-  display:grid;place-items:center;
-  border-radius:8px!important;
-  background:#f6f6f9!important;
-  color:#7c7c86;
-}
 .empty-visual{
   width:82px;height:66px;
   margin-bottom:20px;
