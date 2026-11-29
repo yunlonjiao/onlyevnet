@@ -1755,7 +1755,7 @@ body.m-native-view .canvas-stage,body.m-native-view .canvas{height:100%;margin:0
 
 /* uniform inner content edge */
 
-#mNativeApp .reference-panel,#mNativeApp .featured-slot-panel{padding-left:0!important;padding-right:0!important}
+#mNativeApp .reference-panel,#mNativeApp .featured-slot-panel{padding-left:0;padding-right:0}
 
 /* uniform vertical rhythm */
 
