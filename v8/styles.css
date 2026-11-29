@@ -1760,7 +1760,7 @@ body.m-native-open{overflow:hidden!important}
 
 /* visual audit polish */
 
-#mNativeApp .inspector-body .item-media button{border:0!important;background:#fff!important;color:#576b95!important;font-weight:600!important;font-size:13px!important;min-height:32px!important;padding:0!important;box-shadow:none!important}
+#mNativeApp .inspector-body .item-media button{border:0;background:#fff;color:#576b95;font-weight:600;font-size:13px;min-height:32px;padding:0;box-shadow:none}
 
 /* batch fixes 538 */
 #mnEditFab{position:fixed;right:16px;bottom:calc(20px + env(safe-area-inset-bottom));z-index:600;border:0;border-radius:999px;background:#07c160;color:#fff;font:700 14px/1 -apple-system,BlinkMacSystemFont,"PingFang SC",sans-serif;padding:0 20px;height:44px;box-shadow:0 8px 24px rgba(7,193,96,.32)}
