@@ -1383,7 +1383,7 @@ html.embed-preview body.previewing .canvas:not(.mobile){height:100%}
 /* short landscape phones use the phone editor layout */
 @media(pointer:coarse) and (max-height:560px){
   .studio-topbar .device-group{display:none!important}
-  .studio-shell{display:block!important}
+  .studio-shell{display:block}
   .sidebar{
     display:flex;position:fixed;left:0;top:64px;bottom:0;
     width:min(88vw,340px);height:auto;z-index:125;
