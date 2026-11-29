@@ -1510,7 +1510,7 @@ body.previewing-safe .top-actions{width:auto}
 /* checkerboard crop restore */
 
 /* checkerboard stage paint */
-#cropStage,#cropStage cropper-canvas,cropper-canvas{background-color:#fff!important;background-image:repeating-conic-gradient(#e6e6ec 0 25%,#fff 0 50%)!important;background-size:24px 24px!important;background-position:0 0!important}
+#cropStage,#cropStage cropper-canvas,cropper-canvas{background-color:#fff;background-image:repeating-conic-gradient(#e6e6ec 0 25%,#fff 0 50%);background-size:24px 24px;background-position:0 0}
 
 /* ===== mobile-native shell merged ===== */
 /* Dedicated mobile editor shell */
