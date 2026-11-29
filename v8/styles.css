@@ -784,8 +784,8 @@ body.previewing .canvas-stage:before{display:none}
 .guest-social-editor-row button{
   width:28px;
   height:28px;
-  padding:0!important;
-  border-radius:9px!important;
+  padding:0;
+  border-radius:9px;
 }
 
 /* v8.34.37 compact platform editor on narrow sidebars */
