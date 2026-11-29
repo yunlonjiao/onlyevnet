@@ -1157,7 +1157,7 @@ html.embed-preview body.previewing .canvas:not(.mobile){height:100%}
 
 /* 编辑器统一字重与字体 */
 
-.inspector-note,.inspector .hint{font-weight:400!important}
+.inspector-note,.inspector .hint{font-weight:400}
 
 /* inspector 密度校正：右侧面板不贴边、块间距一致 */
 .inspector{padding:14px 14px 22px!important}
