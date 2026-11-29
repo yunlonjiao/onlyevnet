@@ -1045,7 +1045,7 @@ body.previewing .canvas-stage:before{display:none}
 .publish-checks[hidden]{display:none}
 
 /* gallery preview: the template alone, no editor chrome */
-html.embed-preview .studio-topbar{display:none!important}
+html.embed-preview .studio-topbar{display:none}
 html.embed-preview body.previewing .canvas-wrap{min-height:100vh;height:100vh}
 html.embed-preview body.previewing .canvas-stage{height:100vh}
 html.embed-preview body.previewing .canvas:not(.mobile){height:100%}
