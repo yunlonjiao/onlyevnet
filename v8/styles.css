@@ -1408,7 +1408,7 @@ html.embed-preview body.previewing .canvas:not(.mobile){height:100%}
 
 /* phone editor: dock owns page/property/preview, topbar keeps share/history/publish */
 @media(pointer:coarse) and (max-height:560px){
-  .studio-topbar #previewBtn{display:none!important}
+  .studio-topbar #previewBtn{display:none}
 }
 
 /* preview mode needs an exit control on phones */
