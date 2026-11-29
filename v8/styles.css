@@ -1729,7 +1729,6 @@ body.m-native-view .canvas-stage,body.m-native-view .canvas{height:100%;margin:0
 
 /* featured media cleanup */
 
-#mNativeApp .item-fields:empty{display:none!important}
 #mNativeApp .featured-slot-panel .item-media.item-media.item-media{display:block}
 #mNativeApp .featured-slot-panel .item-media>small{display:block;margin-top:8px;text-align:left;white-space:normal}
 
