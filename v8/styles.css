@@ -505,10 +505,7 @@ background:#f4f2f7;border:0;border-left:0}
 .linked-summary span{font-size:9px;padding:5px 7px;border-radius:999px;background:#f0edff;color:#6658aa}
 .product-editor{margin-top:10px;padding-top:10px;border-top:1px solid #ececf1}
 .product-editor-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:8px}.product-editor-head>b{font-size:9px;color:#7b7b85}
-.product-edit-card{position:relative;display:grid;grid-template-columns:54px 1fr auto;gap:8px;padding:8px;border:1px solid #e7e7ec;border-radius:11px;background:#fff;margin-bottom:7px}
-.product-edit-media{display:grid;gap:4px}.product-edit-media img,.product-edit-media>div{width:54px;height:54px;border-radius:8px;object-fit:cover;background:#f5f5f8;display:grid;place-items:center;color:#aaa}
-.product-edit-media button{padding:4px!important;font-size:8px!important}.product-edit-fields{display:grid;gap:4px}
-.product-edit-fields input{padding:6px 7px!important;margin:0!important;font-size:9px}.product-remove{align-self:start;padding:3px 6px!important}
+.product-remove{align-self:start;padding:3px 6px!important}
 
 .content-managers{display:grid;grid-template-columns:1fr 1fr;gap:6px;padding:0 2px}
 .content-managers button{display:flex;align-items:center;justify-content:space-between;gap:8px;min-width:0;border:1px solid #e4e4ea;background:#fff;border-radius:9px;padding:8px 9px;color:#555560;font-size:10px;font-weight:760;cursor:pointer}
@@ -727,10 +724,6 @@ body.previewing .canvas-stage:before{display:none}
 }
 
 /* Studio 8.33.51 — direct product editing */
-.product-edit-card.active{
-  border-color:#7b61ff;
-  box-shadow:0 0 0 2px rgba(123,97,255,.14);
-}
 
 /* Studio 8.33.52 — simplified direct product editor */
 .product-direct-head{display:grid;gap:3px;margin-bottom:12px}
