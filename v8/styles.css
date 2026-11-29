@@ -1524,7 +1524,6 @@ body.previewing-safe .top-actions{width:auto!important}
 
 .mn-title{min-width:0;flex:1}
 
-.mn-title span{display:block;margin-top:2px;font-size:11px;color:#8a8a94;font-weight:600}
 
 
 /* moved native components */
@@ -1568,7 +1567,6 @@ body.m-native-open .studio-topbar,body.m-native-open .sidebar,body.m-native-open
 
 /* tencent-like mobile list and form */
 
-#mNativeApp .mn-title span{display:none!important}
 #mNativeApp .mn-back{font-size:26px!important;color:#111}
 
 #mNativeApp .page-tree-row:last-of-type{border-bottom:0!important}
