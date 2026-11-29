@@ -1185,7 +1185,7 @@ html.embed-preview body.previewing .canvas:not(.mobile){height:100%}
 /* Inspector surface — one block, rebuilt from the previous cascade. */
 .inspector{background:#fff;
   backdrop-filter:none;
-  -webkit-backdrop-filter:none;border-left:1px solid var(--ui-line);padding:14px;padding:0 14px 14px;padding:0 14px 18px!important}
+  -webkit-backdrop-filter:none;border-left:1px solid var(--ui-line);padding:14px;padding:0 14px 14px;padding:0 14px 18px}
 .inspector-header{display:flex;
   align-items:center;
   justify-content:space-between;
