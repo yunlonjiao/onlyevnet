@@ -1536,7 +1536,7 @@ body.previewing-safe .top-actions{width:auto}
 body.m-native-open .studio-topbar,body.m-native-open .sidebar,body.m-native-open .canvas-wrap{visibility:hidden}
 
 /* native items screen */
-#mNativeApp .mn-screen[data-mn-screen="items"] .sidebar-content-list{display:block!important;padding:0!important;background:transparent!important}
+#mNativeApp .mn-screen[data-mn-screen="items"] .sidebar-content-list{display:block;padding:0;background:transparent}
 #mNativeApp .mn-screen[data-mn-screen="items"] .sidebar-content-row{display:flex;align-items:center;gap:12px;min-height:64px;margin:0 0 10px;padding:12px 14px;background:#fff;border:1px solid #e7e7ec;border-radius:14px}
 #mNativeApp .mn-screen[data-mn-screen="items"] .sidebar-content-row b{font-size:15px}
 #mNativeApp .mn-screen[data-mn-screen="items"] .sidebar-content-empty{font-size:14px;color:#8a8a94;padding:18px 0}
