@@ -525,7 +525,7 @@ background:#f4f2f7;border:0;border-left:0}
 .workspace-tabs button{border:0;background:transparent;border-radius:9px;min-height:42px;display:grid;place-items:center;align-content:center;gap:2px;color:#85858f;cursor:pointer}
 .workspace-tabs button span{font-size:12px}.workspace-tabs button b{font-size:9px}
 .workspace-tabs button:hover{background:#e8e8ed;color:#46464f}.workspace-tabs button.active{background:#fff;color:#25252b;box-shadow:0 1px 5px rgba(30,30,40,.10)}
-.workspace-panel[hidden]{display:none!important}.workspace-panel-head{display:flex;align-items:flex-end;justify-content:space-between;padding:3px 7px 9px}
+.workspace-panel[hidden]{display:none}.workspace-panel-head{display:flex;align-items:flex-end;justify-content:space-between;padding:3px 7px 9px}
 .workspace-panel-head b{font-size:10px}.workspace-panel-head small{font-size:8px;color:#9a9aa4}
 .page-nav{gap:3px}.page-nav button{min-height:38px}.page-nav button.active{box-shadow:inset 3px 0 0 #7c5cff}
 .content-managers{grid-template-columns:1fr 1fr;gap:5px;padding:0 2px 10px;border-bottom:1px solid #ececf1}
