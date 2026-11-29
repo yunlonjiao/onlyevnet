@@ -802,7 +802,7 @@ body.previewing .canvas-stage:before{display:none}
   padding:0;border-radius:7px;color:#8f8b96;background:transparent
 }
 .page-nav .custom-page-row-tools button:disabled{opacity:.22;cursor:not-allowed}
-.page-nav .custom-page-row-tools button:not(:disabled):hover{background:#f2f0f7!important;color:#5f55a8!important}
+.page-nav .custom-page-row-tools button:not(:disabled):hover{background:#f2f0f7;color:#5f55a8}
 .product-manager-row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:5px;align-items:center}
 .product-manager-tools{display:flex;gap:3px}
 .product-manager-tools button{
