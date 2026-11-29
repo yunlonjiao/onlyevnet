@@ -1432,7 +1432,7 @@ html.embed-preview body.previewing .canvas:not(.mobile){height:100%}
   .studio-topbar .mobile-edit-group{display:none}
   body.previewing .studio-topbar #previewBtn{display:inline-flex}
   body.previewing .studio-topbar #shareBtn{display:none!important}
-  body.previewing .studio-topbar .top-actions{justify-content:flex-end!important}
+  body.previewing .studio-topbar .top-actions{justify-content:flex-end}
 }
 
 /* phone: page drawer becomes a bottom sheet, dock sits above Safari toolbar */
