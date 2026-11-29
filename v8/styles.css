@@ -450,7 +450,7 @@ background:#f4f2f7;border:0;border-left:0}
 
 /* compact adaptive inspector inputs */
 .inspector textarea{min-height:36px;field-sizing:content;overflow:hidden;resize:none}
-.item-fields textarea:not(#mNativeApp .inspector-body label textarea){min-height:36px!important;height:auto;overflow:hidden;resize:none}
+.item-fields textarea:not(#mNativeApp .inspector-body label textarea){min-height:36px;height:auto;overflow:hidden;resize:none}
 .item-fields label{padding:9px 10px}
 .item-fields input,.item-fields textarea:not(#mNativeApp .inspector-body label textarea){padding:8px 9px}
 .item-media{margin-top:10px;padding:11px;border:1px solid #e7e7ec;border-radius:13px;background:#fff}
