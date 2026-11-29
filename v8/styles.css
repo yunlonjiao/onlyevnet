@@ -1156,7 +1156,7 @@ html.embed-preview body.previewing .canvas:not(.mobile){height:100%}
 
 /* 预览区统一高度：竖图（9:16）与横图（16:9）的预览框一样高，不出现内部滚动 */
 .crop-preview-shell{min-height:320px;align-items:center;justify-items:center;overflow:hidden}
-.crop-preview-shell canvas{width:auto!important;max-width:100%;max-height:320px!important;height:auto!important}
+.crop-preview-shell canvas{width:auto;max-width:100%;max-height:320px;height:auto}
 
 /* inspector 统一排版：标签、输入、说明、间距 */
 .inspector .item-fields{display:grid;gap:0!important;margin-top:6px!important}
