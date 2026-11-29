@@ -1420,10 +1420,11 @@ html.embed-preview body.previewing .canvas:not(.mobile){height:100%}
   .sidebar{
     left:0;right:0;top:auto;bottom:calc(var(--safari-inset,0px) + 60px);
     width:100%;height:min(66vh,560px);max-height:66vh;
-    border-radius:18px 18px 0 0!important;border:1px solid #e3e3e9;
+    border-radius:18px 18px 0 0;border:1px solid #e3e3e9;
     transform:translateY(105%);box-shadow:0 -18px 50px rgba(20,20,30,.24);
     overflow:auto;padding-bottom:calc(18px + env(safe-area-inset-bottom));
   }
+  #mNativeApp .sidebar.sidebar{border-radius:18px 18px 0 0}
   .sidebar::before{content:"";display:block;width:44px;height:4px;margin:8px auto 4px;border-radius:999px;background:#d6d2e2;flex:none}
   .sidebar-head{position:sticky;top:0;background:#fbfbfd;z-index:2;padding-top:2px}
   .inspector{bottom:calc(var(--safari-inset,0px))}
@@ -1572,7 +1573,7 @@ body.m-native-open .studio-topbar,body.m-native-open .sidebar,body.m-native-open
 #mNativeApp .page-nav,
 
 #mNativeApp .inspector-body input:not([type=checkbox]):not([type=radio]),#mNativeApp .inspector-body textarea:not(label textarea){font-size:15px!important;min-height:24px}
-body.m-native-open .canvas-wrap{visibility:visible;position:fixed;left:0;right:0;top:0;bottom:30dvh;height:auto;min-height:0;padding:0!important;margin:0;z-index:1;overflow:hidden;display:block;background:#fff}
+body.m-native-open .canvas-wrap{visibility:visible;position:fixed;left:0;right:0;top:0;bottom:30dvh;height:auto;min-height:0;padding:0;margin:0;z-index:1;overflow:hidden;display:block;background:#fff}
 body.m-native-open .canvas-stage{height:100%;width:100%;margin:0;padding:0}
 body.m-native-open .canvas{height:100%;width:100%;max-width:none;border:0;border-radius:0;box-shadow:none;margin:0}
 
