@@ -1621,7 +1621,7 @@ body.m-native-open{overflow:hidden!important}
 #mNativeApp .mn-actions button{min-height:30px;padding:0 10px;border-radius:15px;font-size:12px}
 #mNativeApp .mn-actions button.primary{background:#07c160;border-color:#07c160}
 
-#mNativeApp .page-tree-row button .nav-icon{font-size:24px!important;line-height:1!important}
+#mNativeApp .page-tree-row button .nav-icon{font-size:24px;line-height:1}
 
 #mNativeApp .inspector-body label:first-of-type{border-radius:14px 14px 0 0!important}
 #mNativeApp .inspector-body label:last-of-type{border-bottom:0!important;border-radius:0 0 14px 14px!important}
