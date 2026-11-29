@@ -1529,7 +1529,7 @@ body.previewing-safe .top-actions{width:auto!important}
 /* moved native components */
 
 #mNativeApp .page-content-block{display:block;padding:0;border:0;background:transparent}
-#mNativeApp .page-content-title{display:none!important}
+#mNativeApp .page-content-title{display:none}
 
 #mNativeApp .sidebar-content-row{min-height:56px;border-radius:12px;background:#fff;border:1px solid #e7e7ec;padding:12px 14px}
 
