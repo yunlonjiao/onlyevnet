@@ -1473,7 +1473,7 @@ html,body{touch-action:manipulation;-webkit-text-size-adjust:100%;text-size-adju
 body.previewing-safe .sidebar,body.previewing-safe .inspector,body.previewing-safe .canvas-toolbar{display:none}
 body.previewing-safe .studio-shell{display:block;min-height:calc(100vh - 64px)}
 body.previewing-safe .canvas-wrap{position:fixed;inset:64px 0 0 0;padding:0;margin:0;display:block;background:#fff;z-index:40;min-height:0}
-body.previewing-safe .canvas-stage{width:100%!important;max-width:none!important;height:100%!important}
+body.previewing-safe .canvas-stage{width:100%;max-width:none;height:100%}
 body.previewing-safe .canvas.mobile{height:100%;min-height:0;margin:0;border-radius:0;border:0;box-shadow:none}
 body.previewing-safe .canvas-stage:before{display:none}
 body.previewing-safe .studio-topbar{position:relative!important;z-index:100!important;justify-content:center!important}
