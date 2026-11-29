@@ -1476,7 +1476,7 @@ body.previewing-safe .canvas-wrap{position:fixed;inset:64px 0 0 0;padding:0;marg
 body.previewing-safe .canvas-stage{width:100%;max-width:none;height:100%}
 body.previewing-safe .canvas.mobile{height:100%;min-height:0;margin:0;border-radius:0;border:0;box-shadow:none}
 body.previewing-safe .canvas-stage:before{display:none}
-body.previewing-safe .studio-topbar{position:relative!important;z-index:100!important;justify-content:center!important}
+body.previewing-safe .studio-topbar{position:relative;z-index:100;justify-content:center}
 body.previewing-safe .brand-zone,body.previewing-safe .history-group,body.previewing-safe .action-separator,body.previewing-safe #publishBtn{display:none}
 body.previewing-safe .top-actions{width:auto}
 
