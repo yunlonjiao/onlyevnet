@@ -1668,7 +1668,6 @@ body.m-native-open{overflow:hidden!important}
 
 
 /* transparent all field backgrounds */
-#mNativeApp .inspector-body *:not(#mNativeApp .inspector-body label textarea){background-color:transparent!important;box-shadow:none!important}
 #mNativeApp .inspector-body label,#mNativeApp .inspector-body .item-media{background-color:#fff}
 
 #mNativeApp .inspector-body button{background-color:#fff}
