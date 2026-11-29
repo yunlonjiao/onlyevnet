@@ -1161,7 +1161,7 @@ html.embed-preview body.previewing .canvas:not(.mobile){height:100%}
 .chip{display:inline-flex;align-items:center;gap:6px;padding:6px 10px;border-radius:999px;background:#f1eefe;color:#4a3aa8;font-size:12px;font-weight:700}
 .chip button{border:0;background:none;color:#6c5ce7;font-size:14px;line-height:1;cursor:pointer;padding:0}
 .chip-input{width:100%;min-height:38px;padding:8px 12px;border-radius:10px;border:1px dashed #c9c4e8;background:#fff;font-size:13px}
-.inspector textarea.chip-source{display:none!important}
+.inspector textarea.chip-source.chip-source{display:none}
 
 /* Inspector surface — one block, rebuilt from the previous cascade. */
 .inspector{background:#fff;
