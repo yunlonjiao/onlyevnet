@@ -1852,7 +1852,7 @@ body.m-native-view .canvas-stage,body.m-native-view .canvas{height:100%!importan
 
 /* product name fill */
 #mNativeApp .product-manager-name-row{display:flex;align-items:center;width:100%;flex:1 1 auto;padding:0 14px;min-height:56px}
-#mNativeApp .product-manager-name-row .sidebar-content-copy{flex:1 1 auto!important;width:auto!important;max-width:none!important;min-width:0!important;display:block!important}
+#mNativeApp .product-manager-name-row .sidebar-content-copy{flex:1 1 auto;width:auto;max-width:none;min-width:0;display:block}
 #mNativeApp .product-manager-name-row b{display:block;width:100%;max-width:none;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 
 /* consolidated duplicate selectors */
