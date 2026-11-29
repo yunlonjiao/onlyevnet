@@ -1836,7 +1836,6 @@ body.m-native-view .canvas-stage,body.m-native-view .canvas{height:100%;margin:0
 
 #mNativeApp .inspector-body [data-cover-kv]{width:44px;height:44px;min-width:44px;border:1px solid #e3e3e9;border-radius:10px;background:#fff;color:transparent;font-size:0;padding:0;display:grid;place-items:center;text-indent:-9999px;overflow:hidden}
 #mNativeApp .inspector-body [data-cover-kv]:after{content:'＋';font-size:22px!important;color:#576b95!important;text-indent:0!important}
-#mNativeApp .guide-media-hint{display:block!important;margin-top:6px!important;font-size:12px!important;color:#9a9aa4!important;text-align:left!important}
 #mNativeApp .product-manager-entry b,#mNativeApp .product-editor b,#mNativeApp .product-direct-head b{white-space:nowrap!important;overflow:hidden!important;text-overflow:ellipsis!important}
 
 /* fixed split 68 / 32 */
