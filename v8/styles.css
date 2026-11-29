@@ -1478,7 +1478,7 @@ body.previewing-safe .canvas.mobile{height:100%;min-height:0;margin:0;border-rad
 body.previewing-safe .canvas-stage:before{display:none}
 body.previewing-safe .studio-topbar{position:relative!important;z-index:100!important;justify-content:center!important}
 body.previewing-safe .brand-zone,body.previewing-safe .history-group,body.previewing-safe .action-separator,body.previewing-safe #publishBtn{display:none}
-body.previewing-safe .top-actions{width:auto!important}
+body.previewing-safe .top-actions{width:auto}
 
 /* mobile publish sheet */
 @media(max-width:820px){
