@@ -1344,7 +1344,7 @@ html.embed-preview body.previewing .canvas:not(.mobile){height:100%}
 .publish-dialog:not([open]){display:none!important}
 @media(max-width:820px){
   .canvas.mobile{width:min(390px,calc(100vw - 18px))!important}
-  .canvas-wrap{padding-left:8px!important;padding-right:8px!important}
+  .canvas-wrap{padding-left:8px;padding-right:8px}
   .back-admin-btn{width:40px;height:40px}
   .publish-head>button{width:40px;height:40px}
   .publish-body button,.publish-foot button{min-height:40px}
