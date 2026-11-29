@@ -1671,7 +1671,7 @@ body.m-native-open{overflow:hidden!important}
 #mNativeApp .inspector-body *:not(#mNativeApp .inspector-body label textarea){background-color:transparent!important;box-shadow:none!important}
 #mNativeApp .inspector-body label,#mNativeApp .inspector-body .item-media{background-color:#fff!important}
 
-#mNativeApp .inspector-body button{background-color:#fff!important}
+#mNativeApp .inspector-body button{background-color:#fff}
 
 /* keep add button above the item rows */
 
