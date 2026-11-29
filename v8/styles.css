@@ -1426,8 +1426,8 @@ html.embed-preview body.previewing .canvas:not(.mobile){height:100%}
   }
   .sidebar::before{content:"";display:block;width:44px;height:4px;margin:8px auto 4px;border-radius:999px;background:#d6d2e2;flex:none}
   .sidebar-head{position:sticky;top:0;background:#fbfbfd;z-index:2;padding-top:2px}
-  .inspector{bottom:calc(var(--safari-inset,0px))!important}
-  .canvas-wrap{padding-bottom:calc(84px + var(--safari-inset,0px))!important}
+  .inspector{bottom:calc(var(--safari-inset,0px))}
+  .canvas-wrap{padding-bottom:calc(84px + var(--safari-inset,0px))}
   
 }
 
