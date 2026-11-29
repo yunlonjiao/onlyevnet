@@ -1284,7 +1284,7 @@ html.embed-preview body.previewing .canvas:not(.mobile){height:100%}
     overflow-x:auto;overflow-y:hidden;scrollbar-width:none;-webkit-overflow-scrolling:touch;
   }
   .studio-topbar .top-actions::-webkit-scrollbar{display:none}
-  .studio-topbar #shareBtn{display:inline-flex!important}
+  .studio-topbar #shareBtn{display:inline-flex}
   .studio-topbar .icon-button,.studio-topbar .mobile-edit-group button{width:40px;height:40px;min-width:40px}
   .studio-topbar #previewBtn{height:40px;padding:0 10px}
   .studio-topbar #publishBtn{height:40px;min-height:40px;padding:0 12px;font-size:13px;flex:none;position:sticky;right:0;z-index:3}
