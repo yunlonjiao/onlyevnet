@@ -1604,7 +1604,7 @@ body.m-native-open .studio-topbar,body.m-native-open .sidebar,body.m-native-open
 #mNativeApp .mn-screen[data-mn-screen="items"] .sidebar-content-row{display:flex;align-items:center;gap:12px;min-height:64px!important;margin:0 0 10px;padding:12px 14px;background:#fff;border:1px solid #e7e7ec;border-radius:14px!important}
 #mNativeApp .mn-screen[data-mn-screen="items"] .sidebar-content-row b{font-size:15px!important}
 #mNativeApp .mn-screen[data-mn-screen="items"] .sidebar-content-empty{font-size:14px!important;color:#8a8a94!important;padding:18px 0!important}
-#mNativeApp .mn-screen[data-mn-screen="items"] [data-sidebar-content-add]{width:100%!important;min-height:52px!important;border:1px dashed #cfcfd8!important;border-radius:14px!important;background:#fff!important;font:800 14px inherit!important}
+#mNativeApp .mn-screen[data-mn-screen="items"] [data-sidebar-content-add]{width:100%;min-height:52px;border:1px dashed #cfcfd8;border-radius:14px;background:#fff;font:800 14px inherit}
 
 /* mobile crop single pane */
 @media(max-width:820px){
