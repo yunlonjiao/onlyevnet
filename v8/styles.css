@@ -1625,7 +1625,7 @@ body.m-native-open{overflow:hidden!important}
 
 /* prevent main scroll shifting the whole track */
 #mNativeApp .mn-main{overflow:clip!important;overflow-clip-margin:0!important}
-#mNativeApp .mn-track{transform-origin:left top!important}
+#mNativeApp .mn-track{transform-origin:left top}
 
 /* content four columns, vertical scroll */
 
