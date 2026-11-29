@@ -1728,7 +1728,7 @@ body.m-native-view .canvas-stage,body.m-native-view .canvas{height:100%;margin:0
 /* image controls one row */
 #mNativeApp .item-media-row{display:flex;align-items:center;gap:12px;width:100%;flex-wrap:nowrap}
 #mNativeApp .item-media-row>div{display:flex;flex-direction:row;align-items:center;gap:8px;flex-wrap:wrap;min-width:0}
-#mNativeApp .inspector-body [data-media-path],#mNativeApp .inspector-body [data-custom-item-image],#mNativeApp #replaceImage{width:44px;height:44px;min-width:44px;border:1px solid #e3e3e9!important;border-radius:10px;background:#fff;color:transparent;font-size:0;line-height:0;padding:0;display:grid;place-items:center;position:relative;text-indent:-9999px;overflow:hidden}
+#mNativeApp .inspector-body [data-media-path],#mNativeApp .inspector-body [data-custom-item-image],#mNativeApp #replaceImage{width:44px;height:44px;min-width:44px;border:1px solid #e3e3e9;border-radius:10px;background:#fff;color:transparent;font-size:0;line-height:0;padding:0;display:grid;place-items:center;position:relative;text-indent:-9999px;overflow:hidden}
 #mNativeApp .inspector-body [data-media-path]:after,#mNativeApp .inspector-body [data-custom-item-image]:after,#mNativeApp #replaceImage:after{content:'＋';font-size:22px;line-height:1;color:#576b95;font-weight:500;text-indent:0;display:block}
 
 /* align header tools with reference panel content */
