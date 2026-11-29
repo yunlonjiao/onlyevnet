@@ -1430,7 +1430,7 @@ html.embed-preview body.previewing .canvas:not(.mobile){height:100%}
 /* phone/short-coarse topbar and preview adjustments */
 @media(max-width:820px),(pointer:coarse) and (max-height:560px){
   .studio-topbar .mobile-edit-group{display:none}
-  body.previewing .studio-topbar #previewBtn{display:inline-flex!important}
+  body.previewing .studio-topbar #previewBtn{display:inline-flex}
   body.previewing .studio-topbar #shareBtn{display:none!important}
   body.previewing .studio-topbar .top-actions{justify-content:flex-end!important}
 }
