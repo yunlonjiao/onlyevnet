@@ -1168,7 +1168,7 @@ html.embed-preview body.previewing .canvas:not(.mobile){height:100%}
 .inspector .item-media,.inspector .reference-panel{margin:0 0 20px;padding:12px;background:#fff;border-radius:12px}
 .inspector-badge,.inspector-status{font-size:9px;line-height:1;flex:0 0 auto}
 .inspector .check-row input[type=checkbox]{width:16px;height:16px;min-height:0;padding:0;margin:0;border-radius:4px;accent-color:#6c5ce7;flex:0 0 16px}
-.inspector .check-row span{font-size:12px!important;line-height:1.4!important;color:#3f3f46!important}
+.inspector .check-row span{font-size:12px;line-height:1.4;color:#3f3f46}
 
 
 .inspector .item-fields,.inspector .reference-panel,.inspector .item-media,.inspector .row{margin:0 0 20px}
