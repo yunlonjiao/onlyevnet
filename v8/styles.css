@@ -1544,7 +1544,7 @@ body.previewing-safe .top-actions{width:auto!important}
  .publish-body>section,.publish-body>details,.publish-body>.publish-status{margin:0 0 14px!important}
  .publish-foot{flex:0 0 auto;position:sticky;bottom:0;padding:10px 16px calc(10px + env(safe-area-inset-bottom))!important;background:#fff;border-top:1px solid #e7e7ec;display:flex;gap:10px;z-index:3}
  .publish-foot button{flex:1!important;min-height:46px!important;font-size:14px!important}
- #publishClose{width:32px!important;height:32px!important;font-size:20px!important;border:0!important;background:transparent!important}
+ #publishClose{width:32px;height:32px;font-size:20px;border:0;background:transparent}
 }
 
 /* mobile phase 4: crop sheet, keyboard-safe field bar, publish steps */
