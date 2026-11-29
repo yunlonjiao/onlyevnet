@@ -1518,7 +1518,7 @@ body.previewing-safe .top-actions{width:auto}
 /* ===== mobile-native shell merged ===== */
 /* Dedicated mobile editor shell */
 
-#mNativeApp[hidden]{display:none!important}
+#mNativeApp[hidden]{display:none}
 
 .mn-title{min-width:0;flex:1}
 
