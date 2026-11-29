@@ -1509,14 +1509,12 @@ body.previewing-safe .top-actions{width:auto!important}
 }
 
 /* white crop stage */
-#cropStage,#cropStage cropper-canvas,cropper-canvas{background:#fff!important}
 #cropStage .cropper-shade,cropper-shade{background:rgba(16,16,20,.34)!important}
 
 /* hide crop shade so the white stage shows */
 #cropStage cropper-shade,cropper-shade{display:none!important;background:transparent!important}
 
 /* checkerboard crop restore */
-#cropStage,#cropStage cropper-canvas,cropper-canvas{background:transparent!important}
 
 /* checkerboard stage paint */
 #cropStage,#cropStage cropper-canvas,cropper-canvas{background-color:#fff!important;background-image:repeating-conic-gradient(#e6e6ec 0 25%,#fff 0 50%)!important;background-size:24px 24px!important;background-position:0 0!important}
