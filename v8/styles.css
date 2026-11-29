@@ -1561,7 +1561,7 @@ body.m-native-open .studio-topbar,body.m-native-open .sidebar,body.m-native-open
 /* all fields on native field screen */
 
 /* hide mobile canvas toolbar */
-@media(max-width:820px){.canvas-toolbar{display:none!important}}
+@media(max-width:820px){.canvas-toolbar{display:none}}
 
 /* tencent-like mobile list and form */
 
