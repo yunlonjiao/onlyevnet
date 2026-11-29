@@ -1656,7 +1656,7 @@ body.m-native-open{overflow:hidden}
 #mNativeApp .sidebar-content-rows{display:flex;flex-direction:column;gap:8px;margin:0;padding:0}
 
 /* force white field surfaces */
-#mNativeApp .inspector-body,#mNativeApp .inspector-body *:not(#mNativeApp .inspector-body label textarea){background:transparent!important;background-image:none!important;box-shadow:none}
+#mNativeApp .inspector-body,#mNativeApp .inspector-body *:not(#mNativeApp .inspector-body label textarea){background:transparent!important;background-image:none;box-shadow:none}
 #mNativeApp .inspector-body label,#mNativeApp .inspector-body .item-media,#mNativeApp .inspector-body input:not([type=checkbox]):not([type=radio]),#mNativeApp .inspector-body textarea:not(label textarea),#mNativeApp .inspector-body select,#mNativeApp .inspector-body button{background:#fff}
 
 /* textarea inside label white */
