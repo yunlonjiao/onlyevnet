@@ -1254,7 +1254,7 @@ html.embed-preview body.previewing .canvas:not(.mobile){height:100%}
   .studio-topbar .icon-button{width:34px;height:34px;min-width:34px;padding:0}
   .studio-topbar #publishBtn{padding:0 10px;font-size:13px;height:34px;min-height:34px}
   .studio-topbar .mobile-edit-group button{padding:0 6px}
-  .canvas-wrap{padding:8px!important}
+  .canvas-wrap{padding:8px}
 }
 
 /* landscape/tablet layout: base 3-column rule loads after the 1180 media query, so re-assert it here */
