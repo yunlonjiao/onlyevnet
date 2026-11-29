@@ -1372,7 +1372,7 @@ html.embed-preview body.previewing .canvas:not(.mobile){height:100%}
 
 /* dock labels readable */
 
-@media(max-width:820px){body.previewing .canvas-wrap{padding:0!important}}
+@media(max-width:820px){body.previewing .canvas-wrap{padding:0}}
 
 /* phone canvas width and inspector button touch target for narrow or short-coarse devices */
 @media(max-width:820px),(pointer:coarse) and (max-height:560px){.canvas.mobile{width:min(390px,calc(100vw - 18px))}.inspector button{min-height:44px;min-width:44px}}
