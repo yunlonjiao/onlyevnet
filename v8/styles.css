@@ -1505,7 +1505,7 @@ body.previewing-safe .top-actions{width:auto}
 /* white crop stage */
 
 /* hide crop shade so the white stage shows */
-#cropStage cropper-shade,cropper-shade{display:none!important;background:transparent!important}
+#cropStage cropper-shade,cropper-shade{display:none;background:transparent}
 
 /* checkerboard crop restore */
 
