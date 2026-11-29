@@ -1474,7 +1474,7 @@ html,body{touch-action:manipulation;-webkit-text-size-adjust:100%;text-size-adju
 /* inspector header spacing: status never hugs the title */
 .inspector-header{gap:12px!important}
 .inspector-header>div{flex:1 1 auto!important;min-width:0!important}
-.inspector-header .inspector-status{margin-left:auto!important;flex:0 0 auto!important}
+.inspector-header .inspector-status{margin-left:auto;flex:0 0 auto}
 
 /* compact mobile sheet close */
 
