@@ -1655,7 +1655,7 @@ body.m-native-open{overflow:hidden}
 /* content grid three rows */
 
 /* remove gray frames inside fields */
-#mNativeApp .inspector-body div,#mNativeApp .inspector-body section,#mNativeApp .inspector-body article{background-color:transparent!important;border-color:transparent!important;box-shadow:none!important}
+#mNativeApp .inspector-body div,#mNativeApp .inspector-body section,#mNativeApp .inspector-body article{background-color:transparent;border-color:transparent;box-shadow:none}
 
 /* fill fields height and keep every field visible */
 #mNativeApp .mn-screen .inspector{height:100%;max-height:none}
