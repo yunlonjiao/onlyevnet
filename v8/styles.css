@@ -1329,9 +1329,6 @@ html.embed-preview body.previewing .canvas:not(.mobile){height:100%}
 /* single device: editor matches viewport, no manual desktop/mobile canvas switch */
 
 /* mobile sheet close + keyboard inset */
-@media(max-width:820px){
-  .inspector{bottom:var(--kb-inset,0)!important}
-}
 
 /* desktop topbar alignment: actions and publish stay together on the right */
 @media(min-width:821px){
