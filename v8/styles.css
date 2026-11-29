@@ -1812,7 +1812,7 @@ body.m-native-view .canvas-stage,body.m-native-view .canvas{height:100%;margin:0
 #mNativeApp .mn-title{text-align:left;margin-left:4px}
 #mNativeApp .mn-title b{font-size:16px;font-weight:700;letter-spacing:-.01em}
 #mNativeApp .page-content-nav button:last-child{border-bottom:0}
-#mNativeApp .page-content-nav button:after{content:'›';margin-left:auto;color:#c8c8ce;font-size:22px;font-weight:400;line-height:1;display:none!important}
+#mNativeApp .page-content-nav button:after{content:'›';margin-left:auto;color:#c8c8ce;font-size:22px;font-weight:400;line-height:1;display:none}
 #mNativeApp .inspector-body label>span:first-child{display:block;font-size:12px;color:#9a9aa4;font-weight:500;margin-bottom:2px;margin:0;flex:none;width:auto;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 #mNativeApp .inspector-body .item-media.item-media{background:#fff;border:0;border-radius:14px;padding:10px 14px;margin:0 0 8px;display:flex;align-items:center;gap:12px;min-height:64px}
 body.m-native-open.m-native-fields .canvas-wrap{bottom:30dvh;display:none}
