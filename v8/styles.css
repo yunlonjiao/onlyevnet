@@ -1842,7 +1842,7 @@ body.m-native-open.m-native-fields .canvas-wrap{bottom:30dvh!important;display:n
 #mNativeApp .inspector-body label input:not([type=checkbox]):not([type=radio]),#mNativeApp .inspector-body label select{flex:none;width:100%;min-width:0;height:30px;min-height:30px!important;padding:0;border:0;background:transparent;text-align:left;font-size:15px;box-sizing:border-box}
 #mNativeApp .inspector-body label:has(textarea){height:auto;max-height:none;flex-wrap:nowrap;padding-top:8px;padding-bottom:8px;flex-direction:column;display:flex;align-items:stretch}
 #mNativeApp .inspector-body label textarea{grid-column:1/-1;text-align:left;flex:1 1 100%;width:100%;min-height:0;margin:4px 0 0;border:0;background:#fafafa;border-radius:8px;padding:0;font-size:15px;box-sizing:border-box;max-width:100%;display:block;float:none;resize:none;min-block-size:0;height:auto;line-height:1.35}
-body.m-native-open .canvas-wrap,body.m-native-open.m-native-fields .canvas-wrap{bottom:32dvh!important;height:auto!important}
+body.m-native-open .canvas-wrap,body.m-native-open.m-native-fields .canvas-wrap{bottom:32dvh;height:auto}
 #mNativeApp.is-fields{height:100dvh!important;border-radius:0!important}
 #mNativeApp .sidebar-content-add{order:-1;margin:0 0 8px;width:100%;min-height:44px;border-radius:12px;background:#fff;display:flex;align-items:center;justify-content:center;height:44px;padding:0;border:1px dashed #d7d7de;color:#576b95;font-size:13px;position:static;float:none}
 #mNativeApp .product-manager-entry .sidebar-content-copy b{white-space:nowrap;word-break:keep-all;overflow-wrap:normal;font-size:15px;line-height:1.2;overflow:visible!important;text-overflow:clip!important;max-width:none}
