@@ -1839,7 +1839,7 @@ body.m-native-view .canvas-stage,body.m-native-view .canvas{height:100%;margin:0
 #mNativeApp .page-content-nav button:last-child{border-bottom:0!important}
 #mNativeApp .page-content-nav button:after{content:'›';margin-left:auto;color:#c8c8ce;font-size:22px;font-weight:400;line-height:1;display:none!important}
 #mNativeApp .inspector-body label>span:first-child{display:block;font-size:12px!important;color:#9a9aa4!important;font-weight:500!important;margin-bottom:2px;margin:0;flex:none;width:auto;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-#mNativeApp .inspector-body .item-media{background:#fff;border:0!important;border-radius:14px!important;padding:10px 14px!important;margin:0 0 8px!important;display:flex;align-items:center;gap:12px;min-height:64px}
+#mNativeApp .inspector-body .item-media{background:#fff;border:0!important;border-radius:14px;padding:10px 14px!important;margin:0 0 8px!important;display:flex;align-items:center;gap:12px;min-height:64px}
 body.m-native-open.m-native-fields .canvas-wrap{bottom:30dvh!important;display:none!important}
 #mNativeApp .inspector-body textarea:not(label textarea){grid-column:1/-1;text-align:left;border:0;background:#fafafa;border-radius:0;font-size:15px;margin:6px 0;background-color:#fff;padding:0!important;min-height:40px!important;height:auto;overflow:hidden;resize:none;field-sizing:content}
 #mNativeApp .page-inline-switch input:checked+i{background:#07c160!important}
