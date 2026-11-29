@@ -1572,7 +1572,7 @@ body.m-native-open .studio-topbar,body.m-native-open .sidebar,body.m-native-open
 
 
 /* content icon grid */
-#mNativeApp .mn-screen[data-mn-screen="contents"]{padding:12px 12px calc(84px + env(safe-area-inset-bottom))!important}
+#mNativeApp .mn-screen[data-mn-screen="contents"][data-mn-screen="contents"]{padding:12px 12px calc(84px + env(safe-area-inset-bottom))}
 
 #mNativeApp .page-content-nav button.active:before{color:#07a854}
 
