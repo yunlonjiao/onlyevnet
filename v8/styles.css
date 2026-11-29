@@ -1745,7 +1745,7 @@ body.m-native-open{overflow:hidden!important}
 
 /* items list clean layout */
 
-#mNativeApp .sidebar-content-rows{display:flex!important;flex-direction:column!important;gap:8px!important;margin:0!important;padding:0!important}
+#mNativeApp .sidebar-content-rows{display:flex;flex-direction:column;gap:8px;margin:0;padding:0}
 
 /* force white field surfaces */
 #mNativeApp .inspector-body,#mNativeApp .inspector-body *:not(#mNativeApp .inspector-body label textarea){background:transparent!important;background-image:none!important;box-shadow:none!important}
