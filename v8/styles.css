@@ -1621,7 +1621,7 @@ body.m-native-open{overflow:hidden!important}
 /* page switch size fix */
 
 #mNativeApp .create-custom-page span:first-child{font-size:24px;line-height:1}
-#mNativeApp .create-custom-page span:last-child{font-size:11px!important}
+#mNativeApp .create-custom-page span:last-child{font-size:11px}
 
 /* prevent main scroll shifting the whole track */
 #mNativeApp .mn-main{overflow:clip!important;overflow-clip-margin:0!important}
