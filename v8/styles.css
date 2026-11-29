@@ -1594,7 +1594,7 @@ body.m-native-open .studio-topbar,body.m-native-open .sidebar,body.m-native-open
 .mn-tabs button{flex:1;min-height:32px;border:0;border-radius:8px;background:#f4f4f6;color:#6b6b75;font:600 12px/1 inherit}
 .mn-tabs button.active{background:#17171c;color:#fff}
 
-.mn-track{display:flex!important;height:100%;width:100%;transition:transform .24s ease;will-change:transform}
+.mn-track{display:flex;height:100%;width:100%;transition:transform .24s ease;will-change:transform}
 
 #mNativeApp .page-nav,
 
