@@ -1749,7 +1749,7 @@ body.m-native-view .canvas-stage,body.m-native-view .canvas{height:100%;margin:0
 
 /* uniform vertical rhythm */
 
-#mNativeApp .inspector-body>.item-inspector-head,#mNativeApp .inspector-body>.item-fields,#mNativeApp .inspector-body>.reference-panel,#mNativeApp .inspector-body>.item-actions{margin:0!important;width:100%!important}
+#mNativeApp .inspector-body>.item-inspector-head,#mNativeApp .inspector-body>.item-fields,#mNativeApp .inspector-body>.reference-panel,#mNativeApp .inspector-body>.item-actions{margin:0;width:100%}
 #mNativeApp .inspector-body .item-fields label:last-child{margin-bottom:0}
 #mNativeApp .inspector-body .reference-panel{padding:12px 0}
 #mNativeApp .inspector-body .reference-panel>b{margin:0 0 8px!important}
