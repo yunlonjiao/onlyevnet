@@ -1639,8 +1639,8 @@ body.m-native-open{overflow:hidden!important}
 
 /* design v14 implementation */
 
-#mNativeApp .mn-actions button{min-height:30px!important;padding:0 10px!important;border-radius:15px!important;font-size:12px!important}
-#mNativeApp .mn-actions button.primary{background:#07c160!important;border-color:#07c160!important}
+#mNativeApp .mn-actions button{min-height:30px;padding:0 10px;border-radius:15px;font-size:12px}
+#mNativeApp .mn-actions button.primary{background:#07c160;border-color:#07c160}
 
 #mNativeApp .page-tree-row button .nav-icon{font-size:24px!important;line-height:1!important}
 
