@@ -764,7 +764,7 @@ body.previewing .canvas-stage:before{display:none}
 .guest-social-editor{background:#fff}
 .guest-social-editor-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px}
 .guest-social-editor-head>b{font-size:9px;color:#7b7b85}
-.guest-social-editor-head button{padding:6px 8px!important;font-size:9px!important}
+.guest-social-editor-head button{padding:6px 8px;font-size:9px}
 .guest-social-editor-list{display:grid;gap:7px}
 .guest-social-editor-row{display:grid;grid-template-columns:76px minmax(0,1fr) 28px;gap:7px;align-items:center}
 .guest-platform-detected{font-size:9px;font-weight:850;color:#666670;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
