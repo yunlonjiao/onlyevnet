@@ -1160,7 +1160,7 @@ html.embed-preview body.previewing .canvas:not(.mobile){height:100%}
 .inspector-note,.inspector .hint{font-weight:400}
 
 /* inspector 密度校正：右侧面板不贴边、块间距一致 */
-.inspector{padding:14px 14px 22px!important}
+.inspector{padding:14px 14px 22px}
 .inspector .reference-panel,.inspector .item-media{margin:0 0 14px;padding:12px}
 .inspector .reference-list{gap:8px}
 .inspector .item-media-row{gap:10px}
