@@ -1182,7 +1182,7 @@ html.embed-preview body.previewing .canvas:not(.mobile){height:100%}
 .inspector .item-fields:last-child,.inspector .reference-panel:last-child,.inspector .item-media:last-child{margin-bottom:6px!important}
 
 
-.chip-editor{display:grid!important;gap:8px!important}
+.chip-editor{display:grid;gap:8px}
 .chip-list{display:flex;flex-wrap:wrap;gap:6px}
 .chip{display:inline-flex;align-items:center;gap:6px;padding:6px 10px;border-radius:999px;background:#f1eefe;color:#4a3aa8;font-size:12px;font-weight:700}
 .chip button{border:0;background:none;color:#6c5ce7;font-size:14px;line-height:1;cursor:pointer;padding:0}
