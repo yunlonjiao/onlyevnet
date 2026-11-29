@@ -766,9 +766,9 @@ body.previewing .canvas-stage:before{display:none}
 .guest-social-editor{padding:11px 12px}
 .guest-social-editor-head{margin-bottom:9px}
 .guest-social-editor-head button{
-  min-height:30px!important;
-  padding:5px 9px!important;
-  border-radius:10px!important;
+  min-height:30px;
+  padding:5px 9px;
+  border-radius:10px;
 }
 .guest-social-editor-row{
   grid-template-columns:70px minmax(0,1fr) 28px;
