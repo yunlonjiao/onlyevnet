@@ -891,8 +891,8 @@ body.previewing .canvas-stage:before{display:none}
 /* v8.34.53 animation page */
 .entry-animation-row .nav-icon{color:#7c5cff}
 .entry-animation-inspector{display:grid;gap:12px}
-.toggle-field{grid-template-columns:1fr auto!important;align-items:center}
-.toggle-field input[type=checkbox]{width:36px!important;height:20px!important;accent-color:#7c5cff;margin:0!important}
+.toggle-field
+.toggle-field input[type=checkbox]
 #previewEntryAnimation{background:#18181d;color:#fff;border-color:#18181d}
 
 
@@ -900,6 +900,12 @@ body.previewing .canvas-stage:before{display:none}
 .entry-animation-inspector{gap:10px}
 .entry-animation-inspector .item-fields{gap:7px;margin-top:0}
 .entry-animation-inspector .item-fields>label,
+.entry-animation-inspector .item-fields>label>span{
+  font-size:9px;
+  line-height:1.2;
+  font-weight:800;
+  color:#7b7b85;
+}
 .entry-animation-inspector .entry-field-row{
   min-height:38px;
   margin:0;
@@ -913,54 +919,18 @@ body.previewing .canvas-stage:before{display:none}
   gap:5px;
 }
 .entry-animation-inspector .item-fields>label>span,
-.entry-animation-inspector .entry-field-row .toggle-field>span{
-  font-size:9px;
-  line-height:1.2;
-  font-weight:800;
-  color:#7b7b85;
-}
+.entry-animation-inspector .entry-field-row .toggle-field>span
 .entry-animation-inspector .entry-field-row{
   display:grid;
   grid-template-columns:108px minmax(0,1fr);
   align-items:center;
   gap:8px;
 }
-.entry-animation-inspector .entry-field-row .toggle-field{
-  display:flex!important;
-  align-items:center;
-  justify-content:space-between;
-  gap:7px;
-  min-width:0;
-  padding:0!important;
-  border:0!important;
-  background:transparent!important;
-}
-.entry-animation-inspector .toggle-field input[type=checkbox]{
-  appearance:none;
-  width:26px!important;
-  height:16px!important;
-  min-width:26px;
-  margin:0!important;
-  border:0;
-  border-radius:999px;
-  background:#d9d9df;
-  position:relative;
-  cursor:pointer;
-}
-.entry-animation-inspector .toggle-field input[type=checkbox]:after{
-  content:"";
-  position:absolute;
-  width:12px;
-  height:12px;
-  left:2px;
-  top:2px;
-  border-radius:50%;
-  background:#fff;
-  box-shadow:0 1px 3px #0003;
-  transition:.16s;
-}
-.entry-animation-inspector .toggle-field input[type=checkbox]:checked{background:#7c5cff}
-.entry-animation-inspector .toggle-field input[type=checkbox]:checked:after{transform:translateX(10px)}
+.entry-animation-inspector .entry-field-row .toggle-field
+.entry-animation-inspector .toggle-field input[type=checkbox]
+.entry-animation-inspector .toggle-field input[type=checkbox]:after
+.entry-animation-inspector .toggle-field input[type=checkbox]:checked
+.entry-animation-inspector .toggle-field input[type=checkbox]:checked:after
 .entry-animation-inspector input:not([type=checkbox]),
 .entry-animation-inspector select{
   width:100%;
