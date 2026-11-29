@@ -1529,7 +1529,7 @@ body.previewing-safe .sidebar,body.previewing-safe .inspector,body.previewing-sa
 body.previewing-safe .studio-shell{display:block!important;min-height:calc(100vh - 64px)!important}
 body.previewing-safe .canvas-wrap{position:fixed;inset:64px 0 0 0;padding:0;margin:0;display:block;background:#fff;z-index:40;min-height:0}
 body.previewing-safe .canvas-stage{width:100%!important;max-width:none!important;height:100%!important}
-body.previewing-safe .canvas.mobile{height:100%!important;min-height:0!important;margin:0!important;border-radius:0!important;border:0!important;box-shadow:none!important}
+body.previewing-safe .canvas.mobile{height:100%;min-height:0;margin:0;border-radius:0;border:0;box-shadow:none}
 body.previewing-safe .canvas-stage:before{display:none!important}
 body.previewing-safe .studio-topbar{position:relative!important;z-index:100!important;justify-content:center!important}
 body.previewing-safe .brand-zone,body.previewing-safe .history-group,body.previewing-safe .action-separator,body.previewing-safe #publishBtn{display:none!important}
