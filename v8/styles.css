@@ -1600,7 +1600,7 @@ body.m-native-open{overflow:hidden}
 #mNativeApp .create-custom-page span:last-child{font-size:11px}
 
 /* prevent main scroll shifting the whole track */
-#mNativeApp .mn-main{overflow:clip!important;overflow-clip-margin:0!important}
+#mNativeApp .mn-main{overflow:clip;overflow-clip-margin:0}
 #mNativeApp .mn-track{transform-origin:left top}
 
 /* content four columns, vertical scroll */
