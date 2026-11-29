@@ -9,7 +9,7 @@ import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
-const BASELINE_IMPORTANT = 342;
+const BASELINE_IMPORTANT = 339;
 const BASELINE_GENERIC_INSPECTOR = 24;
 
 const walk = (dir, out = []) => {
