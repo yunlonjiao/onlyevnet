@@ -1751,7 +1751,7 @@ body.m-native-view .canvas-stage,body.m-native-view .canvas{height:100%;margin:0
 #mNativeApp .featured-slot-panel .item-media>small{display:block;margin-top:8px;text-align:left;white-space:normal}
 
 /* remove old desktop topbar on phones */
-@media(max-width:820px){.studio-topbar{display:none!important}body.previewing-safe .studio-topbar{display:none!important}}
+@media(max-width:820px){.studio-topbar{display:none}body.previewing-safe .studio-topbar{display:none}}
 
 /* batch visual 554 */
 #mNativeApp .inspector-body label.check-row{display:flex;flex-direction:row;align-items:center;justify-content:flex-start;gap:10px;height:auto;min-height:44px;max-height:none;padding:6px 12px;border-radius:0;background:#fff}
