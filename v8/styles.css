@@ -822,7 +822,7 @@ body.previewing .canvas-stage:before{display:none}
 .product-manager-row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:5px;align-items:center}
 .product-manager-tools{display:flex;gap:3px}
 .product-manager-tools button{
-  width:28px;height:28px;padding:0!important;border-radius:8px!important;background:#f7f7fa!important;color:#777781!important
+  width:28px;height:28px;padding:0;border-radius:8px;background:#f7f7fa;color:#777781
 }
 .product-manager-tools button:disabled{opacity:.28;cursor:not-allowed}
 
@@ -1905,7 +1905,7 @@ body.m-native-open .canvas-wrap,body.m-native-open.m-native-fields .canvas-wrap{
 #mNativeApp .product-manager-entry .sidebar-content-copy b{white-space:nowrap;word-break:keep-all;overflow-wrap:normal;font-size:15px;line-height:1.2;overflow:visible!important;text-overflow:clip!important;max-width:none}
 #mNativeApp .sidebar-content-head{display:flex;align-items:center;justify-content:space-between;min-height:22px;height:auto;margin:0 0 8px;padding:0 2px;font-size:12px;width:100%;gap:8px}
 #mNativeApp .sidebar-content-head b{font-size:14px;font-weight:700;color:#222;flex:0 0 auto;white-space:nowrap}
-#mNativeApp .sidebar-content-head span{font-size:11px!important;color:#9a9aa4!important;margin-left:auto!important;white-space:nowrap!important;flex:0 0 auto!important}
+#mNativeApp .sidebar-content-head span{font-size:11px;color:#9a9aa4;margin-left:auto;white-space:nowrap;flex:0 0 auto}
 #mNativeApp .item-media-empty{display:none!important}
 #mNativeApp [data-remove-media],#mNativeApp [data-custom-item-image-remove],#mNativeApp #removeImage{display:inline-flex!important;align-items:center;justify-content:center;width:auto;min-width:0;height:44px;padding:0 12px;margin-left:0;border:0;background:transparent;color:#c2374e;font-size:13px;font-weight:600;white-space:nowrap}
 #mNativeApp .mn-screen:has(.reference-panel) .item-tools{margin-right:0!important;padding-right:0!important}
