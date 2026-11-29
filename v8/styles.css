@@ -1533,7 +1533,7 @@ body.previewing-safe .top-actions{width:auto}
 
 
 
-body.m-native-open .studio-topbar,body.m-native-open .sidebar,body.m-native-open .canvas-wrap{visibility:hidden!important}
+body.m-native-open .studio-topbar,body.m-native-open .sidebar,body.m-native-open .canvas-wrap{visibility:hidden}
 
 /* native items screen */
 #mNativeApp .mn-screen[data-mn-screen="items"] .sidebar-content-list{display:block!important;padding:0!important;background:transparent!important}
