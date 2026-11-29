@@ -1658,7 +1658,7 @@ body.m-native-open{overflow:hidden}
 #mNativeApp .inspector-body div,#mNativeApp .inspector-body section,#mNativeApp .inspector-body article{background-color:transparent!important;border-color:transparent!important;box-shadow:none!important}
 
 /* fill fields height and keep every field visible */
-#mNativeApp .mn-screen .inspector{height:100%!important;max-height:none!important}
+#mNativeApp .mn-screen .inspector{height:100%;max-height:none}
 
 
 /* transparent all field backgrounds */
