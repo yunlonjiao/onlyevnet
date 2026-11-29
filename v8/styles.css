@@ -1593,7 +1593,7 @@ body.m-native-open .studio-topbar,body.m-native-open .sidebar,body.m-native-open
 #mNativeApp .page-nav,
 
 #mNativeApp .inspector-body input:not([type=checkbox]):not([type=radio]),#mNativeApp .inspector-body textarea:not(label textarea){font-size:15px!important;min-height:24px}
-body.m-native-open .canvas-wrap{visibility:visible!important;position:fixed;left:0;right:0;top:0;bottom:30dvh;height:auto;min-height:0;padding:0!important;margin:0;z-index:1;overflow:hidden;display:block;background:#fff}
+body.m-native-open .canvas-wrap{visibility:visible;position:fixed;left:0;right:0;top:0;bottom:30dvh;height:auto;min-height:0;padding:0!important;margin:0;z-index:1;overflow:hidden;display:block;background:#fff}
 body.m-native-open .canvas-stage{height:100%;width:100%;margin:0;padding:0}
 body.m-native-open .canvas{height:100%;width:100%;max-width:none;border:0;border-radius:0;box-shadow:none;margin:0}
 
