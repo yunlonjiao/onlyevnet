@@ -1773,7 +1773,7 @@ body.m-native-view .canvas-stage,body.m-native-view .canvas{height:100%;margin:0
 /* fixed split 68 / 32 */
 
 /* media layout final */
-#mNativeApp .item-media-row>div:not(.item-media-empty){display:flex!important}
+#mNativeApp .item-media-row>div:not(.item-media-empty){display:flex}
 #mNativeApp .item-media-row>.item-media-empty{display:none!important}
 #mNativeApp .item-media>span{flex:0 0 112px;width:112px;max-width:112px;font-size:11px;line-height:1.25;white-space:nowrap;overflow:visible;text-overflow:clip}
 
