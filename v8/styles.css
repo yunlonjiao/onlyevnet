@@ -1569,7 +1569,6 @@ body.m-native-open .studio-topbar,body.m-native-open .sidebar,body.m-native-open
 
 #mNativeApp .mn-back{font-size:26px!important;color:#111}
 
-#mNativeApp .page-tree-row:last-of-type{border-bottom:0!important}
 
 #mNativeApp .inspector-body input:focus,#mNativeApp .inspector-body textarea:focus{outline:0!important}
 
