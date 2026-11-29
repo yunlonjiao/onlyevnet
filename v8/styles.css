@@ -1851,9 +1851,9 @@ body.m-native-view .canvas-stage,body.m-native-view .canvas{height:100%!importan
 /* canonical split heights: normal drawer 32dvh, properties full screen */
 
 /* product name fill */
-#mNativeApp .product-manager-name-row{display:flex!important;align-items:center!important;width:100%!important;flex:1 1 auto!important;padding:0 14px!important;min-height:56px!important}
+#mNativeApp .product-manager-name-row{display:flex;align-items:center;width:100%;flex:1 1 auto;padding:0 14px;min-height:56px}
 #mNativeApp .product-manager-name-row .sidebar-content-copy{flex:1 1 auto!important;width:auto!important;max-width:none!important;min-width:0!important;display:block!important}
-#mNativeApp .product-manager-name-row b{display:block!important;width:100%!important;max-width:none!important;white-space:nowrap!important;overflow:hidden!important;text-overflow:ellipsis!important}
+#mNativeApp .product-manager-name-row b{display:block;width:100%;max-width:none;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 
 /* consolidated duplicate selectors */
 #mNativeApp .inspector-body{flex:1 1 auto;overflow:auto;padding:6px 0 8px;padding-top:12px;padding-bottom:calc(28px + env(safe-area-inset-bottom));background:#f7f7f8!important;height:auto;max-height:none;min-height:0;width:100%;box-sizing:border-box;scrollbar-width:none;padding-right:12px;display:flex;flex-direction:column;gap:12px}
