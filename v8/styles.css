@@ -1385,7 +1385,7 @@ html.embed-preview body.previewing .canvas:not(.mobile){height:100%}
     background:#fbfbfd;border-radius:0 16px 16px 0;overflow:auto;
     transform:translateX(-104%);transition:transform .2s ease;visibility:hidden;
   }
-  .canvas-wrap{padding:8px 8px 84px!important}
+  .canvas-wrap{padding:8px 8px 84px}
   .inspector{
     display:flex;position:fixed;left:0;right:0;top:auto;bottom:var(--kb-inset,0);
     width:100%;max-height:72vh;height:auto;z-index:126;
