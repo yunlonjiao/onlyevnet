@@ -999,10 +999,10 @@ body.previewing .canvas-stage:before{display:none}
     pointer-events:none;
   }
   .sidebar{
-    left:0!important;
-    right:auto!important;
+    left:0;
+    right:auto;
     transform:translateX(-104%);
-    border-radius:0 16px 16px 0!important;
+    border-radius:0 16px 16px 0;
     overflow:auto;
   }
   .inspector{
