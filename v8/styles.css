@@ -497,7 +497,7 @@ background:#f4f2f7;border:0;border-left:0}
 /* connected content inspector */
 .reference-panel{margin-top:10px;padding:11px;border:1px solid #e7e7ec;border-radius:13px;background:#fff}
 .reference-panel>b{display:block;font-size:9px;color:#7b7b85;margin-bottom:8px}
-.reference-panel label{margin:0!important;padding:0!important;border:0!important;box-shadow:none!important}
+.reference-panel label{margin:0!important;padding:0;border:0;box-shadow:none}
 .reference-panel select{width:100%;border:1px solid #dedee5;border-radius:10px;padding:8px;background:#fafafd;color:#2d2d33}
 .reference-list{display:grid;gap:5px;margin-top:10px}.reference-list>span{font-size:9px;font-weight:800;color:#7b7b85}
 .check-row{display:flex;align-items:center;justify-content:flex-start;gap:7px;min-height:28px}
