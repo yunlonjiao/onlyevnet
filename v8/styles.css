@@ -1424,7 +1424,7 @@ html.embed-preview body.previewing .canvas:not(.mobile){height:100%}
 }
 @media(pointer:coarse) and (max-height:560px){
   body.previewing .studio-topbar #previewBtn{margin-left:auto;min-width:104px;padding:0 12px}
-  body.previewing .studio-topbar #previewBtn span:last-child{display:inline!important;font-size:12px}
+  body.previewing .studio-topbar #previewBtn span:last-child{display:inline;font-size:12px}
 }
 
 /* phone/short-coarse topbar and preview adjustments */
