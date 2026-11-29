@@ -1676,7 +1676,7 @@ body.m-native-open{overflow:hidden!important}
 /* keep add button above the item rows */
 
 /* product manager entry no wrap */
-#mNativeApp .product-manager-entry{display:flex;align-items:center;width:100%;min-height:56px;padding:0 14px;background:#fff;border:0!important;border-radius:12px}
+#mNativeApp .product-manager-entry{display:flex;align-items:center;width:100%;min-height:56px;padding:0 14px;background:#fff;border:0;border-radius:12px}
 #mNativeApp .product-manager-entry .sidebar-content-copy{flex:1 1 auto;width:auto;min-width:0;display:block}
 
 /* items list clean layout */
