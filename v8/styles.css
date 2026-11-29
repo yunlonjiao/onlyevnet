@@ -689,9 +689,9 @@ body.previewing .canvas-stage:before{display:none}
 .custom-page-preset b{display:block;width:100%;font-size:11px;line-height:1.35;margin-bottom:5px}
 .custom-page-preset small{display:-webkit-box;width:100%;font-size:9px;line-height:1.45;color:#83808a;-webkit-box-orient:vertical;-webkit-line-clamp:4;overflow:hidden}
 .custom-page-row .custom-page-type{font-size:8px;color:#9a96a2;margin-left:auto}
-.page-nav .custom-page-row-delete{
+#mNativeApp .page-nav .custom-page-row-delete,.page-nav .custom-page-row-delete{
   width:28px;min-width:28px;min-height:28px;height:28px;
-  margin-right:6px;padding:0;display:grid!important;place-items:center;
+  margin-right:6px;padding:0;display:grid;place-items:center;
   border-radius:8px;color:#aaa6b0;font-size:15px;font-weight:700;
   opacity:.38;transform:none
 }
