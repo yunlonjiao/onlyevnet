@@ -1301,7 +1301,7 @@ html.embed-preview body.previewing .canvas:not(.mobile){height:100%}
   .inspector-body{overflow:auto;max-height:calc(78vh - 74px)}
   .inspector input,.inspector textarea:not(#mNativeApp .inspector-body label textarea),.inspector select,
   .sidebar input,.sidebar textarea,.sidebar select,
-  .publish-dialog input,.publish-dialog textarea{font-size:16px!important}
+  .publish-dialog input,.publish-dialog textarea{font-size:16px}
   .inspector button{min-height:40px}
   .sidebar,.inspector{top:auto}
   .sidebar{top:64px;height:calc(100dvh - 64px)}
