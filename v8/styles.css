@@ -1763,7 +1763,7 @@ body.m-native-view .canvas-stage,body.m-native-view .canvas{height:100%;margin:0
 #mNativeApp .inspector-body .item-fields label:last-child{margin-bottom:0!important}
 #mNativeApp .inspector-body .reference-panel{padding:12px 0!important}
 #mNativeApp .inspector-body .reference-panel>b{margin:0 0 8px!important}
-#mNativeApp .inspector-body .item-actions{padding-top:0!important;margin-top:0!important}
+#mNativeApp .inspector-body .item-actions{padding-top:0;margin-top:0}
 
 /* featured media cleanup */
 
