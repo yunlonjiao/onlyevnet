@@ -696,7 +696,7 @@ body.previewing .canvas-stage:before{display:none}
   opacity:.38;transform:none
 }
 .custom-page-row:hover .custom-page-row-delete{opacity:1}
-.page-nav .custom-page-row-delete:hover{background:#fff0f0!important;color:#c43d3d!important}
+.page-nav .custom-page-row-delete:hover{background:#fff0f0;color:#c43d3d}
 .custom-page-settings-actions{display:flex;gap:7px;margin-top:12px}
 .custom-page-settings-actions button{flex:1}
 
