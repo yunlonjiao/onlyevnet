@@ -18,7 +18,7 @@ export function createImageInspector({
         (current ? '<button id="removeImage" type="button" class="ghost danger">移除</button>' : '') +
         '</div></div></div>' +
         '<div class="item-media"><span>地图关联入口</span><div class="map-links-editor-preview">' +
-        (state.venueMap?.links || []).map((x, i) => '<button type="button" class="ghost map-link-edit" data-map-link-index="' + i + '"><span>' + esc(x.label || '链接 ' + (i + 1)) + '</span><span>编辑 ↗</span></button>').join('') +
+        (state.venueMap?.links || []).map((x, i) => '<button type="button" class="ghost map-link-edit" data-map-link-index="' + i + '"><span>' + esc(x.label || '链接 ' + (i + 1)) + '</span></button>').join('') +
         '<button type="button" class="ghost" id="addMapLink">＋ 添加关联入口</button></div></div>' :
         '<div class="item-media"><span>' + esc(title) + '</span><div class="item-media-row">' +
         (current ? '<img src="' + esc(current) + '" alt="">' : '<div class="item-media-empty">＋</div>') +
@@ -29,7 +29,6 @@ export function createImageInspector({
       if (isHomeMap) {
         inspector.querySelectorAll('[data-map-link-index]').forEach((btn) => btn.addEventListener('click', () => {
           openCollectionManager('explore', Number(btn.dataset.mapLinkIndex));
-          setPageContentActive({tool: 'map'});
         }));
         $('#addMapLink')?.addEventListener('click', () => mutateItem('explore', (state.venueMap?.links || []).length - 1, 'add'));
       }

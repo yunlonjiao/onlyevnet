@@ -80,6 +80,18 @@ test('on a phone the navigation action follows the link and palette is last',asy
   await expect(page.locator('#mNativeApp .inspector-body')).not.toContainText('快捷操作');
 });
 
+test('on a phone map related entries open their field editor without edit labels',async({page})=>{
+  await page.goto('/v8/?template=02-scrapbook&project=phone-map-links');
+  await page.locator('#mNativeApp [data-page="home"]').click();
+  await page.locator('[data-page-tool="map"]:visible').click();
+  const links=page.locator('#mNativeApp .map-link-edit');
+  await expect(links.first()).toBeVisible();
+  await expect(page.locator('#mNativeApp .map-links-editor-preview')).not.toContainText('编辑');
+  await expect(page.locator('#mNativeApp .map-links-editor-preview')).not.toContainText('↗');
+  await links.first().click();
+  await expect(page.locator('#mNativeApp .inspector-body input[data-key="label"]')).toHaveValue('主舞台');
+});
+
 test('on a phone template 02 hides empty streets and keeps booths in one column',async({page})=>{
   await page.goto('/v8/?template=02-scrapbook&project=phone-02-booths');
   await page.locator('#mNativeApp [data-page="booths"]').click();
