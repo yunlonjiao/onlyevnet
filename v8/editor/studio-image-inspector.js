@@ -6,7 +6,7 @@ export function createImageInspector({
   function open(path) {
     const state = getState();
     const current = getDeep(path);
-    if (path === 'heroImage') {
+    if (path === 'heroImage' && state.templateId === '04-creator-catalogue') {
       setInspector('封面', '封面图', '<div class="item-media hero-media-field"><span>封面图</span><div class="item-media-row">' +
         (current ? '<img src="' + esc(current) + '" alt="封面图预览">' : '<div class="item-media-empty">＋</div>') +
         '<div><button id="replaceImage" type="button">' + (current ? '更换封面图' : '选择 / 裁剪') + '</button>' +

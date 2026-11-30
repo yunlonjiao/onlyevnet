@@ -228,6 +228,19 @@ test('on a phone media inspectors only show the phone upload',async({page})=>{
   await expect(page.locator('#mNativeApp .inspector-body')).not.toContainText('可选');
 });
 
+test('on a phone uploading the 01 hero keeps the hero inspector',async({page})=>{
+  await page.goto('/v8/?template=01-ip-only&project=phone-hero-upload');
+  await page.locator('#mNativeApp [data-page="home"]').click();
+  await page.locator('#mNativeApp [data-page-tool="hero"]').click();
+  await page.locator('#mNativeApp [data-hero-image]').click();
+  await page.locator('#imageInput').setInputFiles('fixtures/site-shot.png');
+  await page.getByRole('button',{name:'确定'}).click();
+  await expect(page.locator('#mNativeApp .mn-title')).toHaveText('标题、图片与裁切');
+  await expect(page.locator('#mNativeApp .inspector-body')).not.toContainText('封面图');
+  const template=await page.locator('#liveFrame').evaluate(f=>f.contentDocument.documentElement.dataset.oeTemplate);
+  expect(template).toBe('01-ip-only');
+});
+
 test('on a phone the 04 cover uses a named white upload card',async({page})=>{
   await page.goto('/v8/?template=04-creator-catalogue&project=phone-cover-card');
   await page.locator('#mNativeApp [data-page="home"]').click();

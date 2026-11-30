@@ -533,7 +533,10 @@ function bindMoreMaps(){
  inspector.querySelectorAll('[data-more-map-title]').forEach(input=>input.addEventListener('change',()=>{checkpoint();setDeep('venueMap.more.'+input.dataset.moreMapTitle+'.title',input.value)}));
  $('#addMoreMap')?.addEventListener('click',()=>{checkpoint();state.venueMap.more??=[];state.venueMap.more.push({id:uid('map'),title:'',image:''});projectStore.commit({structural:false});openImageInspector('venueMap.image');pick(state.venueMap.more.length-1)});
 }
-function openImageInspector(path){imageInspectorUi.open(path)}
+function openImageInspector(path){
+  if(path==='heroImage'&&state.templateId!=='04-creator-catalogue'){openHeroTitleInspector();return}
+  imageInspectorUi.open(path);
+}
 function openImageCropper(src,path,returnCollection,returnIndex,ownedUrl){cropperUi.open(src,path,returnCollection,returnIndex,ownedUrl)}
 function closeImageCropper(){cropperUi.close()}
 

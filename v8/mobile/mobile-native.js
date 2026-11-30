@@ -102,6 +102,9 @@
     if (contentNavEl) {
       new MutationObserver(() => { localizeContentLabels(); decorateContentGrid(); }).observe(contentNavEl, {childList: true});
     }
+    if (inspector) {
+      new MutationObserver(() => { if (screen === 'fields') syncTitle(); }).observe(inspector, {childList: true});
+    }
     function autoGrowTextareas() {
       screens.fields.querySelectorAll('textarea').forEach((ta) => {
         ta.style.height = 'auto';
