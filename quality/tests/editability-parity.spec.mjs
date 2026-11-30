@@ -46,8 +46,16 @@ for(const id of ids){
 
     // 1. visible copy is editable in place
     await typeInto(page,frame.locator('[data-oe-field="eventName"]:visible').first(),'奇偶测试');
-    // 04 keeps tickets and announcements inside its catalogue book: turn to that page first
-    if(id==='04-creator-catalogue'){await frame.locator('[data-catalogue-goto]').filter({hasText:'ADMISSION'}).first().click();await expect(frame.locator('.cb-ticket').first()).toBeVisible()}
+    // 04 keeps tickets and announcements inside its catalogue book: open the cover, then turn to that page.
+    if(id==='04-creator-catalogue'){
+      const coverHero=frame.locator('[data-oe-image="heroImage"]:visible').first();
+      await coverHero.click({position:{x:14,y:14},force:true});
+      await expect(page.locator('#inspector [data-hero-image],#inspector #replaceImage,#inspector [data-media-path]').first()).toBeVisible();
+      await frame.locator('.cb-cover-badge').click();
+      await page.waitForTimeout(900);
+      await frame.locator('[data-catalogue-goto]').filter({hasText:'ADMISSION'}).first().click();
+      await expect(frame.locator('.cb-ticket').first()).toBeVisible();
+    }
     await typeInto(page,frame.locator('[data-oe-field="tickets.0.name"]:visible').first(),'票名已改');
     await typeInto(page,frame.locator('[data-oe-field="updates.0.title"]:visible').first(),'公告已改');
     await expect.poll(async()=>{const s=await saved(page,id);return [s.eventName,s.tickets?.[0]?.name,s.updates?.[0]?.title].join('|')}).toBe('奇偶测试|票名已改|公告已改');
@@ -59,11 +67,12 @@ for(const id of ids){
     await expect(page.locator('#inspector [data-key="name"]').first()).toBeVisible();
     await expect(page.locator('#inspector [data-key="name"]').first()).toHaveValue('票名已改');
 
-    // 3. clicking the hero image opens the image controls
-    const hero=frame.locator('[data-oe-image="heroImage"]:visible').first();
-    await hero.evaluate(el=>el.scrollIntoView({block:'center'}));
-    await hero.click({position:{x:14,y:14},force:true}); // a corner of the picture, away from the title and text
-    await expect(page.locator('#inspector [data-hero-image],#inspector #replaceImage,#inspector [data-media-path]').first()).toBeVisible();
+    // 3. clicking the hero image opens the image controls (04 checks this on the closed cover above)
+    if(id!=='04-creator-catalogue'){
+      const hero=frame.locator('[data-oe-image="heroImage"]:visible').first();
+      await hero.evaluate(el=>{el.scrollIntoView({block:'center'});el.click()});
+      await expect(page.locator('#inspector [data-hero-image],#inspector #replaceImage,#inspector [data-media-path]').first()).toBeVisible();
+    }
 
     // 04 catalogue and 05 poster intentionally hide booths/guests/activities/guide in studioPages.
     if(['04-creator-catalogue','05-live-poster'].includes(id)) return;

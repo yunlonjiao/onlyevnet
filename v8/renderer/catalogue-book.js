@@ -38,7 +38,7 @@ export function mountCatalogueBook(root,data,{storageKey='oe-catalogue-page'}={}
   const chunk=(list,n)=>{const out=[];for(let i=0;i<list.length;i+=n)out.push(list.slice(i,i+n));return out};
   const head=(jp,zh)=>'<header class="cb-page-head"><small>'+jp+'</small><b>'+zh+'</b></header>';
   const pages=[];
-  pages.push({kind:'cover',html:'<div class="cb-cover'+(data.cover?' has-art':'')+'"'+(data.editable?' data-oe-image="heroImage"':'')+(data.cover?' style="background-image:url(&quot;'+esc(data.cover)+'&quot;)"':'')+'><span class="cb-cover-badge">WEB CATALOGUE</span><span class="cb-cover-vol">电子场刊 VOL.01</span><h3>'+esc(data.eventName||'STARDUST ONLY')+'</h3><p>'+esc([data.date,data.location].filter(Boolean).join(' · '))+'</p><i class="cb-cover-star">✦</i></div>'});
+  pages.push({kind:'cover',html:'<div class="cb-cover'+(data.cover?' has-art':'')+'"'+(data.editable?' data-oe-image="heroImage"':'')+(data.cover?' style="background-image:url(&quot;'+esc(data.cover)+'&quot;)"':'')+'><span class="cb-cover-badge">WEB CATALOGUE</span><span class="cb-cover-vol">电子场刊 VOL.01</span>'+fld('eventName',data.eventName||'STARDUST ONLY','h3')+'<p>'+esc([data.date,data.location].filter(Boolean).join(' · '))+'</p><i class="cb-cover-star">✦</i></div>'});
   const sections=[...(data.news.length?[['news','NEWS','最新公告']]:[]),...(data.tickets.length?[['tickets','ADMISSION','入场票']]:[]),['venue','VENUE MAP','场地图'],...(data.streetPage&&data.streets.length?[['streets','STREET GUIDE','街道导览']]:[]),...(data.circles.length?[['circles','CIRCLE LIST','参展社团']]:[]),...(data.works.length?[['works','NEW WORKS','新刊与制品']]:[]),...(data.traffic?[['traffic','ACCESS','交通到达']]:[]),...(data.rules.length?[['rules','RULES','入场与须知']]:[]),...(data.social.length?[['community','COMMUNITY','社群']]:[]),...(data.sponsors.length?[['sponsors','SPONSORS','合作伙伴']]:[])];
   const contentsProbe=root.clientWidth||1024;
   const contentsSectionCount=sections.filter(([k])=>k==='venue'||(k==='streets'&&data.streetPage&&data.streets.length)||(k==='news'&&data.news.length)||(k==='tickets'&&data.tickets.length)||(k==='circles'&&data.circles.length)||(k==='works'&&data.works.length)||(k==='traffic'&&data.traffic)||(k==='rules'&&data.rules.length)||(k==='community'&&data.social.length)||(k==='sponsors'&&data.sponsors.length)).length;
@@ -141,7 +141,12 @@ export function mountCatalogueBook(root,data,{storageKey='oe-catalogue-page'}={}
     if(book.classList.contains('is-closed')&&!single()){go(at+2);return true}
     return false;
   };
-  book.addEventListener('click',e=>{if(openOnClick()){e.preventDefault();e.stopPropagation()}});
+  book.addEventListener('click',e=>{
+    if(e.target.closest?.('[data-oe-field]'))return;
+    // In the editor the cover is the hero image control; let its click reach OE_SELECT_IMAGE.
+    if(e.target.closest?.('[data-oe-image]')&&e.target.closest?.('.cb-cover')?.querySelector?.('[data-oe-field]')&&!e.target.closest?.('.cb-cover-badge'))return;
+    if(openOnClick()){e.preventDefault();e.stopPropagation()}
+  });
   book.addEventListener('pointerdown',e=>{startX=e.clientX;startY=e.clientY;startT=Date.now()});
   book.addEventListener('pointerup',e=>{if(startX===null)return;const dx=e.clientX-startX,dy=e.clientY-startY,dt=Date.now()-startT;startX=null;startY=null;if(Math.abs(dx)<55||Math.abs(dx)<Math.abs(dy)*1.2||dt>900)return;book._oeSwiped=true;go(at+(dx<0?1:-1)*(single()?1:2))});
   book.addEventListener('click',e=>{if(book._oeSwiped){e.preventDefault();e.stopPropagation();book._oeSwiped=false}},true);

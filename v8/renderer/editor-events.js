@@ -116,7 +116,7 @@ export function bindEditorEvents({getMode,getState,setDeep,send,router,openGiftL
     const richImage=e.target.closest?.('[data-product-lightbox]');
     if(richImage&&getMode()!=='edit'){e.preventDefault();const srcs=[...document.querySelectorAll('img[data-product-lightbox]')].filter(i=>i.getClientRects().length>0&&getComputedStyle(i).visibility!=='hidden').map(i=>i.dataset.productLightbox||i.src);if(!srcs.includes(richImage.dataset.productLightbox))srcs.push(richImage.dataset.productLightbox);openGiftLightbox(richImage.dataset.productLightbox,srcs);return}
     const img=e.target.closest?.('[data-oe-image]');
-    if(img&&getMode()==='edit'){e.preventDefault();send({type:'OE_SELECT_IMAGE',path:img.dataset.oeImage});return}
+    if(img&&getMode()==='edit'&&!e.target.closest?.('[data-oe-field]')){e.preventDefault();send({type:'OE_SELECT_IMAGE',path:img.dataset.oeImage});return}
     const scheduleCard=e.target.closest?.('#activities .timetable-row[data-oe-item="schedule"]');
     if(scheduleCard&&getMode()==='edit'&&!e.target.closest?.('[data-oe-field]')){
       e.preventDefault();e.stopPropagation();send({type:'OE_SELECT_ITEM',collection:'schedule',index:Number(scheduleCard.dataset.oeIndex)});return
