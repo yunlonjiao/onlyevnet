@@ -100,8 +100,13 @@ test('on a phone the animation switch controls 02 entry and 02 has no hero uploa
   await page.evaluate(()=>document.querySelector('#pageContentNav button')?.click());
   await expect(page.locator('#mNativeApp [data-entry-enabled]')).toBeChecked();
   await expect(page.locator('#mNativeApp [data-kv-image]')).toHaveCount(0);
+  const card=page.locator('#mNativeApp .entry-enabled-row');
+  await expect(card).toHaveCSS('background-color','rgb(255, 255, 255)');
+  const switchBox=await page.locator('#mNativeApp .entry-switch').boundingBox();
+  expect(switchBox.width).toBeGreaterThanOrEqual(40);
+  expect(switchBox.height).toBeGreaterThanOrEqual(24);
   const frame=page.frameLocator('#liveFrame');
-  await page.locator('#mNativeApp .entry-enabled-row .page-inline-switch').click();
+  await page.locator('#mNativeApp .entry-enabled-row .entry-switch').click();
   await expect(page.locator('#mNativeApp [data-entry-enabled]')).not.toBeChecked();
   await expect(frame.locator('#loader')).toBeHidden();
 });
