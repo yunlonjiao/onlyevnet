@@ -186,6 +186,14 @@ test('on a phone catalogue editing hides the page-turn bar and side clicks',asyn
   await page.locator('#mNativeApp [data-mn-back]').click();
   await expect(page.locator('body')).toHaveClass(/m-native-view/);
   await expect(frame.locator('.cb-controls')).toBeVisible();
+  await frame.locator('.cb-book').evaluate(book=>book._oeCatalogueGoKind('community'));
+  await page.waitForTimeout(800);
+  const viewBox=await frame.locator('.cb-book').boundingBox();
+  const before=await frame.locator('.cb-page').evaluateAll(pages=>pages.map(page=>page.dataset.cataloguePage));
+  await page.touchscreen.tap(viewBox.x+viewBox.width*0.85,viewBox.y+viewBox.height-30);
+  await page.waitForTimeout(700);
+  const after=await frame.locator('.cb-page').evaluateAll(pages=>pages.map(page=>page.dataset.cataloguePage));
+  expect(after).not.toEqual(before);
   await page.locator('[data-view-edit]').click();
   await expect(frame.locator('.cb-controls')).toBeHidden();
 });

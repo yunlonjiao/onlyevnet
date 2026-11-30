@@ -163,7 +163,16 @@ export function mountCatalogueBook(root,data,{storageKey='oe-catalogue-page'}={}
     const t=e.changedTouches[0],dx=t.clientX-touchX,dy=t.clientY-touchY,dt=Date.now()-touchT;
     touchX=null;
     if(Math.abs(dx)>=55&&Math.abs(dx)>=Math.abs(dy)*1.2&&dt<=900){swipeTo(dx);return}
-    if(Math.abs(dx)<12&&Math.abs(dy)<12&&!e.target.closest?.('[data-oe-field],a,button'))openOnClick();
+    if(Math.abs(dx)<12&&Math.abs(dy)<12){
+      if(data.editable||e.target.closest?.('[data-oe-field],[data-oe-image],a,button,input,select,textarea,label,[contenteditable="true"],[data-catalogue-goto]'))return;
+      if(at!==0&&!book.classList.contains('is-closed')){
+        let side=0;
+        if(single()){const r=book.getBoundingClientRect();side=t.clientX<r.left+r.width/2?-1:1}
+        else{const pg=e.target.closest?.('.cb-page');if(pg&&!pg.classList.contains('cb-blank'))side=pg.classList.contains('left')?-1:1}
+        if(side){book._oeSwiped=true;setTimeout(()=>{book._oeSwiped=false},400);go(at+side*(single()?1:2));return}
+      }
+      openOnClick();
+    }
   },{passive:true});
   book.addEventListener('click',e=>{if(book._oeSwiped){e.preventDefault();e.stopPropagation();book._oeSwiped=false}},true);
   book.addEventListener('click',e=>{
