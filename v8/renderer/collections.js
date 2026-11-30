@@ -649,11 +649,18 @@ export function createCollections({qs:$,qsa:qa,escapeHtml:esc,getState,getMode,s
   }
   const escStreet=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   function streetNameOf(state,cards){return null}
+  function boothStreetName(booth){
+    const raw=String(booth?.street||'').trim();
+    if(raw)return raw;
+    const letter=(String(booth?.no||'').trim().match(/^[A-Za-z]/)||[])[0];
+    return letter?letter.toUpperCase()+' 区':'未分街道';
+  }
   function applyStreetFilter(name){
     const state=getState(),picked=String(name||'');
-    const boothStreet=new Map((state.booths||[]).map(b=>[String(b.id),String(b.street||'')]));
+    const boothById=new Map((state.booths||[]).map(b=>[String(b.id),b]));
     qa('[data-directory-card]').forEach(card=>{
-      const street=String(card.dataset.street||'')||String(boothStreet.get(String(card.dataset.boothId))||'');
+      const booth=boothById.get(String(card.dataset.boothId));
+      const street=booth?boothStreetName(booth):String(card.dataset.street||'');
       card.hidden=!!picked&&street!==picked;
     });
     const bar=mount('street-filter');
@@ -667,9 +674,11 @@ export function createCollections({qs:$,qsa:qa,escapeHtml:esc,getState,getMode,s
     const groups=streetGroups(state),picked=String(bar.dataset.street||'');
     bar.innerHTML='<button type="button" class="cm-street-pick'+(picked?'':' active')+'" data-street-pick="">全部<b>'+(state.booths||[]).length+'</b></button>'+
       groups.map(g=>'<button type="button" class="cm-street-pick'+(picked===g.name?' active':'')+'" data-street-pick="'+escStreet(g.name)+'">'+escStreet(g.name)+'<b>'+g.count+'</b></button>').join('');
+    const boothById=new Map((state.booths||[]).map(b=>[String(b.id),b]));
     qa('[data-directory-card][data-kind="booth"]').forEach(card=>{
       if(card.querySelector('.cm-booth-street'))return;
-      const street=String(card.dataset.street||'')||String(new Map((state.booths||[]).map(b=>[String(b.id),String(b.street||'')])).get(String(card.dataset.boothId))||'');
+      const booth=boothById.get(String(card.dataset.boothId));
+      const street=booth?boothStreetName(booth):String(card.dataset.street||'');
       if(!street)return;
       const tag=document.createElement('span');tag.className='cm-booth-street';tag.textContent=street;
       const no=card.querySelector('[data-oe-field$=".no"]');
