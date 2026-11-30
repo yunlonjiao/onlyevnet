@@ -80,6 +80,15 @@ test('on a phone the navigation action follows the link and palette is last',asy
   await expect(page.locator('#mNativeApp .inspector-body')).not.toContainText('快捷操作');
 });
 
+test('on a phone the street tab shows its count like booths',async({page})=>{
+  await page.goto('/v8/?template=03-creator-market&project=phone-street-count');
+  await page.locator('#mNativeApp [data-page="booths"]').click();
+  const street=page.locator('#mNativeApp [data-page-tool="streets"]');
+  await expect(street).toBeVisible();
+  await expect(street.locator('b')).toHaveText(/^\d+$/);
+  await expect(street.locator('b')).toBeVisible();
+});
+
 test('on a phone media inspectors only show the phone upload',async({page})=>{
   await page.goto('/v8/?template=03-creator-market&project=phone-device-media');
   await page.locator('#mNativeApp [data-page="home"]').click();
