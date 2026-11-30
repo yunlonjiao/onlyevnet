@@ -1948,3 +1948,8 @@ body.m-native-view .sidebar{backdrop-filter:none;-webkit-backdrop-filter:none;ba
 .page-nav button.active,
 .page-tree-row.active,
 .page-tree-row.active>button{box-shadow:none!important}
+
+/* One selected-page treatment for rows with and without switches */
+.page-tree-row.active{background:#ece8ff!important;border:0!important;border-radius:12px!important;box-shadow:none!important}
+.page-tree-row.active>button{background:transparent!important;border:0!important;border-radius:12px!important;box-shadow:none!important}
+.page-tree-row.active::before,.page-tree-row.active::after{display:none!important}

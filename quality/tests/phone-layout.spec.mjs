@@ -80,6 +80,22 @@ test('on a phone the navigation action follows the link and palette is last',asy
   await expect(page.locator('#mNativeApp .inspector-body')).not.toContainText('快捷操作');
 });
 
+test('on a phone active pages with switches share one pill style',async({page})=>{
+  await page.goto('/v8/?template=01-ip-only&project=phone-active-switch');
+  await page.locator('#mNativeApp [data-page="activities"]').click();
+  await page.locator('#mNativeApp [data-mn-back]').click();
+  const row=page.locator('#mNativeApp .page-tree-row.active');
+  await expect(row).toHaveCount(1);
+  const style=await row.evaluate(el=>{
+    const button=el.querySelector('button'),sw=el.querySelector('.page-inline-switch');
+    return {background:getComputedStyle(el).backgroundColor,shadow:getComputedStyle(el).boxShadow,buttonShadow:getComputedStyle(button).boxShadow,switchVisible:!!sw&&getComputedStyle(sw).display!=='none'};
+  });
+  expect(style.background).toBe('rgb(236, 232, 255)');
+  expect(style.shadow).toBe('none');
+  expect(style.buttonShadow).toBe('none');
+  expect(style.switchVisible).toBe(true);
+});
+
 test('on a phone removing the hero image clears the thumbnail',async({page})=>{
   const image='data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+/p9sAAAAASUVORK5CYII=';
   await page.goto('/v8/?template=01-ip-only&project=phone-remove-hero');
