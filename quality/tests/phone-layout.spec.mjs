@@ -80,6 +80,23 @@ test('on a phone the navigation action follows the link and palette is last',asy
   await expect(page.locator('#mNativeApp .inspector-body')).not.toContainText('快捷操作');
 });
 
+test('on a phone grouped inspector fields flatten into white cards',async({page})=>{
+  await page.goto('/v8/?template=01-ip-only&project=phone-grouped-card');
+  await page.locator('#mNativeApp [data-page="activities"]').click();
+  await page.evaluate(()=>document.querySelector('#mNativeApp .sidebar-content-row')?.click());
+  const panel=page.locator('#mNativeApp .inspector-body .reference-panel').first();
+  await expect(panel).toBeVisible();
+  const style=await panel.evaluate(el=>{
+    const s=getComputedStyle(el);
+    return {background:s.backgroundColor,border:s.borderTopWidth,radius:s.borderRadius};
+  });
+  expect(style.background).toBe('rgb(255, 255, 255)');
+  expect(style.border).toBe('0px');
+  expect(parseFloat(style.radius)).toBeGreaterThanOrEqual(12);
+  const headings=await page.locator('#mNativeApp .inspector-body .reference-panel > b').evaluateAll(nodes=>nodes.filter(n=>getComputedStyle(n).display!=='none').length);
+  expect(headings).toBe(0);
+});
+
 test('on a phone media fields keep one hero and one full-width upload',async({page})=>{
   await page.goto('/v8/?template=01-ip-only&project=phone-media-controls');
   await page.locator('#mNativeApp [data-page="home"]').click();
@@ -109,6 +126,7 @@ test('on a phone activity and explore inspectors stay flat',async({page})=>{
   await expect(featured.locator('label')).toHaveCount(2);
   await expect(page.locator('#mNativeApp .inspector-body')).not.toContainText('首页专用图片');
   await expect(page.locator('#mNativeApp .inspector-body')).not.toContainText('精选活动 01');
+  await expect(page.locator('#mNativeApp [data-edit-featured-source]')).toHaveCount(0);
 
   await page.locator('#mNativeApp [data-mn-back]').click();
   await page.evaluate(()=>document.querySelector('#pageContentNav [data-page-content-manager="explore"]')?.click());

@@ -5,7 +5,7 @@ export function extraInspectorHtml(collection,index,item,state,{esc,guideLabelTe
    const image=item.image?'<img src="'+esc(item.image)+'" alt="">':'<div class="item-media-empty">＋</div>';
    return '<div class="item-fields featured-slot-fields">'+
      '<label class="featured-image-field"><span>精选活动图片</span><div class="item-media-row">'+image+'<div><button type="button" data-media-path="featuredActivities.'+index+'.image">选择 / 裁剪</button>'+(item.image?'<button type="button" data-remove-media="featuredActivities.'+index+'.image" class="ghost">移除</button>':'')+'</div></div></label>'+
-     '<label><span>选择已有活动</span><select data-featured-activity-select><option value="">未选择</option>'+options+'</select></label></div><p class="inspector-note">这里只决定首页展示哪一个活动，活动内容仍在「活动」里统一维护。</p>'+(linkedIndex>=0?'<button type="button" class="sidebar-content-row" data-edit-featured-source="'+linkedIndex+'"><span class="sidebar-content-copy"><b>编辑</b><small>'+esc((state.participation||[])[linkedIndex]?.title||'活动')+'</small></span><i>›</i></button>':'');
+     '<label><span>选择已有活动</span><select data-featured-activity-select><option value="">未选择</option>'+options+'</select></label></div><p class="inspector-note">这里只决定首页展示哪一个活动，活动内容仍在「活动」里统一维护。</p>';
  }
  if(collection==='schedule'){
    const guests=state.guests||[],plans=state.participation||[];
