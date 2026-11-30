@@ -80,6 +80,24 @@ test('on a phone the navigation action follows the link and palette is last',asy
   await expect(page.locator('#mNativeApp .inspector-body')).not.toContainText('快捷操作');
 });
 
+test('on a phone sponsor name and level stack in the center',async({page})=>{
+  await page.goto('/v8/?template=03-creator-market&project=phone-sponsor-copy');
+  await page.locator('#mNativeApp [data-page="home"]').click();
+  await page.locator('#mNativeApp [data-page-content-manager="sponsors"]').click();
+  await page.locator('#mNativeApp [data-sidebar-content-add]').click();
+  const layout=await page.evaluate(()=>{
+    const doc=document.querySelector('#liveFrame')?.contentDocument;
+    const card=doc?.querySelector('.cm-sponsor');
+    const copy=card?.querySelector('div'),name=card?.querySelector('b'),level=card?.querySelector('small');
+    return {display:copy?getComputedStyle(copy).display:'',nameDisplay:name?getComputedStyle(name).display:'',nameAlign:name?getComputedStyle(name).textAlign:'',levelDisplay:level?getComputedStyle(level).display:'',nameTop:name?name.offsetTop:0,levelTop:level?level.offsetTop:0};
+  });
+  expect(layout.display).toBe('grid');
+  expect(layout.nameDisplay).toBe('block');
+  expect(layout.levelDisplay).toBe('block');
+  expect(layout.nameAlign).toBe('center');
+  expect(layout.levelTop).toBeGreaterThan(layout.nameTop);
+});
+
 test('on a phone content tabs keep their icons after re-render',async({page})=>{
   await page.goto('/v8/?template=03-creator-market&project=phone-content-icons');
   await page.locator('#mNativeApp [data-page="booths"]').click();

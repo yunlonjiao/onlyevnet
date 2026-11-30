@@ -272,6 +272,8 @@ const ownStyle=`
 .tp-seat-face img{width:100%;height:100%;object-fit:cover}
 .tp-thanks{display:flex;flex-wrap:wrap;justify-content:center;gap:12px 26px}
 .tp-sponsor{display:flex;align-items:center;gap:10px;background:none;border:0;box-shadow:none;padding:0;color:var(--tp-brown)}
+.tp-sponsor>div{display:grid;gap:2px;min-width:0}
+.tp-sponsor b,.tp-sponsor small{display:block}
 .tp-sponsor-mark{color:var(--tp-pink);font-size:20px}
 .tp-sponsor img{max-height:38px;width:auto}
 .tp-rule{padding:16px 22px;border:0;border-left:6px solid var(--tp-pink);background:var(--tp-paper);border-radius:0 18px 18px 0;margin-bottom:12px}
