@@ -6,5 +6,5 @@ export function addressInspectorHtml(state,escapeHtml){
   '<label><span>举办城市</span><input data-sync-path="location" value="'+escapeHtml(state.location||'')+'"></label>'+ 
   '<label><span>场馆地址</span><input data-sync-path="edition" value="'+escapeHtml(state.edition||'')+'"></label>'+
   '<label><span>导航链接</span><input type="url" data-sync-path="navigationUrl" value="'+escapeHtml(state.navigationUrl||'')+'" placeholder="https://"></label>'+
- '</div><div class="row"><button id="testNavigation" type="button">打开导航 ↗</button></div><p class="inspector-note">活动状态默认自动判断：开始前为未开始，活动时间内为进行中，超过结束时间后自动变为已结束。</p>';
+ '</div><div class="nav-open-row"><button id="testNavigation" type="button">打开导航 ↗</button></div><p class="inspector-note">活动状态默认自动判断：开始前为未开始，活动时间内为进行中，超过结束时间后自动变为已结束。</p>';
 }

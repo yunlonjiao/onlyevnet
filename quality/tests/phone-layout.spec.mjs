@@ -62,6 +62,21 @@ test('on a phone page cards have no purple edge and fields are layered',async({p
   expect(screenBg).toBe('rgb(243, 244, 246)');
 });
 
+test('on a phone the navigation action follows the link and palette is last',async({page})=>{
+  await page.goto('/v8/?template=01-ip-only&project=phone-field-order');
+  await page.locator('#mNativeApp [data-page="home"]').click();
+  await page.locator('[data-page-tool="basic"]:visible').click();
+  const labels=await page.locator('#mNativeApp .inspector-body .item-fields > label, #mNativeApp .inspector-body > label').allTextContents();
+  expect(labels[labels.length-1]).toContain('配色方案');
+  const nav=page.locator('#mNativeApp #testNavigation');
+  const link=page.locator('#mNativeApp .inspector-body label').filter({hasText:'导航链接'});
+  const palette=page.locator('#mNativeApp .inspector-body > label').filter({hasText:'配色方案'});
+  const nbox=await nav.boundingBox(),lbox=await link.boundingBox(),pbox=await palette.boundingBox();
+  expect(nbox.y).toBeGreaterThan(lbox.y+lbox.height-2);
+  expect(pbox.y).toBeGreaterThan(nbox.y);
+  await expect(page.locator('#mNativeApp .inspector-body')).not.toContainText('快捷操作');
+});
+
 test('on a phone the editor top bar keeps the publish button readable',async({page})=>{
   const cloud=await useCloudPublisher(page);
   await signInCloud(page,cloud,'phone-editor');
