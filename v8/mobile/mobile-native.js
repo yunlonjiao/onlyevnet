@@ -237,6 +237,8 @@
     });
     screens.items.addEventListener('click', (event) => {
       if (event.target.closest('[data-open-item]')) { fromManager = true; setTimeout(() => show('fields'), 100); }
+      if (event.target.closest('[data-custom-item-index]')) { fromManager = true; setTimeout(() => show('fields'), 100); }
+      if (event.target.closest('[data-add-custom-item]')) { fromManager = true; setTimeout(() => show('fields'), 160); }
       if (event.target.closest('[data-sidebar-content-add]')) { fromManager = true; setTimeout(() => show('fields'), 160); }
     });
 

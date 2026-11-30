@@ -52,5 +52,10 @@ test.describe('custom pages on a phone',()=>{
     expect(boxes[1].x).toBeGreaterThan(boxes[0].x);
     const create=await page.locator('#createCustomPageBtn').boundingBox();
     expect(create.y).toBeGreaterThan(boxes[1].y);
+    await page.locator('.custom-page-row button').first().click();
+    await expect(page.locator('#mNativeApp [data-mn-screen="items"]')).toBeVisible();
+    await page.evaluate(()=>document.querySelector('#mNativeApp .sidebar-content-row')?.click());
+    await expect(page.locator('#mNativeApp [data-mn-screen="fields"]')).toBeVisible();
+    await expect(page.locator('#mNativeApp .inspector-body')).toContainText('标题');
   });
 });
