@@ -450,6 +450,7 @@ await run('flow: booth product delete + directory favorites', async () => {
     await waitFor(page, () => !!document.querySelector('#mNativeApp .sidebar-content-rows .sidebar-content-row'), 'booth content rows missing');
     await page.evaluate(() => document.querySelector('#mNativeApp .sidebar-content-rows .sidebar-content-row')?.click());
     await waitFor(page, () => !!document.querySelector('#mNativeApp #inspector [data-booth-products-manage]'), 'booth product manager missing');
+    await page.waitForFunction(() => (window.frames[0]?.document?.querySelectorAll('[data-directory-card][data-kind="booth"]').length || 0) > 0, { timeout: 10000 });
     const before = await page.evaluate(() => window.frames[0]?.document?.querySelectorAll('[data-directory-card][data-kind="booth"]').length || 0);
     assert(before > 0, 'booth directory is empty before delete');
     await page.evaluate(() => document.querySelector('#mNativeApp #inspector [data-booth-products-manage]')?.click());
