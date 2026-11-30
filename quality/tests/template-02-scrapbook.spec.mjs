@@ -244,7 +244,7 @@ test.describe('Template 02 scrapbook — Shared Core acceptance',()=>{
     const frame=page.frameLocator('#liveFrame');
     await expect(frame.locator('.trip-event-facts .trip-event-fact')).toHaveCount(4);
     await expect(frame.locator('[data-oe-status="event"]')).toContainText('活动');
-    await expect(frame.locator('.trip-hero-visual .trip-kv-placeholder small')).toContainText('1920 × 1080');
+    await expect(frame.locator('.trip-hero-visual .trip-kv-placeholder small')).toContainText('A SIDE / GOOD MEMORIES');
     await expect(frame.locator('.scrap-pass-watermark .stamp-svg textPath').first()).toContainText('YOUR SPECIAL JOURNEY');
     await expect(frame.locator('.scrap-pass-watermark #oe-clover-heart').first()).toBeAttached();
     await page.locator('#liveFrame').evaluate(iframe=>{

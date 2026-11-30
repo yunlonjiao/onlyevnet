@@ -1,4 +1,4 @@
-﻿/* Template 02 — Travel / cassette / tourism website shell.
+/* Template 02 — Travel / cassette / tourism website shell.
    Built reference-first. Shared Core mounts are intentionally embedded into
    this independent shell instead of inheriting Template 01 page composition. */
 
@@ -51,10 +51,14 @@ export const previewBody=`
   <main id="top">
     <section class="trip-hero hero oe-home-only" id="home">
       <div class="trip-hero-visual">
-        <div class="kv"><span class="trip-kv-placeholder" aria-hidden="true">活动主视觉<small>KV · 1920 × 1080</small></span></div>
+        <div class="kv"><span class="trip-kv-placeholder" aria-hidden="true">TRAVEL DIARY<small>A SIDE / GOOD MEMORIES</small></span></div>
         
       </div>
-      <div class="trip-hero-copy hero-copy" hidden aria-hidden="true"></div>
+      <div class="trip-hero-copy hero-copy">
+        <div class="trip-route">EVENT DIARY · <span data-oe-field="date">2030.01.01</span></div>
+        <h1 data-oe-field="eventName">BILIBILI ONLY</h1>
+        <p data-oe-field="tagline">一次相遇，一段值得珍藏的旅程。</p>
+      </div>
     </section>
 
     <div class="trip-route-ticker ribbon oe-home-only"><div class="trip-route-ticker-track ribbon-track"></div></div>
@@ -2761,4 +2765,20 @@ body[data-oe-template="02-scrapbook"] .trip-ticket-section [hidden]{
 @media(max-width:720px){
  .trip-logo,.venue-nav,.scrap-map-tag,.cm-shuffle,.cm-map-tag{min-height:44px;display:inline-flex;align-items:center;justify-content:center;padding-top:8px;padding-bottom:8px}
  button{min-width:44px;min-height:44px}
-}}}`;
+}}}
+html body[data-oe-template="02-scrapbook"] .trip-footer{display:grid!important}
+@media(max-width:600px){
+ html body[data-oe-template="02-scrapbook"] .trip-hero,html body .trip-hero{display:flex!important;flex-direction:column!important;min-height:0!important}
+ html body[data-oe-template="02-scrapbook"] .trip-hero-visual,html body .trip-hero-visual{position:relative!important;inset:auto!important;min-height:62svh!important;height:auto!important}
+ html body[data-oe-template="02-scrapbook"] .trip-hero-visual .kv,html body .trip-hero-visual .kv{position:absolute!important;inset:5%!important;width:auto!important;height:auto!important;aspect-ratio:auto!important}
+ html body[data-oe-template="02-scrapbook"] .trip-hero-copy,html body .trip-hero-copy{position:relative!important;inset:auto!important;width:100%!important;max-width:none!important;min-height:0!important;padding:24px 7vw 30px!important;background:#d7e7e4!important;color:#284a54!important;text-shadow:none!important}
+ html body[data-oe-template="02-scrapbook"] .trip-hero-copy h1,html body .trip-hero-copy h1{color:#284a54!important;font-size:clamp(38px,9vw,70px)!important}
+ html body[data-oe-template="02-scrapbook"] .trip-hero-copy>p,html body .trip-hero-copy>p{color:#3c5862!important}
+ html body[data-oe-template="02-scrapbook"] .trip-weather-strip,html body .trip-weather-strip{position:relative!important;inset:auto!important}
+ body[data-oe-current-page="home"] .trip-site .trip-hero,body:not([data-oe-current-page]) .trip-site .trip-hero{display:flex!important;flex-direction:column!important;min-height:0!important}
+ body[data-oe-current-page="home"] .trip-site .trip-hero-visual,body:not([data-oe-current-page]) .trip-site .trip-hero-visual{position:relative!important;inset:auto!important;min-height:62svh!important;height:auto!important}
+ body[data-oe-current-page="home"] .trip-site .trip-hero-visual .kv,body:not([data-oe-current-page]) .trip-site .trip-hero-visual .kv{position:absolute!important;inset:5%!important;width:auto!important;height:auto!important;aspect-ratio:auto!important}
+ body[data-oe-current-page="home"] .trip-site .trip-hero-copy,body:not([data-oe-current-page]) .trip-site .trip-hero-copy{position:relative!important;inset:auto!important;width:100%!important;max-width:none!important;min-height:0!important;padding:24px 7vw 30px!important;background:#d7e7e4!important;color:#284a54!important;text-shadow:none!important}
+ body[data-oe-current-page="home"] .trip-site .trip-hero-copy h1,body:not([data-oe-current-page]) .trip-site .trip-hero-copy h1{color:#284a54!important;font-size:clamp(38px,9vw,70px)!important}
+ body[data-oe-current-page="home"] .trip-site .trip-hero-copy>p,body:not([data-oe-current-page]) .trip-site .trip-hero-copy>p{color:#3c5862!important}
+}`;

@@ -34,7 +34,7 @@ test('04 runs on the shared Studio with the catalogue on its homepage',async({pa
 
 test('04 catalogue turns pages, jumps from the contents and has circle cuts',async({page})=>{
   const {frame}=await openStudio(page,'cat-flip');
-  await frame.locator('[data-catalogue-step="1"]').click();
+  await frame.locator('.cb-cover-badge').click();
   await expect(frame.locator('.cb-kind-contents')).toBeVisible();
   await expect(frame.locator('[data-catalogue-count]')).toHaveText(/^2-3 \//);
   await frame.locator('.cb-contents button').filter({hasText:'参展社团'}).click();
@@ -47,12 +47,18 @@ test('04 catalogue turns pages, jumps from the contents and has circle cuts',asy
 
 test('04 circle cuts and works open their editors',async({page})=>{
   const {frame}=await openStudio(page,'cat-edit');
-  await frame.locator('[data-catalogue-step="1"]').click();
+  await frame.locator('.cb-cover-badge').click();
+  await frame.locator('.cb-contents button').filter({hasText:'新刊与制品'}).click();
+  await frame.locator('.cb-work').first().click();
+  await expect(page.locator('#inspector')).toContainText('编辑制品');
+  await frame.locator('.cb-jump').fill('1');
+  await frame.locator('.cb-jump').press('Enter');
+  await page.waitForTimeout(800);
+  await frame.locator('.cb-cover-badge').click();
+  await page.waitForTimeout(800);
   await frame.locator('.cb-contents button').filter({hasText:'参展社团'}).click();
   await frame.locator('.cb-cut').first().click();
   await expect(page.locator('#inspector')).toContainText('浮光工房');
-  await frame.locator('.cb-work').first().click();
-  await expect(page.locator('#inspector')).toContainText('编辑制品');
 });
 
 test('old 04 projects migrate and keep every map in the catalogue and the map section',async({page})=>{
@@ -60,7 +66,7 @@ test('old 04 projects migrate and keep every map in the catalogue and the map se
   await expect(frame.locator('.hero-copy h1,.cb-cover h3')).toHaveText('星海同人祭');
   const saved=await page.evaluate(()=>JSON.parse(localStorage.getItem('onlyevent-studio-v8:04-creator-catalogue:cat-legacy:iframe')));
   expect(saved.booths.map(b=>b.products.map(p=>p.name))).toEqual([['星空画集'],['春日明信片']]);
-  await frame.locator('[data-catalogue-step="1"]').click();
+  await frame.locator('.cb-cover-badge').click();
   await frame.locator('.cb-contents button').filter({hasText:'场地图'}).click();
   // the two map pages may sit on neighbouring spreads, so collect the map pictures while turning pages
   const seen=new Set();
@@ -84,7 +90,7 @@ test('04 exported catalogue works on its own, as single pages on phones',async({
     const errors=[];visitor.on('pageerror',e=>errors.push(e.message));
     await visitor.setContent(html);
     await visitor.evaluate(()=>document.querySelector('#skip')?.click());
-    await visitor.evaluate(()=>document.querySelector('[data-catalogue-step="1"]').click());
+    await visitor.evaluate(()=>document.querySelector('.cb-cover-badge')?.click());
     await expect(visitor.locator('[data-catalogue-count]')).toHaveText(pattern);
     await expect(visitor.locator('.cb-book.is-single')).toHaveCount(viewport.width<760?1:0);
     expect(errors).toEqual([]);
