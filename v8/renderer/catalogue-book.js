@@ -55,7 +55,7 @@ export function mountCatalogueBook(root,data,{storageKey='oe-catalogue-page'}={}
         const link=t==='tickets'?'<a class="cb-news-item" href="#tickets" data-catalogue-open="tickets"'+attr('updates',u.i)+'>':'<div class="cb-news-item"'+attr('updates',u.i)+'>';
     return '<li>'+link+inner+(link.startsWith('<a')?'</a>':'</div>')+'</li>';
   }).join('')+'</ol>'}))}
-  if(data.tickets.length){starts.tickets=pages.length;const groups=chunk(data.tickets,4);groups.forEach((group,gi)=>pages.push({kind:'tickets',html:head('ADMISSION','入场票')+'<div class="cb-tickets">'+group.map((t,k)=>'<article class="cb-ticket'+(t.image?' has-art':'')+'"'+attr('tickets',t.i)+'>'+(t.image?'<div class="cb-ticket-art" data-oe-image="tickets.'+t.i+'.image"><img src="'+esc(t.image)+'" alt="'+esc(t.name||'票务图片')+'" loading="lazy"></div>':'')+'<div class="cb-ticket-main"><small>ADMISSION TICKET · 入场券</small>'+fld('tickets.'+t.i+'.name',t.name,'b')+(t.gift||data.editable?fld('tickets.'+t.i+'.gift',t.gift,'p'):'')+(t.note||data.editable?fld('tickets.'+t.i+'.note',t.note,'em'):'')+'</div><div class="cb-ticket-stub"><span>No.'+String(gi*4+k+1).padStart(2,'0')+'</span>'+fld('tickets.'+t.i+'.price',t.price,'strong')+'</div></article>').join('')+'</div>'+(gi===groups.length-1?(data.status==='活动已结束'?'':data.ticketHref?'<a class="cb-buy ticket-purchase-link" href="'+esc(data.ticketHref)+'" target="_blank" rel="noopener">'+esc(data.ticketLabel)+' ↗</a>':(data.editable?'<button type="button" class="cb-buy cb-buy-empty" data-ticket-settings>设置购票链接 ↗</button>':'')):'')}))}
+  if(data.tickets.length){starts.tickets=pages.length;const groups=chunk(data.tickets,4);groups.forEach((group,gi)=>pages.push({kind:'tickets',html:head('ADMISSION','入场票')+'<div class="cb-tickets">'+group.map((t,k)=>'<article class="cb-ticket"'+attr('tickets',t.i)+'><div class="cb-ticket-main"><small>ADMISSION TICKET · 入场券</small>'+fld('tickets.'+t.i+'.name',t.name,'b')+(t.gift||data.editable?fld('tickets.'+t.i+'.gift',t.gift,'p'):'')+(t.note||data.editable?fld('tickets.'+t.i+'.note',t.note,'em'):'')+'</div><div class="cb-ticket-stub">'+(t.image?'<div class="cb-ticket-art" data-oe-image="tickets.'+t.i+'.image"><img src="'+esc(t.image)+'" alt="'+esc(t.name||'票务图片')+'" loading="lazy"></div>':'')+'<span>No.'+String(gi*4+k+1).padStart(2,'0')+'</span>'+fld('tickets.'+t.i+'.price',t.price,'strong')+'</div></article>').join('')+'</div>'+(gi===groups.length-1?(data.status==='活动已结束'?'':data.ticketHref?'<a class="cb-buy ticket-purchase-link" href="'+esc(data.ticketHref)+'" target="_blank" rel="noopener">'+esc(data.ticketLabel)+' ↗</a>':(data.editable?'<button type="button" class="cb-buy cb-buy-empty" data-ticket-settings>设置购票链接 ↗</button>':'')):'')}))}
   starts.venue=pages.length;
   if(data.maps.length)data.maps.forEach((m,i)=>pages.push({kind:'map',html:head('VENUE MAP','会场配置图'+(data.maps.length>1?' '+(i+1)+' / '+data.maps.length:''))+'<button type="button" class="cb-map" data-product-lightbox="'+esc(m.image)+'"><img src="'+esc(m.image)+'" alt="'+esc(m.title||'会场配置图')+'"></button>'+(m.title?'<p class="cb-map-title">'+esc(m.title)+'</p>':'')}));
   else pages.push({kind:'map',html:head('VENUE MAP','会场配置图')+'<div class="cb-map cb-map-empty"><b>场地图</b><span>主办方暂未上传场地图</span></div>'});
@@ -241,14 +241,12 @@ export const catalogueBookStyle=`
 .cb-news-item{display:grid;grid-template-columns:auto auto minmax(0,1fr) auto;align-items:center;gap:10px;padding:12px 14px;text-decoration:none;color:inherit;font-size:14px}
 .cb-news-item b{min-width:0;overflow-wrap:anywhere}.cb-news-item time{font-size:12px;opacity:.7}
 .cb-tickets{display:grid;gap:14px}
-.cb-ticket{display:grid;grid-template-columns:auto minmax(0,1fr) auto;min-width:0}
-.cb-ticket:not(.has-art){grid-template-columns:minmax(0,1fr) auto}
-.cb-ticket-art{width:104px;min-height:96px;padding:10px;border-right:1px solid currentColor;display:grid;place-items:center;overflow:hidden}
-.cb-ticket-art img{display:block;width:100%;height:100%;max-height:132px;object-fit:cover;border-radius:4px}
-@media(max-width:760px){.cb-ticket-art{width:84px;min-height:88px;padding:8px}}
+.cb-ticket{display:grid;grid-template-columns:minmax(0,1fr) auto;min-width:0}
+.cb-ticket-art{width:68px;height:68px;margin:0 auto 4px;padding:0;border:0;border-radius:4px;display:block;overflow:hidden}
+.cb-ticket-art img{display:block;width:100%;height:100%;object-fit:cover;border-radius:4px}
 .cb-ticket-main{display:flex;flex-direction:column;gap:3px;padding:12px 16px;min-width:0}
 .cb-ticket-main small{font-size:10px;font-weight:900;letter-spacing:.12em}.cb-ticket-main b{font-size:20px}.cb-ticket-main p,.cb-ticket-main em{margin:0;font-size:12px;font-style:normal;line-height:1.5}
-.cb-ticket-stub{display:flex;flex-direction:column;justify-content:center;align-items:center;gap:4px;padding:10px 16px;min-width:88px}
+.cb-ticket-stub{display:flex;flex-direction:column;justify-content:center;align-items:center;gap:4px;padding:10px 16px;min-width:88px;color:#201a14}
 .cb-ticket-stub span{font-size:11px;font-weight:900}.cb-ticket-stub strong{font-size:22px}
 .cb-buy{align-self:flex-end;padding:10px 18px;font-weight:900;text-decoration:none;margin-top:auto}
 
