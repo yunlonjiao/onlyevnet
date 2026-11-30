@@ -361,7 +361,16 @@ function bindModuleControls(){
  }));
 }
 
-function mountFrame(){canvas.innerHTML='<iframe id="liveFrame" class="live-frame" src="/v8/render.html" title="OnlyEvent live canvas"></iframe>';iframe=$('#liveFrame')}
+function mountFrame(){
+ let frame=$('#liveFrame');
+ if(!frame){
+  frame=document.createElement('iframe');
+  frame.id='liveFrame';frame.className='live-frame';frame.src='/v8/render.html';frame.title='OnlyEvent live canvas';
+  canvas.replaceChildren(frame);
+ }else if(frame.parentElement!==canvas)canvas.replaceChildren(frame);
+ document.querySelectorAll('iframe#liveFrame').forEach((node)=>{if(node!==frame)node.remove()});
+ iframe=frame;
+}
 window.addEventListener('message',e=>{
  if(e.origin!==ORIGIN||e.source!==iframe?.contentWindow)return;
  const m=e.data||{};
