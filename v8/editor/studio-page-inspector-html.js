@@ -8,7 +8,7 @@ export function trafficInspectorHtml(state,escapeHtml){
   const img=String(state.venueMap?.transitImage||'');
   return '<div class="entry-animation-inspector"><div class="item-media"><span>交通路线图</span><div class="item-media-row">'+
     (img?'<img src="'+escapeHtml(img)+'" alt="">':'<div class="item-media-empty">＋</div>')+
-    '<div><button type="button" data-traffic-image>选择 / 裁剪</button></div></div></div>'+
+    '<div><button type="button" data-traffic-image>选择 / 裁剪</button>'+(img?'<button type="button" class="ghost" data-traffic-image-remove>移除</button>':'')+'</div></div></div>'+
     '<div class="item-fields"><label><span>地图导航链接</span><input id="trafficNavInput" value="'+escapeHtml(state.navigationUrl||'')+'" placeholder="https://uri.amap.com/..."></label></div>'+
     '<div class="entry-animation-actions"><button type="button" id="saveTrafficNav">保存导航链接</button></div>'+
     '<p class="inspector-note">交通文字内容在「规则与须知」里维护（交通到达那一条）。</p></div>';

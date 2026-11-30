@@ -22,6 +22,13 @@ export function createEntryAnimationInspector({$, getState, setInspector, inspec
       input.dataset.path = 'entryAnimation.' + btn.dataset.kvImage;
       input.click();
     }));
+    inspector.querySelectorAll('[data-kv-image-remove]').forEach((btn) => btn.addEventListener('click', () => {
+      checkpoint();
+      state.entryAnimation[btn.dataset.kvImageRemove] = '';
+      save();
+      send({type: 'OE_PATCH_FIELD', path: 'entryAnimation.' + btn.dataset.kvImageRemove, value: ''});
+      open();
+    }));
   }
   return {open};
 }

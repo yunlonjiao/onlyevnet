@@ -101,6 +101,28 @@ test('on a phone removing the hero image clears the thumbnail',async({page})=>{
   await expect(row.locator('.item-media-thumb.empty')).toBeVisible();
 });
 
+test('on a phone entry KV shows remove instead of crop when set',async({page})=>{
+  const image='data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+/p9sAAAAASUVORK5CYII=';
+  await page.goto('/v8/?template=01-ip-only&project=phone-kv-remove');
+  await expect(page.locator('#mNativeApp')).toBeVisible();
+  await page.waitForFunction(()=>Object.keys(localStorage).some(k=>k.includes('onlyevent-studio-v8')&&k.endsWith(':iframe')));
+  await page.evaluate(src=>{
+    const key=Object.keys(localStorage).find(k=>k.includes('onlyevent-studio-v8')&&k.endsWith(':iframe'));
+    const state=JSON.parse(localStorage.getItem(key));
+    state.entryAnimation.kvDesktop=src;
+    localStorage.setItem(key,JSON.stringify(state));
+  },image);
+  await page.reload();
+  await page.locator('#mNativeApp [data-page="animation"]').click();
+  await page.evaluate(()=>document.querySelector('#pageContentNav button')?.click());
+  const choose=page.locator('#mNativeApp [data-kv-image]').first();
+  const remove=page.locator('#mNativeApp [data-kv-image-remove]').first();
+  await expect(choose).toBeHidden();
+  await expect(remove).toBeVisible();
+  await remove.click();
+  await expect(page.locator('#mNativeApp [data-kv-image]').first()).toBeVisible();
+});
+
 test('on a phone grouped inspector fields flatten into white cards',async({page})=>{
   await page.goto('/v8/?template=01-ip-only&project=phone-grouped-card');
   await page.locator('#mNativeApp [data-page="activities"]').click();

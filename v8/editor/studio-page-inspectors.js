@@ -28,6 +28,13 @@ export function createTrafficInspector({$, getState, setInspector, inspector, es
       input.dataset.path = 'venueMap.transitImage';
       input.click();
     });
+    inspector.querySelector('[data-traffic-image-remove]')?.addEventListener('click', () => {
+      checkpoint();
+      getState().venueMap.transitImage = '';
+      save();
+      send({type: 'OE_PATCH_FIELD', path: 'venueMap.transitImage', value: ''});
+      open();
+    });
     $('#saveTrafficNav')?.addEventListener('click', () => {
       checkpoint();
       getState().navigationUrl = String($('#trafficNavInput')?.value || '').trim();
