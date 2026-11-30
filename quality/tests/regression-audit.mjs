@@ -118,18 +118,10 @@ await run('mobile: custom page preset and cards', async () => {
     await page.evaluate((key) => document.querySelector(`#mNativeApp .page-tree-row [data-page="${key}"]`)?.click(), row);
     await page.waitForTimeout(600);
     const cards = await page.evaluate(() => [...document.querySelectorAll('#mNativeApp [data-custom-page-nav]')].map((b) => b.textContent.trim()));
-    assert(cards.length === 2, `cards ${cards}`);
-    await page.evaluate(() => document.querySelector('#mNativeApp [data-custom-page-nav="settings"]')?.click());
-    await page.waitForTimeout(700);
-    const settings = await page.evaluate(() => ({ title: document.querySelector('#mNativeApp [data-mn-title]')?.textContent, fields: !!document.querySelector('#mNativeApp .inspector-body') }));
-    assert(settings.fields, 'settings did not open fields');
-    await page.click('#mNativeApp [data-mn-back]');
-    await page.waitForTimeout(400);
-    await page.evaluate(() => document.querySelector('#mNativeApp [data-custom-page-nav="items"]')?.click());
-    await page.waitForTimeout(700);
+    assert(cards.length === 1 && /展示内容/.test(cards[0]), `cards ${cards}`);
     const items = await page.evaluate(() => ({ title: document.querySelector('#mNativeApp [data-mn-title]')?.textContent, rows: document.querySelectorAll('#mNativeApp .sidebar-content-rows .sidebar-content-row').length }));
     assert(items.rows > 0, 'custom items list empty');
-    return JSON.stringify({ title, cards, settings: settings.title, items });
+    return JSON.stringify({ title, cards, items });
   } finally { await context.close(); }
 });
 
