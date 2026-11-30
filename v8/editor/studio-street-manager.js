@@ -21,11 +21,13 @@ export function createStreetManager({$, getState, setInspector, inspector, esc, 
     const rows = streetSummaries(state).map((g) => {
       const range = [g.from, g.to].filter(Boolean).join('–');
       return '<button type="button" class="sidebar-content-row ' + (g.name === selected ? 'active' : '') + '" data-street-open="' + esc(g.name) + '">' +
+        '<span class="sidebar-content-thumb">街</span>' +
         '<span class="sidebar-content-copy"><b>' + esc(g.name) + '</b><small>' + esc(range ? range + ' · ' + g.count + ' 个社团' : g.count + ' 个社团') + '</small></span><i>›</i></button>';
     }).join('');
     panel.innerHTML = '<div class="sidebar-content-head"><div><b>街道</b><span>' + streetSummaries(state).length + ' 项</span></div></div>' +
       '<div class="sidebar-content-rows">' + (rows || '<div class="sidebar-content-empty">还没有街道，点击下方按钮添加。</div>') + '</div>' +
       '<button type="button" class="sidebar-content-add" data-street-add>＋ 添加街道</button>';
+    panel.scrollTop = 0;
     panel.querySelectorAll('[data-street-open]').forEach((btn) => btn.addEventListener('click', () => open(btn.dataset.streetOpen)));
     panel.querySelector('[data-street-add]')?.addEventListener('click', addStreet);
   }

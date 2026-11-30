@@ -23,7 +23,12 @@ test('desktop streets open a list before a street detail',async({page})=>{
   await page.locator('[data-page="booths"]').first().click();
   await page.locator('#pageContentNav [data-page-tool="streets"]').click();
   await expect(page.locator('#contentListPanel [data-street-add]')).toBeVisible();
-  await expect(page.locator('#contentListPanel .sidebar-content-row').first()).toBeVisible();
+  const firstRow=page.locator('#contentListPanel .sidebar-content-row').first();
+  await expect(firstRow).toBeVisible();
+  await expect(firstRow.locator('.sidebar-content-thumb')).toHaveText('街');
+  await expect(page.locator('#contentListPanel .sidebar-content-head')).toContainText('街道');
+  const copyWidth=await firstRow.locator('.sidebar-content-copy').evaluate(el=>Math.round(el.getBoundingClientRect().width));
+  expect(copyWidth).toBeGreaterThan(100);
   await expect(page.locator('.inspector-body [data-street-delete]')).toHaveCount(0);
   await page.locator('#contentListPanel .sidebar-content-row').first().click();
   await expect(page.locator('.inspector-body [data-street-delete]')).toBeVisible();
