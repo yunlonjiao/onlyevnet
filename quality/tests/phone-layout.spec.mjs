@@ -85,8 +85,16 @@ test('on a phone the street tab shows its count like booths',async({page})=>{
   await page.locator('#mNativeApp [data-page="booths"]').click();
   const street=page.locator('#mNativeApp [data-page-tool="streets"]');
   await expect(street).toBeVisible();
-  await expect(street.locator('b')).toHaveText(/^\d+$/);
-  await expect(street.locator('b')).toBeVisible();
+  await expect(street.locator('b')).toHaveText(/^[1-9]\d*$/);
+  await street.click();
+  await expect(page.locator('#mNativeApp #addStreetBtn')).toBeVisible();
+  await expect(page.locator('#mNativeApp [data-street-delete]')).toHaveCount(0);
+  const rows=page.locator('#mNativeApp .street-list-row');
+  await expect(rows.first()).toBeVisible();
+  await rows.first().click();
+  await expect(page.locator('#mNativeApp [data-street-delete]')).toBeVisible();
+  await page.locator('#mNativeApp [data-street-back]').click();
+  await expect(page.locator('#mNativeApp #addStreetBtn')).toBeVisible();
 });
 
 test('on a phone media inspectors only show the phone upload',async({page})=>{

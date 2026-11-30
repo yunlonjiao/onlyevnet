@@ -7,6 +7,18 @@ test.use({viewport:{width:1440,height:900}});
 // matching dimensions between any two templates must stay at or below half.
 const ids=['01-ip-only','02-scrapbook','03-creator-market','04-creator-catalogue','05-live-poster','06-band-live','07-tea-party','08-birthday'];
 
+test('desktop streets open a list before a street detail',async({page})=>{
+  await page.goto('/v8/?template=03-creator-market&project=desktop-street-list');
+  await page.locator('[data-page="booths"]').first().click();
+  await page.locator('#pageContentNav [data-page-tool="streets"]').click();
+  await expect(page.locator('#addStreetBtn')).toBeVisible();
+  await expect(page.locator('[data-street-delete]')).toHaveCount(0);
+  await page.locator('.street-list-row').first().click();
+  await expect(page.locator('[data-street-delete]')).toBeVisible();
+  await page.locator('[data-street-back]').click();
+  await expect(page.locator('#addStreetBtn')).toBeVisible();
+});
+
 test('desktop media inspectors only show the desktop upload',async({page})=>{
   await page.goto('/v8/?template=03-creator-market&project=desktop-device-media');
   await page.locator('[data-page-tool="banner"]:visible').first().click();

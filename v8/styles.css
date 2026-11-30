@@ -2006,3 +2006,19 @@ body.m-native-view .sidebar{backdrop-filter:none;-webkit-backdrop-filter:none;ba
 #mNativeApp .inspector-body .entry-animation-inspector{gap:12px!important}
 #mNativeApp .inspector-body>*{margin:0!important}
 #createCustomPageBtn[hidden],#customPageRows[hidden]{display:none!important}
+
+/* Street list and detail pages */
+.street-list{display:grid;gap:10px}
+.street-list-row{display:flex;align-items:center;gap:12px;width:100%;min-height:64px;padding:12px 14px;border:1px solid #e7e7ec;border-radius:14px;background:#fff;text-align:left;cursor:pointer}
+.street-list-row:hover{border-color:#cfc8ee;background:#fbfaff}
+.street-list-icon{display:grid;place-items:center;width:38px;height:38px;flex:none;border-radius:10px;background:#eef8f1;color:#07a854;font-size:13px;font-weight:800}
+.street-list-copy{display:grid;gap:3px;min-width:0;flex:1}
+.street-list-copy b{font-size:14px;color:#17171c;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.street-list-copy small{font-size:11px;color:#8a8a94}
+.street-list-arrow{color:#c3c3cc;font-size:22px;line-height:1}
+.street-add{width:100%;min-height:48px;border:1px dashed #cfc8ee;border-radius:14px;background:#fff;color:#5e48ca;font-size:13px;font-weight:700;cursor:pointer}
+.street-back{display:inline-flex;align-items:center;min-height:40px;padding:0 14px;border:1px solid #e1e1e7;border-radius:12px;background:#fff;color:#33333a;font-size:12px;font-weight:700;cursor:pointer}
+#mNativeApp .street-list-row,#mNativeApp .street-add,#mNativeApp .street-back{border:0;box-shadow:0 1px 4px #1a1a2e10}
+#mNativeApp .inspector-body .street-list-row{background:#fff!important;border:1px solid #ececf2!important;border-radius:14px!important;box-shadow:0 1px 4px #1a1a2e10!important}
+#mNativeApp .inspector-body .street-add{background:#fff!important;border:1px dashed #cfc8ee!important;border-radius:14px!important;box-shadow:0 1px 4px #1a1a2e10!important}
+#mNativeApp .inspector-body .street-back{background:#fff!important;border:1px solid #e1e1e7!important;border-radius:12px!important;box-shadow:0 1px 4px #1a1a2e10!important}

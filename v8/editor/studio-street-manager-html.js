@@ -1,20 +1,38 @@
 import {streetGroups} from '/v8/renderer/street-spotlight.js';
 
-export function streetManagerHtml(state,escapeHtml){
+function summaries(state){
   const groups=streetGroups(state);
-  const images=new Map((state.streets||[]).map((s,i)=>[String(s.name||''),String(s.image||'')]));
-  const rows=groups.map(g=>{
-    const img=images.get(g.name)||'';
+  const map=new Map(groups.map((g)=>[String(g.name||''),g]));
+  (state.streets||[]).forEach((s)=>{
+    const name=String(s?.name||'').trim();
+    if(name&&!map.has(name))map.set(name,{name,count:0,from:'',to:''});
+  });
+  return [...map.values()];
+}
+
+export function streetListHtml(state,escapeHtml){
+  const rows=summaries(state).map((g)=>{
     const range=[g.from,g.to].filter(Boolean).join('–');
-    return '<div class="item-fields"><label><span>'+escapeHtml(range||'未分配号段')+' · '+g.count+' 个社团</span><input data-street-rename="'+escapeHtml(g.name)+'" value="'+escapeHtml(g.name)+'"></label>'+
-      '<div class="item-media"><span>街道宣传图</span><div class="item-media-row">'+
-      (img?'<img src="'+escapeHtml(img)+'" alt="">':'<div class="item-media-empty">＋</div>')+
-      '<div><button type="button" data-street-image="'+escapeHtml(g.name)+'">选择 / 裁剪</button>'+(img?'<button type="button" class="ghost" data-street-image-remove="'+escapeHtml(g.name)+'">移除</button>':'')+'</div></div></div>'+
-      '<div class="item-actions"><button type="button" class="danger" data-street-delete="'+escapeHtml(g.name)+'">删除街道</button></div></div>';
+    return '<button type="button" class="street-list-row" data-street-open="'+escapeHtml(g.name)+'">'+
+      '<span class="street-list-icon" aria-hidden="true">街</span>'+
+      '<span class="street-list-copy"><b>'+escapeHtml(g.name)+'</b><small>'+escapeHtml(range?range+' · '+g.count+' 个社团':g.count+' 个社团')+'</small></span>'+
+      '<span class="street-list-arrow" aria-hidden="true">›</span></button>';
   }).join('');
-  return '<div class="entry-animation-inspector">'+
-    (rows||'<div class="sidebar-content-empty">还没有街道，先在摊位的「街道」字段里填写。</div>')+
-    '<div class="item-fields"><label><span>新增街道</span><input id="newStreetName" placeholder="例如 D 街道 · 新刊区"></label></div>'+
-    '<div class="entry-animation-actions"><button type="button" id="addStreetBtn">新增街道</button></div>'+
-    '<p class="inspector-note">街道来自每个摊位的「街道」字段；改名会同步更新该街道下的所有摊位，宣传图用于社团作品页的街道横幅和首页街道卡。</p></div>';
+  return '<div class="entry-animation-inspector street-list-view">'+
+    '<button type="button" class="street-add" id="addStreetBtn">＋ 添加街道</button>'+
+    '<div class="street-list">'+(rows||'<div class="sidebar-content-empty">还没有街道，点击上方按钮添加。</div>')+'</div></div>';
+}
+
+export function streetDetailHtml(state,escapeHtml,name){
+  const group=summaries(state).find((g)=>String(g.name||'')===name)||{name,count:0,from:'',to:''};
+  const images=new Map((state.streets||[]).map((s)=>[String(s.name||''),String(s.image||'')]));
+  const img=images.get(name)||'';
+  const range=[group.from,group.to].filter(Boolean).join('–');
+  return '<div class="entry-animation-inspector street-detail-view">'+
+    '<button type="button" class="street-back" data-street-back>← 街道列表</button>'+
+    '<div class="item-fields"><label><span>'+escapeHtml(range||'未分配号段')+' · '+group.count+' 个社团</span><input data-street-rename="'+escapeHtml(name)+'" value="'+escapeHtml(name)+'"></label>'+
+    '<div class="item-media"><span>街道宣传图</span><div class="item-media-row">'+
+    (img?'<img src="'+escapeHtml(img)+'" alt="">':'<div class="item-media-empty">＋</div>')+
+    '<div><button type="button" data-street-image="'+escapeHtml(name)+'">选择 / 裁剪</button>'+(img?'<button type="button" class="ghost" data-street-image-remove="'+escapeHtml(name)+'">移除</button>':'')+'</div></div></div>'+
+    '<div class="item-actions"><button type="button" class="danger" data-street-delete="'+escapeHtml(name)+'">删除街道</button></div></div></div>';
 }

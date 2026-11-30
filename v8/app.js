@@ -38,7 +38,6 @@ import {customPageItemInspectorHtml} from '/v8/editor/studio-custom-page-item-ht
 import {customPageSettingsHtml} from '/v8/editor/studio-custom-page-settings-html.js';
 import {customPageItemsPanelHtml} from '/v8/editor/studio-custom-page-items-html.js';
 import {customPageNavHtml} from '/v8/editor/studio-custom-page-nav-html.js';
-import {streetManagerHtml} from '/v8/editor/studio-street-manager-html.js';
 import {productInspectorHtml} from '/v8/editor/studio-product-inspector-html.js';
 import {collectionMeta} from '/v8/editor/studio-collection-meta.js';
 import {participationInspectorFields} from '/v8/editor/studio-participation-fields.js';
@@ -224,7 +223,7 @@ function syncStudioIdentity(){renderStudioIdentity(activeTemplate,state.eventNam
 function syncAdminProject(extra={}){
  upsertAdminProject({projectId,templateId:activeTemplate.id,name:state.eventName,extra});
 }
-const syncContentCounts=createContentCounts({collectionArray});
+const syncContentCounts=createContentCounts({collectionArray,getState:()=>state});
 // Signed-in organizers also keep each project in the Worker (D1), so it follows them across devices.
 const cloudSync=createCloudSync({
   getState:()=>state, getTemplate:()=>activeTemplate, getProjectId:()=>projectId, readCloudSession,
