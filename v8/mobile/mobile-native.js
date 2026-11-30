@@ -135,11 +135,20 @@
         el.textContent = el.textContent.replace(/手机主图（可选）/g, '主图').replace(/桌面 KV/g, '主图').replace(/手机 KV/g, '主图').replace(/封面 KV/g, '封面图').replace(/\bKV\b/g, '主图');
       });
     }
+    let frameMode = 'edit';
+    function setFrameMode(mode) {
+      if (frameMode === mode) return;
+      frameMode = mode;
+      const frame = document.querySelector('#liveFrame');
+      frame?.contentWindow?.postMessage({ type: 'OE_SET_MODE', mode }, location.origin);
+    }
     function show(next) {
+      const wasView = document.body.classList.contains('m-native-view');
       screen = next;
       scrollToken += 1;
       app.hidden = false;
       document.body.classList.remove('m-native-view');
+      if (wasView) setFrameMode('edit');
       if (mnViewBar) mnViewBar.hidden = true;
       document.documentElement.classList.remove('m-phone-pending');
       document.body.classList.add('m-native-open', 'm-native-split');
@@ -231,6 +240,7 @@
       document.body.classList.add('m-native-view');
       ensureViewBar().hidden = false;
       document.body.classList.remove('m-native-open', 'm-native-split', 'm-native-fields');
+      setFrameMode('preview');
     }
 
     app.querySelector('[data-mn-back]').addEventListener('click', () => {
