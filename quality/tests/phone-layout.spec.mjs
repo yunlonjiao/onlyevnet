@@ -22,7 +22,9 @@ test('on a phone the editor top bar keeps the publish button readable',async({pa
   await signInCloud(page,cloud,'phone-editor');
   await page.goto('/v8/?template=01-ip-only&project=phone-1');
   await expect(page.frameLocator('#liveFrame').locator('.hero')).toBeVisible();
-  const box=await page.locator('#publishBtn').boundingBox();
+  const publish=page.locator('#mNativeApp [data-mn-publish]');
+  await expect(publish).toBeVisible();
+  const box=await publish.boundingBox();
   expect(box.height).toBeLessThan(50);
   expect(box.x+box.width).toBeLessThanOrEqual(390);
   expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBeLessThanOrEqual(390);

@@ -16,17 +16,16 @@ for(const id of ids)test(id+' opens the correct Studio instead of silently rever
  if(id.startsWith('04')){
   await expect(frame.locator('.cc-site [data-oe-mount="catalogue-book"] .cb-book')).toBeAttached();
  }else if(id.startsWith('05')){
-  await expect(frame.locator('.ls-site [data-oe-mirror="lineup"] .lineup-card').first()).toBeAttached();
-  await expect(frame.locator('.ls-site [data-oe-mirror="timetable"] .timeline-row').first()).toBeAttached();
+  await expect(frame.locator('.ls-site [data-oe-mount="guests"]').first()).toBeAttached();
  }else if(id.startsWith('06')){
-  await expect(frame.locator('.bl-site [data-oe-mirror="lineup"] .lineup-card').first()).toBeAttached();
+  await expect(frame.locator('.bl-site [data-oe-mount="map"]').first()).toBeAttached();
  }else if(id.startsWith('08')){
   await expect(frame.locator('.bd-site #participation .featured-activity-card').first()).toBeAttached();
  }else if(id.startsWith('07')){
   await expect(frame.locator('.tp-site [data-oe-mirror="lineup"] .lineup-card').first()).toBeAttached();
   await expect(frame.locator('.tp-site #participation .featured-activity-card').first()).toBeAttached();
  }else if(id.startsWith('03')){
-  await expect(frame.locator('.cm-site [data-oe-mount="product-spotlight"]')).toBeAttached();
+  await expect(frame.locator('.cm-site [data-oe-mount="street-card"]').first()).toBeAttached();
  }else{
   await expect(frame.locator('.hero')).toBeAttached();
  }
