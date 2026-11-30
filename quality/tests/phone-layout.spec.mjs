@@ -112,6 +112,18 @@ test('on a phone content tabs keep their icons after re-render',async({page})=>{
   expect(again.every(Boolean)).toBe(true);
 });
 
+test('on a phone a street can take in another booth',async({page})=>{
+  await page.goto('/v8/?template=03-creator-market&project=phone-street-members');
+  await page.locator('#mNativeApp [data-page="booths"]').click();
+  await page.locator('#mNativeApp [data-page-tool="streets"]').click();
+  await page.locator('#mNativeApp .street-list-row').filter({hasText:'A 区'}).click();
+  const picker=page.locator('#mNativeApp [data-street-add-booth]');
+  await expect(picker).toBeVisible();
+  await picker.selectOption({index:1});
+  await expect(page.locator('#mNativeApp .street-member-chip')).toHaveCount(3);
+  await expect(page.locator('#mNativeApp .street-members')).toContainText('街道社团（3）');
+});
+
 test('on a phone the street tab shows its count like booths',async({page})=>{
   await page.goto('/v8/?template=03-creator-market&project=phone-street-count');
   await page.locator('#mNativeApp [data-page="booths"]').click();

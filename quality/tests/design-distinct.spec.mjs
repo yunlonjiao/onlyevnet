@@ -30,9 +30,13 @@ test('desktop streets open a list before a street detail',async({page})=>{
   const copyWidth=await firstRow.locator('.sidebar-content-copy').evaluate(el=>Math.round(el.getBoundingClientRect().width));
   expect(copyWidth).toBeGreaterThan(100);
   await expect(page.locator('.inspector-body [data-street-delete]')).toHaveCount(0);
-  await page.locator('#contentListPanel .sidebar-content-row').first().click();
+  await page.locator('#contentListPanel .sidebar-content-row').filter({hasText:'A 区'}).click();
   await expect(page.locator('.inspector-body [data-street-delete]')).toBeVisible();
   await expect(page.locator('#contentListPanel .sidebar-content-row.active')).toHaveCount(1);
+  const picker=page.locator('.inspector-body [data-street-add-booth]');
+  await expect(picker).toBeVisible();
+  await picker.selectOption({index:1});
+  await expect(page.locator('.inspector-body .street-member-chip')).toHaveCount(3);
 });
 
 test('desktop media inspectors only show the desktop upload',async({page})=>{

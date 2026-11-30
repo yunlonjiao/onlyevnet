@@ -58,6 +58,15 @@ export function createStreetManager({$, getState, setInspector, inspector, esc, 
       state.streets = (state.streets || []).filter((s) => String(s.name || '') !== target);
       save(); send({type: 'OE_REPLACE_STATE', state}); open();
     }));
+    inspector.querySelector('[data-street-add-booth]')?.addEventListener('change', (e) => {
+      const id = String(e.target.value || '');
+      if (!id) return;
+      const booth = (state.booths || []).find((b) => String(b.id || '') === id);
+      if (!booth) return;
+      checkpoint();
+      booth.street = selected;
+      save(); send({type: 'OE_REPLACE_STATE', state}); open(selected);
+    });
     inspector.querySelectorAll('[data-street-image]').forEach((btn) => btn.addEventListener('click', () => {
       const target = btn.dataset.streetImage;
       state.streets = Array.isArray(state.streets) ? state.streets : [];
