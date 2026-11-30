@@ -76,9 +76,7 @@ test('on a phone the navigation action follows the link and palette is last',asy
   expect(nbox.y).toBeGreaterThan(lbox.y+lbox.height-2);
   expect(pbox.y).toBeGreaterThan(nbox.y);
   expect(Math.abs(cbox.height-pbox.height)).toBeLessThan(2);
-  const note=page.locator('#mNativeApp .inspector-body > .inspector-note');
-  const tbox=await note.boundingBox();
-  expect(tbox.y).toBeGreaterThan(pbox.y+pbox.height-2);
+  await expect(page.locator('#mNativeApp .inspector-body > .inspector-note')).toBeHidden();
   await expect(page.locator('#mNativeApp .inspector-body')).not.toContainText('快捷操作');
 });
 

@@ -1898,3 +1898,11 @@ body.m-native-view .sidebar{backdrop-filter:none;-webkit-backdrop-filter:none;ba
 #mNativeApp .inspector-body .reference-panel > b,
 #mNativeApp .inspector-body .product-editor-head > b,
 #mNativeApp .inspector-body .guest-social-editor-head > b{display:none!important}
+
+/* Hide editorial helper prose in inspector panels */
+.inspector .inspector-note,
+.inspector-body .inspector-note,
+#mNativeApp .inspector-note{display:none!important}
+
+/* Hide helper prose everywhere in the editor UI */
+.inspector-note{display:none!important}
