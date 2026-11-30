@@ -184,7 +184,7 @@ function updateBinBar(){
 /* ---- visit statistics ---- */
 async function loadStats(){
   const project=projects.find(p=>p.id===$('#statsProject').value);
-  $('#statsCards').hidden=true;$('#statsChartBox').hidden=true;$('#statsChannelBox').hidden=true;authSetMessage('statsMessage','');
+  $('#statsCards').hidden=true;$('#statsChartBox').hidden=true;$('#statsChannelBox').hidden=true;$('#statsDeviceBox').hidden=true;authSetMessage('statsMessage','');
   if(!project){authSetMessage('statsMessage','还没有活动，先去「模板库」新建一个。');return}
   if(!readCloudSession()){authSetMessage('statsMessage','请先登录主办方账号。');return}
   try{
@@ -199,7 +199,12 @@ async function loadStats(){
     const top=Math.max(1,...rows.map(r=>r[1]));
     $('#statsChannels').innerHTML=rows.length?rows.map(r=>'<div class="stats-channel"><span></span><i style="width:'+Math.round(r[1]/top*100)+'%"></i><b></b></div>').join(''):'<p>还没有访问。</p>';
     $('#statsChannels').querySelectorAll('.stats-channel').forEach((el,i)=>{el.querySelector('span').textContent=rows[i][0];el.querySelector('b').textContent=rows[i][1]+' 次'});
-    $('#statsCards').hidden=false;$('#statsChartBox').hidden=false;$('#statsChannelBox').hidden=false;
+    const deviceLabels={mobile:'手机',tablet:'平板',desktop:'桌面'};
+    const deviceRows=['mobile','tablet','desktop'].map(k=>[deviceLabels[k],(s.devices||[]).find(d=>d.device===k)?.views||0]);
+    const deviceTop=Math.max(1,...deviceRows.map(r=>r[1]));
+    $('#statsDevices').innerHTML=deviceRows.map(r=>'<div class="stats-channel"><span></span><i style="width:'+Math.round(r[1]/deviceTop*100)+'%"></i><b></b></div>').join('');
+    $('#statsDevices').querySelectorAll('.stats-channel').forEach((el,i)=>{el.querySelector('span').textContent=deviceRows[i][0];el.querySelector('b').textContent=deviceRows[i][1]+' 次'});
+    $('#statsCards').hidden=false;$('#statsChartBox').hidden=false;$('#statsChannelBox').hidden=false;$('#statsDeviceBox').hidden=false;
   }catch(err){authSetMessage('statsMessage',authNetworkMessage(err),'error')}
 }
 function renderStatsProjects(){

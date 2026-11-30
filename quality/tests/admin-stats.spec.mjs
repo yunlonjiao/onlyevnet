@@ -27,6 +27,9 @@ test('statistics page shows the counts of a published site',async({page})=>{
   await expect(page.locator('#statsBars i')).toHaveCount(30);
   await expect(page.locator('#statsChannels')).toContainText('微博');
   await expect(page.locator('#statsChannels')).toContainText('直接访问');
+  await expect(page.locator('#statsDeviceBox')).toBeVisible();
+  await expect(page.locator('#statsDevices')).toContainText('桌面');
+  await expect(page.locator('#statsDevices')).toContainText('5 次');
 });
 
 test.describe('statistics on a phone',()=>{
@@ -50,6 +53,8 @@ test.describe('statistics on a phone',()=>{
     await expect(page.locator('#statToday')).toHaveText('4');
     await expect(page.locator('#statsCards')).toBeVisible();
     await expect(page.locator('#statsChannels')).toContainText('微博');
+    await expect(page.locator('#statsDevices')).toContainText('手机');
+    await expect(page.locator('#statsDevices')).toContainText('4 次');
     await expect(page.locator('#statsBars i')).toHaveCount(30);
     expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBeLessThanOrEqual(390);
   });

@@ -177,6 +177,16 @@ CREATE TABLE IF NOT EXISTS site_channel_stats (
   FOREIGN KEY(site_id) REFERENCES sites(id) ON DELETE CASCADE
 );
 
+-- Anonymous device class per visit (mobile/tablet/desktop, from User-Agent only).
+CREATE TABLE IF NOT EXISTS site_device_stats (
+  site_id TEXT NOT NULL,
+  device TEXT NOT NULL,
+  day TEXT NOT NULL,
+  views INTEGER NOT NULL DEFAULT 0,
+  PRIMARY KEY(site_id,device,day),
+  FOREIGN KEY(site_id) REFERENCES sites(id) ON DELETE CASCADE
+);
+
 -- Visitor question centre: an opt-in box on the visitor site, answered by the organizer.
 CREATE TABLE IF NOT EXISTS ask_settings (
   project_id TEXT PRIMARY KEY,

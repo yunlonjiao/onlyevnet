@@ -418,12 +418,17 @@ test('visits are counted per day, bots are ignored, and only the owner sees the 
   assert.equal((await visit('')).status,200);
   assert.equal((await visit(human,{purpose:'prefetch'})).status,200,'prefetch must not count as a visit');
   assert.equal((await visit(human,{},'/?from=weibo')).status,200);
+  const desktop='Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 Chrome/120 Safari/537.36';
+  assert.equal((await visit(desktop)).status,200);
   const head=await worker.fetch(new Request('https://stats-site.onlyevent.cn/',{method:'HEAD',headers:{'user-agent':human}}),env);
   assert.equal(head.status,200);
   const s=await call(env,'/api/projects/'+pid+'/stats',{token});
   assert.equal(s.data.published,true);assert.equal(s.data.days.length,30);
-  assert.equal(s.data.today,4);assert.equal(s.data.last7,4);assert.equal(s.data.total,4);
+  assert.equal(s.data.today,5);assert.equal(s.data.last7,5);assert.equal(s.data.total,5);
   assert.equal(s.data.channels.find(c=>c.channel==='weibo')?.views,1);
+  assert.equal(s.data.devices.find(d=>d.device==='mobile')?.views,4);
+  assert.equal(s.data.devices.find(d=>d.device==='desktop')?.views,1);
+  assert.equal(s.data.devices.find(d=>d.device==='tablet')?.views,0);
   const other=await signUp(env,'stats-other');
   assert.equal((await call(env,'/api/projects/'+pid+'/stats',{token:other.token})).status,404);
 });
