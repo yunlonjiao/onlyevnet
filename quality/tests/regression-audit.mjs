@@ -36,20 +36,27 @@ async function mobilePage(project) {
   await page.waitForTimeout(1200);
   return { context, page };
 }
+async function waitFor(page, fn, message, timeout = 8000, arg = null) {
+  try {
+    await page.waitForFunction(fn, arg, { timeout, polling: 100 });
+  } catch (error) {
+    throw new Error(message + ' :: ' + error.message);
+  }
+}
 async function openHomeContent(page) {
   await page.evaluate(() => document.querySelector('#mNativeApp .page-tree-row [data-page="home"]')?.click());
-  await page.waitForTimeout(450);
+  await waitFor(page, () => !!document.querySelector('#mNativeApp #pageContentNav button'), 'home content nav missing');
 }
 async function clickContentText(page, text) {
+  await waitFor(page, (t) => [...document.querySelectorAll('#mNativeApp #pageContentNav button')].some((x) => x.textContent.includes(t)), 'content tab missing: ' + text, 8000, text);
   await page.evaluate((t) => {
     const b = [...document.querySelectorAll('#mNativeApp #pageContentNav button')].find((x) => x.textContent.includes(t));
     b?.click();
   }, text);
-  await page.waitForTimeout(650);
 }
 async function openFirstItem(page) {
+  await waitFor(page, () => !!document.querySelector('#mNativeApp .sidebar-content-rows .sidebar-content-row, #mNativeApp [data-open-item]'), 'first content item missing');
   await page.evaluate(() => document.querySelector('#mNativeApp .sidebar-content-rows .sidebar-content-row, #mNativeApp [data-open-item]')?.click());
-  await page.waitForTimeout(700);
 }
 
 // 1. mobile shell geometry + back view bar
@@ -66,6 +73,11 @@ await run('mobile: 68/32 + fullscreen fields + view bar', async () => {
     assert(initial.topbar === 'none', 'old topbar visible');
     await openHomeContent(page);
     await clickContentText(page, '基本信息');
+    await waitFor(page, () => {
+      const app = document.querySelector('#mNativeApp');
+      const canvas = document.querySelector('.canvas-wrap');
+      return !!app && app.getBoundingClientRect().height >= 840 && getComputedStyle(canvas).display === 'none';
+    }, 'fields screen did not expand to full height');
     const fields = await page.evaluate(() => ({
       app: Math.round(document.querySelector('#mNativeApp').getBoundingClientRect().height),
       canvas: getComputedStyle(document.querySelector('.canvas-wrap')).display
@@ -394,6 +406,7 @@ await run('flow: ticket edit + crop + save + reopen + publish entry', async () =
     await openHomeContent(page);
     await clickContentText(page, '票务');
     await openFirstItem(page);
+    await waitFor(page, () => !!document.querySelector('#mNativeApp #inspector input[data-key="name"]'), 'ticket name input missing');
     await page.evaluate((value) => {
       const input = document.querySelector('#mNativeApp #inspector input[data-key="name"]');
       input.value = value;
@@ -407,10 +420,11 @@ await run('flow: ticket edit + crop + save + reopen + publish entry', async () =
     await page.click('#cropApply');
     await page.waitForTimeout(2500);
     await page.reload({ waitUntil: 'domcontentloaded' });
-    await page.waitForTimeout(6500);
+    await waitForMobileShell(page);
     await openHomeContent(page);
     await clickContentText(page, '票务');
     await openFirstItem(page);
+    await waitFor(page, () => !!document.querySelector('#mNativeApp #inspector input[data-key="name"]'), 'ticket name input missing after reopen');
     const saved = await page.evaluate(() => ({
       name: document.querySelector('#mNativeApp #inspector input[data-key="name"]')?.value || '',
       images: [...document.querySelectorAll('#mNativeApp #inspector .item-media img')].length
@@ -418,7 +432,7 @@ await run('flow: ticket edit + crop + save + reopen + publish entry', async () =
     assert(saved.name === name, `ticket name not persisted: ${saved.name}`);
     assert(saved.images >= 1, 'ticket image not persisted');
     await page.evaluate(() => document.querySelector('#publishBtn')?.click());
-    await page.waitForTimeout(500);
+    await waitFor(page, () => !!document.querySelector('#mNativeApp #publishDialog')?.open || !!document.querySelector('#publishDialog')?.open, 'publish dialog did not open after reopen');
     const publishOpen = await page.evaluate(() => !!document.querySelector('#mNativeApp #publishDialog')?.open || !!document.querySelector('#publishDialog')?.open);
     assert(publishOpen, 'publish dialog did not open after reopen');
     return JSON.stringify({ ...saved, publishOpen });
@@ -431,29 +445,35 @@ await run('flow: booth product delete + directory favorites', async () => {
   try {
     const productName = '流程制品';
     await page.evaluate(() => document.querySelector('#mNativeApp .page-tree-row [data-page="booths"]')?.click());
-    await page.waitForTimeout(500);
+    await waitFor(page, () => !!document.querySelector('#mNativeApp #pageContentNav button'), 'booth content nav missing');
     await page.evaluate(() => document.querySelector('#mNativeApp #pageContentNav button')?.click());
-    await page.waitForTimeout(400);
+    await waitFor(page, () => !!document.querySelector('#mNativeApp .sidebar-content-rows .sidebar-content-row'), 'booth content rows missing');
     await page.evaluate(() => document.querySelector('#mNativeApp .sidebar-content-rows .sidebar-content-row')?.click());
-    await page.waitForTimeout(700);
+    await waitFor(page, () => !!document.querySelector('#mNativeApp #inspector [data-booth-products-manage]'), 'booth product manager missing');
     const before = await page.evaluate(() => window.frames[0]?.document?.querySelectorAll('[data-directory-card][data-kind="booth"]').length || 0);
+    assert(before > 0, 'booth directory is empty before delete');
     await page.evaluate(() => document.querySelector('#mNativeApp #inspector [data-booth-products-manage]')?.click());
-    await page.waitForTimeout(400);
+    await waitFor(page, () => !!document.querySelector('#mNativeApp #inspector [data-booth-product-add]'), 'booth product add control missing');
     await page.evaluate(() => document.querySelector('#mNativeApp #inspector [data-booth-product-add]')?.click());
-    await page.waitForTimeout(700);
+    await waitFor(page, () => !!document.querySelector('#mNativeApp #inspector [data-direct-product-key="name"]'), 'new product editor missing');
     await page.evaluate((value) => {
       const input = document.querySelector('#mNativeApp #inspector [data-direct-product-key="name"]');
       input.value = value;
       input.dispatchEvent(new Event('input', { bubbles: true }));
       input.dispatchEvent(new Event('change', { bubbles: true }));
     }, productName);
-    await page.waitForTimeout(900);
+    await page.waitForFunction(({ key, value }) => {
+      try { return JSON.stringify(JSON.parse(localStorage.getItem(key) || '{}')).includes(value); } catch { return false; }
+    }, { key: 'onlyevent-studio-v8:01-ip-only:suite-flow-booth:iframe', value: productName }, { timeout: 8000 });
     await page.evaluate(() => document.querySelector('#mNativeApp #inspector [data-direct-product-back]')?.click());
-    await page.waitForTimeout(350);
+    await waitFor(page, () => !!document.querySelector('#mNativeApp #inspector [data-booth-product-back]'), 'product list back control missing');
     await page.evaluate(() => document.querySelector('#mNativeApp #inspector [data-booth-product-back]')?.click());
-    await page.waitForTimeout(350);
+    await waitFor(page, () => !!document.querySelector('#mNativeApp #inspector [data-op="delete"]'), 'booth delete control missing');
     await page.evaluate(() => document.querySelector('#mNativeApp #inspector [data-op="delete"]')?.click());
-    await page.waitForTimeout(1200);
+    await page.waitForFunction((n) => {
+      const doc = window.frames[0]?.document;
+      return !!doc && doc.querySelectorAll('[data-directory-card][data-kind="booth"]').length < n;
+    }, before, { timeout: 10000 });
     const after = await page.evaluate(() => ({
       booths: window.frames[0]?.document?.querySelectorAll('[data-directory-card][data-kind="booth"]').length || 0,
       stale: String(window.frames[0]?.document?.body?.innerText || '').includes('流程制品'),
@@ -508,9 +528,9 @@ await run('flow: staged publish record survives reopen', async () => {
     });
     await page.waitForTimeout(500);
     await page.evaluate(() => document.querySelector('#publishPrimary')?.click());
-    await page.waitForTimeout(4500);
+    await waitFor(page, () => /上线|发布|分批/.test(document.querySelector('#publishStatus')?.textContent || ''), 'publish did not complete', 15000);
+    await page.waitForFunction(() => !!localStorage.getItem('onlyevent-studio-publish:01-ip-only:suite-flow-stages:iframe'), { timeout: 12000 });
     const status = await page.evaluate(() => document.querySelector('#publishStatus')?.textContent || '');
-    assert(/上线|发布|分批/.test(status), `publish did not complete: ${status}`);
     await page.reload({ waitUntil: 'domcontentloaded' });
     await waitForMobileShell(page);
     await page.waitForFunction(() => document.querySelector('#publishBtnLabel')?.textContent === '更新网站', { timeout: 20000 });
