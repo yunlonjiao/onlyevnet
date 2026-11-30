@@ -1,6 +1,6 @@
 import {streetGroups} from '/v8/renderer/street-spotlight.js';
 
-function summaries(state){
+export function streetSummaries(state){
   const groups=streetGroups(state);
   const map=new Map(groups.map((g)=>[String(g.name||''),g]));
   (state.streets||[]).forEach((s)=>{
@@ -11,7 +11,7 @@ function summaries(state){
 }
 
 export function streetListHtml(state,escapeHtml){
-  const rows=summaries(state).map((g)=>{
+  const rows=streetSummaries(state).map((g)=>{
     const range=[g.from,g.to].filter(Boolean).join('–');
     return '<button type="button" class="street-list-row" data-street-open="'+escapeHtml(g.name)+'">'+
       '<span class="street-list-icon" aria-hidden="true">街</span>'+
@@ -24,7 +24,7 @@ export function streetListHtml(state,escapeHtml){
 }
 
 export function streetDetailHtml(state,escapeHtml,name){
-  const group=summaries(state).find((g)=>String(g.name||'')===name)||{name,count:0,from:'',to:''};
+  const group=streetSummaries(state).find((g)=>String(g.name||'')===name)||{name,count:0,from:'',to:''};
   const images=new Map((state.streets||[]).map((s)=>[String(s.name||''),String(s.image||'')]));
   const img=images.get(name)||'';
   const range=[group.from,group.to].filter(Boolean).join('–');

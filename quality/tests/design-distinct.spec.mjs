@@ -22,12 +22,12 @@ test('desktop streets open a list before a street detail',async({page})=>{
   await page.goto('/v8/?template=03-creator-market&project=desktop-street-list');
   await page.locator('[data-page="booths"]').first().click();
   await page.locator('#pageContentNav [data-page-tool="streets"]').click();
-  await expect(page.locator('#addStreetBtn')).toBeVisible();
-  await expect(page.locator('[data-street-delete]')).toHaveCount(0);
-  await page.locator('.street-list-row').first().click();
-  await expect(page.locator('[data-street-delete]')).toBeVisible();
-  await page.locator('[data-street-back]').click();
-  await expect(page.locator('#addStreetBtn')).toBeVisible();
+  await expect(page.locator('#contentListPanel [data-street-add]')).toBeVisible();
+  await expect(page.locator('#contentListPanel .sidebar-content-row').first()).toBeVisible();
+  await expect(page.locator('.inspector-body [data-street-delete]')).toHaveCount(0);
+  await page.locator('#contentListPanel .sidebar-content-row').first().click();
+  await expect(page.locator('.inspector-body [data-street-delete]')).toBeVisible();
+  await expect(page.locator('#contentListPanel .sidebar-content-row.active')).toHaveCount(1);
 });
 
 test('desktop media inspectors only show the desktop upload',async({page})=>{

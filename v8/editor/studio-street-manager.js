@@ -1,10 +1,44 @@
-import {streetListHtml, streetDetailHtml} from './studio-street-manager-html.js';
+import {streetListHtml, streetDetailHtml, streetSummaries} from './studio-street-manager-html.js';
 
 export function createStreetManager({$, getState, setInspector, inspector, esc, checkpoint, save, send}) {
+  function addStreet() {
+    const state = getState();
+    const existing = new Set((state.streets || []).map((s) => String(s.name || '').trim()));
+    (state.booths || []).forEach((b) => existing.add(String(b.street || '').trim()));
+    let name = '新街道', n = 2;
+    while (existing.has(name)) name = '新街道 ' + n++;
+    checkpoint();
+    state.streets = Array.isArray(state.streets) ? state.streets : [];
+    state.streets.push({name, image: ''});
+    state.streetOrder = Array.isArray(state.streetOrder) ? state.streetOrder : [];
+    if (!state.streetOrder.includes(name)) state.streetOrder.push(name);
+    save(); send({type: 'OE_REPLACE_STATE', state}); open(name);
+  }
+  function renderList(selected = '') {
+    const panel = document.querySelector('#contentListPanel');
+    if (!panel) return;
+    const state = getState();
+    const rows = streetSummaries(state).map((g) => {
+      const range = [g.from, g.to].filter(Boolean).join('–');
+      return '<button type="button" class="sidebar-content-row ' + (g.name === selected ? 'active' : '') + '" data-street-open="' + esc(g.name) + '">' +
+        '<span class="sidebar-content-copy"><b>' + esc(g.name) + '</b><small>' + esc(range ? range + ' · ' + g.count + ' 个社团' : g.count + ' 个社团') + '</small></span><i>›</i></button>';
+    }).join('');
+    panel.innerHTML = '<div class="sidebar-content-head"><div><b>街道</b><span>' + streetSummaries(state).length + ' 项</span></div></div>' +
+      '<div class="sidebar-content-rows">' + (rows || '<div class="sidebar-content-empty">还没有街道，点击下方按钮添加。</div>') + '</div>' +
+      '<button type="button" class="sidebar-content-add" data-street-add>＋ 添加街道</button>';
+    panel.querySelectorAll('[data-street-open]').forEach((btn) => btn.addEventListener('click', () => open(btn.dataset.streetOpen)));
+    panel.querySelector('[data-street-add]')?.addEventListener('click', addStreet);
+  }
   function open(name = '') {
     const state = getState();
     const selected = String(name || '').trim();
-    setInspector('摊位', selected ? '街道 · ' + selected : '街道', selected ? streetDetailHtml(state, esc, selected) : streetListHtml(state, esc));
+    const desktop = window.innerWidth > 820;
+    if (desktop) {
+      renderList(selected);
+      setInspector('摊位', selected ? '街道 · ' + selected : '街道', selected ? streetDetailHtml(state, esc, selected).replace('<button type="button" class="street-back" data-street-back>← 街道列表</button>', '') : '<div class="sidebar-content-empty">选择左侧街道开始编辑。</div>');
+    } else {
+      setInspector('摊位', selected ? '街道 · ' + selected : '街道', selected ? streetDetailHtml(state, esc, selected) : streetListHtml(state, esc));
+    }
     inspector.querySelectorAll('[data-street-open]').forEach((btn) => btn.addEventListener('click', () => open(btn.dataset.streetOpen)));
     inspector.querySelector('[data-street-back]')?.addEventListener('click', () => open());
     inspector.querySelectorAll('[data-street-rename]').forEach((input) => input.addEventListener('change', () => {
@@ -43,18 +77,7 @@ export function createStreetManager({$, getState, setInspector, inspector, esc, 
       street.image = '';
       save(); send({type: 'OE_REPLACE_STATE', state}); open(selected);
     }));
-    $('#addStreetBtn')?.addEventListener('click', () => {
-      const existing = new Set((getState().streets || []).map((s) => String(s.name || '').trim()));
-      (getState().booths || []).forEach((b) => existing.add(String(b.street || '').trim()));
-      let name = '新街道', n = 2;
-      while (existing.has(name)) name = '新街道 ' + n++;
-      checkpoint();
-      state.streets = Array.isArray(state.streets) ? state.streets : [];
-      state.streets.push({name, image: ''});
-      state.streetOrder = Array.isArray(state.streetOrder) ? state.streetOrder : [];
-      if (!state.streetOrder.includes(name)) state.streetOrder.push(name);
-      save(); send({type: 'OE_REPLACE_STATE', state}); open(name);
-    });
+    $('#addStreetBtn')?.addEventListener('click', addStreet);
   }
   return {open};
 }
