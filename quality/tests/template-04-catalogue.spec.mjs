@@ -65,20 +65,6 @@ test('04 catalogue turns pages, jumps from the contents and has circle cuts',asy
   await expect(frame.locator('.cb-cut')).toHaveCount(0);
 });
 
-test('04 left and right pages turn with a click',async({page})=>{
-  const {frame}=await openStudio(page,'cat-page-click');
-  await page.waitForTimeout(900);
-  await frame.locator('.cb-cover-badge').click();
-  await expect(frame.locator('.cb-page.left')).toBeVisible();
-  await page.waitForTimeout(700);
-  const right=await frame.locator('.cb-page.right').boundingBox();
-  const left=await frame.locator('.cb-page.left').boundingBox();
-  await page.mouse.click(right.x+right.width*0.8,right.y+50);
-  await expect(frame.locator('.cb-page[data-catalogue-page="3"]')).toHaveCount(1);
-  await page.mouse.click(left.x+left.width*0.2,left.y+50);
-  await expect(frame.locator('.cb-page[data-catalogue-page="1"]')).toHaveCount(1);
-});
-
 test('04 circle cuts and works open their editors',async({page})=>{
   const {frame}=await openStudio(page,'cat-edit');
   await frame.locator('.cb-cover-badge').click();
@@ -127,6 +113,16 @@ test('04 exported catalogue works on its own, as single pages on phones',async({
     await visitor.evaluate(()=>document.querySelector('.cb-cover-badge')?.click());
     await expect(visitor.locator('[data-catalogue-count]')).toHaveText(pattern);
     await expect(visitor.locator('.cb-book.is-single')).toHaveCount(viewport.width<760?1:0);
+    const pageIds=()=>visitor.locator('.cb-page').evaluateAll(pages=>pages.map(page=>page.dataset.cataloguePage));
+    const before=await pageIds();
+    const box=await visitor.locator('.cb-book').boundingBox();
+    await visitor.mouse.click(box.x+box.width*0.85,box.y+50);
+    await visitor.waitForTimeout(700);
+    const after=await pageIds();
+    expect(after).not.toEqual(before);
+    await visitor.mouse.click(box.x+box.width*0.15,box.y+50);
+    await visitor.waitForTimeout(700);
+    expect(await pageIds()).toEqual(before);
     expect(errors).toEqual([]);
     await visitor.close();
   }

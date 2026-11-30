@@ -90,6 +90,7 @@ export function mountCatalogueBook(root,data,{storageKey='oe-catalogue-page'}={}
   }
   let total=pages.length;
   const page=(i,side)=>i<0||i>=total?'<div class="cb-page cb-blank '+side+'"></div>':'<div class="cb-page cb-kind-'+pages[i].kind+' '+side+'" data-catalogue-page="'+i+'">'+pages[i].html+(i>0&&pages[i].kind!=='backcover'?'<span class="cb-folio">'+String(i+1).padStart(2,'0')+'</span>':'')+'</div>';
+  root.classList.toggle('is-editing',!!data.editable);
   root.innerHTML='<div class="cb-infobar">'+[data.status,data.date,data.location,data.venue].filter(Boolean).map(v=>'<span>'+esc(v)+'</span>').join('<i>·</i>')+'</div><div class="cb-stage"><div class="cb-book" data-catalogue-book></div><span class="cb-ribbon" aria-hidden="true"></span></div><div class="cb-controls"><button type="button" data-catalogue-step="-1" aria-label="上一页">‹</button><span data-catalogue-count></span><button type="button" data-catalogue-step="1" aria-label="下一页">›</button><input class="cb-jump" type="number" min="1" inputmode="numeric" aria-label="输入页码跳转" placeholder="页码"></div>';
   const book=root.querySelector('[data-catalogue-book]'),count=root.querySelector('[data-catalogue-count]');
   const single=()=>root.clientWidth<760;
@@ -166,7 +167,7 @@ export function mountCatalogueBook(root,data,{storageKey='oe-catalogue-page'}={}
   },{passive:true});
   book.addEventListener('click',e=>{if(book._oeSwiped){e.preventDefault();e.stopPropagation();book._oeSwiped=false}},true);
   book.addEventListener('click',e=>{
-    if(book._oeSwiped||at===0||book.classList.contains('is-closed'))return;
+    if(data.editable||book._oeSwiped||at===0||book.classList.contains('is-closed'))return;
     if(e.target.closest?.('a,button,input,select,textarea,label,[contenteditable="true"],[data-oe-field],[data-oe-image],[data-product-lightbox],[data-catalogue-goto]'))return;
     if(data.editable&&e.target.closest?.('[data-oe-item]'))return;
     let side=0;
@@ -228,6 +229,7 @@ export const catalogueBookStyle=`
 .cb-controls{display:flex;align-items:center;justify-content:center;gap:14px;margin-top:18px}
 .cb-controls button{width:42px;height:42px;border-radius:50%;cursor:pointer;font-size:24px;line-height:1}
 .cb-controls span{min-width:110px;text-align:center;font-weight:900;font-size:13px;letter-spacing:.08em}
+@media(max-width:760px){.is-editing .cb-controls{display:none!important}}
 .cb-page-head{display:flex;flex-direction:column;gap:2px}
 .cb-page-head small{font-size:10px;font-weight:900;letter-spacing:.2em}
 .cb-page-head b{font-size:clamp(18px,2.2vw,26px);font-weight:1000}
