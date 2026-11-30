@@ -35,12 +35,25 @@ export function createTrafficInspector({$, getState, setInspector, inspector, es
       send({type: 'OE_PATCH_FIELD', path: 'venueMap.transitImage', value: ''});
       open();
     });
-    $('#saveTrafficNav')?.addEventListener('click', () => {
-      checkpoint();
-      getState().navigationUrl = String($('#trafficNavInput')?.value || '').trim();
+    const nav = $('#trafficNavInput');
+    let navTimer = null, navStarted = false;
+    const commitNav = () => {
+      clearTimeout(navTimer);
+      navTimer = null;
+      if (!nav) return;
+      const value = String(nav.value || '').trim();
+      if (nav.value !== value) nav.value = value;
+      getState().navigationUrl = value;
       save();
       send({type: 'OE_REPLACE_STATE', state: getState()});
+      navStarted = false;
+    };
+    nav?.addEventListener('input', () => {
+      if (!navStarted) { checkpoint(); navStarted = true; }
+      clearTimeout(navTimer);
+      navTimer = setTimeout(commitNav, 250);
     });
+    nav?.addEventListener('blur', commitNav);
   }
   return {open};
 }

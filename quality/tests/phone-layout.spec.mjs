@@ -80,6 +80,22 @@ test('on a phone the navigation action follows the link and palette is last',asy
   await expect(page.locator('#mNativeApp .inspector-body')).not.toContainText('快捷操作');
 });
 
+test('on a phone the traffic navigation link saves without a save button',async({page})=>{
+  await page.goto('/v8/?template=03-creator-market&project=phone-traffic-nav');
+  await page.locator('#mNativeApp [data-page="home"]').click();
+  await page.locator('[data-page-tool="traffic"]:visible').click();
+  const input=page.locator('#mNativeApp #trafficNavInput');
+  await expect(input).toBeVisible();
+  await expect(page.locator('#saveTrafficNav')).toHaveCount(0);
+  await input.fill('https://uri.amap.com/marker?position=120.1,30.2');
+  await input.blur();
+  await page.waitForTimeout(900);
+  await page.reload({waitUntil:'domcontentloaded'});
+  await page.locator('#mNativeApp [data-page="home"]').click();
+  await page.locator('[data-page-tool="traffic"]:visible').click();
+  await expect(page.locator('#mNativeApp #trafficNavInput')).toHaveValue('https://uri.amap.com/marker?position=120.1,30.2');
+});
+
 test('on a phone map related entries open their field editor without edit labels',async({page})=>{
   await page.goto('/v8/?template=02-scrapbook&project=phone-map-links');
   await page.locator('#mNativeApp [data-page="home"]').click();
