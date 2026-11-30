@@ -7,6 +7,26 @@ test.use({viewport:{width:1440,height:900}});
 // matching dimensions between any two templates must stay at or below half.
 const ids=['01-ip-only','02-scrapbook','03-creator-market','04-creator-catalogue','05-live-poster','06-band-live','07-tea-party','08-birthday'];
 
+test('03 inspector keeps one header and first-module rhythm',async({page})=>{
+  await page.goto('/v8/?template=03-creator-market&project=inspector-rhythm-03');
+  const metrics=await page.evaluate(async()=>{
+    const wait=ms=>new Promise(r=>setTimeout(r,ms));
+    const measure=()=>{
+      const header=document.querySelector('.inspector-header'),body=document.querySelector('.inspector-body');
+      const first=body?.firstElementChild,second=first?.nextElementSibling;
+      return {header:header?Math.round(header.getBoundingClientRect().height):0,firstOffset:first&&body?Math.round(first.getBoundingClientRect().top-body.getBoundingClientRect().top):-1,gap:first&&second?Math.round(second.getBoundingClientRect().top-first.getBoundingClientRect().bottom):-1};
+    };
+    document.querySelector('[data-page-tool="basic"]')?.click();await wait(300);
+    const basic=measure();
+    document.querySelector('[data-page-tool="traffic"]')?.click();await wait(300);
+    return {basic,traffic:measure()};
+  });
+  expect(metrics.basic.header).toBe(metrics.traffic.header);
+  expect(metrics.basic.firstOffset).toBe(8);
+  expect(metrics.traffic.firstOffset).toBe(8);
+  expect(metrics.basic.gap).toBe(16);
+});
+
 test('03 metadata pills share one height and baseline',async({page})=>{
   await page.goto('/v8/?template=03-creator-market&project=meta-pill-03');
   const frame=page.frameLocator('#liveFrame');
