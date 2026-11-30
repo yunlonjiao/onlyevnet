@@ -74,7 +74,27 @@ test('on a phone the navigation action follows the link and palette is last',asy
   const nbox=await nav.boundingBox(),lbox=await link.boundingBox(),pbox=await palette.boundingBox();
   expect(nbox.y).toBeGreaterThan(lbox.y+lbox.height-2);
   expect(pbox.y).toBeGreaterThan(nbox.y);
+  const note=page.locator('#mNativeApp .inspector-body > .inspector-note');
+  const tbox=await note.boundingBox();
+  expect(tbox.y).toBeGreaterThan(pbox.y+pbox.height-2);
   await expect(page.locator('#mNativeApp .inspector-body')).not.toContainText('快捷操作');
+});
+
+test('on a phone media fields keep one hero and one full-width upload',async({page})=>{
+  await page.goto('/v8/?template=01-ip-only&project=phone-media-controls');
+  await page.locator('#mNativeApp [data-page="home"]').click();
+  await page.locator('[data-page-tool="hero"]:visible').click();
+  const hero=page.locator('#mNativeApp .inspector-body');
+  await expect(hero).not.toContainText('手机主图');
+  await expect(page.locator('#mNativeApp .inspector-body .item-media')).toHaveCount(1);
+
+  await page.locator('#mNativeApp [data-mn-back]').click();
+  await page.locator('[data-page-tool="map"]:visible').click();
+  const upload=page.locator('#mNativeApp #replaceImage');
+  await expect(upload).toBeVisible();
+  const box=await upload.boundingBox();
+  expect(box.width).toBeGreaterThan(200);
+  await expect(page.locator('#mNativeApp .item-media-empty')).toBeHidden();
 });
 
 test('on a phone activity and explore inspectors stay flat',async({page})=>{

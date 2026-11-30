@@ -54,7 +54,9 @@ export function createSimpleInspectors({
       const options = PALETTES[num].map(([v, l]) => '<option value="' + v + '">' + l + '</option>').join('');
       const box = document.createElement('label');
       box.innerHTML = '<span>配色方案</span><select data-palette>' + options + '</select>';
-      (inspector.querySelector('.inspector-body') || inspector).appendChild(box);
+      const body = inspector.querySelector('.inspector-body') || inspector;
+      const note = body.querySelector(':scope > .inspector-note');
+      if (note) body.insertBefore(box, note); else body.appendChild(box);
       const sel = inspector.querySelector('[data-palette]');
       if (sel) {
         sel.value = state[key] || PALETTES[num][0][0];
