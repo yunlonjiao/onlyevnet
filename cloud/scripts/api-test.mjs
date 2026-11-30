@@ -289,6 +289,9 @@ test('project config is size-checked and the list reports each project template'
   const saved=await call(env,'/api/config',{method:'PUT',token,project:projectId,body:{baseVersion:before.data.version,config:{eventName:'云端同步',templateId:'04-creator-catalogue'}}});
   assert.equal(saved.status,200);
   assert.ok(saved.data.version&&saved.data.version!==before.data.version,'save must return a new version');
+  const again=await call(env,'/api/config',{method:'PUT',token,project:projectId,body:{baseVersion:saved.data.version,config:{eventName:'云端同步',templateId:'04-creator-catalogue'}}});
+  assert.equal(again.status,200);
+  assert.ok(again.data.version&&again.data.version!==saved.data.version,'every successful save must change the version');
   const list=await call(env,'/api/projects',{token});
   assert.equal(list.data.projects.find(p=>p.id===projectId).templateId,'04-creator-catalogue');
   const back=await call(env,'/api/config',{token,project:projectId});
