@@ -285,7 +285,7 @@ async function handleMessage(m){
     requestAnimationFrame(setupHomeMotion);
   }
   if(m.type==='OE_PATCH_FIELD'){setDeep(m.path,m.value);fields.applyField(m.path,m.value);
-     if(__setlistLive)__setlistLive(m.path,m.value);if(m.path!=='heroImage'&&m.path!=='mobileHeroImage')applyEntryState();else collections.renderCatalogueBook?.();if(['eventStatus','eventStatusMode','eventStartDateTime','eventEndDateTime'].includes(m.path))applyLifecycleState()}
+     if(__setlistLive)__setlistLive(m.path,m.value);if(m.path!=='heroImage'&&m.path!=='mobileHeroImage')applyEntryState();else{collections.renderProductSpotlight?.();collections.renderCatalogueBook?.()}if(['eventStatus','eventStatusMode','eventStartDateTime','eventEndDateTime'].includes(m.path))applyLifecycleState()}
   if(m.type==='OE_REPLACE_STATE'){mountTemplate(m.state?.templateId||DEFAULT_TEMPLATE_ID);state=m.state||{};applyState(state);runtime.initRuntime();requestAnimationFrame(setupHomeMotion)}
   if(m.type==='OE_SET_MODE'){
     fields.setMode(m.mode);
@@ -293,6 +293,7 @@ async function handleMessage(m){
     else if(m.mode!=='preview')hideEntryPreview();
     applyLifecycleState();
     collections.renderCollections();
+    collections.renderProductSpotlight?.();
     participation.renderParticipation();
     fields.markEditable();
     router.applyModules();

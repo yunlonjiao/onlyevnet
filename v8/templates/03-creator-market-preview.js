@@ -700,7 +700,18 @@ body .pill.venue-nav{min-height:44px!important;height:44px!important;display:inl
   .cm-site .cm-social-avatar{font-size:9px!important;line-height:1.1;white-space:normal!important;text-align:center;padding:2px}
 }
 `;
-export const previewStyle=mobileAuditStyle+coreStyle+marketStyle+referenceStyle+hotStyle+spaceStyle+phoneFix+splashStyle+layoutStyle+orderStyle+overrideStyle;
+const carouselStyle=`
+.cm-site .kv .cm-hero-slides{position:absolute;inset:0;overflow:hidden;border-radius:inherit}
+.cm-site .cm-hero-slide{position:absolute;inset:0;background-size:cover;background-position:center;opacity:0;transform:scale(1.03);transition:opacity .8s ease,transform 1.2s ease}
+.cm-site .cm-hero-slide.active{opacity:1;transform:scale(1)}
+.cm-site .cm-hero-label{position:absolute;left:18px;bottom:16px;z-index:2;max-width:min(70%,520px);padding:7px 12px;border-radius:8px;background:#0b0a1ccc;color:#fff;font-size:12px;font-weight:800;line-height:1.35;backdrop-filter:blur(6px)}
+.cm-site .cm-hero-nav{position:absolute;right:14px;bottom:12px;z-index:3;display:flex;align-items:center;gap:6px;padding:4px 6px;border-radius:999px;background:#0b0a1ccc;backdrop-filter:blur(6px)}
+.cm-site .cm-hero-nav button{width:28px;height:28px;border:0;border-radius:50%;background:#ffffff1f;color:#fff;font-size:18px;line-height:1;cursor:pointer}
+.cm-site .cm-hero-nav button:hover{background:#ffffff38}
+.cm-site .cm-hero-nav span{min-width:44px;text-align:center;color:#fff;font-size:11px;font-weight:800}
+@media(max-width:800px){.cm-site .cm-hero-label{left:12px;bottom:12px;font-size:10px;padding:5px 9px}.cm-site .cm-hero-nav{right:10px;bottom:10px}.cm-site .cm-hero-nav button{width:26px;height:26px}}
+`;
+export const previewStyle=mobileAuditStyle+coreStyle+marketStyle+referenceStyle+hotStyle+spaceStyle+phoneFix+splashStyle+layoutStyle+orderStyle+overrideStyle+carouselStyle;
 
 const loader=`<div class="loader cm-entry" id="loader"><div class="gate cm-entry-gate" role="button" tabindex="0" aria-label="点击进入活动网站"><div class="cm-entry-card"><div class="cm-splash-bars" aria-hidden="true"><i></i><i></i><i></i></div><div class="entry-photo cm-entry-photo" aria-label="活动KV"></div><div class="cm-entry-info"><span class="cm-entry-kicker">同人创作展</span><b class="entry-ticket-title">BILIBILI ONLY</b><span class="entry-ticket-subtitle"></span><div class="cm-entry-meta"><span class="entry-ticket-date-wrap"><b class="entry-ticket-date"></b></span><span class="entry-ticket-time-wrap"><b class="entry-ticket-time"></b></span><span class="entry-ticket-location-wrap"><b class="entry-ticket-location"></b></span></div><div class="cm-entry-progress"><i></i></div><span class="cm-entry-hint">点击进入 ›</span></div></div><span class="entry-ticket-label" hidden></span><span class="stub-barcode" hidden></span><span class="stub-code" hidden><span class="entry-serial"></span></span></div><button class="skip" id="skip">跳过 →</button></div>`;
 
@@ -710,7 +721,7 @@ const pageHead=(ey,title)=>'<div class="head"><div><span class="ey">'+ey+'</span
 export const previewBody=`<div class="cm-site">${loader}
 
 <main id="top">
-<section class="hero"><div class="wrap"><div class="hero-art"><div class="kv"><strong class="cm-kv-fallback" data-oe-field="eventName">BILIBILI ONLY</strong></div></div></div></section>
+<section class="hero"><div class="wrap"><div class="hero-art"><div class="kv" data-oe-mount="hero-carousel"><strong class="cm-kv-fallback" data-oe-field="eventName">BILIBILI ONLY</strong></div></div></div></section>
 <section class="cm-headline oe-home-only"><div class="wrap"><div class="cm-title"><span class="hero-kicker">同人创作展</span><h1 data-oe-field="eventName">BILIBILI ONLY</h1><p data-oe-field="tagline"></p></div><div class="meta"><span class="pill cm-status" data-oe-status="event">活动状态</span><span class="pill" data-oe-field="date"></span><span class="pill" data-oe-field="location"></span><a class="pill venue-nav" href="#map-home" data-oe-field="edition"></a></div></div></section>
 
 <div class="cm-cols oe-home-only"><div class="cm-feed">

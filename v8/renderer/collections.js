@@ -1,5 +1,6 @@
 import {spotlightItems,mountProductSpotlight} from '/v8/renderer/product-spotlight.js';
 import {streetGroups,mountStreetCard,mountStreetLegend,mountProductTiles,mountStreetBanners} from '/v8/renderer/street-spotlight.js';
+import {mountHeroCarousel} from '/v8/renderer/hero-carousel.js';
 import {venueMapList,mapCarouselMarkup,bindMapCarousels} from '/v8/renderer/map-carousel.js';
 import {catalogueBookData,mountCatalogueBook} from '/v8/renderer/catalogue-book.js';
 import {ticketMarkup,guestMarkup,scheduleMarkup,updateMarkup,sponsorMarkup,boothMarkup,productMarkup,guideMarkup,communityMarkup,mapLinkMarkup} from '/v8/renderer/ip-only-component-adapters.js';
@@ -561,6 +562,8 @@ export function createCollections({qs:$,qsa:qa,escapeHtml:esc,getState,getMode,s
   }
   function renderProductSpotlight(){
     const state=getState();
+    const heroCarousel=mount('hero-carousel');
+    if(heroCarousel)mountHeroCarousel(heroCarousel,state,{autoplay:getMode()!=='edit',esc});
     const key=String(state.projectId||state.eventName||'event');
     const streetCard=mount('street-card');
     if(streetCard)mountStreetCard(streetCard,state,{esc,storageKey:'oe-street:'+key});
@@ -685,7 +688,7 @@ export function createCollections({qs:$,qsa:qa,escapeHtml:esc,getState,getMode,s
       target.classList.add('cm-jump-hit');setTimeout(()=>target.classList.remove('cm-jump-hit'),1600);
     });
   }
-  return {openGiftLightbox,renderRibbon,renderTickets,renderHighlights,renderSchedule,renderGuide,renderMap,renderBooths,renderGuests,renderHomeMirrors,renderUpdates,renderCommunity,renderSponsors,renderCustomPages,renderOptionalPages,renderFooter,renderCollections,renderCatalogueBook,enhanceImages};
+  return {openGiftLightbox,renderRibbon,renderTickets,renderHighlights,renderSchedule,renderGuide,renderMap,renderBooths,renderGuests,renderHomeMirrors,renderUpdates,renderCommunity,renderSponsors,renderCustomPages,renderOptionalPages,renderFooter,renderCollections,renderProductSpotlight,renderCatalogueBook,enhanceImages};
 }
 
 function guideLabel(){return document.documentElement.dataset.oeGuideLabel||'观展指南'}

@@ -1,5 +1,6 @@
 import {spotlightItems,mountProductSpotlight} from '/v8/renderer/product-spotlight.js';
-import {mountStreetCard,mountStreetLegend,mountProductTiles,mountStreetBanners} from '/v8/renderer/street-spotlight.js';
+import {streetGroups,mountStreetCard,mountStreetLegend,mountProductTiles,mountStreetBanners} from '/v8/renderer/street-spotlight.js';
+import {mountHeroCarousel,heroCarouselItems} from '/v8/renderer/hero-carousel.js';
 import {bindMapCarousels} from '/v8/renderer/map-carousel.js';
 import {catalogueBookData,mountCatalogueBook} from '/v8/renderer/catalogue-book.js';
 export function createStandaloneExporter({getState,previewStyle,runtimeExtraStyle='',escapeHtml:esc}){
@@ -54,6 +55,9 @@ export function createStandaloneExporter({getState,previewStyle,runtimeExtraStyl
       if(catalogue&&S.presentationProfile?.catalogueBook!==false)(${mountCatalogueBook.toString()})(catalogue,(${catalogueBookData.toString()})(S),{storageKey:'oe-catalogue:'+String(S.projectId||S.eventName||'event')});
       const spotlight=$('[data-oe-mount="product-spotlight"]');
       if(spotlight&&S.presentationProfile?.productSpotlight!==false)(${mountProductSpotlight.toString()})(spotlight,(${spotlightItems.toString()})(S),{autoplay:true,storageKey:'oe-spotlight:'+String(S.projectId||S.eventName||'event')});      const escV=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+      const heroCar=$('[data-oe-mount="hero-carousel"]');
+      if(heroCar)(${mountHeroCarousel.toString()})(heroCar,S,{autoplay:true,esc:escV,items:(${heroCarouselItems.toString()})(S)});
+      const streetGroups=(${streetGroups.toString()});
       const stCard=$('[data-oe-mount="street-card"]');
       if(stCard)(${mountStreetCard.toString()})(stCard,S,{esc:escV,storageKey:'oe-street:'+String(S.projectId||S.eventName||'event')});
       const stBanners=$('[data-oe-mount="street-banners"]');
