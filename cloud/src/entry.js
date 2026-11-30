@@ -11,7 +11,7 @@ import { cleanupInactiveSites } from './cleanup.js';
 
 export default {
   async scheduled(event,env,ctx){ctx.waitUntil(cleanupInactiveSites(env));},
-  async fetch(req,env){
+  async fetch(req,env,ctx){
     try{
       const url=new URL(req.url),path=url.pathname;
       if(req.method==='OPTIONS'){const origin=corsOrigin(req,env);return new Response(null,{status:204,headers:origin?{'access-control-allow-origin':origin,'access-control-allow-methods':CORS_ALLOW_METHODS,'access-control-allow-headers':CORS_ALLOW_HEADERS,'access-control-max-age':'86400','vary':'Origin'}:{}})}
@@ -31,15 +31,15 @@ export default {
       if(hostSlug&&path==='/sw.js'&&req.method==='GET')return new Response(VISITOR_SW,{headers:VISITOR_SW_HEADERS});
       if(hostSlug&&path==='/robots.txt')return new Response('User-agent: *\nAllow: /\n',{headers:{'content-type':'text/plain; charset=utf-8','cache-control':'public,max-age=3600'}});
       if(hostSlug&&path==='/favicon.ico')return new Response(null,{status:204,headers:{'cache-control':'public,max-age=86400'}});
-      if(hostSlug)return await serveSlug(req,env,hostSlug);
-      const sp=path.match(/^\/s\/([a-zA-Z0-9_-]+)\/?$/);if(sp&&req.method==='GET')return await serveSlug(req,env,sp[1]);
+      if(hostSlug)return await serveSlug(req,env,hostSlug,ctx);
+      const sp=path.match(/^\/s\/([a-zA-Z0-9_-]+)\/?$/);if(sp&&req.method==='GET')return await serveSlug(req,env,sp[1],ctx);
       if(path==='/')return redirect('/admin/');
       if(path==='/admin')return redirect('/admin/');
       const assetResponse=await env.ASSETS.fetch(req);
       if(path.startsWith('/v8/')||path.startsWith('/admin/')||path==='/robots.txt'){
         // The editor loads same-origin module graphs: keep them revalidated and un-framable from other sites.
         const headers=new Headers(assetResponse.headers);
-        headers.set('x-content-type-options','nosniff');headers.set('referrer-policy','strict-origin-when-cross-origin');headers.set('x-frame-options','SAMEORIGIN');headers.set('content-security-policy',CONTENT_SECURITY_POLICY);headers.set('cache-control','no-store, max-age=0');
+        headers.set('x-content-type-options','nosniff');headers.set('referrer-policy','strict-origin-when-cross-origin');headers.set('x-frame-options','SAMEORIGIN');headers.set('content-security-policy',CONTENT_SECURITY_POLICY);headers.set('cache-control','no-cache, must-revalidate');
         return new Response(assetResponse.body,{status:assetResponse.status,statusText:assetResponse.statusText,headers});
       }
       if(path.startsWith('/collect/')||path.startsWith('/signup/')){
@@ -51,7 +51,7 @@ export default {
       }
       if(path.startsWith('/admin/')){
         const headers=new Headers(assetResponse.headers);
-        headers.set('cache-control','no-store, no-cache, must-revalidate');
+        headers.set('cache-control','private, no-cache, must-revalidate');
         headers.set('pragma','no-cache');
         headers.set('expires','0');
         headers.set('x-content-type-options','nosniff');headers.set('referrer-policy','strict-origin-when-cross-origin');headers.set('x-frame-options','SAMEORIGIN');
