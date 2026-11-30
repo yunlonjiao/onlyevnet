@@ -148,6 +148,11 @@ test('on a phone the street tab shows its count like booths',async({page})=>{
   await expect(rows.first()).toBeVisible();
   const rowWidth=await rows.first().evaluate(el=>Math.round(el.getBoundingClientRect().width));
   expect(rowWidth).toBeGreaterThan(350);
+  const rhythm=await rows.evaluateAll(list=>{
+    const a=list[0].getBoundingClientRect(),b=list[1].getBoundingClientRect();
+    return {height:Math.round(a.height),gap:Math.round(b.top-a.bottom)};
+  });
+  expect(rhythm).toEqual({height:64,gap:18});
   await rows.first().click();
   await expect(page.locator('#mNativeApp [data-street-delete]')).toBeVisible();
   await page.locator('#mNativeApp [data-street-back]').click();
