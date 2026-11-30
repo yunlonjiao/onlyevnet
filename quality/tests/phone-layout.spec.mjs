@@ -172,6 +172,17 @@ test('on a phone the catalogue book turns with a touch swipe',async({page})=>{
   await expect(book.locator('[data-catalogue-page="1"]')).toHaveCount(1);
 });
 
+test('on a phone a catalogue edit returns to the matching book section',async({page})=>{
+  await page.goto('/v8/?template=04-creator-catalogue&project=phone-book-return');
+  await page.locator('#mNativeApp [data-page="home"]').click();
+  await page.locator('#mNativeApp [data-page-content-manager="booths"]').click();
+  await page.locator('#mNativeApp .sidebar-content-row').first().click();
+  await page.locator('#mNativeApp [data-mn-back]').click();
+  await page.waitForTimeout(800);
+  const pageKind=await page.locator('#liveFrame').evaluate(f=>f.contentDocument.querySelector('[data-catalogue-book] .cb-page')?.className||'');
+  expect(pageKind).toContain('cb-kind-circles');
+});
+
 test('on a phone a street can take in another booth',async({page})=>{
   await page.goto('/v8/?template=03-creator-market&project=phone-street-members');
   await page.locator('#mNativeApp [data-page="booths"]').click();

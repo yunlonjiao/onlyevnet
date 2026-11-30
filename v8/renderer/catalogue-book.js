@@ -167,6 +167,12 @@ export function mountCatalogueBook(root,data,{storageKey='oe-catalogue-page'}={}
   book.addEventListener('click',e=>{if(book._oeSwiped){e.preventDefault();e.stopPropagation();book._oeSwiped=false}},true);
   root.tabIndex=0;
   root.addEventListener('keydown',e=>{if(e.key==='ArrowRight'){e.preventDefault();go(at+(single()?1:2))}if(e.key==='ArrowLeft'){e.preventDefault();go(at-(single()?1:2))}});
+  book._oeCatalogueGoKind=(kind)=>{
+    const target=kind==='cover'?0:starts[kind];
+    if(target==null)return false;
+    go(target);
+    return true;
+  };
   if(typeof ResizeObserver==='function'){let wasSingle=single();new ResizeObserver(()=>{if(single()!==wasSingle&&!busy){wasSingle=single();render()}}).observe(root)}
   render();
   // Generic pagination: measure list pages and push whatever overflows to continuation pages.

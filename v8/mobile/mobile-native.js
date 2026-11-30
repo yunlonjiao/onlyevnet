@@ -166,16 +166,33 @@
         if (path) el = doc.querySelector('[data-oe-field="' + path + '"]') || doc.querySelector('[data-oe-image="' + path + '"]');
         if (!el && path) {
           const p = String(path);
-          if (/^hero|^sticker|^tagline$|^date$|^location$|^edition$/.test(p)) el = doc.querySelector('.hero');
-          else if (/^ribbon/.test(p)) el = doc.querySelector('.ribbon,#ribbon,.ribbon-track');
-          else if (/^ticket/.test(p)) el = doc.querySelector('#tickets,#ticket');
-          else if (/^venueMap|^map/.test(p)) el = doc.querySelector('#map-home,#map');
-          else if (/^booths|^streets/.test(p)) el = doc.querySelector('#booths');
-          else if (/^guests/.test(p)) el = doc.querySelector('#guests,#home-guests');
-          else if (/^guide/.test(p)) el = doc.querySelector('#guide,#home-guide');
-          else if (/^socialLinks|^community/.test(p)) el = doc.querySelector('#community');
-          else if (/^sponsors/.test(p)) el = doc.querySelector('#sponsors');
-          else if (/^updates/.test(p)) el = doc.querySelector('#updates');
+          const book = doc.querySelector('[data-catalogue-book]');
+          if (book && typeof book._oeCatalogueGoKind === 'function') {
+            let kind = '';
+            if (/^heroImage|^cover/.test(p)) kind = 'cover';
+            else if (/^updates|^news/.test(p)) kind = 'news';
+            else if (/^ticket/.test(p)) kind = 'tickets';
+            else if (/^venueMap|^map/.test(p)) kind = 'venue';
+            else if (/^booths|^circles/.test(p)) kind = 'circles';
+            else if (/^streets/.test(p)) kind = 'streets';
+            else if (/^guide|^rules/.test(p)) kind = 'rules';
+            else if (/^traffic/.test(p)) kind = 'traffic';
+            else if (/^socialLinks|^community/.test(p)) kind = 'community';
+            else if (/^sponsors/.test(p)) kind = 'sponsors';
+            if (kind && book._oeCatalogueGoKind(kind)) el = book;
+          }
+          if (!el) {
+            if (/^hero|^sticker|^tagline$|^date$|^location$|^edition$/.test(p)) el = doc.querySelector('.hero');
+            else if (/^ribbon/.test(p)) el = doc.querySelector('.ribbon,#ribbon,.ribbon-track');
+            else if (/^ticket/.test(p)) el = doc.querySelector('#tickets,#ticket');
+            else if (/^venueMap|^map/.test(p)) el = doc.querySelector('#map-home,#map');
+            else if (/^booths|^streets/.test(p)) el = doc.querySelector('#booths');
+            else if (/^guests/.test(p)) el = doc.querySelector('#guests,#home-guests');
+            else if (/^guide/.test(p)) el = doc.querySelector('#guide,#home-guide');
+            else if (/^socialLinks|^community/.test(p)) el = doc.querySelector('#community');
+            else if (/^sponsors/.test(p)) el = doc.querySelector('#sponsors');
+            else if (/^updates/.test(p)) el = doc.querySelector('#updates');
+          }
         }
         if (!el) return;
         el.scrollIntoView({ behavior: 'smooth', block: 'center' });
