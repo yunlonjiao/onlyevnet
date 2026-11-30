@@ -9,9 +9,11 @@ const ids=['01-ip-only','02-scrapbook','03-creator-market','04-creator-catalogue
 
 test('desktop 03 guide shows the rules content instead of home',async({page})=>{
   await page.goto('/v8/?template=03-creator-market&project=desktop-guide-route');
+  const frame=page.frameLocator('#liveFrame');
+  await expect(frame.locator('#booths')).toBeAttached();
   await page.locator('[data-page="booths"]').first().click();
   await page.locator('[data-page="guide"]').first().click();
-  const state=await page.frameLocator('#liveFrame').locator('body').evaluate(()=>{
+  const state=await frame.locator('body').evaluate(()=>{
     const d=document,rules=d.querySelector('#rules'),hero=d.querySelector('.hero');
     return {page:d.body.dataset.oeCurrentPage,rules:rules?getComputedStyle(rules).display:'',hero:hero?getComputedStyle(hero).display:''};
   });
