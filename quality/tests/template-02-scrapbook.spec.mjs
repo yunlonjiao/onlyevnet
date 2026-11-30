@@ -101,7 +101,7 @@ test.describe('Template 02 scrapbook — Shared Core acceptance',()=>{
     const frame=page.frameLocator('#liveFrame');
     // Preview mode is posted to the iframe; wait until the renderer is listening.
     await expect(frame.locator('.trip-logo [data-oe-field="eventName"]')).toHaveAttribute('contenteditable','true');
-    await page.locator('#previewBtn').click();
+    await page.locator('#liveFrame').evaluate(iframe=>iframe.contentWindow.postMessage({type:'OE_SET_MODE',mode:'preview'},location.origin));
     // Wait for renderer mode propagation before any visitor-only favorite or wishlist interaction.
     await expect(frame.locator('html')).toHaveClass(/oe-preview/);
     // The entry gate may already be hidden; close it through the supported renderer command.
@@ -116,13 +116,13 @@ test.describe('Template 02 scrapbook — Shared Core acceptance',()=>{
     await search.fill('星屑工房');
     await expect(frame.locator('[data-directory-card][data-kind="booth"]:visible')).toHaveCount(1);
 
-    const favorite=frame.locator('[data-favorite-booth]').first();
+    const favorite=frame.locator('[data-favorite-booth]:visible').first();
     await favorite.click();
     await expect(favorite).toHaveAttribute('aria-pressed','true');
 
     await frame.locator('[data-directory-view-btn="products"]').click();
     await expect(frame.locator('.scrap-product').first()).toBeVisible();
-    const wish=frame.locator('[data-wishlist-product]').first();
+    const wish=frame.locator('[data-wishlist-product]:visible').first();
     await wish.click();
     await expect(wish).toHaveAttribute('aria-pressed','true');
   });
@@ -148,20 +148,24 @@ test.describe('Template 02 scrapbook — Shared Core acceptance',()=>{
     await page.goto('/v8/?template=02-scrapbook&project=template02-entry');
     const frame=page.frameLocator('#liveFrame');
 
-    await expect(frame.locator('[data-oe-field="eventName"]').first()).toContainText('STARDUST ONLY');
+    await expect(frame.locator('[data-oe-field="eventName"]').first()).toContainText('BILIBILI ONLY');
+    const popupPromise=page.waitForEvent('popup');
     await page.locator('#previewBtn').click();
-    await expect(frame.locator('#loader.scrap-entry')).toBeVisible();
-    await expect(frame.locator('.scrap-entry-gate')).toBeVisible();
+    const popup=await popupPromise;
+    const preview=popup.frameLocator('#previewFrame');
+    await expect(preview.locator('#loader.scrap-entry')).toBeVisible();
+    await expect(preview.locator('.scrap-entry-gate')).toBeVisible();
 
-    const gateStyle=await frame.locator('.scrap-entry-gate').evaluate(el=>{
+    const gateStyle=await preview.locator('.scrap-entry-gate').evaluate(el=>{
       const s=getComputedStyle(el);
       return {columns:s.gridTemplateColumns,bg:s.backgroundColor,borderRadius:s.borderRadius};
     });
     expect(gateStyle.columns).not.toContain('1.65fr');
     expect(gateStyle.borderRadius).not.toBe('22px');
 
-    await frame.locator('.scrap-entry-gate').click();
-    await expect.poll(()=>frame.locator('#loader').evaluate(el=>el.classList.contains('hide')),{timeout:8000}).toBe(true);
+    await preview.locator('#skip').click();
+    await expect.poll(()=>preview.locator('#loader').evaluate(el=>el.classList.contains('hide')),{timeout:8000}).toBe(true);
+    await popup.close();
   });
   test('mirrors event identity across hero, navigation and entry ticket',async({page})=>{
     await page.goto('/v8/?template=02-scrapbook&project=template02-mirrors');
@@ -246,7 +250,7 @@ test.describe('Template 02 scrapbook — Shared Core acceptance',()=>{
     await expect(frame.locator('[data-oe-status="event"]')).toContainText('活动');
     await expect(frame.locator('.trip-hero-visual .trip-kv-placeholder small')).toContainText('A SIDE / GOOD MEMORIES');
     await expect(frame.locator('.scrap-pass-watermark .stamp-svg textPath').first()).toContainText('YOUR SPECIAL JOURNEY');
-    await expect(frame.locator('.scrap-pass-watermark #oe-clover-heart').first()).toBeAttached();
+    await expect(frame.locator('.scrap-pass-watermark [id^="oe-clover-heart-"]').first()).toBeAttached();
     await page.locator('#liveFrame').evaluate(iframe=>{
       const win=iframe.contentWindow;
       win.postMessage({type:'OE_PATCH_FIELD',path:'eventStatusMode',value:'manual'},location.origin);

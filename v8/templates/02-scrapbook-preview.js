@@ -2767,6 +2767,7 @@ body[data-oe-template="02-scrapbook"] .trip-ticket-section [hidden]{
  button{min-width:44px;min-height:44px}
 }}}
 html body[data-oe-template="02-scrapbook"] .trip-footer{display:grid!important}
+html body[data-oe-template="02-scrapbook"] #booths .scrap-booth footer{display:flex!important}
 @media(max-width:600px){
  html body[data-oe-template="02-scrapbook"] .trip-hero,html body .trip-hero{display:flex!important;flex-direction:column!important;min-height:0!important}
  html body[data-oe-template="02-scrapbook"] .trip-hero-visual,html body .trip-hero-visual{position:relative!important;inset:auto!important;min-height:62svh!important;height:auto!important}
