@@ -54,6 +54,7 @@ test('stage failure keeps the published site record', async () => {
   assert.ok(!calls.some(([name]) => name === 'clearRecord'), 'must not clear the published record');
   const saves = calls.filter(([name]) => name === 'saveRecord');
   assert.equal(saves.at(-1)[1].staged, false);
+  assert.ok(!calls.some(([name, value]) => name === 'setPending' && value === null), 'pending stages must be kept for retry');
   assert.match(statusEl.textContent, /分批公开.*未完成/);
 });
 

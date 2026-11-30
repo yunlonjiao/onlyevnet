@@ -6,10 +6,10 @@ test.use({viewport:{width:1440,height:900}});
 test('a signed-in organizer\'s project follows them to a second device',async({page,browser})=>{
   const cloud=await useCloudPublisher(page);
   await signInCloud(page,cloud,'sync-organizer');
-  await page.goto('/v8/?template=04-creator-catalogue&project=device-one');
-  const brand=page.frameLocator('#liveFrame').locator('.brand');
-  await expect(brand).toHaveAttribute('contenteditable','true');
-  await brand.click();
+  await page.goto('/v8/?template=01-ip-only&project=device-one');
+  const field=page.frameLocator('#liveFrame').locator('[data-oe-field="eventName"]').first();
+  await expect(field).toHaveAttribute('contenteditable','true');
+  await field.click();
   await page.keyboard.press('Control+A');
   await page.keyboard.type('跨设备同步测试');
   await expect(page.locator('#saveState')).toHaveText('已保存 · 云端已同步',{timeout:15000});
@@ -23,8 +23,8 @@ test('a signed-in organizer\'s project follows them to a second device',async({p
   await phone.goto('/admin/');
   await expect(phone.locator('#projectGrid .project-card')).toContainText('跨设备同步测试');
   await phone.locator('.edit-project').click();
-  await expect(phone).toHaveURL(/template=04-creator-catalogue/);
-  await expect(phone.frameLocator('#liveFrame').locator('.hero-copy h1,.cb-cover h3')).toHaveText('跨设备同步测试');
+  await expect(phone).toHaveURL(/template=01-ip-only/);
+  await expect(phone.frameLocator('#liveFrame').locator('[data-oe-field="eventName"]').first()).toHaveText('跨设备同步测试');
   await second.close();
 });
 

@@ -106,11 +106,20 @@ export async function listCloudTrash(){return (await api('/api/projects?trash=1'
 export async function listCloudProjects(){
   return (await api('/api/projects')).projects||[];
 }
-export async function loadCloudConfig(projectId){
-  return (await api('/api/config',{projectId})).config||null;
+const CONFIG_VERSION_KEY='onlyevent-cloud-config-version:';
+export function getCloudConfigVersion(projectId){
+  try{return localStorage.getItem(CONFIG_VERSION_KEY+projectId)||''}catch{return ''}
 }
-export async function saveCloudConfig({projectId,config}){
-  return api('/api/config',{method:'PUT',projectId,body:{config}});
+export function setCloudConfigVersion(projectId,version){
+  try{if(version)localStorage.setItem(CONFIG_VERSION_KEY+projectId,String(version))}catch{}
+}
+export async function loadCloudConfig(projectId){
+  return api('/api/config',{projectId});
+}
+export async function saveCloudConfig({projectId,config,baseVersion}){
+  const data=await api('/api/config',{method:'PUT',projectId,body:{config,baseVersion}});
+  setCloudConfigVersion(projectId,data.version);
+  return data;
 }
 export async function restoreCloudProject(projectId){
   return api('/api/projects/'+encodeURIComponent(projectId)+'/restore',{method:'POST',body:{}});

@@ -9,7 +9,7 @@ import {bindStudioField} from '/v8/editor/studio-field.js';
 import {renderInspector,syncStudioIdentity as renderStudioIdentity,migrateDemoEventName} from '/v8/editor/studio-chrome.js';
 import {streetGroups} from '/v8/renderer/street-spotlight.js';
 import {DEFAULT_TEMPLATE_ID,getTemplate} from '/v8/templates/registry.js';
-import {cleanSlug,suggestSlug,isValidSlug,readCloudSession,ensureCloudProjectFor,saveCloudConfig,uploadCloudImage,PROMO_CHANNELS,setSiteStages,listCloudProjects,getCloudSite} from '/v8/publisher.js';
+import {cleanSlug,suggestSlug,isValidSlug,readCloudSession,ensureCloudProjectFor,loadCloudConfig,saveCloudConfig,getCloudConfigVersion,uploadCloudImage,PROMO_CHANNELS,setSiteStages,listCloudProjects,getCloudSite} from '/v8/publisher.js';
 import {migrateCreatorMarketState} from '/v8/templates/creator-market-migration.js';
 import {GUIDE_OLD_PLACEHOLDER_TEXT,CUSTOM_PAGE_LAYOUTS} from '/v8/editor/studio-constants.js';
 import {esc} from '/v8/editor/studio-format.js';
@@ -228,7 +228,8 @@ const syncContentCounts=createContentCounts({collectionArray});
 // Signed-in organizers also keep each project in the Worker (D1), so it follows them across devices.
 const cloudSync=createCloudSync({
   getState:()=>state, getTemplate:()=>activeTemplate, getProjectId:()=>projectId, readCloudSession,
-  ensureCloudProjectFor, saveCloudConfig, syncAdminProject, saveStateEl:saveState, getRevision:()=>saveImpl.revision()
+  ensureCloudProjectFor, loadCloudConfig, saveCloudConfig, getCloudConfigVersion,
+  syncAdminProject, saveStateEl:saveState, getRevision:()=>saveImpl.revision(), toast
 });
 const {available:cloudSyncAvailable, schedule:scheduleCloudSync, sync:syncToCloud}=cloudSync;
 let saveImpl;

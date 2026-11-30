@@ -33,7 +33,9 @@ export function createPublishFlow({
             await setSiteStages(result.siteId, pending);
             saveRecord({...published, staged: !!pending.length});
           } catch (stageError) {
-            setPending(null);
+            // Keep the staged configuration so the organizer can retry without rebuilding it.
+            saveRecord({...published, staged: false});
+            renderDialog();
             statusEl.textContent = '网站已发布，但分批公开设置未完成，可重新设置。';
             toast('网站已发布，分批公开未完成');
             return;

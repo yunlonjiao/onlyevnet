@@ -285,14 +285,32 @@ test('project config is size-checked and the list reports each project template'
   const env=createEnv();
   const {token}=await signUp(env,'sync-user');
   const projectId=await newProject(env,token);
-  const saved=await call(env,'/api/config',{method:'PUT',token,project:projectId,body:{config:{eventName:'云端同步',templateId:'04-creator-catalogue'}}});
+  const before=await call(env,'/api/config',{token,project:projectId});
+  const saved=await call(env,'/api/config',{method:'PUT',token,project:projectId,body:{baseVersion:before.data.version,config:{eventName:'云端同步',templateId:'04-creator-catalogue'}}});
   assert.equal(saved.status,200);
+  assert.ok(saved.data.version&&saved.data.version!==before.data.version,'save must return a new version');
   const list=await call(env,'/api/projects',{token});
   assert.equal(list.data.projects.find(p=>p.id===projectId).templateId,'04-creator-catalogue');
   const back=await call(env,'/api/config',{token,project:projectId});
   assert.equal(back.data.config.eventName,'云端同步');
-  const huge=await call(env,'/api/config',{method:'PUT',token,project:projectId,body:{config:{heroImage:'x'.repeat(1900001)}}});
+  const huge=await call(env,'/api/config',{method:'PUT',token,project:projectId,body:{baseVersion:back.data.version,config:{heroImage:'x'.repeat(1900001)}}});
   assert.equal(huge.status,413);
+});
+
+test('a stale config write is rejected instead of overwriting a newer version',async()=>{
+  const env=createEnv();
+  const {token}=await signUp(env,'config-conflict-user');
+  const projectId=await newProject(env,token);
+  const first=await call(env,'/api/config',{token,project:projectId});
+  const staleVersion=first.data.version;
+  const saved=await call(env,'/api/config',{method:'PUT',token,project:projectId,body:{baseVersion:staleVersion,config:{eventName:'第一个人保存'}}});
+  assert.equal(saved.status,200);
+  const stale=await call(env,'/api/config',{method:'PUT',token,project:projectId,body:{baseVersion:staleVersion,config:{eventName:'第二个人用旧版本覆盖'}}});
+  assert.equal(stale.status,409);
+  assert.equal(stale.data.code,'CONFIG_CONFLICT');
+  assert.ok(stale.data.version&&stale.data.version!==staleVersion);
+  const back=await call(env,'/api/config',{token,project:projectId});
+  assert.equal(back.data.config.eventName,'第一个人保存');
 });
 
 test('visitor sites get robots.txt, no favicon noise and safe headers; the apex keeps its tools out of search',async()=>{
