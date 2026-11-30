@@ -100,6 +100,9 @@ for(const id of ['01-ip-only','02-scrapbook','03-creator-market'])test(id+' expo
   if(id==='03-creator-market'){
     await visitor.evaluate(()=>document.querySelector('a[data-page-link="home"]').click());
     await expect(visitor.locator('.cm-tile')).toHaveCount(6);
+    await visitor.evaluate(()=>{const a=document.createElement('a');a.href='#guide';a.dataset.pageLink='guide';document.body.append(a);a.click()});
+    await expect(visitor.locator('#rules')).toBeVisible();
+    await expect(visitor.locator('.hero')).toBeHidden();
   }
   expect(errors).toEqual([]);
   await visitor.close();

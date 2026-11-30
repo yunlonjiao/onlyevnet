@@ -113,6 +113,7 @@ export function createRouter({qs:$,qsa:qa,getState,getMode,renderParticipation,o
     const homeGuests=$('#home-guests');if(homeGuests)homeGuests.classList.toggle('oe-page-hidden',page!=='home'||!moduleOn('guests'));
 
     $('.footer')?.classList.toggle('oe-page-hidden',false);
+    if(inlineGuide)['rules','traffic'].forEach(id=>{let el=document.getElementById(id);while(el&&el!==document.body){el.classList.remove('oe-page-hidden');el=el.parentElement}});
     if(inlineGuide)requestAnimationFrame(()=>$('#rules')?.scrollIntoView({block:'start'}));
     if(guestHome)requestAnimationFrame(()=>$('#home-guests')?.scrollIntoView({behavior:'smooth',block:'start'}));
     if(updateHash){
