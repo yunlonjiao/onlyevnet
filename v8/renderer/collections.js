@@ -181,7 +181,6 @@ export function createCollections({qs:$,qsa:qa,escapeHtml:esc,getState,getMode,s
       const traffic=items.filter(x=>x.preset==='traffic'),rules=items.filter(x=>x.preset!=='traffic');
       if(trafficBox)trafficBox.innerHTML='<div class="guide-detail-content">'+traffic.map((x,i)=>card(x,i,'detail')).join('')+'</div>';
       if(rulesBox)rulesBox.innerHTML='<div class="guide-detail-content">'+rules.map((x,i)=>card(x,i,'detail')).join('')+'</div>';
-      return;
     }
     // 05/06 keep the guide inline: prefer the home section over any leftover hidden page, because
     // document order alone used to let the hidden #guide page take the cards.

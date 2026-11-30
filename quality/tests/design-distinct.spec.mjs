@@ -14,11 +14,12 @@ test('desktop 03 guide shows the rules content instead of home',async({page})=>{
   await page.locator('[data-page="booths"]').first().click();
   await page.locator('[data-page="guide"]').first().click();
   const state=await frame.locator('body').evaluate(()=>{
-    const d=document,rules=d.querySelector('#rules'),hero=d.querySelector('.hero');
-    return {page:d.body.dataset.oeCurrentPage,rules:rules?getComputedStyle(rules).display:'',hero:hero?getComputedStyle(hero).display:''};
+    const d=document,guide=d.querySelector('#guide'),hero=d.querySelector('.hero');
+    return {page:d.body.dataset.oeCurrentPage,guide:guide?getComputedStyle(guide).display:'',cards:guide?guide.querySelectorAll('.guide-detail-grid article,.guide-detail-grid .cm-guide').length:0,hero:hero?getComputedStyle(hero).display:''};
   });
   expect(state.page).toBe('guide');
-  expect(state.rules).toBe('block');
+  expect(state.guide).toBe('block');
+  expect(state.cards).toBeGreaterThan(0);
   expect(state.hero).toBe('none');
 });
 

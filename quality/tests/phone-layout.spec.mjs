@@ -120,16 +120,16 @@ test('on a phone booth back then guide shows the guide content',async({page})=>{
   await page.waitForTimeout(500);
   const state=await page.locator('#liveFrame').evaluate(f=>{
     const d=f.contentDocument;
-    const rules=d.querySelector('#rules'),hero=d.querySelector('.hero');
-    return {page:d.body.dataset.oeCurrentPage,rules:rules?getComputedStyle(rules).display:'',rulesTop:rules?Math.round(rules.getBoundingClientRect().top):null,hero:hero?getComputedStyle(hero).display:''};
+    const guide=d.querySelector('#guide'),hero=d.querySelector('.hero');
+    return {page:d.body.dataset.oeCurrentPage,guide:guide?getComputedStyle(guide).display:'',cards:guide?guide.querySelectorAll('.guide-detail-grid article,.guide-detail-grid .cm-guide').length:0,hero:hero?getComputedStyle(hero).display:''};
   });
   expect(state.page).toBe('guide');
-  expect(state.rules).toBe('block');
+  expect(state.guide).toBe('block');
+  expect(state.cards).toBeGreaterThan(0);
   expect(state.hero).toBe('none');
-  expect(state.rulesTop).toBe(0);
   const frame=page.frameLocator('#liveFrame');
-  await expect(frame.locator('.cm-guide-back')).toBeVisible();
-  await frame.locator('.cm-guide-back').click();
+  await expect(frame.locator('#guide .section-back')).toBeVisible();
+  await frame.locator('#guide .section-back').click();
   await expect(frame.locator('body')).toHaveAttribute('data-oe-current-page','home');
 });
 

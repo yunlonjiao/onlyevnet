@@ -129,16 +129,13 @@ export function createStandaloneExporter({getState,previewStyle,runtimeExtraStyl
 
 
       function show(page){
-        const inlineGuide=page==="guide"&&S.templateId==="03-creator-market";
         if(page!=="home"&&!standalone.includes(page))page="home";
-        if(page!=="home"&&!on(page)&&!inlineGuide)page="home";
-        [$(".hero"),$(".quick"),...qa(".oe-home-only")].filter(Boolean).forEach(el=>el.classList.toggle("oe-page-hidden",inlineGuide?!["rules","traffic"].includes(el.id):page!=="home"));
+        if(page!=="home"&&!on(page))page="home";
+        [$(".hero"),$(".quick"),...qa(".oe-home-only")].filter(Boolean).forEach(el=>el.classList.toggle("oe-page-hidden",page!=="home"));
         $(".ribbon")?.classList.toggle("oe-page-hidden",page!=="home"||!on("ribbon"));
         homeSections.forEach(([id,key])=>$("#"+id)?.classList.toggle("oe-page-hidden",page!=="home"||!on(key)));
         standalone.forEach(id=>$("#"+id)?.classList.toggle("oe-page-hidden",page!==id||!on(id)));
         $(".footer")?.classList.remove("oe-page-hidden");
-        if(inlineGuide)["rules","traffic"].forEach(id=>{let el=$("#"+id);while(el&&el!==document.body){el.classList.remove("oe-page-hidden");el=el.parentElement}});
-        if(inlineGuide)requestAnimationFrame(()=>$("#rules")?.scrollIntoView({block:"start"}));
       }
 
       function goHomeSection(id){
