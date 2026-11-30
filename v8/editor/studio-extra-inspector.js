@@ -3,9 +3,9 @@ export function extraInspectorHtml(collection,index,item,state,{esc,guideLabelTe
    const options=(state.participation||[]).map(a=>'<option value="'+esc(a.id)+'" '+(a.id===item.participationId?'selected':'')+'>'+esc(a.title||'活动')+'</option>').join('');
    const linkedIndex=(state.participation||[]).findIndex(a=>a.id===item.participationId);
    const image=item.image?'<img src="'+esc(item.image)+'" alt="">':'<div class="item-media-empty">＋</div>';
-   return '<div class="reference-panel featured-slot-panel"><b>精选活动 '+String(index+1).padStart(2,'0')+'</b>'+
-     '<div class="item-media featured-slot-media"><span>首页专用图片</span><div class="item-media-row">'+image+'<div><button type="button" data-media-path="featuredActivities.'+index+'.image">选择 / 裁剪</button>'+(item.image?'<button type="button" data-remove-media="featuredActivities.'+index+'.image" class="ghost">移除</button>':'')+'</div></div><small>只用于首页活动精选，不影响活动详情页。</small></div>'+
-     '<label><span>选择已有活动</span><select data-featured-activity-select><option value="">未选择</option>'+options+'</select></label><p class="inspector-note">这里只决定首页展示哪一个活动，活动内容仍在「活动」里统一维护。</p>'+(linkedIndex>=0?'<button type="button" class="sidebar-content-row" data-edit-featured-source="'+linkedIndex+'"><span class="sidebar-content-copy"><b>编辑</b><small>'+esc((state.participation||[])[linkedIndex]?.title||'活动')+'</small></span><i>›</i></button>':'')+'</div>';
+   return '<div class="item-fields featured-slot-fields">'+
+     '<label class="featured-image-field"><span>精选活动图片</span><div class="item-media-row">'+image+'<div><button type="button" data-media-path="featuredActivities.'+index+'.image">选择 / 裁剪</button>'+(item.image?'<button type="button" data-remove-media="featuredActivities.'+index+'.image" class="ghost">移除</button>':'')+'</div></div></label>'+
+     '<label><span>选择已有活动</span><select data-featured-activity-select><option value="">未选择</option>'+options+'</select></label></div><p class="inspector-note">这里只决定首页展示哪一个活动，活动内容仍在「活动」里统一维护。</p>'+(linkedIndex>=0?'<button type="button" class="sidebar-content-row" data-edit-featured-source="'+linkedIndex+'"><span class="sidebar-content-copy"><b>编辑</b><small>'+esc((state.participation||[])[linkedIndex]?.title||'活动')+'</small></span><i>›</i></button>':'');
  }
  if(collection==='schedule'){
    const guests=state.guests||[],plans=state.participation||[];
@@ -32,8 +32,8 @@ export function extraInspectorHtml(collection,index,item,state,{esc,guideLabelTe
  }
  if(collection==='explore'){
    const pages=[['booths','摊位'],['activities','活动'],['guests','嘉宾'],['guide',guideLabelText()],...(state.customPages||[]).map(p=>[customPageKey(p.id),p.title||'专题页面'])];
-   return '<div class="reference-panel explore-link-settings"><b>跳转目标</b>'+
-     '<label><span>一级页面</span><select data-explore-page>'+pages.map(x=>'<option value="'+x[0]+'" '+(item.target===x[0]?'selected':'')+'>'+x[1]+'</option>').join('')+'</select></label></div>';
+   return '<div class="item-fields explore-link-settings">'+
+     '<label><span>跳转目标</span><select data-explore-page>'+pages.map(x=>'<option value="'+x[0]+'" '+(item.target===x[0]?'selected':'')+'>'+x[1]+'</option>').join('')+'</select></label></div>';
  }
  if(collection==='participation'){
    const guests=state.guests||[],linked=(state.schedule||[]).filter(x=>x.participationId===item.id),type=item.activityType||'general',preset=item.preset||'custom';

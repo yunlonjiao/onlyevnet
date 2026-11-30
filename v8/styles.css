@@ -718,6 +718,10 @@ body.previewing .canvas-stage:before{display:none}
 #mNativeApp .lifecycle-grid button{background:#fff!important;border:0!important;border-radius:14px!important;padding:14px!important;box-shadow:0 1px 4px #1a1a2e10!important}
 #mNativeApp .lifecycle-grid button.active{border:1px solid #9d8df0!important;box-shadow:0 0 0 2px #ece7ff inset!important}
 #mNativeApp .inspector-body .item-media-row:has(img) [data-media-path]{display:none!important}
+.featured-image-field .item-media-row{display:flex;align-items:center;gap:10px;margin-top:8px}
+.featured-image-field img,.featured-image-field .item-media-empty{width:56px;height:56px;border-radius:12px;object-fit:cover}
+.featured-image-field .item-media-empty{display:grid;place-items:center;background:#f3f4f6;color:#7b7b85;font-size:22px}
+.featured-image-field [data-media-path]{min-height:36px;padding:0 14px}
 #mNativeApp #testNavigation{width:100%!important;flex:1;min-height:48px;padding:0 18px;border:0!important;border-radius:12px!important;background:#fff!important;color:#1b1b22!important;font-weight:700;box-shadow:0 1px 4px #1a1a2e10!important;display:inline-flex;align-items:center;justify-content:center}
 #mNativeApp .page-nav .custom-page-row-delete,.page-nav .custom-page-row-delete{
   width:28px;min-width:28px;min-height:28px;height:28px;

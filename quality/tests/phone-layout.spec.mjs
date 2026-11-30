@@ -77,6 +77,29 @@ test('on a phone the navigation action follows the link and palette is last',asy
   await expect(page.locator('#mNativeApp .inspector-body')).not.toContainText('快捷操作');
 });
 
+test('on a phone activity and explore inspectors stay flat',async({page})=>{
+  await page.goto('/v8/?template=01-ip-only&project=phone-flat-inspectors');
+  await page.locator('#mNativeApp [data-page="home"]').click();
+  await page.locator('#pageContentNav [data-page-content-manager="featuredActivities"]').click();
+  await page.locator('#mNativeApp .sidebar-content-row').first().click();
+  const featured=page.locator('#mNativeApp .featured-slot-fields');
+  await expect(featured).toBeVisible();
+  await expect(featured).toContainText('精选活动图片');
+  await expect(featured).toContainText('选择已有活动');
+  await expect(featured.locator('label')).toHaveCount(2);
+  await expect(page.locator('#mNativeApp .inspector-body')).not.toContainText('首页专用图片');
+  await expect(page.locator('#mNativeApp .inspector-body')).not.toContainText('精选活动 01');
+
+  await page.locator('#mNativeApp [data-mn-back]').click();
+  await page.evaluate(()=>document.querySelector('#pageContentNav [data-page-content-manager="explore"]')?.click());
+  await page.locator('#mNativeApp .sidebar-content-row').first().click();
+  const explore=page.locator('#mNativeApp .explore-link-settings');
+  await expect(explore).toBeVisible();
+  await expect(explore.locator('label')).toHaveCount(1);
+  await expect(explore).toContainText('跳转目标');
+  await expect(explore).not.toContainText('一级页面');
+});
+
 test('on a phone the editor top bar keeps the publish button readable',async({page})=>{
   const cloud=await useCloudPublisher(page);
   await signInCloud(page,cloud,'phone-editor');
