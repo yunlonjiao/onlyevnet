@@ -371,6 +371,19 @@ test.describe('Template 02 scrapbook — Shared Core acceptance',()=>{
     expect(Object.values(state).every(Boolean),JSON.stringify(state)).toBe(true);
   });
 
+  test('event facts stay visible after page round trips',async({page})=>{
+    await page.goto('/v8/?template=02-scrapbook&project=facts-roundtrip');
+    const frame=page.frameLocator('#liveFrame');
+    for(const target of ['booths','activities','guide']){
+      await page.locator('#liveFrame').evaluate((iframe,pg)=>iframe.contentWindow.postMessage({type:'OE_SHOW_PAGE',page:pg},location.origin),target);
+      await page.waitForTimeout(150);
+      await page.locator('#liveFrame').evaluate(iframe=>iframe.contentWindow.postMessage({type:'OE_SHOW_PAGE',page:'home'},location.origin));
+      await expect(frame.locator('.trip-event-facts')).toBeVisible();
+    }
+    await page.locator('#liveFrame').evaluate(iframe=>{iframe.contentDocument.body.dataset.oeCurrentPage='booths'});
+    await expect(frame.locator('.trip-event-facts')).toBeVisible();
+  });
+
   test('custom pages stay inside the 02 page shell',async({page})=>{
     await page.goto('/v8/?template=02-scrapbook&project=phone-custom-02');
     await page.locator('#createCustomPageBtn').click();
