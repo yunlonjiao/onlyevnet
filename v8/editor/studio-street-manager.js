@@ -1,5 +1,7 @@
 import {streetListHtml, streetDetailHtml, streetSummaries} from './studio-street-manager-html.js';
 
+const isPhoneUi = () => window.innerWidth <= 820;
+
 export function createStreetManager({$, getState, setInspector, inspector, esc, checkpoint, save, send}) {
   function addStreet() {
     const state = getState();
@@ -13,6 +15,7 @@ export function createStreetManager({$, getState, setInspector, inspector, esc, 
     state.streetOrder = Array.isArray(state.streetOrder) ? state.streetOrder : [];
     if (!state.streetOrder.includes(name)) state.streetOrder.push(name);
     save(); send({type: 'OE_REPLACE_STATE', state}); open(name);
+    if (isPhoneUi()) document.dispatchEvent(new CustomEvent('oe-mobile-open-fields'));
   }
   function renderList(selected = '') {
     const panel = document.querySelector('#contentListPanel');
@@ -34,15 +37,11 @@ export function createStreetManager({$, getState, setInspector, inspector, esc, 
   function open(name = '') {
     const state = getState();
     const selected = String(name || '').trim();
-    const desktop = window.innerWidth > 820;
-    if (desktop) {
-      renderList(selected);
-      setInspector('摊位', selected ? '街道 · ' + selected : '街道', selected ? streetDetailHtml(state, esc, selected).replace('<button type="button" class="street-back" data-street-back>← 街道列表</button>', '') : '<div class="sidebar-content-empty">选择左侧街道开始编辑。</div>');
-    } else {
-      setInspector('摊位', selected ? '街道 · ' + selected : '街道', selected ? streetDetailHtml(state, esc, selected) : streetListHtml(state, esc));
-    }
+    const hasPanel = !!document.querySelector('#contentListPanel');
+    if (hasPanel) renderList(selected);
+    const hint = '<div class="sidebar-content-empty">选择街道查看和编辑。</div>';
+    setInspector('摊位', selected ? '街道 · ' + selected : '街道', selected ? streetDetailHtml(state, esc, selected).replace('<button type="button" class="street-back" data-street-back>← 街道列表</button>', '') : (hasPanel ? hint : streetListHtml(state, esc)));
     inspector.querySelectorAll('[data-street-open]').forEach((btn) => btn.addEventListener('click', () => open(btn.dataset.streetOpen)));
-    inspector.querySelector('[data-street-back]')?.addEventListener('click', () => open());
     inspector.querySelectorAll('[data-street-rename]').forEach((input) => input.addEventListener('change', () => {
       const from = input.dataset.streetRename, to = String(input.value || '').trim();
       if (!to || to === from) return;

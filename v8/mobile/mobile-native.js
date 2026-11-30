@@ -231,9 +231,10 @@
       if (hit) lastSection = hit.dataset.pageTool || hit.dataset.pageContentManager || '';
       const manager = event.target.closest('[data-page-content-manager]');
       if (event.target.closest('[data-page-tool]')) {
-        fromManager = false;
+        const streetTool = event.target.closest('[data-page-tool="streets"]');
+        fromManager = !!streetTool;
         fromCreatePreset = false;
-        setTimeout(() => show('fields'), 80);
+        setTimeout(() => show(streetTool ? 'items' : 'fields'), 80);
       } else if (manager) {
         fromManager = true;
         setTimeout(() => show('items'), 80);
@@ -241,6 +242,7 @@
     });
     screens.items.addEventListener('click', (event) => {
       if (event.target.closest('[data-open-item]')) { fromManager = true; setTimeout(() => show('fields'), 100); }
+      if (event.target.closest('[data-street-open]')) { fromManager = true; setTimeout(() => show('fields'), 100); }
       if (event.target.closest('[data-custom-item-index]')) { fromManager = true; setTimeout(() => show('fields'), 100); }
       if (event.target.closest('[data-add-custom-item]')) { fromManager = true; setTimeout(() => show('fields'), 160); }
       if (event.target.closest('[data-sidebar-content-add]')) { fromManager = true; setTimeout(() => show('fields'), 160); }

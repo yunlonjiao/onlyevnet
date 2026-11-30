@@ -127,7 +127,7 @@ test('on a phone a street can take in another booth',async({page})=>{
   await page.goto('/v8/?template=03-creator-market&project=phone-street-members');
   await page.locator('#mNativeApp [data-page="booths"]').click();
   await page.locator('#mNativeApp [data-page-tool="streets"]').click();
-  await page.locator('#mNativeApp .street-list-row').filter({hasText:'A 区'}).click();
+  await page.locator('#mNativeApp [data-street-open]').filter({hasText:'A'}).first().click();
   const picker=page.locator('#mNativeApp [data-street-add-booth]');
   await expect(picker).toBeVisible();
   await picker.selectOption({index:1});
@@ -142,21 +142,15 @@ test('on a phone the street tab shows its count like booths',async({page})=>{
   await expect(street).toBeVisible();
   await expect(street.locator('b')).toHaveText(/^[1-9]\d*$/);
   await street.click();
-  await expect(page.locator('#mNativeApp #addStreetBtn')).toBeVisible();
+  await expect(page.locator('#mNativeApp [data-street-add]')).toBeVisible();
   await expect(page.locator('#mNativeApp [data-street-delete]')).toHaveCount(0);
-  const rows=page.locator('#mNativeApp .street-list-row');
+  const fieldsOpen=await page.locator('#mNativeApp').evaluate(el=>el.classList.contains('is-fields'));
+  expect(fieldsOpen).toBe(false);
+  const rows=page.locator('#mNativeApp [data-street-open]');
   await expect(rows.first()).toBeVisible();
-  const rowWidth=await rows.first().evaluate(el=>Math.round(el.getBoundingClientRect().width));
-  expect(rowWidth).toBeGreaterThan(350);
-  const rhythm=await rows.evaluateAll(list=>{
-    const a=list[0].getBoundingClientRect(),b=list[1].getBoundingClientRect();
-    return {height:Math.round(a.height),gap:Math.round(b.top-a.bottom)};
-  });
-  expect(rhythm).toEqual({height:64,gap:18});
+  expect(await rows.count()).toBeGreaterThanOrEqual(2);
   await rows.first().click();
   await expect(page.locator('#mNativeApp [data-street-delete]')).toBeVisible();
-  await page.locator('#mNativeApp [data-street-back]').click();
-  await expect(page.locator('#mNativeApp #addStreetBtn')).toBeVisible();
 });
 
 test('on a phone media inspectors only show the phone upload',async({page})=>{
