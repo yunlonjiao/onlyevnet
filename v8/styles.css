@@ -702,7 +702,7 @@ body.previewing .canvas-stage:before{display:none}
 #mNativeApp .mn-screen[data-mn-screen="fields"] .inspector-body{padding:12px 12px 90px;background:#fff!important}
 #mNativeApp .mn-screen[data-mn-screen="fields"] .inspector-body .item-fields{gap:10px;background:transparent}
 #mNativeApp .mn-screen[data-mn-screen="fields"] .inspector-body .item-fields>label,
-#mNativeApp .mn-screen[data-mn-screen="fields"] .inspector-body>.item-media{background:#fff!important;border:0!important;border-radius:14px!important;padding:12px 14px!important;margin:0!important;box-shadow:0 1px 4px #1a1a2e12!important}
+#mNativeApp .mn-screen[data-mn-screen="fields"] .inspector-body>.item-media{background:#fff!important;border:1px solid #f0f0f4!important;border-radius:14px!important;padding:12px 14px!important;margin:0!important;box-shadow:0 3px 12px #1a1a2e10,0 1px 2px #1a1a2e08!important}
 #mNativeApp .mn-screen[data-mn-screen="fields"] .inspector-body textarea{background:#fff!important}
 #mNativeApp .mn-screen[data-mn-screen="contents"]{padding-top:0!important}
 #mNativeApp .inspector-body .item-media{display:flex!important;align-items:center;justify-content:space-between!important;gap:12px}
@@ -711,7 +711,7 @@ body.previewing .canvas-stage:before{display:none}
 #mNativeApp .inspector-body .item-media-row .item-media-thumb.empty{width:auto!important;min-width:96px;height:36px;padding:0 14px;border:0!important;border-radius:10px!important;background:#eef3f8!important;color:#3f5f7a!important;display:inline-flex;align-items:center;justify-content:center;font-size:13px;font-weight:700;box-shadow:none!important}
 #mNativeApp .inspector .row:has(#testNavigation){display:block!important;border:0!important;background:transparent!important;padding:0!important;margin-top:10px!important}
 #mNativeApp .inspector .row:has(#testNavigation):before{margin-bottom:8px}
-#mNativeApp #testNavigation{width:100%;min-height:40px;border:0!important;border-radius:10px!important;background:#f2f4f7!important;color:#1b1b22!important;font-weight:700;box-shadow:none!important}
+#mNativeApp #testNavigation{width:auto!important;flex:0 0 auto;min-width:132px;min-height:40px;padding:0 18px;border:0!important;border-radius:10px!important;background:#f2f4f7!important;color:#1b1b22!important;font-weight:700;box-shadow:none!important;display:inline-flex;align-items:center;justify-content:center}
 #mNativeApp .page-nav .custom-page-row-delete,.page-nav .custom-page-row-delete{
   width:28px;min-width:28px;min-height:28px;height:28px;
   margin-right:6px;padding:0;display:grid;place-items:center;
