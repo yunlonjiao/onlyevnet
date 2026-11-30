@@ -2005,3 +2005,4 @@ body.m-native-view .sidebar{backdrop-filter:none;-webkit-backdrop-filter:none;ba
 #mNativeApp .inspector-body .item-fields{display:flex!important;flex-direction:column!important;gap:12px!important}
 #mNativeApp .inspector-body .entry-animation-inspector{gap:12px!important}
 #mNativeApp .inspector-body>*{margin:0!important}
+#createCustomPageBtn[hidden],#customPageRows[hidden]{display:none!important}

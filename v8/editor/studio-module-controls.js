@@ -25,8 +25,11 @@ export function createModuleControls({getState,getTemplate,guideLabelText,checkp
    return row;
  })();
  const animRow=el('.entry-animation-row');if(animRow)animRow.style.display=(getTemplate().studioPages?.hidden||[]).includes('animation')?'none':'';
+ const customEnabled=getTemplate().studioPages?.customPages!==false;
  const customPageButton=el('#createCustomPageBtn');
- if(customPageButton)customPageButton.hidden=getTemplate().studioPages?.customPages===false;
+ if(customPageButton)customPageButton.hidden=!customEnabled;
+ const customPageRows=el('#customPageRows');
+ if(customPageRows)customPageRows.hidden=!customEnabled;
  all('[data-module]').forEach(input=>{/** @type {HTMLInputElement} */ (input).checked=getState().modules?.[input.dataset.module]!==false});
  all('[data-page-row]').forEach(row=>row.classList.toggle('is-disabled',getState().modules?.[row.dataset.pageRow]===false));
 };

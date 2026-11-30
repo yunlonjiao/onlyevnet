@@ -35,19 +35,21 @@ test('custom page row stays one line and visitor navigation uses the title only'
 
 });
 
-test('template 03 desktop exposes custom page creation',async({page})=>{
+test('template 03 hides custom page creation on desktop',async({page})=>{
   await page.goto('/v8/?template=03-creator-market&project=custom-page-03');
-  const button=page.locator('#createCustomPageBtn');
-  await expect(button).toBeVisible();
-  await button.click();
-  await page.locator('[data-custom-page-preset="custom"]').click();
-  await expect(page.locator('.custom-page-row')).toHaveCount(1);
-  await page.locator('.custom-page-row button').first().click();
-  await expect(page.frameLocator('#liveFrame').locator('.custom-page-view')).toHaveCount(1);
+  await expect(page.locator('#createCustomPageBtn')).toBeHidden();
+  await expect(page.locator('#customPageRows')).toBeHidden();
 });
 
 test.describe('custom pages on a phone',()=>{
   test.use({viewport:{width:390,height:844},hasTouch:true,isMobile:true});
+
+  test('template 03 hides custom page creation on phone',async({page})=>{
+    await page.goto('/v8/?template=03-creator-market&project=custom-page-03-phone');
+    await expect(page.locator('#mNativeApp')).toBeVisible();
+    await expect(page.locator('#mNativeApp #createCustomPageBtn')).toBeHidden();
+    await expect(page.locator('#mNativeApp #customPageRows')).toBeHidden();
+  });
 
   test('two custom pages share a row and the create button follows them',async({page})=>{
     await page.goto('/v8/?template=01-ip-only&project=custom-page-grid');
