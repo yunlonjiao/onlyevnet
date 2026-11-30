@@ -30,4 +30,25 @@ test('custom page row stays one line and visitor navigation uses the title only'
     await expect(nav).toContainText('自定义展示页');
     await expect(nav).not.toContainText('CUSTOM PAGE');
   }
+
+});
+
+test.describe('custom pages on a phone',()=>{
+  test.use({viewport:{width:390,height:844},hasTouch:true,isMobile:true});
+
+  test('two custom pages share a row and the create button follows them',async({page})=>{
+    await page.goto('/v8/?template=01-ip-only&project=custom-page-grid');
+    await expect(page.locator('#mNativeApp')).toBeVisible();
+    for(let i=0;i<2;i++){
+      await page.locator('#createCustomPageBtn').click();
+      await page.locator('[data-custom-page-preset="custom"]').click();
+      await page.waitForTimeout(300);
+    }
+    await expect(page.locator('.custom-page-row')).toHaveCount(2);
+    const boxes=await page.locator('.custom-page-row').evaluateAll(rows=>rows.map(row=>{const r=row.getBoundingClientRect();return {x:r.x,y:r.y,w:r.width}}));
+    expect(Math.abs(boxes[0].y-boxes[1].y)).toBeLessThan(2);
+    expect(boxes[1].x).toBeGreaterThan(boxes[0].x);
+    const create=await page.locator('#createCustomPageBtn').boundingBox();
+    expect(create.y).toBeGreaterThan(boxes[1].y);
+  });
 });
