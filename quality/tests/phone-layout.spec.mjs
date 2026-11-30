@@ -134,6 +134,28 @@ test('on a phone media cards keep their upload row inside the card',async({page}
   expect(r.y+r.height).toBeLessThanOrEqual(m.y+m.height+1);
 });
 
+test('on a phone schedule setlist sits under guests and wraps titles',async({page})=>{
+  await page.goto('/v8/?template=01-ip-only&project=phone-setlist');
+  await expect(page.locator('#mNativeApp')).toBeVisible();
+  await page.waitForFunction(()=>Object.keys(localStorage).some(k=>k.includes('onlyevent-studio-v8')&&k.endsWith(':iframe')));
+  await page.evaluate(()=>{
+    const key=Object.keys(localStorage).find(k=>k.includes('onlyevent-studio-v8')&&k.endsWith(':iframe'));
+    const state=JSON.parse(localStorage.getItem(key));
+    if(state.schedule?.[0])state.schedule[0].setlist='1111';
+    localStorage.setItem(key,JSON.stringify(state));
+  });
+  await page.reload();
+  const frame=page.frameLocator('#liveFrame');
+  await expect(frame.locator('.timetable-main .bl-setlist')).toContainText('《1111》');
+  await expect(frame.locator('.timetable-time .bl-setlist')).toHaveCount(0);
+  await page.locator('#mNativeApp [data-page="activities"]').click();
+  await page.evaluate(()=>document.querySelector('#mNativeApp .sidebar-content-row')?.click());
+  const input=page.locator('#mNativeApp .chip-input');
+  await input.fill('2222');
+  await input.press('Enter');
+  await expect(page.locator('#mNativeApp .chip',{hasText:'《2222》'})).toHaveCount(1);
+});
+
 test('on a phone grouped inspector fields flatten into white cards',async({page})=>{
   await page.goto('/v8/?template=01-ip-only&project=phone-grouped-card');
   await page.locator('#mNativeApp [data-page="activities"]').click();

@@ -22,7 +22,8 @@ export function createProductInspector({
         const list = document.createElement('div'); list.className = 'chip-list';
         const inp = document.createElement('input'); inp.type = 'text'; inp.className = 'chip-input'; inp.placeholder = '输入曲名后回车';
         wrap.append(list, inp); h.parentElement.insertBefore(wrap, h); h.classList.add('chip-source');
-        const splitSongs = (v) => String(v || '').split(/(?=《)|[\/、,，\n]+/).map((t) => t.trim()).filter(Boolean);
+        const fmtSong = (v) => { const s = String(v || '').trim(); return s ? (/^《.*》$/.test(s) ? s : '《' + s + '》') : ''; };
+        const splitSongs = (v) => String(v || '').split(/(?=《)|[\/、,，\n]+/).map(fmtSong).filter(Boolean);
         const sync = () => {
           h.value = [...list.querySelectorAll('.chip')].map((c) => /** @type {HTMLElement} */ (c).dataset.v).join('\n');
           h.dispatchEvent(new Event('input', {bubbles: true})); h.dispatchEvent(new Event('change', {bubbles: true}));
@@ -39,7 +40,7 @@ export function createProductInspector({
         splitSongs(h.value).forEach(add);
         inp.addEventListener('keydown', (e) => {
           if (e.key !== 'Enter') return;
-          e.preventDefault(); add(inp.value.trim()); inp.value = ''; inp.blur(); setTimeout(() => sync(), 0);
+          e.preventDefault(); add(fmtSong(inp.value)); inp.value = ''; inp.blur(); setTimeout(() => sync(), 0);
         });
       }
     } catch (err) { console.warn('[chips]', err); }

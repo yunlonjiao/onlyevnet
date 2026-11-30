@@ -78,6 +78,7 @@ runtimeStyle.dataset.oeRuntime='1';
 document.head.appendChild(runtimeStyle);
 
 let currentTemplateId='',currentPreview={id:'',style:'',body:''};
+const setlistLayoutStyle='.timetable-main .bl-setlist{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}.timetable-main .bl-setlist span{font-size:13px;font-weight:700;line-height:1.5}';
 function mountTemplate(templateId=DEFAULT_TEMPLATE_ID){
   const next=getTemplatePreview(templateId);
   if(currentTemplateId===next.id&&document.body.children.length)return;
@@ -85,7 +86,7 @@ function mountTemplate(templateId=DEFAULT_TEMPLATE_ID){
   document.documentElement.dataset.oeTemplate=next.id;
   document.documentElement.dataset.oeGuideLabel=next.id.indexOf('03')===0||next.id.indexOf('04')===0?'创作展指南':next.id.indexOf('05')===0||next.id.indexOf('06')===0?'观演秩序':next.id.indexOf('07')===0||next.id.indexOf('08')===0?'活动须知':'观展指南';
   document.body.dataset.oeTemplate=next.id;
-  runtimeStyle.textContent=currentPreview.style+runtimeExtraStyle+activityLayoutFixStyle+mapCarouselStyle+catalogueBookStyle+OE_MOBILE_CSS;
+  runtimeStyle.textContent=currentPreview.style+runtimeExtraStyle+activityLayoutFixStyle+mapCarouselStyle+catalogueBookStyle+OE_MOBILE_CSS+setlistLayoutStyle;
   document.body.innerHTML=currentPreview.body.replace('这不是后台功能，而是一种前台视觉表达。主办方只需要配置哪些企划需要展示，网站负责把它做得像活动场刊。','');
   const sponsorSection=$('.sponsors')?.closest('section');if(sponsorSection)sponsorSection.id='sponsors';
 }
@@ -109,7 +110,7 @@ const router=createRouter({...rendererContext,renderParticipation:participation.
   try{window.__oeRouter=router}catch{}
 const fields=createFields({...rendererContext,setModeState:next=>{mode=next},setDeep,renderTickets:collections.renderTickets});
 const runtime=createRuntime(rendererContext);
-const buildStandaloneHtml=()=>createStandaloneExporter({getState:()=>state,previewStyle:currentPreview.style,runtimeExtraStyle:runtimeExtraStyle+activityLayoutFixStyle+mapCarouselStyle+catalogueBookStyle,escapeHtml:esc})();
+const buildStandaloneHtml=()=>createStandaloneExporter({getState:()=>state,previewStyle:currentPreview.style,runtimeExtraStyle:runtimeExtraStyle+activityLayoutFixStyle+mapCarouselStyle+catalogueBookStyle+setlistLayoutStyle,escapeHtml:esc})();
 
 function resolveLifecycleStatus(){
   if(state.eventStatusMode==='manual')return ['upcoming','live','ended'].includes(state.eventStatus)?state.eventStatus:'upcoming';
@@ -236,8 +237,8 @@ function __setlistLive(path,value){
     const prefix=path.indexOf('schedule.')===0?'schedule-':'participation-';
     const row=document.querySelector('[data-activity-index="'+idx+'"]')||document.getElementById(prefix+idx)||document.querySelector('[data-oe-index="'+idx+'"]');if(!row)return;
     let box=row.querySelector('.bl-setlist');
-    if(!box){box=document.createElement('div');box.className='bl-setlist';const host=row.querySelector('.bl-set-body, .tp-activity-copy, .bd-activity-copy, .bl-activity-copy')||row;host.appendChild(box)}
-    const songs=String(value||'').split(/(?=《)|[\/、,，\n]+/).map(t=>t.trim()).filter(Boolean);
+    if(!box){box=document.createElement('div');box.className='bl-setlist';const host=row.querySelector('.timetable-main, .bl-set-body, .tp-activity-copy, .bd-activity-copy, .bl-activity-copy')||row;host.appendChild(box)}
+    const songs=String(value||'').split(/(?=《)|[\/、,，\n]+/).map(t=>{const s=t.trim();return s?(/^《.*》$/.test(s)?s:'《'+s+'》'):''}).filter(Boolean);
     box.innerHTML=songs.map(t=>'<span>'+t.replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]))+'</span>').join('');
    }catch(err){}
  }

@@ -133,13 +133,15 @@ export function createCollections({qs:$,qsa:qa,escapeHtml:esc,getState,getMode,s
         const planLink=plan?'<a class="timetable-plan-link" href="#activities" data-activity-plan-id="'+esc(plan.id)+'">活动详情 →</a>':'';
         const regHref=externalHref(x.registrationUrl),reg=regHref?'<a class="timetable-action" href="'+esc(regHref)+'" target="_blank" rel="noopener">报名 / 外部详情 ↗</a>':'';
         const range=[x.time,endTime].filter(Boolean);
+        const songs=String(x.setlist||plan?.setlist||'').split(/\n+/).map(t=>{const s=t.trim();return s?(/^《.*》$/.test(s)?s:'《'+s+'》'):''}).filter(Boolean);
+        const setlistHtml=songs.length?'<div class="bl-setlist">'+songs.map(t=>'<span>'+esc(t)+'</span>').join('')+'</div>':'';
         const adapted=scheduleMarkup({state,x,i,field,esc,day,area,endTime,guestHtml,planLink,reg});
         if(adapted)return adapted;
         return '<article class="timetable-row" id="schedule-'+esc(x.id||String(i))+'" data-activity-index="'+i+'" data-activity-day="'+esc(day)+'" data-activity-area="'+esc(area)+'" data-oe-item="schedule" data-oe-index="'+i+'>'+
           '<button type="button" class="schedule-card-select" data-schedule-select="'+i+'" aria-label="编辑本条日程"></button>'+
           '<div class="timetable-no">'+String(i+1).padStart(2,'0')+'</div>'+
           '<div class="timetable-time">'+field('schedule.'+i+'.time',range[0]||'时间待定','strong')+(range[1]?'<span>—</span>'+field('schedule.'+i+'.endTime',range[1],'small'):'')+'<em>'+esc(day)+'</em></div>'+
-          '<div class="timetable-main"><div class="timetable-kicker"><span>VENUE</span>'+field('schedule.'+i+'.stage',area,'span')+'</div>'+field('schedule.'+i+'.title',x.title,'b')+field('schedule.'+i+'.detail',x.detail||'','p','oe-secondary-copy')+guestHtml+
+          '<div class="timetable-main"><div class="timetable-kicker"><span>VENUE</span>'+field('schedule.'+i+'.stage',area,'span')+'</div>'+field('schedule.'+i+'.title',x.title,'b')+field('schedule.'+i+'.detail',x.detail||'','p','oe-secondary-copy')+guestHtml+setlistHtml+
           ((planLink||reg)?'<div class="timetable-links">'+planLink+reg+'</div>':'')+'</div></article>';
       }).join('');
       detail.querySelectorAll('.timetable-row[data-oe-item="schedule"]').forEach(row=>row.addEventListener('click',e=>{
