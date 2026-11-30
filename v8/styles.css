@@ -2029,3 +2029,4 @@ body.m-native-view .sidebar{backdrop-filter:none;-webkit-backdrop-filter:none;ba
 .street-member-empty{font-size:11px;color:#9a9aa4}
 #mNativeApp .inspector-body .street-member-chip{background:#eef8f1!important;color:#177a4b!important}
 #mNativeApp .inspector-body .street-list-view{margin-left:-12px!important;margin-right:-12px!important}
+body.m-native-view .canvas-wrap,body.m-native-view .canvas-stage,body.m-native-view .canvas{width:100%!important;max-width:100%!important}

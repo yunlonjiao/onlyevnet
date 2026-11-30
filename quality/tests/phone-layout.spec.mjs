@@ -112,6 +112,17 @@ test('on a phone content tabs keep their icons after re-render',async({page})=>{
   expect(again.every(Boolean)).toBe(true);
 });
 
+test('on a phone view mode fills the screen width',async({page})=>{
+  await page.goto('/v8/?template=03-creator-market&project=phone-view-width');
+  await page.locator('#mNativeApp [data-mn-back]').click();
+  await expect(page.locator('#mnViewBar')).toBeVisible();
+  const width=await page.locator('.canvas').evaluate(el=>Math.round(el.getBoundingClientRect().width));
+  expect(width).toBe(await page.evaluate(()=>innerWidth));
+  const frame=await page.locator('#liveFrame').evaluate(f=>({frame:Math.round(f.getBoundingClientRect().width),inner:f.contentWindow.innerWidth}));
+  expect(frame.frame).toBe(width);
+  expect(frame.inner).toBe(width);
+});
+
 test('on a phone a street can take in another booth',async({page})=>{
   await page.goto('/v8/?template=03-creator-market&project=phone-street-members');
   await page.locator('#mNativeApp [data-page="booths"]').click();
