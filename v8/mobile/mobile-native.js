@@ -98,6 +98,10 @@
       const tpl = document.documentElement.dataset.oeTemplate || new URLSearchParams(location.search).get('template') || '';
       if(tpl.startsWith('01')) screens.contents.querySelectorAll('[data-page-tool="streets"],[data-page-tool="traffic"]').forEach(b=>b.remove());
     }
+    const contentNavEl = screens.contents.querySelector('#pageContentNav');
+    if (contentNavEl) {
+      new MutationObserver(() => { localizeContentLabels(); decorateContentGrid(); }).observe(contentNavEl, {childList: true});
+    }
     function autoGrowTextareas() {
       screens.fields.querySelectorAll('textarea').forEach((ta) => {
         ta.style.height = 'auto';

@@ -80,6 +80,20 @@ test('on a phone the navigation action follows the link and palette is last',asy
   await expect(page.locator('#mNativeApp .inspector-body')).not.toContainText('快捷操作');
 });
 
+test('on a phone content tabs keep their icons after re-render',async({page})=>{
+  await page.goto('/v8/?template=03-creator-market&project=phone-content-icons');
+  await page.locator('#mNativeApp [data-page="booths"]').click();
+  const tabs=page.locator('#mNativeApp #pageContentNav button');
+  await expect(tabs.first()).toBeVisible();
+  const icons=await tabs.evaluateAll(buttons=>buttons.map(btn=>({icon:btn.dataset.mnIcon||'',glyph:getComputedStyle(btn,'::before').content})));
+  expect(icons.length).toBeGreaterThan(0);
+  expect(icons.every(x=>x.icon&&x.glyph&&x.glyph!=='none'&&x.glyph!=='""')).toBe(true);
+  await page.evaluate(()=>{const nav=document.querySelector('#mNativeApp #pageContentNav');const html=nav.innerHTML;nav.innerHTML='';nav.innerHTML=html});
+  await page.waitForTimeout(80);
+  const again=await tabs.evaluateAll(buttons=>buttons.map(btn=>btn.dataset.mnIcon||''));
+  expect(again.every(Boolean)).toBe(true);
+});
+
 test('on a phone the street tab shows its count like booths',async({page})=>{
   await page.goto('/v8/?template=03-creator-market&project=phone-street-count');
   await page.locator('#mNativeApp [data-page="booths"]').click();
