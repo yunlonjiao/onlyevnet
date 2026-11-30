@@ -30,6 +30,8 @@ test('custom page row stays one line and visitor navigation uses the title only'
     await expect(nav).toContainText('自定义展示页');
     await expect(nav).not.toContainText('CUSTOM PAGE');
   }
+  await expect(page.locator('[data-custom-page-nav="settings"]')).toHaveCount(0);
+  await expect(page.locator('[data-delete-custom-page]')).toBeVisible();
 
 });
 

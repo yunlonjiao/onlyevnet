@@ -58,6 +58,7 @@ function openCustomPageItemsManager(pageId,selectedIndex=-1){
  panel.innerHTML=customPageItemsPanelHtml(items,preset,selectedIndex,esc);
  panel.querySelectorAll('[data-custom-item-index]').forEach(btn=>btn.onclick=()=>openCustomPageItemInspector(pageId,Number(btn.dataset.customItemIndex)));
  panel.querySelector('[data-add-custom-item]')?.addEventListener('click',()=>mutateCustomPageItem(pageId,items.length-1,'add'));
+ panel.querySelector('[data-delete-custom-page]')?.addEventListener('click',()=>removeCustomPage(pageId));
 }
 function openCustomPageItemInspector(pageId,index){
  const pi=customPageIndex(pageId),page=getState().customPages?.[pi],item=page?.items?.[index];if(pi<0||!page||!item)return;
