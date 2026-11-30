@@ -22,7 +22,12 @@ function open(collection,index){
    const sync=()=>{h.value=[...list.querySelectorAll('.chip')].map(c=>/** @type {HTMLElement} */ (c).dataset.v).join('\n');h.dispatchEvent(new Event('input',{bubbles:true}));h.dispatchEvent(new Event('change',{bubbles:true}));h.blur&&h.blur();try{send({type:'OE_PATCH_FIELD',path:collection+'.'+index+'.setlist',value:h.value})}catch(e){}};
    const add=v=>{if(!v)return;const c=document.createElement('span');c.className='chip';c.dataset.v=v;c.innerHTML=esc(v)+'<button type="button" aria-label="删除">×</button>';c.querySelector('button').onclick=()=>{c.remove();sync()};list.appendChild(c)};
    splitSongs(h.value).forEach(add);
-   inp.addEventListener('keydown',e=>{if(e.key!=='Enter')return;e.preventDefault();add(fmtSong(inp.value));inp.value='';sync()});
+   let composing=false;
+   inp.addEventListener('compositionstart',()=>{composing=true});
+   inp.addEventListener('compositionend',()=>{composing=false});
+   const commit=()=>{const v=fmtSong(inp.value);if(!v)return;add(v);inp.value='';sync()};
+   inp.addEventListener('keydown',e=>{if(e.key!=='Enter'||composing||e.isComposing||e.keyCode===229)return;e.preventDefault();commit()});
+   inp.addEventListener('keyup',e=>{if(e.key!=='Enter'||composing||e.isComposing)return;if(inp.value.trim()){e.preventDefault();commit()}});
   }}catch(err){console.warn('[chips]',err)}
  inspector.querySelectorAll('[data-key]').forEach(input=>{
    let started=false;

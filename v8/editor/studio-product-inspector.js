@@ -38,9 +38,21 @@ export function createProductInspector({
           list.appendChild(c);
         };
         splitSongs(h.value).forEach(add);
+        let composing = false;
+        inp.addEventListener('compositionstart', () => { composing = true; });
+        inp.addEventListener('compositionend', () => { composing = false; });
+        const commit = () => {
+          const value = fmtSong(inp.value);
+          if (!value) return;
+          add(value); inp.value = ''; inp.blur(); setTimeout(() => sync(), 0);
+        };
         inp.addEventListener('keydown', (e) => {
-          if (e.key !== 'Enter') return;
-          e.preventDefault(); add(fmtSong(inp.value)); inp.value = ''; inp.blur(); setTimeout(() => sync(), 0);
+          if (e.key !== 'Enter' || composing || e.isComposing || e.keyCode === 229) return;
+          e.preventDefault(); commit();
+        });
+        inp.addEventListener('keyup', (e) => {
+          if (e.key !== 'Enter' || composing || e.isComposing) return;
+          if (inp.value.trim()) { e.preventDefault(); commit(); }
         });
       }
     } catch (err) { console.warn('[chips]', err); }

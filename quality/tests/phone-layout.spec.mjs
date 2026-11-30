@@ -154,6 +154,15 @@ test('on a phone schedule setlist sits under guests and wraps titles',async({pag
   await input.fill('2222');
   await input.press('Enter');
   await expect(page.locator('#mNativeApp .chip',{hasText:'《2222》'})).toHaveCount(1);
+  await input.fill('3333');
+  await input.evaluate(el=>{
+    el.dispatchEvent(new CompositionEvent('compositionstart',{bubbles:true}));
+    el.dispatchEvent(new KeyboardEvent('keydown',{key:'Enter',isComposing:true,bubbles:true,cancelable:true}));
+    el.dispatchEvent(new CompositionEvent('compositionend',{bubbles:true}));
+    el.dispatchEvent(new KeyboardEvent('keyup',{key:'Enter',bubbles:true,cancelable:true}));
+  });
+  await expect(page.locator('#mNativeApp .chip',{hasText:'《3333》'})).toHaveCount(1);
+  await expect(input).toHaveValue('');
 });
 
 test('on a phone grouped inspector fields flatten into white cards',async({page})=>{
