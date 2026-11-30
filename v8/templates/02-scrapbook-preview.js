@@ -150,13 +150,6 @@ export const previewBody=`
     <section class="trip-sponsors" id="sponsors"><header><span>TRAVEL PARTNERS</span><h2>PARTNERS</h2></header><div data-oe-mount="sponsors" class="sponsors"></div></section>
   </main>
 
-  <footer class="trip-footer footer">
-    <div class="trip-footer-mark">END OF<br>JOURNEY</div>
-    <div data-oe-mount="footer-brand" class="footer-brand"></div>
-    <div data-oe-mount="footer-participate" class="footer-participate"></div>
-    <div data-oe-mount="footer-visit" class="footer-visit"></div>
-    <div data-oe-mount="footer-social" class="footer-social"></div>
-  </footer>
 </div>
 `;
 

@@ -73,7 +73,7 @@ test.describe('Template 02 scrapbook — Shared Core acceptance',()=>{
     await expect(frame.locator('.trip-index [data-oe-mount="quick"]')).toBeVisible();
     await expect(frame.locator('.trip-ribbon')).toHaveCount(0);
     await expect(frame.locator('.trip-mobile-dock')).toHaveCount(0);
-    await expect(frame.locator('.trip-footer')).toBeVisible();
+    await expect(frame.locator('.trip-footer')).toHaveCount(0);
   });
 
   test('preserves direct editing and Shared Core content mounts',async({page})=>{
