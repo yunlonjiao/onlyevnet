@@ -10,7 +10,9 @@ const ids=['01-ip-only','02-scrapbook','03-creator-market','04-creator-catalogue
 test('desktop street shortcuts filter the booth directory',async({page})=>{
   await page.goto('/v8/?template=03-creator-market&project=desktop-street-filter');
   const frame=page.frameLocator('#liveFrame');
-  await frame.locator('[data-street-jump]').filter({hasText:'A 区'}).first().click();
+  const shortcut=frame.locator('[data-street-jump]').filter({hasText:'A 区'}).first();
+  await expect(shortcut).toBeVisible();
+  await shortcut.click();
   await expect(frame.locator('#booths')).toBeVisible();
   await expect(frame.locator('[data-directory-card][data-kind="booth"]:visible')).toHaveCount(2);
   await expect(frame.locator('[data-street-pick].active')).toContainText('A 区');
