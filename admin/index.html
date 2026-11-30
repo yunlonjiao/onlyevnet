@@ -191,7 +191,7 @@
           <div>
             <span class="eyebrow">游客网站</span>
             <h1>数据统计</h1>
-            <p>看看游客网站每天被打开了多少次。</p>
+            <p>这里统计网站被打开的次数（PV），不是独立访客人数（UV）。同一浏览器刷新或再次打开会重复计数。</p>
           </div>
         </div>
         <div class="collect-toolbar">
@@ -200,20 +200,20 @@
         </div>
         <p class="auth-message" id="statsMessage"></p>
         <div class="stats-cards" id="statsCards" hidden>
-          <div><small>今天</small><b id="statToday">0</b></div>
-          <div><small>近 7 天</small><b id="statWeek">0</b></div>
-          <div><small>近 30 天</small><b id="statMonth">0</b></div>
-          <div><small>累计</small><b id="statTotal">0</b></div>
+          <div><small>今天（次）</small><b id="statToday">0</b></div>
+          <div><small>近 7 天（次）</small><b id="statWeek">0</b></div>
+          <div><small>近 30 天（次）</small><b id="statMonth">0</b></div>
+          <div><small>累计（次）</small><b id="statTotal">0</b></div>
         </div>
         <section class="settings-card" id="statsChannelBox" hidden>
           <h2>访问从哪里来（近 30 天）</h2>
           <div class="stats-channels" id="statsChannels"></div>
-          <p>在编辑器的「分享」里复制各平台的宣传链接，用哪条链接进来的访问就记在哪个平台下。没带标记的访问归在「直接访问」。</p>
+          <p>在编辑器的「分享」里复制各平台的宣传链接，用哪条链接进来的访问就记在哪个平台下；没带标记的访问归在「直接访问」。刷新会重复计入，所以这里统计的是访问次数，不是人数。</p>
         </section>
         <section class="settings-card stats-chart" id="statsChartBox" hidden>
           <h2>近 30 天访问</h2>
           <div class="stats-bars" id="statsBars"></div>
-          <p>按北京时间每天 0 点重新计数，不含搜索引擎的访问。</p>
+          <p>按北京时间每天 0 点重新计数；不含搜索引擎、预加载、预渲染和监控请求。</p>
         </section>
       </div>
 

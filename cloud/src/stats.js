@@ -7,6 +7,9 @@ export const chinaDay=(t=Date.now())=>new Date(t+8*3600*1000).toISOString().slic
 export async function countView(env,req,siteId){
   if(req.method!=='GET')return;
   const ua=req.headers.get('user-agent')||'';if(!ua||BOT_UA.test(ua))return;
+  // Browser prefetch/prerender and link previews are not people opening the site.
+  const purpose=(req.headers.get('purpose')||req.headers.get('sec-purpose')||req.headers.get('x-purpose')||req.headers.get('x-moz')||'').toLowerCase();
+  if(/prefetch|prerender|preview/.test(purpose))return;
   await env.DB.prepare('INSERT INTO site_stats(site_id,day,views) VALUES(?,?,1) ON CONFLICT(site_id,day) DO UPDATE SET views=views+1').bind(siteId,chinaDay()).run();
   let from='';try{from=String(new URL(req.url).searchParams.get('from')||'').toLowerCase()}catch{}
   if(/^[a-z0-9_-]{1,20}$/.test(from))await env.DB.prepare('INSERT INTO site_channel_stats(site_id,channel,day,views) VALUES(?,?,?,1) ON CONFLICT(site_id,channel,day) DO UPDATE SET views=views+1').bind(siteId,from,chinaDay()).run();

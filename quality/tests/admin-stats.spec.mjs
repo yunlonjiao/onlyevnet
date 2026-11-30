@@ -15,13 +15,44 @@ test('statistics page shows the counts of a published site',async({page})=>{
   await expect(page.locator('#publishUrl')).toHaveText('https://stats-demo.onlyevent.cn');
   const ua='Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 Chrome/120 Safari/537.36';
   for(let i=0;i<4;i++)await worker.fetch(new Request('https://stats-demo.onlyevent.cn/',{headers:{'user-agent':ua}}),cloud.env);
+  await worker.fetch(new Request('https://stats-demo.onlyevent.cn/?from=weibo',{headers:{'user-agent':ua}}),cloud.env);
 
   await page.goto('/admin/');
   await expect(page.locator('#adminShell')).toBeVisible();
   await page.locator('[data-admin-page="stats"]').click();
-  await expect(page.locator('#statToday')).toHaveText('4');
-  await expect(page.locator('#statTotal')).toHaveText('4');
+  await expect(page.locator('[data-page-panel="stats"]')).toContainText('PV');
+  await expect(page.locator('[data-page-panel="stats"]')).toContainText('不是独立访客人数');
+  await expect(page.locator('#statToday')).toHaveText('5');
+  await expect(page.locator('#statTotal')).toHaveText('5');
   await expect(page.locator('#statsBars i')).toHaveCount(30);
+  await expect(page.locator('#statsChannels')).toContainText('微博');
+  await expect(page.locator('#statsChannels')).toContainText('直接访问');
+});
+
+test.describe('statistics on a phone',()=>{
+  test.use({viewport:{width:390,height:844},hasTouch:true,isMobile:true});
+
+  test('cards, channels and chart fit without sideways scrolling',async({page})=>{
+    const cloud=await useCloudPublisher(page);
+    await signInCloud(page,cloud,'stats-phone');
+    await page.goto('/v8/?template=01-ip-only&project=stats-phone-1');
+    await expect(page.frameLocator('#liveFrame').locator('.hero')).toBeVisible();
+    await page.locator('#mNativeApp [data-mn-publish]').click();
+    await page.locator('#publishSlug').fill('stats-phone');
+    await page.locator('#publishPrimary').click();
+    await expect(page.locator('#publishUrl')).toHaveText('https://stats-phone.onlyevent.cn');
+    const ua='Mozilla/5.0 (iPhone; CPU iPhone OS 17_0 like Mac OS X) AppleWebKit/605.1.15 Mobile Safari/604.1';
+    for(let i=0;i<3;i++)await worker.fetch(new Request('https://stats-phone.onlyevent.cn/',{headers:{'user-agent':ua}}),cloud.env);
+    await worker.fetch(new Request('https://stats-phone.onlyevent.cn/?from=weibo',{headers:{'user-agent':ua}}),cloud.env);
+
+    await page.goto('/admin/');
+    await page.locator('[data-admin-page="stats"]').click();
+    await expect(page.locator('#statToday')).toHaveText('4');
+    await expect(page.locator('#statsCards')).toBeVisible();
+    await expect(page.locator('#statsChannels')).toContainText('微博');
+    await expect(page.locator('#statsBars i')).toHaveCount(30);
+    expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBeLessThanOrEqual(390);
+  });
 });
 
 test('statistics page explains when the site is not published yet',async({page})=>{
