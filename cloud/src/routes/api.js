@@ -16,10 +16,11 @@ import { listSites, systemLinks } from '../sites/list.js';
 import { collectOverview, collectManage, collectEntryUpdate, collectInfo, collectImage, collectSubmit } from '../forms/collect.js';
 import { signupList, signupCreate, signupUpdate, signupEntries, signupEntryUpdate, signupInfo, signupSubmit } from '../forms/signup.js';
 import { askPublic, askSubmit, askOverview, askManage, askQuestionUpdate } from '../forms/questions.js';
-import { projectStats } from '../stats.js';
+import { projectStats, trackClick } from '../stats.js';
 import { listFeedback, sendFeedback, accountOverview } from '../overview.js';
 
 export async function handleApi(req,env,path){
+  if(path==='/api/track'&&req.method==='POST')return trackClick(req,env);
   if(path==='/api/health'&&req.method==='GET')return json({ok:true,version:APP_VERSION,app:'onlyevent',baseDomain:baseDomain(env)});
   if(path==='/api/account/status'&&req.method==='GET')return accountStatus(req,env);
   if((path==='/api/account/register'||path==='/api/auth/register')&&req.method==='POST')return register(req,env);

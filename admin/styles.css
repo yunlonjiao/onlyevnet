@@ -309,6 +309,13 @@ button.primary,.primary{border:0;border-radius:10px;background:#18181d;color:#ff
 .admin-sidebar nav .nav-help{margin-top:0}
 @media(max-width:760px){.admin-sidebar nav .nav-feedback{display:none}}
 .stats-channel{display:grid;grid-template-columns:90px minmax(0,1fr) 70px;align-items:center;gap:10px;margin:8px 0;font-size:14px}.stats-channel i{height:10px;border-radius:999px;background:var(--accent,#7a5cff);min-width:4px}.stats-channel b{text-align:right;font-weight:700}
+.stats-click-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin:12px 0}
+.stats-click-grid h3{margin:0 0 6px;font-size:13px;color:var(--muted)}
+.stats-click-row{display:flex;align-items:baseline;justify-content:space-between;gap:10px;padding:7px 0;border-bottom:1px solid var(--line);font-size:13px}
+.stats-click-row span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.stats-click-row b{flex:0 0 auto;font-weight:800}
+.stats-click-empty{margin:0;color:var(--muted);font-size:12px}
+@media(max-width:760px){.stats-click-grid{grid-template-columns:1fr;gap:10px}}
 
 .cost-root{display:grid;gap:16px}
 .cost-group{display:grid;gap:8px;padding:8px 0;border-top:1px solid var(--line)}.cost-group:first-of-type{border-top:0}

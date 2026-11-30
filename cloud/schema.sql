@@ -187,6 +187,18 @@ CREATE TABLE IF NOT EXISTS site_device_stats (
   FOREIGN KEY(site_id) REFERENCES sites(id) ON DELETE CASCADE
 );
 
+-- Anonymous click heat: which booth/product/ticket link was opened, counted per day.
+CREATE TABLE IF NOT EXISTS site_click_stats (
+  site_id TEXT NOT NULL,
+  day TEXT NOT NULL,
+  target TEXT NOT NULL,
+  key TEXT NOT NULL,
+  label TEXT NOT NULL DEFAULT '',
+  views INTEGER NOT NULL DEFAULT 0,
+  PRIMARY KEY(site_id,day,target,key),
+  FOREIGN KEY(site_id) REFERENCES sites(id) ON DELETE CASCADE
+);
+
 -- Visitor question centre: an opt-in box on the visitor site, answered by the organizer.
 CREATE TABLE IF NOT EXISTS ask_settings (
   project_id TEXT PRIMARY KEY,

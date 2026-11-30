@@ -413,7 +413,10 @@ test('visits are counted per day, bots are ignored, and only the owner sees the 
   assert.equal(created.status,201);
   const visit=(ua,extra={},path='/')=>worker.fetch(new Request('https://stats-site.onlyevent.cn'+path,{headers:{...(ua?{'user-agent':ua}:{}),...extra}}),env);
   const human='Mozilla/5.0 (iPhone; CPU iPhone OS 17_0 like Mac OS X) AppleWebKit/605.1.15 Mobile Safari/604.1';
-  for(let i=0;i<3;i++){const res=await visit(human);assert.equal(res.status,200);if(i===0)assert.equal(res.headers.get('cache-control'),'no-store','visitor HTML must not be cached away from the counter')}
+  let html='';
+  for(let i=0;i<3;i++){const res=await visit(human);assert.equal(res.status,200);if(i===0){assert.equal(res.headers.get('cache-control'),'no-store','visitor HTML must not be cached away from the counter');html=await res.text()}}
+  assert.match(html,/\/api\/track/,'published site must include the anonymous click tracker');
+  assert.match(html,/stats-site/,'tracker must carry the site slug');
   assert.equal((await visit('Googlebot/2.1')).status,200);
   assert.equal((await visit('')).status,200);
   assert.equal((await visit(human,{purpose:'prefetch'})).status,200,'prefetch must not count as a visit');
@@ -422,6 +425,12 @@ test('visits are counted per day, bots are ignored, and only the owner sees the 
   assert.equal((await visit(desktop)).status,200);
   const head=await worker.fetch(new Request('https://stats-site.onlyevent.cn/',{method:'HEAD',headers:{'user-agent':human}}),env);
   assert.equal(head.status,200);
+  const click=body=>worker.fetch(new Request('https://stats-site.onlyevent.cn/api/track',{method:'POST',headers:{'content-type':'application/json','origin':'https://stats-site.onlyevent.cn'},body:JSON.stringify(body)}),env);
+  assert.equal((await click({slug:'stats-site',target:'booth',key:'c1',label:'浮光工房'})).status,200);
+  assert.equal((await click({slug:'stats-site',target:'booth',key:'c1',label:'浮光工房'})).status,200);
+  assert.equal((await click({slug:'stats-site',target:'product',key:'c1:p1',label:'星空画集'})).status,200);
+  assert.equal((await click({slug:'stats-site',target:'ticket',key:'ticket',label:'购买门票'})).status,200);
+  assert.equal((await click({slug:'stats-site',target:'nope',key:'x',label:'x'})).status,400);
   const s=await call(env,'/api/projects/'+pid+'/stats',{token});
   assert.equal(s.data.published,true);assert.equal(s.data.days.length,30);
   assert.equal(s.data.today,5);assert.equal(s.data.last7,5);assert.equal(s.data.total,5);
@@ -429,6 +438,9 @@ test('visits are counted per day, bots are ignored, and only the owner sees the 
   assert.equal(s.data.devices.find(d=>d.device==='mobile')?.views,4);
   assert.equal(s.data.devices.find(d=>d.device==='desktop')?.views,1);
   assert.equal(s.data.devices.find(d=>d.device==='tablet')?.views,0);
+  assert.equal(s.data.clicks.booth.find(c=>c.key==='c1')?.views,2);
+  assert.equal(s.data.clicks.product.find(c=>c.key==='c1:p1')?.views,1);
+  assert.equal(s.data.clicks.ticket[0]?.views,1);
   const other=await signUp(env,'stats-other');
   assert.equal((await call(env,'/api/projects/'+pid+'/stats',{token:other.token})).status,404);
 });

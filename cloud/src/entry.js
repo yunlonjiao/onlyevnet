@@ -17,6 +17,8 @@ export default {
       if(req.method==='OPTIONS'){const origin=corsOrigin(req,env);return new Response(null,{status:204,headers:origin?{'access-control-allow-origin':origin,'access-control-allow-methods':CORS_ALLOW_METHODS,'access-control-allow-headers':CORS_ALLOW_HEADERS,'access-control-max-age':'86400','vary':'Origin'}:{}})}
       if(path==='/health')return json({ok:true,time:now(),mode:'online-saas',version:APP_VERSION,baseDomain:baseDomain(env),host:url.hostname});
       if(path.startsWith('/media/'))return await serveMedia(req,env,decodeURIComponent(path.slice('/media/'.length)));
+      // Public, anonymous click counter used by published sites (including custom tenant hosts).
+      if(path==='/api/track')return withCors(req,env,await handleApi(req,env,path));
       if(path.startsWith('/api/')){
         if(!['GET','HEAD','OPTIONS'].includes(req.method)){
           let source=req.headers.get('origin')||'';

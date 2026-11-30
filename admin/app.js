@@ -184,7 +184,7 @@ function updateBinBar(){
 /* ---- visit statistics ---- */
 async function loadStats(){
   const project=projects.find(p=>p.id===$('#statsProject').value);
-  $('#statsCards').hidden=true;$('#statsChartBox').hidden=true;$('#statsChannelBox').hidden=true;$('#statsDeviceBox').hidden=true;authSetMessage('statsMessage','');
+  $('#statsCards').hidden=true;$('#statsChartBox').hidden=true;$('#statsChannelBox').hidden=true;$('#statsDeviceBox').hidden=true;$('#statsClickBox').hidden=true;authSetMessage('statsMessage','');
   if(!project){authSetMessage('statsMessage','还没有活动，先去「模板库」新建一个。');return}
   if(!readCloudSession()){authSetMessage('statsMessage','请先登录主办方账号。');return}
   try{
@@ -204,7 +204,15 @@ async function loadStats(){
     const deviceTop=Math.max(1,...deviceRows.map(r=>r[1]));
     $('#statsDevices').innerHTML=deviceRows.map(r=>'<div class="stats-channel"><span></span><i style="width:'+Math.round(r[1]/deviceTop*100)+'%"></i><b></b></div>').join('');
     $('#statsDevices').querySelectorAll('.stats-channel').forEach((el,i)=>{el.querySelector('span').textContent=deviceRows[i][0];el.querySelector('b').textContent=deviceRows[i][1]+' 次'});
-    $('#statsCards').hidden=false;$('#statsChartBox').hidden=false;$('#statsChannelBox').hidden=false;$('#statsDeviceBox').hidden=false;
+    const renderClicks=(selector,items)=>{
+      const box=$(selector);box.textContent='';
+      if(!items?.length){const p=document.createElement('p');p.className='stats-click-empty';p.textContent='还没有点击';box.appendChild(p);return}
+      items.forEach(item=>{const row=document.createElement('div');row.className='stats-click-row';const label=document.createElement('span');label.textContent=item.label||item.key;const n=document.createElement('b');n.textContent=item.views+' 次';row.append(label,n);box.appendChild(row)});
+    };
+    renderClicks('#statsClickBooths',s.clicks?.booth);
+    renderClicks('#statsClickProducts',s.clicks?.product);
+    renderClicks('#statsClickTickets',s.clicks?.ticket);
+    $('#statsCards').hidden=false;$('#statsChartBox').hidden=false;$('#statsChannelBox').hidden=false;$('#statsDeviceBox').hidden=false;$('#statsClickBox').hidden=false;
   }catch(err){authSetMessage('statsMessage',authNetworkMessage(err),'error')}
 }
 function renderStatsProjects(){

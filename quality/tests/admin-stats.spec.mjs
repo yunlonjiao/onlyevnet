@@ -16,6 +16,11 @@ test('statistics page shows the counts of a published site',async({page})=>{
   const ua='Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 Chrome/120 Safari/537.36';
   for(let i=0;i<4;i++)await worker.fetch(new Request('https://stats-demo.onlyevent.cn/',{headers:{'user-agent':ua}}),cloud.env);
   await worker.fetch(new Request('https://stats-demo.onlyevent.cn/?from=weibo',{headers:{'user-agent':ua}}),cloud.env);
+  const click=body=>worker.fetch(new Request('https://stats-demo.onlyevent.cn/api/track',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({slug:'stats-demo',...body})}),cloud.env);
+  await click({target:'booth',key:'c1',label:'浮光工房'});
+  await click({target:'booth',key:'c1',label:'浮光工房'});
+  await click({target:'product',key:'c1:p1',label:'星空画集'});
+  await click({target:'ticket',key:'ticket',label:'购买门票'});
 
   await page.goto('/admin/');
   await expect(page.locator('#adminShell')).toBeVisible();
@@ -30,6 +35,11 @@ test('statistics page shows the counts of a published site',async({page})=>{
   await expect(page.locator('#statsDeviceBox')).toBeVisible();
   await expect(page.locator('#statsDevices')).toContainText('桌面');
   await expect(page.locator('#statsDevices')).toContainText('5 次');
+  await expect(page.locator('#statsClickBox')).toBeVisible();
+  await expect(page.locator('#statsClickBooths')).toContainText('浮光工房');
+  await expect(page.locator('#statsClickBooths')).toContainText('2 次');
+  await expect(page.locator('#statsClickProducts')).toContainText('星空画集');
+  await expect(page.locator('#statsClickTickets')).toContainText('购买门票');
 });
 
 test.describe('statistics on a phone',()=>{
