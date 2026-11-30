@@ -135,6 +135,8 @@ test('on a phone the street tab shows its count like booths',async({page})=>{
   await expect(page.locator('#mNativeApp [data-street-delete]')).toHaveCount(0);
   const rows=page.locator('#mNativeApp .street-list-row');
   await expect(rows.first()).toBeVisible();
+  const rowWidth=await rows.first().evaluate(el=>Math.round(el.getBoundingClientRect().width));
+  expect(rowWidth).toBeGreaterThan(350);
   await rows.first().click();
   await expect(page.locator('#mNativeApp [data-street-delete]')).toBeVisible();
   await page.locator('#mNativeApp [data-street-back]').click();
