@@ -371,4 +371,22 @@ test.describe('Template 02 scrapbook — Shared Core acceptance',()=>{
     expect(Object.values(state).every(Boolean),JSON.stringify(state)).toBe(true);
   });
 
+  test('phone nav is hidden while editing and evenly split in preview',async({page})=>{
+    await page.goto('/v8/?template=02-scrapbook&project=phone-nav-02');
+    const frame=page.frameLocator('#liveFrame');
+    await expect(frame.locator('.trip-mobile-nav')).toBeHidden();
+    const pp=page.waitForEvent('popup');
+    await page.locator('#previewBtn').click();
+    const pop=await pp;
+    await pop.setViewportSize({width:390,height:844});
+    const pf=pop.frameLocator('#previewFrame');
+    await pf.locator('.trip-site').waitFor({state:'visible'});
+    const nav=pf.locator('.trip-mobile-nav');
+    await expect(nav).toBeVisible();
+    const widths=await nav.locator('a').evaluateAll(as=>as.map(a=>a.getBoundingClientRect().width));
+    expect(Math.max(...widths)-Math.min(...widths)).toBeLessThan(2);
+    const ratio=await pf.locator('.trip-hero-visual').evaluate(el=>el.getBoundingClientRect().width/el.getBoundingClientRect().height);
+    expect(Math.abs(ratio-0.75)).toBeLessThan(0.02);
+  });
+
 });

@@ -136,6 +136,7 @@ export function createFields({qs:$,qsa:qa,getMode,setModeState,setDeep,renderTic
   function setMode(next){
     setModeState(next);
     document.documentElement.classList.toggle('oe-preview',next==='preview');
+    document.documentElement.classList.toggle('oe-edit',next==='edit');
     qa('[data-oe-field]').forEach(el=>el.contentEditable=(next==='edit'&&!el.closest('#loader'))?'true':'false');
   }
 

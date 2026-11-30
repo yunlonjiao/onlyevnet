@@ -2783,4 +2783,14 @@ html body[data-oe-template="02-scrapbook"] #booths .scrap-booth footer{display:f
  body[data-oe-current-page="home"] .trip-site .trip-hero-copy h1,body:not([data-oe-current-page]) .trip-site .trip-hero-copy h1{color:#284a54!important;font-size:clamp(38px,9vw,70px)!important}
  body[data-oe-current-page="home"] .trip-site .trip-hero-copy>p,body:not([data-oe-current-page]) .trip-site .trip-hero-copy>p{color:#3c5862!important}
 }
-.trip-site .trip-event-facts{border-top:0!important}`;
+.trip-site .trip-event-facts{border-top:0!important}
+html.oe-edit body[data-oe-template="02-scrapbook"] .trip-nav,
+html.oe-edit body[data-oe-template="02-scrapbook"] .trip-mobile-nav{display:none!important}
+@media(max-width:760px){
+ body[data-oe-template="02-scrapbook"] .trip-mobile-nav{display:flex!important;overflow:visible!important}
+ body[data-oe-template="02-scrapbook"] .trip-mobile-nav a{flex:1 1 0!important;min-width:0!important;justify-content:center!important;text-align:center!important;white-space:nowrap}
+ body[data-oe-template="02-scrapbook"] .trip-hero-visual{aspect-ratio:3/4!important;height:auto!important;min-height:0!important}
+}
+@media(max-width:560px){
+ body[data-oe-template="02-scrapbook"] #guests .scrap-polaroid{width:72%!important;max-width:260px!important;margin:0 auto!important}
+}`;

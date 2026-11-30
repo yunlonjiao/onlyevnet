@@ -5,6 +5,7 @@ import {cpSync,rmSync,mkdirSync,writeFileSync,existsSync,readdirSync,statSync} f
 import {fileURLToPath} from 'node:url';
 import path from 'node:path';
 import {createHash} from 'node:crypto';
+import {build} from 'esbuild';
 const here=path.dirname(fileURLToPath(import.meta.url)),cloud=path.resolve(here,'..'),repo=path.resolve(cloud,'..'),out=path.join(cloud,'web');
 rmSync(out,{recursive:true,force:true});mkdirSync(out,{recursive:true});
 for(const dir of ['admin','v8','collect','signup']){
@@ -16,6 +17,23 @@ writeFileSync(path.join(out,'index.html'),'<!doctype html><html lang="zh-CN"><he
 writeFileSync(path.join(out,'robots.txt'),'User-agent: *\nDisallow: /admin/\nDisallow: /v8/\nDisallow: /collect/\nDisallow: /signup/\nDisallow: /api/\nDisallow: /media/\n');
 const count=d=>readdirSync(d).reduce((n,f)=>{const p=path.join(d,f);return n+(statSync(p).isDirectory()?count(p):1)},0);
 console.log('cloud/web ready: '+count(out)+' files');
+
+/* Production editor: one ESM bundle instead of discovering the full module tree. */
+await build({
+  entryPoints:[path.join(repo,'v8/editor/studio-entry.js')],
+  bundle:true,
+  format:'esm',
+  platform:'browser',
+  target:'esnext',
+  outfile:path.join(out,'v8/dist/editor.js'),
+  logLevel:'warning',
+  plugins:[{name:'v8',setup(b){b.onResolve({filter:/^\/v8\//},args=>({path:path.join(repo,args.path)}))}}]
+});
+{
+  const file=path.join(out,'v8/index.html');
+  const html=readFileSync(file,'utf8').replace('/v8/editor/studio-entry.js','/v8/dist/editor.js');
+  writeFileSync(file,html);
+}
 
 /* Module preload hints. The editor is plain ES modules: each file is only discovered after its
    importer has loaded, so a cold visit pays one network round trip per level of the import tree
