@@ -200,6 +200,7 @@ function previewEntry({play=false}={}){
   applyEntryState();
   if(play&&state.templateId==='04-creator-catalogue'&&typeof window.__oeCatalogueReplay==='function'){window.__oeCatalogueReplay();return}
   const loader=$('#loader');if(!loader)return;
+  if(!play&&loader.classList.contains('entry-playing'))return;
   document.documentElement.classList.add('oe-entry-preview');
   clearTimeout(entryPreviewTimer);
   loader.classList.remove('hide','entry-playing');
@@ -222,7 +223,7 @@ function bindEntryTicket(){
   if(!loader||!gate||gate.dataset.oeEntryBound==='1')return;
   gate.dataset.oeEntryBound='1';
   const finish=()=>{clearTimeout(entryPreviewTimer);loader.classList.remove('entry-playing');loader.classList.add('hide')};
-  const play=()=>{if(loader.classList.contains('entry-playing')){if(state.templateId==='02-scrapbook')finish();return}if(mode==='preview')previewEntry({play:true})};
+  const play=()=>{if(loader.classList.contains('entry-playing')){if(state.templateId==='02-scrapbook')finish();return}if(mode==='preview'||document.documentElement.classList.contains('oe-entry-preview'))previewEntry({play:true})};
   gate.addEventListener('click',play);
   gate.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();play()}});
   skip?.addEventListener('click',e=>{e.stopPropagation();finish()});

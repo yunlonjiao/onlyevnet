@@ -51,11 +51,12 @@ test('on a phone page cards have no purple edge and fields are layered',async({p
   await expect(card).toBeVisible();
   const style=await card.evaluate(el=>{
     const s=getComputedStyle(el);
-    return {background:s.backgroundColor,radius:s.borderRadius,border:s.borderTopWidth,gap:getComputedStyle(el.parentElement).rowGap};
+    return {background:s.backgroundColor,radius:s.borderRadius,border:s.borderTopWidth,shadow:s.boxShadow,gap:getComputedStyle(el.parentElement).rowGap};
   });
   expect(style.background).toBe('rgb(255, 255, 255)');
   expect(parseFloat(style.radius)).toBeGreaterThanOrEqual(12);
-  expect(style.border).not.toBe('0px');
+  expect(style.border).toBe('0px');
+  expect(style.shadow).not.toBe('none');
   expect(parseFloat(style.gap)).toBeGreaterThan(0);
 });
 

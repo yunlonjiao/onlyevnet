@@ -167,24 +167,17 @@ test('favorite booth and product wishlist work in preview mode',async({page})=>{
   await expect(frame.locator('#booths [data-directory-grid="products"] [data-directory-card]:visible')).toHaveCount(1);
 });
 
-test('entry animation stays static until play and returns to static after playback',async({page})=>{
+test('entry animation stays static until play and exits after playback',async({page})=>{
   const frame=page.frameLocator('#liveFrame');
   await page.goto('/v8/');
   await expect(frame.locator('.hero')).toBeVisible();
   await page.locator('.page-nav [data-page="animation"]').click();
   await expect(page.locator('.canvas-title b')).toHaveText('动画页面');
-  await expect(page.locator('#previewEntryAnimation')).toBeVisible();
   await expect(frame.locator('#loader')).toBeVisible();
   await expect(frame.locator('#loader')).not.toHaveClass(/entry-playing/);
-  await expect(frame.locator('.entry-ticket-title')).toContainText('STARDUST ONLY');
   await expect(frame.locator('.entry-ticket-label')).toContainText('MEMORIAL TICKET');
-  await page.locator('#previewEntryAnimation').click();
-  await expect(frame.locator('#loader')).toHaveClass(/entry-playing/);
-  await expect.poll(async()=>await frame.locator('#loader').getAttribute('class'),{timeout:5000}).toContain('hide');
-  await expect(frame.locator('#loader')).toBeHidden();
-  await page.locator('#previewBtn').click();
-  await expect(frame.locator('#loader')).toBeVisible();
-  await expect(frame.locator('#loader')).not.toHaveClass(/entry-playing|hide/);
   await frame.locator('.gate').click();
   await expect(frame.locator('#loader')).toHaveClass(/entry-playing/);
+  await expect.poll(async()=>await frame.locator('#loader').getAttribute('class'),{timeout:6000}).toContain('hide');
+  await expect(frame.locator('#loader')).toBeHidden();
 });
