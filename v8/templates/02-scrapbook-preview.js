@@ -2786,4 +2786,8 @@ html.oe-edit body[data-oe-template="02-scrapbook"] .trip-mobile-nav{display:none
 }
 @media(max-width:560px){
  body[data-oe-template="02-scrapbook"] #guests .scrap-polaroid{width:48%!important;max-width:176px!important;margin:0 auto!important}
+}
+@media(max-width:900px){
+ body[data-oe-template="02-scrapbook"] #booths .booth-directory-grid{grid-template-columns:1fr!important}
+ body[data-oe-template="02-scrapbook"] #booths .scrap-booth{grid-template-columns:72px minmax(0,1fr)!important;padding:18px 16px 20px 44px!important;gap:14px!important}
 }`;

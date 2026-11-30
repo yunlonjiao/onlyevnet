@@ -80,6 +80,20 @@ test('on a phone the navigation action follows the link and palette is last',asy
   await expect(page.locator('#mNativeApp .inspector-body')).not.toContainText('快捷操作');
 });
 
+test('on a phone template 02 hides empty streets and keeps booths in one column',async({page})=>{
+  await page.goto('/v8/?template=02-scrapbook&project=phone-02-booths');
+  await page.locator('#mNativeApp [data-page="booths"]').click();
+  await expect(page.locator('#pageContentNav')).not.toContainText('街道');
+  const layout=await page.evaluate(()=>{
+    const doc=document.querySelector('#liveFrame')?.contentDocument;
+    const grid=doc?.querySelector('#booths .booth-directory-grid');
+    const card=doc?.querySelector('#booths .scrap-booth');
+    return {columns:grid?getComputedStyle(grid).gridTemplateColumns.split(' ').length:0,width:card?Math.round(card.getBoundingClientRect().width):0};
+  });
+  expect(layout.columns).toBe(1);
+  expect(layout.width).toBeGreaterThan(300);
+});
+
 test('on a phone the animation switch controls 02 entry and 02 has no hero upload',async({page})=>{
   await page.goto('/v8/?template=02-scrapbook&project=phone-entry-switch');
   await page.locator('#mNativeApp [data-page="animation"]').click();
