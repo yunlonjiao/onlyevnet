@@ -1986,3 +1986,8 @@ body.m-native-view .sidebar{backdrop-filter:none;-webkit-backdrop-filter:none;ba
 #mNativeApp .inspector-body .entry-switch i:before{content:''!important;display:block!important;width:22px!important;height:22px!important;margin:2px!important;border-radius:50%!important;background:#fff!important;box-shadow:0 1px 3px #0002!important;transition:transform .16s!important}
 #mNativeApp .inspector-body .entry-switch input:checked+i{background:#07c160!important}
 #mNativeApp .inspector-body .entry-switch input:checked+i:before{transform:translateX(18px)!important}
+
+/* Absolute knob geometry: always 2px inset inside the 44px track */
+#mNativeApp .inspector-body .entry-switch i{position:relative!important;display:block!important;width:44px!important;height:26px!important;border-radius:999px!important}
+#mNativeApp .inspector-body .entry-switch i:before{position:absolute!important;left:2px!important;top:2px!important;width:22px!important;height:22px!important;margin:0!important;border-radius:50%!important;background:#fff!important;transform:translateX(0)!important}
+#mNativeApp .inspector-body .entry-switch input:checked+i:before{transform:translateX(18px)!important}
