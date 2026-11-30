@@ -415,16 +415,7 @@ background:#f4f2f7;border:0;border-left:0}
 .inspector textarea:focus,.inspector input:focus{
   background:#fff;
 }
-.inspector .row:before{
-  content:"快捷操作";
-  width:100%;
-  font-size:8px;
-  letter-spacing:.11em;
-  text-transform:uppercase;
-  color:#aaaab3;
-  font-weight:850;
-  margin-bottom:3px;
-}
+.inspector .row:before{display:none}
 .inspector .row button{
   flex:1;
   min-width:88px;

@@ -217,6 +217,18 @@ test('on a phone media inspectors only show the phone upload',async({page})=>{
   await expect(page.locator('#mNativeApp .inspector-body')).not.toContainText('可选');
 });
 
+test('on a phone the 04 cover uses a named white upload card',async({page})=>{
+  await page.goto('/v8/?template=04-creator-catalogue&project=phone-cover-card');
+  await page.locator('#mNativeApp [data-page="home"]').click();
+  await page.locator('#mNativeApp [data-page-tool="cover"]').click();
+  await expect(page.locator('#mNativeApp .mn-title')).toHaveText('封面图');
+  const body=page.locator('#mNativeApp .inspector-body');
+  await expect(body).not.toContainText('快捷操作');
+  const media=body.locator('.item-media');
+  await expect(media).toHaveCount(1);
+  await expect(media).toHaveCSS('background-color','rgb(255, 255, 255)');
+});
+
 test('on a phone the traffic navigation link saves without a save button',async({page})=>{
   await page.goto('/v8/?template=03-creator-market&project=phone-traffic-nav');
   await page.locator('#mNativeApp [data-page="home"]').click();

@@ -6,6 +6,15 @@ export function createImageInspector({
   function open(path) {
     const state = getState();
     const current = getDeep(path);
+    if (path === 'heroImage') {
+      setInspector('封面', '封面图', '<div class="item-media hero-media-field"><span>封面图</span><div class="item-media-row">' +
+        (current ? '<img src="' + esc(current) + '" alt="封面图预览">' : '<div class="item-media-empty">＋</div>') +
+        '<div><button id="replaceImage" type="button">' + (current ? '更换封面图' : '选择 / 裁剪') + '</button>' +
+        (current ? '<button id="removeImage" type="button" class="ghost danger">移除</button>' : '') + '</div></div></div>');
+      $('#replaceImage').onclick = () => { $('#imageInput').dataset.path = path; $('#imageInput').click(); };
+      $('#removeImage')?.addEventListener('click', () => { checkpoint(); setDeep(path, ''); save(); send({type: 'OE_REPLACE_STATE', state}); open(path); });
+      return;
+    }
     if (path === 'venueMap.image' || /^guide\.items\.\d+\.image$/.test(path)) {
       const guideMatch = path.match(/^guide\.items\.(\d+)\.image$/), guideItem = guideMatch ? state.guide?.items?.[Number(guideMatch[1])] : null;
       const isGuideRoute = !!guideItem && guideItem.preset === 'traffic';
