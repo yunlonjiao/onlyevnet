@@ -32,6 +32,23 @@ test('04 runs on the shared Studio with the catalogue on its homepage',async({pa
   expect(errors).toEqual([]);
 });
 
+test('04 tickets show their uploaded art inside the book',async({page})=>{
+  const project='cat-ticket-art';
+  const {frame}=await openStudio(page,project);
+  const svg='data:image/svg+xml,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="600" height="600"><rect width="600" height="600" fill="#e86a33"/><circle cx="300" cy="300" r="160" fill="#fff"/></svg>');
+  await page.evaluate(([key,image])=>{
+    const state=JSON.parse(localStorage.getItem(key)||'{}');
+    state.tickets=state.tickets||[];
+    if(!state.tickets.length)state.tickets=[{id:'t1',name:'一日票',price:'¥40',gift:'当天入场',note:'',image:''}];
+    state.tickets[0].image=image;
+    localStorage.setItem(key,JSON.stringify(state));
+  },['onlyevent-studio-v8:04-creator-catalogue:'+project+':iframe',svg]);
+  await page.reload();
+  await expect(frame.locator('.cc-site .cb-book')).toBeAttached();
+  await frame.locator('.cb-book').evaluate(book=>book._oeCatalogueGoKind('tickets'));
+  await expect(frame.locator('.cb-ticket-art img')).toHaveCount(1);
+});
+
 test('04 catalogue turns pages, jumps from the contents and has circle cuts',async({page})=>{
   const {frame}=await openStudio(page,'cat-flip');
   await frame.locator('.cb-cover-badge').click();
