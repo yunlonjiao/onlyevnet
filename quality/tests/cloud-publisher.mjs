@@ -8,14 +8,17 @@ export const PUBLISHER='https://convention-publisher.onlyevents.workers.dev';
 export async function useCloudPublisher(page,shared){
   // Pass another cloud to simulate a second device talking to the same Worker.
   const env=shared?.env||createEnv(),requests=[];
-  await page.route(PUBLISHER+'/**',async route=>{
+  const handle=async route=>{
     const req=route.request(),headers={...req.headers(),origin:'http://127.0.0.1:4173'};
     const body=['GET','HEAD'].includes(req.method())?undefined:req.postDataBuffer()||undefined;
     const res=await worker.fetch(new Request(req.url(),{method:req.method(),headers,body}),env);
     const text=await res.text();
     requests.push({method:req.method(),path:new URL(req.url()).pathname,status:res.status,headers,body:req.postData()});
     await route.fulfill({status:res.status,headers:Object.fromEntries(res.headers),body:text});
-  });
+  };
+  await page.route(PUBLISHER+'/**',handle);
+  // Online acceptance runs the deployed static assets, but still talks to this in-memory Worker.
+  await page.route(/^https:\/\/onlyevent\.cn\/api\//,handle);
   return {env,requests};
 }
 
