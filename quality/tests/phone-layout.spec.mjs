@@ -39,6 +39,26 @@ test('on a phone an organizer can edit the hero title and publish',async({page})
   await expect(page.locator('#publishUrl')).toHaveText('https://phone-first-run.onlyevent.cn');
 });
 
+test('on a phone page cards have no purple edge and fields are layered',async({page})=>{
+  await page.goto('/v8/?template=01-ip-only&project=phone-layered-fields');
+  await expect(page.locator('#mNativeApp')).toBeVisible();
+  const home=page.locator('#mNativeApp [data-page="home"]');
+  const shadow=await home.evaluate(el=>getComputedStyle(el).boxShadow);
+  expect(shadow).toBe('none');
+  await home.click();
+  await page.locator('[data-page-tool="hero"]:visible').click();
+  const card=page.locator('#mNativeApp .inspector-body .item-fields > label').first();
+  await expect(card).toBeVisible();
+  const style=await card.evaluate(el=>{
+    const s=getComputedStyle(el);
+    return {background:s.backgroundColor,radius:s.borderRadius,border:s.borderTopWidth,gap:getComputedStyle(el.parentElement).rowGap};
+  });
+  expect(style.background).toBe('rgb(255, 255, 255)');
+  expect(parseFloat(style.radius)).toBeGreaterThanOrEqual(12);
+  expect(style.border).not.toBe('0px');
+  expect(parseFloat(style.gap)).toBeGreaterThan(0);
+});
+
 test('on a phone the editor top bar keeps the publish button readable',async({page})=>{
   const cloud=await useCloudPublisher(page);
   await signInCloud(page,cloud,'phone-editor');
