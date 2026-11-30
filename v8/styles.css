@@ -729,10 +729,11 @@ body.previewing .canvas-stage:before{display:none}
 #mNativeApp .inspector-body .item-media-row:not(:has(img)) #replaceImage{width:100%!important;min-height:42px;padding:0 14px!important;border:0!important;border-radius:10px!important;background:#eef3f8!important;color:#3f5f7a!important;font-size:0!important;font-weight:700;display:flex!important;align-items:center!important;justify-content:center!important;box-shadow:none!important}
 #mNativeApp .inspector-body .item-media-row:not(:has(img)) [data-media-path]:before,
 #mNativeApp .inspector-body .item-media-row:not(:has(img)) #replaceImage:before{content:'＋ 上传';font-size:13px;color:#3f5f7a;text-indent:0;line-height:1}
+#mNativeApp .inspector-body .item-media-row:has(img) > div:not(.item-media-empty){flex:1;min-width:0;display:flex}
 #mNativeApp .inspector-body [data-remove-media],
 #mNativeApp .inspector-body [data-hero-image-remove],
 #mNativeApp .inspector-body .item-media-remove,
-#mNativeApp .inspector-body #removeImage{color:#d14343!important;background:transparent!important;border:0!important;padding:0 6px!important;min-height:36px;font-weight:700;box-shadow:none!important}
+#mNativeApp .inspector-body #removeImage{flex:1 1 auto;width:100%!important;text-align:center!important;justify-content:center!important;color:#d14343!important;background:transparent!important;border:0!important;padding:0 6px!important;min-height:36px;font-weight:700;box-shadow:none!important}
 .featured-image-field .item-media-row{display:flex;align-items:center;gap:10px;margin-top:8px}
 .featured-image-field img,.featured-image-field .item-media-empty{width:56px;height:56px;border-radius:12px;object-fit:cover}
 .featured-image-field .item-media-empty{display:grid;place-items:center;background:#f3f4f6;color:#7b7b85;font-size:22px}
