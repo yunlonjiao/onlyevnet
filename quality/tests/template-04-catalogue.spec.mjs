@@ -50,6 +50,8 @@ test('04 tickets show their uploaded art inside the book',async({page})=>{
   await expect(art).toHaveCount(1);
   const box=await art.boundingBox();
   expect(Math.round(box.width)).toBe(Math.round(box.height));
+  const stub=await frame.locator('.cb-ticket-stub').first().boundingBox();
+  expect(Math.abs((box.y+box.height/2)-(stub.y+stub.height/2))).toBeLessThan(2);
 });
 
 test('04 catalogue turns pages, jumps from the contents and has circle cuts',async({page})=>{
