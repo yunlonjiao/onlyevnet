@@ -1953,3 +1953,8 @@ body.m-native-view .sidebar{backdrop-filter:none;-webkit-backdrop-filter:none;ba
 .page-tree-row.active{background:#ece8ff!important;border:0!important;border-radius:12px!important;box-shadow:none!important}
 .page-tree-row.active>button{background:transparent!important;border:0!important;border-radius:12px!important;box-shadow:none!important}
 .page-tree-row.active::before,.page-tree-row.active::after{display:none!important}
+
+/* Map related-entry editor: one row per link on phones */
+#mNativeApp .inspector-body .map-links-editor-preview{display:grid!important;gap:8px!important;width:100%}
+#mNativeApp .inspector-body .map-links-editor-preview .map-link-edit{width:100%!important;min-height:42px;display:flex!important;align-items:center!important;justify-content:space-between!important;gap:12px;padding:0 12px!important;border:0!important;border-radius:10px!important;background:#f7f7fa!important;text-align:left!important;white-space:normal!important}
+#mNativeApp .inspector-body .map-links-editor-preview #addMapLink{width:100%!important;min-height:42px;display:flex!important;align-items:center!important;justify-content:center!important;border:0!important;border-radius:10px!important;background:#eef3f8!important;color:#3f5f7a!important;font-weight:700}
