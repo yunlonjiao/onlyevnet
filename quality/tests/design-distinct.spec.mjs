@@ -7,6 +7,17 @@ test.use({viewport:{width:1440,height:900}});
 // matching dimensions between any two templates must stay at or below half.
 const ids=['01-ip-only','02-scrapbook','03-creator-market','04-creator-catalogue','05-live-poster','06-band-live','07-tea-party','08-birthday'];
 
+test('03 metadata pills share one height and baseline',async({page})=>{
+  await page.goto('/v8/?template=03-creator-market&project=meta-pill-03');
+  const frame=page.frameLocator('#liveFrame');
+  await expect(frame.locator('.meta .pill').first()).toBeVisible();
+  const metrics=await frame.locator('.meta .pill').evaluateAll(pills=>pills.map(el=>{const box=el.getBoundingClientRect();return {height:+box.height.toFixed(1),top:+box.y.toFixed(1),minHeight:getComputedStyle(el).minHeight}}));
+  expect(metrics.length).toBeGreaterThanOrEqual(4);
+  expect(new Set(metrics.map(x=>x.height)).size).toBe(1);
+  expect(new Set(metrics.map(x=>x.top)).size).toBe(1);
+  expect(metrics.every(x=>x.minHeight==='40px')).toBe(true);
+});
+
 const rgbOf=s=>{const m=String(s||'').match(/[\d.]+/g);if(!m||m.length<3)return null;const a=m.length>3?+m[3]:1;return a===0?null:m.slice(0,3).map(Number)};
 function colourFamily(s){
   const c=rgbOf(s);if(!c)return null;
