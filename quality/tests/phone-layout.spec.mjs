@@ -241,6 +241,12 @@ test('on a phone uploading the 01 hero keeps the hero inspector',async({page})=>
   expect(template).toBe('01-ip-only');
 });
 
+test('on a phone the 04 page list has no duplicate street guide row',async({page})=>{
+  await page.goto('/v8/?template=04-creator-catalogue&project=phone-book-street-row');
+  await expect(page.locator('#mNativeApp [data-page-row="bookStreets"]')).toHaveCount(0);
+  await expect(page.locator('#mNativeApp [data-page="home"]')).toHaveCount(1);
+});
+
 test('on a phone the 04 cover uses a named white upload card',async({page})=>{
   await page.goto('/v8/?template=04-creator-catalogue&project=phone-cover-card');
   await page.locator('#mNativeApp [data-page="home"]').click();

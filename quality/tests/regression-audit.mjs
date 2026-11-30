@@ -665,8 +665,8 @@ await run('mobile landscape: shell still usable', async () => {
 });
 function parentDvh(h) { return Math.round(h * 0.32); }
 
-// 16b. 04 catalogue book-street toggle must persist without a page error
-await run('desktop 04: book street toggle', async () => {
+// 16b. 04 keeps its street guide inside the book instead of a separate page row
+await run('desktop 04: no duplicate book street page', async () => {
   const context = await browser.newContext({ viewport: { width: 1440, height: 900 } });
   const page = await context.newPage();
   page.setDefaultTimeout(30000);
@@ -675,13 +675,10 @@ await run('desktop 04: book street toggle', async () => {
   try {
     await goto(page, `${BASE}/v8/?template=04-creator-catalogue&project=suite-book-street`, { waitUntil: 'domcontentloaded' });
     await page.waitForTimeout(6500);
-    const before = await page.evaluate(() => document.querySelector('[data-book-street]')?.checked);
-    await page.evaluate(() => document.querySelector('[data-book-street]')?.click());
-    await page.waitForTimeout(500);
-    const after = await page.evaluate(() => document.querySelector('[data-book-street]')?.checked);
-    assert(before === false && after === true, `book street toggle ${before} -> ${after}`);
+    const row = await page.evaluate(() => !!document.querySelector('[data-page-row="bookStreets"]'));
+    assert(row === false, 'duplicate book street page remains');
     assert(!errors.some((message) => /is not defined/.test(message)), 'book street error: ' + errors.join(' | '));
-    return JSON.stringify({ before, after });
+    return JSON.stringify({ row });
   } finally { await context.close(); }
 });
 
