@@ -569,6 +569,15 @@ export function createCollections({qs:$,qsa:qa,escapeHtml:esc,getState,getMode,s
     if(streetCard)mountStreetCard(streetCard,state,{esc,storageKey:'oe-street:'+key});
     const productTiles=mount('product-tiles');
     if(productTiles)mountProductTiles(productTiles,spotlightItems(state),{esc,count:6,storageKey:'oe-tiles:'+key});
+    if(productTiles&&getMode()==='edit'&&productTiles.dataset.oeProductEditBound!=='1'){
+      productTiles.dataset.oeProductEditBound='1';
+      productTiles.addEventListener('click',e=>{
+        if(getMode()!=='edit')return;
+        const card=e.target.closest?.('[data-product-edit-booth]');if(!card)return;
+        e.preventDefault();e.stopPropagation();
+        send?.({type:'OE_SELECT_PRODUCT',boothIndex:Number(card.dataset.productEditBooth),productIndex:Number(card.dataset.productEditIndex),focusImage:false});
+      });
+    }
     const streetBanners=mount('street-banners');
     if(streetBanners)mountStreetBanners(streetBanners,state,{esc});
     const streetLegend=mount('street-legend');

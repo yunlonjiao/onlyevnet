@@ -33,26 +33,26 @@ test('03 opens in the shared Studio with only its own pages and content groups',
   await expect(page.locator('#createCustomPageBtn')).toBeHidden();
   await expect(page.locator('#pageContentNav')).not.toContainText('滚动公告');
   await expect(page.locator('#pageContentNav')).not.toContainText('活动精选');
-  await expect(frame.locator('.spotlight-six .spotlight-tile')).toHaveCount(6);
+  await expect(frame.locator('.cm-tile')).toHaveCount(6);
   expect(errors).toEqual([]);
 });
 
 test('03 event name edits reach the brand, hero card and KV fallback',async({page})=>{
   const {frame}=await openStudio(page,'unified-name');
-  const brand=frame.locator('.brand');
-  await expect(brand).toHaveAttribute('contenteditable','true');
-  await brand.click();
+  const title=frame.locator('.cm-title h1');
+  await expect(title).toHaveAttribute('contenteditable','true');
+  await title.click();
   await page.keyboard.press('Control+A');
   await page.keyboard.type('夏日创作祭');
-  await expect(frame.locator('.hero-copy h1')).toHaveText('夏日创作祭');
+  await expect(title).toHaveText('夏日创作祭');
   await expect(frame.locator('.cm-kv-fallback')).toHaveText('夏日创作祭');
   await expect(page.locator('#projectEventName')).toHaveText('夏日创作祭');
 });
 
 test('old standalone 03 projects migrate onto the shared core without losing data',async({page})=>{
   const {frame,errors}=await openStudio(page,'unified-legacy',legacyProject);
-  await expect(frame.locator('.hero-copy h1')).toHaveText('夏日创作祭');
-  await expect(frame.locator('.hero-copy [data-oe-field="tagline"]')).toHaveText('旧版 03 的活动介绍');
+  await expect(frame.locator('.cm-title h1')).toHaveText('夏日创作祭');
+  await expect(frame.locator('.cm-title [data-oe-field="tagline"]')).toHaveText('旧版 03 的活动介绍');
   const saved=await page.evaluate(()=>JSON.parse(localStorage.getItem('onlyevent-studio-v8:03-creator-market:unified-legacy:iframe')));
   expect(saved.creatorMarketMigrated).toBe(true);
   expect(saved.booths.map(b=>[b.no,b.name,b.products.map(p=>p.name)])).toEqual([
@@ -65,15 +65,18 @@ test('old standalone 03 projects migrate onto the shared core without losing dat
   expect(saved.guide.items[0].text).toBe('请提前 30 分钟到场。');
   expect(saved.legacyCreatorMarket.creators).toHaveLength(2);
   expect(saved).not.toHaveProperty('creators');
-  await expect(frame.locator('.spotlight-tile')).toHaveCount(3);
+  await expect(frame.locator('.cm-tile')).toHaveCount(3);
   expect(errors).toEqual([]);
 });
 
 test('03 spotlight tiles open the booth page in preview',async({page})=>{
   const {frame}=await openStudio(page,'unified-spotlight');
-  await page.locator('#previewBtn').click();
-  await page.locator('#liveFrame').evaluate(f=>f.contentWindow.postMessage({type:'OE_HIDE_ENTRY_PREVIEW'},location.origin));
-  await frame.locator('.spotlight-six .spotlight-tile').first().click();
+  await page.locator('#liveFrame').evaluate(f=>{
+    f.contentWindow.postMessage({type:'OE_SET_MODE',mode:'preview'},location.origin);
+    f.contentWindow.postMessage({type:'OE_HIDE_ENTRY_PREVIEW'},location.origin);
+  });
+  await expect(frame.locator('html')).toHaveClass(/oe-preview/);
+  await frame.locator('.cm-tile').first().click();
   await expect(frame.locator('#booths')).toBeVisible();
   await expect(frame.locator('#spotlight')).toBeHidden();
 });
@@ -96,7 +99,7 @@ for(const id of ['01-ip-only','02-scrapbook','03-creator-market'])test(id+' expo
   await expect(visitor.locator('#booths')).toBeVisible();
   if(id==='03-creator-market'){
     await visitor.evaluate(()=>document.querySelector('a[data-page-link="home"]').click());
-    await expect(visitor.locator('.spotlight-six .spotlight-tile')).toHaveCount(6);
+    await expect(visitor.locator('.cm-tile')).toHaveCount(6);
   }
   expect(errors).toEqual([]);
   await visitor.close();
@@ -104,7 +107,7 @@ for(const id of ['01-ip-only','02-scrapbook','03-creator-market'])test(id+' expo
 
 test('03 spotlight products open their product editor while editing',async({page})=>{
   const {frame}=await openStudio(page,'unified-spotlight-edit');
-  const tile=frame.locator('.spotlight-six .spotlight-tile').first();
+  const tile=frame.locator('.cm-tile').first();
   const name=(await tile.locator('b').textContent())?.trim();
   await tile.click();
   await expect(page.locator('#inspector')).toContainText('编辑制品');
