@@ -147,8 +147,23 @@ export function mountCatalogueBook(root,data,{storageKey='oe-catalogue-page'}={}
     if(e.target.closest?.('[data-oe-image]')&&e.target.closest?.('.cb-cover')?.querySelector?.('[data-oe-field]')&&!e.target.closest?.('.cb-cover-badge'))return;
     if(openOnClick()){e.preventDefault();e.stopPropagation()}
   });
+  let swipeLock=0;
+  const swipeTo=dx=>{
+    if(Date.now()-swipeLock<350)return;
+    swipeLock=Date.now();book._oeSwiped=true;
+    go(at+(dx<0?1:-1)*(single()?1:2));
+  };
   book.addEventListener('pointerdown',e=>{startX=e.clientX;startY=e.clientY;startT=Date.now()});
-  book.addEventListener('pointerup',e=>{if(startX===null)return;const dx=e.clientX-startX,dy=e.clientY-startY,dt=Date.now()-startT;startX=null;startY=null;if(Math.abs(dx)<55||Math.abs(dx)<Math.abs(dy)*1.2||dt>900)return;book._oeSwiped=true;go(at+(dx<0?1:-1)*(single()?1:2))});
+  book.addEventListener('pointerup',e=>{if(startX===null)return;const dx=e.clientX-startX,dy=e.clientY-startY,dt=Date.now()-startT;startX=null;startY=null;if(Math.abs(dx)<55||Math.abs(dx)<Math.abs(dy)*1.2||dt>900)return;swipeTo(dx)});
+  let touchX=null,touchY=0,touchT=0;
+  book.addEventListener('touchstart',e=>{if(e.touches.length!==1)return;touchX=e.touches[0].clientX;touchY=e.touches[0].clientY;touchT=Date.now()},{passive:true});
+  book.addEventListener('touchend',e=>{
+    if(touchX===null)return;
+    const t=e.changedTouches[0],dx=t.clientX-touchX,dy=t.clientY-touchY,dt=Date.now()-touchT;
+    touchX=null;
+    if(Math.abs(dx)>=55&&Math.abs(dx)>=Math.abs(dy)*1.2&&dt<=900){swipeTo(dx);return}
+    if(Math.abs(dx)<12&&Math.abs(dy)<12&&!e.target.closest?.('[data-oe-field],a,button'))openOnClick();
+  },{passive:true});
   book.addEventListener('click',e=>{if(book._oeSwiped){e.preventDefault();e.stopPropagation();book._oeSwiped=false}},true);
   root.tabIndex=0;
   root.addEventListener('keydown',e=>{if(e.key==='ArrowRight'){e.preventDefault();go(at+(single()?1:2))}if(e.key==='ArrowLeft'){e.preventDefault();go(at-(single()?1:2))}});

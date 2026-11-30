@@ -154,6 +154,24 @@ test('on a phone view mode fills the screen width',async({page})=>{
   expect(frame.inner).toBe(width);
 });
 
+test('on a phone the catalogue book turns with a touch swipe',async({page})=>{
+  await page.goto('/v8/?template=04-creator-catalogue&project=phone-book-swipe');
+  const frame=page.frameLocator('#liveFrame');
+  const book=frame.locator('.cb-book');
+  await expect(book).toBeVisible();
+  await page.waitForTimeout(1200);
+  const box=await book.boundingBox();
+  const client=await page.context().newCDPSession(page);
+  const x=Math.round(box.x+box.width*0.72),y=Math.round(box.y+180);
+  await client.send('Input.dispatchTouchEvent',{type:'touchStart',touchPoints:[{x,y}]});
+  for(let i=1;i<=5;i++){
+    await client.send('Input.dispatchTouchEvent',{type:'touchMove',touchPoints:[{x:x-i*32,y}]});
+    await page.waitForTimeout(20);
+  }
+  await client.send('Input.dispatchTouchEvent',{type:'touchEnd',touchPoints:[]});
+  await expect(book.locator('[data-catalogue-page="1"]')).toHaveCount(1);
+});
+
 test('on a phone a street can take in another booth',async({page})=>{
   await page.goto('/v8/?template=03-creator-market&project=phone-street-members');
   await page.locator('#mNativeApp [data-page="booths"]').click();
