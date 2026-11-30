@@ -9,7 +9,7 @@ const ids=['01-ip-only','02-scrapbook','03-creator-market','04-creator-catalogue
 async function openEditor(page,id){
   await page.goto('/v8/?template='+id+'&project=parity-'+id+'');
   const frame=page.frameLocator('#liveFrame');
-  await expect(frame.locator('[data-oe-field="eventName"]').first()).toBeAttached();
+  await expect(frame.locator('[data-oe-field="eventName"]:visible').first()).toBeVisible();
   await page.waitForTimeout(1500);
   await page.evaluate(()=>{const d=document.querySelector('#liveFrame').contentDocument;d.querySelectorAll('#loader,.loader').forEach(e=>e.remove())});
   return frame;
@@ -17,8 +17,15 @@ async function openEditor(page,id){
 async function showPage(page,name){
   return page.evaluate(n=>{
     const d=document.querySelector('#liveFrame').contentDocument;
-    const el=[...d.querySelectorAll('[data-page-link="'+n+'"]')].find(e=>{const r=e.getBoundingClientRect();return r.width>0&&r.height>0});
-    if(!el)return false;el.click();return true;
+    const visible=e=>{const r=e.getBoundingClientRect();return r.width>0&&r.height>0};
+    // Templates share the same pages but not the same navigation HTML. Prefer a control that is
+    // actually visible on this device; never click a hidden sync anchor just to satisfy the test.
+    const link=[...d.querySelectorAll('[data-page-link="'+n+'"],a[href="#'+n+'"]')].find(visible);
+    if(link){link.click();return 'click'}
+    // One-page templates expose the page as a section reached by scrolling.
+    const section=d.querySelector('#'+n)||d.querySelector('[data-page="'+n+'"]');
+    if(section){section.scrollIntoView({block:'start'});return 'scroll'}
+    return false;
   },name);
 }
 const saved=(page,id)=>page.evaluate(id=>{const k=Object.keys(localStorage).find(x=>x.startsWith('onlyevent-studio-v8:'+id+':parity-'));return JSON.parse(localStorage.getItem(k)||'{}')},id);
@@ -38,44 +45,46 @@ for(const id of ids){
     const frame=await openEditor(page,id);
 
     // 1. visible copy is editable in place
-    await typeInto(page,frame.locator('[data-oe-field="eventName"]').first(),'奇偶测试');
+    await typeInto(page,frame.locator('[data-oe-field="eventName"]:visible').first(),'奇偶测试');
     // 04 keeps tickets and announcements inside its catalogue book: turn to that page first
     if(id==='04-creator-catalogue'){await frame.locator('[data-catalogue-open="tickets"]').first().evaluate(el=>el.click());await expect(frame.locator('.cb-ticket').first()).toBeVisible()}
-    await typeInto(page,frame.locator('[data-oe-field="tickets.0.name"]').first(),'票名已改');
-    await typeInto(page,frame.locator('[data-oe-field="updates.0.title"]').first(),'公告已改');
+    await typeInto(page,frame.locator('[data-oe-field="tickets.0.name"]:visible').first(),'票名已改');
+    await typeInto(page,frame.locator('[data-oe-field="updates.0.title"]:visible').first(),'公告已改');
     await expect.poll(async()=>{const s=await saved(page,id);return [s.eventName,s.tickets?.[0]?.name,s.updates?.[0]?.title].join('|')}).toBe('奇偶测试|票名已改|公告已改');
 
     // 2. clicking a card opens it in the side panel
-    const ticket=frame.locator('[data-oe-item="tickets"]').first();
+    const ticket=frame.locator('[data-oe-item="tickets"]:visible').first();
     await ticket.evaluate(el=>el.scrollIntoView({block:'center'}));
     await ticket.evaluate(el=>el.click());
     await expect(page.locator('#inspector [data-key="name"]').first()).toBeVisible();
     await expect(page.locator('#inspector [data-key="name"]').first()).toHaveValue('票名已改');
 
     // 3. clicking the hero image opens the image controls
-    const hero=frame.locator('[data-oe-image="heroImage"]').first();
+    const hero=frame.locator('[data-oe-image="heroImage"]:visible').first();
     await hero.evaluate(el=>el.scrollIntoView({block:'center'}));
     await hero.click({position:{x:14,y:14},force:true}); // a corner of the picture, away from the title and text
     await expect(page.locator('#inspector [data-hero-image],#inspector #replaceImage,#inspector [data-media-path]').first()).toBeVisible();
 
+    // 04 catalogue and 05 poster intentionally hide booths/guests/activities/guide in studioPages.
+    if(['04-creator-catalogue','05-live-poster'].includes(id)) return;
     if(!withGuestsAndProgramme(id)){
       // the booth page is their equivalent: a card opens in the side panel
-      expect(await showPage(page,'booths')).toBe(true);
+      expect(await showPage(page,'booths')).toBeTruthy();
       await page.waitForTimeout(500);
       await frame.locator('[data-oe-item="booths"]:visible').first().evaluate(el=>el.click());
       await expect(page.locator('#inspector [data-key="name"]').first()).toBeVisible();
       return;
     }
     // 4. the guest page: edit a name in place, open a card
-    expect(await showPage(page,'guests')).toBe(true);
+    expect(await showPage(page,'guests')).toBeTruthy();
     await page.waitForTimeout(500);
-    await typeInto(page,frame.locator('[data-oe-field="guests.0.name"]').first(),'嘉宾已改');
+    await typeInto(page,frame.locator('[data-oe-field="guests.0.name"]:visible').first(),'嘉宾已改');
     const guest=frame.locator('[data-oe-item="guests"]:visible').first();
     await guest.evaluate(el=>el.click());
     await expect(page.locator('#inspector [data-key="name"]').first()).toHaveValue('嘉宾已改');
 
     // 5. the activity page: a card opens in the side panel
-    expect(await showPage(page,'activities')).toBe(true);
+    expect(await showPage(page,'activities')).toBeTruthy();
     await page.waitForTimeout(500);
     const row=frame.locator('[data-oe-item="schedule"]:visible,[data-oe-item="participation"]:visible').first();
     // 01 and 02 only open schedule rows through the timetable; every other template must offer the click.
