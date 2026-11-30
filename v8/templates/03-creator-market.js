@@ -7,7 +7,7 @@ export const template03=makeIpOnlyTemplate({
  structureProfile:'catalogue',artDirection:'creator-portal',motionProfile:'portal',
  theme:'#00aeec',heroTitleColor:'#18191c',heroTitleAccentColor:'#00aeec',
  presentationProfile:{entryAnimation:true,quickAccess:false,ribbon:false,mobileDock:false,scrollProgress:false,floatingStickers:false,passportProgress:false,decorativeSectionOrbits:false,productSpotlight:true,streetSpotlight:true},
- studioPages:{hidden:['activities','guests'],hiddenContent:['ribbonItems','featuredActivities'],customPages:false},
+ studioPages:{hidden:['activities','guests'],hiddenContent:['ribbonItems','featuredActivities']},
  design:{hero:'portal-carousel+grid',motif:'feed'}
 });
 const d=template03.defaults;

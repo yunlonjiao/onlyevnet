@@ -35,6 +35,17 @@ test('custom page row stays one line and visitor navigation uses the title only'
 
 });
 
+test('template 03 desktop exposes custom page creation',async({page})=>{
+  await page.goto('/v8/?template=03-creator-market&project=custom-page-03');
+  const button=page.locator('#createCustomPageBtn');
+  await expect(button).toBeVisible();
+  await button.click();
+  await page.locator('[data-custom-page-preset="custom"]').click();
+  await expect(page.locator('.custom-page-row')).toHaveCount(1);
+  await page.locator('.custom-page-row button').first().click();
+  await expect(page.frameLocator('#liveFrame').locator('.custom-page-view')).toHaveCount(1);
+});
+
 test.describe('custom pages on a phone',()=>{
   test.use({viewport:{width:390,height:844},hasTouch:true,isMobile:true});
 
