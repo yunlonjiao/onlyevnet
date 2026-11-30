@@ -96,22 +96,24 @@ export function createRouter({qs:$,qsa:qa,getState,getMode,renderParticipation,o
   function showPage(page,updateHash=true){
     const guestHome=getState().templateId==='02-scrapbook'&&page==='guests';
     if(guestHome)page='home';
+    const inlineGuide=page==='guide'&&getState().templateId==='03-creator-market';
     if(page!=='home'&&!isStandalonePage(page))page='home';
     // 05/06 keep 嘉宾 / 活动 / 观演秩序 inline, so there is no #guests / #activities / #guide
     // element to show. Never blank the single page by "navigating" to an absent page.
-    if(page!=='home'&&!document.getElementById(page))page='home';
+    if(page!=='home'&&!inlineGuide&&!document.getElementById(page))page='home';
     if(page!=='home'&&!moduleOn(page)&&getMode?.()!=='edit')page='home';
     const changed=currentPage!==page;
     currentPage=page;
     document.body.dataset.oeCurrentPage=page;
     if(updateHash&&changed)onPageNavigate(page);
-    qa('.oe-home-only').forEach(el=>el.classList.toggle('oe-page-hidden',page!=='home'));$('.trip-event-facts')?.classList.toggle('oe-page-hidden',page!=='home');[ $('.hero'),$('.quick') ].filter(Boolean).forEach(el=>el.classList.toggle('oe-page-hidden',page!=='home'));
+    qa('.oe-home-only').forEach(el=>el.classList.toggle('oe-page-hidden',inlineGuide?!['rules','traffic'].includes(el.id):page!=='home'));$('.trip-event-facts')?.classList.toggle('oe-page-hidden',page!=='home');[ $('.hero'),$('.quick') ].filter(Boolean).forEach(el=>el.classList.toggle('oe-page-hidden',page!=='home'));
     $('.ribbon')?.classList.toggle('oe-page-hidden',page!=='home'||!moduleOn('ribbon'));
     homeSections.forEach(([id,key])=>{const el=$('#'+id);if(el)el.classList.toggle('oe-page-hidden',page!=='home'||!moduleOn(key))});
     standalonePages().forEach(id=>{const el=$('#'+id);if(el)el.classList.toggle('oe-page-hidden',page!==id||(!moduleOn(id)&&getMode?.()!=='edit'))});
     const homeGuests=$('#home-guests');if(homeGuests)homeGuests.classList.toggle('oe-page-hidden',page!=='home'||!moduleOn('guests'));
 
     $('.footer')?.classList.toggle('oe-page-hidden',false);
+    if(inlineGuide)requestAnimationFrame(()=>$('#rules')?.scrollIntoView({block:'start'}));
     if(guestHome)requestAnimationFrame(()=>$('#home-guests')?.scrollIntoView({behavior:'smooth',block:'start'}));
     if(updateHash){
       const hash=page==='home'?'#home':'#'+page;

@@ -2032,3 +2032,4 @@ body.m-native-view .sidebar{backdrop-filter:none;-webkit-backdrop-filter:none;ba
 body.m-native-view .canvas-wrap,body.m-native-view .canvas-stage,body.m-native-view .canvas{width:100%!important;max-width:100%!important}
 #mNativeApp .street-list{gap:18px!important}
 #mNativeApp .street-list-row{height:64px!important;min-height:64px!important;padding:12px 14px!important}
+body.m-native-open{overflow:hidden!important;overflow-y:hidden!important}

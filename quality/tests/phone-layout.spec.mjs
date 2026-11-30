@@ -112,6 +112,33 @@ test('on a phone content tabs keep their icons after re-render',async({page})=>{
   expect(again.every(Boolean)).toBe(true);
 });
 
+test('on a phone booth back then guide shows the guide content',async({page})=>{
+  await page.goto('/v8/?template=03-creator-market&project=phone-guide-page');
+  await page.locator('#mNativeApp [data-page="booths"]').click();
+  await page.locator('#mNativeApp [data-mn-back]').click();
+  await page.locator('#mNativeApp [data-page="guide"]').click();
+  await page.waitForTimeout(500);
+  const state=await page.locator('#liveFrame').evaluate(f=>{
+    const d=f.contentDocument;
+    const rules=d.querySelector('#rules'),hero=d.querySelector('.hero');
+    return {page:d.body.dataset.oeCurrentPage,rules:rules?getComputedStyle(rules).display:'',rulesTop:rules?Math.round(rules.getBoundingClientRect().top):null,hero:hero?getComputedStyle(hero).display:''};
+  });
+  expect(state.page).toBe('guide');
+  expect(state.rules).toBe('block');
+  expect(state.hero).toBe('none');
+  expect(state.rulesTop).toBe(0);
+});
+
+test('on a phone the sheet keeps the full width after booth back to guide',async({page})=>{
+  await page.goto('/v8/?template=03-creator-market&project=phone-guide-back');
+  await page.locator('#mNativeApp [data-page="booths"]').click();
+  await page.locator('#mNativeApp [data-mn-back]').click();
+  await page.locator('#mNativeApp [data-page="guide"]').click();
+  const layout=await page.evaluate(()=>({overflowY:getComputedStyle(document.body).overflowY,appWidth:Math.round(document.querySelector('#mNativeApp').getBoundingClientRect().width),viewport:innerWidth}));
+  expect(layout.overflowY).toBe('hidden');
+  expect(layout.appWidth).toBe(layout.viewport);
+});
+
 test('on a phone view mode fills the screen width',async({page})=>{
   await page.goto('/v8/?template=03-creator-market&project=phone-view-width');
   await page.locator('#mNativeApp [data-mn-back]').click();

@@ -7,6 +7,19 @@ test.use({viewport:{width:1440,height:900}});
 // matching dimensions between any two templates must stay at or below half.
 const ids=['01-ip-only','02-scrapbook','03-creator-market','04-creator-catalogue','05-live-poster','06-band-live','07-tea-party','08-birthday'];
 
+test('desktop 03 guide shows the rules content instead of home',async({page})=>{
+  await page.goto('/v8/?template=03-creator-market&project=desktop-guide-route');
+  await page.locator('[data-page="booths"]').first().click();
+  await page.locator('[data-page="guide"]').first().click();
+  const state=await page.frameLocator('#liveFrame').locator('body').evaluate(()=>{
+    const d=document,rules=d.querySelector('#rules'),hero=d.querySelector('.hero');
+    return {page:d.body.dataset.oeCurrentPage,rules:rules?getComputedStyle(rules).display:'',hero:hero?getComputedStyle(hero).display:''};
+  });
+  expect(state.page).toBe('guide');
+  expect(state.rules).toBe('block');
+  expect(state.hero).toBe('none');
+});
+
 test('desktop street shortcuts filter the booth directory',async({page})=>{
   await page.goto('/v8/?template=03-creator-market&project=desktop-street-filter');
   const frame=page.frameLocator('#liveFrame');
