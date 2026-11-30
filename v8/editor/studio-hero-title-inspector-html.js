@@ -8,7 +8,7 @@ export function heroTitleInspectorHtml(state,escapeHtml){
   '<label><span>第二行</span><input data-sync-path="heroTitle2" value="'+escapeHtml(state.heroTitle2||'')+'"></label>'+
   '<label><span>第三行</span><input data-sync-path="heroTitle3" value="'+escapeHtml(state.heroTitle3||'')+'"></label>'+
   '</div>'+
-  media('heroImage','主图',desktop,'＋')+media('mobileHeroImage','手机主图（可选）',mobile,'＋')+
+  media('heroImage','主图',desktop,'＋ 上传')+media('mobileHeroImage','手机主图（可选）',mobile,'＋ 上传')+
   '<p class="inspector-note">手机主图留空时自动使用主图。</p>';
   return {title,html};
 }

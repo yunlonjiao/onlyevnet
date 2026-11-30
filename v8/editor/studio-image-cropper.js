@@ -1,7 +1,7 @@
 import {canvasToBlob} from './studio-canvas-download.js';
 import {cropSelectionInside} from './studio-crop-helpers.js';
 
-export function createImageCropper({ $, getState, send, setDeep, checkpoint, toast, storeCroppedImage, imageSlotConfig, createStudioCropper, loadStudioCropper, openImageInspector, renderRecapDialog, openCustomPageItemInspector, openProductInspector, openItemInspector }){
+export function createImageCropper({ $, getState, send, setDeep, checkpoint, toast, storeCroppedImage, imageSlotConfig, createStudioCropper, loadStudioCropper, openImageInspector, refreshHero, renderRecapDialog, openCustomPageItemInspector, openProductInspector, openItemInspector }){
 let activeCropper=null,cropContext=null;
 const getCropperModule=loadStudioCropper;
 async function prepareCropFile(file,cfg){
@@ -121,6 +121,7 @@ async function apply(){
    if(!/^(?:heroImage|mobileHeroImage)$/.test(cropContext.path)&&!/^tickets\.\d+\.image$/.test(cropContext.path))send({type:'OE_REPLACE_STATE',state:getState()});
    toast('图片已应用');
    const c=cropContext.returnCollection,i=Number(cropContext.returnIndex),croppedPath=cropContext.path;close();
+   if(croppedPath==='heroImage'||croppedPath==='mobileHeroImage')refreshHero?.();
    if(/^venueMap\.(?:image|more\.\d+\.image)$/.test(croppedPath))openImageInspector('venueMap.image');
    if(/^recap\./.test(croppedPath))renderRecapDialog();
    if(c&&Number.isInteger(i)){if(c.startsWith('custom:'))openCustomPageItemInspector(c.slice(7),i);else if(c.startsWith('product:'))openProductInspector(Number(c.slice(8)),i);else openItemInspector(c,i)}

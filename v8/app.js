@@ -539,7 +539,7 @@ function openImageInspector(path){imageInspectorUi.open(path)}
 function openImageCropper(src,path,returnCollection,returnIndex,ownedUrl){cropperUi.open(src,path,returnCollection,returnIndex,ownedUrl)}
 function closeImageCropper(){cropperUi.close()}
 
-const cropperUi=createImageCropper({$,getState:()=>state,send,setDeep,checkpoint,toast,storeCroppedImage,imageSlotConfig,createStudioCropper,loadStudioCropper,openImageInspector,renderRecapDialog,openCustomPageItemInspector,openProductInspector,openItemInspector});
+const cropperUi=createImageCropper({$,getState:()=>state,send,setDeep,checkpoint,toast,storeCroppedImage,imageSlotConfig,createStudioCropper,loadStudioCropper,openImageInspector,refreshHero:openHeroTitleInspector,renderRecapDialog,openCustomPageItemInspector,openProductInspector,openItemInspector});
 cropperUi.bind();
 initDeviceControls({$,canvas,setStudioDevice});
 function __openPreviewTab(){
