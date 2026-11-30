@@ -414,7 +414,7 @@ test('visits are counted per day, bots are ignored, and only the owner sees the 
   const visit=(ua,extra={},path='/')=>worker.fetch(new Request('https://stats-site.onlyevent.cn'+path,{headers:{...(ua?{'user-agent':ua}:{}),...extra}}),env);
   const human='Mozilla/5.0 (iPhone; CPU iPhone OS 17_0 like Mac OS X) AppleWebKit/605.1.15 Mobile Safari/604.1';
   let html='';
-  for(let i=0;i<3;i++){const res=await visit(human);assert.equal(res.status,200);if(i===0){assert.match(res.headers.get('cache-control'),/s-maxage=30/,'visitor HTML can be cached at the edge');html=await res.text()}}
+  for(let i=0;i<3;i++){const res=await visit(human);assert.equal(res.status,200);if(i===0){assert.match(res.headers.get('cache-control'),/s-maxage=15/,'visitor HTML can be cached at the edge');html=await res.text()}}
   assert.match(html,/\/api\/track/,'published site must include the anonymous click tracker');
   assert.match(html,/stats-site/,'tracker must carry the site slug');
   assert.equal((await visit('Googlebot/2.1')).status,200);
