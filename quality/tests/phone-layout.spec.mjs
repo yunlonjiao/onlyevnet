@@ -106,7 +106,7 @@ test('on a phone the animation switch controls 02 entry and 02 has no hero uploa
   await expect(frame.locator('#loader')).toBeHidden();
 });
 
-test('on a phone active pages with switches share one pill style',async({page})=>{
+test('on a phone active pages have no background block',async({page})=>{
   await page.goto('/v8/?template=01-ip-only&project=phone-active-switch');
   await page.locator('#mNativeApp [data-page="activities"]').click();
   await page.locator('#mNativeApp [data-mn-back]').click();
@@ -116,7 +116,7 @@ test('on a phone active pages with switches share one pill style',async({page})=
     const button=el.querySelector('button'),sw=el.querySelector('.page-inline-switch');
     return {background:getComputedStyle(el).backgroundColor,shadow:getComputedStyle(el).boxShadow,buttonShadow:getComputedStyle(button).boxShadow,switchVisible:!!sw&&getComputedStyle(sw).display!=='none'};
   });
-  expect(style.background).toBe('rgb(236, 232, 255)');
+  expect(style.background).toBe('rgba(0, 0, 0, 0)');
   expect(style.shadow).toBe('none');
   expect(style.buttonShadow).toBe('none');
   expect(style.switchVisible).toBe(true);
