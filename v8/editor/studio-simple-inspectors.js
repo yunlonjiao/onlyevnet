@@ -21,6 +21,7 @@ export function createSimpleInspectors({
       setDeep(btn.dataset.heroImageRemove, '');
       save();
       send({type: 'OE_PATCH_FIELD', path: btn.dataset.heroImageRemove, value: ''});
+      hero();
     }));
   }
 

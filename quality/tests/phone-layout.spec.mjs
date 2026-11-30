@@ -82,6 +82,27 @@ test('on a phone the navigation action follows the link and palette is last',asy
   await expect(page.locator('#mNativeApp .inspector-body')).not.toContainText('快捷操作');
 });
 
+test('on a phone removing the hero image clears the thumbnail',async({page})=>{
+  const image='data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+/p9sAAAAASUVORK5CYII=';
+  await page.goto('/v8/?template=01-ip-only&project=phone-remove-hero');
+  await expect(page.locator('#mNativeApp')).toBeVisible();
+  await page.waitForFunction(()=>Object.keys(localStorage).some(k=>k.includes('onlyevent-studio-v8')&&k.endsWith(':iframe')));
+  await page.evaluate(src=>{
+    const key=Object.keys(localStorage).find(k=>k.includes('onlyevent-studio-v8')&&k.endsWith(':iframe'));
+    const state=JSON.parse(localStorage.getItem(key));
+    state.heroImage=src;
+    localStorage.setItem(key,JSON.stringify(state));
+  },image);
+  await page.reload();
+  await page.locator('#mNativeApp [data-page="home"]').click();
+  await page.locator('[data-page-tool="hero"]:visible').click();
+  const row=page.locator('#mNativeApp .inspector-body .item-media-row').first();
+  await expect(row.locator('img')).toHaveCount(1);
+  await row.locator('.item-media-remove').click();
+  await expect(row.locator('img')).toHaveCount(0);
+  await expect(row.locator('.item-media-thumb.empty')).toBeVisible();
+});
+
 test('on a phone grouped inspector fields flatten into white cards',async({page})=>{
   await page.goto('/v8/?template=01-ip-only&project=phone-grouped-card');
   await page.locator('#mNativeApp [data-page="activities"]').click();
