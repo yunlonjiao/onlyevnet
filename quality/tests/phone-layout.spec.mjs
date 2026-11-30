@@ -172,6 +172,20 @@ test('on a phone the catalogue book turns with a touch swipe',async({page})=>{
   await expect(book.locator('[data-catalogue-page="1"]')).toHaveCount(1);
 });
 
+test('on a phone tapping the page sides turns the catalogue',async({page})=>{
+  await page.goto('/v8/?template=04-creator-catalogue&project=phone-book-sides');
+  const frame=page.frameLocator('#liveFrame');
+  await expect(frame.locator('.cb-book')).toBeVisible();
+  await page.waitForTimeout(900);
+  await frame.locator('.cb-cover-badge').click({force:true});
+  await page.waitForTimeout(800);
+  const box=await frame.locator('.cb-book').boundingBox();
+  await page.mouse.click(box.x+box.width*0.85,box.y+45);
+  await expect(frame.locator('.cb-page[data-catalogue-page="2"]')).toHaveCount(1);
+  await page.mouse.click(box.x+box.width*0.15,box.y+45);
+  await expect(frame.locator('.cb-page[data-catalogue-page="1"]')).toHaveCount(1);
+});
+
 test('on a phone a catalogue edit returns to the matching book section',async({page})=>{
   await page.goto('/v8/?template=04-creator-catalogue&project=phone-book-return');
   await page.locator('#mNativeApp [data-page="home"]').click();

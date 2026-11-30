@@ -165,6 +165,15 @@ export function mountCatalogueBook(root,data,{storageKey='oe-catalogue-page'}={}
     if(Math.abs(dx)<12&&Math.abs(dy)<12&&!e.target.closest?.('[data-oe-field],a,button'))openOnClick();
   },{passive:true});
   book.addEventListener('click',e=>{if(book._oeSwiped){e.preventDefault();e.stopPropagation();book._oeSwiped=false}},true);
+  book.addEventListener('click',e=>{
+    if(book._oeSwiped||at===0||book.classList.contains('is-closed'))return;
+    if(e.target.closest?.('a,button,input,select,textarea,label,[contenteditable="true"],[data-oe-field],[data-oe-image],[data-product-lightbox],[data-catalogue-goto]'))return;
+    if(data.editable&&e.target.closest?.('[data-oe-item]'))return;
+    let side=0;
+    if(single()){const r=book.getBoundingClientRect();if(!r.width)return;side=e.clientX<r.left+r.width/2?-1:1}
+    else{const pg=e.target.closest?.('.cb-page');if(!pg||pg.classList.contains('cb-blank'))return;side=pg.classList.contains('left')?-1:1}
+    if(side)go(at+side*(single()?1:2));
+  });
   root.tabIndex=0;
   root.addEventListener('keydown',e=>{if(e.key==='ArrowRight'){e.preventDefault();go(at+(single()?1:2))}if(e.key==='ArrowLeft'){e.preventDefault();go(at-(single()?1:2))}});
   book._oeCatalogueGoKind=(kind)=>{

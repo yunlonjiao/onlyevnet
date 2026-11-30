@@ -65,6 +65,20 @@ test('04 catalogue turns pages, jumps from the contents and has circle cuts',asy
   await expect(frame.locator('.cb-cut')).toHaveCount(0);
 });
 
+test('04 left and right pages turn with a click',async({page})=>{
+  const {frame}=await openStudio(page,'cat-page-click');
+  await page.waitForTimeout(900);
+  await frame.locator('.cb-cover-badge').click();
+  await expect(frame.locator('.cb-page.left')).toBeVisible();
+  await page.waitForTimeout(700);
+  const right=await frame.locator('.cb-page.right').boundingBox();
+  const left=await frame.locator('.cb-page.left').boundingBox();
+  await page.mouse.click(right.x+right.width*0.8,right.y+50);
+  await expect(frame.locator('.cb-page[data-catalogue-page="3"]')).toHaveCount(1);
+  await page.mouse.click(left.x+left.width*0.2,left.y+50);
+  await expect(frame.locator('.cb-page[data-catalogue-page="1"]')).toHaveCount(1);
+});
+
 test('04 circle cuts and works open their editors',async({page})=>{
   const {frame}=await openStudio(page,'cat-edit');
   await frame.locator('.cb-cover-badge').click();
