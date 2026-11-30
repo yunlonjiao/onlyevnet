@@ -500,7 +500,7 @@ export function createCollections({qs:$,qsa:qa,escapeHtml:esc,getState,getMode,s
     }).join('')+'</div>';
   }
   function renderCustomPages(){
-    const state=getState(),footer=$('.footer'),host=footer?.parentNode||document.body;if(!host)return;
+    const state=getState(),footer=$('.footer'),host=footer?.parentNode||$('.trip-site')||$('main')||document.body;if(!host)return;
     qa('[data-custom-page-root]').forEach(x=>x.remove());
     (state.customPages||[]).forEach((page,pi)=>{
       const key='custom-'+page.id,preset=page.preset||'custom',layout=customPageLayout(page);
@@ -508,7 +508,7 @@ export function createCollections({qs:$,qsa:qa,escapeHtml:esc,getState,getMode,s
       section.className='section oe-page-view custom-page-view custom-page-'+preset+' custom-page-layout-'+layout;
       section.id=key;section.dataset.customPageRoot=page.id;section.dataset.customPageLayout=layout;
       const items=(page.items||[]).map((item,ii)=>{
-        const image=item.image?'<button class="custom-page-image" type="button" data-product-lightbox="'+esc(item.image)+'"><img src="'+esc(item.image)+'" alt="'+esc(item.title||page.title||'展示内容')+'"></button>':'<div class="custom-page-image empty">＋ 图片</div>';
+        const image=item.image?'<button class="custom-page-image" type="button" data-product-lightbox="'+esc(item.image)+'"><img src="'+esc(item.image)+'" alt="'+esc(item.title||page.title||'展示内容')+'"></button>':(getMode()==='edit'?'<div class="custom-page-image empty">＋ 图片</div>':'');
         const href=externalHref(item.url),action=href?'<a class="custom-page-action" href="'+esc(href)+'" target="_blank" rel="noopener">查看详情 ↗</a>':'';
         const meta=customPageMeta(item.meta,layout);
         return '<article class="custom-page-card custom-page-card-'+esc(layout)+'" id="customitem-'+esc(item.id||String(ii))+'" data-oe-custom-page="'+esc(page.id)+'" data-oe-custom-index="'+ii+'">'+image+'<div class="custom-page-card-copy"><b>'+esc(item.title||'未命名内容')+'</b>'+meta+(item.text?'<p>'+esc(item.text)+'</p>':'')+action+'</div></article>';

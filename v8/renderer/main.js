@@ -78,7 +78,7 @@ runtimeStyle.dataset.oeRuntime='1';
 document.head.appendChild(runtimeStyle);
 
 let currentTemplateId='',currentPreview={id:'',style:'',body:''};
-const setlistLayoutStyle='.timetable-main .bl-setlist{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}.timetable-main .bl-setlist span{font-size:13px;font-weight:700;line-height:1.5}';
+const setlistLayoutStyle='.timetable-main .bl-setlist{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}.timetable-main .bl-setlist span{font-size:13px;font-weight:700;line-height:1.5}.custom-page-image.empty{aspect-ratio:auto!important;height:160px!important;min-height:160px!important}';
 function mountTemplate(templateId=DEFAULT_TEMPLATE_ID){
   const next=getTemplatePreview(templateId);
   if(currentTemplateId===next.id&&document.body.children.length)return;

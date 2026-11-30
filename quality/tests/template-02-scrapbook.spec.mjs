@@ -371,6 +371,22 @@ test.describe('Template 02 scrapbook — Shared Core acceptance',()=>{
     expect(Object.values(state).every(Boolean),JSON.stringify(state)).toBe(true);
   });
 
+  test('custom pages stay inside the 02 page shell',async({page})=>{
+    await page.goto('/v8/?template=02-scrapbook&project=phone-custom-02');
+    await page.locator('#createCustomPageBtn').click();
+    await page.locator('[data-custom-page-preset="custom"]').click();
+    await page.locator('.custom-page-row button').first().click();
+    const layout=await page.evaluate(()=>{
+      const doc=document.querySelector('#liveFrame')?.contentDocument;
+      const view=doc?.querySelector('.custom-page-view');
+      const empty=doc?.querySelector('.custom-page-image.empty');
+      return {parent:view?.parentElement?.className||'',background:view?getComputedStyle(view).backgroundColor:'',emptyHeight:empty?Math.round(empty.getBoundingClientRect().height):0};
+    });
+    expect(layout.parent).toContain('trip-site');
+    expect(layout.background).toBe('rgb(248, 248, 241)');
+    expect(layout.emptyHeight).toBeLessThan(200);
+  });
+
   test('phone nav is hidden while editing and evenly split in preview',async({page})=>{
     await page.goto('/v8/?template=02-scrapbook&project=phone-nav-02');
     const frame=page.frameLocator('#liveFrame');
