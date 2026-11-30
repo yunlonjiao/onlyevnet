@@ -7,6 +7,22 @@ test.use({viewport:{width:1440,height:900}});
 // matching dimensions between any two templates must stay at or below half.
 const ids=['01-ip-only','02-scrapbook','03-creator-market','04-creator-catalogue','05-live-poster','06-band-live','07-tea-party','08-birthday'];
 
+test('desktop media inspectors only show the desktop upload',async({page})=>{
+  await page.goto('/v8/?template=03-creator-market&project=desktop-device-media');
+  await page.locator('[data-page-tool="banner"]:visible').first().click();
+  const banner=page.locator('.inspector-body .item-media');
+  await expect(banner).toHaveCount(1);
+  await expect(banner).toContainText('横幅');
+  await expect(page.locator('.inspector-body')).not.toContainText('桌面');
+  await expect(page.locator('.inspector-body')).not.toContainText('手机');
+  await page.goto('/v8/?template=01-ip-only&project=desktop-entry-media');
+  await page.locator('[data-page="animation"]').click();
+  await page.evaluate(()=>document.querySelector('#pageContentNav button')?.click());
+  const entry=page.locator('.inspector-body [data-kv-image]');
+  await expect(entry).toHaveCount(1);
+  await expect(page.locator('.inspector-body')).not.toContainText('手机');
+});
+
 test('03 inspector keeps one header and first-module rhythm',async({page})=>{
   await page.goto('/v8/?template=03-creator-market&project=inspector-rhythm-03');
   const metrics=await page.evaluate(async()=>{

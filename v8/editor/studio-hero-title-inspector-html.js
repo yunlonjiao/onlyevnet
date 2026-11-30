@@ -4,12 +4,13 @@ export function heroTitleInspectorHtml(state,escapeHtml){
  const isTravel=state.templateId==='02-scrapbook';
   const title=isTravel?'主图与裁切':'标题、图片与裁切';
   const onlyOneHero=state.templateId==='01-ip-only';
+  const mobileCanvas=!!document.querySelector('#canvas')?.classList.contains('mobile');
+  const heroMedia=onlyOneHero?media('heroImage','主图',desktop,'＋ 上传'):(mobileCanvas?media('mobileHeroImage','主图',mobile,'＋ 上传'):media('heroImage','主图',desktop,'＋ 上传'));
   const html = '<div class="item-fields">'+
   '<label><span>第一行</span><input data-sync-path="heroTitle1" value="'+escapeHtml(state.heroTitle1||'')+'"></label>'+
   '<label><span>第二行</span><input data-sync-path="heroTitle2" value="'+escapeHtml(state.heroTitle2||'')+'"></label>'+
   '<label><span>第三行</span><input data-sync-path="heroTitle3" value="'+escapeHtml(state.heroTitle3||'')+'"></label>'+
   '</div>'+
-  media('heroImage','主图',desktop,'＋ 上传')+(onlyOneHero?'':media('mobileHeroImage','手机主图（可选）',mobile,'＋ 上传')+
-  '<p class="inspector-note">手机主图留空时自动使用主图。</p>');
+  heroMedia;
   return {title,html};
 }

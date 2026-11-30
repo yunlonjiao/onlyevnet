@@ -80,6 +80,18 @@ test('on a phone the navigation action follows the link and palette is last',asy
   await expect(page.locator('#mNativeApp .inspector-body')).not.toContainText('快捷操作');
 });
 
+test('on a phone media inspectors only show the phone upload',async({page})=>{
+  await page.goto('/v8/?template=03-creator-market&project=phone-device-media');
+  await page.locator('#mNativeApp [data-page="home"]').click();
+  await page.locator('[data-page-tool="banner"]:visible').click();
+  const media=page.locator('#mNativeApp .inspector-body .item-media');
+  await expect(media).toHaveCount(1);
+  await expect(media).toContainText('横幅');
+  await expect(page.locator('#mNativeApp .inspector-body')).not.toContainText('桌面');
+  await expect(page.locator('#mNativeApp .inspector-body')).not.toContainText('手机');
+  await expect(page.locator('#mNativeApp .inspector-body')).not.toContainText('可选');
+});
+
 test('on a phone the traffic navigation link saves without a save button',async({page})=>{
   await page.goto('/v8/?template=03-creator-market&project=phone-traffic-nav');
   await page.locator('#mNativeApp [data-page="home"]').click();
