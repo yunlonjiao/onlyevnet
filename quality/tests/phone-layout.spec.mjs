@@ -17,6 +17,28 @@ test('on a phone the admin pages stay reachable and nothing scrolls sideways',as
   }
 });
 
+test('on a phone an organizer can edit the hero title and publish',async({page})=>{
+  const cloud=await useCloudPublisher(page);
+  await signInCloud(page,cloud,'phone-first-run');
+  await page.goto('/v8/?template=01-ip-only&project=phone-first-run');
+  await expect(page.frameLocator('#liveFrame').locator('.hero')).toBeVisible();
+
+  await page.locator('#mNativeApp [data-page="home"]').click();
+  await page.locator('[data-page-tool="hero"]:visible').click();
+  const firstLine=page.locator('#mNativeApp [data-sync-path="heroTitle1"]:visible');
+  await expect(firstLine).toBeVisible();
+  await firstLine.fill('PHONE');
+  await expect.poll(()=>page.evaluate(()=>{
+    const key=Object.keys(localStorage).find(k=>k.startsWith('onlyevent-studio-v8:01-ip-only:phone-first-run'));
+    return key?JSON.parse(localStorage.getItem(key)).heroTitle1:'';
+  })).toBe('PHONE');
+
+  await page.locator('#mNativeApp [data-mn-publish]').click();
+  await page.locator('#publishSlug').fill('phone-first-run');
+  await page.locator('#publishPrimary').click();
+  await expect(page.locator('#publishUrl')).toHaveText('https://phone-first-run.onlyevent.cn');
+});
+
 test('on a phone the editor top bar keeps the publish button readable',async({page})=>{
   const cloud=await useCloudPublisher(page);
   await signInCloud(page,cloud,'phone-editor');
