@@ -190,7 +190,7 @@ test('on a phone catalogue editing hides the page-turn bar and side clicks',asyn
   await page.waitForTimeout(800);
   const viewBox=await frame.locator('.cb-book').boundingBox();
   const before=await frame.locator('.cb-page').evaluateAll(pages=>pages.map(page=>page.dataset.cataloguePage));
-  await page.touchscreen.tap(viewBox.x+viewBox.width*0.85,viewBox.y+viewBox.height-30);
+  await page.touchscreen.tap(viewBox.x+viewBox.width*0.15,viewBox.y+viewBox.height/2);
   await page.waitForTimeout(700);
   const after=await frame.locator('.cb-page').evaluateAll(pages=>pages.map(page=>page.dataset.cataloguePage));
   expect(after).not.toEqual(before);

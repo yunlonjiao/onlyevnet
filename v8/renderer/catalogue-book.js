@@ -93,6 +93,8 @@ export function mountCatalogueBook(root,data,{storageKey='oe-catalogue-page'}={}
   root.classList.toggle('is-editing',!!data.editable);
   root.innerHTML='<div class="cb-infobar">'+[data.status,data.date,data.location,data.venue].filter(Boolean).map(v=>'<span>'+esc(v)+'</span>').join('<i>·</i>')+'</div><div class="cb-stage"><div class="cb-book" data-catalogue-book></div><span class="cb-ribbon" aria-hidden="true"></span></div><div class="cb-controls"><button type="button" data-catalogue-step="-1" aria-label="上一页">‹</button><span data-catalogue-count></span><button type="button" data-catalogue-step="1" aria-label="下一页">›</button><input class="cb-jump" type="number" min="1" inputmode="numeric" aria-label="输入页码跳转" placeholder="页码"></div>';
   const book=root.querySelector('[data-catalogue-book]'),count=root.querySelector('[data-catalogue-count]');
+  const zones='<div class="cb-turn-zone left" data-catalogue-side="-1" aria-hidden="true"></div><div class="cb-turn-zone right" data-catalogue-side="1" aria-hidden="true"></div>';
+  const withZones=html=>html+zones;
   const single=()=>root.clientWidth<760;
   // Desktop shows spreads [i-1,i] where i is even (the cover sits alone on the right).
   let at=0;try{at=Math.max(0,Math.min(total-1,Number(sessionStorage.getItem(storageKey))||0))}catch{}
@@ -100,7 +102,7 @@ export function mountCatalogueBook(root,data,{storageKey='oe-catalogue-page'}={}
   const render=()=>{
     at=spreadOf(at);
     book.classList.toggle('is-single',single());book.classList.toggle('is-closed',!single()&&at===0);book.classList.toggle('is-end',!single()&&at>=total);root.classList.toggle('oe-book-closed',!single()&&at===0);
-    book.innerHTML=single()?page(at,'solo'):page(at-1,'left')+page(at,'right');
+    book.innerHTML=withZones(single()?page(at,'solo'):page(at-1,'left')+page(at,'right'));
     requestAnimationFrame(()=>{book.querySelectorAll('.cb-page').forEach(p=>p.classList.toggle('has-scroll',p.scrollHeight>p.clientHeight+4))});
     count.textContent=single()?(at+1)+' / '+total:(at===0?'封面':at>=total?'封底':at+'-'+(at+1))+' / '+total;
     try{sessionStorage.setItem(storageKey,String(at))}catch{}
@@ -117,8 +119,8 @@ export function mountCatalogueBook(root,data,{storageKey='oe-catalogue-page'}={}
     const frontIndex=single()?at:(forward?at:at-1),backIndex=single()?next:(forward?at+1:at-2);
     leaf.innerHTML='<div class="cb-leaf-face front">'+page(frontIndex,'face')+'</div><div class="cb-leaf-face back">'+page(backIndex,'face')+'</div>';
     // Underneath, the pages that the turning leaf reveals.
-    if(!single()){const keep=forward?page(at-1,'left'):page(at,'right'),reveal=forward?page(next,'right'):page(next-1,'left');book.innerHTML=forward?keep+reveal:reveal+keep}
-    else book.innerHTML=page(next,'solo');
+    if(!single()){const keep=forward?page(at-1,'left'):page(at,'right'),reveal=forward?page(next,'right'):page(next-1,'left');book.innerHTML=withZones(forward?keep+reveal:reveal+keep)}
+    else book.innerHTML=withZones(page(next,'solo'));
     book.appendChild(leaf);
     requestAnimationFrame(()=>requestAnimationFrame(()=>leaf.classList.add('turning')));
     setTimeout(()=>{at=next;busy=false;render()},620);
@@ -148,14 +150,32 @@ export function mountCatalogueBook(root,data,{storageKey='oe-catalogue-page'}={}
     if(e.target.closest?.('[data-oe-image]')&&e.target.closest?.('.cb-cover')?.querySelector?.('[data-oe-field]')&&!e.target.closest?.('.cb-cover-badge'))return;
     if(openOnClick()){e.preventDefault();e.stopPropagation()}
   });
-  let swipeLock=0;
+  let swipeLock=0,tapLock=0;
   const swipeTo=dx=>{
     if(Date.now()-swipeLock<350)return;
     swipeLock=Date.now();book._oeSwiped=true;
     go(at+(dx<0?1:-1)*(single()?1:2));
   };
+  const tapTurnAt=(target,clientX)=>{
+    if(Date.now()-tapLock<350)return false;
+    if(data.editable||at===0||book.classList.contains('is-closed'))return false;
+    if(target.closest?.('[data-oe-field],[data-oe-image],a,button,input,select,textarea,label,[contenteditable="true"],[data-catalogue-goto]'))return false;
+    let side=0;
+    if(single()){const r=book.getBoundingClientRect();if(!r.width)return false;side=clientX<r.left+r.width/2?-1:1}
+    else{const pg=target.closest?.('.cb-page');if(!pg||pg.classList.contains('cb-blank'))return false;side=pg.classList.contains('left')?-1:1}
+    if(!side)return false;
+    tapLock=Date.now();book._oeSwiped=true;
+    setTimeout(()=>{book._oeSwiped=false},400);
+    go(at+side*(single()?1:2));
+    return true;
+  };
   book.addEventListener('pointerdown',e=>{startX=e.clientX;startY=e.clientY;startT=Date.now()});
-  book.addEventListener('pointerup',e=>{if(startX===null)return;const dx=e.clientX-startX,dy=e.clientY-startY,dt=Date.now()-startT;startX=null;startY=null;if(Math.abs(dx)<55||Math.abs(dx)<Math.abs(dy)*1.2||dt>900)return;swipeTo(dx)});
+  book.addEventListener('pointerup',e=>{
+    if(startX===null)return;
+    const dx=e.clientX-startX,dy=e.clientY-startY,dt=Date.now()-startT;startX=null;startY=null;
+    if(Math.abs(dx)>=55&&Math.abs(dx)>=Math.abs(dy)*1.2&&dt<=900){swipeTo(dx);return}
+    if(Math.abs(dx)<12&&Math.abs(dy)<12&&dt<=500)tapTurnAt(e.target,e.clientX);
+  });
   let touchX=null,touchY=0,touchT=0;
   book.addEventListener('touchstart',e=>{if(e.touches.length!==1)return;touchX=e.touches[0].clientX;touchY=e.touches[0].clientY;touchT=Date.now()},{passive:true});
   book.addEventListener('touchend',e=>{
@@ -163,16 +183,7 @@ export function mountCatalogueBook(root,data,{storageKey='oe-catalogue-page'}={}
     const t=e.changedTouches[0],dx=t.clientX-touchX,dy=t.clientY-touchY,dt=Date.now()-touchT;
     touchX=null;
     if(Math.abs(dx)>=55&&Math.abs(dx)>=Math.abs(dy)*1.2&&dt<=900){swipeTo(dx);return}
-    if(Math.abs(dx)<12&&Math.abs(dy)<12){
-      if(data.editable||e.target.closest?.('[data-oe-field],[data-oe-image],a,button,input,select,textarea,label,[contenteditable="true"],[data-catalogue-goto]'))return;
-      if(at!==0&&!book.classList.contains('is-closed')){
-        let side=0;
-        if(single()){const r=book.getBoundingClientRect();side=t.clientX<r.left+r.width/2?-1:1}
-        else{const pg=e.target.closest?.('.cb-page');if(pg&&!pg.classList.contains('cb-blank'))side=pg.classList.contains('left')?-1:1}
-        if(side){book._oeSwiped=true;setTimeout(()=>{book._oeSwiped=false},400);go(at+side*(single()?1:2));return}
-      }
-      openOnClick();
-    }
+    if(Math.abs(dx)<12&&Math.abs(dy)<12&&!tapTurnAt(e.target,t.clientX))openOnClick();
   },{passive:true});
   book.addEventListener('click',e=>{if(book._oeSwiped){e.preventDefault();e.stopPropagation();book._oeSwiped=false}},true);
   book.addEventListener('click',e=>{
@@ -223,6 +234,8 @@ export const catalogueBookStyle=`
 .cb-stage{container-type:inline-size;position:relative;perspective:2200px;max-width:1100px;margin:0 auto}
 .cb-book{position:relative;display:grid;grid-template-columns:1fr 1fr;min-height:max(420px,calc(100cqw / 1.42));touch-action:pan-y;user-select:none}
 .cb-book.is-single{grid-template-columns:1fr;aspect-ratio:auto;min-height:560px;max-width:520px;margin:0 auto}
+.cb-turn-zone{display:none}
+@media(max-width:759px){.cb-turn-zone{display:block;position:absolute;top:0;bottom:0;width:22%;z-index:8;background:transparent}.cb-turn-zone.left{left:0}.cb-turn-zone.right{right:0}.is-editing .cb-turn-zone{display:none!important}}
 .cb-page{position:relative;overflow:visible;padding:clamp(16px,3vw,34px) clamp(16px,3vw,34px) clamp(40px,5vw,54px);display:flex;flex-direction:column;gap:14px;min-width:0}
 .cb-page.left{border-radius:14px 0 0 14px}.cb-page.right{border-radius:0 14px 14px 0}.cb-page.solo{border-radius:14px}
 .cb-blank{background:transparent!important;box-shadow:none!important}
