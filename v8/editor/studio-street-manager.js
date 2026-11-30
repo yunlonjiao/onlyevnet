@@ -32,6 +32,14 @@ export function createStreetManager({$, getState, setInspector, inspector, esc, 
       input.dataset.path = 'streets.' + idx + '.image';
       input.click();
     }));
+    inspector.querySelectorAll('[data-street-image-remove]').forEach((btn) => btn.addEventListener('click', () => {
+      const name = btn.dataset.streetImageRemove;
+      const street = (state.streets || []).find((s) => String(s.name || '') === name);
+      if (!street) return;
+      checkpoint();
+      street.image = '';
+      save(); send({type: 'OE_REPLACE_STATE', state}); open();
+    }));
     $('#addStreetBtn')?.addEventListener('click', () => {
       const name = String($('#newStreetName')?.value || '').trim();
       if (!name) return;
