@@ -45,7 +45,11 @@ export function createImageInspector({
       $('#removeImage')?.addEventListener('click', () => { checkpoint(); setDeep(path, ''); save(); send({type: 'OE_REPLACE_STATE', state}); open(path); });
       return;
     }
-    setInspector('媒体', '图片', '<p class="inspector-path">' + esc(path) + '</p><div class="row"><button id="replaceImage" type="button">替换图片</button>' + (current ? '<button id="cropCurrentImage" type="button">裁剪当前图片</button><button id="removeImage" type="button" class="danger ghost">移除图片</button>' : '') + '</div>');
+    const label=/^tickets\./.test(path)?'票务图片':/^sponsors\./.test(path)?'赞助图':/^guests\./.test(path)?'嘉宾图片':/^socialLinks\./.test(path)?'社群图片':/^booths\./.test(path)?'社团图片':/^products\./.test(path)?'制品图片':/^updates\./.test(path)?'公告图片':'图片';
+    setInspector('媒体', label, '<div class="item-media hero-media-field"><span>' + esc(label) + '</span><div class="item-media-row">' +
+      (current ? '<img src="' + esc(current) + '" alt="' + esc(label) + '预览">' : '<div class="item-media-empty">＋</div>') +
+      '<div><button id="replaceImage" type="button">' + (current ? '更换图片' : '选择 / 裁剪') + '</button>' +
+      (current ? '<button id="cropCurrentImage" type="button">裁剪当前图片</button><button id="removeImage" type="button" class="ghost danger">移除图片</button>' : '') + '</div></div></div>');
     $('#replaceImage').onclick = () => { $('#imageInput').dataset.path = path; $('#imageInput').click(); };
     $('#cropCurrentImage')?.addEventListener('click', () => openImageCropper(current, path));
     $('#removeImage')?.addEventListener('click', () => { checkpoint(); setDeep(path, ''); save(); send({type: 'OE_REPLACE_STATE', state}); toast('图片已移除'); open(path); });
