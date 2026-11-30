@@ -123,6 +123,17 @@ test('on a phone entry KV shows remove instead of crop when set',async({page})=>
   await expect(page.locator('#mNativeApp [data-kv-image]').first()).toBeVisible();
 });
 
+test('on a phone media cards keep their upload row inside the card',async({page})=>{
+  await page.goto('/v8/?template=01-ip-only&project=phone-media-contained');
+  await page.locator('#mNativeApp [data-page="booths"]').click();
+  await page.evaluate(()=>document.querySelector('#mNativeApp .sidebar-content-row')?.click());
+  const media=page.locator('#mNativeApp .inspector-body .item-media').first();
+  const row=media.locator('.item-media-row');
+  const m=await media.boundingBox(),r=await row.boundingBox();
+  expect(m.height).toBeGreaterThan(50);
+  expect(r.y+r.height).toBeLessThanOrEqual(m.y+m.height+1);
+});
+
 test('on a phone grouped inspector fields flatten into white cards',async({page})=>{
   await page.goto('/v8/?template=01-ip-only&project=phone-grouped-card');
   await page.locator('#mNativeApp [data-page="activities"]').click();
