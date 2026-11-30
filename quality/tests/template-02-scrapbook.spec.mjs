@@ -375,7 +375,9 @@ test.describe('Template 02 scrapbook — Shared Core acceptance',()=>{
     await page.goto('/v8/?template=02-scrapbook&project=phone-custom-02');
     await page.locator('#createCustomPageBtn').click();
     await page.locator('[data-custom-page-preset="custom"]').click();
+    await expect(page.locator('.custom-page-row')).toHaveCount(1);
     await page.locator('.custom-page-row button').first().click();
+    await expect(page.frameLocator('#liveFrame').locator('.custom-page-view')).toHaveCount(1);
     const layout=await page.evaluate(()=>{
       const doc=document.querySelector('#liveFrame')?.contentDocument;
       const view=doc?.querySelector('.custom-page-view');
