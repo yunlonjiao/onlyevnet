@@ -697,12 +697,12 @@ body.previewing .canvas-stage:before{display:none}
 .page-nav .custom-page-row .custom-page-row-delete{width:20px;min-width:20px;height:24px;min-height:24px;margin-right:2px}
 #mNativeApp .page-nav button.active,
 #mNativeApp .page-tree-row.active>button{box-shadow:none!important}
-#mNativeApp .mn-screen[data-mn-screen="fields"]{background:#fff!important}
-#mNativeApp .mn-screen[data-mn-screen="fields"] .inspector{background:#fff!important;border:0!important}
-#mNativeApp .mn-screen[data-mn-screen="fields"] .inspector-body{padding:12px 12px 90px;background:#fff!important}
+#mNativeApp .mn-screen[data-mn-screen="fields"]{background:#f3f4f6!important}
+#mNativeApp .mn-screen[data-mn-screen="fields"] .inspector{background:#f3f4f6!important;border:0!important}
+#mNativeApp .mn-screen[data-mn-screen="fields"] .inspector-body{padding:12px 12px 90px;background:#f3f4f6!important}
 #mNativeApp .mn-screen[data-mn-screen="fields"] .inspector-body .item-fields{gap:10px;background:transparent}
 #mNativeApp .mn-screen[data-mn-screen="fields"] .inspector-body .item-fields>label,
-#mNativeApp .mn-screen[data-mn-screen="fields"] .inspector-body>.item-media{background:#fff!important;border:1px solid #f0f0f4!important;border-radius:14px!important;padding:12px 14px!important;margin:0!important;box-shadow:0 3px 12px #1a1a2e10,0 1px 2px #1a1a2e08!important}
+#mNativeApp .mn-screen[data-mn-screen="fields"] .inspector-body>.item-media{background:#fff!important;border:0!important;border-radius:14px!important;padding:12px 14px!important;margin:0!important;box-shadow:0 1px 4px #1a1a2e10!important}
 #mNativeApp .mn-screen[data-mn-screen="fields"] .inspector-body textarea{background:#fff!important}
 #mNativeApp .mn-screen[data-mn-screen="contents"]{padding-top:0!important}
 #mNativeApp .inspector-body .item-media{display:flex!important;flex-direction:column!important;align-items:stretch!important;justify-content:flex-start!important;gap:8px}
@@ -713,7 +713,7 @@ body.previewing .canvas-stage:before{display:none}
 #mNativeApp .inspector-body .item-media-row .item-media-thumb:not(.empty) img{width:100%!important;height:100%!important;object-fit:cover;display:block}
 #mNativeApp .inspector .row:has(#testNavigation){display:block!important;border:0!important;background:transparent!important;padding:0!important;margin-top:10px!important}
 #mNativeApp .inspector .row:has(#testNavigation):before{margin-bottom:8px}
-#mNativeApp #testNavigation{width:auto!important;flex:0 0 auto;min-width:132px;min-height:40px;padding:0 18px;border:0!important;border-radius:10px!important;background:#f2f4f7!important;color:#1b1b22!important;font-weight:700;box-shadow:none!important;display:inline-flex;align-items:center;justify-content:center}
+#mNativeApp #testNavigation{width:100%!important;flex:1;min-height:48px;padding:0 18px;border:0!important;border-radius:12px!important;background:#fff!important;color:#1b1b22!important;font-weight:700;box-shadow:0 1px 4px #1a1a2e10!important;display:inline-flex;align-items:center;justify-content:center}
 #mNativeApp .page-nav .custom-page-row-delete,.page-nav .custom-page-row-delete{
   width:28px;min-width:28px;min-height:28px;height:28px;
   margin-right:6px;padding:0;display:grid;place-items:center;

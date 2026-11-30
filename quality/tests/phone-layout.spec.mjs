@@ -55,9 +55,11 @@ test('on a phone page cards have no purple edge and fields are layered',async({p
   });
   expect(style.background).toBe('rgb(255, 255, 255)');
   expect(parseFloat(style.radius)).toBeGreaterThanOrEqual(12);
-  expect(style.border).not.toBe('0px');
+  expect(style.border).toBe('0px');
   expect(style.shadow).not.toBe('none');
   expect(parseFloat(style.gap)).toBeGreaterThan(0);
+  const screenBg=await page.locator('#mNativeApp .mn-screen[data-mn-screen="fields"]').evaluate(el=>getComputedStyle(el).backgroundColor);
+  expect(screenBg).toBe('rgb(243, 244, 246)');
 });
 
 test('on a phone the editor top bar keeps the publish button readable',async({page})=>{
