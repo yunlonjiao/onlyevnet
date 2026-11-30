@@ -703,6 +703,8 @@ body.previewing .canvas-stage:before{display:none}
 #mNativeApp .mn-screen[data-mn-screen="fields"] .inspector-body{padding:12px 12px 90px;background:#f3f4f6!important}
 #mNativeApp .mn-screen[data-mn-screen="fields"] .inspector-body .item-fields{gap:10px;background:transparent}
 #mNativeApp .mn-screen[data-mn-screen="fields"] .inspector-body .item-fields>label,
+#mNativeApp .mn-screen[data-mn-screen="fields"] .inspector-body>label{flex:0 0 auto}
+#mNativeApp .mn-screen[data-mn-screen="fields"] .inspector-body .item-fields>label,
 #mNativeApp .mn-screen[data-mn-screen="fields"] .inspector-body>label,
 #mNativeApp .mn-screen[data-mn-screen="fields"] .inspector-body>.item-media{background:#fff!important;border:0!important;border-radius:14px!important;padding:12px 14px!important;margin:0!important;box-shadow:0 1px 4px #1a1a2e10!important}
 #mNativeApp .mn-screen[data-mn-screen="fields"] .inspector-body textarea{background:#fff!important}
