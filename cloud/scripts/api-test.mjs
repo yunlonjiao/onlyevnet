@@ -414,7 +414,7 @@ test('visits are counted per day, bots are ignored, and only the owner sees the 
   const visit=(ua,extra={},path='/')=>worker.fetch(new Request('https://stats-site.onlyevent.cn'+path,{headers:{...(ua?{'user-agent':ua}:{}),...extra}}),env);
   const human='Mozilla/5.0 (iPhone; CPU iPhone OS 17_0 like Mac OS X) AppleWebKit/605.1.15 Mobile Safari/604.1';
   let html='';
-  for(let i=0;i<3;i++){const res=await visit(human);assert.equal(res.status,200);if(i===0){assert.equal(res.headers.get('cache-control'),'no-store','visitor HTML must not be cached away from the counter');html=await res.text()}}
+  for(let i=0;i<3;i++){const res=await visit(human);assert.equal(res.status,200);if(i===0){assert.match(res.headers.get('cache-control'),/s-maxage=30/,'visitor HTML can be cached at the edge');html=await res.text()}}
   assert.match(html,/\/api\/track/,'published site must include the anonymous click tracker');
   assert.match(html,/stats-site/,'tracker must carry the site slug');
   assert.equal((await visit('Googlebot/2.1')).status,200);
@@ -425,7 +425,10 @@ test('visits are counted per day, bots are ignored, and only the owner sees the 
   assert.equal((await visit(desktop)).status,200);
   const head=await worker.fetch(new Request('https://stats-site.onlyevent.cn/',{method:'HEAD',headers:{'user-agent':human}}),env);
   assert.equal(head.status,200);
-  const click=body=>worker.fetch(new Request('https://stats-site.onlyevent.cn/api/track',{method:'POST',headers:{'content-type':'application/json','origin':'https://stats-site.onlyevent.cn'},body:JSON.stringify(body)}),env);
+  const click=(body,ua=human)=>worker.fetch(new Request('https://stats-site.onlyevent.cn/api/track',{method:'POST',headers:{'content-type':'application/json','origin':'https://stats-site.onlyevent.cn','user-agent':ua},body:JSON.stringify(body)}),env);
+  for(let i=0;i<3;i++)assert.equal((await click({slug:'stats-site',target:'view'})).status,200);
+  assert.equal((await click({slug:'stats-site',target:'view',channel:'weibo'})).status,200);
+  assert.equal((await click({slug:'stats-site',target:'view'},desktop)).status,200);
   assert.equal((await click({slug:'stats-site',target:'booth',key:'c1',label:'浮光工房'})).status,200);
   assert.equal((await click({slug:'stats-site',target:'booth',key:'c1',label:'浮光工房'})).status,200);
   assert.equal((await click({slug:'stats-site',target:'product',key:'c1:p1',label:'星空画集'})).status,200);

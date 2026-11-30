@@ -11,16 +11,20 @@ export function deviceOf(ua){
   if(/Mobi|iPhone|iPod|Android|Windows Phone/i.test(s))return 'mobile';
   return 'desktop';
 }
-export async function countView(env,req,siteId){
-  if(req.method!=='GET')return;
+async function recordView(env,req,siteId,channel=''){
   const ua=req.headers.get('user-agent')||'';if(!ua||BOT_UA.test(ua))return;
   // Browser prefetch/prerender and link previews are not people opening the site.
   const purpose=(req.headers.get('purpose')||req.headers.get('sec-purpose')||req.headers.get('x-purpose')||req.headers.get('x-moz')||'').toLowerCase();
   if(/prefetch|prerender|preview/.test(purpose))return;
   await env.DB.prepare('INSERT INTO site_stats(site_id,day,views) VALUES(?,?,1) ON CONFLICT(site_id,day) DO UPDATE SET views=views+1').bind(siteId,chinaDay()).run();
-  let from='';try{from=String(new URL(req.url).searchParams.get('from')||'').toLowerCase()}catch{}
+  const from=String(channel||'').toLowerCase();
   if(/^[a-z0-9_-]{1,20}$/.test(from))await env.DB.prepare('INSERT INTO site_channel_stats(site_id,channel,day,views) VALUES(?,?,?,1) ON CONFLICT(site_id,channel,day) DO UPDATE SET views=views+1').bind(siteId,from,chinaDay()).run();
   await env.DB.prepare('INSERT INTO site_device_stats(site_id,device,day,views) VALUES(?,?,?,1) ON CONFLICT(site_id,device,day) DO UPDATE SET views=views+1').bind(siteId,deviceOf(ua),chinaDay()).run();
+}
+export async function countView(env,req,siteId){
+  if(req.method!=='GET')return;
+  let from='';try{from=String(new URL(req.url).searchParams.get('from')||'').toLowerCase()}catch{}
+  await recordView(env,req,siteId,from);
 }
 const CLICK_TARGETS=new Set(['booth','product','ticket']);
 export async function trackClick(req,env){
@@ -29,6 +33,7 @@ export async function trackClick(req,env){
   const site=await env.DB.prepare('SELECT id FROM sites WHERE slug=? COLLATE NOCASE').bind(slug).first();
   if(!site)return json({ok:false,error:'网站不存在'},404);
   const target=String(b?.target||'');
+  if(target==='view'){await recordView(env,req,site.id,String(b?.channel||b?.label||''));return json({ok:true})}
   if(!CLICK_TARGETS.has(target))return json({ok:false,error:'点击类型无效'},400);
   const key=String(b?.key||'').slice(0,80);
   if(!key)return json({ok:false,error:'点击对象无效'},400);
@@ -38,7 +43,7 @@ export async function trackClick(req,env){
 }
 export function siteTracker(slug){
   const S=JSON.stringify(String(slug||''));
-  return `<script>(function(){var S=${S};function send(t,k,l){try{navigator.sendBeacon('/api/track',new Blob([JSON.stringify({slug:S,target:t,key:String(k||''),label:String(l||'').slice(0,80)})],{type:'application/json'}))}catch(e){}}document.addEventListener('click',function(e){var el=e.target;if(!el||!el.closest)return;var ticket=el.closest('.ticket-purchase-link,.cb-buy');if(ticket){send('ticket','ticket',(ticket.textContent||'').trim());return}var prod=el.closest('[data-catalogue-product],.directory-product-card');if(prod&&!el.closest('[data-wishlist-product],[data-favorite-booth]')){var pk=prod.getAttribute('data-catalogue-product')||prod.getAttribute('data-product-id')||'';var pl=(prod.querySelector('.directory-product-copy b')||prod.querySelector('b')||prod).textContent||'';send('product',pk,pl.trim());return}var booth=el.closest('[data-catalogue-booth],[data-directory-card][data-kind="booth"]');if(booth&&!el.closest('button,a')){var bk=booth.getAttribute('data-catalogue-booth')||booth.getAttribute('data-booth-id')||'';var bl=(booth.querySelector('h3,b')||booth).textContent||'';send('booth',bk,bl.trim())}},true)})();</script>`;
+  return `<script>(function(){var S=${S};function send(t,k,l){try{navigator.sendBeacon('/api/track',new Blob([JSON.stringify({slug:S,target:t,key:String(k||''),label:String(l||'').slice(0,80)})],{type:'application/json'}))}catch(e){}}function view(){try{if(document.visibilityState==='prerender')return;var c='';try{c=new URLSearchParams(location.search).get('from')||''}catch(e){}send('view','view',c)}catch(e){}}if(document.readyState==='complete')view();else addEventListener('load',view,{once:true});document.addEventListener('click',function(e){var el=e.target;if(!el||!el.closest)return;var ticket=el.closest('.ticket-purchase-link,.cb-buy');if(ticket){send('ticket','ticket',(ticket.textContent||'').trim());return}var prod=el.closest('[data-catalogue-product],.directory-product-card');if(prod&&!el.closest('[data-wishlist-product],[data-favorite-booth]')){var pk=prod.getAttribute('data-catalogue-product')||prod.getAttribute('data-product-id')||'';var pl=(prod.querySelector('.directory-product-copy b')||prod.querySelector('b')||prod).textContent||'';send('product',pk,pl.trim());return}var booth=el.closest('[data-catalogue-booth],[data-directory-card][data-kind="booth"]');if(booth&&!el.closest('button,a')){var bk=booth.getAttribute('data-catalogue-booth')||booth.getAttribute('data-booth-id')||'';var bl=(booth.querySelector('h3,b')||booth).textContent||'';send('booth',bk,bl.trim())}},true)})();</script>`;
 }
 export async function projectStats(req,env,pid){
   const p=await ownedProject(req,env,pid);

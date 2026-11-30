@@ -2782,4 +2782,5 @@ html body[data-oe-template="02-scrapbook"] #booths .scrap-booth footer{display:f
  body[data-oe-current-page="home"] .trip-site .trip-hero-copy,body:not([data-oe-current-page]) .trip-site .trip-hero-copy{position:relative!important;inset:auto!important;width:100%!important;max-width:none!important;min-height:0!important;padding:24px 7vw 30px!important;background:#d7e7e4!important;color:#284a54!important;text-shadow:none!important}
  body[data-oe-current-page="home"] .trip-site .trip-hero-copy h1,body:not([data-oe-current-page]) .trip-site .trip-hero-copy h1{color:#284a54!important;font-size:clamp(38px,9vw,70px)!important}
  body[data-oe-current-page="home"] .trip-site .trip-hero-copy>p,body:not([data-oe-current-page]) .trip-site .trip-hero-copy>p{color:#3c5862!important}
-}`;
+}
+.trip-site .trip-event-facts{border-top:0!important}`;

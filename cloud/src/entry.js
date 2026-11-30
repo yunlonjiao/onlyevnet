@@ -39,7 +39,7 @@ export default {
       if(path.startsWith('/v8/')||path.startsWith('/admin/')||path==='/robots.txt'){
         // The editor loads same-origin module graphs: keep them revalidated and un-framable from other sites.
         const headers=new Headers(assetResponse.headers);
-        headers.set('x-content-type-options','nosniff');headers.set('referrer-policy','strict-origin-when-cross-origin');headers.set('x-frame-options','SAMEORIGIN');headers.set('content-security-policy',CONTENT_SECURITY_POLICY);headers.set('cache-control','no-cache, must-revalidate');
+        headers.set('x-content-type-options','nosniff');headers.set('referrer-policy','strict-origin-when-cross-origin');headers.set('x-frame-options','SAMEORIGIN');headers.set('content-security-policy',CONTENT_SECURITY_POLICY);headers.set('cache-control',new URL(req.url).searchParams.has('v')?'public, max-age=31536000, immutable':'no-cache, must-revalidate');
         return new Response(assetResponse.body,{status:assetResponse.status,statusText:assetResponse.statusText,headers});
       }
       if(path.startsWith('/collect/')||path.startsWith('/signup/')){

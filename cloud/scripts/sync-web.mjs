@@ -4,6 +4,7 @@
 import {cpSync,rmSync,mkdirSync,writeFileSync,existsSync,readdirSync,statSync} from 'node:fs';
 import {fileURLToPath} from 'node:url';
 import path from 'node:path';
+import {createHash} from 'node:crypto';
 const here=path.dirname(fileURLToPath(import.meta.url)),cloud=path.resolve(here,'..'),repo=path.resolve(cloud,'..'),out=path.join(cloud,'web');
 rmSync(out,{recursive:true,force:true});mkdirSync(out,{recursive:true});
 for(const dir of ['admin','v8','collect','signup']){
@@ -38,8 +39,9 @@ function addPreloadHints(htmlPath){
   for(const m of html.matchAll(/import\('(\/[^']+)'\)/g))entries.push(m[1]);
   const urls=moduleGraph(entries);
   if(!urls.length||!html.includes('</head>'))return 0;
-  html=html.replace('</head>',urls.map(u=>'<link rel="modulepreload" href="'+u+'">').join('')+'</head>');
-  writeFileSync(file,html);return urls.length;
+  const hints=urls.slice(0,24);
+  html=html.replace('</head>',hints.map(u=>'<link rel="modulepreload" href="'+u+'">').join('')+'</head>');
+  writeFileSync(file,html);return hints.length;
 }
 const hinted={};
 for(const page of ['v8/index.html','v8/render.html','admin/index.html'])hinted[page]=addPreloadHints(page);
@@ -55,3 +57,30 @@ console.log('modulepreload hints: '+Object.entries(hinted).map(([p,n])=>p+' '+n)
   const script='<script>(function(){var G='+JSON.stringify(graphs)+',t=new URLSearchParams(location.search).get("template"),l=G[t]||G["01-ip-only"]||[];l.forEach(function(u){var k=document.createElement("link");k.rel="modulepreload";k.href=u;document.head.appendChild(k)})})()</script>';
   if(html.includes('<head>')){writeFileSync(file,html.replace('<head>','<head>'+script));console.log('template preload graphs: '+Object.keys(graphs).length)}
 }
+
+/* Content-version every editor/admin module and stylesheet so repeat visits can use immutable cache. */
+function walkFiles(dir,acc=[]){
+  for(const name of readdirSync(dir)){
+    const file=path.join(dir,name);const st=statSync(file);
+    if(st.isDirectory())walkFiles(file,acc);else acc.push(file);
+  }
+  return acc;
+}
+const cacheFiles=walkFiles(out).filter(f=>/\.(?:js|css)$/.test(f)&&/[\\/](?:v8|admin)[\\/]/.test(f)).sort();
+const hash=createHash('sha256');
+for(const file of cacheFiles){hash.update(path.relative(out,file));hash.update(readFileSync(file))}
+const BUILD_VERSION=hash.digest('hex').slice(0,12);
+const LOCAL_IMPORT=/(\bfrom\s*|\bimport\s*\(\s*|\bimport\s+)(['"])((?:\.{1,2}\/|\/)[^'"\s]+?\.js(?:\?[^'"\s]*)?)\2/g;
+const ver=url=>/[?&]v=/.test(url)?url:url+(url.includes('?')?'&':'?')+'v='+BUILD_VERSION;
+for(const file of cacheFiles.filter(f=>f.endsWith('.js'))){
+  const text=readFileSync(file,'utf8');
+  const next=text.replace(LOCAL_IMPORT,(m,prefix,quote,url)=>prefix+quote+ver(url)+quote);
+  if(next!==text)writeFileSync(file,next);
+}
+for(const file of walkFiles(out).filter(f=>/\.html$/.test(f))){
+  const text=readFileSync(file,'utf8');
+  const next=text.replace(/(\b(?:src|href)=["'])(\/(?:v8|admin)\/[^"']+\.(?:js|css))(["'])/g,(m,prefix,url,suffix)=>prefix+ver(url)+suffix)
+    .replace(/"(\/(?:v8|admin)\/[^"]+\.(?:js|css))"/g,(m,url)=>'"'+ver(url)+'"');
+  if(next!==text)writeFileSync(file,next);
+}
+console.log('asset version: '+BUILD_VERSION);
