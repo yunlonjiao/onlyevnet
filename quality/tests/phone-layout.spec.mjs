@@ -80,6 +80,18 @@ test('on a phone the navigation action follows the link and palette is last',asy
   await expect(page.locator('#mNativeApp .inspector-body')).not.toContainText('快捷操作');
 });
 
+test('on a phone the animation switch controls 02 entry and 02 has no hero upload',async({page})=>{
+  await page.goto('/v8/?template=02-scrapbook&project=phone-entry-switch');
+  await page.locator('#mNativeApp [data-page="animation"]').click();
+  await page.evaluate(()=>document.querySelector('#pageContentNav button')?.click());
+  await expect(page.locator('#mNativeApp [data-entry-enabled]')).toBeChecked();
+  await expect(page.locator('#mNativeApp [data-kv-image]')).toHaveCount(0);
+  const frame=page.frameLocator('#liveFrame');
+  await page.locator('#mNativeApp .entry-enabled-row .page-inline-switch').click();
+  await expect(page.locator('#mNativeApp [data-entry-enabled]')).not.toBeChecked();
+  await expect(frame.locator('#loader')).toBeHidden();
+});
+
 test('on a phone active pages with switches share one pill style',async({page})=>{
   await page.goto('/v8/?template=01-ip-only&project=phone-active-switch');
   await page.locator('#mNativeApp [data-page="activities"]').click();

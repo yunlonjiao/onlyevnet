@@ -348,7 +348,7 @@ function setStudioPage(page,{openContent=true}={}){
  syncStudioPageUI(page,{openContent});
  if(currentPage==='animation'){
    send({type:'OE_SHOW_PAGE',page:'home'});
-   send({type:'OE_PREVIEW_ENTRY',state,play:false});
+   send(state.entryAnimation?.enabled!==false?{type:'OE_PREVIEW_ENTRY',state,play:false}:{type:'OE_HIDE_ENTRY_PREVIEW'});
  }else{
    send({type:'OE_HIDE_ENTRY_PREVIEW'});
    send({type:'OE_SHOW_PAGE',page:currentPage});

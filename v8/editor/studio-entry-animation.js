@@ -29,6 +29,14 @@ export function createEntryAnimationInspector({$, getState, setInspector, inspec
       send({type: 'OE_PATCH_FIELD', path: 'entryAnimation.' + btn.dataset.kvImageRemove, value: ''});
       open();
     }));
+    inspector.querySelector('[data-entry-enabled]')?.addEventListener('change', (e) => {
+      const enabled = !!e.target.checked;
+      checkpoint();
+      state.entryAnimation.enabled = enabled;
+      save();
+      send({type: 'OE_REPLACE_STATE', state});
+      send(enabled ? {type: 'OE_PREVIEW_ENTRY', play: false} : {type: 'OE_HIDE_ENTRY_PREVIEW'});
+    });
   }
   return {open};
 }
