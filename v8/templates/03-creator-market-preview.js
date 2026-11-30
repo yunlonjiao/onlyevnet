@@ -688,6 +688,9 @@ const mobileAuditStyle = `
 .cm-site .cm-headline .meta .pill,.cm-site .cm-headline .meta .cm-status{box-sizing:border-box!important;height:40px!important;min-height:40px!important;max-height:40px!important;display:inline-flex!important;align-items:center!important;justify-content:center!important;padding:0 10px!important;line-height:1!important;border-radius:999px!important;white-space:nowrap!important}
 .cm-site .cm-sponsor>div{display:grid!important;grid-template-columns:minmax(0,1fr)!important;justify-items:center!important;gap:3px!important;width:100%!important;min-width:0;text-align:center}
 .cm-site .cm-sponsor b,.cm-site .cm-sponsor small{display:block!important;max-width:100%;overflow-wrap:anywhere;text-align:center}
+.cm-site #rules .wrap{position:relative}
+.cm-site .cm-guide-back{display:none!important}
+body[data-oe-current-page="guide"] .cm-site .cm-guide-back{display:inline-flex!important;align-items:center;position:absolute;top:0;right:0;padding:8px 0}
 
 @media(max-width:720px){
  .cm-site .cm-social-avatar:not(:has(img)){font-size:0!important}
@@ -727,7 +730,7 @@ export const previewBody=`<div class="cm-site">${loader}
 <div class="cm-cols oe-home-only"><div class="cm-feed">
 <section class="cm-spotlight oe-home-only" id="spotlight" aria-label="随机推荐制品"><div class="wrap"><div class="cm-feed-head"><h2>推荐制品</h2><a class="cm-feed-link" href="#booths" data-target-mode="page" data-page-link="booths">社团作品 →</a><button type="button" class="cm-shuffle" data-spotlight-shuffle>换一换 ↻</button></div><div class="cm-market-grid"><div class="cm-market-left" data-oe-mount="street-card"></div><div class="cm-market-right" data-oe-mount="product-tiles"></div></div></div></section>
 <section class="section oe-home-only" id="map-home"><div class="wrap">${head('VENUE MAP','场地图')}<div class="cm-map-wrap"><div class="map-static-shell"><div class="map-static" id="venueMap" data-oe-image="venueMap.image"></div></div><div class="cm-streets" data-oe-mount="street-legend"></div></div></div></section>
-<section class="section oe-home-only" id="traffic"><div class="wrap">${head('ACCESS','交通到达')}<div class="cm-transit"><div class="cm-transit-map" id="transitMap" data-oe-image="venueMap.transitImage"></div><div class="cm-transit-text" data-oe-mount="guide-traffic"></div></div></div></section><section class="section oe-home-only" id="rules"><div class="wrap">${head('RULES','入场与规则')}<div class="cm-rules" data-oe-mount="guide-rules"></div></div></section>
+<section class="section oe-home-only" id="traffic"><div class="wrap">${head('ACCESS','交通到达')}<div class="cm-transit"><div class="cm-transit-map" id="transitMap" data-oe-image="venueMap.transitImage"></div><div class="cm-transit-text" data-oe-mount="guide-traffic"></div></div></div></section><section class="section oe-home-only" id="rules"><div class="wrap">${head('RULES','入场与规则')}<a class="section-back cm-guide-back" href="#top" data-page-link="home">← 返回首页</a><div class="cm-rules" data-oe-mount="guide-rules"></div></div></section>
 
 <section class="section" id="sponsors"><div class="wrap">${head('SPONSORS','合作伙伴')}<div class="sponsors"></div></div></section>
 </div><aside class="cm-rail" aria-label="公告与票务">

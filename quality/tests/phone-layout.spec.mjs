@@ -127,6 +127,10 @@ test('on a phone booth back then guide shows the guide content',async({page})=>{
   expect(state.rules).toBe('block');
   expect(state.hero).toBe('none');
   expect(state.rulesTop).toBe(0);
+  const frame=page.frameLocator('#liveFrame');
+  await expect(frame.locator('.cm-guide-back')).toBeVisible();
+  await frame.locator('.cm-guide-back').click();
+  await expect(frame.locator('body')).toHaveAttribute('data-oe-current-page','home');
 });
 
 test('on a phone the sheet keeps the full width after booth back to guide',async({page})=>{
