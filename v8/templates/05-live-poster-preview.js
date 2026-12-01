@@ -214,9 +214,9 @@ const style=`
 @media(max-width:620px){
  .ls-site .ls-news-list .live-update{grid-template-columns:38px minmax(0,62px) minmax(0,1fr) 18px;gap:10px}
  .ls-site .ls-news-list .live-update>span{font-size:17px}
- .ls-site .live-pass{grid-template-columns:64px minmax(0,1fr);grid-template-areas:"band copy" "art art" "price price"}
- .ls-site .live-pass-copy{padding:16px 18px}
- .ls-site .live-pass-price{justify-items:end;text-align:right;border-left:0;border-top:1px dashed var(--ls-line);padding:12px 18px;font-size:24px}
+ .ls-site .live-pass{grid-template-columns:64px minmax(0,1fr) auto;grid-template-areas:"band copy price" "art art art"}
+ .ls-site .live-pass-copy{padding:16px 14px}
+ .ls-site .live-pass-price{justify-items:center;text-align:center;border-left:1px dashed var(--ls-line);border-top:0;padding:14px 12px;font-size:22px}
  .ls-site .live-pass .ticket-gift-image{width:100%;padding:0 18px 14px}
  .ls-site .live-pass .ticket-gift-image img{max-height:200px;aspect-ratio:16/9}
  .ls-site .live-performer{grid-template-columns:96px minmax(0,1fr);gap:12px}
