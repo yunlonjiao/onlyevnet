@@ -89,6 +89,37 @@ test('zero activities and 30+ schedule rows render safely across two days',async
   await assertNoRealHorizontalScroll(frame);
 });
 
+test('guest and activity links stay consistent from both editors',async({page})=>{
+  await page.setViewportSize({width:1440,height:900});
+  await page.goto('/v8/?template=02-scrapbook&project=guest-activity-sync');
+  await page.waitForFunction(()=>Object.keys(localStorage).some(k=>k.includes('onlyevent-studio-v8')&&k.endsWith(':iframe')));
+  const stateKey=await page.evaluate(()=>Object.keys(localStorage).find(k=>k.includes('onlyevent-studio-v8')&&k.endsWith(':iframe')));
+  const ids=await page.evaluate(key=>{
+    const state=JSON.parse(localStorage.getItem(key));
+    return {guest:state.guests[0].id,plan:state.participation[0].id,planIndex:0,guestIndex:0};
+  },stateKey);
+  await page.locator('.page-nav [data-page="home"]').click();
+  await page.locator('[data-page-content-manager="guests"]').click();
+  await page.locator('#contentListPanel [data-open-item]').nth(ids.guestIndex).click();
+  const guestPlan=page.locator(`[data-guest-plan-ref="${ids.plan}"]`);
+  await guestPlan.check();
+  await expect(guestPlan).toBeChecked();
+  await expect.poll(()=>page.evaluate(({key,plan,guest})=>{
+    const state=JSON.parse(localStorage.getItem(key));
+    return (state.participation.find(item=>item.id===plan)?.guestIds||[]).includes(guest);
+  },{key:stateKey,plan:ids.plan,guest:ids.guest})).toBe(true);
+  await page.locator('.page-nav [data-page="activities"]').click();
+  await page.locator('[data-page-content-manager="participation"]').click();
+  await page.locator('#contentListPanel [data-open-item]').nth(ids.planIndex).click();
+  const activityGuest=page.locator(`[data-guest-ref="${ids.guest}"]`);
+  await expect(activityGuest).toBeChecked();
+  await activityGuest.uncheck();
+  await expect.poll(()=>page.evaluate(({key,plan,guest})=>{
+    const state=JSON.parse(localStorage.getItem(key));
+    return !(state.participation.find(item=>item.id===plan)?.guestIds||[]).includes(guest);
+  },{key:stateKey,plan:ids.plan,guest:ids.guest})).toBe(true);
+});
+
 test('desktop featured image uses one labelled upload action',async({page})=>{
   await page.setViewportSize({width:1440,height:900});
   await page.goto('/v8/?template=02-scrapbook&project=desktop-featured-upload');
