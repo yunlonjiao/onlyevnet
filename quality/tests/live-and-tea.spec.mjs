@@ -105,6 +105,22 @@ test('07 mobile ticket keeps the price below the image row',async({page})=>{
   expect(layout.leader).toBe('dotted');
 });
 
+test('08 guide headline stays on one line on phone and desktop',async({page})=>{
+  for(const width of [390,1440]){
+    await page.setViewportSize({width,height:900});
+    await page.goto('/v8/?template=08-birthday&project=guide-headline-'+width);
+    if(width<760)await page.locator('#mNativeApp [data-page="guide"]').click();
+    else await page.locator('.page-nav [data-page="guide"]').click();
+    const heading=page.frameLocator('#liveFrame').locator('.bd-guide-stack .head h2');
+    await expect(heading).toHaveText('入场须知');
+    const lines=await heading.evaluate(el=>{
+      const style=getComputedStyle(el);
+      return el.getBoundingClientRect().height/parseFloat(style.lineHeight);
+    });
+    expect(lines).toBeLessThan(1.2);
+  }
+});
+
 test('07 keeps the desktop brand centered on legacy saved pages',async({page})=>{
   await page.goto('/v8/?template=07-tea-party&project=legacy-07-nav');
   await expect(page.locator('#liveFrame')).toBeAttached();

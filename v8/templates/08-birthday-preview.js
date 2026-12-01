@@ -74,6 +74,8 @@ html[data-oe-template="08-birthday"] #guide .guide-access-media img{position:sta
 .bd-site.bd-final08 .oe-page-view .head{position:relative!important;padding:0 150px 18px 0!important;height:auto!important}
 .bd-site.bd-final08 .oe-page-view .head h2{font-size:clamp(30px,3.4vw,52px)!important;line-height:1.05!important}
 .bd-site.bd-final08 .oe-page-view .head .section-back{position:absolute!important;right:0!important;top:12px!important;left:auto!important;transform:none!important}
+.bd-site.bd-final08 .bd-guide-stack .head h2{font-size:clamp(30px,6vw,48px)!important;line-height:1.1!important;white-space:nowrap!important;text-wrap:balance}
+@media(max-width:620px){.bd-site.bd-final08 .bd-guide-stack .head h2{font-size:clamp(30px,8vw,38px)!important}}
 .bd-site.bd-final08 #map-home .bd-map{display:block!important;width:100%!important}
 .bd-site.bd-final08 #map-home .bd-map-box{order:-1!important;width:100%!important;min-height:0!important;aspect-ratio:16/9!important;display:grid!important;place-items:center!important}
 .bd-site.bd-final08 #map-home .map-static-placeholder{display:grid!important}
@@ -432,7 +434,7 @@ ${coreSection('tickets',{ey:'GIFTS',title:'赠品与领取'})}
 ${ownMapSection('bd',{ey:'PLACE',title:'场地',routeTitle:'去哪里'})}
 ${stepsSection}
 ${coreSection('guests',{ey:'MEMBERS',title:'协力的人'})}
-${coreSection('guide',{ey:'NOTICE',title:'领取与参观须知'}).replace('class="section oe-page-view" id="guide"','class="section oe-page-view bd-guide-stack" id="guide"')}
+${coreSection('guide',{ey:'NOTICE',title:'入场须知'}).replace('class="section oe-page-view" id="guide"','class="section oe-page-view bd-guide-stack" id="guide"')}
 ${ownCommunitySection('bd',{ey:'CONTACT',title:'联系与交流'})}
 </div></main>
 <nav class="mobile-dock"><a href="#top" data-page-link="home">首页</a><a href="#activities" data-target-mode="page" data-page-link="activities">安排</a><a href="#guests" data-target-mode="page" data-page-link="guests">协力</a><a href="#guide" data-target-mode="page" data-page-link="guide">须知</a></nav>
