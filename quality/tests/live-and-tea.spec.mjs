@@ -102,6 +102,21 @@ test('07 mobile ticket keeps the price below the image row',async({page})=>{
   expect(layout.cardRight-layout.priceRight).toBeGreaterThanOrEqual(8);
 });
 
+test('07 community keeps its last link clear of the card edge',async({page})=>{
+  await page.setViewportSize({width:390,height:844});
+  await page.goto('/v8/?template=07-tea-party&project=mobile-07-community');
+  const frame=page.frameLocator('#liveFrame');
+  const section=frame.locator('#community').first();
+  await expect(section).toBeAttached();
+  const spacing=await section.evaluate(node=>{
+    const card=[...node.querySelectorAll('.tp-seat')].pop();
+    const action=card.querySelector('.social-action');
+    return {card:card.getBoundingClientRect().bottom-action.getBoundingClientRect().bottom,section:node.getBoundingClientRect().bottom-action.getBoundingClientRect().bottom};
+  });
+  expect(spacing.card).toBeGreaterThanOrEqual(15);
+  expect(spacing.section).toBeGreaterThanOrEqual(25);
+});
+
 test('07 has no duplicate mobile navigation dock',async({page})=>{
   await page.setViewportSize({width:430,height:900});
   await page.goto('/v8/?template=07-tea-party&project=mobile-07-dock');
