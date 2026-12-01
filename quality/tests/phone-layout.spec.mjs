@@ -274,7 +274,7 @@ test('on a phone uploading the 01 hero keeps the hero inspector',async({page})=>
   await page.locator('#mNativeApp [data-hero-image]').click();
   await page.locator('#imageInput').setInputFiles('fixtures/site-shot.png');
   await page.getByRole('button',{name:'确定'}).click();
-  await expect(page.locator('#mNativeApp .mn-title')).toHaveText('标题、图片与裁切');
+  await expect(page.locator('#mNativeApp .mn-title')).toHaveText('标题与主图');
   await expect(page.locator('#mNativeApp .inspector-body')).not.toContainText('封面图');
   const template=await page.locator('#liveFrame').evaluate(f=>f.contentDocument.documentElement.dataset.oeTemplate);
   expect(template).toBe('01-ip-only');
