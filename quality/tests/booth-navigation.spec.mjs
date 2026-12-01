@@ -1,4 +1,5 @@
 import {test,expect} from '@playwright/test';
+import {openPreview} from './preview-utils.mjs';
 
 test.use({viewport:{width:2000,height:1000}});
 
@@ -139,15 +140,13 @@ test('studio shows the current build version in the toolbar',async({page})=>{
 });
 
 test('favorite booth and product wishlist work in preview mode',async({page})=>{
-  const frame=page.frameLocator('#liveFrame');
   await page.locator('.page-nav [data-page="booths"]').click();
-  await page.locator('#previewBtn').click();
-  await expect(page.locator('body')).toHaveClass(/previewing/);
-  await expect(frame.locator('html')).toHaveClass(/oe-preview/);
+  const frame=await openPreview(page);
   await expect(frame.locator('#loader')).toBeVisible();
   await frame.locator('.gate').click();
   await expect(frame.locator('#loader')).toHaveClass(/entry-playing/);
   await expect.poll(async()=>await frame.locator('#loader').evaluate(el=>el.classList.contains('hide')),{timeout:5000}).toBe(true);
+  await frame.locator('.quick [data-page-link="booths"]').first().click();
 
   const boothFav=frame.locator('#booths [data-favorite-booth]').first();
   await expect(boothFav).toHaveText('♡ 收藏社团');

@@ -1,5 +1,6 @@
 import {test,expect} from '@playwright/test';
 import {useCloudPublisher,signInCloud,visitSite} from './cloud-publisher.mjs';
+import {openPreview} from './preview-utils.mjs';
 
 const STORAGE='onlyevent-studio-v8:01-ip-only:iframe';
 
@@ -58,14 +59,14 @@ test('mobile KV can differ from desktop KV and keeps independent focal point',as
 test('lifecycle changes visitor emphasis and ended mode removes ticket CTA',async({page})=>{
   let frame=await setState(page,s=>{s.eventStatusMode='manual';s.eventStatus='live';s.ticketUrl='https://example.com/tickets'});
   await expect(frame.locator('.event-status-badge')).toContainText('活动进行中');
-  await page.locator('#previewBtn').click();
+  frame=await openPreview(page);
   await frame.locator('.gate').click();
   await expect.poll(()=>frame.locator('#loader').evaluate(el=>el.classList.contains('hide')),{timeout:5000}).toBe(true);
   await expect(frame.locator('.quick-grid .quick-card').first()).toHaveAttribute('data-page-link','activities');
 
   frame=await setState(page,s=>{s.eventStatusMode='manual';s.eventStatus='ended';s.ticketUrl='https://example.com/tickets'});
   await expect(frame.locator('.event-status-badge')).toContainText('活动已结束');
-  await page.locator('#previewBtn').click();
+  frame=await openPreview(page);
   const purchaseLinks=frame.locator('.ticket-purchase-link');
   expect(await purchaseLinks.count()).toBeGreaterThan(0);
   for(const link of await purchaseLinks.all())await expect(link).toBeHidden();

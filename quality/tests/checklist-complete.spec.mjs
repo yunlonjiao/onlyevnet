@@ -1,5 +1,6 @@
 import {test,expect} from '@playwright/test';
 import {readFileSync} from 'node:fs';
+import {openPreview} from './preview-utils.mjs';
 import {resolve} from 'node:path';
 
 const ROOT=resolve(process.cwd(),'..');
@@ -19,17 +20,18 @@ async function loadState(page,mutator=()=>{}){
   return page.frameLocator('#liveFrame');
 }
 
-async function enterPreview(page,frame){
-  await page.locator('#previewBtn').click();
+async function enterPreview(page){
+  const frame=await openPreview(page);
   await expect(frame.locator('#loader')).toBeVisible();
   // Skip the optional entry sequence using the same handler as the visible skip button.
   // The assertion below concerns visitor controls, not animation playback timing.
   await frame.locator('#skip').evaluate(el=>el.click());
   await expect.poll(async()=>frame.locator('#loader').evaluate(el=>el.classList.contains('hide')),{timeout:5000}).toBe(true);
+  return frame;
 }
 
 test('nav, CTA, tabs, search, map entry and external links are real interactions',async({page})=>{
-  const frame=await loadState(page,s=>{
+  let frame=await loadState(page,s=>{
     s.ticketUrl='https://example.com/tickets';
     s.navigationUrl='https://example.com/venue';
     s.socialLinks=[{id:'sl1',label:'游客群',note:'测试',url:'https://example.com/community',image:''}];
@@ -53,7 +55,7 @@ test('nav, CTA, tabs, search, map entry and external links are real interactions
 
   await page.locator('.page-nav [data-page="home"]').click();
   await expect(frame.locator('#map-home [data-page-link="booths"]').first()).toBeVisible();
-  await enterPreview(page,frame);
+  frame=await enterPreview(page);
   await frame.locator('#map-home [data-page-link="booths"]').first().click();
   await expect(frame.locator('#booths')).toBeVisible();
   await frame.locator('#booths .section-back').click();
@@ -73,9 +75,9 @@ test('hover and keyboard focus produce visible state changes',async({page})=>{
   const after=await quick.evaluate(el=>getComputedStyle(el).transform);
   expect(after).not.toBe(before);
 
-  await page.locator('#previewBtn').click();
-  await frame.locator('.gate').focus();
-  const outline=await frame.locator('.gate').evaluate(el=>getComputedStyle(el).outlineStyle);
+  const preview=await openPreview(page);
+  await preview.locator('.gate').focus();
+  const outline=await preview.locator('.gate').evaluate(el=>getComputedStyle(el).outlineStyle);
   expect(outline).not.toBe('none');
 });
 
@@ -99,11 +101,11 @@ test('visitor headings are meaningful and all content images have alt text',asyn
 });
 
 test('visitor controls expose state without relying only on color',async({page})=>{
-  const frame=await loadState(page);
-  await page.locator('.page-nav [data-page="booths"]').click();
-  await page.locator('#previewBtn').click();
+  await loadState(page);
+  const frame=await openPreview(page);
   await frame.locator('.gate').click();
   await expect.poll(async()=>frame.locator('#loader').evaluate(el=>el.classList.contains('hide')),{timeout:5000}).toBe(true);
+  await frame.locator('.quick [data-page-link="booths"]').first().click();
   const fav=frame.locator('#booths [data-favorite-booth]').first();
   await expect(fav).toHaveAttribute('aria-pressed','false');
   await fav.click();
@@ -171,8 +173,8 @@ test('missing external URLs give explicit non-dead-end feedback',async({page})=>
 });
 
 test('no accidental admin or design-explanation copy leaks into visitor preview',async({page})=>{
-  const frame=await loadState(page);
-  await enterPreview(page,frame);
+  let frame=await loadState(page);
+  frame=await enterPreview(page);
   const forbidden=['设计说明','开发说明','模板说明','这是某某风格','这个模板','复用统一数据','后台功能','模拟流程阶段'];
   const text=await frame.locator('body').innerText();
   for(const phrase of forbidden)expect(text).not.toContain(phrase);
@@ -180,8 +182,8 @@ test('no accidental admin or design-explanation copy leaks into visitor preview'
 
 test('mobile visitor CTA targets remain large enough to tap',async({page})=>{
   await page.setViewportSize({width:430,height:900});
-  const frame=await loadState(page);
-  await enterPreview(page,frame);
+  let frame=await loadState(page);
+  frame=await enterPreview(page);
   const targets=frame.locator('.mobile-dock a:visible,.btn:visible,.quick-card:visible');
   const n=await targets.count();
   expect(n).toBeGreaterThan(0);
