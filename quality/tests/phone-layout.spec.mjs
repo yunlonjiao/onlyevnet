@@ -254,6 +254,19 @@ test('on a phone media inspectors only show the phone upload',async({page})=>{
   await expect(page.locator('#mNativeApp .inspector-body')).not.toContainText('可选');
 });
 
+test('on a phone the hero inspector matches the template title structure',async({page})=>{
+  await page.goto('/v8/?template=01-ip-only&project=phone-hero-fields-01');
+  await page.locator('#mNativeApp [data-page="home"]').click();
+  await page.locator('#mNativeApp [data-page-tool="hero"]').click();
+  await expect(page.locator('#mNativeApp .inspector-body')).toContainText('第一行');
+  await expect(page.locator('#mNativeApp .inspector-body')).not.toContainText('主标题');
+  await page.goto('/v8/?template=06-band-live&project=phone-hero-fields-06');
+  await page.locator('#mNativeApp [data-page="home"]').click();
+  await page.locator('#mNativeApp [data-page-tool="hero"]').click();
+  await expect(page.locator('#mNativeApp .inspector-body')).toContainText('主标题');
+  await expect(page.locator('#mNativeApp .inspector-body')).not.toContainText('第一行');
+});
+
 test('on a phone uploading the 01 hero keeps the hero inspector',async({page})=>{
   await page.goto('/v8/?template=01-ip-only&project=phone-hero-upload');
   await page.locator('#mNativeApp [data-page="home"]').click();
