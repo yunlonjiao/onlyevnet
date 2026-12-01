@@ -89,6 +89,39 @@ test('zero activities and 30+ schedule rows render safely across two days',async
   await assertNoRealHorizontalScroll(frame);
 });
 
+test('desktop crop selection can be dragged without resetting',async({page})=>{
+  await page.setViewportSize({width:1440,height:900});
+  await page.goto('/v8/?template=02-scrapbook&project=desktop-crop-drag');
+  const dataUrl=await page.evaluate(()=>{
+    const canvas=document.createElement('canvas');canvas.width=900;canvas.height=600;
+    const ctx=canvas.getContext('2d');ctx.fillStyle='#d9a066';ctx.fillRect(0,0,900,600);
+    return canvas.toDataURL('image/png');
+  });
+  await page.locator('.page-nav [data-page="home"]').click();
+  await page.locator('[data-page-content-manager="guests"]').click();
+  await page.locator('#contentListPanel [data-open-item]').first().click();
+  const chooserPromise=page.waitForEvent('filechooser');
+  await page.locator('[data-media-path="guests.0.image"]').first().click();
+  const chooser=await chooserPromise;
+  await chooser.setFiles({name:'crop.png',mimeType:'image/png',buffer:Buffer.from(dataUrl.split(',')[1],'base64')});
+  await expect(page.locator('#imageCropDialog')).toHaveAttribute('open','');
+  const selection=page.locator('#cropStage cropper-selection');
+  await expect(selection).toBeVisible();
+  const before=await selection.evaluate(node=>{
+    const box=node.getBoundingClientRect();
+    return {x:node.x,y:node.y,left:box.left,top:box.top,handles:node.querySelectorAll('cropper-handle').length};
+  });
+  expect(before.handles).toBeGreaterThanOrEqual(9);
+  await page.mouse.move(before.left+20,before.top+20);
+  await page.mouse.down();
+  await page.mouse.move(before.left+60,before.top+40,{steps:8});
+  await page.mouse.up();
+  await page.waitForTimeout(150);
+  const after=await selection.evaluate(node=>({x:node.x,y:node.y}));
+  expect(after.x).not.toBe(before.x);
+  await page.locator('#cropCancel').click();
+});
+
 test('desktop inspector keeps field, media and action spacing consistent',async({page})=>{
   await page.setViewportSize({width:1440,height:900});
   await page.goto('/v8/?template=02-scrapbook&project=desktop-inspector-space');
