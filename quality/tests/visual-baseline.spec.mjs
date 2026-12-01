@@ -1,0 +1,24 @@
+import {test,expect} from '@playwright/test';
+
+const TEMPLATES=['01-ip-only','02-scrapbook','03-creator-market','04-creator-catalogue','05-live-poster','06-band-live','07-tea-party','08-birthday'];
+
+for(const width of [390,1440]){
+  test('template visual baseline at '+width,async({page})=>{
+    test.setTimeout(180000);
+    await page.setViewportSize({width,height:width===390?844:900});
+    await page.emulateMedia({reducedMotion:'reduce'});
+    for(const template of TEMPLATES){
+      await page.goto('/v8/preview.html?template='+template+'&project=visual-'+width+'&embed=1');
+      const preview=page.frameLocator('#previewFrame');
+      await expect(page.locator('#pvLoading')).toBeHidden({timeout:15000});
+      await expect(preview.locator('body')).not.toHaveText(/^\s*Loading preview/);
+      await preview.locator('body').evaluate(()=>document.fonts.ready);
+      await page.waitForTimeout(250);
+      await expect(page).toHaveScreenshot(`template-${template}-${width}.png`,{
+        animations:'disabled',
+        caret:'hide',
+        maxDiffPixelRatio:0.01
+      });
+    }
+  });
+}
