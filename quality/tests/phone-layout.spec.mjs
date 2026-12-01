@@ -177,12 +177,12 @@ test('on a phone catalogue editing hides the page-turn bar and side clicks',asyn
   const frame=page.frameLocator('#liveFrame');
   await expect(frame.locator('.cb-book')).toBeVisible();
   await expect(frame.locator('.cb-controls')).toBeHidden();
+  await page.waitForTimeout(1200);
   await frame.locator('.cb-cover-badge').click({force:true});
-  await page.waitForTimeout(700);
-  const box=await frame.locator('.cb-book').boundingBox();
-  await page.mouse.click(box.x+box.width*0.85,box.y+45);
-  await page.waitForTimeout(500);
-  await expect(frame.locator('.cb-page[data-catalogue-page="2"]')).toHaveCount(0);
+  await page.waitForTimeout(1200);
+  await expect(frame.locator('.cb-page[data-catalogue-page="1"]')).toHaveCount(1);
+  await frame.locator('.cb-turn-zone.right').click({position:{x:20,y:220}});
+  await expect(frame.locator('.cb-page[data-catalogue-page="2"]')).toHaveCount(1);
   await page.locator('#mNativeApp [data-mn-back]').click();
   await expect(page.locator('body')).toHaveClass(/m-native-view/);
   await expect(frame.locator('.cb-controls')).toBeVisible();

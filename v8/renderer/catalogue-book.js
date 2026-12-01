@@ -101,7 +101,7 @@ export function mountCatalogueBook(root,data,{storageKey='oe-catalogue-page'}={}
   const spreadOf=i=>single()?i:(i%2?i+1:i);
   const render=()=>{
     at=spreadOf(at);
-    book.classList.toggle('is-single',single());book.classList.toggle('is-closed',!single()&&at===0);book.classList.toggle('is-end',!single()&&at>=total);root.classList.toggle('oe-book-closed',!single()&&at===0);
+    book.classList.toggle('is-single',single());book.classList.toggle('is-cover',at===0);book.classList.toggle('is-closed',!single()&&at===0);book.classList.toggle('is-end',!single()&&at>=total);root.classList.toggle('oe-book-closed',!single()&&at===0);
     book.innerHTML=withZones(single()?page(at,'solo'):page(at-1,'left')+page(at,'right'));
     requestAnimationFrame(()=>{book.querySelectorAll('.cb-page').forEach(p=>p.classList.toggle('has-scroll',p.scrollHeight>p.clientHeight+4))});
     count.textContent=single()?(at+1)+' / '+total:(at===0?'封面':at>=total?'封底':at+'-'+(at+1))+' / '+total;
@@ -158,8 +158,9 @@ export function mountCatalogueBook(root,data,{storageKey='oe-catalogue-page'}={}
   };
   const tapTurnAt=(target,clientX)=>{
     if(Date.now()-tapLock<350)return false;
-    if(data.editable||at===0||book.classList.contains('is-closed'))return false;
-    if(target.closest?.('[data-oe-field],[data-oe-image],a,button,input,select,textarea,label,[contenteditable="true"],[data-catalogue-goto]'))return false;
+    if(at===0||book.classList.contains('is-closed'))return false;
+    if(data.editable&&target.closest?.('[data-oe-item]'))return false;
+    if(target.closest?.('.cb-cover,[data-oe-field],[data-oe-image],a,button,input,select,textarea,label,[contenteditable="true"],[data-catalogue-goto]'))return false;
     let side=0;
     if(single()){const r=book.getBoundingClientRect();if(!r.width)return false;side=clientX<r.left+r.width/2?-1:1}
     else{const pg=target.closest?.('.cb-page');if(!pg||pg.classList.contains('cb-blank'))return false;side=pg.classList.contains('left')?-1:1}
@@ -187,8 +188,8 @@ export function mountCatalogueBook(root,data,{storageKey='oe-catalogue-page'}={}
   },{passive:true});
   book.addEventListener('click',e=>{if(book._oeSwiped){e.preventDefault();e.stopPropagation();book._oeSwiped=false}},true);
   book.addEventListener('click',e=>{
-    if(data.editable||book._oeSwiped||at===0||book.classList.contains('is-closed'))return;
-    if(e.target.closest?.('a,button,input,select,textarea,label,[contenteditable="true"],[data-oe-field],[data-oe-image],[data-product-lightbox],[data-catalogue-goto]'))return;
+    if(book._oeSwiped||at===0||book.classList.contains('is-closed'))return;
+    if(e.target.closest?.('.cb-cover,a,button,input,select,textarea,label,[contenteditable="true"],[data-oe-field],[data-oe-image],[data-product-lightbox],[data-catalogue-goto]'))return;
     if(data.editable&&e.target.closest?.('[data-oe-item]'))return;
     let side=0;
     if(single()){const r=book.getBoundingClientRect();if(!r.width)return;side=e.clientX<r.left+r.width/2?-1:1}
@@ -235,7 +236,7 @@ export const catalogueBookStyle=`
 .cb-book{position:relative;display:grid;grid-template-columns:1fr 1fr;min-height:max(420px,calc(100cqw / 1.42));touch-action:pan-y;user-select:none}
 .cb-book.is-single{grid-template-columns:1fr;aspect-ratio:auto;min-height:560px;max-width:520px;margin:0 auto}
 .cb-turn-zone{display:none}
-@media(max-width:759px){.cb-turn-zone{display:block;position:absolute;top:0;bottom:0;width:22%;z-index:8;background:transparent}.cb-turn-zone.left{left:0}.cb-turn-zone.right{right:0}.is-editing .cb-turn-zone{display:none!important}}
+@media(max-width:759px){.cb-turn-zone{display:block;position:absolute;top:0;bottom:0;width:22%;z-index:8;background:transparent}.cb-turn-zone.left{left:0}.cb-turn-zone.right{right:0}.cb-book.is-cover .cb-turn-zone{display:none}}
 .cb-page{position:relative;overflow:visible;padding:clamp(16px,3vw,34px) clamp(16px,3vw,34px) clamp(40px,5vw,54px);display:flex;flex-direction:column;gap:14px;min-width:0}
 .cb-page.left{border-radius:14px 0 0 14px}.cb-page.right{border-radius:0 14px 14px 0}.cb-page.solo{border-radius:14px}
 .cb-blank{background:transparent!important;box-shadow:none!important}
