@@ -6,7 +6,7 @@ export const template08=makeIpOnlyTemplate({
  structureProfile:'invitation',artDirection:'birthday-card',motionProfile:'gentle',
  theme:'#ff8fb8',heroTitleColor:'#4a3358',heroTitleAccentColor:'#ff8fb8',
  presentationProfile:{entryAnimation:false,mobileDock:true},
- studioPages:{hidden:['booths','animation'],hiddenContent:['ribbonItems','explore','socialLinks'],customPages:false},
+ studioPages:{hidden:['booths','animation'],hiddenContent:['ribbonItems','explore'],customPages:false},
  group:'small',
  design:{hero:'saturated-block+polaroid',motif:'confetti-scallop'}
 });

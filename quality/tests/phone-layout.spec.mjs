@@ -292,6 +292,16 @@ test('on a phone the 05 content entries open their lists',async({page})=>{
   }
 });
 
+test('on a phone every template exposes the community content tool',async({page})=>{
+  for(const template of ['01-ip-only','02-scrapbook','03-creator-market','04-creator-catalogue','05-live-poster','06-band-live','07-tea-party','08-birthday']){
+    await page.goto('/v8/?template='+template+'&project=phone-tools-'+template);
+    await page.locator('#mNativeApp [data-page="home"]').click();
+    const tool=page.locator('#mNativeApp [data-page-content-manager="socialLinks"]');
+    await expect(tool, template).toBeVisible();
+    await expect(tool, template).toContainText('社群');
+  }
+});
+
 test('on a phone content actions do not navigate extra live frames',async({page})=>{
   const navigations=[];
   page.on('framenavigated',frame=>{if(frame!==page.mainFrame())navigations.push(frame.url())});
