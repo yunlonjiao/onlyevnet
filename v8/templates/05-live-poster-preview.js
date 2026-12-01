@@ -163,6 +163,17 @@ const style=`
 /* guide / community / sponsors / footer */
 .ls-site .guide-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px}
 .ls-site .live-guide,.ls-site .guide-grid article,.ls-site .live-social{background:#ffffff0a;border:1px solid var(--ls-line);border-radius:0;color:#fff;box-shadow:none;padding:18px}
+.ls-site .live-social{background:color-mix(in srgb,var(--ls-bg) 55%,#fff);color:var(--ls-soft)}
+.ls-site .live-social.has-image{display:grid;grid-template-columns:92px minmax(0,1fr);gap:16px;align-items:center}
+.ls-site .live-social .social-image{display:block;width:92px;height:92px;padding:0;border:1px solid var(--ls-line);border-radius:10px;overflow:hidden;background:#ffffff14}
+.ls-site .live-social .social-image img{display:block;width:100%;height:100%;object-fit:cover}
+.ls-site .live-social .social-image.empty{display:grid;place-items:center;padding:8px;font-size:11px;line-height:1.4;text-align:center;color:var(--ls-soft)}
+.ls-site .live-social>div{min-width:0;display:flex;flex-direction:column;gap:4px}
+.ls-site .live-social>div>span{font-size:10px;letter-spacing:.16em;font-weight:900;color:var(--ls-soft);opacity:.6}
+.ls-site .live-social b{font-size:18px;color:var(--ls-soft)}
+.ls-site .live-social p{margin:0;font-size:13px;line-height:1.6;color:var(--ls-soft);opacity:.78}
+.ls-site .live-social .social-action{display:inline-flex;margin-top:4px;font-size:13px;font-weight:900;color:var(--ls-pink);text-decoration:none}
+.ls-site .live-social .social-action.muted{color:var(--ls-soft);opacity:.5}
 .ls-site .live-guide h3{color:#fff}.ls-site .live-guide p,.ls-site .guide-grid p{color:var(--ls-soft)}
 .ls-site .live-guide>span{color:var(--ls-yellow);font-weight:1000;font-style:italic}
 .ls-site .footer{margin-top:64px;padding:44px 0 90px;background:#07061a;color:var(--ls-soft);border-top:1px solid var(--ls-line)}
@@ -223,6 +234,9 @@ const style=`
  html[data-oe-template="05-live-poster"] .ls-site .live-pass.has-art .ticket-gift-image{width:96px!important;max-width:96px!important;padding:6px!important;align-self:center!important}
  html[data-oe-template="05-live-poster"] .ls-site .live-pass.has-art .ticket-gift-image img{width:100%!important;height:96px!important;aspect-ratio:1/1!important;object-fit:cover!important}
  .ls-site .live-performer{grid-template-columns:96px minmax(0,1fr);gap:12px}
+ .ls-site .live-social{padding:14px}
+ .ls-site .live-social.has-image{grid-template-columns:72px minmax(0,1fr);gap:12px}
+ .ls-site .live-social .social-image{width:72px;height:72px}
 }
 `;
 

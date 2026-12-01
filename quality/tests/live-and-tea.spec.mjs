@@ -48,6 +48,30 @@ test('05 mobile ticket price sits at the right edge of the card',async({page})=>
   expect(layout.cardRight-layout.priceRight).toBeLessThan(30);
 });
 
+test('05 mobile community card keeps readable text beside its image',async({page})=>{
+  await page.setViewportSize({width:390,height:844});
+  const project='mobile-community-card';
+  await page.goto('/v8/?template=05-live-poster&project='+project);
+  await page.waitForTimeout(900);
+  await page.evaluate((key)=>{
+    const state=JSON.parse(localStorage.getItem(key)||'{}');
+    state.socialLinks=state.socialLinks||[];
+    state.socialLinks[0].image='data:image/svg+xml,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="600" height="600"><rect width="600" height="600" fill="#d9a066"/></svg>');
+    localStorage.setItem(key,JSON.stringify(state));
+  },'onlyevent-studio-v8:05-live-poster:'+project+':iframe');
+  await page.reload();
+  const frame=page.frameLocator('#liveFrame');
+  const card=frame.locator('.live-social.has-image').first();
+  await expect(card).toBeAttached();
+  const layout=await card.evaluate(el=>{
+    const image=el.querySelector('.social-image').getBoundingClientRect();
+    const text=el.querySelector('b').getBoundingClientRect();
+    return {imageRight:image.right,textLeft:text.left,color:getComputedStyle(el.querySelector('b')).color};
+  });
+  expect(layout.textLeft).toBeGreaterThan(layout.imageRight);
+  expect(layout.color).not.toBe('rgb(255, 255, 255)');
+});
+
 test('05 mobile ticket art sits between the copy and the price',async({page})=>{
   await page.setViewportSize({width:390,height:844});
   const project='mobile-pass-art';
