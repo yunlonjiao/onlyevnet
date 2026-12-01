@@ -180,8 +180,9 @@ async function restorePublishFromCloud(){
 let renamingSite=false;
 // Sharing starts from defaults (event name, intro, key visual); the organizer only decides whether to change them.
 $('#publishShareEdit').onclick=()=>openShareDialog();
-$('#publishShareReset').onclick=()=>{checkpoint();state.seo??={};state.seo.ogTitle='';state.seo.ogDescription='';state.seo.ogImage='';projectStore.commit({structural:false});renderPublishShare()};
-$('#shareDialog').addEventListener('close',renderPublishShare);
+$('#publishShareReset').onclick=()=>{checkpoint();state.seo??={};state.seo.ogTitle='';state.seo.ogDescription='';state.seo.ogImage='';projectStore.commit({structural:false});renderPublishShare(state)};
+$('#shareDialog').addEventListener('close',()=>renderPublishShare(state));
+$('#shareDialog').addEventListener('input',e=>{if(e.target.closest?.('[data-seo-field]'))renderPublishShare(state)});
 $('#publishRecap').onclick=()=>{publishDialog.close();openRecapDialog()};
 function renderPublishDialog(){publishUi.render()}
 function openPublishDialog(){publishUi.open()}
