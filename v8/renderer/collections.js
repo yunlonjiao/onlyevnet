@@ -349,9 +349,14 @@ export function createCollections({qs:$,qsa:qa,escapeHtml:esc,getState,getMode,s
     // Treat the booth card itself as the editor selection target. Do not rely on
     // document-level delegation, which can be suppressed by directory guards.
     box.querySelectorAll('[data-oe-item="booths"]').forEach(card=>card.addEventListener('click',e=>{
-      if(getMode()!=='edit'||e.target.closest?.('[data-oe-field],[data-view-booth-products],[data-favorite-booth]'))return;
-      e.preventDefault();e.stopPropagation();
-      send?.({type:'OE_SELECT_ITEM',collection:'booths',index:Number(card.dataset.oeIndex)});
+      if(getMode()==='edit'){
+        if(e.target.closest?.('[data-oe-field],[data-view-booth-products],[data-favorite-booth]'))return;
+        e.preventDefault();e.stopPropagation();
+        send?.({type:'OE_SELECT_ITEM',collection:'booths',index:Number(card.dataset.oeIndex)});
+        return;
+      }
+      // A card body click must not fall through to the global saved/street filters.
+      if(!e.target.closest?.('button,a,[data-oe-field],[data-product-lightbox]'))e.stopPropagation();
     }));
     box.querySelectorAll('[data-product-edit-booth]').forEach(card=>card.addEventListener('click',e=>{
       if(getMode()!=='edit'||e.target.closest?.('[data-oe-field],[data-wishlist-product]'))return;
@@ -359,7 +364,7 @@ export function createCollections({qs:$,qsa:qa,escapeHtml:esc,getState,getMode,s
       send?.({type:'OE_SELECT_PRODUCT',boothIndex:Number(card.dataset.productEditBooth),productIndex:Number(card.dataset.productEditIndex),focusImage:!!e.target.closest?.('[data-oe-image]')});
     }));
     box.addEventListener('click',e=>{
-      const interactive=e.target.closest?.('[data-directory-view-btn],[data-directory-search],[data-directory-search-clear],[data-directory-saved],[data-view-booth-products],[data-clear-booth-filter],[data-directory-reset],[data-directory-page],[data-product-lightbox],[data-oe-image],[data-wishlist-product],[data-favorite-booth],[data-oe-item],[data-product-edit-booth],[data-directory-card] [data-oe-field]');
+      const interactive=e.target.closest?.('[data-directory-view-btn],[data-directory-search],[data-directory-search-clear],button[data-directory-saved],[data-view-booth-products],[data-clear-booth-filter],[data-directory-reset],[data-directory-page],[data-product-lightbox],[data-oe-image],[data-wishlist-product],[data-favorite-booth],[data-oe-item],[data-product-edit-booth],[data-directory-card] [data-oe-field]');
       if(!interactive){e.preventDefault();e.stopImmediatePropagation()}
     },true);
     apply();
