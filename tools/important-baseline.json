@@ -1,0 +1,21 @@
+{
+  "admin/styles.css": 63,
+  "v8/render.js": 4,
+  "v8/renderer/activity-layout-fix.js": 43,
+  "v8/renderer/catalogue-book.js": 3,
+  "v8/renderer/collections.js": 10,
+  "v8/renderer/export.js": 5,
+  "v8/renderer/main.js": 42,
+  "v8/renderer/runtime-style.js": 1175,
+  "v8/styles.css": 282,
+  "v8/templates/01-ip-only-preview.js": 25,
+  "v8/templates/02-scrapbook-preview.js": 2875,
+  "v8/templates/03-creator-market-preview.js": 388,
+  "v8/templates/04-creator-catalogue-preview.js": 173,
+  "v8/templates/05-live-poster-preview.js": 142,
+  "v8/templates/06-band-live-preview.js": 124,
+  "v8/templates/07-tea-party-preview.js": 316,
+  "v8/templates/08-birthday-preview.js": 464,
+  "v8/templates/ip-only-preview-core.js": 13,
+  "v8/templates/ip-only-visual-variants.js": 339
+}
