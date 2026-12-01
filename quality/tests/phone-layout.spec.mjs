@@ -270,6 +270,8 @@ test('on a phone uploading the 01 hero keeps the hero inspector',async({page})=>
 test('on a phone the 05 content entries open their lists',async({page})=>{
   await page.goto('/v8/?template=05-live-poster&project=phone-05-content');
   await page.locator('#mNativeApp [data-page="home"]').click();
+  await expect(page.locator('#mNativeApp #pageContentNav button.active')).toHaveCSS('background-color','rgb(238, 248, 241)');
+  await expect(page.locator('#mNativeApp #pageContentNav button.active')).toHaveCSS('color','rgb(7, 168, 84)');
   for(const [key,title] of [['participation','活动'],['guests','嘉宾'],['guide','观演秩序'],['schedule','活动日程']]){
     await page.locator('#mNativeApp [data-page-content-manager="'+key+'"]').click();
     await expect(page.locator('#mNativeApp .mn-title')).toHaveText(title);
