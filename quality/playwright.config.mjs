@@ -1,7 +1,11 @@
 import {defineConfig} from '@playwright/test';
 
+// Local test traffic must not go through an inherited HTTP proxy.
+process.env.NO_PROXY=[process.env.NO_PROXY,'127.0.0.1','localhost'].filter(Boolean).join(',');
+
 export default defineConfig({
   testDir:'./tests',
+  testIgnore:['**/*.test.mjs'],
   timeout:30000,
   retries:0,
   use:{
@@ -9,7 +13,7 @@ export default defineConfig({
     headless:true
   },
   webServer:{
-    command:'python3 -m http.server 4173 --directory ..',
+    command:'python -m http.server 4173 --directory ..',
     url:'http://127.0.0.1:4173/v8/',
     reuseExistingServer:false,
     timeout:15000
