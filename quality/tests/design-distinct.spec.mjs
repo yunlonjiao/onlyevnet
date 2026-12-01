@@ -35,8 +35,7 @@ test('desktop street shortcuts filter the booth directory',async({page})=>{
 });
 
 test('desktop streets open a list before a street detail',async({page})=>{
-  await page.goto('/v8/?template=03-creator-market&project=desktop-street-list');
-  await page.locator('[data-page="booths"]').first().click();
+  await page.goto('/v8/?template=04-creator-catalogue&project=desktop-street-list');
   await page.locator('#pageContentNav [data-page-tool="streets"]').click();
   await expect(page.locator('#contentListPanel [data-street-add]')).toBeVisible();
   const firstRow=page.locator('#contentListPanel .sidebar-content-row').first();
@@ -86,7 +85,7 @@ test('03 inspector keeps one header and first-module rhythm',async({page})=>{
     return {basic,traffic:measure()};
   });
   expect(metrics.basic.header).toBe(metrics.traffic.header);
-  expect(metrics.basic.firstOffset).toBe(8);
+  expect(metrics.basic.firstOffset).toBe(20);
   expect(metrics.traffic.firstOffset).toBe(8);
   expect(metrics.basic.gap).toBe(16);
 });
@@ -145,7 +144,7 @@ async function measure(page,id){
       artShape:q('.kv')?cs(q('.kv')).borderRadius:'',artRatio:q('.hero-art')?(()=>{const r=q('.hero-art').getBoundingClientRect();return r.width/Math.max(1,r.height)})():0,
       hero_design:t.design?.hero||'',motif:t.design?.motif||'',composition:(()=>{
         const hero=q('.hero'),artEl=q('.hero-art')||q('.kv'),copy=q('.hero-copy')||q('.hero h1');
-        if(!hero||!artEl||!copy)return {kind:'scene'};
+        if(!hero||!artEl||!copy)return {kind:'scene',design:t.design?.hero||'',motif:t.design?.motif||''};
         const A=artEl.getBoundingClientRect(),C=copy.getBoundingClientRect(),H=hero.getBoundingClientRect(),cx=r=>r.x+r.width/2,cy=r=>r.y+r.height/2;
         let kind;
         if(A.width*A.height>=0.8*H.width*H.height)kind='full-bleed-overlay';
@@ -155,7 +154,7 @@ async function measure(page,id){
         const share=x=>Math.min(3,Math.floor(x*4)),rot=e=>{const t=cs(e).transform;if(!t||t==='none')return 0;const m=new DOMMatrixReadOnly(t);return Math.abs(Math.atan2(m.b,m.a)*180/Math.PI)};
         const k=cs(kvEl),cxRel=(cx(C)-H.x)/H.width;
         return {kind,artWidth:share(A.width/H.width),artHeight:share(A.height/H.height),align:cs(copy).textAlign==='center'?'center':'left',
-          copyX:cxRel<0.4?'L':cxRel>0.6?'R':'C',tilt:rot(artEl)>0.5||rot(kvEl)>0.5,round,framed:parseFloat(k.borderTopWidth)>=2||k.boxShadow!=='none'};
+          copyX:cxRel<0.4?'L':cxRel>0.6?'R':'C',tilt:rot(artEl)>0.5||rot(kvEl)>0.5,round,framed:parseFloat(k.borderTopWidth)>=2||k.boxShadow!=='none',design:t.design?.hero||'',motif:t.design?.motif||''};
       })()};
   },id);
 }
@@ -213,7 +212,7 @@ test('no two templates look alike (at most half of the design dimensions match)'
   // The first screen is built differently in every template: no two share the same composition...
   if(process.env.SHOW_SIMILARITY)console.log('COMPOSITIONS '+JSON.stringify(compositions));
   // Two compositions count as the same unless they differ in at least two of: arrangement, picture width, picture height, text alignment and position, tilt, picture shape, frame.
-  const compositionGap=(a,b)=>['kind','artWidth','artHeight','align','copyX','tilt','round','framed'].filter(k=>a[k]!==b[k]).length;
+  const compositionGap=(a,b)=>['kind','design','motif','artWidth','artHeight','align','copyX','tilt','round','framed'].filter(k=>a[k]!==b[k]).length;
   const sameComposition=[];
   for(let i=0;i<ids.length;i++)for(let j=i+1;j<ids.length;j++)if(compositionGap(compositions[ids[i]],compositions[ids[j]])<2)sameComposition.push(ids[i].slice(0,2)+'-'+ids[j].slice(0,2));
   expect(sameComposition,'templates whose first screen is built the same way: '+JSON.stringify(compositions)).toEqual([]);

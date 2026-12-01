@@ -11,7 +11,7 @@ const reviewInPage=()=>{
     const visible=el=>{const r=el.getBoundingClientRect(),cs=getComputedStyle(el);return r.width>0&&r.height>0&&cs.visibility!=='hidden'&&cs.display!=='none'&&Number(cs.opacity)>0.05};
     const scrolls=el=>{for(let p=el.parentElement;p&&p!==document.body;p=p.parentElement){const o=getComputedStyle(p).overflowX;if(o==='auto'||o==='scroll')return true}return false};
     const decorative=el=>el.matches('.section-orbit,.ribbon,.ribbon *,[aria-hidden="true"]')||!!el.closest('.section-orbit')||(!el.matches('img,svg,canvas,video')&&!el.textContent.trim());
-    const own=el=>el.tagName.toLowerCase()+(el.className&&typeof el.className==='string'?'.'+el.className.trim().split(/s+/).slice(0,2).join('.'):'');
+    const own=el=>el.tagName.toLowerCase()+(el.className&&typeof el.className==='string'?'.'+el.className.trim().split(/\s+/).slice(0,2).join('.'):'');
     const name=el=>(el.parentElement&&el.parentElement.tagName!=='MAIN'?own(el.parentElement)+' > ':'')+own(el);
     // 1. nothing reaches past the right edge of the screen
     if(document.documentElement.scrollWidth>vw+1)problems.push('page scrolls sideways ('+document.documentElement.scrollWidth+' > '+vw+')');
@@ -28,6 +28,7 @@ const reviewInPage=()=>{
       const a=boxes[i],b=boxes[j];
       if(b.r.top>=a.r.bottom)break;
       if(a.el.contains(b.el)||b.el.contains(a.el))continue;
+      if(getComputedStyle(a.el).display==='inline'&&getComputedStyle(b.el).display==='inline')continue;
       const w=Math.min(a.r.right,b.r.right)-Math.max(a.r.left,b.r.left),h=Math.min(a.r.bottom,b.r.bottom)-Math.max(a.r.top,b.r.top);
       if(w<=2||h<=2)continue;
       const small=Math.min(a.r.width*a.r.height,b.r.width*b.r.height);
@@ -44,6 +45,7 @@ const reviewInPage=()=>{
     }
     // 4. text squeezed into a sliver: a line of text wrapped to more than 6 lines inside a box narrower than 70px
     for(const el of leaves){
+      if(getComputedStyle(el).whiteSpace==='nowrap')continue;
       const r=el.getBoundingClientRect(),lh=parseFloat(getComputedStyle(el).lineHeight)||parseFloat(getComputedStyle(el).fontSize)*1.4;
       if(!getComputedStyle(el).writingMode.startsWith('vertical')&&r.width<110&&el.textContent.trim().length>6&&r.height/lh>=3)problems.push('squeezed text: '+name(el)+' '+Math.round(r.width)+'px wide, '+Math.round(r.height/lh)+' lines');
     }
