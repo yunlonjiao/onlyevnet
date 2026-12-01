@@ -102,6 +102,14 @@ test('07 mobile ticket keeps the price below the image row',async({page})=>{
   expect(layout.cardRight-layout.priceRight).toBeGreaterThanOrEqual(8);
 });
 
+test('07 has no duplicate mobile navigation dock',async({page})=>{
+  await page.setViewportSize({width:430,height:900});
+  await page.goto('/v8/?template=07-tea-party&project=mobile-07-dock');
+  const frame=page.frameLocator('#liveFrame');
+  await expect(frame.locator('.tp-site .nav .links')).toBeAttached();
+  await expect(frame.locator('.tp-site .mobile-dock')).toHaveCount(0);
+});
+
 test('07 mobile header centers the brand with breathing room',async({page})=>{
   await page.setViewportSize({width:390,height:844});
   await page.goto('/v8/?template=07-tea-party&project=mobile-07-header');

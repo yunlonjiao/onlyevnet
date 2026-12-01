@@ -333,7 +333,6 @@ ${ownCommunitySection('tp',{ey:'CONTACT',title:'联系与交流'})}
 ${ownSponsorsSection('tp',{ey:'THANKS',title:'合作支持'})}
 </div></main>
 
-<nav class="mobile-dock"><a href="#top" data-page-link="home">首页</a><a href="#activities" data-target-mode="page" data-page-link="activities">流程</a><a href="#guests" data-target-mode="page" data-page-link="guests">同席</a><a href="#guide" data-target-mode="page" data-page-link="guide">须知</a></nav>
 
 
 </div>`;
