@@ -271,6 +271,7 @@ function getDeep(path){return path.split('.').reduce((o,k)=>o?.[/^\d+$/.test(k)?
 function send(message){if(frameReady&&iframe?.contentWindow)iframe.contentWindow.postMessage(message,ORIGIN)}
 function setInspector(kicker,title,html){
  renderInspector(inspector,esc,kicker,title,html);
+ if(inspector)inspector.scrollTop=0;
  inspector?.querySelectorAll('button').forEach(btn=>btn.classList.add('oe-inspector-action'));
  inspector?.querySelectorAll('.inspector-body label').forEach(el=>el.classList.add('oe-inspector-row'));
  inspector?.querySelectorAll('.inspector-body input:not([type=checkbox]):not([type=radio]),.inspector-body select,.inspector-body textarea').forEach(el=>el.classList.add('oe-inspector-control'));

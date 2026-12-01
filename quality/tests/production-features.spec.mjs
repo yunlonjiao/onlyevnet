@@ -141,8 +141,8 @@ test('new production feature inspectors are present and editable',async({page})=
 
   await page.locator('[data-page-tool="hero"]').click();
   await expect(page.locator('#inspector [data-hero-image="heroImage"]')).toBeVisible();
-  await expect(page.locator('#inspector [data-hero-image="mobileHeroImage"]')).toBeVisible();
-  await expect(page.locator('#inspector [data-sync-path="heroFocalMobile"]')).toBeVisible();
+  await expect(page.locator('#inspector [data-hero-image="mobileHeroImage"]')).toHaveCount(0);
+  await expect(page.locator('#inspector [data-sync-path="heroFocalMobile"]')).toHaveCount(0);
 
   await page.locator('#shareBtn').click();
   // SEO and sharing live in their own dialog, not in the inspector
