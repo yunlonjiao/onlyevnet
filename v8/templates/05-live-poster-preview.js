@@ -216,7 +216,7 @@ const style=`
  .ls-site .ls-news-list .live-update>span{font-size:17px}
  .ls-site .live-pass{grid-template-columns:64px minmax(0,1fr);grid-template-areas:"band copy" "art art" "price price"}
  .ls-site .live-pass-copy{padding:16px 18px}
- .ls-site .live-pass-price{justify-items:start;border-left:0;border-top:1px dashed var(--ls-line);padding:12px 18px;font-size:24px}
+ .ls-site .live-pass-price{justify-items:end;text-align:right;border-left:0;border-top:1px dashed var(--ls-line);padding:12px 18px;font-size:24px}
  .ls-site .live-pass .ticket-gift-image{width:100%;padding:0 18px 14px}
  .ls-site .live-pass .ticket-gift-image img{max-height:200px;aspect-ratio:16/9}
  .ls-site .live-performer{grid-template-columns:96px minmax(0,1fr);gap:12px}

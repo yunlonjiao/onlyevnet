@@ -35,6 +35,19 @@ for(const c of cases){
   });
 }
 
+test('05 mobile ticket price sits at the right edge of the card',async({page})=>{
+  await page.setViewportSize({width:390,height:844});
+  await page.goto('/v8/?template=05-live-poster&project=mobile-ticket-price');
+  const frame=page.frameLocator('#liveFrame');
+  await expect(frame.locator('.live-pass').first()).toBeAttached();
+  const layout=await frame.locator('.live-pass').first().evaluate(card=>{
+    const price=card.querySelector('.live-pass-price'),box=card.getBoundingClientRect(),range=document.createRange();
+    range.selectNodeContents(price);
+    return {cardRight:box.right,priceRight:range.getBoundingClientRect().right};
+  });
+  expect(layout.cardRight-layout.priceRight).toBeLessThan(30);
+});
+
 test('05 info labels keep their own column instead of touching the value',async({page})=>{
   await page.goto('/v8/?template=05-live-poster&project=info-label-columns');
   const frame=page.frameLocator('#liveFrame');
