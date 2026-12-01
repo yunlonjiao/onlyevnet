@@ -113,10 +113,12 @@ test('07 hero status and kicker sit clear of the menu border',async({page})=>{
     const menu=node.closest('.tp-menu').getBoundingClientRect();
     const kicker=node.parentElement.querySelector('.hero-kicker').getBoundingClientRect();
     const box=node.getBoundingClientRect();
-    return {top:box.top-menu.top,right:box.right,kickerLeft:kicker.left};
+    const art=node.closest('.hero').querySelector('.hero-art').getBoundingClientRect();
+    return {top:box.top-menu.top,right:box.right,kickerLeft:kicker.left,artGap:art.top-Math.max(box.bottom,kicker.bottom)};
   });
   expect(spacing.top).toBeGreaterThanOrEqual(28);
   expect(spacing.right).toBeLessThanOrEqual(spacing.kickerLeft+2);
+  expect(spacing.artGap).toBeGreaterThanOrEqual(18);
 });
 
 test('07 mobile hero art leaves the same side margin as the dates table',async({page})=>{

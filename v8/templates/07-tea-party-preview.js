@@ -243,7 +243,7 @@ const menuStyle=`
 .tp-menu .hero{padding:44px 44px 30px}
 .tp-menu .hero-grid{max-width:none;width:100%;padding:0}
 .tp-menu .hero-art{width:100%;max-width:520px}
-.tp-menu .tp-title{padding-top:22px!important}
+.tp-menu .tp-title{padding-top:22px!important;padding-bottom:22px!important}
 .tp-menu .section,.tp-menu .updates-strip{margin:0;padding:40px 44px 10px;background:none;border:0;border-radius:0;border-top:3px dotted var(--tp-line)}
 .tp-menu .section>.wrap,.tp-menu .updates-strip>.wrap{width:auto;max-width:none;margin:0;padding:0}
 .tp-menu .section:not(.oe-page-view) .head .ey:before{counter-increment:course;content:"No." counter(course,decimal-leading-zero) "  ·  "}
