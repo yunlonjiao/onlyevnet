@@ -292,6 +292,24 @@ test('on a phone the 05 content entries open their lists',async({page})=>{
   }
 });
 
+test('on a phone a sponsor added to any template appears on the page',async({page})=>{
+  for(const template of ['01-ip-only','02-scrapbook','03-creator-market','05-live-poster','06-band-live','07-tea-party','08-birthday']){
+    const project='phone-sponsor-'+template;
+    await page.goto('/v8/?template='+template+'&project='+project);
+    await page.waitForTimeout(600);
+    await page.evaluate((key)=>{
+      const state=JSON.parse(localStorage.getItem(key)||'{}');
+      state.sponsors=[{name:'测试赞助',level:'金牌',url:''}];
+      localStorage.setItem(key,JSON.stringify(state));
+    },'onlyevent-studio-v8:'+template+':'+project+':iframe');
+    await page.reload();
+    const frame=page.frameLocator('#liveFrame');
+    const section=frame.locator('#sponsors');
+    await expect(section,template).toBeVisible();
+    await expect(section,template).toContainText('测试赞助');
+  }
+});
+
 test('on a phone every template exposes the community content tool',async({page})=>{
   for(const template of ['01-ip-only','02-scrapbook','03-creator-market','04-creator-catalogue','05-live-poster','06-band-live','07-tea-party','08-birthday']){
     await page.goto('/v8/?template='+template+'&project=phone-tools-'+template);

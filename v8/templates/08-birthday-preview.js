@@ -437,6 +437,7 @@ ${stepsSection}
 ${coreSection('guests',{ey:'MEMBERS',title:'协力的人'})}
 ${coreSection('guide',{ey:'NOTICE',title:'入场须知'}).replace('class="section oe-page-view" id="guide"','class="section oe-page-view bd-guide-stack" id="guide"')}
 ${ownCommunitySection('bd',{ey:'CONTACT',title:'联系与交流'})}
+${ownSponsorsSection('bd',{ey:'PARTNERS',title:'赞助支持'})}
 </div></main>
 <nav class="mobile-dock"><a href="#top" data-page-link="home">首页</a><a href="#activities" data-target-mode="page" data-page-link="activities">安排</a><a href="#guests" data-target-mode="page" data-page-link="guests">协力</a><a href="#guide" data-target-mode="page" data-page-link="guide">须知</a></nav>
 <a class="bd-top" href="#top">PAGE TOP</a>
