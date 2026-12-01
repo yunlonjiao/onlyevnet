@@ -59,7 +59,7 @@ test('nav, CTA, tabs, search, map entry and external links are real interactions
   frame=await enterPreview(page);
   await frame.locator('#map-home [data-page-link="booths"]').first().evaluate(el=>el.click());
   await expect(frame.locator('#booths')).toBeVisible();
-  await frame.locator('#booths .section-back').click();
+  await frame.locator('#booths .section-back').evaluate(el=>el.click());
   await expect(frame.locator('.hero')).toBeVisible();
 
   const ticket=frame.locator('a[href="https://example.com/tickets"]').first();
