@@ -37,8 +37,11 @@ test('tagged links count visits per channel and the stats page lists them',async
   await expect(page.locator('.share-channel code').first()).toContainText('channel-site.onlyevent.cn/?from=weibo');
   const human='Mozilla/5.0 (iPhone; CPU iPhone OS 17_0 like Mac OS X) AppleWebKit/605.1.15 Mobile Safari/604.1';
   const {default:worker}=await import('../../cloud/src/worker.js');
-  const hit=async q=>{const r=await worker.fetch(new Request('https://channel-site.onlyevent.cn/'+q,{headers:{'user-agent':human}}),cloud.env);expect(r.status).toBe(200)};
-  await hit('?from=weibo');await hit('?from=weibo');await hit('?from=bilibili');await hit('');await hit('?from=Bad Value!');
+  const hit=async channel=>{
+    const r=await worker.fetch(new Request('https://channel-site.onlyevent.cn/api/track',{method:'POST',headers:{'content-type':'application/json','user-agent':human},body:JSON.stringify({slug:'channel-site',target:'view',key:'view',channel,label:channel})}),cloud.env);
+    expect(r.status).toBe(200);
+  };
+  await hit('weibo');await hit('weibo');await hit('bilibili');await hit('');await hit('Bad Value!');
   await page.goto('/admin/');
   await page.locator('[data-admin-page="stats"]').click();
   await expect(page.locator('#statsChannelBox')).toBeVisible();

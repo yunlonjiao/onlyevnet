@@ -14,9 +14,9 @@ test('statistics page shows the counts of a published site',async({page})=>{
   await page.locator('#publishPrimary').click();
   await expect(page.locator('#publishUrl')).toHaveText('https://stats-demo.onlyevent.cn');
   const ua='Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 Chrome/120 Safari/537.36';
-  for(let i=0;i<4;i++)await worker.fetch(new Request('https://stats-demo.onlyevent.cn/',{headers:{'user-agent':ua}}),cloud.env);
-  await worker.fetch(new Request('https://stats-demo.onlyevent.cn/?from=weibo',{headers:{'user-agent':ua}}),cloud.env);
-  const click=body=>worker.fetch(new Request('https://stats-demo.onlyevent.cn/api/track',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({slug:'stats-demo',...body})}),cloud.env);
+  const click=body=>worker.fetch(new Request('https://stats-demo.onlyevent.cn/api/track',{method:'POST',headers:{'content-type':'application/json','user-agent':ua},body:JSON.stringify({slug:'stats-demo',...body})}),cloud.env);
+  for(let i=0;i<4;i++)await click({target:'view',key:'view'});
+  await click({target:'view',key:'view',channel:'weibo',label:'weibo'});
   await click({target:'booth',key:'c1',label:'浮光工房'});
   await click({target:'booth',key:'c1',label:'浮光工房'});
   await click({target:'product',key:'c1:p1',label:'星空画集'});
@@ -55,8 +55,9 @@ test.describe('statistics on a phone',()=>{
     await page.locator('#publishPrimary').click();
     await expect(page.locator('#publishUrl')).toHaveText('https://stats-phone.onlyevent.cn');
     const ua='Mozilla/5.0 (iPhone; CPU iPhone OS 17_0 like Mac OS X) AppleWebKit/605.1.15 Mobile Safari/604.1';
-    for(let i=0;i<3;i++)await worker.fetch(new Request('https://stats-phone.onlyevent.cn/',{headers:{'user-agent':ua}}),cloud.env);
-    await worker.fetch(new Request('https://stats-phone.onlyevent.cn/?from=weibo',{headers:{'user-agent':ua}}),cloud.env);
+    const click=body=>worker.fetch(new Request('https://stats-phone.onlyevent.cn/api/track',{method:'POST',headers:{'content-type':'application/json','user-agent':ua},body:JSON.stringify({slug:'stats-phone',...body})}),cloud.env);
+    for(let i=0;i<3;i++)await click({target:'view',key:'view'});
+    await click({target:'view',key:'view',channel:'weibo',label:'weibo'});
 
     await page.goto('/admin/');
     await page.locator('[data-admin-page="stats"]').click();
