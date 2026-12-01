@@ -54,6 +54,7 @@ export function createSimpleInspectors({
       const key = 'palette' + num;
       const options = PALETTES[num].map(([v, l]) => '<option value="' + v + '">' + l + '</option>').join('');
       const box = document.createElement('label');
+      box.className = 'palette-field';
       box.innerHTML = '<span>配色方案</span><select data-palette>' + options + '</select>';
       const body = inspector.querySelector('.inspector-body') || inspector;
       const note = body.querySelector(':scope > .inspector-note');

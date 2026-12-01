@@ -422,6 +422,11 @@ background:#f4f2f7;border:0;border-left:0}
   border:1px solid #e2e2e7;
   background:#fafafd;
 }
+.nav-open-row{padding:0 11px;margin:10px 0 0}
+.nav-open-row #testNavigation{display:flex;align-items:center;justify-content:flex-start;width:100%;min-height:44px;padding:0 12px;border:1px solid #dedee5;border-radius:10px;background:#fff;color:#1b1b22;font-weight:700;font-size:13px;box-shadow:none;cursor:pointer}
+.nav-open-row #testNavigation:hover{background:#fafafd;border-color:#cfcfd8}
+.palette-field{display:grid;gap:6px;margin-top:12px!important;padding:10px 11px!important;background:transparent!important;border:0!important;box-shadow:none!important}
+.palette-field>span{font-size:13px;font-weight:700;color:#2c2c33}
 .inspector textarea:focus,.inspector input:focus{
   background:#fff;
 }
