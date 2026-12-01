@@ -32,8 +32,8 @@ const breakText=s=>s.breakEven===null?'票价不够覆盖成本':s.breakEven+' �
 
 export function mountCost(root,projectId){
   let cost=emptyCost();
-  try{const saved=JSON.parse(localStorage.getItem(keyFor(projectId))||'null');if(saved&&saved.items)cost={...emptyCost(),...saved,items:{...emptyCost().items,...saved.items}}}catch{}
-  const save=()=>{try{localStorage.setItem(keyFor(projectId),JSON.stringify(cost))}catch{}};
+  try{const saved=JSON.parse(localStorage.getItem(costKey(projectId))||'null');if(saved&&saved.items)cost={...emptyCost(),...saved,items:{...emptyCost().items,...saved.items}}}catch{}
+  const save=()=>{try{localStorage.setItem(costKey(projectId),JSON.stringify(cost))}catch{}};
   const draw=()=>{
     const s=costSummary(cost);
     root.innerHTML=
