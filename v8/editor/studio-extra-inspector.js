@@ -48,8 +48,7 @@ export function extraInspectorHtml(collection,index,item,state,{esc,guideLabelTe
      :['stamp','cosplay','itasha','support'].includes(preset)
      ?'<div class="reference-panel activity-special-panel"><b>开放信息</b><label><span>地点</span><input data-activity-extra-key="activityLocation" value="'+esc(item.activityLocation||'')+'"></label><label><span>开放说明</span><input data-activity-extra-key="availabilityNote" value="'+esc(item.availabilityNote||'开展期间开放')+'"></label></div>'
      :'';
-   const needsGuests=['stage','guest','signing','live','photo'].includes(preset)||preset==='custom';
-   const guestPanel=needsGuests?'<div class="reference-panel"><b>关联嘉宾</b><div class="reference-list">'+guests.map(g=>'<label class="check-row"><input type="checkbox" data-guest-ref="'+esc(g.id)+'" '+((item.guestIds||[]).includes(g.id)?'checked':'')+'><span>'+esc(g.name)+'</span></label>').join('')+'</div></div>':'';
+   const guestPanel=guests.length?'<div class="reference-panel"><b>关联嘉宾</b><div class="reference-list">'+guests.map(g=>'<label class="check-row"><input type="checkbox" data-guest-ref="'+esc(g.id)+'" '+((item.guestIds||[]).includes(g.id)?'checked':'')+'><span>'+esc(g.name)+'</span></label>').join('')+'</div></div>':'';
    const needsSchedule=!['stamp','cosplay','itasha','support'].includes(preset);
    const schedulePanel=needsSchedule?'<div class="reference-panel"><b>关联日程</b><div class="linked-summary">'+(linked.length?linked.map(x=>'<span>'+esc((x.time?x.time+' ':'')+(x.title||'日程'))+'</span>').join(''):'<span>暂未关联日程</span>')+'</div></div>':'';
    return typePicker+specialized+guestPanel+schedulePanel;

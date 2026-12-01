@@ -89,6 +89,19 @@ test('zero activities and 30+ schedule rows render safely across two days',async
   await assertNoRealHorizontalScroll(frame);
 });
 
+test('activity entry can reverse-select guests for every activity type',async({page})=>{
+  await page.goto('/v8/?template=02-scrapbook&project=activity-guest-refs');
+  const result=await page.evaluate(async()=>{
+    const {extraInspectorHtml}=await import('/v8/editor/studio-extra-inspector.js');
+    const guest={id:'g1',name:'测试嘉宾'};
+    const item={id:'pa1',preset:'cosplay',title:'COS活动',guestIds:['g1']};
+    const state={guests:[guest],participation:[item],schedule:[],guides:[]};
+    const html=extraInspectorHtml('participation',0,item,state,{esc:value=>String(value),guideLabelText:()=>'指南',customPageKey:value=>value,guestPlatformName:()=>''});
+    return html.includes('data-guest-ref="g1"');
+  });
+  expect(result).toBe(true);
+});
+
 test('updates handle zero items and very long titles',async({page})=>{
   let frame=await loadWith(page,s=>{s.updates=[]});
   await expect(frame.locator('#updates .update-item')).toHaveCount(0);
