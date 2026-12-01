@@ -1,6 +1,6 @@
 export function createItemMutations({
   getState, collectionArray, checkpoint, cleanupDeletedReferences, commit, save, send,
-  syncContentCounts, openCollectionManager, openItemInspector, showInspectorEmpty, uid, syncModuleControls
+  syncContentCounts, openCollectionManager, openItemInspector, showInspectorEmpty, uid, syncModuleControls, toast
 }) {
   const commitProject = commit || (() => {
     save();
@@ -11,6 +11,10 @@ export function createItemMutations({
     const state = getState();
     const arr = collectionArray(collection);
     if (!Array.isArray(arr)) return;
+    if (op === 'add' && collection === 'updates' && state.templateId === '01-ip-only' && arr.length >= 3) {
+      toast?.('首页重要更新最多 3 条');
+      return;
+    }
     checkpoint();
     if (op === 'up' && index > 0) { [arr[index - 1], arr[index]] = [arr[index], arr[index - 1]]; index--; }
     if (op === 'down' && index < arr.length - 1) { [arr[index + 1], arr[index]] = [arr[index], arr[index + 1]]; index++; }
