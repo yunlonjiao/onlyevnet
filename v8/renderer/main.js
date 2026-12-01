@@ -128,7 +128,8 @@ function applyLifecycleState(){
   document.documentElement.classList.remove('event-status-upcoming','event-status-live','event-status-ended');
   document.documentElement.classList.add('event-status-'+status);
   const copy=$('.hero-copy');
-  if(copy){
+  // Templates that render their own status already show the lifecycle label; do not add a second badge.
+  if(copy&&!eventStatusLabel){
     let badge=copy.querySelector('.event-status-badge');
     if(!badge){badge=document.createElement(status==='live'?'a':'span');badge.className='event-status-badge';copy.insertBefore(badge,copy.firstChild)}
     if(status==='live'){
