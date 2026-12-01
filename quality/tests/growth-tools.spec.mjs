@@ -191,6 +191,7 @@ test('sign-up forms can be created, filled by a visitor, reviewed and exported',
   await page.locator('[data-saveform]').click();
   await expect(page.locator('.signup-card b').first()).toHaveText('COS 报名（改）');
   await page.locator('[data-open]').uncheck();
+  await expect(page.locator('#signupMessage')).toContainText('已停止接受报名');
   expect((await submit({f1:'小红',f2:'x',f3:'y'})).status).toBe(403);
 });
 
