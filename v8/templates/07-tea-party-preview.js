@@ -223,10 +223,12 @@ const referenceStyle=`
 @media(max-width:700px){
  .tp-site #tickets .ticket-grid{padding:6px 18px}
  .tp-site #tickets .tp-ticket{display:grid!important;grid-template-columns:minmax(0,1fr) 88px!important;grid-template-areas:"main art" "price price"!important;align-items:start!important;gap:12px 14px!important}
+ .tp-site #tickets .tp-ticket.has-art{grid-template-areas:"main art" "main price"!important}
  .tp-site #tickets .tp-ticket:not(.has-art){grid-template-columns:minmax(0,1fr)!important;grid-template-areas:"main" "price"!important}
  .tp-site #tickets .tp-ticket:before{display:none!important}
  .tp-site #tickets .tp-ticket-main{grid-area:main!important}
  .tp-site #tickets .tp-ticket-price{grid-area:price!important;justify-self:end!important;width:auto!important;text-align:right!important;font-size:22px!important;padding:8px 0 0!important;margin-right:10px!important;border-top:1px dotted var(--tp-line)!important}
+ .tp-site #tickets .tp-ticket.has-art .tp-ticket-price{padding-top:6px!important;margin:6px 10px 0 0!important;border-top:0!important}
  .tp-site #tickets .tp-ticket .ticket-gift-image{grid-area:art!important;width:88px!important;height:88px!important;padding:0!important;border:2px solid var(--tp-line)!important;border-radius:12px!important;overflow:hidden!important;background:var(--tp-paper)!important;align-self:start!important}
  .tp-site #tickets .tp-ticket .ticket-gift-image img{width:100%!important;height:100%!important;object-fit:cover!important;border-radius:10px!important}
  .tp-site .timeline-row{grid-template-columns:70px minmax(0,1fr)}
