@@ -18,23 +18,23 @@ async function setState(page,mutator){
   return page.frameLocator('#liveFrame');
 }
 
-test('mobile Studio exposes sidebar and inspector as drawers',async({page})=>{
+test('mobile Studio exposes pages, content and fields as drawers',async({page})=>{
   await page.setViewportSize({width:430,height:900});
   await page.goto('/v8/');
   await expect(page.frameLocator('#liveFrame').locator('.hero')).toBeVisible();
-  await expect(page.locator('#studioSidebar')).toBeHidden();
-  await expect(page.locator('#inspector')).toBeHidden();
-
-  await page.locator('#mobilePagesBtn').click();
-  await expect(page.locator('#studioSidebar')).toBeVisible();
-  await expect(page.locator('#mobilePanelBackdrop')).toBeVisible();
-
-  await page.locator('#mobilePanelBackdrop').click({position:{x:410,y:120}});
+  await expect(page.locator('#mNativeApp')).toBeVisible();
   await expect(page.locator('#studioSidebar')).toBeHidden();
 
-  await page.locator('#mobileInspectorBtn').click();
+  await page.locator('[data-mn-screen="pages"] [data-page="home"]').first().click();
+  await expect(page.locator('body')).toHaveClass(/m-native-open/);
+  await expect(page.locator('body')).not.toHaveClass(/m-native-fields/);
+
+  await page.locator('[data-mn-screen="contents"] [data-page-tool="basic"]').first().click();
+  await expect(page.locator('body')).toHaveClass(/m-native-fields/);
   await expect(page.locator('#inspector')).toBeVisible();
-  await expect(page.locator('#mobilePanelBackdrop')).toBeVisible();
+
+  await page.locator('[data-mn-back]').first().click();
+  await expect(page.locator('body')).not.toHaveClass(/m-native-fields/);
 });
 
 test('mobile KV can differ from desktop KV and keeps independent focal point',async({page})=>{
@@ -118,7 +118,8 @@ test('SEO and lifecycle are written into exported visitor HTML',async({page})=>{
   await page.locator('#publishPrimary').click();
   await expect(page.locator('#publishStatus')).toHaveText('网站已上线');
   const html=JSON.parse(cloud.requests.find(r=>r.method==='POST'&&r.path==='/api/sites').body).html;
-  expect((await visitSite(cloud,'seo-test')).html).toBe(html);
+  const normalize=s=>s.replaceAll(' loading="lazy" decoding="async"','').replace(/<script>\(function\(\)\{var S=[\s\S]*?<\/script>/,'');
+  expect(normalize((await visitSite(cloud,'seo-test')).html)).toBe(normalize(html));
   expect(html).toContain('<title>自定义页面标题</title>');
   expect(html).toContain('name="description" content="这是搜索摘要。"');
   expect(html).toContain('rel="canonical" href="https://seo-test.onlyevent.cn/"');

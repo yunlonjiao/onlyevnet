@@ -29,6 +29,8 @@ export function createFields({qs:$,qsa:qa,getMode,setModeState,setDeep,renderTic
     const safeUrl=src=>src?'url("'+src.replace(/"/g,'%22')+'")':'none';
     hero.style.setProperty('--oe-hero-image-desktop',safeUrl(desktop));
     hero.style.setProperty('--oe-hero-image-mobile',safeUrl(mobile));
+    hero.style.setProperty('--oe-hero-focal-desktop',String(state.heroFocalDesktop||'50% 50%'));
+    hero.style.setProperty('--oe-hero-focal-mobile',String(state.heroFocalMobile||state.heroFocalDesktop||'50% 50%'));
 
     kv.classList.toggle('empty',!desktop&&!mobile);
     // Let the browser decode the KV once for its CSS background.
@@ -47,6 +49,16 @@ export function createFields({qs:$,qsa:qa,getMode,setModeState,setDeep,renderTic
       }
       // The field being typed in already holds this text; rewriting it would throw the caret back to the start.
       qa('[data-oe-field="'+CSS.escape(path)+'"]').forEach(el=>{if(el!==document.activeElement)el.textContent=value??''});
+      return;
+    }
+
+    if(path==='heroFocalDesktop'||path==='heroFocalMobile'){
+      setDeep(path,value);
+      const hero=$('.hero'),s=getState?.()||{};
+      if(hero){
+        hero.style.setProperty('--oe-hero-focal-desktop',String(s.heroFocalDesktop||'50% 50%'));
+        hero.style.setProperty('--oe-hero-focal-mobile',String(s.heroFocalMobile||s.heroFocalDesktop||'50% 50%'));
+      }
       return;
     }
 
