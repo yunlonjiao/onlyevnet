@@ -2050,4 +2050,6 @@ body.m-native-open{overflow:hidden!important;overflow-y:hidden!important}
  .inspector .item-media-row:not(:has(img)) .item-media-empty{display:none!important}
  .inspector .item-media-row:not(:has(img))>div:last-child{width:100%!important}
  .inspector .item-media-row:not(:has(img)) :is([data-media-path],[data-custom-item-image],[data-cover-kv],[data-kv-image],[data-optional-image],[data-banner-image],[data-traffic-image],[data-direct-product-image],[data-seo-image],[data-street-image]){width:100%!important}
+ .inspector-body .item-media{margin-left:11px!important;margin-right:11px!important;width:auto!important}
+ .inspector-body .reference-panel{margin-left:11px!important;margin-right:11px!important;width:auto!important}
 }
