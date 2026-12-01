@@ -2789,4 +2789,14 @@ html.oe-edit body[data-oe-template="02-scrapbook"] .trip-mobile-nav{display:none
 @media(max-width:900px){
  body[data-oe-template="02-scrapbook"] #booths .booth-directory-grid{grid-template-columns:1fr!important}
  body[data-oe-template="02-scrapbook"] #booths .scrap-booth{grid-template-columns:72px minmax(0,1fr)!important;padding:18px 16px 20px 44px!important;gap:14px!important}
+}
+@media(min-width:761px){
+ .trip-site .trip-index .quick-grid{display:grid!important;grid-template-columns:repeat(auto-fit,minmax(180px,1fr))!important;overflow:visible!important}
+ .trip-site .trip-community .community,.trip-site #guests .guest-grid{scrollbar-width:thin!important;scrollbar-color:#a99b8c #ece4d8!important;-ms-overflow-style:auto!important}
+ .trip-site .trip-community .community::-webkit-scrollbar,.trip-site #guests .guest-grid::-webkit-scrollbar{display:block!important;height:10px!important;width:10px!important}
+ .trip-site .trip-community .community::-webkit-scrollbar-track,.trip-site #guests .guest-grid::-webkit-scrollbar-track{background:#ece4d8!important;border-radius:999px}
+ .trip-site .trip-community .community::-webkit-scrollbar-thumb,.trip-site #guests .guest-grid::-webkit-scrollbar-thumb{background:#a99b8c!important;border-radius:999px}
+ .trip-site .trip-community .community{gap:16px!important;padding-bottom:34px!important;scroll-padding-inline:16px}
+ .trip-site .trip-community .scrap-social{margin-right:0!important}
+ .trip-site .trip-community .scrap-social-caption{position:relative;z-index:2}
 }`;

@@ -132,6 +132,36 @@ test('08 guide headline stays on one line on phone and desktop',async({page})=>{
   }
 });
 
+test('02 desktop community is scrollable and the quick index shows every card',async({page})=>{
+  await page.goto('/v8/?template=02-scrapbook&project=desktop-02-community');
+  const frame=page.frameLocator('#liveFrame');
+  const rail=frame.locator('.trip-community .community').first();
+  const quick=frame.locator('.trip-index .quick-grid').first();
+  await expect(rail).toBeAttached();
+  await expect(quick).toBeAttached();
+  await rail.scrollIntoViewIfNeeded();
+  await page.waitForTimeout(300);
+  const community=await rail.evaluate(node=>{
+    const style=getComputedStyle(node);
+    node.scrollLeft=node.scrollWidth;
+    const last=node.lastElementChild;
+    const action=last.querySelector('.social-action');
+    const box=action.getBoundingClientRect();
+    const hit=document.elementFromPoint(box.x+box.width/2,box.y+box.height/2);
+    return {client:node.clientWidth,scroll:node.scrollWidth,scrollbar:style.scrollbarWidth,actionHit:!!hit?.closest('.social-action'),lastRight:last.getBoundingClientRect().right,railRight:node.getBoundingClientRect().right};
+  });
+  expect(community.scroll).toBeGreaterThan(community.client);
+  expect(community.scrollbar).not.toBe('none');
+  expect(community.actionHit).toBe(true);
+  expect(community.lastRight).toBeLessThanOrEqual(community.railRight+2);
+  const quickLayout=await quick.evaluate(node=>{
+    const last=node.lastElementChild.getBoundingClientRect();
+    return {display:getComputedStyle(node).display,lastRight:last.right,railRight:node.getBoundingClientRect().right};
+  });
+  expect(quickLayout.display).toBe('grid');
+  expect(quickLayout.lastRight).toBeLessThanOrEqual(quickLayout.railRight+2);
+});
+
 test('07 keeps the desktop brand centered on legacy saved pages',async({page})=>{
   await page.goto('/v8/?template=07-tea-party&project=legacy-07-nav');
   await expect(page.locator('#liveFrame')).toBeAttached();
