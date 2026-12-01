@@ -80,6 +80,14 @@ export function createCollections({qs:$,qsa:qa,escapeHtml:esc,getState,getMode,s
     // Opening a modal can focus its close button and scroll the document to the top.
     requestAnimationFrame(()=>window.scrollTo(0,scrollY));
   }
+  function openBoothDetail(card){
+    const state=getState(),booth=(state.booths||[]).find(b=>String(b.id)===String(card.dataset.boothId));if(!booth)return;
+    let dlg=$('#oeBoothDetail');
+    if(!dlg){dlg=document.createElement('dialog');dlg.id='oeBoothDetail';dlg.className='oe-booth-detail';dlg.innerHTML='<button type="button" class="oe-booth-detail-close" aria-label="关闭">×</button><div class="oe-booth-detail-body"></div>';document.body.appendChild(dlg);dlg.querySelector('.oe-booth-detail-close').onclick=()=>dlg.close();dlg.addEventListener('click',e=>{if(e.target===dlg)dlg.close()});}
+    const products=(booth.products||[]).filter(p=>p&&(p.name||p.image));
+    const head='<div class="oe-booth-detail-kicker">BOOTH DETAIL</div><div class="oe-booth-detail-head">'+(booth.logo?'<img src="'+esc(booth.logo)+'" alt="'+esc(booth.name||'')+'">':'<span class="oe-booth-detail-logo">'+esc(booth.no||'摊')+'</span>')+'<div><h2>'+esc(booth.name||'未命名摊位')+'</h2><p>'+esc([booth.no,booth.type].filter(Boolean).join(' · '))+'</p></div></div>'+(booth.intro?'<p class="oe-booth-detail-intro">'+esc(booth.intro)+'</p>':'')+'<ol class="oe-booth-detail-products">'+(products.length?products.map(p=>'<li>'+(p.image?'<img src="'+esc(p.image)+'" alt="'+esc(p.name||'')+'">':'<span class="oe-booth-detail-noimg">NEW</span>')+'<div><b>'+esc(p.name||'未命名制品')+'</b><small>'+esc([p.price,p.tag].filter(Boolean).join(' · '))+'</small></div></li>').join(''):'<li><div><b>暂未上传制品</b><small>可以联系摊主了解详情</small></div></li>')+'</ol>';
+    dlg.querySelector('.oe-booth-detail-body').innerHTML=head;dlg.showModal();
+  }
   function renderTickets(){
     const box=mount('tickets','#tickets .ticket-grid');if(!box)return;const state=getState();
     box.innerHTML=(state.tickets||[]).map((x,i)=>{
@@ -355,8 +363,8 @@ export function createCollections({qs:$,qsa:qa,escapeHtml:esc,getState,getMode,s
         send?.({type:'OE_SELECT_ITEM',collection:'booths',index:Number(card.dataset.oeIndex)});
         return;
       }
-      // A card body click must not fall through to the global saved/street filters.
-      if(!e.target.closest?.('button,a,[data-oe-field],[data-product-lightbox]'))e.stopPropagation();
+      // A card body click opens the booth detail; buttons inside keep their own behavior.
+      if(!e.target.closest?.('button,a,[data-oe-field],[data-product-lightbox]')){e.preventDefault();e.stopPropagation();openBoothDetail(card)}
     }));
     box.querySelectorAll('[data-product-edit-booth]').forEach(card=>card.addEventListener('click',e=>{
       if(getMode()!=='edit'||e.target.closest?.('[data-oe-field],[data-wishlist-product]'))return;
