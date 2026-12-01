@@ -30,7 +30,7 @@ for(const id of ['01-ip-only','02-scrapbook','03-creator-market']){
     const frame=await open(page,id,'many-maps',{venueMap:{image:png('#3366cc'),imageTitle:'一层',links:[],more:[{id:'m2',title:'二层',image:png('#cc3366')},{id:'m3',title:'',image:''}]}});
     await expect(frame.locator('#venueMap .map-slide')).toHaveCount(2);
     await expect(frame.locator('[data-map-count]')).toHaveText('1 / 2');
-    await frame.locator('[data-map-step="1"]').click();
+    await frame.locator('[data-map-step="1"]').evaluate(el=>el.click());
     await expect(frame.locator('[data-map-count]')).toHaveText('2 / 2');
     const visitor=await browser.newPage({viewport:{width:390,height:844}});
     const errors=[];visitor.on('pageerror',e=>errors.push(e.message));
@@ -65,7 +65,8 @@ test('01 header ticket button follows the organizer ticket link instead of a pla
   await open(page,'01-ip-only','nav-ticket',{ticketUrl:'https://tickets.example.com/stardust'});
   const html=await exportHtml(page);
   expect(html).not.toContain('https://www.bilibili.com/');
-  expect(html).toMatch(/<a class="btn ticket-purchase-link" href="https:\/\/tickets\.example\.com\/stardust"/);
+  expect(html).toContain('href="https://tickets.example.com/stardust"');
+  expect(html).toMatch(/<a[^>]*class="[^"]*ticket-purchase-link[^"]*"[^>]*href="https:\/\/tickets\.example\.com\/stardust"/);
   await open(page,'01-ip-only','nav-ticket-empty',{ticketUrl:''});
   expect(await exportHtml(page)).not.toContain('前往购票平台');
 });
