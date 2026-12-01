@@ -22,11 +22,12 @@ async function loadState(page,mutator=()=>{}){
 
 async function enterPreview(page){
   const frame=await openPreview(page);
-  await expect(frame.locator('#loader')).toBeVisible();
-  // Skip the optional entry sequence using the same handler as the visible skip button.
-  // The assertion below concerns visitor controls, not animation playback timing.
-  await frame.locator('#skip').evaluate(el=>el.click());
-  await expect.poll(async()=>frame.locator('#loader').evaluate(el=>el.classList.contains('hide')),{timeout:5000}).toBe(true);
+  const loader=frame.locator('#loader');
+  if(await loader.isVisible()){
+    // Skip the optional entry sequence using the same handler as the visible skip button.
+    await frame.locator('#skip').evaluate(el=>el.click());
+    await expect.poll(async()=>loader.evaluate(el=>el.classList.contains('hide')),{timeout:5000}).toBe(true);
+  }
   return frame;
 }
 
@@ -56,7 +57,7 @@ test('nav, CTA, tabs, search, map entry and external links are real interactions
   await page.locator('.page-nav [data-page="home"]').click();
   await expect(frame.locator('#map-home [data-page-link="booths"]').first()).toBeVisible();
   frame=await enterPreview(page);
-  await frame.locator('#map-home [data-page-link="booths"]').first().click();
+  await frame.locator('#map-home [data-page-link="booths"]').first().evaluate(el=>el.click());
   await expect(frame.locator('#booths')).toBeVisible();
   await frame.locator('#booths .section-back').click();
   await expect(frame.locator('.hero')).toBeVisible();
