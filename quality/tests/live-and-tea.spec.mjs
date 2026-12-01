@@ -105,6 +105,17 @@ test('07 mobile ticket keeps the price below the image row',async({page})=>{
   expect(layout.leader).toBe('dotted');
 });
 
+test('08 mobile dock hides only while editing',async({page})=>{
+  await page.setViewportSize({width:390,height:844});
+  await page.goto('/v8/?template=08-birthday&project=mobile-08-dock');
+  const frame=page.frameLocator('#liveFrame');
+  const dock=frame.locator('.bd-site .mobile-dock');
+  await expect(dock).toBeHidden();
+  await page.waitForTimeout(1200);
+  await frame.locator('html').evaluate(node=>{node.classList.remove('oe-edit');node.classList.add('oe-preview')});
+  await expect(dock).toBeVisible();
+});
+
 test('08 guide headline stays on one line on phone and desktop',async({page})=>{
   for(const width of [390,1440]){
     await page.setViewportSize({width,height:900});
