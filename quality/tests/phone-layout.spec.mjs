@@ -477,6 +477,7 @@ test('on a phone entry KV shows remove instead of crop when set',async({page})=>
     const key=Object.keys(localStorage).find(k=>k.includes('onlyevent-studio-v8')&&k.endsWith(':iframe'));
     const state=JSON.parse(localStorage.getItem(key));
     state.entryAnimation.kvDesktop=src;
+    state.entryAnimation.kvMobile=src;
     localStorage.setItem(key,JSON.stringify(state));
   },image);
   await page.reload();

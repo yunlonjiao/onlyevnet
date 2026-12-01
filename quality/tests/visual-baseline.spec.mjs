@@ -1,10 +1,11 @@
 import {test,expect} from '@playwright/test';
 
 const TEMPLATES=['01-ip-only','02-scrapbook','03-creator-market','04-creator-catalogue','05-live-poster','06-band-live','07-tea-party','08-birthday'];
+const SECTIONS=[['tickets','#tickets'],['community','#community'],['sponsors','#sponsors']];
 
 for(const width of [390,1440]){
   test('template visual baseline at '+width,async({page})=>{
-    test.setTimeout(180000);
+    test.setTimeout(240000);
     await page.setViewportSize({width,height:width===390?844:900});
     await page.emulateMedia({reducedMotion:'reduce'});
     for(const template of TEMPLATES){
@@ -19,6 +20,19 @@ for(const width of [390,1440]){
         caret:'hide',
         maxDiffPixelRatio:0.01
       });
+      for(const [key,selector] of SECTIONS){
+        const section=preview.locator(selector);
+        if(!await section.count()||!await section.isVisible())continue;
+        const box=await section.boundingBox();
+        if(!box||box.height<40)continue;
+        await section.evaluate(el=>window.scrollTo({top:Math.max(0,el.getBoundingClientRect().top+window.scrollY),behavior:'auto'}));
+        await page.waitForTimeout(200);
+        await expect(page).toHaveScreenshot(`template-${template}-${width}-${key}.png`,{
+          animations:'disabled',
+          caret:'hide',
+          maxDiffPixelRatio:0.01
+        });
+      }
     }
   });
 }

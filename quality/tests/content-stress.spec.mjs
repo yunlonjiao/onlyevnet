@@ -27,6 +27,16 @@ async function assertNoRealHorizontalScroll(frame){
   expect(result).toBe(0);
 }
 
+async function openPreview(page){
+  const [preview]=await Promise.all([
+    page.waitForEvent('popup'),
+    page.locator('#previewBtn').click()
+  ]);
+  await preview.waitForLoadState('domcontentloaded');
+  await expect(preview.locator('#pvLoading')).toBeHidden({timeout:15000});
+  return preview;
+}
+
 test('long event name and long subtitle stay readable without horizontal scrolling',async({page})=>{
   const frame=await loadWith(page,s=>{
     s.eventName='这是一个用于测试超长活动名称在桌面端与移动端都不会破坏页面布局的超长ONLY活动名称2027';
@@ -213,17 +223,21 @@ test('updates handle zero items and very long titles',async({page})=>{
 
 test('zero sponsors hide in visitor preview while populated sponsors render',async({page})=>{
   let frame=await loadWith(page,s=>{s.sponsors=[];s.modules.sponsors=true});
-  await page.locator('#previewBtn').click();
+  let preview=await openPreview(page);
+  frame=preview.frameLocator('#previewFrame');
   await expect(frame.locator('#sponsors')).toHaveClass(/oe-page-hidden/);
+  await preview.close();
 
   frame=await loadWith(page,s=>{s.modules.sponsors=true;s.sponsors=[{id:'sp1',name:'测试赞助商',level:'合作伙伴',url:'https://example.com',logo:''}]});
-  await page.locator('#previewBtn').click();
+  preview=await openPreview(page);
+  frame=preview.frameLocator('#previewFrame');
   await expect(frame.locator('#sponsors')).not.toHaveClass(/oe-page-hidden/);
   await expect(frame.locator('#sponsors .sponsor-card')).toHaveCount(1);
+  await preview.close();
 });
 
 test('zero-content standalone modules disappear from visitor navigation but remain editable',async({page})=>{
-  const frame=await loadWith(page,s=>{
+  await loadWith(page,s=>{
     s.booths=[];s.guests=[];s.participation=[];s.schedule=[];
     s.modules.booths=true;s.modules.guests=true;s.modules.activities=true;
   });
@@ -231,12 +245,14 @@ test('zero-content standalone modules disappear from visitor navigation but rema
   await expect(page.locator('.page-nav [data-page="guests"]')).toBeVisible();
   await expect(page.locator('.page-nav [data-page="activities"]')).toBeVisible();
 
-  await page.locator('#previewBtn').click();
+  const preview=await openPreview(page);
+  const frame=preview.frameLocator('#previewFrame');
   await expect(frame.locator('.quick-grid [data-page-link="booths"]')).toHaveCount(0);
   await expect(frame.locator('.quick-grid [data-page-link="activities"]')).toHaveCount(0);
   await expect(frame.locator('.nav [data-page-link="booths"]')).toBeHidden();
   await expect(frame.locator('.nav [data-page-link="guests"]')).toBeHidden();
   await expect(frame.locator('.nav [data-page-link="activities"]')).toBeHidden();
+  await preview.close();
 });
 
 test('missing hero, guest, product and guide images keep usable fallback surfaces',async({page})=>{
@@ -285,8 +301,9 @@ test('one-day schedule hides day selector; two-day schedule exposes it',async({p
 });
 
 test('interactive-looking controls are keyboard reachable in visitor preview',async({page})=>{
-  const frame=await loadWith(page,s=>{s.ticketUrl='https://example.com';s.navigationUrl='https://example.com'});
-  await page.locator('#previewBtn').click();
+  await loadWith(page,s=>{s.ticketUrl='https://example.com';s.navigationUrl='https://example.com'});
+  const preview=await openPreview(page);
+  const frame=preview.frameLocator('#previewFrame');
   await expect(frame.locator('#loader')).toBeVisible();
   await frame.locator('.gate').click();
   await expect.poll(async()=>await frame.locator('#loader').evaluate(el=>el.classList.contains('hide')),{timeout:5000}).toBe(true);
@@ -294,4 +311,5 @@ test('interactive-looking controls are keyboard reachable in visitor preview',as
   expect(await controls.count()).toBeGreaterThan(5);
   const unlabeled=await frame.locator('button').evaluateAll(btns=>btns.filter(b=>!((b.textContent||'').trim()||b.getAttribute('aria-label')||b.getAttribute('title'))).length);
   expect(unlabeled).toBe(0);
+  await preview.close();
 });
