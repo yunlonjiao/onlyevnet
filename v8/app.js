@@ -370,10 +370,11 @@ function mountFrame(){
  }else if(frame.parentElement!==canvas)canvas.replaceChildren(frame);
  document.querySelectorAll('iframe#liveFrame').forEach((node)=>{if(node!==frame)node.remove()});
  iframe=frame;
- if(!window.__oeLiveFrameGuard){
-  window.__oeLiveFrameGuard=true;
+ const guardWindow=/** @type {any} */ (window);
+ if(!guardWindow.__oeLiveFrameGuard){
+  guardWindow.__oeLiveFrameGuard=true;
   new MutationObserver((records)=>{
-   if(!records.some(record=>[...record.addedNodes].some(node=>node.nodeType===1&&(node.id==='liveFrame'||node.querySelector?.('iframe#liveFrame')))))return;
+   if(!records.some(record=>[...record.addedNodes].some(node=>node instanceof HTMLElement&&(node.id==='liveFrame'||node.querySelector('iframe#liveFrame')))))return;
    const frames=[...document.querySelectorAll('iframe#liveFrame')];
    frames.slice(1).forEach(node=>node.remove());
   }).observe(document.body,{childList:true,subtree:true});

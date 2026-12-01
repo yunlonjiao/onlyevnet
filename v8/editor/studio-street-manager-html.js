@@ -5,7 +5,7 @@ export function streetSummaries(state){
   const map=new Map(groups.map((g)=>[String(g.name||''),g]));
   (state.streets||[]).forEach((s)=>{
     const name=String(s?.name||'').trim();
-    if(name&&!map.has(name))map.set(name,{name,count:0,from:'',to:''});
+    if(name&&!map.has(name))map.set(name,{name,booths:[],count:0,from:'',to:''});
   });
   return [...map.values()];
 }

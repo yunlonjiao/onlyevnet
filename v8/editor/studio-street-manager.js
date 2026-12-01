@@ -31,7 +31,7 @@ export function createStreetManager({$, getState, setInspector, inspector, esc, 
       '<div class="sidebar-content-rows">' + (rows || '<div class="sidebar-content-empty">还没有街道，点击下方按钮添加。</div>') + '</div>' +
       '<button type="button" class="sidebar-content-add" data-street-add>＋ 添加街道</button>';
     panel.scrollTop = 0;
-    panel.querySelectorAll('[data-street-open]').forEach((btn) => btn.addEventListener('click', () => open(btn.dataset.streetOpen)));
+    panel.querySelectorAll('[data-street-open]').forEach((btn) => btn instanceof HTMLElement && btn.addEventListener('click', () => open(btn.dataset.streetOpen)));
     panel.querySelector('[data-street-add]')?.addEventListener('click', addStreet);
   }
   function open(name = '') {
