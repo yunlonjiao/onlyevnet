@@ -419,6 +419,7 @@ ${ticketsSection}
 ${ownMapSection('ls',{ey:'ACCESS',title:'场地图'})}
 ${guestsSection}
 ${programmeSection}
+${timetableSection}
 ${coreSection('guide',{ey:'RULES',title:'观演秩序'}).replace('class="section oe-page-view" id="guide"','class="section" id="home-guide"').replace('<div class="guide-grid guide-detail-grid"></div>','<div class="guide-grid guide-detail-grid" data-oe-mount="guide-detail"></div>')}
 ${ownCommunitySection('ls',{ey:'COMMUNITY',title:'社群'})}
 ${ownSponsorsSection('ls',{ey:'SUPPORT',title:'合作支持'})}
