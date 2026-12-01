@@ -115,6 +115,20 @@ function openCustomPageItemInspector(pageId,index){return customPagesUi.openCust
 function mutateCustomPageItem(pageId,index,op){return customPagesUi.mutateCustomPageItem(pageId,index,op)}
 function customPageFieldLabels(page){return customPagePreset(page)}
 const canvas=$('#canvas'),inspector=$('#inspector'),saveState=$('#saveState'),toastEl=$('#toast');
+function fitCanvasFrame(){
+ const frame=$('#liveFrame');
+ if(!frame)return;
+ if(canvas.classList.contains('mobile')){frame.style.width='';frame.style.height='';frame.style.transform='';frame.style.marginLeft='';return}
+ const width=canvas.clientWidth,height=canvas.clientHeight,design=1180,scale=Math.min(1,width/design);
+ frame.style.width=design+'px';
+ frame.style.height=Math.max(1,height/scale)+'px';
+ frame.style.transformOrigin='top left';
+ frame.style.transform='scale('+scale+')';
+ frame.style.marginLeft=width>design?((width-design)/2)+'px':'0';
+}
+window.addEventListener('resize',fitCanvasFrame,{passive:true});
+new MutationObserver(fitCanvasFrame).observe(canvas,{attributes:true,attributeFilter:['class']});
+if(window.ResizeObserver)new ResizeObserver(fitCanvasFrame).observe(canvas);
 const query=new URLSearchParams(location.search);
 const requestedTemplateId=query.get('template')||DEFAULT_TEMPLATE_ID;
 const activeTemplate=getTemplate(requestedTemplateId);
@@ -385,6 +399,8 @@ function mountFrame(){
  }else if(frame.parentElement!==canvas)canvas.replaceChildren(frame);
  document.querySelectorAll('iframe#liveFrame').forEach((node)=>{if(node!==frame)node.remove()});
  iframe=frame;
+ frame.addEventListener('load',fitCanvasFrame);
+ requestAnimationFrame(fitCanvasFrame);
  const guardWindow=/** @type {any} */ (window);
  if(!guardWindow.__oeLiveFrameGuard){
   guardWindow.__oeLiveFrameGuard=true;
