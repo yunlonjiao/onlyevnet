@@ -1,5 +1,5 @@
 import { ApiError, errorPayload } from './core/errors.js';
-import { CORS_ALLOW_HEADERS, CORS_ALLOW_METHODS, CONTENT_SECURITY_POLICY, baseDomain, allowedOrigin, corsOrigin, withCors, json, redirect } from './core/http.js';
+import { CORS_ALLOW_HEADERS, CORS_ALLOW_METHODS, CONTENT_SECURITY_POLICY, baseDomain, allowedOrigin, isTenantOrigin, corsOrigin, withCors, json, redirect } from './core/http.js';
 import { now } from './core/ids.js';
 import { APP_VERSION } from './core/version.js';
 import { serveMedia } from './media/upload.js';
@@ -23,7 +23,8 @@ export default {
         if(!['GET','HEAD','OPTIONS'].includes(req.method)){
           let source=req.headers.get('origin')||'';
           if(!source&&req.headers.get('referer')){try{source=new URL(req.headers.get('referer')).origin}catch{}}
-          if(source && !allowedOrigin(source,env)) throw new ApiError(403, 'FORBIDDEN', '跨站请求被拒绝');
+          const publicForm=/^\/api\/(?:ask|signup|collect)(?:\/|$)/.test(path);
+          if(source && !allowedOrigin(source,env) && !(publicForm && isTenantOrigin(source,env))) throw new ApiError(403, 'FORBIDDEN', '跨站请求被拒绝');
         }
         return withCors(req,env,await handleApi(req,env,path));
       }

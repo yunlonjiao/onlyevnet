@@ -75,7 +75,10 @@ export function createCollections({qs:$,qsa:qa,escapeHtml:esc,getState,getMode,s
     const all=(Array.isArray(list)?list:[]).filter(Boolean);
     lightboxList=all.length?all:[src];
     const found=lightboxList.indexOf(src);lightboxAt=found>=0?found:0;
+    const scrollY=window.scrollY;
     paintLightbox();dlg.showModal();
+    // Opening a modal can focus its close button and scroll the document to the top.
+    requestAnimationFrame(()=>window.scrollTo(0,scrollY));
   }
   function renderTickets(){
     const box=mount('tickets','#tickets .ticket-grid');if(!box)return;const state=getState();

@@ -28,6 +28,16 @@ export function allowedOrigin(origin, env) {
   return '';
 }
 
+// Published sites are served from <slug>.<base>; anonymous forms post back to that origin.
+export function isTenantOrigin(origin, env) {
+  if (!origin) return false;
+  let u;
+  try { u = new URL(origin); } catch { return false; }
+  if (u.protocol !== 'https:') return false;
+  const base = baseDomain(env);
+  return u.hostname.endsWith('.' + base) && u.hostname !== 'www.' + base;
+}
+
 export function corsOrigin(req, env) {
   return allowedOrigin(req.headers.get('origin') || '', env);
 }
