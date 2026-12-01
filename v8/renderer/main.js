@@ -33,7 +33,7 @@ import {mapCarouselStyle} from '/v8/renderer/map-carousel.js';
 // @ts-ignore -- browser cache-busted absolute ESM URL
 import {catalogueBookStyle} from '/v8/renderer/catalogue-book.js';
 
-const OE_MOBILE_CSS="@media(max-width:720px){#booths .booth-directory-grid,#booths .booth-grid,#booths .lineup-grid,#booths .product-directory-grid,.booth-directory-grid,.product-directory-grid,.lineup-grid,.guest-grid,.sponsor-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}}@media(max-width:820px){.tp-site .nav{height:auto!important;padding:14px 0 0!important;background:#fffdf8!important;border-bottom:3px solid var(--tp-brown)!important}.tp-site .nav .wrap{display:flex!important;flex-wrap:wrap!important;align-items:center!important;justify-content:space-between!important;gap:8px 18px!important;height:auto!important}.tp-site .nav .brand{flex:0 0 auto!important;max-width:72%!important;overflow:hidden!important;text-overflow:ellipsis!important;white-space:nowrap!important}.tp-site .nav .links{position:static!important;left:auto!important;transform:none!important;order:3!important;flex:1 1 100%!important;width:100%!important;display:flex!important;justify-content:center!important;gap:0!important;margin:0!important;white-space:normal!important;overflow:auto!important;border-top:1px solid var(--tp-line)!important;border-radius:0!important;padding:0!important}.tp-site .nav .links a{padding:12px 16px!important;font-size:12px!important}}";
+const OE_MOBILE_CSS="@media(max-width:720px){#booths .booth-directory-grid,#booths .booth-grid,#booths .lineup-grid,#booths .product-directory-grid,.booth-directory-grid,.product-directory-grid,.lineup-grid,.guest-grid,.sponsor-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}}@media(max-width:820px){.tp-site .nav{height:auto!important;padding:14px 0 0!important;background:#fffdf8!important;border-bottom:3px solid var(--tp-brown)!important}.tp-site .nav .wrap{display:flex!important;flex-wrap:wrap!important;align-items:center!important;justify-content:center!important;gap:8px 18px!important;height:auto!important}.tp-site .nav .brand{margin:0 auto!important;flex:0 0 auto!important;max-width:72%!important;overflow:hidden!important;text-overflow:ellipsis!important;white-space:nowrap!important}.tp-site .nav .links{position:static!important;left:auto!important;transform:none!important;order:3!important;flex:1 1 100%!important;width:100%!important;display:flex!important;justify-content:center!important;gap:0!important;margin:0!important;white-space:normal!important;overflow:auto!important;border-top:1px solid var(--tp-line)!important;border-radius:0!important;padding:0!important}.tp-site .nav .links a{padding:12px 16px!important;font-size:12px!important}}";
 
 
 const ORIGIN=location.origin;
@@ -325,21 +325,7 @@ window.addEventListener('popstate',()=>{
   requestAnimationFrame(setupHomeMotion);
 });
 send({type:'OE_READY'});
-try{
- const __fixT7MobileNav=()=>{
-  if(currentTemplateId!=='07-tea-party'||innerWidth>820)return;
-  const nav=document.querySelector('.tp-site .nav'),wrap=document.querySelector('.tp-site .nav .wrap'),links=document.querySelector('.tp-site .nav .links'),brand=document.querySelector('.tp-site .nav .brand');
-  if(!nav||!wrap||!links)return;
-  const set=(el,props)=>{for(const [k,v] of Object.entries(props))el.style.setProperty(k,v,'important')};
-  set(nav,{height:'auto',padding:'14px 0 0',background:'#fffdf8','border-bottom':'3px solid var(--tp-brown)','backdrop-filter':'none','-webkit-backdrop-filter':'none'});
-  set(wrap,{display:'flex','flex-wrap':'wrap','align-items':'center','justify-content':'space-between',gap:'8px 18px',height:'auto',position:'relative'});
-  if(brand)set(brand,{flex:'0 0 auto','max-width':'72%',overflow:'hidden','text-overflow':'ellipsis','white-space':'nowrap'});
-  set(links,{position:'static',left:'auto',transform:'none',order:'3',flex:'1 1 100%',width:'100%',display:'flex','justify-content':'center',gap:'10px',margin:'0','white-space':'normal',overflow:'auto','border-top':'1px solid var(--tp-line)','border-radius':'0',padding:'0'});
-  links.querySelectorAll('a').forEach(a=>set(a,{padding:'12px 14px','font-size':'13px','letter-spacing':'0','white-space':'nowrap'}));
-  const dock=document.querySelector('.tp-site .mobile-dock');if(dock)set(dock,{'backdrop-filter':'none','-webkit-backdrop-filter':'none'});
- };
- __fixT7MobileNav();window.addEventListener('resize',__fixT7MobileNav);setTimeout(__fixT7MobileNav,300);setTimeout(__fixT7MobileNav,1200);
-}catch(e){}
+
 
 
 /* PAGE TOP and #top links must scroll the preview iframe, not the outer editor */

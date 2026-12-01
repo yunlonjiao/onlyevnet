@@ -61,6 +61,62 @@ test('06 mobile community image keeps a right inset',async({page})=>{
   expect(inset).toBeGreaterThanOrEqual(12);
 });
 
+test('07 header centers the brand and leaves room below the nav',async({page})=>{
+  await page.goto('/v8/?template=07-tea-party&project=header-07-center');
+  const frame=page.frameLocator('#liveFrame');
+  await expect(frame.locator('.tp-site .nav .brand')).toBeAttached();
+  const layout=await frame.locator('.tp-site .nav .wrap').evaluate(wrap=>{
+    const box=wrap.getBoundingClientRect(),brand=wrap.querySelector('.brand').getBoundingClientRect();
+    const nav=wrap.closest('.nav').getBoundingClientRect();
+    const main=wrap.closest('.nav').nextElementSibling;
+    const hero=main?.querySelector('.hero')?.getBoundingClientRect();
+    return {brandCenter:brand.x+brand.width/2,wrapCenter:box.x+box.width/2,gap:hero?hero.top-nav.bottom:0,links:!!wrap.querySelector('.links a')};
+  });
+  expect(Math.abs(layout.brandCenter-layout.wrapCenter)).toBeLessThan(2);
+  expect(layout.gap).toBeGreaterThanOrEqual(45);
+  expect(layout.links).toBe(true);
+});
+
+test('07 mobile ticket keeps the price below the image row',async({page})=>{
+  await page.setViewportSize({width:390,height:844});
+  const project='mobile-07-ticket';
+  await page.goto('/v8/?template=07-tea-party&project='+project);
+  await page.waitForTimeout(900);
+  await page.evaluate((key)=>{
+    const state=JSON.parse(localStorage.getItem(key)||'{}');
+    state.tickets=state.tickets||[];
+    state.tickets[0].image='data:image/svg+xml,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="600" height="600"><rect width="600" height="600" fill="#d9a066"/></svg>');
+    localStorage.setItem(key,JSON.stringify(state));
+  },'onlyevent-studio-v8:07-tea-party:'+project+':iframe');
+  await page.reload();
+  const frame=page.frameLocator('#liveFrame');
+  const card=frame.locator('#tickets .tp-ticket.has-art').first();
+  await expect(card).toBeAttached();
+  const layout=await card.evaluate(el=>{
+    const box=el.getBoundingClientRect();
+    const image=el.querySelector('.ticket-gift-image').getBoundingClientRect();
+    const price=el.querySelector('.tp-ticket-price').getBoundingClientRect();
+    return {imageBottom:image.bottom,priceTop:price.top,priceRight:price.right,cardRight:box.right};
+  });
+  expect(layout.priceTop).toBeGreaterThanOrEqual(layout.imageBottom-1);
+  expect(layout.cardRight-layout.priceRight).toBeGreaterThanOrEqual(8);
+});
+
+test('07 mobile header centers the brand with breathing room',async({page})=>{
+  await page.setViewportSize({width:390,height:844});
+  await page.goto('/v8/?template=07-tea-party&project=mobile-07-header');
+  const frame=page.frameLocator('#liveFrame');
+  await expect(frame.locator('.tp-site .nav .brand')).toBeAttached();
+  const layout=await frame.locator('.tp-site .nav .wrap').evaluate(wrap=>{
+    const box=wrap.getBoundingClientRect(),brand=wrap.querySelector('.brand').getBoundingClientRect();
+    const nav=wrap.closest('.nav').getBoundingClientRect();
+    const menu=wrap.ownerDocument.querySelector('.tp-menu')?.getBoundingClientRect();
+    return {brandCenter:brand.x+brand.width/2,wrapCenter:box.x+box.width/2,gap:menu?menu.top-nav.bottom:0};
+  });
+  expect(Math.abs(layout.brandCenter-layout.wrapCenter)).toBeLessThan(2);
+  expect(layout.gap).toBeGreaterThanOrEqual(25);
+});
+
 test('06 mobile ticket keeps its title horizontal beside the price',async({page})=>{
   await page.setViewportSize({width:390,height:844});
   await page.goto('/v8/?template=06-band-live&project=mobile-06-ticket');
