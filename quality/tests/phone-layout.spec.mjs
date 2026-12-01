@@ -279,6 +279,25 @@ test('on a phone the 05 content entries open their lists',async({page})=>{
   }
 });
 
+test('on a phone content actions do not navigate extra live frames',async({page})=>{
+  const navigations=[];
+  page.on('framenavigated',frame=>{if(frame!==page.mainFrame())navigations.push(frame.url())});
+  await page.goto('/v8/?template=05-live-poster&project=phone-frame-nav');
+  await page.waitForTimeout(900);
+  for(let i=0;i<3;i++){
+    await page.locator('#mNativeApp [data-page="home"]').click();
+    await page.locator('#mNativeApp [data-page-content-manager="participation"]').click();
+    await page.waitForTimeout(250);
+    await page.locator('#mNativeApp [data-mn-back]').click();
+    await page.waitForTimeout(250);
+    await page.locator('#mNativeApp [data-mn-back]').click();
+    await page.waitForTimeout(250);
+  }
+  const frames=await page.evaluate(()=>document.querySelectorAll('iframe#liveFrame').length);
+  expect(frames).toBe(1);
+  expect(navigations.length).toBeLessThanOrEqual(2);
+});
+
 test('on a phone section highlights do not leave green outlines behind',async({page})=>{
   await page.goto('/v8/?template=05-live-poster&project=phone-highlight-cleanup');
   await page.locator('#mNativeApp [data-page="home"]').click();
