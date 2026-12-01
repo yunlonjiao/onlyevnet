@@ -102,6 +102,22 @@ test('07 mobile ticket keeps the price below the image row',async({page})=>{
   expect(layout.cardRight-layout.priceRight).toBeGreaterThanOrEqual(8);
 });
 
+test('07 hero status and kicker sit clear of the menu border',async({page})=>{
+  await page.setViewportSize({width:390,height:844});
+  await page.goto('/v8/?template=07-tea-party&project=mobile-07-kicker');
+  const frame=page.frameLocator('#liveFrame');
+  const badge=frame.locator('.tp-menu .event-status-badge').first();
+  await expect(badge).toBeAttached();
+  const spacing=await badge.evaluate(node=>{
+    const menu=node.closest('.tp-menu').getBoundingClientRect();
+    const kicker=node.parentElement.querySelector('.hero-kicker').getBoundingClientRect();
+    const box=node.getBoundingClientRect();
+    return {top:box.top-menu.top,right:box.right,kickerLeft:kicker.left};
+  });
+  expect(spacing.top).toBeGreaterThanOrEqual(28);
+  expect(spacing.right).toBeLessThanOrEqual(spacing.kickerLeft+2);
+});
+
 test('07 mobile hero art leaves the same side margin as the dates table',async({page})=>{
   await page.setViewportSize({width:390,height:844});
   await page.goto('/v8/?template=07-tea-party&project=mobile-07-hero-art');
