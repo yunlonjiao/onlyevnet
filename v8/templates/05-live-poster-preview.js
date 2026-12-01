@@ -214,11 +214,14 @@ const style=`
 @media(max-width:620px){
  .ls-site .ls-news-list .live-update{grid-template-columns:38px minmax(0,62px) minmax(0,1fr) 18px;gap:10px}
  .ls-site .ls-news-list .live-update>span{font-size:17px}
- .ls-site .live-pass{grid-template-columns:64px minmax(0,1fr) auto;grid-template-areas:"band copy price" "art art art"}
- .ls-site .live-pass-copy{padding:16px 14px}
- .ls-site .live-pass-price{justify-items:center;text-align:center;border-left:1px dashed var(--ls-line);border-top:0;padding:14px 12px;font-size:22px}
- .ls-site .live-pass .ticket-gift-image{width:100%;padding:0 18px 14px}
- .ls-site .live-pass .ticket-gift-image img{max-height:200px;aspect-ratio:16/9}
+ .ls-site .live-pass{grid-template-columns:56px minmax(0,1fr) auto;grid-template-areas:"band copy price"}
+ .ls-site .live-pass.has-art{grid-template-columns:56px minmax(0,1fr) 96px auto;grid-template-areas:"band copy art price"}
+ .ls-site .live-pass-band{padding:14px 4px;font-size:10px;letter-spacing:.12em}
+ .ls-site .live-pass-copy{padding:14px 10px;gap:5px}
+ .ls-site .live-pass-copy>h3{font-size:18px}
+ .ls-site .live-pass-price{justify-items:center;text-align:center;border-left:1px dashed var(--ls-line);border-top:0;padding:10px 8px;font-size:20px}
+ html[data-oe-template="05-live-poster"] .ls-site .live-pass.has-art .ticket-gift-image{width:96px!important;max-width:96px!important;padding:6px!important;align-self:center!important}
+ html[data-oe-template="05-live-poster"] .ls-site .live-pass.has-art .ticket-gift-image img{width:100%!important;height:96px!important;aspect-ratio:1/1!important;object-fit:cover!important}
  .ls-site .live-performer{grid-template-columns:96px minmax(0,1fr);gap:12px}
 }
 `;
