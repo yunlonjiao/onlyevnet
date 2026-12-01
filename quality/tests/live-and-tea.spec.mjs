@@ -384,7 +384,7 @@ test('every template can be previewed on desktop and phone before it is used',as
   for(const id of ['01-ip-only','05-live-poster','08-birthday']){
     await page.locator('#templateGrid [data-template-id="'+id+'"] .preview-template').click();
     await expect(page.locator('#previewDialog')).toBeVisible();
-    const frame=page.frameLocator('#previewFrame').frameLocator('#liveFrame');
+    const frame=page.frameLocator('#previewFrame').frameLocator('#previewFrame');
     await expect(frame.locator('.hero').first()).toBeAttached({timeout:15000});
     await page.locator('[data-preview-device="mobile"]').click();
     await expect(page.locator('#previewStage')).toHaveClass(/mobile/);
