@@ -132,7 +132,7 @@ test('08 guide headline stays on one line on phone and desktop',async({page})=>{
   }
 });
 
-test('02 desktop community is scrollable and the quick index shows every card',async({page})=>{
+test('02 desktop quick index has four cards and the community rail hides its scrollbar',async({page})=>{
   await page.goto('/v8/?template=02-scrapbook&project=desktop-02-community');
   const frame=page.frameLocator('#liveFrame');
   const rail=frame.locator('.trip-community .community').first();
@@ -151,14 +151,18 @@ test('02 desktop community is scrollable and the quick index shows every card',a
     return {client:node.clientWidth,scroll:node.scrollWidth,scrollbar:style.scrollbarWidth,actionHit:!!hit?.closest('.social-action'),lastRight:last.getBoundingClientRect().right,railRight:node.getBoundingClientRect().right};
   });
   expect(community.scroll).toBeGreaterThan(community.client);
-  expect(community.scrollbar).not.toBe('none');
+  expect(community.scrollbar).toBe('none');
   expect(community.actionHit).toBe(true);
   expect(community.lastRight).toBeLessThanOrEqual(community.railRight+2);
   const quickLayout=await quick.evaluate(node=>{
-    const last=node.lastElementChild.getBoundingClientRect();
-    return {display:getComputedStyle(node).display,lastRight:last.right,railRight:node.getBoundingClientRect().right};
+    const cards=[...node.children];
+    const last=cards[cards.length-1].getBoundingClientRect();
+    return {display:getComputedStyle(node).display,count:cards.length,text:node.innerText,lastRight:last.right,railRight:node.getBoundingClientRect().right};
   });
   expect(quickLayout.display).toBe('grid');
+  expect(quickLayout.count).toBe(4);
+  expect(quickLayout.text).not.toContain('票务与特典');
+  expect(quickLayout.text).toContain('场地图');
   expect(quickLayout.lastRight).toBeLessThanOrEqual(quickLayout.railRight+2);
 });
 

@@ -53,6 +53,7 @@ export function createRouter({qs:$,qsa:qa,getState,getMode,renderParticipation,o
       ['guide','guide',(document.documentElement.dataset.oeGuideLabel||'观展指南'),'查看指南 →','page'],
       ['map','map-home','场地图','查看场地 →','home']
     ].filter(x=>moduleOn(x[0]));
+    if(getState().templateId==='02-scrapbook')defs=defs.filter(x=>x[0]!=='tickets');
     if(lifecycleStatus()==='live'){
       const order={activities:0,map:1,guide:2,booths:3,tickets:4};
       defs=defs.sort((a,b)=>(order[a[0]]??9)-(order[b[0]]??9));
