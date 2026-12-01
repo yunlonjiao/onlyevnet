@@ -70,11 +70,13 @@ test('07 header centers the brand and leaves room below the nav',async({page})=>
     const nav=wrap.closest('.nav').getBoundingClientRect();
     const main=wrap.closest('.nav').nextElementSibling;
     const hero=main?.querySelector('.hero')?.getBoundingClientRect();
-    return {brandCenter:brand.x+brand.width/2,wrapCenter:box.x+box.width/2,gap:hero?hero.top-nav.bottom:0,links:!!wrap.querySelector('.links a')};
+    const anchors=[...wrap.querySelectorAll('.links a')].map(a=>a.getBoundingClientRect());
+    return {brandCenter:brand.x+brand.width/2,wrapCenter:box.x+box.width/2,gap:hero?hero.top-nav.bottom:0,links:anchors.length,linksCenter:anchors.length?(anchors[0].left+anchors[anchors.length-1].right)/2:0};
   });
   expect(Math.abs(layout.brandCenter-layout.wrapCenter)).toBeLessThan(2);
   expect(layout.gap).toBeGreaterThanOrEqual(45);
-  expect(layout.links).toBe(true);
+  expect(layout.links).toBeGreaterThan(0);
+  expect(Math.abs(layout.linksCenter-layout.wrapCenter)).toBeLessThan(3);
 });
 
 test('07 mobile ticket keeps the price below the image row',async({page})=>{
