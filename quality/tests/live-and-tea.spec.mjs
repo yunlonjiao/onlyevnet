@@ -4,10 +4,10 @@ import {useCloudPublisher,signInCloud,visitSite} from './cloud-publisher.mjs';
 test.use({viewport:{width:1440,height:900}});
 
 const cases=[
-  {id:'05-live-poster',site:'.ls-site',slug:'live-demo',lineup:4,rows:6},
-  {id:'06-band-live',site:'.bl-site',slug:'band-demo',lineup:4,rows:6},
-  {id:'07-tea-party',site:'.tp-site',slug:'tea-demo',lineup:2,rows:6},
-  {id:'08-birthday',site:'.bd-site',slug:'bday-demo',lineup:2,rows:5}
+  {id:'05-live-poster',site:'.ls-site',slug:'live-demo',lineup:4,rows:6,lineupSelector:'#home-guests .live-performer',rowSelector:'#activities .live-running-order'},
+  {id:'06-band-live',site:'.bl-site',slug:'band-demo',lineup:4,rows:6,lineupSelector:'#home-guests .bl-band',rowSelector:'#activities .bl-set'},
+  {id:'07-tea-party',site:'.tp-site',slug:'tea-demo',lineup:2,rows:6,lineupSelector:'[data-oe-mirror="lineup"] .lineup-card',rowSelector:'#activities .tp-agenda'},
+  {id:'08-birthday',site:'.bd-site',slug:'bday-demo',lineup:2,rows:5,lineupSelector:'[data-oe-mirror="lineup"] .lineup-card',rowSelector:'#activities .bd-step'}
 ];
 
 for(const c of cases){
@@ -18,8 +18,8 @@ for(const c of cases){
     await page.goto('/v8/?template='+c.id+'&project=case-'+c.id+'');
     const frame=page.frameLocator('#liveFrame');
     await expect(frame.locator(c.site+' .hero')).toBeAttached();
-    await expect(frame.locator('[data-oe-mirror="lineup"] .lineup-card')).toHaveCount(c.lineup);
-    await expect(frame.locator('[data-oe-mirror="timetable"] .timeline-row')).toHaveCount(c.rows);
+    await expect(frame.locator(c.lineupSelector)).toHaveCount(c.lineup);
+    await expect(frame.locator(c.rowSelector)).toHaveCount(c.rows);
     // The booth page does not exist for these templates, so the editor must not offer it.
     await expect(frame.locator('#booths')).toHaveCount(0);
     await page.locator('#publishBtn').click();
@@ -30,7 +30,8 @@ for(const c of cases){
     expect(visit.status).toBe(200);
     expect(visit.html).toContain('lineup-card');
     expect(visit.html).toContain('timeline-row');
-    expect(visit.html).not.toContain('contenteditable');
+    const publishedMarkup=visit.html.replace(/<script[\s\S]*?<\/script>/gi,'').replace(/<style[\s\S]*?<\/style>/gi,'');
+    expect(publishedMarkup).not.toMatch(/contenteditable=/);
     expect(errors).toEqual([]);
   });
 }

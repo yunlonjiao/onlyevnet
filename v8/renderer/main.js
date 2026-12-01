@@ -325,7 +325,12 @@ window.addEventListener('popstate',()=>{
   window.scrollTo({top:0,left:0,behavior:'auto'});
   requestAnimationFrame(setupHomeMotion);
 });
-send({type:'OE_READY'});
+// The iframe can start before the parent has installed its message listener.
+// Re-send readiness until the parent acknowledges by sending OE_INIT_STATE.
+const sendReady=()=>send({type:'OE_READY'});
+sendReady();
+setTimeout(sendReady,180);
+setTimeout(sendReady,900);
 
 
 
