@@ -3,7 +3,10 @@ export function itemInspectorHeadHtml(meta,index,count,escapeHtml){
 }
 
 export function itemFieldsHtml(fields,item,escapeHtml,isLong){
-  return fields.map(([key,label])=>'<label><span>'+label+'</span>'+(isLong(key)?'<textarea data-key="'+key+'" rows="1">'+escapeHtml(item[key]||'')+'</textarea>':'<input data-key="'+key+'" value="'+escapeHtml(item[key]??'')+'" '+(key==='tone'?'type="color"':'')+'>')+'</label>').join('');
+  return fields.map(([key,label])=>{
+    const placeholder=key==='url'||key==='registrationUrl'?'https://...':'';
+    return '<label><span>'+label+'</span>'+(isLong(key)?'<textarea data-key="'+key+'" rows="1">'+escapeHtml(item[key]||'')+'</textarea>':'<input data-key="'+key+'" value="'+escapeHtml(item[key]??'')+'"'+(placeholder?' placeholder="'+escapeHtml(placeholder)+'"':'')+' '+(key==='tone'?'type="color"':'')+'>')+'</label>';
+  }).join('');
 }
 
 export function isItemLongField(key){return ['text','gift','note','detail','rules','requirements','intro','works','appearance','setlist'].includes(key);}

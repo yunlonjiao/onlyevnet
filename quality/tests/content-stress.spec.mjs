@@ -89,6 +89,27 @@ test('zero activities and 30+ schedule rows render safely across two days',async
   await assertNoRealHorizontalScroll(frame);
 });
 
+test('desktop inspector keeps field, media and action spacing consistent',async({page})=>{
+  await page.setViewportSize({width:1440,height:900});
+  await page.goto('/v8/?template=02-scrapbook&project=desktop-inspector-space');
+  await page.locator('.page-nav [data-page="home"]').click();
+  await page.locator('[data-page-content-manager="socialLinks"]').click();
+  await page.locator('#contentListPanel [data-open-item]').nth(3).click();
+  const spacing=await page.locator('#inspector .inspector-body').evaluate(body=>{
+    const style=sel=>getComputedStyle(body.querySelector(sel));
+    return {
+      fields:parseFloat(style('.item-fields').marginTop),
+      media:parseFloat(style('.item-media').marginTop),
+      actions:parseFloat(style('.item-actions').marginTop),
+      placeholder:body.querySelector('input[data-key="url"]')?.placeholder||''
+    };
+  });
+  expect(spacing.fields).toBeGreaterThanOrEqual(10);
+  expect(spacing.media).toBeGreaterThanOrEqual(10);
+  expect(spacing.actions).toBeGreaterThanOrEqual(12);
+  expect(spacing.placeholder).toContain('https://');
+});
+
 test('activity entry can reverse-select guests for every activity type',async({page})=>{
   await page.goto('/v8/?template=02-scrapbook&project=activity-guest-refs');
   const result=await page.evaluate(async()=>{

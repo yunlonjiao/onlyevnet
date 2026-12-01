@@ -2027,3 +2027,12 @@ body.m-native-view .canvas-wrap,body.m-native-view .canvas-stage,body.m-native-v
 #mNativeApp .street-list{gap:18px!important}
 #mNativeApp .street-list-row{height:64px!important;min-height:64px!important;padding:12px 14px!important}
 body.m-native-open{overflow:hidden!important;overflow-y:hidden!important}
+
+/* desktop inspector rhythm: fields, media and actions share the same gaps */
+@media(min-width:761px){
+ .inspector-body .item-fields{margin:12px 0 0!important;gap:10px!important}
+ .inspector-body .item-fields label{padding:10px 11px!important}
+ .inspector-body .item-media{margin:12px 0 0!important}
+ .inspector-body .reference-panel{margin-top:12px!important}
+ .inspector-body .item-actions{margin-top:16px!important;padding-top:14px!important}
+}
