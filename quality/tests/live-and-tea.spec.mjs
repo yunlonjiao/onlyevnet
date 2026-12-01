@@ -102,6 +102,22 @@ test('07 mobile ticket keeps the price below the image row',async({page})=>{
   expect(layout.cardRight-layout.priceRight).toBeGreaterThanOrEqual(8);
 });
 
+test('07 mobile hero art leaves the same side margin as the dates table',async({page})=>{
+  await page.setViewportSize({width:390,height:844});
+  await page.goto('/v8/?template=07-tea-party&project=mobile-07-hero-art');
+  const frame=page.frameLocator('#liveFrame');
+  const art=frame.locator('.tp-menu .hero-art').first();
+  const rows=frame.locator('.tp-menu .tp-rows').first();
+  await expect(art).toBeAttached();
+  await expect(rows).toBeAttached();
+  const layout=await art.evaluate((node,rows)=>{
+    const a=node.getBoundingClientRect(),r=rows.getBoundingClientRect();
+    return {artLeft:a.left,artRight:a.right,rowsLeft:r.left,rowsRight:r.right};
+  },await rows.elementHandle());
+  expect(layout.artLeft).toBeGreaterThanOrEqual(layout.rowsLeft-8);
+  expect(layout.artRight).toBeLessThanOrEqual(layout.rowsRight+8);
+});
+
 test('07 community keeps its last link clear of the card edge',async({page})=>{
   await page.setViewportSize({width:390,height:844});
   await page.goto('/v8/?template=07-tea-party&project=mobile-07-community');
