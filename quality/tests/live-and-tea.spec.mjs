@@ -48,6 +48,19 @@ test('05 mobile ticket price sits at the right edge of the card',async({page})=>
   expect(layout.cardRight-layout.priceRight).toBeLessThan(30);
 });
 
+test('06 mobile community image keeps a right inset',async({page})=>{
+  await page.setViewportSize({width:390,height:844});
+  await page.goto('/v8/?template=06-band-live&project=mobile-06-community');
+  const frame=page.frameLocator('#liveFrame');
+  const card=frame.locator('.bl-follow').first();
+  await expect(card).toBeAttached();
+  const inset=await card.evaluate(el=>{
+    const box=el.getBoundingClientRect(),qr=el.querySelector('.bl-follow-qr').getBoundingClientRect();
+    return box.right-qr.right;
+  });
+  expect(inset).toBeGreaterThanOrEqual(12);
+});
+
 test('06 mobile ticket keeps its title horizontal beside the price',async({page})=>{
   await page.setViewportSize({width:390,height:844});
   await page.goto('/v8/?template=06-band-live&project=mobile-06-ticket');

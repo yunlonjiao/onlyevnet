@@ -268,7 +268,7 @@ const ownStyle=`
 .bl-route i{font-style:normal;font-size:11px;font-weight:900;letter-spacing:.14em;border:2px solid #111;padding:1px 6px}
 .bl-people{display:block}
 .bl-site #updates .updates-list{max-width:none;width:100%}
-.bl-follow{display:grid;grid-template-columns:48px minmax(0,1fr) 84px auto;align-items:center;gap:16px;padding:14px 0;border-bottom:2px solid #111}
+.bl-follow{display:grid;grid-template-columns:48px minmax(0,1fr) 84px auto;align-items:center;gap:16px;padding:14px 18px 14px 0;border-bottom:2px solid #111}
 .bl-follow-no{font:400 30px Impact,"Arial Black",sans-serif;opacity:.3}
 .bl-follow-qr img,.bl-follow-qr .social-image{width:76px;height:76px;object-fit:cover}
 .bl-thanks{display:flex;flex-wrap:wrap;gap:0}
