@@ -146,6 +146,8 @@ export function createStandaloneExporter({getState,previewStyle,runtimeExtraStyl
       document.addEventListener("change",e=>{if(e.target.closest("[data-activity-area-filter]"))applyActivityFilters()});
       document.addEventListener("input",e=>{const d=e.target.closest("[data-directory-search]");if(d){const box=$("#booths .booth-directory-rich");if(box){box.dataset.directoryPage="1";applyDirectory()}return}const booth=e.target.closest("[data-booth-search]");if(booth){const q=booth.value.trim().toLowerCase(),savedOnly=$('[data-booth-filter="saved"]')?.classList.contains("active"),fav=readWish(),bs=new Set(fav.booths),ps=new Set(fav.products);let shown=0;qa(".booth-rich").forEach(card=>{const matches=!q||String(card.dataset.search||"").includes(q),saved=bs.has(card.dataset.boothId)||[...card.querySelectorAll("[data-product-id]")].some(p=>ps.has(p.dataset.productId)),on=matches&&(!savedOnly||saved);card.hidden=!on;if(on)shown++});const empty=$(".booth-no-result");if(empty)empty.hidden=shown>0}const map=e.target.closest("[data-map-search-input]");if(map){const q=map.value.trim().toLowerCase();qa(".map-search-result").forEach(b=>b.hidden=!!q&&!String(b.dataset.mapSearch||"").includes(q))}});
       paintWish();applyDirectory();setActivityView("timeline");resetActivityFilters();
+      const applyPublishSchedule=()=>qa("[data-publish-at]").forEach(el=>{const at=Date.parse(el.dataset.publishAt||"");el.hidden=Number.isFinite(at)&&at>Date.now()});
+      applyPublishSchedule();setInterval(applyPublishSchedule,30000);
       const openBoothDetail=card=>{
         const booth=(S.booths||[]).find(b=>String(b.id)===String(card.dataset.boothId));if(!booth)return;
         let dlg=$("#oeBoothDetail");

@@ -428,6 +428,14 @@ export function createCollections({qs:$,qsa:qa,escapeHtml:esc,getState,getMode,s
     const host=guestPlatformHost(url);
     return host?'https://www.google.com/s2/favicons?domain='+encodeURIComponent(host)+'&sz=64':'';
   }
+  function applyPublishSchedule(box,items){
+    const editing=getMode()==='edit',now=Date.now();
+    box.querySelectorAll('[data-oe-item]').forEach(el=>{
+      const item=items?.[Number(el.dataset.oeIndex)],at=item?.publishAt?Date.parse(item.publishAt):NaN;
+      if(Number.isFinite(at)){el.dataset.publishAt=item.publishAt;el.hidden=!editing&&at>now}
+      else{delete el.dataset.publishAt;if(!editing)el.hidden=false}
+    });
+  }
   function renderGuests(){
     const state=getState(),box=mount('guests','#home-guests .guest-grid, #guests .guest-grid');if(!box)return;
     box.innerHTML=(state.guests||[]).map((g,i)=>{
@@ -452,6 +460,7 @@ export function createCollections({qs:$,qsa:qa,escapeHtml:esc,getState,getMode,s
       if(adapted)return adapted;
       return '<article class="guest-card guest-poster guest-type-'+guestType+'" id="guest-'+esc(g.id)+'" data-oe-item="guests" data-oe-index="'+i+'"><div class="guest-poster-media">'+img+'</div><div class="guest-copy"><div class="guest-poster-kicker"><span>GUEST '+String(i+1).padStart(2,'0')+'</span>'+field('guests.'+i+'.role',g.role||'GUEST','small')+'</div>'+field('guests.'+i+'.name',g.name||'','b','guest-poster-name')+'<div class="guest-unified-meta"><b>'+metaLabel+'</b>'+(members?field('guests.'+i+'.members',members,'span','oe-secondary-copy'):attendance?field('guests.'+i+'.attendanceNote',attendance,'span','oe-secondary-copy'):'<span class="oe-secondary-copy">'+esc(metaValue)+'</span>')+'</div>'+worksBlock+introBlock+social+related+'</div></article>';
     }).join('');
+    applyPublishSchedule(box,state.guests);
     // Guest cards open the complete guest inspector. Keep independent link
     // controls navigable; image clicks select the guest rather than the generic
     // image field inspector, because photo editing is already in that panel.
@@ -466,7 +475,8 @@ export function createCollections({qs:$,qsa:qa,escapeHtml:esc,getState,getMode,s
     const state=getState(),box=mount('updates','#updates .updates-list');if(!box)return;
     const items=state.templateId==='02-scrapbook'?(state.updates||[]):(state.updates||[]).slice(0,3);
     box.innerHTML=items.map((u,i)=>{const target=({passport:'activities','guide-home':'guide','schedule-home':'activities'}[u.target]||u.target||'top'),mode=['booths','activities','guests','guide'].includes(target)||String(target).startsWith('custom-')?'page':'home';const adapted=updateMarkup({state,u,i,field,esc,target,mode});return adapted||'<a class="update-item" href="#'+esc(target)+'" data-target-mode="'+mode+'" data-page-link="'+esc(target)+'" data-oe-item="updates" data-oe-index="'+i+'"><time>'+esc(u.date||'')+'</time>'+field('updates.'+i+'.title',u.title||'','b')+'<span>→</span></a>'}).join('');
-    $('#updates')?.classList.toggle('oe-page-hidden',items.length===0);
+    applyPublishSchedule(box,state.updates);
+    $('#updates')?.classList.toggle('oe-page-hidden',getMode()!=='edit'&&items.filter((u)=>!u.publishAt||Date.parse(u.publishAt)<=Date.now()).length===0);
   }
 
   function renderCommunity(){

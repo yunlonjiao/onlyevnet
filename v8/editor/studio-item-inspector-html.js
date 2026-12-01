@@ -5,7 +5,7 @@ export function itemInspectorHeadHtml(meta,index,count,escapeHtml){
 export function itemFieldsHtml(fields,item,escapeHtml,isLong){
   return fields.map(([key,label])=>{
     const placeholder=key==='url'||key==='registrationUrl'?'https://...':'';
-    return '<label><span>'+label+'</span>'+(isLong(key)?'<textarea data-key="'+key+'" rows="1">'+escapeHtml(item[key]||'')+'</textarea>':'<input data-key="'+key+'" value="'+escapeHtml(item[key]??'')+'"'+(placeholder?' placeholder="'+escapeHtml(placeholder)+'"':'')+' '+(key==='tone'?'type="color"':'')+'>')+'</label>';
+    return '<label><span>'+label+'</span>'+(isLong(key)?'<textarea data-key="'+key+'" rows="1">'+escapeHtml(item[key]||'')+'</textarea>':'<input data-key="'+key+'" value="'+escapeHtml(item[key]??'')+'"'+(placeholder?' placeholder="'+escapeHtml(placeholder)+'"':'')+' '+(key==='tone'?'type="color"':key==='publishAt'?'type="datetime-local"':'')+'>')+'</label>';
   }).join('');
 }
 
