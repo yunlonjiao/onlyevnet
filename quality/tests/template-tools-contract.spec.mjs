@@ -25,6 +25,13 @@ test('home content tools point at real sections on phone and desktop',async({pag
       const buttons=page.locator('#pageContentNav button');
       await expect(buttons.first()).toBeVisible();
       const keys=await buttons.evaluateAll(nodes=>nodes.map(node=>node.dataset.pageTool||node.dataset.pageContentManager||'').filter(Boolean));
+      const hiddenContent=await page.evaluate(async template=>{
+        const {templateRegistry}=await import('/v8/templates/registry.js');
+        return templateRegistry[template]?.studioPages?.hiddenContent||[];
+      },template);
+      for(const hidden of hiddenContent){
+        expect(keys,`${template} ${width} hidden content ${hidden}`).not.toContain(hidden);
+      }
       const frame=page.frameLocator('#liveFrame');
       for(const [tool,selector] of Object.entries(SECTION_BY_TOOL)){
         if(!keys.includes(tool))continue;
