@@ -640,6 +640,7 @@ try{new MutationObserver(__cleanGuestPanels).observe(document.body,{childList:tr
 
 
 const __homeEntryClick=(e)=>{
+ if(e.target.closest?.('#mNativeApp,.page-content-nav,#pageContentNav,.inspector'))return;
  let el=e.target;
  while(el&&el!==document.body){
   const txt=(el.textContent||'').trim();

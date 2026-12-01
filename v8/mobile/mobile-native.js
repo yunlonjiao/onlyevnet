@@ -269,7 +269,7 @@
         fromManager = true;
         setTimeout(() => show('items'), 80);
       }
-    });
+    }, true);
     screens.items.addEventListener('click', (event) => {
       if (event.target.closest('[data-open-item]')) { fromManager = true; setTimeout(() => show('fields'), 100); }
       if (event.target.closest('[data-street-open]')) { fromManager = true; setTimeout(() => show('fields'), 100); }

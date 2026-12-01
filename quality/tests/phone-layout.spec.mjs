@@ -267,6 +267,16 @@ test('on a phone uploading the 01 hero keeps the hero inspector',async({page})=>
   expect(template).toBe('01-ip-only');
 });
 
+test('on a phone the 05 content entries open their lists',async({page})=>{
+  await page.goto('/v8/?template=05-live-poster&project=phone-05-content');
+  await page.locator('#mNativeApp [data-page="home"]').click();
+  for(const [key,title] of [['participation','活动'],['guests','嘉宾'],['guide','观演秩序'],['schedule','活动日程']]){
+    await page.locator('#mNativeApp [data-page-content-manager="'+key+'"]').click();
+    await expect(page.locator('#mNativeApp .mn-title')).toHaveText(title);
+    await page.locator('#mNativeApp [data-mn-back]').click();
+  }
+});
+
 test('on a phone the 04 page list has no duplicate street guide row',async({page})=>{
   await page.goto('/v8/?template=04-creator-catalogue&project=phone-book-street-row');
   await expect(page.locator('#mNativeApp [data-page-row="bookStreets"]')).toHaveCount(0);
