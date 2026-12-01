@@ -64,16 +64,19 @@ export async function loadSignups(deps){
       else if(bt.hasAttribute('data-saveform')){read();try{await updateSignup(cid,f.id,{config:c});message('已保存。已提交的报名保留当时的填写项。','ok');reload()}catch(err){fail(err)}}
     };
   }
-  async function renderEntries(detail,f){
+  async function renderEntries(detail,f,page=1){
     const {entries}=await listSignupEntries(cid,f.id);
     if(!entries.length){detail.innerHTML='<p class="collect-empty">还没有人报名。</p>';return}
-    detail.innerHTML='<div class="signup-actions"><button type="button" class="quiet" data-export>导出名单</button></div>'+entries.map(en=>
+    const perPage=20,totalPages=Math.max(1,Math.ceil(entries.length/perPage)),current=Math.min(Math.max(1,Number(page)||1),totalPages),shown=entries.slice((current-1)*perPage,current*perPage);
+    const pager=totalPages>1?'<div class="signup-pager"><button type="button" class="quiet" data-entry-page="'+(current-1)+'" '+(current===1?'disabled':'')+'>上一页</button><span>第 '+current+' / '+totalPages+' 页 · 共 '+entries.length+' 份</span><button type="button" class="quiet" data-entry-page="'+(current+1)+'" '+(current===totalPages?'disabled':'')+'>下一页</button></div>':'';
+    detail.innerHTML='<div class="signup-actions"><button type="button" class="quiet" data-export>导出名单</button><span class="signup-entry-count">共 '+entries.length+' 份</span></div>'+pager+shown.map(en=>
       '<div class="signup-entry is-'+en.status+'" data-eid="'+esc(en.id)+'"><div class="signup-answers">'+en.answers.map(a=>'<span><small>'+esc(a.label)+'</small>'+esc(a.value||'—')+'</span>').join('')+'</div><div class="signup-actions"><em>'+(STATUS[en.status]||en.status)+'</em>'+
-      (en.status!=='approved'?'<button type="button" class="quiet" data-st="approved">通过</button>':'')+(en.status!=='rejected'?'<button type="button" class="quiet" data-st="rejected">拒绝</button>':'')+'<button type="button" class="quiet" data-del>删除</button></div></div>').join('');
+      (en.status!=='approved'?'<button type="button" class="quiet" data-st="approved">通过</button>':'')+(en.status!=='rejected'?'<button type="button" class="quiet" data-st="rejected">拒绝</button>':'')+'<button type="button" class="quiet" data-del>删除</button></div></div>').join('')+pager;
     detail.onclick=async ev=>{
       const bt=ev.target.closest('button');if(!bt)return;
       try{
         if(bt.hasAttribute('data-export')){deps.download(exportCsv(f,entries),(f.config.title||'报名')+'.csv');return}
+        if(bt.hasAttribute('data-entry-page')){await renderEntries(detail,f,Number(bt.dataset.entryPage));return}
         const eid=bt.closest('.signup-entry').dataset.eid;
         if(bt.dataset.st)await setSignupEntryStatus(cid,f.id,eid,bt.dataset.st);
         else if(bt.hasAttribute('data-del')){if(!confirm('删除这条报名？'))return;await deleteSignupEntry(cid,f.id,eid)}
