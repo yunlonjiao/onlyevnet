@@ -95,8 +95,12 @@ import {customPageKey, customPageByKey as findCustomPage, pageLabel as pageLabel
 function applyStudioScale(){
   const scale=Math.min(1.18,Math.max(1,window.innerWidth/1440));
   document.body.style.zoom=scale===1?'':String(scale);
+  const shell=document.querySelector('.studio-shell');
+  // body zoom scales the shell too, so undo the topbar offset in CSS pixels.
+  if(shell)shell.style.height=Math.max(0,(window.innerHeight/scale)-64)+'px';
 }
 applyStudioScale();
+requestAnimationFrame(applyStudioScale);
 window.addEventListener('resize',applyStudioScale,{passive:true});
 const $=s=>document.querySelector(s);
 let customPagesUi;
