@@ -247,8 +247,9 @@ const referenceStyle=`
 .ls-site .hero-copy{align-self:center}
 .ls-site .hero h1{font-size:clamp(34px,4.6vw,76px);margin:0 0 12px}
 .ls-info{display:block;margin:0 0 22px;border-top:1px dotted #ffffff44}
-.ls-info .pill{display:block;clip-path:none;border:0;border-bottom:1px dotted #ffffff44;background:none;padding:9px 0;font-size:15px;font-weight:700}
-.ls-info .pill:nth-child(1):before{content:"日程　";color:var(--ls-soft);font-weight:400}.ls-info .pill:nth-child(2):before{content:"会场　";color:var(--ls-soft);font-weight:400}.ls-info .pill:nth-child(3):before{content:"详情　";color:var(--ls-soft);font-weight:400}
+.ls-site .hero .meta.ls-info .pill{display:flex!important;justify-content:flex-start!important;gap:14px;align-items:baseline!important;clip-path:none;border:0;border-bottom:1px dotted #ffffff44;background:none;padding:9px 0;font-size:15px;font-weight:700}
+.ls-info .pill:before{flex:0 0 3.6em;white-space:nowrap}
+.ls-info .pill:nth-child(1):before{content:"日程";color:var(--ls-soft);font-weight:400}.ls-info .pill:nth-child(2):before{content:"会场";color:var(--ls-soft);font-weight:400}.ls-info .pill:nth-child(3):before{content:"详情";color:var(--ls-soft);font-weight:400}
 .ls-pills{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;padding:6px 22px 22px;max-width:1100px;margin:0 auto}
 .ls-pills a{padding:9px 20px;background:linear-gradient(180deg,var(--ls-violet),#6a46d8);color:#fff;font-weight:800;font-size:14px;text-decoration:none;border-radius:4px;border:1px solid #ffffff33}
 .ls-pills a:hover{background:var(--ls-pink)}

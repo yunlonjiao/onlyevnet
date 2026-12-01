@@ -35,6 +35,22 @@ for(const c of cases){
   });
 }
 
+test('05 info labels keep their own column instead of touching the value',async({page})=>{
+  await page.goto('/v8/?template=05-live-poster&project=info-label-columns');
+  const frame=page.frameLocator('#liveFrame');
+  await expect(frame.locator('.ls-info')).toBeAttached();
+  const rows=await frame.locator('.ls-info .pill').evaluateAll(pills=>pills.map(pill=>{
+    const box=pill.getBoundingClientRect(),range=document.createRange();
+    range.selectNodeContents(pill);
+    return {display:getComputedStyle(pill).display,valueLeft:range.getBoundingClientRect().left,rowLeft:box.left};
+  }));
+  expect(rows).toHaveLength(3);
+  for(const row of rows){
+    expect(row.display).toBe('flex');
+    expect(row.valueLeft-row.rowLeft).toBeGreaterThanOrEqual(50);
+  }
+});
+
 test('circle collection says so when the template has no booth page',async({page})=>{
   const cloud=await useCloudPublisher(page);
   await signInCloud(page,cloud,'no-booth-organizer');
