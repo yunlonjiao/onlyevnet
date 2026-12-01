@@ -15,10 +15,7 @@ export function heroTitleInspectorHtml(state,escapeHtml){
   '<label><span>第三行</span><input data-sync-path="heroTitle3" value="'+escapeHtml(state.heroTitle3||'')+'"></label>'+
   '</div>':
   '<div class="item-fields"><label><span>主标题</span><input data-sync-path="eventName" value="'+escapeHtml(state.eventName||'')+'"></label></div>';
-  const focalFields=threeLine?'':'<div class="item-fields">'+
-  '<label><span>桌面焦点</span><input data-sync-path="heroFocalDesktop" value="'+escapeHtml(state.heroFocalDesktop||'50% 50%')+'" placeholder="50% 50%"></label>'+
-  '<label><span>手机焦点</span><input data-sync-path="heroFocalMobile" value="'+escapeHtml(state.heroFocalMobile||'50% 50%')+'" placeholder="50% 50%"></label>'+
-  '</div>';
+  const focalFields='';
   const html = titleFields + heroMedia + focalFields;
   return {title,html};
 }
