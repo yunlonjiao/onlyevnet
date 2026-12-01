@@ -103,6 +103,21 @@ test('07 mobile ticket keeps the price below the image row',async({page})=>{
   expect(layout.leader).toBe('dotted');
 });
 
+test('07 keeps the desktop brand centered on legacy saved pages',async({page})=>{
+  await page.goto('/v8/?template=07-tea-party&project=legacy-07-nav');
+  await expect(page.locator('#liveFrame')).toBeAttached();
+  const frame=page.frameLocator('#liveFrame');
+  await expect(frame.locator('.tp-site .brand')).toBeAttached();
+  await frame.locator('.tp-site').evaluate(node=>{
+    node.classList.add('tp-nav-final','tp-nav-clean','tp-inner-clean','tp-breathe','tp-nav-last','tp-nav-last2','tp-nav-wide','tp-nav-tall','tp-tight-nav');
+  });
+  const layout=await frame.locator('.tp-site .nav .wrap').evaluate(wrap=>{
+    const box=wrap.getBoundingClientRect(),brand=wrap.querySelector('.brand').getBoundingClientRect();
+    return {brandCenter:brand.x+brand.width/2,wrapCenter:box.x+box.width/2};
+  });
+  expect(Math.abs(layout.brandCenter-layout.wrapCenter)).toBeLessThan(2);
+});
+
 test('07 hero status and kicker sit clear of the menu border',async({page})=>{
   await page.setViewportSize({width:390,height:844});
   await page.goto('/v8/?template=07-tea-party&project=mobile-07-kicker');
