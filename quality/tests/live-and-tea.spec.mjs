@@ -95,11 +95,12 @@ test('07 mobile ticket keeps the price below the image row',async({page})=>{
   const layout=await card.evaluate(el=>{
     const box=el.getBoundingClientRect();
     const image=el.querySelector('.ticket-gift-image').getBoundingClientRect();
-    const price=el.querySelector('.tp-ticket-price').getBoundingClientRect();
-    return {imageBottom:image.bottom,priceTop:price.top,priceRight:price.right,cardRight:box.right};
+    const price=el.querySelector('.oe-ticket-price').getBoundingClientRect();
+    return {imageBottom:image.bottom,priceTop:price.top,priceRight:price.right,cardRight:box.right,leader:getComputedStyle(el.querySelector('.tp-ticket-price'),'::before').borderBottomStyle};
   });
   expect(layout.priceTop).toBeGreaterThanOrEqual(layout.imageBottom-1);
   expect(layout.cardRight-layout.priceRight).toBeGreaterThanOrEqual(8);
+  expect(layout.leader).toBe('dotted');
 });
 
 test('07 hero status and kicker sit clear of the menu border',async({page})=>{
