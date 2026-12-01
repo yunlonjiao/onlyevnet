@@ -90,6 +90,14 @@ import {optionalPageHtml} from '/v8/editor/studio-optional-page-html.js';
 import {bannerInspectorHtml,trafficInspectorHtml} from '/v8/editor/studio-page-inspector-html.js';
 import {coverKvHtml,entryAnimationHtml} from '/v8/editor/studio-entry-animation-html.js';
 import {customPageKey, customPageByKey as findCustomPage, pageLabel as pageLabelFor, customPageIndex as pageIndexFor} from '/v8/editor/studio-page-label.js';
+
+// Large monitors get a slightly larger editor without changing browser zoom.
+function applyStudioScale(){
+  const scale=Math.min(1.18,Math.max(1,window.innerWidth/1440));
+  document.body.style.zoom=scale===1?'':String(scale);
+}
+applyStudioScale();
+window.addEventListener('resize',applyStudioScale,{passive:true});
 const $=s=>document.querySelector(s);
 let customPagesUi;
 function renderCustomPageRows(){return customPagesUi.renderCustomPageRows()}

@@ -527,7 +527,18 @@ async function addCollabMember(){
  try{await addProjectMember(ctx.cid,name);msg.textContent='已添加：'+name;$('#collabName').value='';await refreshCollabDialog()}
  catch(err){msg.textContent=err&&err.message||'添加失败'}
 }
+function dedupeProjects(list){
+  const seen=new Set(),out=[];
+  for(const p of [...list].sort((a,b)=>String(b.updatedAt||'').localeCompare(String(a.updatedAt||'')))){
+    const keys=[p.cloudProjectId&&'c:'+p.cloudProjectId,p.localProjectId&&'l:'+p.localProjectId,'i:'+p.id].filter(Boolean);
+    if(keys.some(k=>seen.has(k)))continue;
+    keys.forEach(k=>seen.add(k));out.push(p);
+  }
+  return out;
+}
 function renderProjects(filter=''){
+  const unique=dedupeProjects(projects);
+  if(unique.length!==projects.length){projects=unique;writeProjects(projects)}
   const term=filter.trim().toLocaleLowerCase(),grid=$('#projectGrid'),empty=$('#emptyProjects');
   grid.innerHTML='';
   const visible=projects.filter(p=>!term||String(p.name||'').toLocaleLowerCase().includes(term));
