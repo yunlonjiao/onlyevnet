@@ -192,9 +192,10 @@ const exportWaiters=[];
 let pendingStages=null;
 const STAGE_MODULES=[['booths','社团'],['activities','活动'],['guests','嘉宾'],['guide',guideLabelText()]];
 const stageModuleList=()=>STAGE_MODULES.filter(([k])=>!(/** @type {any} */ (activeTemplate).studioPages?.hidden||[]).includes(k)&&state.modules?.[k]!==false);
+const stageModuleKeys=()=>stageModuleList().map(([k])=>k);
 function exportHtmlFor(st){return new Promise(ok=>{exportWaiters.push(ok);send({type:'OE_REPLACE_STATE',state:st});send({type:'OE_EXPORT_HTML'})})}
 async function exportStagedSite(){
- const stages=revealStages(state,stageModuleList()),htmls=[];
+ const stages=revealStages(state,stageModuleKeys()),htmls=[];
  try{for(let k=0;k<=stages.length;k++)htmls.push(await exportHtmlFor(stateAtStage(state,stages,k)))}
  finally{send({type:'OE_REPLACE_STATE',state})}
  pendingStages=stages.map((s,i)=>({at:new Date(s.at).toISOString(),html:htmls[i+1]}));
@@ -598,7 +599,7 @@ $('#publishClose').onclick=()=>publishDialog.close();
 $('#publishCancel').onclick=()=>publishDialog.close();
 publishPrimary.onclick=()=>{
  publishIntent='site';
- if(revealStages(state,stageModuleList()).length){setPublishBusy(true,'正在生成各批页面…');exportStagedSite();return}
+ if(revealStages(state,stageModuleKeys()).length){setPublishBusy(true,'正在生成各批页面…');exportStagedSite();return}
  pendingStages=publishRecord?.staged?[]:null;send({type:'OE_EXPORT_HTML'});
 };
 const __dlBtn=$('#publishDownload');if(__dlBtn)__dlBtn.onclick=()=>{publishIntent='download';send({type:'OE_EXPORT_HTML'})};
