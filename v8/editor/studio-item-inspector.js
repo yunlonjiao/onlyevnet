@@ -9,9 +9,7 @@ function open(collection,index){
  const {media,guideMedia}=itemMediaPanels(collection,index,item,esc);
  const itemTitle=contentManagerMeta[collection]?.item?.(item,index)?.[0]||meta.title;
  const itemActions=itemActionsHtml(collection);
- const directory=count>1?'<label class="item-directory"><span>二级目录</span><select data-item-jump>'+arr.map((x,i)=>'<option value="'+i+'"'+(i===index?' selected':'')+'>'+esc((contentManagerMeta[collection]?.item?.(x,i)?.[0])||meta.title+' '+(i+1))+'</option>').join('')+'</select></label>':'';
- setInspector('内容',meta.title+' · '+itemTitle,itemInspectorHeadHtml(meta,index,count,esc)+directory+'<div class="item-fields">'+itemFieldsHtml(inspectorFields,item,esc,isLong)+'</div>'+media+guideMedia+extraInspector(collection,index,item)+itemActions);
- inspector.querySelector('[data-item-jump]')?.addEventListener('change',e=>open(collection,Number(e.target.value)));
+ setInspector('内容',meta.title+' · '+itemTitle,itemInspectorHeadHtml(meta,index,count,esc)+'<div class="item-fields">'+itemFieldsHtml(inspectorFields,item,esc,isLong)+'</div>'+media+guideMedia+extraInspector(collection,index,item)+itemActions);
  inspector.querySelectorAll('textarea').forEach(fitTextarea);
  try{const h=inspector.querySelector('textarea[data-key="setlist"]');
   if(h&&!h.dataset.chips){h.dataset.chips='1';
