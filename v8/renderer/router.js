@@ -115,7 +115,7 @@ export function createRouter({qs:$,qsa:qa,getState,getMode,renderParticipation,o
     if(guestHome)requestAnimationFrame(()=>$('#home-guests')?.scrollIntoView({behavior:'smooth',block:'start'}));
     if(updateHash){
       const hash=page==='home'?'#home':'#'+page;
-      if(location.hash!==hash){
+      if(getMode?.()!=='edit'&&location.hash!==hash){
         if(changed)history.pushState({oePage:page},'',location.pathname+location.search+hash);
         else history.replaceState({oePage:page},'',location.pathname+location.search+hash);
       }

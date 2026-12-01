@@ -295,7 +295,7 @@ test('on a phone content actions do not navigate extra live frames',async({page}
   }
   const frames=await page.evaluate(()=>document.querySelectorAll('iframe#liveFrame').length);
   expect(frames).toBe(1);
-  expect(navigations.length).toBeLessThanOrEqual(2);
+  expect(navigations.length).toBeLessThanOrEqual(1);
 });
 
 test('on a phone section highlights do not leave green outlines behind',async({page})=>{
