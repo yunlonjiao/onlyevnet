@@ -279,6 +279,21 @@ test('on a phone the 05 content entries open their lists',async({page})=>{
   }
 });
 
+test('on a phone section highlights do not leave green outlines behind',async({page})=>{
+  await page.goto('/v8/?template=05-live-poster&project=phone-highlight-cleanup');
+  await page.locator('#mNativeApp [data-page="home"]').click();
+  await page.locator('#mNativeApp [data-page-content-manager="participation"]').click();
+  await page.locator('#mNativeApp [data-open-item]').first().click();
+  await page.locator('#mNativeApp [data-mn-back]').click();
+  await page.locator('#mNativeApp [data-mn-back]').click();
+  await page.locator('#mNativeApp [data-page-content-manager="guide"]').click();
+  await page.locator('#mNativeApp [data-open-item]').first().click();
+  await page.locator('#mNativeApp [data-mn-back]').click();
+  await page.waitForTimeout(1800);
+  const details=await page.locator('#liveFrame').evaluate(frame=>[...frame.contentDocument.querySelectorAll('[style*="outline"]')].map(el=>({tag:el.tagName,id:el.id,cls:el.className,style:el.getAttribute('style')})));
+  expect(details, JSON.stringify(details)).toHaveLength(0);
+});
+
 test('on a phone the 04 page list has no duplicate street guide row',async({page})=>{
   await page.goto('/v8/?template=04-creator-catalogue&project=phone-book-street-row');
   await expect(page.locator('#mNativeApp [data-page-row="bookStreets"]')).toHaveCount(0);

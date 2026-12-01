@@ -208,10 +208,6 @@
         }
         if (!el) return;
         el.scrollIntoView({ behavior: 'smooth', block: 'center' });
-        const prev = el.style.outline, prevOffset = el.style.outlineOffset;
-        el.style.outline = '3px solid #07c160';
-        el.style.outlineOffset = '3px';
-        setTimeout(() => { if (token === scrollToken) { el.style.outline = prev; el.style.outlineOffset = prevOffset; } }, 1400);
       } catch (error) {}
     }
     function pinItemsAddButton() {
