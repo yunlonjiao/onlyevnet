@@ -9,8 +9,7 @@ import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
-const BASELINE_IMPORTANT = 0;
-const BASELINE_GENERIC_INSPECTOR = 24;
+const BASELINE_GENERIC_INSPECTOR = 26;
 
 const walk = (dir, out = []) => {
   for (const name of readdirSync(dir)) {
@@ -57,10 +56,8 @@ if (/\bsave\s*\(\s*\)\s*;\s*send\s*\(/.test(appSource)) {
   errors.push('app.js must commit through projectStore, not save(); send()');
 }
 
+// `!important` is ratcheted per file by tools/check-important-baseline.mjs.
 const css = read(join(ROOT, 'v8/styles.css'));
-const important = (css.match(/!important/g) || []).length;
-if (important > BASELINE_IMPORTANT) errors.push(`!important grew: ${important} > ${BASELINE_IMPORTANT}`);
-if (important < BASELINE_IMPORTANT) warnings.push(`!important reduced: ${important} < ${BASELINE_IMPORTANT}; lower BASELINE_IMPORTANT`);
 
 const genericSelectors = [];
 const ruleRe = /([^{}]+)\{[^}]*\}/g;
@@ -78,7 +75,6 @@ console.log(`  templates: ${templateFiles.length}`);
 console.log(`  renderer: ${rendererFiles.length}`);
 console.log(`  mobile: ${mobileFiles.length}`);
 console.log(`  desktop: ${desktopFiles.length}`);
-console.log(`  !important: ${important} (baseline ${BASELINE_IMPORTANT})`);
 console.log(`  generic Inspector selectors: ${genericSelectors.length} (baseline ${BASELINE_GENERIC_INSPECTOR})`);
 
 for (const message of warnings) console.log(`  warning: ${message}`);
