@@ -1,7 +1,7 @@
 import {mediaFieldHtml} from './media-field-html.js';
 
 export function productInspectorHtml(booth,product,escapeHtml){
-  return '<div class="product-direct-head"><button type="button" class="ghost" data-direct-product-back>← 返回制品列表</button><span>'+escapeHtml((booth.no?booth.no+' · ':'')+(booth.name||'所属摊位'))+'</span><b>'+escapeHtml(product.name||'未命名制品')+'</b></div>'+
+  return '<div class="product-direct-head"><div class="product-direct-context"><span>'+escapeHtml((booth.no?booth.no+' · ':'')+(booth.name||'所属摊位'))+'</span><b>'+escapeHtml(product.name||'未命名制品')+'</b></div><button type="button" class="ghost" data-direct-product-back>← 返回制品列表</button></div>'+
    mediaFieldHtml({label:'制品图片',src:product.image,extraClass:'product-direct-media',upload:'data-direct-product-image',remove:'data-direct-product-remove-image'})+
    '<div class="item-fields product-direct-fields">'+
      '<label><span>制品名称</span><input data-direct-product-key="name" value="'+escapeHtml(product.name||'')+'"></label>'+

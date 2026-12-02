@@ -780,8 +780,9 @@ body.previewing .canvas-stage:before{display:none}
 /* Studio 8.33.52 — simplified direct product editor */
 .product-direct-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:12px 0}
 .product-direct-head .ghost,.product-editor-head button{width:auto;min-height:44px;height:44px;padding:0 14px;border-radius:10px;font-size:13px;font-weight:700;box-shadow:none}
-.product-direct-head span{font-size:9px;color:#8a8490}
-.product-direct-head b{font-size:18px}
+.product-direct-context{display:flex;align-items:center;gap:8px;min-width:0;flex:1 1 auto}
+.product-direct-head span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:11px;color:#8a8490}
+.product-direct-head b{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:13px;font-weight:800;color:#1b1b22}
 .product-direct-media{margin-top:0}
 .product-direct-fields{margin-top:12px}
 .product-direct-fields label{margin-bottom:8px}
