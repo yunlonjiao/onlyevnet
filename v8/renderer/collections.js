@@ -240,7 +240,7 @@ export function createCollections({qs:$,qsa:qa,escapeHtml:esc,getState,getMode,s
     const state=getState(),box=mount('booths','#booths .booth-directory-rich');if(!box)return;
     const previousView=box.dataset.directoryView==='products'?'products':'booths';
     const previousPage=box.dataset.directoryPage||'1';
-    const previousSaved=box.dataset.directorySaved||'0';
+    const previousSaved=innerWidth<=820?'0':(box.dataset.directorySaved||'0');
     const previousBoothFilter=box.dataset.directoryBoothFilter||'';
     const previousBoothLabel=box.dataset.directoryBoothLabel||'';
     const liveQuery=box.querySelector('[data-directory-search]')?.value;
