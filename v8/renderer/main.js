@@ -10,6 +10,7 @@ import {getTemplatePreview,loadTemplatePreview} from '/v8/templates/preview-regi
 import {qs as $,qsa as qa,escapeHtml as esc,getByPath,setByPath} from '/v8/renderer/utils.js';
 // @ts-ignore -- browser cache-busted absolute ESM URL
 import {runtimeExtraStyle} from '/v8/renderer/runtime-style.js';
+import {customPaletteCss} from '/v8/renderer/custom-palette.js';
 // @ts-ignore -- browser cache-busted absolute ESM URL
 import {activityLayoutFixStyle} from '/v8/renderer/activity-layout-fix.js';
 // @ts-ignore -- browser cache-busted absolute ESM URL
@@ -76,6 +77,9 @@ function setupHomeMotion(){
 const runtimeStyle=document.createElement('style');
 runtimeStyle.dataset.oeRuntime='1';
 document.head.appendChild(runtimeStyle);
+const customPaletteStyle=document.createElement('style');
+customPaletteStyle.dataset.oeCustomPalette='1';
+document.head.appendChild(customPaletteStyle);
 
 let currentTemplateId='',currentPreview={id:'',style:'',body:''};
 const setlistLayoutStyle='.timetable-main .bl-setlist{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}.timetable-main .bl-setlist span{font-size:13px;font-weight:700;line-height:1.5}.custom-page-image.empty{aspect-ratio:auto!important;height:160px!important;min-height:160px!important}';
@@ -138,7 +142,7 @@ function scheduleReadableType(){
   clearTimeout(readableTypeTimer);
   readableTypeTimer=setTimeout(applyReadableType,120);
 }
-const buildStandaloneHtml=()=>{applyReadableType();return createStandaloneExporter({getState:()=>state,previewStyle:currentPreview.style,runtimeExtraStyle:runtimeExtraStyle+activityLayoutFixStyle+mapCarouselStyle+catalogueBookStyle+setlistLayoutStyle+metaPillStyle+readableTypeStyle,escapeHtml:esc})()};
+const buildStandaloneHtml=()=>{applyReadableType();return createStandaloneExporter({getState:()=>state,previewStyle:currentPreview.style,runtimeExtraStyle:runtimeExtraStyle+activityLayoutFixStyle+mapCarouselStyle+catalogueBookStyle+setlistLayoutStyle+metaPillStyle+readableTypeStyle+customPaletteCss(state.paletteColor,currentTemplateId),escapeHtml:esc})()};
 try{new MutationObserver(scheduleReadableType).observe(document.body,{childList:true,subtree:true,characterData:true})}catch{}
 window.addEventListener('resize',scheduleReadableType,{passive:true});
 scheduleReadableType();
@@ -277,9 +281,8 @@ function __setlistLive(path,value){
 function applyState(next){
    if(next&&Array.isArray(next.socialLinks)&&/^0[5678]/.test(String(next.templateId||""))){next={...next,socialLinks:next.socialLinks.filter(x=>!/摊主|COS|报名/.test(String(x&&x.label||"")))}}
   state={...state,...next};
-  document.documentElement.dataset.oePalette05=state.palette05||"warm";
-  document.documentElement.dataset.oePalette06=state.palette06||"classic";
-  ["01","02","03","04","05","06","07","08"].forEach(n=>{document.documentElement.dataset["oePalette"+n]=state["palette"+n]||"original"});
+  ["01","02","03","04","05","06","07","08"].forEach(n=>{document.documentElement.dataset["oePalette"+n]="original"});
+  customPaletteStyle.textContent=customPaletteCss(state.paletteColor,currentTemplateId);
   Object.keys(fields.fieldMap).forEach(k=>fields.applyField(k,state[k]));
   fields.extraStatePaths.forEach(k=>fields.applyField(k,state[k]));
   applyEntryState();

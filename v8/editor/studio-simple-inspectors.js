@@ -2,6 +2,7 @@ import {heroTitleInspectorHtml} from './studio-hero-title-inspector-html.js';
 import {lifecycleInspectorHtml} from './studio-lifecycle-inspector-html.js';
 import {addressInspectorHtml} from './studio-address-inspector-html.js';
 import {ticketSettingsInspectorHtml} from './studio-ticket-inspector-html.js';
+import {PALETTE_DEFAULTS} from './studio-palettes.js';
 
 export function createSimpleInspectors({
   $, getState, getTemplate, setInspector, inspector, esc, PALETTES,
@@ -51,24 +52,35 @@ export function createSimpleInspectors({
     const tplId = getTemplate()?.id || '';
     const num = (tplId.match(/^0\d/) || [])[0];
     if (num && PALETTES[num]) {
-      const key = 'palette' + num;
-      const options = PALETTES[num].map(([v, l]) => '<option value="' + v + '">' + l + '</option>').join('');
+      const fallback = PALETTE_DEFAULTS[num] || '#ff5f91';
+      const current = state.paletteColor || fallback;
       const box = document.createElement('label');
       box.className = 'palette-field';
-      box.innerHTML = '<span>配色方案</span><select data-palette>' + options + '</select>';
+      box.innerHTML = '<span>配色方案</span><div class="palette-picker">' +
+        '<input type="color" data-palette-color value="' + current + '" aria-label="选择配色颜色">' +
+        '<b data-palette-value>' + (state.paletteColor || '原色') + '</b>' +
+        '<button type="button" data-palette-reset>原色</button></div>';
       const body = inspector.querySelector('.inspector-body') || inspector;
       const note = body.querySelector(':scope > .inspector-note');
       if (note) body.insertBefore(box, note); else body.appendChild(box);
-      const sel = inspector.querySelector('[data-palette]');
-      if (sel) {
-        sel.value = state[key] || PALETTES[num][0][0];
-        sel.addEventListener('change', () => {
-          checkpoint();
-          state[key] = sel.value;
-          save();
-          send({type: 'OE_REPLACE_STATE', state});
-        });
-      }
+      const input = inspector.querySelector('[data-palette-color]');
+      const value = inspector.querySelector('[data-palette-value]');
+      const reset = inspector.querySelector('[data-palette-reset]');
+      input?.addEventListener('change', () => {
+        checkpoint();
+        state.paletteColor = input.value;
+        value.textContent = input.value;
+        save();
+        send({type: 'OE_REPLACE_STATE', state});
+      });
+      reset?.addEventListener('click', () => {
+        checkpoint();
+        delete state.paletteColor;
+        if (input) input.value = fallback;
+        value.textContent = '原色';
+        save();
+        send({type: 'OE_REPLACE_STATE', state});
+      });
     }
     for (const path of ['eventStartDateTime', 'eventEndDateTime', 'date', 'location', 'edition', 'navigationUrl']) {
       bindInspectorStateInput(inspector.querySelector('[data-sync-path="' + path + '"]'), path, {clean: true});
