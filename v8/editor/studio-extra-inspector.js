@@ -14,15 +14,13 @@ export function extraInspectorHtml(collection,index,item,state,{esc,guideLabelTe
      '<div class="reference-panel"><b>关联嘉宾</b><div class="reference-list"><span>选择出席这条日程的嘉宾</span>'+guests.map(g=>'<label class="check-row"><input type="checkbox" data-guest-ref="'+esc(g.id)+'" '+((item.guestIds||[]).includes(g.id)?'checked':'')+'><span>'+esc(g.name)+'</span></label>').join('')+'</div></div>';
  }
  if(collection==='guests'){
-   const guestTypes=[['person','个人'],['duo','双人 / 小组合'],['band','乐队'],['group','团体'],['official','官方团队']];
    const plans=state.participation||[];
    const schedule=state.schedule||[];
    const socialLinks=Array.isArray(item.socialLinks)?item.socialLinks:[];
-   const typePanel='<div class="reference-panel"><b>嘉宾类型</b><div class="guest-type-row">'+guestTypes.map(([key,label])=>'<button type="button" class="'+(item.guestType===key?'active':'')+'" data-guest-type="'+key+'">'+label+'</button>').join('')+'</div></div>';
     const socialPanel='<div class="reference-panel guest-social-editor"><div class="guest-social-editor-head"><b>个人平台</b><button type="button" data-guest-social-add>＋ 添加平台</button></div>'+
      '<div class="guest-social-editor-list">'+(socialLinks.length?socialLinks.map((link,j)=>'<div class="guest-social-editor-row"><span class="guest-platform-detected">'+esc(guestPlatformName(link.url))+'</span><input data-guest-social-url="'+j+'" value="'+esc(link.url||'')+'" placeholder="粘贴个人主页地址"><button type="button" class="ghost" data-guest-social-remove="'+j+'">×</button></div>').join(''):'<p class="inspector-note">添加个人主页地址后会自动识别平台；一个平台一条地址。</p>')+'</div></div>';
    return mediaFieldHtml({label:'嘉宾宣传图',src:item.image,upload:'data-media-path="guests.'+index+'.image"',remove:'data-remove-media="guests.'+index+'.image"'})+
-     typePanel+socialPanel+
+     socialPanel+
      '<div class="reference-panel guest-link-panel"><b>关联活动</b><div class="reference-list"><span>活动企划</span>'+(plans.length?plans.map(a=>'<label class="check-row"><input type="checkbox" data-guest-plan-ref="'+esc(a.id)+'" '+((a.guestIds||[]).includes(item.id)?'checked':'')+'><span>'+esc(a.title||'活动')+'</span></label>').join(''):'<span class="muted">暂无活动企划</span>')+'</div><div class="reference-list"><span>当天日程</span>'+(schedule.length?schedule.map(a=>'<label class="check-row"><input type="checkbox" data-guest-schedule-ref="'+esc(a.id)+'" '+((a.guestIds||[]).includes(item.id)?'checked':'')+'><span>'+esc((a.time?a.time+' ':'')+(a.title||'日程'))+'</span></label>').join(''):'<span class="muted">暂无当天日程</span>')+'</div></div>';
  }
  if(collection==='booths'){

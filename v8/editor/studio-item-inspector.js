@@ -57,7 +57,7 @@ function open(collection,index){
    let started=false;
    input.addEventListener('input',e=>{if(!started){checkpoint();started=true}item[e.target.dataset.activityExtraKey]=e.target.value;save();send({type:'OE_REPLACE_STATE',state})});
  });
- if(collection==='guests')inspector.querySelectorAll('[data-guest-type]').forEach(btn=>btn.addEventListener('click',()=>{checkpoint();item.guestType=btn.dataset.guestType;save();send({type:'OE_REPLACE_STATE',state});open('guests',index)}));
+ 
  if(collection==='guests'){
    inspector.querySelectorAll('[data-guest-plan-ref]').forEach(ch=>ch.addEventListener('change',e=>{
      checkpoint();
