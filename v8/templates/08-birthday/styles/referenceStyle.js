@@ -39,7 +39,7 @@ export const referenceStyle=`
 .bd-site .section .head>div{display:block}
 .bd-site .section .head .ey{position:absolute;left:26px;top:-16px;background:var(--bd-accent);color:#fff;padding:5px 16px;border-radius:999px;font-size:11px;letter-spacing:.16em;transform:rotate(-2deg);margin:0;border:0}
 .bd-site .section .head h2{font-size:clamp(22px,4vw,30px);margin:0;color:var(--bd-ink);text-shadow:none;transform:none}
-.bd-site .section-orbit,.bd-site .section-no{display:none}
+
 .bd-site .updates-strip{margin:34px 0 0}
 .bd-site .featured-activity-grid,.bd-site .ticket-grid,.bd-site .guest-grid,.bd-site .lineup{grid-template-columns:1fr}
 .bd-site .lineup-strip,.bd-site .lineup{display:flex;flex-wrap:wrap;justify-content:center;gap:16px}

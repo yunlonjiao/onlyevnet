@@ -33,7 +33,7 @@ export const marketStyle=`
 .cm-site .head{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:21px;border:0}
 .cm-site .head h2{font-weight:850;font-size:26px;letter-spacing:-.04em;margin:0;color:var(--cm-ink)}
 .cm-site .head .ey{font-size:12px;color:var(--cm-soft);letter-spacing:.08em;font-weight:700;background:none;border:0;padding:0}
-.cm-site .section-no,.cm-site .section-orbit,.cm-site .sticker,.cm-site .quick,.cm-site .ribbon,.cm-site .scroll-progress,.cm-site .mobile-dock{display:none!important}
+
 .cm-site .oe-page-view .head{border-bottom:1px solid var(--cm-line);padding-bottom:16px;margin-bottom:24px}
 /* Shared runtime CSS sizes page headings by #id; 03 keeps portal-sized headings. */
 .cm-site .oe-page-view>.wrap>.head h2{font-size:clamp(26px,3vw,36px)!important;line-height:1.2!important;margin-top:4px!important}

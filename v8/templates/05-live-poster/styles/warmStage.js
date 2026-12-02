@@ -38,6 +38,6 @@ html[data-oe-template="05-live-poster"] #home-guests .section-back{display:none!
 .ls-site .section h2,.ls-site .section .eyebrow{color:#b23a22!important}
 .ls-site .timeline .row,.ls-site .timeline>*{border-color:#e3d1b8!important}
 .ls-site .ls-routes{display:none!important}
-html[data-oe-template="05-live-poster"] .mobile-dock{display:none!important}
+
 /* 05 配色方案：暖阳（默认）/ 雾蓝 / 森绿 / 沙紫 */
 `;

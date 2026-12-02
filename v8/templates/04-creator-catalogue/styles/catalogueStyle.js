@@ -44,7 +44,7 @@ export const catalogueStyle=`
 .cc-site .head h2{margin:0;font-size:clamp(26px,3vw,38px);font-weight:1000;color:#fff;line-height:1.15}
 .cc-site .head .ey{display:inline-block;margin-bottom:6px;color:var(--cc-pink)!important;font-size:12px;font-weight:900;letter-spacing:.22em;background:none;border:0;padding:0}
 .cc-site .oe-page-view>.wrap>.head h2{font-size:clamp(26px,3vw,38px)!important;line-height:1.15!important;margin-top:4px!important}
-.cc-site .section-no,.cc-site .section-orbit,.cc-site .sticker,.cc-site .quick,.cc-site .ribbon,.cc-site .scroll-progress,.cc-site .mobile-dock{display:none!important}
+
 .cc-site .section-back{color:var(--cc-cyan);font-weight:900;border:1px solid #ffffff40;border-radius:999px;padding:8px 14px;background:none}
 /* The web catalogue: cream paper pages on the night sky */
 .cc-catalogue{padding:30px 0 40px}

@@ -32,7 +32,7 @@ export const referenceStyle=`
 .bl-site .section .head>div{display:flex;align-items:flex-end;gap:16px;flex-wrap:wrap}
 .bl-site .section .head h2{font-family:Impact,"Arial Black","PingFang SC","Microsoft YaHei",sans-serif;font-weight:400;font-size:clamp(36px,5.4vw,72px);line-height:.95;letter-spacing:.02em;text-transform:uppercase;margin:0;color:#111;text-shadow:none;transform:none}
 .bl-site .section .head .ey{order:2;background:#111;color:#fff;padding:3px 10px;font-size:11px;letter-spacing:.2em;transform:rotate(-2deg);margin-bottom:8px}
-.bl-site .section-orbit,.bl-site .section-no{display:none}
+
 .bl-site .lineup,.bl-site .guest-grid{display:block;counter-reset:band}
 .bl-site .lineup-card,.bl-site .guest-card{counter-increment:band;display:grid;grid-template-columns:72px minmax(0,1fr) auto;align-items:center;gap:18px;padding:16px 0;border:0;border-bottom:2px solid #111;border-radius:0;background:none;box-shadow:none;transform:none}
 .bl-site .lineup-card:before,.bl-site .guest-card:before{content:counter(band,decimal-leading-zero);font:400 38px Impact,"Arial Black",sans-serif;color:#111;opacity:.28}

@@ -42,7 +42,7 @@ export const referenceStyle=`
 .ls-site .section .head h2:before,.ls-site .section .head h2:after{content:none}
 .ls-site .section .head .section-back{position:static;display:inline-block;margin-top:16px;transform:none;font-size:12px}
 .ls-site .section>.wrap>:not(.head){grid-column:2;width:auto;margin:0}
-.ls-site .section-orbit,.ls-site .section-no{display:none}
+
 @media(max-width:900px){.ls-site .section{padding:36px 0}.ls-site .section>.wrap{display:block;width:calc(100% - 32px)}.ls-site .section .head{position:static;margin-bottom:20px}.ls-site .section:not(.oe-page-view) .head:before{font-size:52px}.ls-site .section .head h2{font-size:26px}}
 .ls-site .lineup{grid-template-columns:repeat(auto-fill,minmax(210px,1fr))}
 `;
