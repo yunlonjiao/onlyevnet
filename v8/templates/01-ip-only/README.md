@@ -3,8 +3,14 @@
 ## Files
 
 - `../01-ip-only-preview.js` — tiny entry, re-exports `previewStyle` and `previewBody`
-- `styles.js` — all 01 CSS. One source of truth for this template.
+- `styles.js` — assembles the style modules in source order
+- `styles/base.js` — reset, tokens, loader, nav, hero
+- `styles/home.js` — home module cards, ribbon, passport, zones
+- `styles/pages.js` — page-specific and direct-edit overrides
+- `styles/typography.js` — fluid type rules
+- `styles/responsive.js` — readable-type floor, favorites, mobile tap targets
 - `body.js` — static page markup. Collections are mounted by the renderer.
+- `sections.js` — shared page/section header generators
 
 ## Page contract
 
@@ -58,14 +64,11 @@ Dynamic content uses these targets:
 
 ## Next refactor
 
-Styles are currently one large string. Split it in-place by component when
-touching a section, keeping the original source order:
+Styles are split by responsibility and assembled in fixed source order. Keep
+that order: later files intentionally override earlier ones.
 
-1. tokens/base
-2. entry / loader
-3. home modules
-4. page modules
-5. responsive overrides
+Next safe steps:
 
-Do not reorder rules across those blocks without a visual check; later rules
-intentionally override earlier ones.
+1. Add semantic tokens aliases on top of the existing primitive tokens.
+2. Add Playwright structure/screenshot checks for the five 01 pages.
+3. Move remaining 01-specific global overrides into `styles/pages.js`.
