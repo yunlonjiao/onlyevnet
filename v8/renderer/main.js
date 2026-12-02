@@ -80,6 +80,7 @@ document.head.appendChild(runtimeStyle);
 let currentTemplateId='',currentPreview={id:'',style:'',body:''};
 const setlistLayoutStyle='.timetable-main .bl-setlist{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}.timetable-main .bl-setlist span{font-size:13px;font-weight:700;line-height:1.5}.custom-page-image.empty{aspect-ratio:auto!important;height:160px!important;min-height:160px!important}';
 const metaPillStyle='.meta .pill,.meta .pill.venue-nav{display:inline-flex!important;align-items:center!important;justify-content:center!important;line-height:1.2!important}.meta .event-status-badge{margin-bottom:0!important}';
+const readableTypeStyle='@media(min-width:821px){.oe-readable-type{font-size:clamp(14px,1.15vw,16px)!important}}';
 function mountTemplate(templateId=DEFAULT_TEMPLATE_ID){
   const next=getTemplatePreview(templateId);
   if(currentTemplateId===next.id&&document.body.children.length)return;
@@ -87,7 +88,7 @@ function mountTemplate(templateId=DEFAULT_TEMPLATE_ID){
   document.documentElement.dataset.oeTemplate=next.id;
   document.documentElement.dataset.oeGuideLabel=next.id.indexOf('03')===0||next.id.indexOf('04')===0?'创作展指南':next.id.indexOf('05')===0||next.id.indexOf('06')===0?'观演秩序':next.id.indexOf('07')===0||next.id.indexOf('08')===0?'活动须知':'观展指南';
   document.body.dataset.oeTemplate=next.id;
-  runtimeStyle.textContent=currentPreview.style+runtimeExtraStyle+activityLayoutFixStyle+mapCarouselStyle+catalogueBookStyle+OE_MOBILE_CSS+setlistLayoutStyle+metaPillStyle;
+  runtimeStyle.textContent=currentPreview.style+runtimeExtraStyle+activityLayoutFixStyle+mapCarouselStyle+catalogueBookStyle+OE_MOBILE_CSS+setlistLayoutStyle+metaPillStyle+readableTypeStyle;
   document.body.innerHTML=currentPreview.body.replace('这不是后台功能，而是一种前台视觉表达。主办方只需要配置哪些企划需要展示，网站负责把它做得像活动场刊。','');
   if(next.id==='07-tea-party')document.querySelectorAll('.tp-site').forEach(site=>site.classList.remove('tp-nav-final','tp-nav-clean','tp-inner-clean','tp-breathe','tp-nav-last','tp-nav-last2','tp-nav-wide','tp-nav-tall','tp-tight-nav'));
   const sponsorSection=$('.sponsors')?.closest('section');if(sponsorSection)sponsorSection.id='sponsors';
@@ -112,7 +113,35 @@ const router=createRouter({...rendererContext,renderParticipation:participation.
   try{window.__oeRouter=router}catch{}
 const fields=createFields({...rendererContext,setModeState:next=>{mode=next},setDeep,renderTickets:collections.renderTickets});
 const runtime=createRuntime(rendererContext);
-const buildStandaloneHtml=()=>createStandaloneExporter({getState:()=>state,previewStyle:currentPreview.style,runtimeExtraStyle:runtimeExtraStyle+activityLayoutFixStyle+mapCarouselStyle+catalogueBookStyle+setlistLayoutStyle+metaPillStyle,escapeHtml:esc})();
+function applyReadableType(){
+  if(!window.matchMedia('(min-width:821px)').matches){
+    document.querySelectorAll('.oe-readable-type').forEach(el=>{el.classList.remove('oe-readable-type');el.style.removeProperty('font-size')});
+    return;
+  }
+  const walker=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT),parents=new Set();
+  let node;
+  while((node=walker.nextNode())){
+    const text=node.nodeValue||'';
+    if(!text.trim()||!/[A-Za-z0-9\u3400-\u9fff]/.test(text))continue;
+    const el=node.parentElement;
+    if(!el||el.classList.contains('oe-readable-type'))continue;
+    if(el.closest('script,style,svg,textarea,input,select,option,[hidden]'))continue;
+    const style=getComputedStyle(el);
+    if(style.display==='none'||style.visibility==='hidden')continue;
+    const size=parseFloat(style.fontSize);
+    if(size>0&&size<12)parents.add(el);
+  }
+  parents.forEach(el=>{el.classList.add('oe-readable-type');el.style.setProperty('font-size','clamp(14px,1.15vw,16px)','important')});
+}
+let readableTypeTimer=0;
+function scheduleReadableType(){
+  clearTimeout(readableTypeTimer);
+  readableTypeTimer=setTimeout(applyReadableType,120);
+}
+const buildStandaloneHtml=()=>{applyReadableType();return createStandaloneExporter({getState:()=>state,previewStyle:currentPreview.style,runtimeExtraStyle:runtimeExtraStyle+activityLayoutFixStyle+mapCarouselStyle+catalogueBookStyle+setlistLayoutStyle+metaPillStyle+readableTypeStyle,escapeHtml:esc})()};
+try{new MutationObserver(scheduleReadableType).observe(document.body,{childList:true,subtree:true,characterData:true})}catch{}
+window.addEventListener('resize',scheduleReadableType,{passive:true});
+scheduleReadableType();
 
 function resolveLifecycleStatus(){
   if(state.eventStatusMode==='manual')return ['upcoming','live','ended'].includes(state.eventStatus)?state.eventStatus:'upcoming';
