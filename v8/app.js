@@ -582,8 +582,11 @@ function imageSlotConfig(path){return resolveImageSlotConfig(imageSlotConfigBase
 function moreMapsMarkup(){
  const more=state.venueMap?.more||[];
  return '<div class="item-media more-maps-editor"><span>更多场地图（多张时游客可左右滑动）</span>'+
-  more.map((m,i)=>'<div class="item-media-row" data-more-map="'+i+'">'+(m.image?'<img src="'+esc(m.image)+'" alt="">':'<div class="item-media-empty">＋</div>')+
-   '<div><input data-more-map-title="'+i+'" value="'+esc(m.title||'')+'" placeholder="名称，例如 二层 / B 馆" aria-label="场地图名称"><button type="button" data-more-map-replace="'+i+'">'+(m.image?'替换图片':'选择 / 裁剪')+'</button><button type="button" class="ghost danger" data-more-map-remove="'+i+'">移除</button></div></div>').join('')+
+  more.map((m,i)=>'<div class="more-map-row" data-more-map="'+i+'">'+
+   (m.image?'<img src="'+esc(m.image)+'" alt="">':'')+
+   '<div class="more-map-body"><input data-more-map-title="'+i+'" value="'+esc(m.title||'')+'" placeholder="名称，例如 二层 / B 馆" aria-label="场地图名称">'+
+   '<div class="more-map-actions">'+(m.image?'':'<button type="button" class="more-map-upload" data-more-map-replace="'+i+'">＋ 上传</button>')+
+   '<button type="button" class="ghost danger" data-more-map-remove="'+i+'">移除</button></div></div></div>').join('')+
   '<button type="button" class="ghost" id="addMoreMap">＋ 添加一张场地图</button></div>';
 }
 function bindMoreMaps(){
