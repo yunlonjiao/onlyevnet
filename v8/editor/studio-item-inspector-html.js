@@ -12,5 +12,5 @@ export function itemFieldsHtml(fields,item,escapeHtml,isLong){
 export function isItemLongField(key){return ['text','gift','note','detail','rules','requirements','intro','works','appearance','setlist'].includes(key);}
 
 export function itemActionsHtml(collection){
-  return collection==='featuredActivities'?'':'<div class="item-actions"><button data-op="add">＋ 添加</button><button data-op="delete" class="danger">删除</button></div>';
+  return collection==='featuredActivities'?'':'<div class="item-actions'+(collection==='booths'?' product-item-actions':'')+'"><button data-op="add">＋ 添加</button><button data-op="delete" class="danger">删除</button></div>';
 }
