@@ -223,6 +223,7 @@ export function createCollections({qs:$,qsa:qa,escapeHtml:esc,getState,getMode,s
   function wishlistKey(){
     return 'oe-wishlist:'+String(getState().eventName||'event').toLowerCase().replace(/\s+/g,'-');
   }
+  function wishlistForMode(){return getMode()==='edit'?{booths:[],products:[]}:readWishlist()}
   function readWishlist(){
     try{
       const raw=JSON.parse(localStorage.getItem(wishlistKey())||'{}'),state=getState();
@@ -251,7 +252,7 @@ export function createCollections({qs:$,qsa:qa,escapeHtml:esc,getState,getMode,s
     const previousBoothQuery=box.dataset.boothQuery||'';
     const previousProductQuery=box.dataset.productQuery||'';
     const previousQuery=previousView==='products'?previousProductQuery:previousBoothQuery;
-    const saved=readWishlist(),savedBooths=new Set(saved.booths),savedProducts=new Set(saved.products);
+    const saved=wishlistForMode(),savedBooths=new Set(saved.booths),savedProducts=new Set(saved.products);
     const boothCards=(state.booths||[]).map((b,i)=>{
       const logo=b.logo?'<img class="booth-logo" src="'+esc(b.logo)+'" alt="'+esc(b.name||'摊位')+' logo">':'<div class="booth-logo booth-logo-empty" aria-hidden="true">'+esc((b.no||'摊').slice(0,2))+'</div>';
       const fav=savedBooths.has(b.id),search=normalizeDirectorySearch([b.no,b.name,b.type,b.intro,...(b.products||[]).flatMap(p=>[p.name,p.tag])].filter(Boolean).join(' '));
@@ -276,7 +277,7 @@ export function createCollections({qs:$,qsa:qa,escapeHtml:esc,getState,getMode,s
       box.dataset.directoryView=view;
       const q=normalizeDirectorySearch(searchInput?.value||'');
       const savedOnly=box.dataset.directorySaved==='1';
-      const wish=readWishlist(),bs=new Set(wish.booths),ps=new Set(wish.products);
+      const wish=wishlistForMode(),bs=new Set(wish.booths),ps=new Set(wish.products);
       const perPage=view==='booths'?16:20;
       const boothFilter=view==='products'?(box.dataset.directoryBoothFilter||''):'';
       if(view==='products')box.dataset.productQuery=searchInput?.value||'';else box.dataset.boothQuery=searchInput?.value||'';
