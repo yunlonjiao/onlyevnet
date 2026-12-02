@@ -53,6 +53,16 @@ export const previewStyle = `
 .ribbon-edit{min-width:1em}
 @media(max-width:560px){.nav .wrap{height:64px}.brand{font-size:13px}.hero{min-height:640px}}
 
+/* Responsive editorial type: small text and pills follow the viewport instead of staying fixed. */
+.hero p{font-size:clamp(19px,1.5vw,22px)}
+.pill{font-size:clamp(15px,1.3vw,17px);padding:clamp(9px,.8vw,11px) clamp(13px,1.1vw,16px)}
+.event-status-badge{font-size:clamp(12px,1vw,14px);padding:clamp(8px,.7vw,10px) clamp(11px,1vw,14px)}
+.ey{font-size:clamp(12px,1vw,14px)}
+.section-no{font-size:clamp(12px,1.05vw,15px)}
+.ribbon-track{font-size:clamp(14px,1.2vw,16px)}
+#updates .update-item{font-size:clamp(15px,1.2vw,17px)}
+.quick-card small,.ticket small,.booth small,.zone small,.footer p{font-size:clamp(13px,1vw,15px)}
+
 /* P0 usability: mobile tap targets ≥44px (WCAG 2.5.5). Scoped to navigation and CTAs only. */
 @media(max-width:720px){
  nav a,nav button,[role="tab"],.tabs a,.tabs button,.cm-tabs a,.cm-tabs button,a.btn,a.pill,.ticket-purchase-link,.skip,.section-back{min-height:44px;min-width:44px;display:inline-flex;align-items:center;justify-content:center;padding-top:10px;padding-bottom:10px}
