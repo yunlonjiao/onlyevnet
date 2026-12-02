@@ -2038,6 +2038,9 @@ body.m-native-open{overflow:hidden!important;overflow-y:hidden!important}
 
 /* Desktop inspector card contract: fields and media use one surface, one radius, one gap. */
 @media(min-width:821px){
+.inspector-body{padding-top:0!important}
+.lifecycle-grid{margin-top:12px!important}
+.item-inspector-head{margin-top:12px!important}
 .inspector-body .item-fields{display:grid!important;gap:12px!important;margin:12px 0 0!important}
 .inspector-body .item-fields>label.oe-inspector-row:has(>input:not([type=checkbox]):not([type=radio])),
 .inspector-body .item-fields>label.oe-inspector-row:has(>select),
