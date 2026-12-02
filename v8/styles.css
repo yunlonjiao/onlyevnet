@@ -2048,6 +2048,11 @@ body.m-native-open{overflow:hidden!important;overflow-y:hidden!important}
 .inspector-body>.row:has(#testTicketUrl){margin:12px 0 0!important;padding:0!important;background:transparent!important;border:0!important;box-shadow:none!important}
 .inspector-body>.row #testTicketUrl{width:100%!important;min-height:44px!important;padding:12px!important;border:1px solid #e7e7ec!important;border-radius:13px!important;background:#fff!important;justify-content:center!important}
 .inspector-body .reference-list .check-row,.inspector-body .item-fields .check-row{margin:0!important;padding:4px 0!important;background:transparent!important;border:0!important;border-radius:0!important;box-shadow:none!important}
+@media(min-width:821px){
+ .studio-desktop #inspector .check-row{display:flex!important;flex-direction:row!important;align-items:center!important;justify-content:space-between!important;gap:12px!important}
+ .studio-desktop #inspector .check-row>input[type=checkbox]{order:2;flex:0 0 16px;margin-left:auto!important}
+ .studio-desktop #inspector .check-row>span{order:1;flex:1 1 auto;min-width:0}
+}
 .inspector-body .item-media-row{gap:12px!important}
 .inspector-body .item-actions{margin-top:12px!important;padding-top:0!important}
 .inspector-body .item-media-row:has(img)>div:last-child{display:flex!important;align-items:center!important;justify-content:center!important;width:100%!important}
