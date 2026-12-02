@@ -45,7 +45,13 @@ function fitCropSelectionToImage(){
    if(height>viewH*pad){height=viewH*pad;width=height*ratio}
  }
  const x=left+(viewW-width)/2,y=top+(viewH-height)/2;
- selection.$change?.(x,y,width,height,cropContext.cfg.fixed?ratio:NaN);
+ const preselect=cropContext.cfg.fixed?ratio:NaN;
+ selection.$change?.(x,y,width,height,preselect);
+ // $change can shift the box while enforcing the ratio; recenter on the visible image.
+ const box=selection.getBoundingClientRect(),targetX=left+viewW/2,targetY=top+viewH/2;
+ const dx=targetX-(box.left-canvasRect.left+box.width/2);
+ const dy=targetY-(box.top-canvasRect.top+box.height/2);
+ if(Math.abs(dx)>.5||Math.abs(dy)>.5)selection.$change?.(selection.x+dx,selection.y+dy,selection.width,selection.height,preselect);
 }
 let cropPreviewFrame=0,cropPreviewSeq=0;
 function scheduleCropPreview(){
