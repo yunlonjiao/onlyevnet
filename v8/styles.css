@@ -747,10 +747,6 @@ body.previewing .canvas-stage:before{display:none}
 #mNativeApp .inspector-body [data-hero-image-remove],
 #mNativeApp .inspector-body .item-media-remove,
 #mNativeApp .inspector-body #removeImage{flex:1 1 auto;width:100%!important;text-align:center!important;justify-content:center!important;color:#d14343!important;background:transparent!important;border:0!important;padding:0 6px!important;min-height:36px;font-weight:700;box-shadow:none!important}
-.featured-image-field .item-media-row{display:flex;align-items:center;gap:10px;margin-top:8px}
-.featured-image-field img,.featured-image-field .item-media-empty{width:56px;height:56px;border-radius:12px;object-fit:cover}
-.featured-image-field .item-media-empty{display:grid;place-items:center;background:#f3f4f6;color:#7b7b85;font-size:22px}
-.featured-image-field [data-media-path]{min-height:36px;padding:0 14px}
 #mNativeApp #testNavigation{width:100%!important;flex:1;min-height:48px;padding:0 18px;border:0!important;border-radius:12px!important;background:#fff!important;color:#1b1b22!important;font-weight:700;box-shadow:0 1px 4px #1a1a2e10!important;display:inline-flex;align-items:center;justify-content:center}
 #mNativeApp .page-nav .custom-page-row-delete,.page-nav .custom-page-row-delete{
   width:28px;min-width:28px;min-height:28px;height:28px;
@@ -979,27 +975,6 @@ body.previewing .canvas-stage:before{display:none}
 }
 .entry-animation-inspector input::placeholder{
   color:#aaaab3;
-  font-size:9px;
-}
-.entry-animation-inspector .item-media{
-  margin-top:0;
-  padding:10px;
-}
-.entry-animation-inspector .item-media>span{font-size:9px}
-.entry-animation-inspector .item-media-row{
-  grid-template-columns:58px 1fr;
-  gap:9px;
-}
-.entry-animation-inspector .item-media-row img,
-.entry-animation-inspector .item-media-empty{
-  width:58px;
-  height:58px;
-  border-radius:9px;
-  font-size:13px;
-}
-.entry-animation-inspector .item-media-row button{
-  min-height:32px;
-  padding:7px 9px;
   font-size:9px;
 }
 .entry-animation-inspector .inspector-note{
