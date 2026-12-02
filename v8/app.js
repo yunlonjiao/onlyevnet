@@ -175,6 +175,8 @@ delete state.entryAnimation.organizer;
 delete state.entryAnimation.serial;
 publishRecord=loadPublishRecord(PUBLISH_STORAGE);
 state=migrateProjectState({state,template:activeTemplate,storageKey:STORAGE,writeJson,uid,customPageLayouts:CUSTOM_PAGE_LAYOUTS,guideOldPlaceholderText:GUIDE_OLD_PLACEHOLDER_TEXT});
+const removedCustomPages=Number(state.customPagesReset||0)<1;
+if(removedCustomPages){state.customPages=[];state.customPagesReset=1}
 const toast=createToast(toastEl);
 const publishDialog=$('#publishDialog'),publishSlug=$('#publishSlug'),publishPrimary=$('#publishPrimary'),publishStatus=$('#publishStatus'),publishResult=$('#publishResult'),publishUrl=$('#publishUrl');
 function syncPublishButton(){
@@ -672,7 +674,7 @@ customPagesUi=createCustomPages({
   $, inspector, getState:()=>state, getCurrentPage:()=>currentPage, customPageKey, customPageIndex, customPageFieldLabels, CUSTOM_PAGE_PRESETS, CUSTOM_PAGE_LAYOUTS, buildCustomPageStarterItems, uid, checkpoint, save, send, setStudioPage, syncStudioPageUI, syncContentCounts, toast, showInspectorEmpty, bindInspectorStateInput, setInspector, esc, customPageRowsHtml, customPageSettingsHtml, customPageItemsPanelHtml, customPageItemInspectorHtml, escapeHtml:esc
 });
 const syncModuleControls=createModuleControls({getState:()=>state,getTemplate:()=>activeTemplate,guideLabelText,checkpoint,save,send});
-syncStudioIdentity();syncPublishButton();renderCustomPageRows();syncModuleControls();syncContentCounts();setWorkspace('pages');bindModuleControls();bindStageRows();bindRecapDialog();$('#recapClose').onclick=()=>recapDialog.close();mountFrame();syncHistory();setStudioPage('home');
+syncStudioIdentity();syncPublishButton();renderCustomPageRows();syncModuleControls();syncContentCounts();setWorkspace('pages');bindModuleControls();bindStageRows();bindRecapDialog();$('#recapClose').onclick=()=>recapDialog.close();mountFrame();syncHistory();setStudioPage('home');if(removedCustomPages)save();
 
 /* Shared mobile drawers, identical across every template. */
 restorePublishFromCloud();

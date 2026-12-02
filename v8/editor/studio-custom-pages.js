@@ -10,7 +10,7 @@ function renderCustomPageRows(){
 function openCustomPageCreator(){
  setInspector('创建页面','选择页面预设',
    '<div class="custom-page-preset-grid">'+Object.entries(CUSTOM_PAGE_PRESETS).map(([key,p])=>
-     '<button type="button" class="custom-page-preset" data-custom-page-preset="'+key+'"><b>'+escapeHtml(p.title)+'</b><small>'+escapeHtml(p.intro)+'</small></button>'
+     '<button type="button" class="custom-page-preset" data-custom-page-preset="'+key+'"><b>'+escapeHtml(p.title)+'</b></button>'
    ).join('')+'</div><p class="inspector-note">创建后会作为一级页面出现在游客导航，也可以被「继续探索」直接关联。</p>');
  inspector.querySelectorAll('[data-custom-page-preset]').forEach(btn=>btn.addEventListener('click',()=>createCustomPage(btn.dataset.customPagePreset)));
 }
@@ -24,7 +24,7 @@ function moveCustomPage(pageId,dir){
 function createCustomPage(presetKey){
  const preset=CUSTOM_PAGE_PRESETS[presetKey]||CUSTOM_PAGE_PRESETS.custom;
  checkpoint();
- const page={id:uid('cp'),preset:presetKey,layout:CUSTOM_PAGE_LAYOUTS[presetKey]||'gallery',title:preset.title,eyebrow:preset.eyebrow,intro:preset.intro,ratio:preset.ratio||1.333333,items:buildCustomPageStarterItems(presetKey)};
+ const page={id:uid('cp'),preset:presetKey,layout:CUSTOM_PAGE_LAYOUTS[presetKey]||'gallery',title:preset.title,eyebrow:preset.eyebrow,intro:'',ratio:preset.ratio||1.333333,items:buildCustomPageStarterItems(presetKey)};
  getState().customPages??=[];getState().customPages.push(page);save();renderCustomPageRows();send({type:'OE_REPLACE_STATE',state:getState()});
  setStudioPage(customPageKey(page.id));
 }
