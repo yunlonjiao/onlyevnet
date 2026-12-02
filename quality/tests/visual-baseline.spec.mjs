@@ -1,9 +1,10 @@
 import {test,expect} from '@playwright/test';
 
-const TEMPLATES=['01-ip-only','02-scrapbook','03-creator-market','04-creator-catalogue','05-live-poster','06-band-live','07-tea-party','08-birthday'];
+const TEMPLATES=(process.env.OE_VISUAL_TEMPLATES||'01-ip-only,02-scrapbook,03-creator-market,04-creator-catalogue,05-live-poster,06-band-live,07-tea-party,08-birthday').split(',').filter(Boolean);
+const WIDTHS=(process.env.OE_VISUAL_WIDTHS||'390,1440').split(',').map(Number).filter(Boolean);
 const SECTIONS=[['tickets','#tickets'],['community','#community'],['sponsors','#sponsors']];
 
-for(const width of [390,1440]){
+for(const width of WIDTHS){
   test('template visual baseline at '+width,async({page})=>{
     test.setTimeout(240000);
     await page.setViewportSize({width,height:width===390?844:900});
