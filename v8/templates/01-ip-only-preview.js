@@ -63,6 +63,23 @@ export const previewStyle = `
 #updates .update-item{font-size:clamp(15px,1.2vw,17px)}
 .quick-card small,.ticket small,.booth small,.zone small,.footer p{font-size:clamp(13px,1vw,15px)}
 
+/* Desktop readable type floor: one token for every auxiliary label. */
+@media(min-width:821px){
+ html[data-oe-template="01-ip-only"]{--oe-type-small:clamp(12px,1vw,14px)}
+ html[data-oe-template="01-ip-only"] small,
+ html[data-oe-template="01-ip-only"] :is(
+   .featured-activity-kicker,.featured-activity-link,.featured-activity-copy p,
+   .map-static-placeholder span,.map-jump-tag,
+   .social-image.empty,.social-action,
+   .guest-poster-kicker span,.guest-poster-kicker small,
+   .guest-unified-meta b,.guest-unified-meta span,
+   .guest-intro-block p,.guest-works-block span,.guest-poster-summary,
+   .booth-card-foot>span,.directory-product-card small,
+   .quick-card small,.ticket small,.booth small,.zone small,
+   .sponsor-card small,.footer p
+ ){font-size:var(--oe-type-small)!important}
+}
+
 /* P0 usability: mobile tap targets ≥44px (WCAG 2.5.5). Scoped to navigation and CTAs only. */
 @media(max-width:720px){
  nav a,nav button,[role="tab"],.tabs a,.tabs button,.cm-tabs a,.cm-tabs button,a.btn,a.pill,.ticket-purchase-link,.skip,.section-back{min-height:44px;min-width:44px;display:inline-flex;align-items:center;justify-content:center;padding-top:10px;padding-bottom:10px}
