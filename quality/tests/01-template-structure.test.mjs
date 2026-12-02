@@ -1,0 +1,25 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {previewBody} from '../../v8/templates/01-ip-only/body.js';
+import {previewStyle} from '../../v8/templates/01-ip-only/styles.js';
+
+test('01 template keeps four standalone page shells with a back link', () => {
+  const pages = ['booths', 'activities', 'guests', 'guide'];
+  assert.equal((previewBody.match(/class="section oe-page-view"/g) || []).length, pages.length);
+  for (const id of pages) {
+    assert.match(previewBody, new RegExp(`<section class="section oe-page-view" id="${id}">`));
+  }
+  assert.equal((previewBody.match(/class="section-back"/g) || []).length, pages.length);
+});
+
+test('01 template has no duplicate ids or removed mobile dock', () => {
+  const ids = [...previewBody.matchAll(/\bid="([^"]+)"/g)].map((match) => match[1]);
+  const duplicates = [...new Set(ids.filter((id, index) => ids.indexOf(id) !== index))];
+  assert.deepEqual(duplicates, []);
+  assert.doesNotMatch(previewBody, /class="mobile-dock"/);
+});
+
+test('01 styles keep the current token and do not revive preset palettes', () => {
+  assert.match(previewStyle, /--primary:#ff5f91/);
+  assert.doesNotMatch(previewStyle, /data-oe-palette/);
+});

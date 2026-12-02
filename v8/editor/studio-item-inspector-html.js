@@ -1,6 +1,6 @@
 import {fieldRow, itemHeadHtml, itemToolsHtml} from './studio-inspector-primitives.js';
 
-export function itemInspectorHeadHtml(meta,index,count,escapeHtml){
+export function itemInspectorHeadHtml(index,count){
   return itemHeadHtml(index,count,itemToolsHtml('data-op="up"','data-op="down"',index===0,index===count-1));
 }
 

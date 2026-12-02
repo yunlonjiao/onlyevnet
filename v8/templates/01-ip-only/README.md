@@ -9,7 +9,11 @@
 - `styles/pages.js` — page-specific and direct-edit overrides
 - `styles/typography.js` — fluid type rules
 - `styles/responsive.js` — readable-type floor, favorites, mobile tap targets
-- `body.js` — static page markup. Collections are mounted by the renderer.
+- `body.js` — assembles the static body chunks in source order
+- `body/entry.js` — loader and header
+- `body/home.js` — hero and home modules
+- `body/pages.js` — booths, activities, guests, guide
+- `body/closing.js` — community, sponsors, footer
 - `sections.js` — shared page/section header generators
 
 ## Page contract
@@ -72,3 +76,4 @@ Next safe steps:
 1. Add semantic tokens aliases on top of the existing primitive tokens.
 2. Add Playwright structure/screenshot checks for the five 01 pages.
 3. Move remaining 01-specific global overrides into `styles/pages.js`.
+4. Extend the Node structure test when adding a page or section.
