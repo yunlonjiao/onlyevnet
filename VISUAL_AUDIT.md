@@ -5,8 +5,8 @@
 ## 截图目录
 
 ```text
-quality/visual-audit/          桌面 38 张
-quality/visual-audit-mobile/   手机 25 张
+quality/visual-audit/          桌面 40 张
+quality/visual-audit-mobile/   手机 27 张
 quality/visual-audit/contact-inspectors.png
 quality/visual-audit/contact-lists.png
 quality/visual-audit/contact-dialogs.png
@@ -21,7 +21,7 @@ quality/visual-audit-mobile/contact-mobile.png
 首页 / 动画页面 / 摊位 / 活动 / 嘉宾 / 观展指南
 基本信息 / 活动状态 / 主视觉 / 场地图
 滚动公告 / 票务 / 活动精选 / 继续探索 / 重要更新 / 社群 / 赞助
-日程 / 活动详情 / 摊位详情 / 街道
+日程 / 活动详情 / 摊位详情 / 街道 / 摊位制品管理
 入场动画
 分享弹窗 / 发布弹窗 / 裁剪弹窗 / 创建自定义页面
 手机端页面、内容列表、字段 inspector、发布入口
@@ -77,6 +77,10 @@ quality/visual-audit-mobile/contact-mobile.png
 ### 地图添加按钮
 
 「＋ 添加一张场地图」改为和上传按钮同尺寸的紧凑次按钮，不再整行胶囊。
+
+### 摊位制品管理
+
+「返回摊位编辑」「添加制品」统一为紧凑次按钮：高 40、圆角 10、宽度随文字，不再整行胶囊。
 
 ## 保留的差异
 

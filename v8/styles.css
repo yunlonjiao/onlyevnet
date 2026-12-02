@@ -790,6 +790,7 @@ body.previewing .canvas-stage:before{display:none}
 
 /* Studio 8.33.52 — simplified direct product editor */
 .product-direct-head{display:grid;gap:3px;margin-bottom:12px}
+.product-direct-head .ghost,.product-editor-head button{justify-self:start;width:auto;min-height:40px;padding:0 14px;border-radius:10px;font-size:12px;box-shadow:none}
 .product-direct-head span{font-size:9px;color:#8a8490}
 .product-direct-head b{font-size:18px}
 .product-direct-media{margin-top:0}
