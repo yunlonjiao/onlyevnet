@@ -3,6 +3,7 @@ import {test,expect} from '@playwright/test';
 const TEMPLATES=(process.env.OE_VISUAL_TEMPLATES||'01-ip-only,02-scrapbook,03-creator-market,04-creator-catalogue,05-live-poster,06-band-live,07-tea-party,08-birthday').split(',').filter(Boolean);
 const WIDTHS=(process.env.OE_VISUAL_WIDTHS||'390,1440').split(',').map(Number).filter(Boolean);
 const SECTIONS=[['tickets','#tickets'],['community','#community'],['sponsors','#sponsors']];
+const PAGES=[['booths','#booths'],['activities','#activities'],['guests','#guests'],['guide','#guide']];
 
 for(const width of WIDTHS){
   test('template visual baseline at '+width,async({page})=>{
@@ -33,6 +34,17 @@ for(const width of WIDTHS){
           caret:'hide',
           maxDiffPixelRatio:0.01
         });
+      }
+      if(template==='01-ip-only'){
+        for(const [key,selector] of PAGES){
+          await preview.locator(`.nav .links a[href="${selector}"]`).evaluate(el=>el.click());
+          await page.waitForTimeout(250);
+          await expect(page).toHaveScreenshot(`template-${template}-${width}-page-${key}.png`,{
+            animations:'disabled',
+            caret:'hide',
+            maxDiffPixelRatio:0.01
+          });
+        }
       }
     }
   });
