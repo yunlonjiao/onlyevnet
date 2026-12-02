@@ -1,12 +1,14 @@
 <!doctype html>
 <!-- v8.33.9 activity regression fixes against 8.33.7 -->
-<html lang="zh-CN">
+<html lang="zh-CN" class="studio-booting">
 <head>
 <link rel="icon" href="data:,">
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
   <title>OnlyEvent Studio v8</title>
   <link rel="stylesheet" href="/v8/styles.css">
+<style id="studio-boot">html.studio-booting body{background:#f7f7f8!important}html.studio-booting .studio-shell{visibility:hidden!important}html.studio-booting:before{content:"加载工作室…";position:fixed;inset:0;display:grid;place-items:center;background:#f7f7f8;color:#9a9aa4;font:700 14px system-ui,-apple-system,"PingFang SC",sans-serif;z-index:9999}</style>
+<script>setTimeout(function(){document.documentElement.classList.remove('studio-booting')},4000)</script>
 <style id="m-phone-boot">@media(max-width:820px){html.m-phone-pending body{background:#f7f7f8!important}html.m-phone-pending .studio-shell{visibility:hidden!important}}</style>
 <script>if(window.matchMedia('(max-width:820px)').matches){document.documentElement.classList.add('m-phone-pending');setTimeout(function(){document.documentElement.classList.remove('m-phone-pending')},2500)}</script>
 </head>
