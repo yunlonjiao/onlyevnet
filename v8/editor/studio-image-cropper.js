@@ -45,6 +45,7 @@ function fitCropSelectionToImage(){
  }
  const x=left+(imgW-width)/2,y=top+(imgH-height)/2;
  selection.$change?.(x,y,width,height,cropContext.cfg.fixed?ratio:NaN);
+ selection.$center?.();
 }
 let cropPreviewFrame=0,cropPreviewSeq=0;
 function scheduleCropPreview(){
