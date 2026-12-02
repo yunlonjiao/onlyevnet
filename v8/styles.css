@@ -2092,3 +2092,60 @@ body.m-native-open{overflow:hidden!important;overflow-y:hidden!important}
 #mNativeApp .inspector-body .entry-switch i{overflow:hidden!important;border-radius:999px!important}
 #mNativeApp .inspector-body .entry-switch i:before{position:absolute!important;left:3px!important;top:3px!important;width:20px!important;height:20px!important;margin:0!important;transform:translateX(0)!important}
 #mNativeApp .inspector-body .entry-switch input:checked+i:before{transform:translateX(18px)!important}
+
+/* desktop dialogs: compact share and publish */
+@media(min-width:821px){
+  .share-dialog{width:min(430px,92vw);border-radius:18px;max-height:72vh}
+  .share-shell{max-height:72vh}
+  .share-head{padding:12px 16px 4px;font-size:15px}
+  .share-head button{font-size:20px}
+  .share-body{padding:2px 16px 14px;gap:8px}
+  .share-block{padding:10px 12px;border-radius:12px}
+  .share-block h3,.share-block summary{font-size:12px;margin-bottom:6px}
+  .share-card{margin-bottom:10px;border-radius:12px}
+  .share-card-text{padding:7px 9px}
+  .share-card-text b{font-size:12px}
+  .share-card-text small{font-size:10.5px}
+  .share-card-text i{font-size:9.5px}
+  .share-card-img{font-size:11px}
+  .share-url b{font-size:13px}
+  .share-url button,.share-actions button,.share-qr button{font-size:12px;padding:7px 14px}
+  #shareMessage{font-size:12px;padding:8px}
+  .share-qr{gap:12px}
+  .share-qr #shareQr{flex-basis:96px;width:96px;height:96px}
+  .share-channel{grid-template-columns:44px minmax(0,1fr) auto;gap:7px;font-size:11px;margin:5px 0}
+  .share-channel button{font-size:11px;padding:5px 12px}
+
+  .publish-dialog{width:min(540px,calc(100vw - 32px));border-radius:18px}
+  .publish-shell{min-height:340px;max-height:calc(100dvh - 20px)}
+  .publish-head,.publish-foot{padding:12px 14px}
+  .publish-head b{font-size:14px}
+  .publish-kicker{font-size:7px}
+  .publish-head>button{width:28px;height:28px;font-size:15px;border-radius:8px}
+  .publish-steps{padding:0 14px 10px;gap:6px}
+  .publish-steps span{font-size:9px;padding:7px 8px}
+  .publish-body{padding:14px;gap:10px}
+  .publish-site-card,.publish-result,.publish-share-card{padding:11px;border-radius:12px}
+  .publish-site-card>span,.publish-result>span,.publish-share-card>span{font-size:8px;margin-bottom:6px}
+  .publish-domain-input{min-height:40px;border-radius:10px}
+  .publish-domain-input span,.publish-domain-input b{font-size:10px;padding:0 8px}
+  .publish-domain-input input{height:38px;font-size:12px}
+  .publish-site-card small{font-size:8px;margin-top:6px}
+  .publish-status{min-height:32px;padding:8px 10px;font-size:9px;border-radius:9px}
+  .publish-result>b{font-size:11px}
+  .publish-result button,.publish-foot button{padding:7px 10px;font-size:9px;border-radius:8px;min-height:0}
+  .publish-foot .primary{min-width:96px}
+  .publish-checks-box{margin-bottom:10px}
+  .publish-checks-box b{font-size:11px;margin-bottom:5px}
+  .publish-checks{padding:8px 12px 8px 26px;font-size:11px;line-height:1.65;border-radius:10px}
+  .publish-share-preview{grid-template-columns:60px minmax(0,1fr);gap:10px}
+  .publish-share-img{width:60px;height:60px;border-radius:8px}
+  .publish-share-preview b{font-size:12px}
+  .publish-share-preview small{font-size:10px}
+  .publish-share-actions button{font-size:10px;padding:6px 10px}
+  .publish-stages{padding:8px 12px;border-radius:12px;margin-bottom:10px}
+  .publish-stages summary{font-size:12px}
+  .stage-row{padding:8px 0;gap:7px}
+  .stage-top{grid-template-columns:minmax(0,1fr) minmax(0,1.3fr) 28px;gap:7px}
+  .stage-top input{height:32px;font-size:12px;border-radius:8px}
+}
