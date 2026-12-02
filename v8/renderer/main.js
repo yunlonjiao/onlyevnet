@@ -177,8 +177,8 @@ function applyEntryState(){
     const linked=String(state.heroImage||'').trim();
     const kvDesktop=String(a.kvDesktop||'').trim();
     const kvMobile=String(a.kvMobile||'').trim();
-    const src=kvDesktop||((a.imageMode==='custom'&&custom)?custom:(a.imageMode==='linked'?linked:custom));
-    const mobileSrc=kvMobile;
+    const src=kvDesktop||kvMobile||((a.imageMode==='custom'&&custom)?custom:(a.imageMode==='linked'?linked:custom));
+    const mobileSrc=kvMobile||src;
     const splashSrc=(mobileSrc&&typeof matchMedia==='function'&&matchMedia('(max-width:560px)').matches)?mobileSrc:src;
     photo.style.backgroundImage=splashSrc?'url("'+splashSrc.replace(/"/g,'%22')+'")':'';
     photo.classList.toggle('empty',!src);
