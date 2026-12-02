@@ -1,7 +1,7 @@
 import {mediaFieldHtml} from './media-field-html.js';
 
 export function customPageItemInspectorHtml(page,item,index,preset,escapeHtml){
-  return '<div class="item-inspector-head"><div><span>'+escapeHtml(page.title)+'</span><b>'+String(index+1).padStart(2,'0')+' / '+String(page.items.length).padStart(2,'0')+'</b></div><div class="item-tools"><button data-custom-item-op="up" title="上移" aria-label="上移" '+(index===0?'disabled':'')+'>↑ 上移</button><button data-custom-item-op="down" title="下移" aria-label="下移" '+(index===page.items.length-1?'disabled':'')+'>↓ 下移</button></div></div>'+
+  return '<div class="item-inspector-head"><div><b>'+String(index+1).padStart(2,'0')+' / '+String(page.items.length).padStart(2,'0')+'</b></div><div class="item-tools"><button data-custom-item-op="up" title="上移" aria-label="上移" '+(index===0?'disabled':'')+'>↑ 上移</button><button data-custom-item-op="down" title="下移" aria-label="下移" '+(index===page.items.length-1?'disabled':'')+'>↓ 下移</button></div></div>'+
    '<div class="item-fields">'+
    '<label><span>'+escapeHtml(preset.titleLabel)+'</span><input data-custom-item-field="title" value="'+escapeHtml(item.title||'')+'"></label>'+
    '<label><span>'+escapeHtml(preset.metaLabel)+'</span><input data-custom-item-field="meta" value="'+escapeHtml(item.meta||'')+'"></label>'+
