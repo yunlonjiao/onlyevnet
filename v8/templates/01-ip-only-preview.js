@@ -65,10 +65,10 @@ export const previewStyle = `
 
 /* Desktop readable type floor: one token for every auxiliary label. */
 @media(min-width:821px){
- html[data-oe-template="01-ip-only"]{--oe-type-small:clamp(12px,1vw,14px)}
+ html[data-oe-template="01-ip-only"]{--oe-type-small:clamp(14px,1.15vw,16px)}
  html[data-oe-template="01-ip-only"] small,
  html[data-oe-template="01-ip-only"] :is(
-   .featured-activity-kicker,.featured-activity-link,.featured-activity-copy p,
+   .ey,.section-back,.featured-activity-kicker,.featured-activity-link,.featured-activity-copy p,
    .map-static-placeholder span,.map-jump-tag,
    .social-image.empty,.social-action,
    .guest-poster-kicker span,.guest-poster-kicker small,
@@ -77,6 +77,19 @@ export const previewStyle = `
    .booth-card-foot>span,.directory-product-card small,
    .quick-card small,.ticket small,.booth small,.zone small,
    .sponsor-card small,.footer p
+ ){font-size:var(--oe-type-small)!important}
+ html[data-oe-template="01-ip-only"] #guests :is(
+   .guest-unified-meta span,.guest-works-block span,.guest-intro-block p,
+   .guest-image.empty,.guest-poster-kicker span,.guest-poster-kicker small,
+   .guest-poster-summary
+ ){font-size:var(--oe-type-small)!important}
+ html[data-oe-template="01-ip-only"] #booths :is(span,small,p,.booth-directory-tools button,.booth-directory-tools b),
+ html[data-oe-template="01-ip-only"] #activities :is(span,em,small,p,.activity-view-tabs button,.activity-day-tabs button),
+ html[data-oe-template="01-ip-only"] #guide :is(span,small,p){font-size:var(--oe-type-small)!important}
+ html[data-oe-template="01-ip-only"] :is(
+   #booths .booth-logo-empty,#booths .booth-products-link,#booths .favorite-booth,
+   #activities .timetable-no,
+   #guide .guide-chapter-no,#guide .guide-access-label,#guide .guide-chapter-head small
  ){font-size:var(--oe-type-small)!important}
 }
 
