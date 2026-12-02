@@ -582,7 +582,7 @@ function liveImageFrameRatio(path){
   return ratio;
  }catch{return 0}
 }
-function imageSlotConfigBase(path){return imageSlotConfigBaseFor(path,{templateId:state.templateId,state,viewportWidth:window.innerWidth,presets:CUSTOM_PAGE_PRESETS})}
+function imageSlotConfigBase(path){return imageSlotConfigBaseFor(path,{templateId:state.templateId,template:activeTemplate,state,viewportWidth:window.innerWidth,presets:CUSTOM_PAGE_PRESETS})}
 // Extra venue maps: with more than one map, visitors swipe between them on every template.
 function imageSlotConfig(path){return resolveImageSlotConfig(imageSlotConfigBase(path),liveImageFrameRatio(path))}
 

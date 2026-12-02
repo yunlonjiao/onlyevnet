@@ -1,3 +1,4 @@
+import {editorContractFor} from './studio-template-editor.js';
 export function createItemMutations({
   getState, collectionArray, checkpoint, cleanupDeletedReferences, commit, save, send,
   syncContentCounts, openCollectionManager, openItemInspector, showInspectorEmpty, uid, syncModuleControls, toast
@@ -11,7 +12,7 @@ export function createItemMutations({
     const state = getState();
     const arr = collectionArray(collection);
     if (!Array.isArray(arr)) return;
-    if (op === 'add' && collection === 'updates' && state.templateId === '01-ip-only' && arr.length >= 3) {
+    if (op === 'add' && collection === 'updates' && arr.length >= (editorContractFor(state.templateId).updatesLimit ?? Infinity)) {
       toast?.('首页重要更新最多 3 条');
       return;
     }

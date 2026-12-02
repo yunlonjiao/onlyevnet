@@ -1,4 +1,5 @@
 import {taglineEditorHtml, fieldEditorHtml} from './studio-field-inspector-html.js';
+import {editorContractFor} from './studio-template-editor.js';
 
 export function createFieldInspector({
   $, getState, setInspector, inspector, esc, setWorkspace, syncStudioPageUI,
@@ -23,7 +24,7 @@ export function createFieldInspector({
       if (['date', 'location', 'edition', 'navigationUrl'].includes(path)) { openAddressInspector(); return; }
       if (path === 'eventStatus') { openLifecycleInspector(); return; }
       if (path.startsWith('seo.')) { openSeoInspector(); return; }
-      if (path === 'tagline' && state.templateId === '02-scrapbook') {
+      if (path === 'tagline' && editorContractFor(state.templateId).taglineMode === 'travel') {
         setInspector('活动简介', '简介正文', taglineEditorHtml(state.tagline, esc));
         const input = $('#fieldInput');
         fitTextarea(input);

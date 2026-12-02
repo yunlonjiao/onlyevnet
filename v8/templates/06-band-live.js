@@ -1,4 +1,4 @@
-import {makeIpOnlyTemplate} from '/v8/templates/ip-only-template-factory.js';
+import {makeIpOnlyTemplate} from './ip-only-template-factory.js';
 /* Template 06 runs on the shared IP ONLY core; the live-house flyer art, the band list and the set times differ. */
 export const template06=makeIpOnlyTemplate({
  id:'06-band-live',name:'06 · 乐队演出',label:'乐队演出',studioName:'乐队演出',
@@ -7,6 +7,7 @@ export const template06=makeIpOnlyTemplate({
  theme:'#ffd500',heroTitleColor:'#ffffff',heroTitleAccentColor:'#ffd500',
  presentationProfile:{ribbon:true,entryAnimation:false,mobileDock:false},
  studioPages:{hidden:['booths','animation','activities','guests','guide'],hiddenContent:['ribbonItems','featuredActivities','explore'],customPages:false},
+ editor:{hideStreets:false,guideLabel:"观演秩序",imageSlots:{heroImage:{label:"首屏主视觉",ratio:0.8,ratioLabel:"首屏主视觉 · 4:5（竖版）",width:1000,height:1250,fixed:true}},homeContentTail:[{collection:"participation",label:"现场活动"},{collection:"guests",label:"出演阵容"},{collection:"guide",label:"观演秩序"},{collection:"schedule",label:"活动日程"}]},
  group:'stage',
  design:{hero:'split-tilted-photo',motif:'photocopy-tape'}
 });

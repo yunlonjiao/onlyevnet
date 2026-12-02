@@ -1,3 +1,4 @@
+import {editorContractFor} from './studio-template-editor.js';
 import {canvasToBlob} from './studio-canvas-download.js';
 
 export function createImageCropper({ $, getState, send, setDeep, checkpoint, toast, storeCroppedImage, imageSlotConfig, createStudioCropper, loadStudioCropper, openImageInspector, refreshHero, renderRecapDialog, openEntryAnimationInspector, openCustomPageItemInspector, openProductInspector, openItemInspector }){
@@ -125,7 +126,7 @@ async function apply(){
    if(!/^(?:heroImage|mobileHeroImage)$/.test(cropContext.path)&&!/^tickets\.\d+\.image$/.test(cropContext.path))send({type:'OE_REPLACE_STATE',state:getState()});
    toast('图片已应用');
    const c=cropContext.returnCollection,i=Number(cropContext.returnIndex),croppedPath=cropContext.path;close();
-   const entryImage=/^entryAnimation\./.test(croppedPath)||(getState().templateId==='04-creator-catalogue'&&croppedPath==='heroImage');
+   const entryImage=/^entryAnimation\./.test(croppedPath)||(editorContractFor(getState().templateId).bookHeroCrop&&croppedPath==='heroImage');
    if(entryImage)openEntryAnimationInspector?.();
    else if(croppedPath==='heroImage'||croppedPath==='mobileHeroImage')refreshHero?.();
    if(/^venueMap\.(?:image|more\.\d+\.image)$/.test(croppedPath))openImageInspector('venueMap.image');

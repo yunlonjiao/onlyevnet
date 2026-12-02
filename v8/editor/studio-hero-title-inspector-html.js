@@ -1,11 +1,13 @@
 import {mediaFieldHtml} from './media-field-html.js';
 import {fieldRow, fieldsBlock} from './studio-inspector-primitives.js';
+import {editorContractFor} from './studio-template-editor.js';
 
 export function heroTitleInspectorHtml(state,escapeHtml){
   const desktop=String(state.heroImage||'').trim(),mobile=String(state.mobileHeroImage||'').trim();
   const media=(path,label,src)=>mediaFieldHtml({label,src,extraClass:'hero-media-field',upload:'data-hero-image="'+path+'"',remove:'data-hero-image-remove="'+path+'"'});
-  const isTravel=state.templateId==='02-scrapbook';
-  const threeLine=String(state.templateId||'').startsWith('01');
+  const editor=editorContractFor(state.templateId);
+  const isTravel=editor.heroTitleMode==='travel';
+  const threeLine=editor.heroTitleMode==='three-line';
   const title=isTravel?'主标题与主图':(threeLine?'标题与主图':'主标题、图片与裁切');
   const mobileCanvas=!!document.querySelector('#canvas')?.classList.contains('mobile');
   const heroMedia=threeLine

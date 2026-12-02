@@ -1,7 +1,8 @@
-import {IP_ONLY_CORE_MODULES,DEFAULT_IP_ONLY_PRESENTATION_PROFILE} from '/v8/templates/ip-only-core-contract.js';
-import {createIpOnlyDefaults} from '/v8/templates/ip-only-defaults.js';
+import {IP_ONLY_CORE_MODULES,DEFAULT_IP_ONLY_PRESENTATION_PROFILE} from './ip-only-core-contract.js';
+import {createIpOnlyDefaults} from './ip-only-defaults.js';
 export const template01 = {
   id:'01-ip-only',
+  editor:{hideStreets:true,updatesLimit:3,heroTitleMode:'three-line',imageSlots:{heroImage:({viewportWidth})=>({label:'首页主视觉',ratio:viewportWidth<=820?0.94:812/500,ratioLabel:'与首页主视觉框一致',width:viewportWidth<=820?940:1624,height:1000,fixed:true}),'entryAnimation.kvDesktop':{label:'开屏主图',ratio:1,ratioLabel:'纪念票照片 · 1:1（与照片框一致）',width:1200,height:1200,fixed:true},'entryAnimation.kvMobile':{label:'开屏主图',ratio:1,ratioLabel:'纪念票照片 · 1:1（与照片框一致）',width:1200,height:1200,fixed:true}}},
   name:'01 · 综合活动站',
   label:'综合活动站',
   studioName:'综合活动站',

@@ -5,11 +5,12 @@ export function createModuleControls({getState,getTemplate,guideLabelText,checkp
  const all=(selector)=>/** @type {NodeListOf<HTMLElement>} */ (document.querySelectorAll(selector));
  return function syncModuleControls(){
  const guestPageRow=el('[data-page-row="guests"]');
- if(guestPageRow)guestPageRow.style.display=getState().templateId==='02-scrapbook'?'none':'';
+ const editor=getTemplate().editor||{};
+ if(guestPageRow)guestPageRow.style.display=editor.hideGuestToggle?'none':'';
  // Templates without some first-level pages (03 has no 活动 / 嘉宾) or without custom pages.
  (getTemplate().studioPages?.hidden||[]).forEach(page=>{const row=el('[data-page-row="'+page+'"]');if(row)row.style.display='none'});
  /* removeUnusedRows：单页模板不再保留这些页面入口 */
- if(/^0[56]/.test(getTemplate().id||'')){['activities','guests','guide'].forEach(k=>{all('[data-page-row="'+k+'"]').forEach(r=>r.remove())})}
+ (editor.removePageRows||[]).forEach(k=>{all('[data-page-row="'+k+'"]').forEach(r=>r.remove())});
  const guideRow=el('[data-page-row="guide"]');if(guideRow){const span=guideRow.querySelector('span:last-child');if(span)span.textContent=guideLabelText()} /* 按活动类型命名指南页 */
  // 04 keeps the street guide inside the catalogue book, not as a separate page row.
  el('[data-page-row="bookStreets"]')?.remove();

@@ -1,9 +1,10 @@
 import {entryAnimationHtml, coverKvHtml} from './studio-entry-animation-html.js';
+import {editorContractFor} from './studio-template-editor.js';
 
 export function createEntryAnimationInspector({$, getState, setInspector, inspector, esc, checkpoint, save, send}) {
   function open() {
     const state = getState();
-    if (state.templateId === '04-creator-catalogue') {
+    if (editorContractFor(state.templateId).entryAnimationMode === 'book') {
       setInspector('入场动画', '封面图', coverKvHtml(state, esc));
       inspector.querySelector('[data-cover-kv]')?.addEventListener('click', () => {
         const input = $('#imageInput');

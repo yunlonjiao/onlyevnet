@@ -1,3 +1,4 @@
+import {editorContractFor} from './studio-template-editor.js';
 export function migrateProjectState({state,template,storageKey,writeJson,uid,customPageLayouts,guideOldPlaceholderText}){
 if(state.edition===undefined||state.edition==='首届')state.edition=template.defaults.edition;
 if(state.navigationUrl===undefined)state.navigationUrl=template.defaults.navigationUrl;
@@ -127,7 +128,7 @@ if(!Array.isArray(state.featuredActivities)||state.featuredActivities.length!==3
  state.featuredActivities=state.featuredActivities.slice(0,3).map((x,i)=>({id:x?.id||('fa'+(i+1)),participationId:x?.participationId||'',image:x?.image||''}));
 }
 state.modules??={};
-if(state.templateId==='04-creator-catalogue')state.modules.explore=false;
+(editorContractFor(state.templateId).modulesOff||[]).forEach(k=>{state.modules[k]=false});
 for(const k of ['booths','activities','guide','freewalk','itasha','ribbon','guests','community','sponsors']){
  if(state.modules[k]===undefined)state.modules[k]=template.defaults.modules?.[k]!==false;
 }

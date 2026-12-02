@@ -1,4 +1,4 @@
-import {makeIpOnlyTemplate} from '/v8/templates/ip-only-template-factory.js';
+import {makeIpOnlyTemplate} from './ip-only-template-factory.js';
 /* Template 05 runs on the shared IP ONLY core; the stage-night art, the LINE UP and the TIME TABLE differ. */
 export const template05=makeIpOnlyTemplate({
  id:'05-live-poster',name:'05 · 舞台现场',label:'舞台现场',studioName:'舞台现场',
@@ -7,6 +7,7 @@ export const template05=makeIpOnlyTemplate({
  theme:'#ff3d8b',heroTitleColor:'#ffffff',heroTitleAccentColor:'#35e3ff',
  presentationProfile:{entryAnimation:false,mobileDock:false},
  studioPages:{hidden:['booths','animation','activities','guests','guide'],hiddenContent:['ribbonItems','featuredActivities','explore'],customPages:false},
+ editor:{hideStreets:false,guideLabel:"观演秩序",imageSlots:{heroImage:{label:"舞台主视觉",ratio:0.6,ratioLabel:"舞台主视觉 · 3:5（与右侧竖版框体一致）",width:900,height:1500,fixed:true}},homeContentTail:[{collection:"participation",label:"现场活动"},{collection:"guests",label:"出演阵容"},{collection:"guide",label:"观演秩序"},{collection:"schedule",label:"活动日程"}]},
  group:'stage',
  design:{hero:'fullbleed-centered',motif:'stage-beams'}
 });
