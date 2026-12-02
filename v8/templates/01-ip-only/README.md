@@ -9,6 +9,7 @@
 - `styles/pages.js` — page-specific and direct-edit overrides
 - `styles/typography.js` — fluid type rules
 - `styles/responsive.js` — readable-type floor, favorites, mobile tap targets
+- `styles/entry.js` — memorial-ticket entry overrides, loaded last
 - `body.js` — assembles the static body chunks in source order
 - `body/entry.js` — loader and header
 - `body/home.js` — hero and home modules
