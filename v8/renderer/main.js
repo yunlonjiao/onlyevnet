@@ -281,7 +281,6 @@ function __setlistLive(path,value){
 function applyState(next){
    if(next&&Array.isArray(next.socialLinks)&&/^0[5678]/.test(String(next.templateId||""))){next={...next,socialLinks:next.socialLinks.filter(x=>!/摊主|COS|报名/.test(String(x&&x.label||"")))}}
   state={...state,...next};
-  ["01","02","03","04","05","06","07","08"].forEach(n=>{document.documentElement.dataset["oePalette"+n]="original"});
   customPaletteStyle.textContent=customPaletteCss(state.paletteColor,currentTemplateId);
   Object.keys(fields.fieldMap).forEach(k=>fields.applyField(k,state[k]));
   fields.extraStatePaths.forEach(k=>fields.applyField(k,state[k]));

@@ -22,8 +22,8 @@ d.tickets=[
  {id:'t3',name:'集章小礼',price:'集满 3 章',gift:'逛完三个布置点盖章\n换一份小礼物',note:'章在入口领取',image:''}
 ];
 d.guests=d.guests.slice(0,2).map((g,i)=>i===0
- ?{...g,id:'g1',guestType:'person',name:'白雪',role:'ILLUSTRATOR',members:'',attendanceNote:'',works:'生日主视觉与明信片绘制',intro:'画了这次的生日主视觉，也画了每一张明信片。',appearance:'全天'}
- :{...g,id:'g2',guestType:'person',name:'小夏',role:'DECORATION',members:'',attendanceNote:'',works:'主题布置负责人',intro:'负责场地布置，今天在现场回答大家的问题。',appearance:'全天'});
+ ?{...g,id:'g1',guestType:'person',name:'白雪',role:'ILLUSTRATOR',members:'',works:'生日主视觉与明信片绘制',intro:'画了这次的生日主视觉，也画了每一张明信片。',appearance:'全天'}
+ :{...g,id:'g2',guestType:'person',name:'小夏',role:'DECORATION',members:'',works:'主题布置负责人',intro:'负责场地布置，今天在现场回答大家的问题。',appearance:'全天'});
 d.participation=[
  {id:'pa1',preset:'stage',activityType:'general',title:'主题布置「星空教室」',meta:'一楼展区 · 10:00 开放',text:'把教室搬到星空下：黑板、课桌和满天星。',detail:'布置分成黑板区、课桌区和星空区三个拍照点。可以随意拍照，请不要触碰展品。',participationMode:'自由参观',requirements:'无需预约，持预约号可优先进场。',rules:'拍照请避让他人，不要挪动布置物品。',target:'activities',url:'',guestIds:['g2']},
  {id:'pa2',preset:'guest',activityType:'general',title:'祝福留言墙',meta:'二楼走廊 · 全天',text:'写一张卡片，贴在墙上，送给 TA。',detail:'现场提供卡片和笔。留言会在活动结束后统一收好，之后会寄给 TA 的应援站。',participationMode:'现场书写',requirements:'无。',rules:'请只写祝福，不要写他人隐私。',target:'activities',url:'',guestIds:[]},

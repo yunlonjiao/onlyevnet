@@ -31,9 +31,9 @@ export function ticketMarkup({state,x,i,field,esc,image}){
   return '<article class="ticket kimetsu-admission"'+common+'><div class="kimetsu-ticket-mark">'+num(i)+'</div><div class="kimetsu-ticket-copy">'+name+gift+note+'</div><div class="kimetsu-ticket-price">'+price+'</div>'+image+'</article>';
 }
 
-export function guestMarkup({state,g,i,field,esc,img,related,worksBlock,introBlock,social,metaLabel,members,attendance,metaValue,guestType}){
+export function guestMarkup({state,g,i,field,esc,img,related,worksBlock,introBlock,social,metaLabel,members,metaValue,guestType}){
   const id=tid(state); if(usesBase(id,'guestMarkup'))return '';
-  const meta=members?field('guests.'+i+'.members',members,'span','oe-secondary-copy'):attendance?field('guests.'+i+'.attendanceNote',attendance,'span','oe-secondary-copy'):'<span class="oe-secondary-copy">'+esc(metaValue)+'</span>';
+  const meta=members?field('guests.'+i+'.members',members,'span','oe-secondary-copy'):'<span class="oe-secondary-copy">'+esc(metaValue)+'</span>';
   const name=field('guests.'+i+'.name',g.name||'','b','guest-poster-name');
   const role=field('guests.'+i+'.role',g.role||'GUEST','small');
   const common=' id="guest-'+esc(g.id)+'" data-oe-item="guests" data-oe-index="'+i+'"';

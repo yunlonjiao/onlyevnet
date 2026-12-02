@@ -146,7 +146,7 @@ export const IP_ONLY_CORE_CAPABILITIES=Object.freeze({
   guests:{
     collection:true,
     types:['person','duo','band','official'],
-    fields:['name','role','members','attendanceNote','works','intro','image','socialLabel','socialUrl','appearance'],
+    fields:['name','role','members','works','intro','image','socialLabel','socialUrl','appearance'],
     imageLightbox:true,
     activityLinking:true
   },

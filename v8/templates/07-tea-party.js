@@ -20,8 +20,8 @@ d.tickets=[
  {id:'t2',name:'双人席',price:'¥158',gift:'两人同席\n饮品两杯\n茶点拼盘',note:'和朋友一起来',image:''}
 ];
 d.guests=d.guests.slice(0,2).map((g,i)=>i===0
- ?{...g,id:'g1',guestType:'person',name:'小夏',role:'HOST',members:'',attendanceNote:'',works:'本次茶会主持',intro:'负责带大家聊天、玩游戏，也会照顾第一次来的朋友。',appearance:'14:00 开场'}
- :{...g,id:'g2',guestType:'person',name:'白雪',role:'GUEST',members:'',attendanceNote:'',works:'插画师 / 现场小卡绘制',intro:'带来亲手画的签名小卡，抽中的人可以带走。',appearance:'15:30 抽卡'});
+ ?{...g,id:'g1',guestType:'person',name:'小夏',role:'HOST',members:'',works:'本次茶会主持',intro:'负责带大家聊天、玩游戏，也会照顾第一次来的朋友。',appearance:'14:00 开场'}
+ :{...g,id:'g2',guestType:'person',name:'白雪',role:'GUEST',members:'',works:'插画师 / 现场小卡绘制',intro:'带来亲手画的签名小卡，抽中的人可以带走。',appearance:'15:30 抽卡'});
 d.participation=[
  {id:'pa1',preset:'stage',activityType:'general',title:'自由茶话',meta:'茶桌区 · 14:00 开始',text:'边喝茶边聊，不用提前准备话题。',detail:'入座后可以先领茶点，自己找位置坐。第一次来的朋友可以让主持帮忙介绍同桌的人。',participationMode:'入座即可参加',requirements:'无需提前报名活动，只要已经购买茶会席。',rules:'请把声音控制在同桌能听到的程度。',target:'activities',url:'',guestIds:['g1']},
  {id:'pa2',preset:'guest',activityType:'general',title:'角色猜猜看',meta:'茶桌区 · 15:00 开始',text:'看提示猜角色，答对的人拿小礼物。',detail:'主持会念三条提示，抢答猜出角色。每轮的答对者可以选一份小礼物。',participationMode:'现场举手抢答',requirements:'无。',rules:'每人每轮只能答一次。',target:'activities',url:'',guestIds:['g1']},

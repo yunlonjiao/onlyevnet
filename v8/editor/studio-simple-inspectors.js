@@ -5,7 +5,7 @@ import {ticketSettingsInspectorHtml} from './studio-ticket-inspector-html.js';
 import {PALETTE_DEFAULTS} from './studio-palettes.js';
 
 export function createSimpleInspectors({
-  $, getState, getTemplate, setInspector, inspector, esc, PALETTES,
+  $, getState, getTemplate, setInspector, inspector, esc,
   bindInspectorStateInput, checkpoint, setDeep, save, send, toast
 }) {
   function hero() {
@@ -51,7 +51,7 @@ export function createSimpleInspectors({
     setInspector('基础信息', '时间、场馆与导航', addressInspectorHtml(state, esc));
     const tplId = getTemplate()?.id || '';
     const num = (tplId.match(/^0\d/) || [])[0];
-    if (num && PALETTES[num]) {
+    if (num && PALETTE_DEFAULTS[num]) {
       const fallback = PALETTE_DEFAULTS[num] || '#ff5f91';
       const current = state.paletteColor || fallback;
       const box = document.createElement('label');

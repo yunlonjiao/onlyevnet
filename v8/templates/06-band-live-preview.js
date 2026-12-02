@@ -321,8 +321,6 @@ html[data-oe-template="06-band-live"] #home-guests .section-back{display:none!im
    not used here, so let the numbered rows span the full section width. */
 html[data-oe-template="06-band-live"] #home-guide .guide-detail-grid{display:block!important}
 html[data-oe-template="06-band-live"] #home-guide .guide-detail-content{display:block!important}
-html[data-oe-palette06="ice"] .bl-site{--primary:#2f6f9f;--secondary:#5f9fc4;--bl-yellow:#2f6f9f;--bl-red:#5f9fc4;--bl-paper:#eef4f9;--bl-ink:#16242e;--bl-gray:#4a6273;--bl-line:#16242e}
-html[data-oe-palette06="brick"] .bl-site{--primary:#c8402a;--secondary:#e8a33d;--bl-yellow:#c8402a;--bl-red:#e8a33d;--bl-paper:#f5e9d8;--bl-ink:#241a15;--bl-gray:#6b5648;--bl-line:#241a15}
 `;
 export const previewStyle=coreStyle+style+heroStyle+referenceStyle+ownStyle+featuredFix+phoneFix+splitStyle+featuredShape+bandPalettes;
 export const previewBody=`<div class="bl-site">

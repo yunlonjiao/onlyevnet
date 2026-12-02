@@ -1,14 +1,3 @@
-export const PALETTES={
-  '01':[['original','原色']],
-  '02':[['original','原色']],
-  '03':[['original','原色']],
-  '04':[['original','原色']],
-  '05':[['original','原色']],
-  '06':[['original','原色']],
-  '07':[['original','原色']],
-  '08':[['original','原色']]
-};
-
 // Swatch shown by the color wheel while the project is still on 原色.
 export const PALETTE_DEFAULTS={
   '01':'#ff5f91',

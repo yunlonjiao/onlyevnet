@@ -448,18 +448,17 @@ export function createCollections({qs:$,qsa:qa,escapeHtml:esc,getState,getMode,s
       const related=(planLinks.length)?'<div class="guest-note guest-related-note"><b>关联活动</b><div class="guest-related-links">'+[...planLinks,...scheduleLinks].join('')+'</div></div>':'';
       const guestType=['person','duo','band','group','official'].includes(g.guestType)?g.guestType:'person';
       const members=String(g.members||'').trim();
-      const attendance=String(g.attendanceNote||'').trim();
       const works=String(g.works||'').trim();
       const intro=String(g.intro||'').trim();
       const socialLinks=(Array.isArray(g.socialLinks)?g.socialLinks:[]).map(x=>({url:String(x?.url||'').trim()})).filter(x=>x.url);
-      const metaLabel=members?'MEMBERS':attendance?'ATTENDANCE':'PROFILE';
-      const metaValue=members||attendance||'嘉宾信息';
+      const metaLabel=members?'MEMBERS':'PROFILE';
+      const metaValue=members||'嘉宾信息';
       const worksBlock=works?'<div class="guest-info-block guest-works-block"><b>代表作 / 主要内容</b>'+field('guests.'+i+'.works',works,'span','oe-secondary-copy')+'</div>':'';
       const introBlock=intro?'<div class="guest-info-block guest-intro-block"><b>介绍</b>'+field('guests.'+i+'.intro',intro,'p','oe-secondary-copy')+'</div>':'';
       const social=socialLinks.length?'<div class="guest-platforms"><b>个人平台：</b><div class="guest-platform-list">'+socialLinks.map(x=>{const name=guestPlatformName(x.url),icon=guestPlatformIcon(x.url),fallback=guestPlatformFallbackIcon(x.url),href=/^https?:\/\//i.test(x.url)?x.url:'https://'+x.url;return '<a href="'+esc(href)+'" target="_blank" rel="noopener">'+(icon?'<img class="guest-platform-logo" width="22" height="22" style="display:inline-block!important;width:22px!important;height:22px!important;max-width:22px!important;max-height:22px!important;min-width:22px!important;min-height:22px!important;object-fit:contain!important;vertical-align:middle!important;flex:0 0 22px!important" src="'+esc(icon)+'" data-fallback-src="'+esc(fallback)+'" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="if(this.dataset.fallbackSrc&&this.src!==this.dataset.fallbackSrc){this.src=this.dataset.fallbackSrc}else{this.style.display=\'none\'}">':'')+'<span>'+esc(name)+'</span></a>'}).join('')+'</div></div>':'';
-      const adapted=guestMarkup({state,g,i,field,esc,img,related,worksBlock,introBlock,social,metaLabel,members,attendance,metaValue,guestType});
+      const adapted=guestMarkup({state,g,i,field,esc,img,related,worksBlock,introBlock,social,metaLabel,members,metaValue,guestType});
       if(adapted)return adapted;
-      return '<article class="guest-card guest-poster guest-type-'+guestType+'" id="guest-'+esc(g.id)+'" data-oe-item="guests" data-oe-index="'+i+'"><div class="guest-poster-media">'+img+'</div><div class="guest-copy"><div class="guest-poster-kicker"><span>GUEST '+String(i+1).padStart(2,'0')+'</span>'+field('guests.'+i+'.role',g.role||'GUEST','small')+'</div>'+field('guests.'+i+'.name',g.name||'','b','guest-poster-name')+'<div class="guest-unified-meta"><b>'+metaLabel+'</b>'+(members?field('guests.'+i+'.members',members,'span','oe-secondary-copy'):attendance?field('guests.'+i+'.attendanceNote',attendance,'span','oe-secondary-copy'):'<span class="oe-secondary-copy">'+esc(metaValue)+'</span>')+'</div>'+worksBlock+introBlock+social+related+'</div></article>';
+      return '<article class="guest-card guest-poster guest-type-'+guestType+'" id="guest-'+esc(g.id)+'" data-oe-item="guests" data-oe-index="'+i+'"><div class="guest-poster-media">'+img+'</div><div class="guest-copy"><div class="guest-poster-kicker"><span>GUEST '+String(i+1).padStart(2,'0')+'</span>'+field('guests.'+i+'.role',g.role||'GUEST','small')+'</div>'+field('guests.'+i+'.name',g.name||'','b','guest-poster-name')+'<div class="guest-unified-meta"><b>'+metaLabel+'</b>'+(members?field('guests.'+i+'.members',members,'span','oe-secondary-copy'):'<span class="oe-secondary-copy">'+esc(metaValue)+'</span>')+'</div>'+worksBlock+introBlock+social+related+'</div></article>';
     }).join('');
     applyPublishSchedule(box,state.guests);
     // Guest cards open the complete guest inspector. Keep independent link

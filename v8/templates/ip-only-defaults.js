@@ -90,10 +90,10 @@ export const ipOnlyDefaults={
       {id:'s4',day:'DAY 1',time:'17:30',endTime:'18:00',title:'幸运抽选 & 闭幕',stage:'MAIN STAGE',category:'舞台',detail:'幸运抽选、闭幕致谢与活动结束提醒。',guestIds:[],registrationUrl:''}
     ],
     guests:[
-      {id:'g1',guestType:'person',name:'星野 澪',role:'VOICE ACTOR',members:'',attendanceNote:'',works:'《星轨回响》角色配音 / 舞台出演',intro:'本次作为特别嘉宾出席，与观众分享角色幕后故事并参与现场互动。',image:'',socialLabel:'Bilibili',socialUrl:'',appearance:'11:30 嘉宾见面会 · 主舞台'},
-      {id:'g2',guestType:'duo',name:'MOMO & RIN',role:'COSPLAY DUO',members:'MOMO / RIN',attendanceNote:'双人共同出席',works:'官方主题 COS / 角色舞台',intro:'双人主题造型展示，并参与现场合影与互动环节。',image:'',socialLabel:'小红书',socialUrl:'',appearance:'13:00 COS 舞台 · 14:30 合影区'},
-      {id:'g3',guestType:'band',name:'NEON SIGNAL',role:'SPECIAL BAND',members:'Aki / Ren / Yuu / Mio',attendanceNote:'全员出席',works:'主题曲演出 / SPECIAL LIVE',intro:'四人乐队特别舞台，带来作品主题曲及现场互动。',image:'',socialLabel:'Bilibili',socialUrl:'',appearance:'16:00 SPECIAL LIVE · 主舞台'},
-      {id:'g4',guestType:'official',name:'STARDUST PROJECT',role:'OFFICIAL TEAM',members:'制作人 / 角色设计 / 宣传负责人',attendanceNote:'部分成员出席',works:'官方制作团队 / 幕后分享',intro:'围绕企划制作、视觉设计与活动幕后进行主题分享。',image:'',socialLabel:'官方网站',socialUrl:'',appearance:'14:30 制作团队 Talk · 主舞台'}
+      {id:'g1',guestType:'person',name:'星野 澪',role:'VOICE ACTOR',members:'',works:'《星轨回响》角色配音 / 舞台出演',intro:'本次作为特别嘉宾出席，与观众分享角色幕后故事并参与现场互动。',image:'',socialLabel:'Bilibili',socialUrl:'',appearance:'11:30 嘉宾见面会 · 主舞台'},
+      {id:'g2',guestType:'duo',name:'MOMO & RIN',role:'COSPLAY DUO',members:'MOMO / RIN',works:'官方主题 COS / 角色舞台',intro:'双人主题造型展示，并参与现场合影与互动环节。',image:'',socialLabel:'小红书',socialUrl:'',appearance:'13:00 COS 舞台 · 14:30 合影区'},
+      {id:'g3',guestType:'band',name:'NEON SIGNAL',role:'SPECIAL BAND',members:'Aki / Ren / Yuu / Mio',works:'主题曲演出 / SPECIAL LIVE',intro:'四人乐队特别舞台，带来作品主题曲及现场互动。',image:'',socialLabel:'Bilibili',socialUrl:'',appearance:'16:00 SPECIAL LIVE · 主舞台'},
+      {id:'g4',guestType:'official',name:'STARDUST PROJECT',role:'OFFICIAL TEAM',members:'制作人 / 角色设计 / 宣传负责人',works:'官方制作团队 / 幕后分享',intro:'围绕企划制作、视觉设计与活动幕后进行主题分享。',image:'',socialLabel:'官方网站',socialUrl:'',appearance:'14:30 制作团队 Talk · 主舞台'}
     ],
     updates:[
       {id:'u1',date:'10/01',title:'场地图已公开',target:'map-home'},
