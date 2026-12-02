@@ -461,7 +461,7 @@ background:#f4f2f7;border:0;border-left:0}
 .product-item-actions{gap:8px;margin-top:12px}
 .product-item-actions button{min-height:44px;border-radius:10px;font-size:13px;font-weight:700}
 .studio-desktop .inspector-body .product-manager-entry,
-#mNativeApp .inspector-body .product-manager-entry,
+#mNativeApp .inspector-body .product-manager-entry{border-radius:13px!important}
 .studio-desktop .inspector-body .product-item-actions button,
 #mNativeApp .inspector-body .product-item-actions button{border-radius:10px!important}
 .studio-desktop .inspector-body .product-direct-head .ghost,
@@ -563,7 +563,7 @@ background:#f4f2f7;border:0;border-left:0}
 .sidebar-content-row:hover{background:#f2f2f6}.sidebar-content-row.active{background:#fff;border-color:#dcd9f0;box-shadow:0 3px 10px rgba(40,35,80,.06)}
 .sidebar-content-row[hidden]{display:none}.sidebar-content-thumb{width:36px;height:36px;border-radius:9px;background:linear-gradient(135deg,#f0edff,#fff3f7);border:1px solid #e5e1ea;display:grid;place-items:center;font-size:9px;font-weight:900;color:#7869c4;overflow:hidden}
 .sidebar-content-thumb img{width:100%;height:100%;object-fit:cover}.sidebar-content-copy{display:grid;gap:2px;min-width:0}.sidebar-content-copy b,.sidebar-content-copy small{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.sidebar-content-copy b{font-size:9.5px}.sidebar-content-copy small{font-size:8px;color:#96969f}.sidebar-content-row>i{font-style:normal;color:#aaa}
-.product-manager-entry{grid-template-columns:minmax(0,1fr);min-height:44px;padding:0 12px;border:0;border-radius:10px;background:#f7f7fa}
+.product-manager-entry{grid-template-columns:minmax(0,1fr);min-height:48px;padding:0 14px;border:1px solid #e7e7ec;border-radius:13px;background:#fff}
 .product-manager-entry .sidebar-content-copy b{overflow:visible;text-overflow:clip;white-space:normal}
 .product-manager-name-row{grid-template-columns:minmax(0,1fr);min-height:44px;height:44px;padding:0 12px;border-radius:10px}
 .product-editor .sidebar-content-rows{gap:8px}
@@ -1870,7 +1870,7 @@ body.m-native-view .sidebar{backdrop-filter:none;-webkit-backdrop-filter:none;ba
 
 /* Repair nested media/product/list cards */
 #mNativeApp .inspector-body .product-editor{display:block!important;margin-top:12px!important;padding:12px!important;background:#fff!important;border:1px solid #e7e7ec!important;border-radius:13px!important;box-shadow:none!important}
-#mNativeApp .inspector-body .product-manager-entry{display:flex!important;background:#f7f7fa!important;border:0!important;border-radius:10px!important;box-shadow:none!important;margin:0!important;min-height:44px!important}
+#mNativeApp .inspector-body .product-manager-entry{display:flex!important;background:#fff!important;border:0!important;border-radius:14px!important;box-shadow:0 1px 4px #1a1a2e10!important;margin:0!important;min-height:52px!important}
 .item-media-row:has(img) :is([data-direct-product-crop]){display:none!important}
 
 /* Never let inspector cards collapse; the panel scrolls instead */

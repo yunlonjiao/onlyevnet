@@ -26,8 +26,7 @@ export function extraInspectorHtml(collection,index,item,state,{esc,guideLabelTe
  if(collection==='booths'){
    const products=item.products||[];
    return mediaFieldHtml({label:'社团 Logo（可选）',src:item.logo,upload:'data-media-path="booths.'+index+'.logo"',remove:'data-remove-media="booths.'+index+'.logo"'})+
-     '<div class="product-editor"><div class="product-editor-head"><b>制品管理</b></div>'+
-     '<button type="button" class="sidebar-content-row product-manager-entry" data-booth-products-manage="'+index+'"><span class="sidebar-content-copy"><b>制品列表</b></span></button></div>';
+     '<button type="button" class="sidebar-content-row product-manager-entry" data-booth-products-manage="'+index+'"><span class="sidebar-content-copy"><b>制品列表</b></span></button>';
  }
  if(collection==='explore'){
    const pages=[['booths','摊位'],['activities','活动'],['guests','嘉宾'],['guide',guideLabelText()],...(state.customPages||[]).map(p=>[customPageKey(p.id),p.title||'专题页面'])];
