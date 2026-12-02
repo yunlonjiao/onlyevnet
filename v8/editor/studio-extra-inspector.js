@@ -9,7 +9,7 @@ export function extraInspectorHtml(collection,index,item,state,{esc,guideLabelTe
  }
  if(collection==='schedule'){
    const guests=state.guests||[],plans=state.participation||[];
-   return '<div class="reference-panel"><b>关联活动企划</b><label><span>对应活动</span><select data-schedule-plan><option value="">不关联</option>'+plans.map(p=>'<option value="'+esc(p.id)+'" '+(item.participationId===p.id?'selected':'')+'>'+esc(p.title||'活动')+'</option>').join('')+'</select></label></div>'+ 
+   return '<div class="item-fields"><label><span>关联活动企划</span><select data-schedule-plan><option value="">不关联</option>'+plans.map(p=>'<option value="'+esc(p.id)+'" '+(item.participationId===p.id?'selected':'')+'>'+esc(p.title||'活动')+'</option>').join('')+'</select></label></div>'+ 
      '<div class="reference-panel"><b>关联嘉宾</b><div class="reference-list"><span>选择出席这条日程的嘉宾</span>'+guests.map(g=>'<label class="check-row"><input type="checkbox" data-guest-ref="'+esc(g.id)+'" '+((item.guestIds||[]).includes(g.id)?'checked':'')+'><span>'+esc(g.name)+'</span></label>').join('')+'</div></div>';
  }
  if(collection==='guests'){
@@ -40,14 +40,14 @@ export function extraInspectorHtml(collection,index,item,state,{esc,guideLabelTe
    const guests=state.guests||[],linked=(state.schedule||[]).filter(x=>x.participationId===item.id),type=item.activityType||'general',preset=item.preset||'custom';
    const typeOptions=[['general','普通活动'],['interactive','互动活动'],['guest','嘉宾活动'],['live','乐队Live'],['signing','嘉宾签售'],['venue','场地活动']];
    const typePicker=preset==='custom'
-     ?'<div class="reference-panel"><b>活动类型</b><select data-activity-type>'+typeOptions.map(([k,label])=>'<option value="'+k+'" '+(type===k?'selected':'')+'>'+label+'</option>').join('')+'</select></div>'
+     ?'<div class="item-fields"><label><span>活动类型</span><select data-activity-type>'+typeOptions.map(([k,label])=>'<option value="'+k+'" '+(type===k?'selected':'')+'>'+label+'</option>').join('')+'</select></label></div>'
      :'';
    const specialized=preset==='live'
-     ?'<div class="reference-panel activity-special-panel"><b>歌单</b><label><span>每行一首</span><textarea rows="5" data-activity-extra-key="setlist">'+esc(item.setlist||'')+'</textarea></label></div>'
+     ?'<div class="item-fields"><label><span>歌单（每行一首）</span><textarea rows="5" data-activity-extra-key="setlist">'+esc(item.setlist||'')+'</textarea></label></div>'
      :preset==='signing'
-     ?'<div class="reference-panel activity-special-panel"><b>签售规则</b><textarea rows="5" data-activity-extra-key="signingRules">'+esc(item.signingRules||'')+'</textarea></div>'
+     ?'<div class="item-fields"><label><span>签售规则</span><textarea rows="5" data-activity-extra-key="signingRules">'+esc(item.signingRules||'')+'</textarea></label></div>'
      :['stamp','cosplay','itasha','support'].includes(preset)
-     ?'<div class="reference-panel activity-special-panel"><b>开放信息</b><label><span>地点</span><input data-activity-extra-key="activityLocation" value="'+esc(item.activityLocation||'')+'"></label><label><span>开放说明</span><input data-activity-extra-key="availabilityNote" value="'+esc(item.availabilityNote||'开展期间开放')+'"></label></div>'
+     ?'<div class="item-fields"><label><span>活动地点</span><input data-activity-extra-key="activityLocation" value="'+esc(item.activityLocation||'')+'"></label><label><span>开放说明</span><input data-activity-extra-key="availabilityNote" value="'+esc(item.availabilityNote||'开展期间开放')+'"></label></div>'
      :'';
    const guestPanel=guests.length?'<div class="reference-panel"><b>关联嘉宾</b><div class="reference-list">'+guests.map(g=>'<label class="check-row"><input type="checkbox" data-guest-ref="'+esc(g.id)+'" '+((item.guestIds||[]).includes(g.id)?'checked':'')+'><span>'+esc(g.name)+'</span></label>').join('')+'</div></div>':'';
    const needsSchedule=!['stamp','cosplay','itasha','support'].includes(preset);
@@ -56,7 +56,7 @@ export function extraInspectorHtml(collection,index,item,state,{esc,guideLabelTe
  }
  if(collection==='updates'){
    const targets=[['top','首页顶部'],['tickets','票务'],['activities','活动'],['map-home','场地图'],['schedule-home','当天日程'],['guests','嘉宾'],['guide',guideLabelText()],['community','社群']];
-   return '<div class="reference-panel"><b>跳转位置</b><label><span>点击后前往</span><select data-ref="target">'+targets.map(x=>'<option value="'+x[0]+'" '+(item.target===x[0]?'selected':'')+'>'+x[1]+'</option>').join('')+'</select></label></div>';
+   return '<div class="item-fields"><label><span>跳转位置</span><select data-ref="target">'+targets.map(x=>'<option value="'+x[0]+'" '+(item.target===x[0]?'selected':'')+'>'+x[1]+'</option>').join('')+'</select></label></div>';
  }
  return '';
 }
