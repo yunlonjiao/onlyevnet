@@ -463,9 +463,9 @@ test('on a phone removing the hero image clears the thumbnail',async({page})=>{
   await page.locator('[data-page-tool="hero"]:visible').click();
   const row=page.locator('#mNativeApp .inspector-body .mn-media-row').first();
   await expect(row.locator('img')).toHaveCount(1);
-  await row.locator('.mn-media-remove').click();
+  await row.locator('[data-hero-image-remove]').click();
   await expect(row.locator('img')).toHaveCount(0);
-  await expect(row.locator('.mn-media-thumb.empty')).toBeVisible();
+  await expect(row.locator('[data-hero-image]')).toBeVisible();
 });
 
 test('on a phone entry KV shows remove instead of crop when set',async({page})=>{

@@ -283,6 +283,11 @@ function syncHistory(){historyUi.sync()}
 function setDeep(path,value){projectStore.set(path,value)}
 function getDeep(path){return path.split('.').reduce((o,k)=>o?.[/^\d+$/.test(k)?Number(k):k],state)}
 function send(message){if(frameReady&&iframe?.contentWindow)iframe.contentWindow.postMessage(message,ORIGIN)}
+function stripImageActions(root){
+ if(!root)return;
+ const keep='[data-remove-media],[data-hero-image-remove],[data-custom-item-image-remove],[data-cover-kv-remove],[data-kv-image-remove],[data-optional-image-remove],[data-banner-remove],[data-traffic-image-remove],[data-direct-product-remove-image],[data-seo-image-remove],[data-more-map-remove],.item-media-remove,.mn-media-remove,#removeImage';
+ root.querySelectorAll('.item-media-row:has(img),.mn-media-row:has(img)').forEach(row=>row.querySelectorAll('button,a').forEach(el=>{if(!el.matches(keep))el.remove();else el.classList.add('media-action-remove')}));
+}
 function setInspector(kicker,title,html){
  renderInspector(inspector,esc,kicker,title,html);
  if(inspector)inspector.scrollTop=0;
@@ -290,9 +295,9 @@ function setInspector(kicker,title,html){
  if(inspector&&document.querySelector('#canvas')?.classList.contains('mobile')){
   const rename=[['item-media','mn-media'],['item-media-row','mn-media-row'],['item-media-empty','mn-media-empty'],['item-media-thumb','mn-media-thumb'],['item-media-remove','mn-media-remove']];
   inspector.querySelectorAll('.item-media,.item-media-row,.item-media-empty,.item-media-thumb,.item-media-remove').forEach(el=>rename.forEach(([from,to])=>{if(el.classList.contains(from))el.classList.replace(from,to)}));
-  const keep='[data-remove-media],[data-hero-image-remove],[data-custom-item-image-remove],[data-cover-kv-remove],[data-kv-image-remove],[data-optional-image-remove],[data-banner-remove],[data-traffic-image-remove],[data-direct-product-remove-image],[data-seo-image-remove],[data-more-map-remove],.mn-media-remove,#removeImage';
-  inspector.querySelectorAll('.mn-media-row:has(img)').forEach(row=>row.querySelectorAll('button,a').forEach(el=>{if(!el.matches(keep))el.remove()}));
  }
+ // Once an image exists, both desktop and mobile only keep the remove action.
+ stripImageActions(inspector);
  inspector?.querySelectorAll('button').forEach(btn=>btn.classList.add('oe-inspector-action'));
  inspector?.querySelectorAll('.inspector-body label').forEach(el=>el.classList.add('oe-inspector-row'));
  inspector?.querySelectorAll('.inspector-body input:not([type=checkbox]):not([type=radio]),.inspector-body select,.inspector-body textarea').forEach(el=>el.classList.add('oe-inspector-control'));
@@ -496,7 +501,7 @@ const shareUi=createShareDialog({
   checkpoint, save, send, bindInspectorStateInput, toast, qrSvg, downloadSvg, shareTextFor
 });
 function shareText(){return shareTextFor(state,publishRecord)}
-function renderShareDialog(){shareUi.render()}
+function renderShareDialog(){shareUi.render();stripImageActions(document.querySelector('#shareDialog .share-body'))}
 function openShareDialog(){shareUi.open()}
 function openSeoInspector(){shareUi.openSeo()}
 const recapCommit=({structural=false}={})=>{projectStore.commit({structural:false});if(structural)renderRecapDialog()};

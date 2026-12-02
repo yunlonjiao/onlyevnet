@@ -130,7 +130,7 @@ test('guest and activity links stay consistent from both editors',async({page})=
   },{key:stateKey,plan:ids.plan,guest:ids.guest})).toBe(true);
 });
 
-test('desktop featured image uses one labelled upload action',async({page})=>{
+test('desktop featured image uses the shared full-width upload action',async({page})=>{
   await page.setViewportSize({width:1440,height:900});
   await page.goto('/v8/?template=02-scrapbook&project=desktop-featured-upload');
   await page.locator('.page-nav [data-page="home"]').click();
@@ -138,10 +138,8 @@ test('desktop featured image uses one labelled upload action',async({page})=>{
   await page.locator('#contentListPanel [data-open-item]').first().click();
   const upload=page.locator('#inspector .featured-image-field [data-media-path]').first();
   await expect(upload).toBeVisible();
-  await expect(upload).toHaveText('选择 / 裁剪');
+  expect(await upload.evaluate(node=>getComputedStyle(node,'::before').content)).toContain('上传');
   await expect(page.locator('#inspector .featured-image-field .item-media-empty')).toBeHidden();
-  const pseudo=await upload.evaluate(node=>getComputedStyle(node,'::before').content);
-  expect(pseudo).not.toContain('上传');
 });
 
 test('desktop crop selection can be dragged without resetting',async({page})=>{

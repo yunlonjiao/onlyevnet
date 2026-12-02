@@ -40,14 +40,15 @@ test('the first hero upload confirms the crop and refreshes the panel',async({pa
 
   await page.locator('[data-page-tool="hero"]').click();
   const upload=page.locator('[data-hero-image="heroImage"]:visible');
-  await expect(upload).toContainText('上传');
+  expect(await upload.evaluate(el=>getComputedStyle(el,'::before').content)).toContain('上传');
   await upload.click();
   await page.locator('#imageInput').setInputFiles(resolve(process.cwd(),'..','admin/covers/template-01.png'));
   await expect(page.locator('#imageCropDialog')).toBeVisible();
   await page.locator('#cropApply').click();
 
-  await expect(page.locator('[data-hero-image="heroImage"] img')).toBeVisible();
-  await expect(upload).not.toContainText('上传');
+  await expect(page.locator('#inspector .item-media img')).toBeVisible();
+  await expect(page.locator('#inspector [data-hero-image="heroImage"]')).toHaveCount(0);
+  await expect(page.locator('#inspector [data-hero-image-remove="heroImage"]')).toBeVisible();
   await expect.poll(()=>page.evaluate(()=>{
     const key=Object.keys(localStorage).find(k=>k.startsWith('onlyevent-studio-v8:01-ip-only:first-run-upload'));
     return key?String(JSON.parse(localStorage.getItem(key)).heroImage||''):'';
