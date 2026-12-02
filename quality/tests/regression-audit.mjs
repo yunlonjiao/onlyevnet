@@ -173,14 +173,14 @@ await run('mobile: image upload and remove refresh', async () => {
     await page.click('#cropApply');
     await page.waitForTimeout(4500);
     const uploaded = await page.evaluate(() => ({
-      image: !!document.querySelector('#mNativeApp .item-media img'),
+      image: !!document.querySelector('#mNativeApp .mn-media img'),
       remove: !!document.querySelector('#mNativeApp [data-remove-media]')
     }));
     assert(uploaded.image, 'uploaded image did not appear in inspector');
     await page.click('#mNativeApp [data-remove-media]');
     await page.waitForTimeout(900);
     const removed = await page.evaluate(() => ({
-      image: !!document.querySelector('#mNativeApp .item-media img'),
+      image: !!document.querySelector('#mNativeApp .mn-media img'),
       remove: !!document.querySelector('#mNativeApp [data-remove-media]')
     }));
     assert(!removed.image, 'image stayed after remove');
@@ -210,7 +210,7 @@ await run('mobile: map image full-state crop', async () => {
     assert(!errors.some((message) => /state is not defined/.test(message)), 'crop state error: ' + errors.join(' | '));
     const result = await page.evaluate(() => ({
       replace: !!document.querySelector('#mNativeApp #replaceImage'),
-      image: !!document.querySelector('#mNativeApp .item-media img')
+      image: !!document.querySelector('#mNativeApp .mn-media img')
     }));
     assert(result.replace && result.image, 'map image did not refresh: ' + JSON.stringify(result));
     return JSON.stringify(result);
@@ -282,12 +282,12 @@ await run('mobile: media controls and labels', async () => {
     await clickContentText(page, '票务');
     await openFirstItem(page);
     await page.waitForFunction(() => {
-      const label = document.querySelector('#mNativeApp .item-media>span');
+      const label = document.querySelector('#mNativeApp .mn-media>span');
       return !!label && label.getBoundingClientRect().width >= 96;
     }, {timeout: 6000}).catch(() => {});
     const data = await page.evaluate(() => {
-      const empty = document.querySelector('#mNativeApp .item-media-empty');
-      const label = document.querySelector('#mNativeApp .item-media>span');
+      const empty = document.querySelector('#mNativeApp .mn-media-empty');
+      const label = document.querySelector('#mNativeApp .mn-media>span');
       const remove = document.querySelector('#mNativeApp [data-remove-media]');
       return {
         emptyDisplay: empty ? getComputedStyle(empty).display : 'none',
@@ -330,9 +330,9 @@ await run('mobile: featured slot single plus', async () => {
     await clickContentText(page, '活动精选');
     await openFirstItem(page);
     const data = await page.evaluate(() => {
-      const empty = [...document.querySelectorAll('#mNativeApp .item-media-empty')].filter((e) => getComputedStyle(e).display !== 'none');
-      const media = document.querySelector('#mNativeApp .featured-slot-panel .item-media');
-      const buttons = [...document.querySelectorAll('#mNativeApp .featured-slot-panel .item-media-row button')].map((b) => b.textContent.trim());
+      const empty = [...document.querySelectorAll('#mNativeApp .mn-media-empty')].filter((e) => getComputedStyle(e).display !== 'none');
+      const media = document.querySelector('#mNativeApp .featured-slot-panel .mn-media');
+      const buttons = [...document.querySelectorAll('#mNativeApp .featured-slot-panel .mn-media-row button')].map((b) => b.textContent.trim());
       return { empty: empty.length, buttons, media: !!media };
     });
     assert(data.empty === 0, `${data.empty} empty plus boxes visible`);
@@ -419,7 +419,7 @@ await run('flow: ticket edit + crop + save + reopen + publish entry', async () =
     await waitFor(page, () => !!document.querySelector('#mNativeApp #inspector input[data-key="name"]'), 'ticket name input missing after reopen');
     const saved = await page.evaluate(() => ({
       name: document.querySelector('#mNativeApp #inspector input[data-key="name"]')?.value || '',
-      images: [...document.querySelectorAll('#mNativeApp #inspector .item-media img')].length
+      images: [...document.querySelectorAll('#mNativeApp #inspector .mn-media img')].length
     }));
     assert(saved.name === name, `ticket name not persisted: ${saved.name}`);
     assert(saved.images >= 1, 'ticket image not persisted');

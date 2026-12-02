@@ -286,10 +286,12 @@ function send(message){if(frameReady&&iframe?.contentWindow)iframe.contentWindow
 function setInspector(kicker,title,html){
  renderInspector(inspector,esc,kicker,title,html);
  if(inspector)inspector.scrollTop=0;
- // Mobile shows only the image and remove action; drop the upload/re-crop buttons entirely.
+ // Mobile has its own media component namespace; it never shares .item-media with desktop.
  if(inspector&&document.querySelector('#canvas')?.classList.contains('mobile')){
-  const keep='[data-remove-media],[data-hero-image-remove],[data-custom-item-image-remove],[data-cover-kv-remove],[data-kv-image-remove],[data-optional-image-remove],[data-banner-remove],[data-traffic-image-remove],[data-direct-product-remove-image],[data-seo-image-remove],[data-more-map-remove],.item-media-remove,#removeImage';
-  inspector.querySelectorAll('.item-media-row:has(img)').forEach(row=>row.querySelectorAll('button,a').forEach(el=>{if(!el.matches(keep))el.remove()}));
+  const rename=[['item-media','mn-media'],['item-media-row','mn-media-row'],['item-media-empty','mn-media-empty'],['item-media-thumb','mn-media-thumb'],['item-media-remove','mn-media-remove']];
+  inspector.querySelectorAll('.item-media,.item-media-row,.item-media-empty,.item-media-thumb,.item-media-remove').forEach(el=>rename.forEach(([from,to])=>{if(el.classList.contains(from))el.classList.replace(from,to)}));
+  const keep='[data-remove-media],[data-hero-image-remove],[data-custom-item-image-remove],[data-cover-kv-remove],[data-kv-image-remove],[data-optional-image-remove],[data-banner-remove],[data-traffic-image-remove],[data-direct-product-remove-image],[data-seo-image-remove],[data-more-map-remove],.mn-media-remove,#removeImage';
+  inspector.querySelectorAll('.mn-media-row:has(img)').forEach(row=>row.querySelectorAll('button,a').forEach(el=>{if(!el.matches(keep))el.remove()}));
  }
  inspector?.querySelectorAll('button').forEach(btn=>btn.classList.add('oe-inspector-action'));
  inspector?.querySelectorAll('.inspector-body label').forEach(el=>el.classList.add('oe-inspector-row'));

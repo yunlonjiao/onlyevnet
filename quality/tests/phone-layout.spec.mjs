@@ -246,7 +246,7 @@ test('on a phone media inspectors only show the phone upload',async({page})=>{
   await page.goto('/v8/?template=03-creator-market&project=phone-device-media');
   await page.locator('#mNativeApp [data-page="home"]').click();
   await page.locator('[data-page-tool="banner"]:visible').click();
-  const media=page.locator('#mNativeApp .inspector-body .item-media');
+  const media=page.locator('#mNativeApp .inspector-body .mn-media');
   await expect(media).toHaveCount(1);
   await expect(media).toContainText('横幅');
   await expect(page.locator('#mNativeApp .inspector-body')).not.toContainText('桌面');
@@ -367,7 +367,7 @@ test('on a phone the 04 cover uses a named white upload card',async({page})=>{
   await expect(page.locator('#mNativeApp .mn-title')).toHaveText('封面图');
   const body=page.locator('#mNativeApp .inspector-body');
   await expect(body).not.toContainText('快捷操作');
-  const media=body.locator('.item-media');
+  const media=body.locator('.mn-media');
   await expect(media).toHaveCount(1);
   await expect(media).toHaveCSS('background-color','rgb(255, 255, 255)');
 });
@@ -461,11 +461,11 @@ test('on a phone removing the hero image clears the thumbnail',async({page})=>{
   await page.reload();
   await page.locator('#mNativeApp [data-page="home"]').click();
   await page.locator('[data-page-tool="hero"]:visible').click();
-  const row=page.locator('#mNativeApp .inspector-body .item-media-row').first();
+  const row=page.locator('#mNativeApp .inspector-body .mn-media-row').first();
   await expect(row.locator('img')).toHaveCount(1);
-  await row.locator('.item-media-remove').click();
+  await row.locator('.mn-media-remove').click();
   await expect(row.locator('img')).toHaveCount(0);
-  await expect(row.locator('.item-media-thumb.empty')).toBeVisible();
+  await expect(row.locator('.mn-media-thumb.empty')).toBeVisible();
 });
 
 test('on a phone entry KV shows remove instead of crop when set',async({page})=>{
@@ -495,8 +495,8 @@ test('on a phone media cards keep their upload row inside the card',async({page}
   await page.goto('/v8/?template=01-ip-only&project=phone-media-contained');
   await page.locator('#mNativeApp [data-page="booths"]').click();
   await page.evaluate(()=>document.querySelector('#mNativeApp .sidebar-content-row')?.click());
-  const media=page.locator('#mNativeApp .inspector-body .item-media').first();
-  const row=media.locator('.item-media-row');
+  const media=page.locator('#mNativeApp .inspector-body .mn-media').first();
+  const row=media.locator('.mn-media-row');
   const m=await media.boundingBox(),r=await row.boundingBox();
   expect(m.height).toBeGreaterThan(50);
   expect(r.y+r.height).toBeLessThanOrEqual(m.y+m.height+1);
@@ -556,7 +556,7 @@ test('on a phone media fields keep one hero and one full-width upload',async({pa
   await page.locator('[data-page-tool="hero"]:visible').click();
   const hero=page.locator('#mNativeApp .inspector-body');
   await expect(hero).not.toContainText('手机主图');
-  await expect(page.locator('#mNativeApp .inspector-body .item-media')).toHaveCount(1);
+  await expect(page.locator('#mNativeApp .inspector-body .mn-media')).toHaveCount(1);
 
   await page.locator('#mNativeApp [data-mn-back]').click();
   await page.locator('[data-page-tool="map"]:visible').click();
@@ -564,7 +564,7 @@ test('on a phone media fields keep one hero and one full-width upload',async({pa
   await expect(upload).toBeVisible();
   const box=await upload.boundingBox();
   expect(box.width).toBeGreaterThan(200);
-  await expect(page.locator('#mNativeApp .item-media-empty')).toBeHidden();
+  await expect(page.locator('#mNativeApp .mn-media-empty')).toBeHidden();
 });
 
 test('on a phone activity and explore inspectors stay flat',async({page})=>{
