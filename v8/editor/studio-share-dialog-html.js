@@ -1,3 +1,5 @@
+import {mediaFieldHtml} from './media-field-html.js';
+
 export function shareDialogHtml(state,publishRecord,channels,escapeHtml){
   state.seo??={};
   const seo=state.seo,url=publishRecord?.url||'',host=url?url.replace(/^https?:\/\//,'').replace(/\/$/,''):'发布后显示网址';
@@ -8,7 +10,7 @@ export function shareDialogHtml(state,publishRecord,channels,escapeHtml){
   '<section class="share-block"><h3>别人转发时的样子</h3><div class="share-card"><div class="share-card-img">'+(img?'<img src="'+escapeHtml(img)+'" alt="">':'<span>分享封面</span>')+'</div><div class="share-card-text"><b>'+escapeHtml(title)+'</b><small>'+escapeHtml(desc)+'</small><i>'+escapeHtml(host)+'</i></div></div>'+
   '<div class="item-fields"><label><span>分享标题</span><input data-seo-field="ogTitle" value="'+escapeHtml(seo.ogTitle||'')+'" placeholder="留空则使用活动名称"></label>'+
   '<label><span>分享描述</span><textarea data-seo-field="ogDescription" rows="3" placeholder="留空则使用活动简介">'+escapeHtml(seo.ogDescription||'')+'</textarea></label></div>'+
-  '<div class="item-media"><span>分享封面</span><div class="item-media-row">'+(seo.ogImage?'<img src="'+escapeHtml(seo.ogImage)+'" alt="">':'<div class="item-media-empty">＋</div>')+'<div><button type="button" data-seo-image>选择 / 裁剪</button>'+(seo.ogImage?'<button type="button" class="ghost" data-seo-image-remove>移除</button>':'')+'</div></div></div>'+
+  mediaFieldHtml({label:'分享封面',src:seo.ogImage,upload:'data-seo-image',remove:'data-seo-image-remove'})+
   '<p class="inspector-note">封面留空时使用活动主视觉。</p></section>'+
   '<section class="share-block"><h3>发给朋友的话</h3><textarea id="shareMessage" rows="4"></textarea><div class="share-actions"><button type="button" data-share-copy-text>复制文案</button></div></section>'+
   '<details class="share-block"><summary>搜索引擎</summary><div class="item-fields"><label><span>页面标题</span><input data-seo-field="pageTitle" value="'+escapeHtml(seo.pageTitle||'')+'" placeholder="留空则使用活动名称"></label>'+

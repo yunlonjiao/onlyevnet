@@ -63,7 +63,6 @@ function openCustomPageItemsManager(pageId,selectedIndex=-1){
 function openCustomPageItemInspector(pageId,index){
  const pi=customPageIndex(pageId),page=getState().customPages?.[pi],item=page?.items?.[index];if(pi<0||!page||!item)return;
  const preset=customPageFieldLabels(page),path='customPages.'+pi+'.items.'+index;
- const image=item.image?'<img src="'+escapeHtml(item.image)+'" alt="">':'<div class="item-media-empty">＋</div>';
  setInspector('专题内容',preset.itemTitle+' · '+(item.title||String(index+1)),customPageItemInspectorHtml(page,item,index,preset,esc));
  inspector.querySelectorAll('[data-custom-item-field]').forEach(input=>{
    let started=false;

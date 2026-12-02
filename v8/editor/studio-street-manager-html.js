@@ -1,4 +1,5 @@
 import {streetGroups} from '/v8/renderer/street-spotlight.js';
+import {mediaFieldHtml} from './media-field-html.js';
 
 export function streetSummaries(state){
   const groups=streetGroups(state);
@@ -45,8 +46,6 @@ export function streetDetailHtml(state,escapeHtml,name){
     '<div class="item-fields"><label><span>'+escapeHtml(range||'未分配号段')+' · '+group.count+' 个社团</span><input data-street-rename="'+escapeHtml(name)+'" value="'+escapeHtml(name)+'"></label>'+
     '<div class="item-media street-members"><span>街道社团（'+members.length+'）</span><div class="street-member-chips">'+(memberChips||'<span class="street-member-empty">还没有社团</span>')+'</div></div>'+
     (candidates.length?'<div class="item-fields"><label><span>添加社团</span><select data-street-add-booth><option value="">选择社团加入本街道</option>'+options+'</select></label></div>':'<p class="inspector-note">全部社团都已在本街道。</p>')+
-    '<div class="item-media"><span>街道宣传图</span><div class="item-media-row">'+
-    (img?'<img src="'+escapeHtml(img)+'" alt="">':'<div class="item-media-empty">＋</div>')+
-    '<div><button type="button" data-street-image="'+escapeHtml(name)+'">选择 / 裁剪</button>'+(img?'<button type="button" class="ghost" data-street-image-remove="'+escapeHtml(name)+'">移除</button>':'')+'</div></div></div>'+
+    mediaFieldHtml({label:'街道宣传图',src:img,upload:'data-street-image="'+escapeHtml(name)+'"',remove:'data-street-image-remove="'+escapeHtml(name)+'"'})+
     '<div class="item-actions"><button type="button" class="danger" data-street-delete="'+escapeHtml(name)+'">删除街道</button></div></div></div>';
 }

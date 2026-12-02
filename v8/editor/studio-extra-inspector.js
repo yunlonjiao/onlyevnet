@@ -1,10 +1,11 @@
+import {mediaFieldHtml} from './media-field-html.js';
+
 export function extraInspectorHtml(collection,index,item,state,{esc,guideLabelText,customPageKey,guestPlatformName}){
  if(collection==='featuredActivities'){
    const options=(state.participation||[]).map(a=>'<option value="'+esc(a.id)+'" '+(a.id===item.participationId?'selected':'')+'>'+esc(a.title||'活动')+'</option>').join('');
    const linkedIndex=(state.participation||[]).findIndex(a=>a.id===item.participationId);
-   const image=item.image?'<img src="'+esc(item.image)+'" alt="">':'<div class="item-media-empty">＋</div>';
    return '<div class="item-fields featured-slot-fields">'+
-     '<label class="featured-image-field"><span>精选活动图片</span><div class="item-media-row">'+image+'<div><button type="button" data-media-path="featuredActivities.'+index+'.image">选择 / 裁剪</button>'+(item.image?'<button type="button" data-remove-media="featuredActivities.'+index+'.image" class="ghost">移除</button>':'')+'</div></div></label>'+
+     mediaFieldHtml({tag:'label',bare:true,extraClass:'featured-image-field',label:'精选活动图片',src:item.image,upload:'data-media-path="featuredActivities.'+index+'.image"',remove:'data-remove-media="featuredActivities.'+index+'.image"'})+
      '<label><span>选择已有活动</span><select data-featured-activity-select><option value="">未选择</option>'+options+'</select></label></div><p class="inspector-note">这里只决定首页展示哪一个活动，活动内容仍在「活动」里统一维护。</p>';
  }
  if(collection==='schedule'){
@@ -17,17 +18,16 @@ export function extraInspectorHtml(collection,index,item,state,{esc,guideLabelTe
    const plans=state.participation||[];
    const schedule=state.schedule||[];
    const socialLinks=Array.isArray(item.socialLinks)?item.socialLinks:[];
-   const image=item.image?'<img src="'+esc(item.image)+'" alt="">':'<div class="item-media-empty">＋</div>';
    const typePanel='<div class="reference-panel"><b>嘉宾类型</b><div class="guest-type-row">'+guestTypes.map(([key,label])=>'<button type="button" class="'+(item.guestType===key?'active':'')+'" data-guest-type="'+key+'">'+label+'</button>').join('')+'</div></div>';
     const socialPanel='<div class="reference-panel guest-social-editor"><div class="guest-social-editor-head"><b>个人平台</b><button type="button" data-guest-social-add>＋ 添加平台</button></div>'+
      '<div class="guest-social-editor-list">'+(socialLinks.length?socialLinks.map((link,j)=>'<div class="guest-social-editor-row"><span class="guest-platform-detected">'+esc(guestPlatformName(link.url))+'</span><input data-guest-social-url="'+j+'" value="'+esc(link.url||'')+'" placeholder="粘贴个人主页地址"><button type="button" class="ghost" data-guest-social-remove="'+j+'">×</button></div>').join(''):'<p class="inspector-note">添加个人主页地址后会自动识别平台；一个平台一条地址。</p>')+'</div></div>';
-   return '<div class="item-media"><span>嘉宾宣传图</span><div class="item-media-row">'+image+'<div><button data-media-path="guests.'+index+'.image">选择 / 裁剪</button>'+(item.image?'<button data-remove-media="guests.'+index+'.image" class="ghost">移除</button>':'')+'</div></div></div>'+
+   return mediaFieldHtml({label:'嘉宾宣传图',src:item.image,upload:'data-media-path="guests.'+index+'.image"',remove:'data-remove-media="guests.'+index+'.image"'})+
      typePanel+socialPanel+
      '<div class="reference-panel guest-link-panel"><b>关联活动</b><div class="reference-list"><span>活动企划</span>'+(plans.length?plans.map(a=>'<label class="check-row"><input type="checkbox" data-guest-plan-ref="'+esc(a.id)+'" '+((a.guestIds||[]).includes(item.id)?'checked':'')+'><span>'+esc(a.title||'活动')+'</span></label>').join(''):'<span class="muted">暂无活动企划</span>')+'</div><div class="reference-list"><span>当天日程</span>'+(schedule.length?schedule.map(a=>'<label class="check-row"><input type="checkbox" data-guest-schedule-ref="'+esc(a.id)+'" '+((a.guestIds||[]).includes(item.id)?'checked':'')+'><span>'+esc((a.time?a.time+' ':'')+(a.title||'日程'))+'</span></label>').join(''):'<span class="muted">暂无当天日程</span>')+'</div></div>';
  }
  if(collection==='booths'){
-   const products=item.products||[],logo=item.logo?'<img src="'+esc(item.logo)+'" alt="">':'<div class="item-media-empty">＋</div>';
-   return '<div class="item-media"><span>社团 Logo（可选）</span><div class="item-media-row">'+logo+'<div><button data-media-path="booths.'+index+'.logo">选择 Logo</button>'+(item.logo?'<button data-remove-media="booths.'+index+'.logo" class="ghost">移除</button>':'')+'</div></div></div>'+
+   const products=item.products||[];
+   return mediaFieldHtml({label:'社团 Logo（可选）',src:item.logo,upload:'data-media-path="booths.'+index+'.logo"',remove:'data-remove-media="booths.'+index+'.logo"'})+
      '<div class="product-editor"><div class="product-editor-head"><b>制品管理</b></div>'+
      '<button type="button" class="sidebar-content-row product-manager-entry" data-booth-products-manage="'+index+'"><span class="sidebar-content-copy"><b>制品列表</b></span></button></div>';
  }
