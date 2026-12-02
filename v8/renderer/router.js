@@ -66,8 +66,8 @@ export function createRouter({qs:$,qsa:qa,getState,getMode,renderParticipation,o
     qa('[data-custom-nav]').forEach(x=>x.remove());
     pages.forEach(page=>{
       const key='custom-'+page.id,label=page.title||'专题页面';
-      if(desktop){const a=document.createElement('a');a.href='#'+key;a.dataset.targetMode='page';a.dataset.pageLink=key;a.dataset.customNav='1';a.innerHTML='<strong></strong>';a.querySelector('strong').textContent=label;desktop.appendChild(a)}
-      if(mobile){const a=document.createElement('a');a.href='#'+key;a.dataset.targetMode='page';a.dataset.pageLink=key;a.dataset.customNav='1';a.innerHTML='<strong></strong>';a.querySelector('strong').textContent=label;mobile.appendChild(a)}
+      if(desktop){const a=document.createElement('a');a.href='#'+key;a.dataset.targetMode='page';a.dataset.pageLink=key;a.dataset.customNav='1';a.textContent=label;a.title=label;desktop.appendChild(a)}
+      if(mobile){const a=document.createElement('a');a.href='#'+key;a.dataset.targetMode='page';a.dataset.pageLink=key;a.dataset.customNav='1';a.textContent=label;a.title=label;mobile.appendChild(a)}
     });
   }
   function applyModules(){
