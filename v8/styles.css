@@ -779,7 +779,6 @@ body.previewing .canvas-stage:before{display:none}
 
 /* Studio 8.33.52 — simplified direct product editor */
 .product-direct-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:12px 0}
-.inspector-body>.product-direct-head{margin-top:12px!important}
 .product-direct-head .ghost,.product-editor-head button{width:auto;min-height:44px;height:44px;padding:0 14px;border-radius:10px;font-size:13px;font-weight:700;box-shadow:none}
 .product-direct-head span{font-size:9px;color:#8a8490}
 .product-direct-head b{font-size:18px}
@@ -1933,8 +1932,9 @@ body.m-native-view .sidebar{backdrop-filter:none;-webkit-backdrop-filter:none;ba
 #mNativeApp .inspector-body .entry-switch input:checked+i:before{transform:translateX(18px)!important}
 
 /* One inspector rhythm for every template */
-.inspector-body{--oe-inspector-gap:16px;padding-top:8px!important}
+.inspector-body{--oe-inspector-gap:12px;padding-top:0!important}
 .inspector-body>*{margin-top:0!important;margin-bottom:0!important}
+.inspector-body>*:first-child{margin-top:12px!important}
 .inspector-body>*+*{margin-top:var(--oe-inspector-gap)!important}
 
 .inspector-body .entry-animation-inspector{display:flex!important;flex-direction:column!important;gap:10px!important;margin:0!important}
