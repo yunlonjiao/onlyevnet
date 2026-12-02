@@ -432,7 +432,10 @@ background:#f4f2f7;border:0;border-left:0}
 .palette-field{display:grid;gap:6px;margin-top:12px!important;padding:12px 14px!important;background:transparent!important;border:0!important;box-shadow:none!important}
 .palette-field>span{font-size:13px;font-weight:700;color:#2c2c33}
 .palette-picker{display:flex;align-items:center;gap:8px;min-width:0}
-.palette-picker input[type=color]{width:42px!important;min-width:42px!important;height:32px!important;min-height:32px!important;padding:0!important;border:1px solid #e3e3e9;border-radius:8px;background:#fff;cursor:pointer;flex:0 0 42px!important}
+.palette-picker input[type=color]{width:42px!important;min-width:42px!important;height:32px!important;min-height:32px!important;padding:0!important;border:0!important;border-radius:8px!important;background:transparent!important;cursor:pointer;flex:0 0 42px!important;overflow:hidden;appearance:none;-webkit-appearance:none}
+.palette-picker input[type=color]::-webkit-color-swatch-wrapper{padding:0!important;border:0!important}
+.palette-picker input[type=color]::-webkit-color-swatch{border:0!important;border-radius:8px!important;padding:0!important}
+.palette-picker input[type=color]::-moz-color-swatch{border:0!important;border-radius:8px!important}
 .palette-picker b{font-size:12px;font-weight:700;color:#55525f;font-variant-numeric:tabular-nums;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .palette-picker [data-palette-reset]{margin-left:auto;flex:none;min-height:30px;padding:0 10px;border:1px solid #e3e3e9;border-radius:8px;background:#fff;color:#55525f;font-size:11px;font-weight:700;cursor:pointer}
 #mNativeApp .palette-field{padding:12px 14px!important;background:#fff!important;border-radius:14px!important;margin:0!important}
