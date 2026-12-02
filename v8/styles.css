@@ -2069,3 +2069,22 @@ body.m-native-open{overflow:hidden!important;overflow-y:hidden!important}
 #mNativeApp .inspector-body .item-media-row:not(:has(img)):not([data-more-map]) #replaceImage{width:100%!important;min-height:44px!important;height:44px!important;padding:0 14px!important;border:0!important;border-radius:12px!important;background:#eef3f8!important;color:transparent!important;font-size:0!important;display:flex!important;align-items:center!important;justify-content:center!important;box-shadow:none!important}
 .inspector-body .item-media-row:not(:has(img)):not([data-more-map]) #replaceImage:before,
 #mNativeApp .inspector-body .item-media-row:not(:has(img)):not([data-more-map]) #replaceImage:before{content:'＋ 上传'!important;color:#3f5f7a!important;font-size:13px!important;line-height:1!important;font-weight:700!important;display:block!important}
+/* More venue maps: title on its own row, upload full width, remove compact */
+.inspector-body .more-maps-editor .item-media-row[data-more-map],
+#mNativeApp .inspector-body .more-maps-editor .item-media-row[data-more-map]{display:grid!important;grid-template-columns:72px minmax(0,1fr)!important;gap:10px!important;align-items:start!important}
+.inspector-body .more-maps-editor .item-media-row[data-more-map]:not(:has(img)),
+#mNativeApp .inspector-body .more-maps-editor .item-media-row[data-more-map]:not(:has(img)){grid-template-columns:minmax(0,1fr)!important}
+.inspector-body .more-maps-editor .item-media-row[data-more-map]:not(:has(img)) .item-media-empty,
+#mNativeApp .inspector-body .more-maps-editor .item-media-row[data-more-map]:not(:has(img)) .item-media-empty{display:none!important}
+.inspector-body .more-maps-editor .item-media-row[data-more-map]>div:last-child,
+#mNativeApp .inspector-body .more-maps-editor .item-media-row[data-more-map]>div:last-child{display:grid!important;grid-template-columns:minmax(0,1fr) auto!important;gap:6px 8px!important;width:100%!important;min-width:0!important;align-items:center!important}
+.inspector-body .more-maps-editor .item-media-row[data-more-map] input,
+#mNativeApp .inspector-body .more-maps-editor .item-media-row[data-more-map] input{grid-column:1/-1!important;width:100%!important}
+.inspector-body .more-maps-editor .item-media-row[data-more-map]:not(:has(img)) [data-more-map-replace],
+#mNativeApp .inspector-body .more-maps-editor .item-media-row[data-more-map]:not(:has(img)) [data-more-map-replace]{grid-column:1!important;width:100%!important;height:44px!important;min-height:44px!important;border:0!important;border-radius:12px!important;background:#eef3f8!important;color:transparent!important;font-size:0!important;box-shadow:none!important;display:flex!important;align-items:center!important;justify-content:center!important}
+.inspector-body .more-maps-editor .item-media-row[data-more-map]:not(:has(img)) [data-more-map-replace]:before,
+#mNativeApp .inspector-body .more-maps-editor .item-media-row[data-more-map]:not(:has(img)) [data-more-map-replace]:before{content:'＋ 上传'!important;color:#3f5f7a!important;font-size:13px!important;font-weight:700!important}
+.inspector-body .more-maps-editor .item-media-row[data-more-map] [data-more-map-remove],
+#mNativeApp .inspector-body .more-maps-editor .item-media-row[data-more-map] [data-more-map-remove]{grid-column:2!important;width:auto!important;height:44px!important;min-height:44px!important;padding:0 14px!important;border:1px solid #e3e3e9!important;border-radius:12px!important;background:#fff!important;color:#d14343!important;font-size:12px!important;white-space:nowrap!important;box-shadow:none!important}
+.inspector-body .more-maps-editor>#addMoreMap,
+#mNativeApp .inspector-body .more-maps-editor>#addMoreMap{width:100%!important;height:44px!important;min-height:44px!important;margin-top:10px!important;border:0!important;border-radius:12px!important;background:#eef3f8!important;color:#3f5f7a!important;font-size:13px!important;font-weight:700!important;box-shadow:none!important}
