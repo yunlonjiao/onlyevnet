@@ -464,6 +464,14 @@ background:#f4f2f7;border:0;border-left:0}
 #mNativeApp .inspector-body .product-manager-entry,
 .studio-desktop .inspector-body .product-item-actions button,
 #mNativeApp .inspector-body .product-item-actions button{border-radius:10px!important}
+.studio-desktop .inspector-body .product-direct-head .ghost,
+#mNativeApp .inspector-body .product-direct-head .ghost,
+.studio-desktop .inspector-body .product-editor-head button,
+#mNativeApp .inspector-body .product-editor-head button,
+.studio-desktop .inspector-body .product-manager-name-row,
+#mNativeApp .inspector-body .product-manager-name-row{border-radius:10px!important;height:44px!important;min-height:44px!important}
+.studio-desktop .inspector-body .product-manager-tools button,
+#mNativeApp .inspector-body .product-manager-tools button{border-radius:10px!important;width:34px!important;min-width:34px!important;height:34px!important;min-height:34px!important}
 
 /* compact adaptive inspector inputs */
 .inspector textarea{min-height:36px;field-sizing:content;overflow:hidden;resize:none}
@@ -557,7 +565,8 @@ background:#f4f2f7;border:0;border-left:0}
 .sidebar-content-thumb img{width:100%;height:100%;object-fit:cover}.sidebar-content-copy{display:grid;gap:2px;min-width:0}.sidebar-content-copy b,.sidebar-content-copy small{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.sidebar-content-copy b{font-size:9.5px}.sidebar-content-copy small{font-size:8px;color:#96969f}.sidebar-content-row>i{font-style:normal;color:#aaa}
 .product-manager-entry{grid-template-columns:minmax(0,1fr);min-height:44px;padding:0 12px;border:0;border-radius:10px;background:#f7f7fa}
 .product-manager-entry .sidebar-content-copy b{overflow:visible;text-overflow:clip;white-space:normal}
-.product-manager-name-row{grid-template-columns:minmax(0,1fr);padding:10px 12px}
+.product-manager-name-row{grid-template-columns:minmax(0,1fr);min-height:44px;height:44px;padding:0 12px;border-radius:10px}
+.product-editor .sidebar-content-rows{gap:8px}
 .product-manager-name-row .sidebar-content-copy b{overflow:visible;text-overflow:clip;white-space:normal;line-height:1.4}
 .sidebar-content-add{width:100%;margin-top:7px;border:1px solid #d7d1f8;background:#f5f2ff;border-radius:9px;padding:8px;color:#6555c7;font-size:9px;font-weight:850;cursor:pointer}.sidebar-content-add:hover{background:#eee9ff}
 .module-switches{margin-top:0}.inspector-status{display:inline-flex;align-items:center;gap:5px;font-size:8px;font-weight:800;color:#7d7d86}.inspector-status i{width:6px;height:6px;border-radius:50%;background:#23a36d;box-shadow:0 0 0 3px rgba(35,163,109,.10)}
@@ -770,7 +779,7 @@ body.previewing .canvas-stage:before{display:none}
 
 /* Studio 8.33.52 — simplified direct product editor */
 .product-direct-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:12px}
-.product-direct-head .ghost,.product-editor-head button{width:auto;min-height:40px;padding:0 14px;border-radius:10px;font-size:12px;box-shadow:none}
+.product-direct-head .ghost,.product-editor-head button{width:auto;min-height:44px;height:44px;padding:0 14px;border-radius:10px;font-size:13px;font-weight:700;box-shadow:none}
 .product-direct-head span{font-size:9px;color:#8a8490}
 .product-direct-head b{font-size:18px}
 .product-direct-media{margin-top:0}
@@ -852,10 +861,10 @@ body.previewing .canvas-stage:before{display:none}
 .page-nav .custom-page-row-delete{width:28px;min-width:28px;height:28px;min-height:28px;margin-right:6px;color:#aaa6b0;font-size:15px;opacity:.38;transform:none}
 .custom-page-row:hover .custom-page-row-delete{opacity:1}
 .page-nav .custom-page-row-delete:hover{background:#fff0f0;color:#c43d3d}
-.product-manager-row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:5px;align-items:center}
-.product-manager-tools{display:flex;gap:3px}
+.product-manager-row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;align-items:center}
+.product-manager-tools{display:flex;gap:6px}
 .product-manager-tools button{
-  width:28px;height:28px;padding:0;border-radius:8px;background:#f7f7fa;color:#777781
+  width:34px;min-width:34px;height:34px;min-height:34px;padding:0;border-radius:10px;background:#f7f7fa;color:#777781
 }
 .product-manager-tools button:disabled{opacity:.28;cursor:not-allowed}
 
