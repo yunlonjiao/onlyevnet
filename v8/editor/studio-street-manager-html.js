@@ -1,5 +1,6 @@
 import {streetGroups} from '/v8/renderer/street-spotlight.js';
 import {mediaFieldHtml} from './media-field-html.js';
+import {fieldRow, fieldsBlock} from './studio-inspector-primitives.js';
 
 export function streetSummaries(state){
   const groups=streetGroups(state);
@@ -41,11 +42,15 @@ export function streetDetailHtml(state,escapeHtml,name){
   const candidates=booths.filter((b)=>boothStreetName(b)!==name);
   const memberChips=members.map((b)=>'<span class="street-member-chip">'+escapeHtml([b.no,b.name].filter(Boolean).join(' · ')||'未命名社团')+'</span>').join('');
   const options=candidates.map((b)=>'<option value="'+escapeHtml(String(b.id||''))+'">'+escapeHtml([b.no,b.name].filter(Boolean).join(' · ')||'未命名社团')+'</option>').join('');
+  const rename=fieldsBlock([fieldRow(escapeHtml(range||'未分配号段')+' · '+group.count+' 个社团','<input data-street-rename="'+escapeHtml(name)+'" value="'+escapeHtml(name)+'">')]);
+  const add=candidates.length
+    ?fieldsBlock([fieldRow('添加社团','<select data-street-add-booth><option value="">选择社团加入本街道</option>'+options+'</select>')])
+    :'<p class="inspector-note">全部社团都已在本街道。</p>';
   return '<div class="entry-animation-inspector street-detail-view">'+
     '<button type="button" class="street-back" data-street-back>← 街道列表</button>'+
-    '<div class="item-fields"><label><span>'+escapeHtml(range||'未分配号段')+' · '+group.count+' 个社团</span><input data-street-rename="'+escapeHtml(name)+'" value="'+escapeHtml(name)+'"></label>'+
+    rename+
     '<div class="item-media street-members"><span>街道社团（'+members.length+'）</span><div class="street-member-chips">'+(memberChips||'<span class="street-member-empty">还没有社团</span>')+'</div></div>'+
-    (candidates.length?'<div class="item-fields"><label><span>添加社团</span><select data-street-add-booth><option value="">选择社团加入本街道</option>'+options+'</select></label></div>':'<p class="inspector-note">全部社团都已在本街道。</p>')+
+    add+
     mediaFieldHtml({label:'街道宣传图',src:img,upload:'data-street-image="'+escapeHtml(name)+'"',remove:'data-street-image-remove="'+escapeHtml(name)+'"'})+
-    '<div class="item-actions"><button type="button" class="danger" data-street-delete="'+escapeHtml(name)+'">删除街道</button></div></div></div>';
+    '<div class="item-actions"><button type="button" class="danger" data-street-delete="'+escapeHtml(name)+'">删除街道</button></div></div>';
 }

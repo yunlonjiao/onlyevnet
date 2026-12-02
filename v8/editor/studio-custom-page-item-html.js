@@ -1,12 +1,15 @@
 import {mediaFieldHtml} from './media-field-html.js';
+import {fieldRow, fieldsBlock, itemHeadHtml, itemToolsHtml} from './studio-inspector-primitives.js';
 
 export function customPageItemInspectorHtml(page,item,index,preset,escapeHtml){
-  return '<div class="item-inspector-head"><div><b>'+String(index+1).padStart(2,'0')+' / '+String(page.items.length).padStart(2,'0')+'</b></div><div class="item-tools"><button data-custom-item-op="up" title="上移" aria-label="上移" '+(index===0?'disabled':'')+'>↑ 上移</button><button data-custom-item-op="down" title="下移" aria-label="下移" '+(index===page.items.length-1?'disabled':'')+'>↓ 下移</button></div></div>'+
-   '<div class="item-fields">'+
-   '<label><span>'+escapeHtml(preset.titleLabel)+'</span><input data-custom-item-field="title" value="'+escapeHtml(item.title||'')+'"></label>'+
-   '<label><span>'+escapeHtml(preset.metaLabel)+'</span><input data-custom-item-field="meta" value="'+escapeHtml(item.meta||'')+'"></label>'+
-   '<label><span>'+escapeHtml(preset.textLabel)+'</span><textarea data-custom-item-field="text" rows="4">'+escapeHtml(item.text||'')+'</textarea></label>'+
-   '<label><span>外部链接（可选）</span><input data-custom-item-field="url" value="'+escapeHtml(item.url||'')+'"></label>'+
-   '</div>'+mediaFieldHtml({label:'展示图片',src:item.image,upload:'data-custom-item-image',remove:'data-custom-item-image-remove'})+
-   '<div class="item-actions"><button data-custom-item-op="add">＋ 添加</button><button data-custom-item-op="delete" class="danger">删除</button></div>';
+  const head=itemHeadHtml(index,page.items.length,itemToolsHtml('data-custom-item-op="up"','data-custom-item-op="down"',index===0,index===page.items.length-1));
+  const fields=fieldsBlock([
+    fieldRow(escapeHtml(preset.titleLabel),'<input data-custom-item-field="title" value="'+escapeHtml(item.title||'')+'">'),
+    fieldRow(escapeHtml(preset.metaLabel),'<input data-custom-item-field="meta" value="'+escapeHtml(item.meta||'')+'">'),
+    fieldRow(escapeHtml(preset.textLabel),'<textarea data-custom-item-field="text" rows="4">'+escapeHtml(item.text||'')+'</textarea>'),
+    fieldRow('外部链接（可选）','<input data-custom-item-field="url" value="'+escapeHtml(item.url||'')+'">')
+  ]);
+  return head+fields+
+    mediaFieldHtml({label:'展示图片',src:item.image,upload:'data-custom-item-image',remove:'data-custom-item-image-remove'})+
+    '<div class="item-actions"><button data-custom-item-op="add">＋ 添加</button><button data-custom-item-op="delete" class="danger">删除</button></div>';
 }
