@@ -835,6 +835,9 @@ body.previewing .canvas-stage:before{display:none}
 }
 .page-nav .custom-page-row-tools button:disabled{opacity:.22;cursor:not-allowed}
 .page-nav .custom-page-row-tools button:not(:disabled):hover{background:#f2f0f7;color:#5f55a8}
+.page-nav .custom-page-row-delete{width:28px;min-width:28px;height:28px;min-height:28px;margin-right:6px;color:#aaa6b0;font-size:15px;opacity:.38;transform:none}
+.custom-page-row:hover .custom-page-row-delete{opacity:1}
+.page-nav .custom-page-row-delete:hover{background:#fff0f0;color:#c43d3d}
 .product-manager-row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:5px;align-items:center}
 .product-manager-tools{display:flex;gap:3px}
 .product-manager-tools button{

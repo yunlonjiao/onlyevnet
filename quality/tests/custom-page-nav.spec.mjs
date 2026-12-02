@@ -32,6 +32,7 @@ test('custom page row stays one line and visitor navigation uses the title only'
   }
   await expect(page.locator('[data-custom-page-nav="settings"]')).toHaveCount(0);
   await expect(page.locator('[data-delete-custom-page]')).toHaveCount(0);
+  await expect(page.locator('#customPageRows [data-delete-custom-page-row]')).toBeVisible();
 
 });
 

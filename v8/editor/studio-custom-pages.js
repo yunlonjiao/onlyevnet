@@ -6,6 +6,7 @@ function renderCustomPageRows(){
  box.innerHTML=customPageRowsHtml(pages,{customPageKey,presets:CUSTOM_PAGE_PRESETS,escapeHtml:esc});
 
  box.querySelectorAll('[data-move-custom-page]').forEach(btn=>btn.addEventListener('click',e=>{e.stopPropagation();moveCustomPage(btn.dataset.moveCustomPage,Number(btn.dataset.dir))}));
+ box.querySelectorAll('[data-delete-custom-page-row]').forEach(btn=>btn.addEventListener('click',e=>{e.stopPropagation();removeCustomPage(btn.dataset.deleteCustomPageRow)}));
 }
 function openCustomPageCreator(){
  setInspector('创建页面','选择页面预设',
@@ -27,6 +28,16 @@ function createCustomPage(presetKey){
  const page={id:uid('cp'),preset:presetKey,layout:CUSTOM_PAGE_LAYOUTS[presetKey]||'gallery',title:preset.title,eyebrow:preset.eyebrow,intro:'',ratio:preset.ratio||1.333333,items:buildCustomPageStarterItems(presetKey)};
  getState().customPages??=[];getState().customPages.push(page);save();renderCustomPageRows();send({type:'OE_REPLACE_STATE',state:getState()});
  setStudioPage(customPageKey(page.id));
+}
+function removeCustomPage(pageId){
+ const i=customPageIndex(pageId),page=getState().customPages?.[i];if(i<0||!page)return;
+ checkpoint();
+ const key=customPageKey(page.id);
+ getState().customPages.splice(i,1);
+ (getState().venueMap?.links||[]).forEach(link=>{if(link.target===key){link.target='activities';link.itemType='page';link.itemId=''}});
+ save();renderCustomPageRows();send({type:'OE_REPLACE_STATE',state:getState()});syncContentCounts();
+ if(getCurrentPage()===key)setStudioPage('home');
+ toast('页面已删除，可使用撤销恢复');
 }
 function openCustomPageSettings(pageId){
  const i=customPageIndex(pageId),page=getState().customPages?.[i];if(i<0||!page)return;
