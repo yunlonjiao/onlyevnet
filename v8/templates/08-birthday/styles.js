@@ -1,0 +1,10 @@
+import {coreStyle} from '../shared-sections.js';
+import {style} from './styles/style.js';
+import {heroStyle} from './styles/heroStyle.js';
+import {referenceStyle} from './styles/referenceStyle.js';
+import {boardStyle} from './styles/boardStyle.js';
+import {ownStyle} from './styles/ownStyle.js';
+import {featuredFix} from './styles/featuredFix.js';
+import {featuredShape} from './styles/featuredShape.js';
+
+export const previewStyle=coreStyle+style+heroStyle+referenceStyle+ownStyle+featuredFix+boardStyle+featuredShape;
