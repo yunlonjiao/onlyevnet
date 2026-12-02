@@ -33,7 +33,7 @@ export function createItemMutations({
         collection === 'explore' ? {id: uid('ml'), label: '新探索入口', target: 'activities', itemType: 'page', itemId: ''} :
         collection === 'tickets' ? {id: uid('t'), name: '新票种', price: '¥0', gift: '', note: '', image: ''} :
         collection === 'guide' ? {id: uid('gd'), preset: 'custom', title: '新指南内容', label: 'GUIDE', text: ''} :
-        collection === 'guests' ? {id: uid('g'), guestType: 'person', name: '新嘉宾', role: 'GUEST', members: '', attendanceNote: '', works: '', intro: '', image: '', socialLinks: []} :
+        collection === 'guests' ? {id: uid('g'), guestType: 'person', name: '新嘉宾', role: 'GUEST', members: '', works: '', intro: '', image: '', socialLinks: []} :
         collection === 'booths' ? {id: uid('b'), no: '', name: '新摊位', logo: '', type: '', intro: '', products: [{id: uid('p'), name: '新制品', tag: '', price: '', note: '', image: ''}]} :
         collection === 'updates' ? {id: uid('u'), date: '', title: '新更新', target: 'top'} :
         collection === 'participation' ? {id: uid('pa'), preset: 'custom', activityType: 'general', title: '新活动', text: '', detail: '', participationMode: '自由参加', requirements: '', rules: '', signingRules: '', activityLocation: '', availabilityNote: '', setlist: '', image: '', target: 'activities', url: '', guestIds: []} :

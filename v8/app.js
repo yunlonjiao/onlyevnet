@@ -179,6 +179,7 @@ delete state.entryAnimation.organizer;
 delete state.entryAnimation.serial;
 publishRecord=loadPublishRecord(PUBLISH_STORAGE);
 state=migrateProjectState({state,template:activeTemplate,storageKey:STORAGE,writeJson,uid,customPageLayouts:CUSTOM_PAGE_LAYOUTS,guideOldPlaceholderText:GUIDE_OLD_PLACEHOLDER_TEXT});
+(state.guests||[]).forEach(guest=>{delete guest.attendanceNote});
 const removedCustomPages=Number(state.customPagesReset||0)<1;
 if(removedCustomPages){state.customPages=[];state.customPagesReset=1}
 const toast=createToast(toastEl);
