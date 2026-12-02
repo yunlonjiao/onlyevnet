@@ -2069,7 +2069,9 @@ body.m-native-open{overflow:hidden!important;overflow-y:hidden!important}
 .inspector-body .reference-list .check-row,.inspector-body .item-fields .check-row{margin:0!important;padding:4px 0!important;background:transparent!important;border:0!important;border-radius:0!important;box-shadow:none!important}
 .inspector-body .item-media-row{gap:12px!important}
 .inspector-body .item-actions{margin-top:12px!important;padding-top:12px!important}
+.inspector-body .item-media-row:has(img)>div:last-child{display:flex!important;align-items:center!important;justify-content:center!important;width:100%!important}
 }
+#mNativeApp .mn-media-row:has(img)>div:last-child{justify-content:center!important}
 .entry-switch i{overflow:hidden!important;border-radius:999px!important}
 .entry-switch i:before{position:absolute!important;left:3px!important;top:3px!important;width:20px!important;height:20px!important;margin:0!important;transform:translateX(0)!important}
 .entry-switch input:checked+i:before{transform:translateX(18px)!important}
