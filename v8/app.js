@@ -286,6 +286,11 @@ function send(message){if(frameReady&&iframe?.contentWindow)iframe.contentWindow
 function setInspector(kicker,title,html){
  renderInspector(inspector,esc,kicker,title,html);
  if(inspector)inspector.scrollTop=0;
+ // Mobile shows only the image and remove action; drop the upload/re-crop buttons entirely.
+ if(inspector&&document.querySelector('#canvas')?.classList.contains('mobile')){
+  const keep='[data-remove-media],[data-hero-image-remove],[data-custom-item-image-remove],[data-cover-kv-remove],[data-kv-image-remove],[data-optional-image-remove],[data-banner-remove],[data-traffic-image-remove],[data-direct-product-remove-image],[data-seo-image-remove],[data-more-map-remove],.item-media-remove,#removeImage';
+  inspector.querySelectorAll('.item-media-row:has(img)').forEach(row=>row.querySelectorAll('button,a').forEach(el=>{if(!el.matches(keep))el.remove()}));
+ }
  inspector?.querySelectorAll('button').forEach(btn=>btn.classList.add('oe-inspector-action'));
  inspector?.querySelectorAll('.inspector-body label').forEach(el=>el.classList.add('oe-inspector-row'));
  inspector?.querySelectorAll('.inspector-body input:not([type=checkbox]):not([type=radio]),.inspector-body select,.inspector-body textarea').forEach(el=>el.classList.add('oe-inspector-control'));
