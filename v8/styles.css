@@ -1972,6 +1972,7 @@ body.m-native-view .sidebar{backdrop-filter:none;-webkit-backdrop-filter:none;ba
 
 /* Entry animation switch card */
 #mNativeApp .entry-enabled-row{background:#fff!important;border:0!important;border-radius:14px!important;padding:14px!important;min-height:56px;box-shadow:0 1px 4px #1a1a2e10!important}
+.inspector-body label.entry-switch{display:block!important;position:relative!important;width:44px!important;min-width:44px!important;height:26px!important;padding:0!important;margin:0!important;border:0!important;border-radius:999px!important;background:transparent!important;overflow:visible!important;flex:none!important}
 .entry-switch{position:relative;display:block;width:44px;min-width:44px;height:26px;flex:none;cursor:pointer}
 .entry-switch:before{display:none!important}
 .entry-switch input{position:absolute;inset:0;opacity:0;width:100%;height:100%;margin:0;cursor:pointer;z-index:2}
@@ -2045,4 +2046,8 @@ body.m-native-open{overflow:hidden!important;overflow-y:hidden!important}
  .inspector-body .item-actions{margin-top:16px!important;padding-top:14px!important}
  .inspector-body .item-media{margin-left:11px!important;margin-right:11px!important;width:auto!important}
  .inspector-body .reference-panel{margin-left:11px!important;margin-right:11px!important;width:auto!important}
+ .inspector-body .item-media-row{grid-template-columns:72px minmax(0,1fr)!important;gap:10px!important;align-items:center!important}
+ .inspector-body .item-media-row .item-media-thumb{width:72px!important;height:72px!important}
+ .inspector-body .item-media-row>div:last-child{display:flex!important;align-items:center!important;gap:8px!important;min-width:0}
+ .inspector-body .item-media-row button:not(.item-media-thumb){width:auto!important;min-width:0!important;height:40px!important;padding:0 14px!important;border-radius:10px!important;font-size:12px!important;box-shadow:none!important;display:inline-flex!important;align-items:center!important;justify-content:center!important}
 }
