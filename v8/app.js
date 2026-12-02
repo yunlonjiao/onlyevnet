@@ -115,16 +115,6 @@ function openCustomPageItemInspector(pageId,index){return customPagesUi.openCust
 function mutateCustomPageItem(pageId,index,op){return customPagesUi.mutateCustomPageItem(pageId,index,op)}
 function customPageFieldLabels(page){return customPagePreset(page)}
 const canvas=$('#canvas'),inspector=$('#inspector'),saveState=$('#saveState'),toastEl=$('#toast');
-function addCanvasScrollRoom(frame){
- try{
-  const doc=frame?.contentDocument;
-  if(!doc||doc.getElementById('oe-canvas-scroll-room'))return;
-  const style=doc.createElement('style');
-  style.id='oe-canvas-scroll-room';
-  style.textContent='body{padding-bottom:120px!important}';
-  doc.head.appendChild(style);
- }catch{}
-}
 function fitCanvasFrame(){
  const frame=$('#liveFrame');
  if(!frame)return;
@@ -421,7 +411,7 @@ function mountFrame(){
  }else if(frame.parentElement!==canvas)canvas.replaceChildren(frame);
  document.querySelectorAll('iframe#liveFrame').forEach((node)=>{if(node!==frame)node.remove()});
  iframe=frame;
- frame.addEventListener('load',()=>{addCanvasScrollRoom(frame);fitCanvasFrame()});
+ frame.addEventListener('load',fitCanvasFrame);
  requestAnimationFrame(fitCanvasFrame);
  const guardWindow=/** @type {any} */ (window);
  if(!guardWindow.__oeLiveFrameGuard){
@@ -436,7 +426,7 @@ function mountFrame(){
 window.addEventListener('message',e=>{
  if(e.origin!==ORIGIN||e.source!==iframe?.contentWindow)return;
  const m=e.data||{};
- if(m.type==='OE_READY'){addCanvasScrollRoom(iframe);if(frameReady)return;frameReady=true;send({type:'OE_INIT_STATE',state,mode:preview?'preview':'edit',page:currentPage});return}
+ if(m.type==='OE_READY'){if(frameReady)return;frameReady=true;send({type:'OE_INIT_STATE',state,mode:preview?'preview':'edit',page:currentPage});return}
  if(m.type==='OE_RENDER_ERROR'){toast(m.stage==='fallback'?'预览加载失败':'模块加载异常，已自动切换安全渲染');return}
  if(m.type==='OE_PAGE_NAVIGATED'){
    const page=String(m.page||'home');
