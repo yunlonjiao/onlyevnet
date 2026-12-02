@@ -6,7 +6,6 @@ function renderCustomPageRows(){
  box.innerHTML=customPageRowsHtml(pages,{customPageKey,presets:CUSTOM_PAGE_PRESETS,escapeHtml:esc});
 
  box.querySelectorAll('[data-move-custom-page]').forEach(btn=>btn.addEventListener('click',e=>{e.stopPropagation();moveCustomPage(btn.dataset.moveCustomPage,Number(btn.dataset.dir))}));
- box.querySelectorAll('[data-delete-custom-page-row]').forEach(btn=>btn.addEventListener('click',e=>{e.stopPropagation();removeCustomPage(btn.dataset.deleteCustomPageRow)}));
 }
 function openCustomPageCreator(){
  setInspector('创建页面','选择页面预设',
@@ -29,16 +28,6 @@ function createCustomPage(presetKey){
  getState().customPages??=[];getState().customPages.push(page);save();renderCustomPageRows();send({type:'OE_REPLACE_STATE',state:getState()});
  setStudioPage(customPageKey(page.id));
 }
-function removeCustomPage(pageId){
- const i=customPageIndex(pageId),page=getState().customPages?.[i];if(i<0||!page)return;
- checkpoint();
- const key=customPageKey(page.id);
- getState().customPages.splice(i,1);
- (getState().venueMap?.links||[]).forEach(link=>{if(link.target===key){link.target='activities';link.itemType='page';link.itemId=''}});
- save();renderCustomPageRows();send({type:'OE_REPLACE_STATE',state:getState()});syncContentCounts();
- if(getCurrentPage()===key)setStudioPage('home');
- toast('页面已删除，可使用撤销恢复');
-}
 function openCustomPageSettings(pageId){
  const i=customPageIndex(pageId),page=getState().customPages?.[i];if(i<0||!page)return;
  setInspector('专题页面',page.title,customPageSettingsHtml(page,(CUSTOM_PAGE_PRESETS[page.preset]||CUSTOM_PAGE_PRESETS.custom),esc));
@@ -50,7 +39,6 @@ function openCustomPageSettings(pageId){
      const title=document.querySelector('.canvas-title b');if(title&&getCurrentPage()===customPageKey(page.id))title.textContent=page.title||'专题页面';
    });
  });
- inspector.querySelector('[data-delete-custom-page]')?.addEventListener('click',()=>removeCustomPage(page.id));
 }
 function openCustomPageItemsManager(pageId,selectedIndex=-1){
  const page=getState().customPages?.[customPageIndex(pageId)],panel=$('#contentListPanel');if(!page||!panel)return;
@@ -58,7 +46,6 @@ function openCustomPageItemsManager(pageId,selectedIndex=-1){
  panel.innerHTML=customPageItemsPanelHtml(items,preset,selectedIndex,esc);
  panel.querySelectorAll('[data-custom-item-index]').forEach(btn=>btn.onclick=()=>openCustomPageItemInspector(pageId,Number(btn.dataset.customItemIndex)));
  panel.querySelector('[data-add-custom-item]')?.addEventListener('click',()=>mutateCustomPageItem(pageId,items.length-1,'add'));
- panel.querySelector('[data-delete-custom-page]')?.addEventListener('click',()=>removeCustomPage(pageId));
 }
 function openCustomPageItemInspector(pageId,index){
  const pi=customPageIndex(pageId),page=getState().customPages?.[pi],item=page?.items?.[index];if(pi<0||!page||!item)return;
@@ -87,5 +74,5 @@ function mutateCustomPageItem(pageId,index,op){
  save();send({type:'OE_REPLACE_STATE',state:getState()});openCustomPageItemsManager(pageId,index);
  if(index>=0&&page.items[index])openCustomPageItemInspector(pageId,index);else showInspectorEmpty();
 }
-  return {renderCustomPageRows,openCustomPageCreator,moveCustomPage,createCustomPage,removeCustomPage,openCustomPageSettings,openCustomPageItemsManager,openCustomPageItemInspector,mutateCustomPageItem};
+  return {renderCustomPageRows,openCustomPageCreator,moveCustomPage,createCustomPage,openCustomPageSettings,openCustomPageItemsManager,openCustomPageItemInspector,mutateCustomPageItem};
 }

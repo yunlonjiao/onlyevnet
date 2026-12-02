@@ -110,7 +110,6 @@ function renderCustomPageRows(){return customPagesUi.renderCustomPageRows()}
 function openCustomPageCreator(){return customPagesUi.openCustomPageCreator()}
 function moveCustomPage(pageId,dir){return customPagesUi.moveCustomPage(pageId,dir)}
 function createCustomPage(presetKey){return customPagesUi.createCustomPage(presetKey)}
-function removeCustomPage(pageId){return customPagesUi.removeCustomPage(pageId)}
 function openCustomPageSettings(pageId){return customPagesUi.openCustomPageSettings(pageId)}
 function openCustomPageItemsManager(pageId,selectedIndex=-1){return customPagesUi.openCustomPageItemsManager(pageId,selectedIndex)}
 function openCustomPageItemInspector(pageId,index){return customPagesUi.openCustomPageItemInspector(pageId,index)}

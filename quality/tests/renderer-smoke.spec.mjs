@@ -58,12 +58,9 @@ test('custom preset pages start with templates and can be removed by undo or del
   await expect(frame.locator('[data-custom-page-root] .custom-page-card')).toHaveCount(3);
   await expect(frame.locator('[data-custom-page-root] .custom-page-card').first()).toContainText('限定商品 01');
 
-  await page.locator('#customPageRows [data-delete-custom-page-row]').click();
+  await page.locator('#undoBtn').click();
   await expect(rows).toHaveCount(0);
   await expect(frame.locator('[data-custom-page-root]')).toHaveCount(0);
-
-  await page.locator('#undoBtn').click();
-  await expect(rows).toHaveCount(1);
 
   expect(runtimeErrors,'custom page lifecycle must not produce runtime errors').toEqual([]);
 });
@@ -96,7 +93,7 @@ test('custom page presets automatically use content-aware layout families',async
     await expect(section).toHaveClass(new RegExp('custom-page-layout-'+layout));
     await expect(section.locator('.custom-page-card')).toHaveCount(3);
     if(layout==='product')await expect(section.locator('.custom-page-meta .is-price').first()).toBeVisible();
-    await page.locator('#customPageRows [data-delete-custom-page-row]').click();
+    await page.locator('#undoBtn').click();
     await expect(frame.locator('[data-custom-page-root]')).toHaveCount(0);
   }
 
