@@ -550,7 +550,7 @@ test('on a phone grouped inspector fields flatten into white cards',async({page}
   expect(headings).toBe(0);
 });
 
-test('on a phone media fields keep one hero and one compact upload',async({page})=>{
+test('on a phone media fields keep one hero and one full-width upload',async({page})=>{
   await page.goto('/v8/?template=01-ip-only&project=phone-media-controls');
   await page.locator('#mNativeApp [data-page="home"]').click();
   await page.locator('[data-page-tool="hero"]:visible').click();
@@ -563,9 +563,8 @@ test('on a phone media fields keep one hero and one compact upload',async({page}
   const upload=page.locator('#mNativeApp #replaceImage');
   await expect(upload).toBeVisible();
   const box=await upload.boundingBox();
-  expect(box.width).toBeGreaterThan(40);
-  expect(box.width).toBeLessThan(160);
-  await expect(page.locator('#mNativeApp .item-media-empty')).toBeVisible();
+  expect(box.width).toBeGreaterThan(200);
+  await expect(page.locator('#mNativeApp .item-media-empty')).toBeHidden();
 });
 
 test('on a phone activity and explore inspectors stay flat',async({page})=>{

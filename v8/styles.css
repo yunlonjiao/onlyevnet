@@ -2035,3 +2035,27 @@ body.m-native-open{overflow:hidden!important;overflow-y:hidden!important}
 #mNativeApp .inspector-body .item-media-row:has(img)>div:not(.item-media-empty){flex:1 1 auto!important;width:auto!important;min-width:0!important;display:flex!important;align-items:center!important;gap:8px!important}
 #mNativeApp .inspector-body .item-media-row:has(img) :is([data-remove-media],[data-hero-image-remove],[data-custom-item-image-remove],[data-cover-kv-remove],[data-kv-image-remove],[data-optional-image-remove],[data-banner-remove],[data-traffic-image-remove],[data-direct-product-remove-image],[data-seo-image-remove],.item-media-remove,#removeImage){flex:0 1 auto!important;width:auto!important;min-height:40px!important;padding:0 14px!important;border:1px solid #e3e3e9!important;border-radius:10px!important;background:#fff!important;color:#d14343!important;font-size:12px!important;font-weight:700!important;display:inline-flex!important;align-items:center!important;justify-content:center!important;box-shadow:none!important}
 .more-maps-editor>#addMoreMap{width:auto!important;min-width:0!important;min-height:40px!important;margin-top:8px!important;padding:0 14px!important;border:1px solid #e3e3e9!important;border-radius:10px!important;background:#fff!important;color:#1b1b22!important;font-size:12px!important;font-weight:700!important;box-shadow:none!important}
+/* One empty upload control everywhere: full-width soft button */
+.inspector-body .item-media-row:not(:has(img)):not([data-more-map]),
+.share-body .item-media-row:not(:has(img)){
+ display:grid!important;grid-template-columns:minmax(0,1fr)!important;gap:0!important
+}
+.inspector-body .item-media-row:not(:has(img)):not([data-more-map]) .item-media-empty,
+.inspector-body .item-media-row:not(:has(img)):not([data-more-map]) .item-media-thumb.empty,
+.share-body .item-media-row:not(:has(img)) .item-media-empty{display:none!important}
+.inspector-body .item-media-row:not(:has(img)):not([data-more-map])>div:last-child,
+.share-body .item-media-row:not(:has(img))>div:last-child{display:block!important;width:100%!important;min-width:0!important}
+.inspector-body .item-media-row:not(:has(img)):not([data-more-map]) button,
+.share-body .item-media-row:not(:has(img)) button{width:100%!important;min-height:44px!important;height:44px!important;padding:0 14px!important;border:0!important;border-radius:12px!important;background:#eef3f8!important;color:transparent!important;font-size:0!important;font-weight:700!important;display:flex!important;align-items:center!important;justify-content:center!important;box-shadow:none!important}
+.inspector-body .item-media-row:not(:has(img)):not([data-more-map]) button:before,
+.share-body .item-media-row:not(:has(img)) button:before{content:'＋ 上传'!important;color:#3f5f7a!important;font-size:13px!important;line-height:1!important;font-weight:700!important;text-indent:0!important;display:block!important}
+#mNativeApp .inspector-body .item-media-row:not(:has(img)):not([data-more-map]){display:grid!important;grid-template-columns:minmax(0,1fr)!important;gap:0!important}
+#mNativeApp .inspector-body .item-media-row:not(:has(img)):not([data-more-map]) .item-media-empty,
+#mNativeApp .inspector-body .item-media-row:not(:has(img)):not([data-more-map]) .item-media-thumb.empty{display:none!important}
+#mNativeApp .inspector-body .item-media-row:not(:has(img)):not([data-more-map])>div:last-child{display:block!important;width:100%!important;min-width:0!important}
+#mNativeApp .inspector-body .item-media-row:not(:has(img)):not([data-more-map]) button{width:100%!important;min-height:44px!important;height:44px!important;padding:0 14px!important;border:0!important;border-radius:12px!important;background:#eef3f8!important;color:transparent!important;font-size:0!important;font-weight:700!important;display:flex!important;align-items:center!important;justify-content:center!important;box-shadow:none!important}
+#mNativeApp .inspector-body .item-media-row:not(:has(img)):not([data-more-map]) button:before{content:'＋ 上传'!important;color:#3f5f7a!important;font-size:13px!important;line-height:1!important;font-weight:700!important;text-indent:0!important;display:block!important}
+.inspector-body .item-media-row:not(:has(img)):not([data-more-map]) #replaceImage,
+#mNativeApp .inspector-body .item-media-row:not(:has(img)):not([data-more-map]) #replaceImage{width:100%!important;min-height:44px!important;height:44px!important;padding:0 14px!important;border:0!important;border-radius:12px!important;background:#eef3f8!important;color:transparent!important;font-size:0!important;display:flex!important;align-items:center!important;justify-content:center!important;box-shadow:none!important}
+.inspector-body .item-media-row:not(:has(img)):not([data-more-map]) #replaceImage:before,
+#mNativeApp .inspector-body .item-media-row:not(:has(img)):not([data-more-map]) #replaceImage:before{content:'＋ 上传'!important;color:#3f5f7a!important;font-size:13px!important;line-height:1!important;font-weight:700!important;display:block!important}
