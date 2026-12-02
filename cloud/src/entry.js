@@ -24,7 +24,8 @@ export default {
           let source=req.headers.get('origin')||'';
           if(!source&&req.headers.get('referer')){try{source=new URL(req.headers.get('referer')).origin}catch{}}
           const publicForm=/^\/api\/(?:ask|signup|collect)(?:\/|$)/.test(path);
-          if(source && !allowedOrigin(source,env) && !(publicForm && isTenantOrigin(source,env))) throw new ApiError(403, 'FORBIDDEN', '跨站请求被拒绝');
+          const sameOrigin=source===url.origin;
+          if(source && !sameOrigin && !allowedOrigin(source,env) && !(publicForm && isTenantOrigin(source,env))) throw new ApiError(403, 'FORBIDDEN', '跨站请求被拒绝');
         }
         return withCors(req,env,await handleApi(req,env,path));
       }
