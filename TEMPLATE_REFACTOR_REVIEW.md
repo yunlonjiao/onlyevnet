@@ -30,8 +30,8 @@ responsive behavior was intentionally kept.
 
 ## Verification
 
-- `quality` unit tests: 36/36, including one structure test per template and
-  editor home-navigation contract tests for 03/04.
+- `quality` unit tests: 39/39, including one structure test per template and
+  editor contract tests that reject template-id branches in editor modules.
 - `cloud` `npm test`: 29/29.
 - All eight templates load in the browser with no page errors.
 - 01 has dedicated visual baselines at 390 and 1440, including standalone
@@ -47,8 +47,8 @@ responsive behavior was intentionally kept.
   identical, but they have not been refreshed or accepted.
 - 02–08 do not yet have dedicated page-by-page visual baselines equivalent to
   01.
-- Editor-specific special cases remain for image-slot ratios, template-specific
-  hide flags, entry animation, guest toggle and add-button visibility.
+- Every editor customization now reads `template.editor`; there are no literal
+  template-id branches left in `v8/editor`.
 - Global `!important` debt outside 01 remains.
 - No independent Claude review has been completed yet.
 
@@ -63,8 +63,8 @@ responsive behavior was intentionally kept.
    page/width combinations?
 5. Is there a better way to keep shared core styles in one source while
    preserving each template's source-order overrides?
-6. Should the remaining editor special cases be moved into a single
-   `template.editor` contract, and what should that contract contain?
+6. Is the new `template.editor` contract the right shape, and are any fields
+   better modeled as renderer behavior instead?
 
 ## Reference commits
 
@@ -74,3 +74,4 @@ responsive behavior was intentionally kept.
 - `75ddb421` — 01 entry-style extraction and maintainability baseline
 - `95c7f1cf` — move 03/04 home navigation into template editor contracts
 - `25598a69` — remove dead hidden rules from templates
+- `b3986e19` — unify editor customization behind `template.editor`
