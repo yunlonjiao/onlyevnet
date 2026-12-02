@@ -1,0 +1,71 @@
+# 01 IP ONLY template
+
+## Files
+
+- `../01-ip-only-preview.js` — tiny entry, re-exports `previewStyle` and `previewBody`
+- `styles.js` — all 01 CSS. One source of truth for this template.
+- `body.js` — static page markup. Collections are mounted by the renderer.
+
+## Page contract
+
+Every standalone page uses:
+
+```html
+<section class="section oe-page-view" id="booths">
+  <div class="wrap">
+    <div class="head">
+      <div><span class="ey">BOOTH DIRECTORY</span><h2>摊位详情</h2></div>
+      <a class="section-back" href="#top" data-page-link="home">← 返回首页</a>
+    </div>
+    <!-- page body -->
+  </div>
+</section>
+```
+
+Keep the `.head` structure, heading level and back-link markup identical across
+`booths`, `activities`, `guests` and `guide`.
+
+## Style rules
+
+- Scope new rules with `html[data-oe-template="01-ip-only"]` when they affect
+  only this template.
+- Use the root tokens: `--primary`, `--secondary`, `--accent`, `--ink`,
+  `--paper`, `--panel`, `--radius`, `--gap`, `--section`.
+- Prefer adding a rule next to its component instead of appending another
+  generic override.
+- Keep responsive rules in the same component area; do not hide desktop errors
+  with another global `!important`.
+- The custom palette is generated in `renderer/custom-palette.js`; do not add
+  another palette preset list here.
+- Mobile navigation is intentionally absent for this template.
+
+## Mount points
+
+Dynamic content uses these targets:
+
+```text
+#updates .updates-list
+#tickets .ticket-grid
+#map-home .map-explorer
+#participation .featured-activity-grid
+#booths .booth-directory-rich
+#activities .activity-page-block
+#guests .guest-grid
+#guide .guide-grid
+#community .community
+#sponsors .sponsors
+```
+
+## Next refactor
+
+Styles are currently one large string. Split it in-place by component when
+touching a section, keeping the original source order:
+
+1. tokens/base
+2. entry / loader
+3. home modules
+4. page modules
+5. responsive overrides
+
+Do not reorder rules across those blocks without a visual check; later rules
+intentionally override earlier ones.
