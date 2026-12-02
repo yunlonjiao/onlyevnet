@@ -11,7 +11,8 @@
     "typecheck:editor": "tsc -p ./tsconfig.editor.json",
     "css:audit": "node ../tools/audit-css-important.mjs",
     "css:ratchet": "node ../tools/check-important-baseline.mjs",
-    "architecture": "node ../tools/check-architecture.mjs"
+    "architecture": "node ../tools/check-architecture.mjs",
+    "smoke:01": "node ./scripts/smoke-01.mjs"
   },
   "devDependencies": {
     "@playwright/test": "1.55.0",
