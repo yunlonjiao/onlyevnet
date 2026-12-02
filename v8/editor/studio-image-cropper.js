@@ -36,7 +36,7 @@ function fitCropSelectionToImage(){
  const canvasRect=cropperCanvas.getBoundingClientRect(),imageRect=cropperImage.getBoundingClientRect();
  const left=imageRect.left-canvasRect.left,top=imageRect.top-canvasRect.top,imgW=imageRect.width,imgH=imageRect.height;
  if(!imgW||!imgH)return;
- const pad=.88,ratio=cropContext.cfg.ratio;
+ const pad=.65,ratio=cropContext.cfg.ratio;
  let width=imgW*pad,height=imgH*pad;
  if(cropContext.cfg.fixed&&Number.isFinite(ratio)&&ratio>0){
    if(width/height>ratio)width=height*ratio;else height=width/ratio;
