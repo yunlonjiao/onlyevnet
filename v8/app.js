@@ -103,6 +103,8 @@ applyStudioScale();
 requestAnimationFrame(applyStudioScale);
 window.addEventListener('resize',applyStudioScale,{passive:true});
 const $=s=>document.querySelector(s);
+const shellTemplate=$('#studioShellTemplate');
+if(shellTemplate&&!$('.studio-shell')){document.body.insertBefore(shellTemplate.content.cloneNode(true),shellTemplate);shellTemplate.remove()}
 let customPagesUi;
 function renderCustomPageRows(){return customPagesUi.renderCustomPageRows()}
 function openCustomPageCreator(){return customPagesUi.openCustomPageCreator()}
@@ -672,7 +674,6 @@ customPagesUi=createCustomPages({
 });
 const syncModuleControls=createModuleControls({getState:()=>state,getTemplate:()=>activeTemplate,guideLabelText,checkpoint,save,send});
 syncStudioIdentity();syncPublishButton();renderCustomPageRows();syncModuleControls();syncContentCounts();setWorkspace('pages');bindModuleControls();bindStageRows();bindRecapDialog();$('#recapClose').onclick=()=>recapDialog.close();mountFrame();syncHistory();setStudioPage('home');
-requestAnimationFrame(()=>requestAnimationFrame(()=>document.documentElement.classList.remove('studio-booting')));
 
 /* Shared mobile drawers, identical across every template. */
 restorePublishFromCloud();
