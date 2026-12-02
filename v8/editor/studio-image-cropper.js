@@ -2,7 +2,7 @@ import {canvasToBlob} from './studio-canvas-download.js';
 import {cropSelectionInside} from './studio-crop-helpers.js';
 
 export function createImageCropper({ $, getState, send, setDeep, checkpoint, toast, storeCroppedImage, imageSlotConfig, createStudioCropper, loadStudioCropper, openImageInspector, refreshHero, renderRecapDialog, openCustomPageItemInspector, openProductInspector, openItemInspector }){
-let activeCropper=null,cropContext=null;
+let activeCropper=null,cropContext=null,fittingCrop=false;
 const getCropperModule=loadStudioCropper;
 async function prepareCropFile(file,cfg){
  // Old-CMS fast path: most files enter the cropper immediately without re-encoding.
@@ -31,6 +31,9 @@ else setTimeout(()=>getCropperModule(),900);
 function fitCropSelectionToImage(){
  const selection=activeCropper?.getCropperSelection?.(),cropperImage=activeCropper?.getCropperImage?.(),cropperCanvas=activeCropper?.getCropperCanvas?.();
  if(!selection||!cropperImage||!cropperCanvas||!cropContext)return;
+ // The dialog can resize after the cropper mounts; re-center before measuring.
+ cropperImage.translatable=true;
+ cropperImage.$center?.();
  const canvasRect=cropperCanvas.getBoundingClientRect(),imageRect=cropperImage.getBoundingClientRect();
  const left=imageRect.left-canvasRect.left,top=imageRect.top-canvasRect.top,imgW=imageRect.width,imgH=imageRect.height;
  if(!imgW||!imgH)return;
@@ -42,7 +45,10 @@ function fitCropSelectionToImage(){
    if(height>imgH*pad){height=imgH*pad;width=height*ratio}
  }
  const x=left+(imgW-width)/2,y=top+(imgH-height)/2;
+ fittingCrop=true;
  selection.$change?.(x,y,width,height,cropContext.cfg.fixed?ratio:NaN);
+ selection.$center?.();
+ fittingCrop=false;
 }
 function keepCropSelectionInsideImage(event){
  const cropperCanvas=activeCropper?.getCropperCanvas?.(),cropperImage=activeCropper?.getCropperImage?.();
@@ -85,7 +91,7 @@ async function open(src,path,returnCollection='',returnIndex='',ownedUrl=''){
    const selection=activeCropper.getCropperSelection?.();
    if(selection){
      if(cfg.fixed&&Number.isFinite(cfg.ratio)){selection.aspectRatio=cfg.ratio;selection.initialAspectRatio=cfg.ratio}
-     selection.addEventListener('change',e=>{keepCropSelectionInsideImage(e);if(cfg.fixed&&Number.isFinite(cfg.ratio)){const w=Number(selection.width||0),h=Number(selection.height||0);if(w>1&&h>1){const fit=w/cfg.ratio;if(Math.abs(h-fit)>0.6)selection.height=fit}}if(!e.defaultPrevented)scheduleCropPreview()});
+     selection.addEventListener('change',e=>{if(!fittingCrop)keepCropSelectionInsideImage(e);if(cfg.fixed&&Number.isFinite(cfg.ratio)){const w=Number(selection.width||0),h=Number(selection.height||0);if(w>1&&h>1){const fit=w/cfg.ratio;if(Math.abs(h-fit)>0.6)selection.height=fit}}if(!e.defaultPrevented)scheduleCropPreview()});
    }
    requestAnimationFrame(()=>{activeCropper?.reset?.();fitCropSelectionToImage();scheduleCropPreview();setTimeout(()=>{fitCropSelectionToImage();scheduleCropPreview()},120)});
  }catch(err){
