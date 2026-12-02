@@ -4,15 +4,18 @@
 
 Templates 01–08 have been split from large single-file preview modules into
 small entries plus body/style modules. Shared markup hooks and rendered output
-must remain unchanged.
+must remain unchanged. Templates are allowed to differ visually; editor-facing
+contracts should be uniform.
 
 ## Current shape
 
 - `01-ip-only`: entry + body chunks + section helpers + base/home/pages/
   typography/responsive/entry styles.
 - `02-scrapbook`: entry + body + nine style layers.
-- `03-creator-market`: entry + body helpers + eleven style layers.
-- `04-creator-catalogue`: entry + body + nine style layers.
+- `03-creator-market`: entry + body helpers + eleven style layers; home editor
+  navigation now comes from `template.editor.homeContent`.
+- `04-creator-catalogue`: entry + body + nine style layers; home editor
+  navigation now comes from `template.editor.homeContent`.
 - `05-live-poster`: entry + body helpers + five style layers.
 - `06-band-live`: entry + body helpers + style layers.
 - `07-tea-party`: entry + body helpers + style layers.
@@ -21,13 +24,33 @@ must remain unchanged.
 No rendered body or style string changed: each split was verified by comparing
 the new exported strings with the pre-split values.
 
+Dead hidden rules whose target DOM never exists were removed from 03, 04, 05,
+06 and 08. Runtime hiding for router state, edit mode, image fallback and
+responsive behavior was intentionally kept.
+
 ## Verification
 
-- `quality` unit tests: 34/34, including one structure test per template.
+- `quality` unit tests: 36/36, including one structure test per template and
+  editor home-navigation contract tests for 03/04.
 - `cloud` `npm test`: 29/29.
 - All eight templates load in the browser with no page errors.
 - 01 has dedicated visual baselines at 390 and 1440, including standalone
   pages, and `npm run smoke:01` passes 2/2.
+- 02/03/04/05/06/07/08 body and style strings are byte-identical to their
+  pre-split versions.
+
+## Known gaps / not yet proven
+
+- The full visual-baseline suite is stale for templates other than 01. Current
+  observed snapshot diffs include 02 ticket sections and 03 community sections.
+  These are not known to be caused by the split, because exported strings are
+  identical, but they have not been refreshed or accepted.
+- 02–08 do not yet have dedicated page-by-page visual baselines equivalent to
+  01.
+- Editor-specific special cases remain for image-slot ratios, template-specific
+  hide flags, entry animation, guest toggle and add-button visibility.
+- Global `!important` debt outside 01 remains.
+- No independent Claude review has been completed yet.
 
 ## Questions for review
 
@@ -40,6 +63,8 @@ the new exported strings with the pre-split values.
    page/width combinations?
 5. Is there a better way to keep shared core styles in one source while
    preserving each template's source-order overrides?
+6. Should the remaining editor special cases be moved into a single
+   `template.editor` contract, and what should that contract contain?
 
 ## Reference commits
 
@@ -47,3 +72,5 @@ the new exported strings with the pre-split values.
 - `dc237247` — split 03
 - `0ef68a20` — split 04–08 and make shared-sections import Node-resolvable
 - `75ddb421` — 01 entry-style extraction and maintainability baseline
+- `95c7f1cf` — move 03/04 home navigation into template editor contracts
+- `25598a69` — remove dead hidden rules from templates
