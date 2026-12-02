@@ -47,7 +47,7 @@ test('on a phone page cards have no purple edge and fields are layered',async({p
   expect(shadow).toBe('none');
   await home.click();
   await page.locator('[data-page-tool="hero"]:visible').click();
-  const card=page.locator('#mNativeApp .inspector-body .item-fields > label').first();
+  const card=page.locator('#mNativeApp .inspector-body .mn-fields > label').first();
   await expect(card).toBeVisible();
   const style=await card.evaluate(el=>{
     const s=getComputedStyle(el);
@@ -66,7 +66,7 @@ test('on a phone the navigation action follows the link and palette is last',asy
   await page.goto('/v8/?template=01-ip-only&project=phone-field-order');
   await page.locator('#mNativeApp [data-page="home"]').click();
   await page.locator('[data-page-tool="basic"]:visible').click();
-  const labels=await page.locator('#mNativeApp .inspector-body .item-fields > label, #mNativeApp .inspector-body > label').allTextContents();
+  const labels=await page.locator('#mNativeApp .inspector-body .mn-fields > label, #mNativeApp .inspector-body > label').allTextContents();
   expect(labels[labels.length-1]).toContain('配色方案');
   const nav=page.locator('#mNativeApp #testNavigation');
   const link=page.locator('#mNativeApp .inspector-body label').filter({hasText:'导航链接'});
@@ -537,7 +537,7 @@ test('on a phone grouped inspector fields flatten into white cards',async({page}
   await page.goto('/v8/?template=01-ip-only&project=phone-grouped-card');
   await page.locator('#mNativeApp [data-page="activities"]').click();
   await page.evaluate(()=>document.querySelector('#mNativeApp .sidebar-content-row')?.click());
-  const panel=page.locator('#mNativeApp .inspector-body .reference-panel').first();
+  const panel=page.locator('#mNativeApp .inspector-body .mn-reference-panel').first();
   await expect(panel).toBeVisible();
   const style=await panel.evaluate(el=>{
     const s=getComputedStyle(el);
@@ -546,7 +546,7 @@ test('on a phone grouped inspector fields flatten into white cards',async({page}
   expect(style.background).toBe('rgb(255, 255, 255)');
   expect(style.border).toBe('0px');
   expect(parseFloat(style.radius)).toBeGreaterThanOrEqual(12);
-  const headings=await page.locator('#mNativeApp .inspector-body .reference-panel > b').evaluateAll(nodes=>nodes.filter(n=>getComputedStyle(n).display!=='none').length);
+  const headings=await page.locator('#mNativeApp .inspector-body .mn-reference-panel > b').evaluateAll(nodes=>nodes.filter(n=>getComputedStyle(n).display!=='none').length);
   expect(headings).toBe(0);
 });
 
