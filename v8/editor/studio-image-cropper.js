@@ -34,16 +34,17 @@ function fitCropSelectionToImage(){
  cropperImage.translatable=true;
  cropperImage.$center?.();
  const canvasRect=cropperCanvas.getBoundingClientRect(),imageRect=cropperImage.getBoundingClientRect();
- const left=imageRect.left-canvasRect.left,top=imageRect.top-canvasRect.top,imgW=imageRect.width,imgH=imageRect.height;
- if(!imgW||!imgH)return;
+ const left=Math.max(0,imageRect.left-canvasRect.left),top=Math.max(0,imageRect.top-canvasRect.top);
+ const viewW=Math.min(imageRect.width,canvasRect.width),viewH=Math.min(imageRect.height,canvasRect.height);
+ if(!viewW||!viewH)return;
  const pad=.65,ratio=cropContext.cfg.ratio;
- let width=imgW*pad,height=imgH*pad;
+ let width=viewW*pad,height=viewH*pad;
  if(cropContext.cfg.fixed&&Number.isFinite(ratio)&&ratio>0){
    if(width/height>ratio)width=height*ratio;else height=width/ratio;
-   if(width>imgW*pad){width=imgW*pad;height=width/ratio}
-   if(height>imgH*pad){height=imgH*pad;width=height*ratio}
+   if(width>viewW*pad){width=viewW*pad;height=width/ratio}
+   if(height>viewH*pad){height=viewH*pad;width=height*ratio}
  }
- const x=left+(imgW-width)/2,y=top+(imgH-height)/2;
+ const x=left+(viewW-width)/2,y=top+(viewH-height)/2;
  selection.$change?.(x,y,width,height,cropContext.cfg.fixed?ratio:NaN);
  selection.$center?.();
 }
