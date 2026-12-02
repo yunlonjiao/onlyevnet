@@ -1,0 +1,74 @@
+/* 02 qa styles. Keep source order when editing. */
+export const qaStyle = `/* QA 2026-10-20: enforce consistent editorial rail at Studio iframe widths. */
+@media(min-width:761px) and (max-width:900px){
+ body[data-oe-template="02-scrapbook"] .trip-site .trip-feature.oe-editorial-section{
+  display:grid!important;
+  grid-template-columns:minmax(0,27%) minmax(0,73%)!important;
+  gap:0!important;
+  padding:0!important;
+ }
+ body[data-oe-template="02-scrapbook"] .trip-site .trip-feature.oe-editorial-section>.oe-editorial-rail{
+  grid-column:1!important;grid-row:1!important;width:100%!important;
+ }
+ body[data-oe-template="02-scrapbook"] .trip-site .trip-feature.oe-editorial-section>.featured-activity-grid{
+  grid-column:2!important;grid-row:1!important;min-width:0!important;
+ }
+}
+
+/* Respect semantic hidden state even when earlier layout rules force grid/flex. */
+body[data-oe-template="02-scrapbook"] .trip-ticket-list [hidden],
+body[data-oe-template="02-scrapbook"] .trip-ticket-section [hidden]{
+ display:none!important;
+}
+
+/* P0 usability: mobile tap targets ≥44px (WCAG 2.5.5). Scoped to navigation and CTAs only. */
+@media(max-width:720px){
+ nav a,nav button,[role="tab"],.tabs a,.tabs button,.cm-tabs a,.cm-tabs button,a.btn,a.pill,.ticket-purchase-link,.skip,.section-back{min-height:44px;min-width:44px;display:inline-flex;align-items:center;justify-content:center;padding-top:10px;padding-bottom:10px}
+
+@media(max-width:720px){
+ .brand,.ls-more,.bl-more,.tp-more,.bd-more,.tp-update,.bd-update,.update-item,.map-jump-tag{min-height:44px;display:inline-flex;align-items:center;justify-content:center;padding-top:10px;padding-bottom:10px}
+
+@media(max-width:720px){
+ .trip-logo,.venue-nav,.scrap-map-tag,.cm-shuffle,.cm-map-tag{min-height:44px;display:inline-flex;align-items:center;justify-content:center;padding-top:8px;padding-bottom:8px}
+ button{min-width:44px;min-height:44px}
+}}}
+html body[data-oe-template="02-scrapbook"] .trip-footer{display:grid!important}
+html body[data-oe-template="02-scrapbook"] #booths .scrap-booth footer{display:flex!important}
+@media(max-width:600px){
+ html body[data-oe-template="02-scrapbook"] .trip-hero,html body .trip-hero{display:flex!important;flex-direction:column!important;min-height:0!important}
+ html body[data-oe-template="02-scrapbook"] .trip-hero-visual,html body .trip-hero-visual{position:relative!important;inset:auto!important;min-height:62svh!important;height:auto!important}
+ html body[data-oe-template="02-scrapbook"] .trip-hero-visual .kv,html body .trip-hero-visual .kv{position:absolute!important;inset:5%!important;width:auto!important;height:auto!important;aspect-ratio:auto!important}
+ html body[data-oe-template="02-scrapbook"] .trip-hero-copy,html body .trip-hero-copy{position:relative!important;inset:auto!important;width:100%!important;max-width:none!important;min-height:0!important;padding:24px 7vw 30px!important;background:#d7e7e4!important;color:#284a54!important;text-shadow:none!important}
+ html body[data-oe-template="02-scrapbook"] .trip-hero-copy h1,html body .trip-hero-copy h1{color:#284a54!important;font-size:clamp(38px,9vw,70px)!important}
+ html body[data-oe-template="02-scrapbook"] .trip-hero-copy>p,html body .trip-hero-copy>p{color:#3c5862!important}
+ html body[data-oe-template="02-scrapbook"] .trip-weather-strip,html body .trip-weather-strip{position:relative!important;inset:auto!important}
+ body[data-oe-current-page="home"] .trip-site .trip-hero,body:not([data-oe-current-page]) .trip-site .trip-hero{display:flex!important;flex-direction:column!important;min-height:0!important}
+ body[data-oe-current-page="home"] .trip-site .trip-hero-visual,body:not([data-oe-current-page]) .trip-site .trip-hero-visual{position:relative!important;inset:auto!important;min-height:62svh!important;height:auto!important}
+ body[data-oe-current-page="home"] .trip-site .trip-hero-visual .kv,body:not([data-oe-current-page]) .trip-site .trip-hero-visual .kv{position:absolute!important;inset:5%!important;width:auto!important;height:auto!important;aspect-ratio:auto!important}
+ body[data-oe-current-page="home"] .trip-site .trip-hero-copy,body:not([data-oe-current-page]) .trip-site .trip-hero-copy{position:relative!important;inset:auto!important;width:100%!important;max-width:none!important;min-height:0!important;padding:24px 7vw 30px!important;background:#d7e7e4!important;color:#284a54!important;text-shadow:none!important}
+ body[data-oe-current-page="home"] .trip-site .trip-hero-copy h1,body:not([data-oe-current-page]) .trip-site .trip-hero-copy h1{color:#284a54!important;font-size:clamp(38px,9vw,70px)!important}
+ body[data-oe-current-page="home"] .trip-site .trip-hero-copy>p,body:not([data-oe-current-page]) .trip-site .trip-hero-copy>p{color:#3c5862!important}
+}
+.trip-site .trip-event-facts{border-top:0!important}
+html.oe-edit body[data-oe-template="02-scrapbook"] .trip-nav,
+html.oe-edit body[data-oe-template="02-scrapbook"] .trip-mobile-nav{display:none!important}
+@media(max-width:760px){
+ body[data-oe-template="02-scrapbook"] .trip-mobile-nav{display:flex!important;overflow:visible!important}
+ body[data-oe-template="02-scrapbook"] .trip-mobile-nav a{flex:1 1 0!important;min-width:0!important;justify-content:center!important;text-align:center!important;white-space:nowrap}
+ body[data-oe-template="02-scrapbook"] .trip-hero-visual{aspect-ratio:3/4!important;height:auto!important;min-height:0!important}
+ body[data-oe-template="02-scrapbook"] .trip-hero-copy{display:none!important}
+}
+@media(max-width:560px){
+ body[data-oe-template="02-scrapbook"] #guests .scrap-polaroid{width:48%!important;max-width:176px!important;margin:0 auto!important}
+}
+@media(max-width:900px){
+ body[data-oe-template="02-scrapbook"] #booths .booth-directory-grid{grid-template-columns:1fr!important}
+ body[data-oe-template="02-scrapbook"] #booths .scrap-booth{grid-template-columns:72px minmax(0,1fr)!important;padding:18px 16px 20px 44px!important;gap:14px!important}
+}
+@media(min-width:761px){
+ .trip-site .trip-index .quick-grid{display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr))!important;overflow:visible!important}
+ .trip-site .trip-index .quick-grid>*{min-width:0!important}
+ .trip-site .trip-community .community{gap:16px!important;padding-bottom:34px!important;scroll-padding-inline:16px}
+ .trip-site .trip-community .scrap-social{margin-right:0!important}
+ .trip-site .trip-community .scrap-social-caption{position:relative;z-index:2}
+}`;
