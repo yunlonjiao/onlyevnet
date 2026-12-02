@@ -125,7 +125,7 @@ function applyReadableType(){
     if(!text.trim()||!/[A-Za-z0-9\u3400-\u9fff]/.test(text))continue;
     const el=node.parentElement;
     if(!el||el.classList.contains('oe-readable-type'))continue;
-    if(el.closest('script,style,svg,textarea,input,select,option,[hidden]'))continue;
+    if(el.closest('script,style,svg,textarea,input,select,option,[hidden],[data-directory-saved],[data-wishlist-count]'))continue;
     const style=getComputedStyle(el);
     if(style.display==='none'||style.visibility==='hidden')continue;
     const size=parseFloat(style.fontSize);
