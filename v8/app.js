@@ -71,7 +71,7 @@ import {createImageCropper} from '/v8/editor/studio-image-cropper.js';
 import {blobToDataUrl} from '/v8/editor/studio-blob.js';
 import {createSaveController} from '/v8/editor/studio-save.js';
 import {migrateProjectState} from '/v8/editor/studio-state-migration.js';
-import {cropSelectionInside} from '/v8/editor/studio-crop-helpers.js';
+
 import {imageSlotConfigBaseFor} from '/v8/editor/studio-image-slot-config.js';
 import {resolveImageSlotConfig} from '/v8/editor/studio-image-slot-resolve.js';
 import {boothProductsHtml} from '/v8/editor/studio-booth-products-html.js';
