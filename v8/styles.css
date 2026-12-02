@@ -425,7 +425,7 @@ background:#f4f2f7;border:0;border-left:0}
 .nav-open-row{padding:0 11px;margin:10px 0 0}
 .nav-open-row #testNavigation{display:flex;align-items:center;justify-content:flex-start;width:100%;min-height:44px;padding:0 12px;border:1px solid #dedee5;border-radius:10px;background:#fff;color:#1b1b22;font-weight:700;font-size:13px;box-shadow:none;cursor:pointer}
 .nav-open-row #testNavigation:hover{background:#fafafd;border-color:#cfcfd8}
-.palette-field{display:grid;gap:6px;margin-top:12px!important;padding:10px 11px!important;background:transparent!important;border:0!important;box-shadow:none!important}
+.palette-field{display:grid;gap:6px;margin-top:12px!important;padding:12px 14px!important;background:transparent!important;border:0!important;box-shadow:none!important}
 .palette-field>span{font-size:13px;font-weight:700;color:#2c2c33}
 .inspector textarea:focus,.inspector input:focus{
   background:#fff;
@@ -717,8 +717,8 @@ body.previewing .canvas-stage:before{display:none}
 #mNativeApp .mn-screen[data-mn-screen="fields"] .inspector-body textarea{background:#fff!important}
 #mNativeApp .mn-screen[data-mn-screen="contents"]{padding-top:0!important}
 #mNativeApp .nav-open-row{display:block!important;border:0!important;background:transparent!important;padding:0!important;margin:10px 0!important}
-#mNativeApp .lifecycle-grid{gap:10px}
-#mNativeApp .lifecycle-grid button{background:#fff!important;border:0!important;border-radius:14px!important;padding:14px!important;box-shadow:0 1px 4px #1a1a2e10!important}
+#mNativeApp .lifecycle-grid{gap:12px}
+#mNativeApp .lifecycle-grid button{background:#fff!important;border:0!important;border-radius:14px!important;padding:12px 14px!important;box-shadow:0 1px 4px #1a1a2e10!important}
 #mNativeApp .lifecycle-grid button.active{border:1px solid #9d8df0!important;box-shadow:0 0 0 2px #ece7ff inset!important}
 #mNativeApp .inspector-body [data-remove-media],
 #mNativeApp .inspector-body [data-hero-image-remove],
@@ -978,8 +978,8 @@ body.previewing .canvas-stage:before{display:none}
 /* v8.35.0 lifecycle / mobile Studio drawers */
 .mobile-edit-group{display:none}
 
-.lifecycle-grid{display:grid;grid-template-columns:1fr;gap:7px}
-.lifecycle-grid button{display:grid;gap:3px;text-align:left;padding:10px 11px;border:1px solid #e1e1e7;border-radius:11px;background:#fff;cursor:pointer}
+.lifecycle-grid{display:grid;grid-template-columns:1fr;gap:12px}
+.lifecycle-grid button{display:grid;gap:3px;text-align:left;padding:12px 14px;border:1px solid #e7e7ec;border-radius:13px;background:#fff;cursor:pointer}
 .lifecycle-grid button b{font-size:10px}.lifecycle-grid button small{font-size:8px;line-height:1.45;color:#92929c}
 .lifecycle-grid button.active{border-color:#9d8df0;background:#f4f1ff;box-shadow:0 0 0 2px #ece7ff inset}
 .lifecycle-grid button.active b{color:#624bc7}
@@ -1847,7 +1847,7 @@ body.m-native-view .sidebar{backdrop-filter:none;-webkit-backdrop-filter:none;ba
 .inspector-body .custom-page-preset{border-radius:12px}
 
 /* lifecycle card shape overrides generic inspector pill */
-.inspector-body .lifecycle-grid button{border-radius:11px}
+.inspector-body .lifecycle-grid button{border-radius:13px}
 
 /* Inspector action namespace: desktop root vs mobile shell */
 .studio-desktop .inspector-body .oe-inspector-action{--oe-ui-scope:desktop}
@@ -1858,7 +1858,7 @@ body.m-native-view .sidebar{backdrop-filter:none;-webkit-backdrop-filter:none;ba
 #mNativeApp .inspector-body .oe-inspector-action{font-size:12px;border-radius:10px}
 .studio-desktop .inspector-body .custom-page-preset.oe-inspector-action,
 #mNativeApp .inspector-body .custom-page-preset.oe-inspector-action{border-radius:12px}
-.studio-desktop .inspector-body .lifecycle-grid button.oe-inspector-action{border-radius:11px}
+.studio-desktop .inspector-body .lifecycle-grid button.oe-inspector-action{border-radius:13px}
 
 /* Mobile inspector template: one group = one flat white card, no nested section labels */
 #mNativeApp .inspector-body .reference-panel{padding:12px 14px!important;border:0!important;border-radius:14px!important;background:#fff!important;box-shadow:0 1px 4px #1a1a2e10!important}
@@ -2037,7 +2037,7 @@ body.m-native-open{overflow:hidden!important;overflow-y:hidden!important}
 #mNativeApp .mn-media-row:not(:has(img)) button:before{content:'＋ 上传'!important;color:#3f5f7a!important;font-size:13px!important;font-weight:700!important;display:block!important}
 #mNativeApp .mn-media-row:has(img) :is([data-remove-media],[data-hero-image-remove],[data-custom-item-image-remove],[data-cover-kv-remove],[data-kv-image-remove],[data-optional-image-remove],[data-banner-remove],[data-traffic-image-remove],[data-direct-product-remove-image],[data-seo-image-remove],.mn-media-remove,#removeImage){display:inline-flex!important;align-items:center!important;justify-content:center!important;width:auto!important;height:32px!important;min-height:32px!important;padding:0 8px!important;border:0!important;border-radius:0!important;background:transparent!important;color:#d14343!important;font-size:12px!important;font-weight:700!important;box-shadow:none!important}
 #mNativeApp .mn-fields{display:flex;flex-direction:column;gap:12px;width:100%;margin:0}
-#mNativeApp .mn-fields>label,#mNativeApp .inspector-body>label.oe-inspector-row{display:grid;gap:6px;width:100%;min-height:80px;margin:0;padding:12px 14px;background:#fff!important;border:0!important;border-radius:14px!important;box-shadow:0 1px 4px #1a1a2e10!important}
+#mNativeApp .mn-fields>label,#mNativeApp .inspector-body>label.oe-inspector-row{display:grid!important;grid-template-columns:minmax(0,1fr)!important;gap:6px;width:100%;min-height:80px;margin:0;padding:12px 14px;background:#fff!important;border:0!important;border-radius:14px!important;box-shadow:0 1px 4px #1a1a2e10!important}
 #mNativeApp .mn-reference-panel{width:100%;margin:0;padding:12px 14px;background:#fff!important;border:0!important;border-radius:14px!important;box-shadow:0 1px 4px #1a1a2e10!important}
 #mNativeApp .mn-reference-panel>b{display:none!important}
 #mNativeApp .mn-reference-list{display:grid;gap:8px}
