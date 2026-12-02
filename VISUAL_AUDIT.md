@@ -5,10 +5,11 @@
 ## 截图目录
 
 ```text
-quality/visual-audit/          桌面 33 张
-quality/visual-audit-mobile/   手机 18 张
+quality/visual-audit/          桌面 38 张
+quality/visual-audit-mobile/   手机 25 张
 quality/visual-audit/contact-inspectors.png
 quality/visual-audit/contact-lists.png
+quality/visual-audit/contact-dialogs.png
 quality/visual-audit/contact-pages.png
 quality/visual-audit-mobile/contact-mobile.png
 ```
@@ -22,7 +23,7 @@ quality/visual-audit-mobile/contact-mobile.png
 滚动公告 / 票务 / 活动精选 / 继续探索 / 重要更新 / 社群 / 赞助
 日程 / 活动详情 / 摊位详情 / 街道
 入场动画
-分享弹窗 / 发布弹窗 / 创建自定义页面
+分享弹窗 / 发布弹窗 / 裁剪弹窗 / 创建自定义页面
 手机端页面、内容列表、字段 inspector、发布入口
 ```
 
@@ -88,9 +89,6 @@ quality/visual-audit-mobile/contact-mobile.png
 模板预览：属于模板视觉，不在本次统一范围
 ```
 
-## 待继续
+## 结论
 
-```text
-手机端少数内容列表因页面切换时序未能截到：活动精选、继续探索、社群、赞助
-如需要，可补一轮稳定的逐页截图
-```
+编辑器范围内可以统一的字段、媒体卡、开关、嵌套面板和按钮尺寸已经统一；模板预览属于模板设计，不在本次范围。
