@@ -1,4 +1,4 @@
-import {makeIpOnlyTemplate} from '/v8/templates/ip-only-template-factory.js';
+import {makeIpOnlyTemplate} from './ip-only-template-factory.js';
 /* Template 03 runs on the shared IP ONLY core; only its art and the product spotlight differ.
    纯摊位同人创作展：只有摊位与制品，没有舞台/COS/自由行；街道由摊位的 street 字段聚合。 */
 export const template03=makeIpOnlyTemplate({
@@ -8,6 +8,7 @@ export const template03=makeIpOnlyTemplate({
  theme:'#00aeec',heroTitleColor:'#18191c',heroTitleAccentColor:'#00aeec',
  presentationProfile:{entryAnimation:true,quickAccess:false,ribbon:false,mobileDock:false,scrollProgress:false,floatingStickers:false,passportProgress:false,decorativeSectionOrbits:false,productSpotlight:true,streetSpotlight:true},
  studioPages:{hidden:['activities','guests'],hiddenContent:['ribbonItems','featuredActivities'],customPages:false},
+ editor:{homeContent:[{tool:'basic',label:'基本信息'},{tool:'banner',label:'横幅'},{tool:'lifecycle',label:'活动状态'},{tool:'traffic',label:'交通到达'},{collection:'guide',label:'规则与须知'}],appendHomeContent:true,excludeHomeContent:['hero','explore','basic','lifecycle','guide']},
  design:{hero:'portal-carousel+grid',motif:'feed'}
 });
 const d=template03.defaults;

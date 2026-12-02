@@ -1,10 +1,10 @@
-import {IP_ONLY_CORE_MODULES,DEFAULT_IP_ONLY_PRESENTATION_PROFILE} from '/v8/templates/ip-only-core-contract.js';
-import {createIpOnlyDefaults} from '/v8/templates/ip-only-defaults.js';
+import {IP_ONLY_CORE_MODULES,DEFAULT_IP_ONLY_PRESENTATION_PROFILE} from './ip-only-core-contract.js';
+import {createIpOnlyDefaults} from './ip-only-defaults.js';
 /** @param {{id:string, name:string, label:string, description:string, structureProfile:string, artDirection:string, motionProfile:string, theme?:string, heroTitleColor?:string, heroTitleAccentColor?:string, studioName?:string, presentationProfile?:Record<string, boolean>, studioPages?:{hidden?:string[], hiddenContent?:string[], customPages?:boolean}, group?:string, design?:unknown}} options */
 export function makeIpOnlyTemplate({
   id,name,label,description,structureProfile,artDirection,motionProfile,
   theme,heroTitleColor,heroTitleAccentColor,studioName,presentationProfile={},
-  studioPages={hidden:[],customPages:true},group,design
+  studioPages={hidden:[],customPages:true},editor={},group,design
 }){
   const defaults=createIpOnlyDefaults();
   const resolvedPresentation={...DEFAULT_IP_ONLY_PRESENTATION_PROFILE,...presentationProfile};
@@ -34,6 +34,7 @@ export function makeIpOnlyTemplate({
     renderer:id,
     presentationProfile:resolvedPresentation,
     studioPages,
+    editor,
     defaults
   };
 }
