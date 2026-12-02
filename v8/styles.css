@@ -503,7 +503,7 @@ background:#f4f2f7;border:0;border-left:0}
 /* connected content inspector */
 .reference-panel{margin-top:10px;padding:11px;border:1px solid #e7e7ec;border-radius:13px;background:#fff}
 .reference-panel>b{display:block;font-size:9px;color:#7b7b85;margin-bottom:8px}
-#mNativeApp .reference-panel label:not(#oe-none),.reference-panel label{margin:0;padding:0;border:0;box-shadow:none}
+.reference-panel label{margin:0;padding:0;border:0;box-shadow:none}
 .reference-panel select{width:100%;border:1px solid #dedee5;border-radius:10px;padding:8px;background:#fafafd;color:#2d2d33}
 .guest-type-row{display:flex;flex-wrap:wrap;gap:6px}
 .guest-type-row button{border:1px solid #dedee5;border-radius:999px;background:#fff;color:#5d5d66;padding:6px 9px;font-size:10px;font-weight:800;cursor:pointer}
@@ -709,10 +709,7 @@ body.previewing .canvas-stage:before{display:none}
 #mNativeApp .mn-screen[data-mn-screen="fields"]{background:#f3f4f6!important}
 #mNativeApp .mn-screen[data-mn-screen="fields"] .inspector{background:#f3f4f6!important;border:0!important}
 #mNativeApp .mn-screen[data-mn-screen="fields"] .inspector-body{padding:12px 12px 90px;background:#f3f4f6!important}
-#mNativeApp .mn-screen[data-mn-screen="fields"] .inspector-body .item-fields{gap:10px;background:transparent}
-#mNativeApp .mn-screen[data-mn-screen="fields"] .inspector-body .item-fields>label,
 #mNativeApp .mn-screen[data-mn-screen="fields"] .inspector-body>label{flex:0 0 auto}
-#mNativeApp .mn-screen[data-mn-screen="fields"] .inspector-body .item-fields>label,
 #mNativeApp .mn-screen[data-mn-screen="fields"] .inspector-body>label,
 #mNativeApp .mn-screen[data-mn-screen="fields"] .inspector-body textarea{background:#fff!important}
 #mNativeApp .mn-screen[data-mn-screen="contents"]{padding-top:0!important}
@@ -931,7 +928,7 @@ body.previewing .canvas-stage:before{display:none}
 
 /* v8.34.74 compact memorial-ticket inspector — match other right-side editors */
 .entry-animation-inspector{gap:10px}
-.entry-animation-inspector .item-fields{gap:7px;margin-top:0}
+
 .entry-animation-inspector .item-fields>label,
 .entry-animation-inspector .item-fields>label>span{
   font-size:9px;
@@ -1163,7 +1160,7 @@ html.embed-preview body.previewing .canvas:not(.mobile){height:100%}
 .crop-preview-shell canvas{width:auto;max-width:100%;max-height:320px;height:auto}
 
 /* inspector 统一排版：标签、输入、说明、间距 */
-.inspector .item-fields{display:grid;gap:0;margin-top:6px}
+
 .inspector .item-fields label>span,.inspector label>span{font-size:11px;font-weight:700;color:#3f3f46;letter-spacing:.01em}
 
 /* 编辑器统一字重与字体 */
@@ -1172,18 +1169,18 @@ html.embed-preview body.previewing .canvas:not(.mobile){height:100%}
 
 /* inspector 密度校正：右侧面板不贴边、块间距一致 */
 .inspector{padding:14px 14px 22px}
-.inspector .reference-panel{margin:0 0 14px;padding:12px}
+
 .inspector .reference-list{gap:8px}
 
 .inspector label>span{display:block;font-size:11px;font-weight:700;color:#3f3f46;line-height:1.3}
-.inspector .reference-panel{margin:0 0 20px;padding:12px;background:#fff;border-radius:12px}
+
 .inspector-badge,.inspector-status{font-size:9px;line-height:1;flex:0 0 auto}
 .inspector .check-row input[type=checkbox]{width:16px;height:16px;min-height:0;padding:0;margin:0;border-radius:4px;accent-color:#6c5ce7;flex:0 0 16px}
 .inspector .check-row span{font-size:12px;line-height:1.4;color:#3f3f46}
 
 
-.inspector .item-fields,.inspector .reference-panel,.inspector .row{margin:0 0 20px}
-.inspector .item-fields:last-child,.inspector .reference-panel:last-child,.inspector .item-media:last-child{margin-bottom:6px}#mNativeApp .inspector .item-fields:last-child,#mNativeApp .inspector .reference-panel:last-child{margin-bottom:6px}
+
+
 
 
 .chip-editor{display:grid;gap:8px}
@@ -1213,7 +1210,7 @@ html.embed-preview body.previewing .canvas:not(.mobile){height:100%}
   border-radius:13px;
   background:#fff;
   box-shadow:0 3px 10px rgba(28,28,39,.035)}
-.inspector .item-fields{display:grid;gap:0;display:grid;gap:20px;margin-top:12px}#mNativeApp .inspector .item-fields.item-fields{display:grid;gap:20px;margin-top:12px}
+
 .inspector .row{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px;padding:12px;
   border:1px solid #e7e7ec;
   background:#fff;
@@ -1701,7 +1698,7 @@ body.m-native-open{overflow:hidden}
 
 /* batch fixes 538 */
 #mnEditFab{position:fixed;right:16px;bottom:calc(20px + env(safe-area-inset-bottom));z-index:600;border:0;border-radius:999px;background:#07c160;color:#fff;font:700 14px/1 -apple-system,BlinkMacSystemFont,"PingFang SC",sans-serif;padding:0 20px;height:44px;box-shadow:0 8px 24px rgba(7,193,96,.32)}
-#mNativeApp .inspector-body .reference-panel,#mNativeApp .inspector-body .featured-slot-panel,#mNativeApp .inspector-body .item-fields,#mNativeApp .inspector-body .custom-page-preset-grid{width:100%;max-width:none;margin-left:0;margin-right:0}
+#mNativeApp .inspector-body .featured-slot-panel,#mNativeApp .inspector-body .custom-page-preset-grid{width:100%;max-width:none;margin-left:0;margin-right:0}
 #mNativeApp .sidebar-content-list,#mNativeApp .sidebar-content-rows{overflow:visible;height:auto;max-height:none}
 
 
@@ -1727,9 +1724,9 @@ body.m-native-view .canvas-stage,body.m-native-view .canvas{height:100%;margin:0
 #mNativeApp .mn-screen::-webkit-scrollbar{width:0;height:0;display:none}
 
 #mNativeApp .inspector-body::-webkit-scrollbar{width:0;height:0;display:none}
-#mNativeApp .item-inspector-head,#mNativeApp .inspector-header{width:100%;padding:0 0 8px;margin:0;box-sizing:border-box}
-#mNativeApp .item-inspector-head .item-tools,#mNativeApp .inspector-header .item-tools{margin-left:auto;padding-right:0}
-#mNativeApp .item-fields,#mNativeApp .reference-panel,#mNativeApp .sidebar-content-list{width:100%;margin-left:0;margin-right:0;box-sizing:border-box}
+#mNativeApp .inspector-header{width:100%;padding:0 0 8px;margin:0;box-sizing:border-box}
+#mNativeApp .inspector-header .item-tools{margin-left:auto;padding-right:0}
+#mNativeApp .sidebar-content-list{width:100%;margin-left:0;margin-right:0;box-sizing:border-box}
 
 /* image controls one row */
 #mNativeApp .inspector-body [data-media-path],#mNativeApp .inspector-body [data-custom-item-image],#mNativeApp #replaceImage{width:44px;height:44px;min-width:44px;border:1px solid #e3e3e9;border-radius:10px;background:#fff;color:transparent;font-size:0;line-height:0;padding:0;display:grid;place-items:center;position:relative;text-indent:-9999px;overflow:hidden}
@@ -1737,19 +1734,15 @@ body.m-native-view .canvas-stage,body.m-native-view .canvas{height:100%;margin:0
 
 /* align header tools with reference panel content */
 
-#mNativeApp .mn-screen:has(.reference-panel) .item-inspector-head{padding-right:0}
+
 
 /* uniform inner content edge */
 
-#mNativeApp .reference-panel,#mNativeApp .featured-slot-panel{padding-left:0;padding-right:0}
+#mNativeApp .featured-slot-panel{padding-left:0;padding-right:0}
 
 /* uniform vertical rhythm */
 
-#mNativeApp .inspector-body>.item-inspector-head,#mNativeApp .inspector-body>.item-fields,#mNativeApp .inspector-body>.reference-panel,#mNativeApp .inspector-body>.item-actions{margin:0;width:100%}
-#mNativeApp .inspector-body .item-fields label:last-child{margin-bottom:0}
-#mNativeApp .inspector-body .reference-panel{padding:12px 0}
-#mNativeApp .inspector-body .reference-panel>b{margin:0 0 8px}
-#mNativeApp .inspector-body .item-actions{padding-top:0;margin-top:0}
+
 
 /* featured media cleanup */
 
@@ -1828,7 +1821,7 @@ body.m-native-open .canvas-wrap,body.m-native-open.m-native-fields .canvas-wrap{
 #mNativeApp .sidebar-content-head b{font-size:14px;font-weight:700;color:#222;flex:0 0 auto;white-space:nowrap}
 #mNativeApp .sidebar-content-head span{font-size:11px;color:#9a9aa4;margin-left:auto;white-space:nowrap;flex:0 0 auto}
 #mNativeApp [data-remove-media],#mNativeApp [data-custom-item-image-remove],#mNativeApp #removeImage{display:inline-flex;align-items:center;justify-content:center;width:auto;min-width:0;height:44px;padding:0 12px;margin-left:0;border:0;background:transparent;color:#c2374e;font-size:13px;font-weight:600;white-space:nowrap}
-#mNativeApp .mn-screen:has(.reference-panel) .item-tools{margin-right:0;padding-right:0}
+
 
 
 
@@ -1861,8 +1854,6 @@ body.m-native-view .sidebar{backdrop-filter:none;-webkit-backdrop-filter:none;ba
 .studio-desktop .inspector-body .lifecycle-grid button.oe-inspector-action{border-radius:13px}
 
 /* Mobile inspector template: one group = one flat white card, no nested section labels */
-#mNativeApp .inspector-body .reference-panel{padding:12px 14px!important;border:0!important;border-radius:14px!important;background:#fff!important;box-shadow:0 1px 4px #1a1a2e10!important}
-#mNativeApp .inspector-body .reference-panel > b,
 #mNativeApp .inspector-body .product-editor-head > b,
 #mNativeApp .inspector-body .guest-social-editor-head > b{display:none!important}
 
@@ -1944,13 +1935,12 @@ body.m-native-view .sidebar{backdrop-filter:none;-webkit-backdrop-filter:none;ba
 .inspector-body{--oe-inspector-gap:16px;padding-top:8px!important}
 .inspector-body>*{margin-top:0!important;margin-bottom:0!important}
 .inspector-body>*+*{margin-top:var(--oe-inspector-gap)!important}
-.inspector-body .item-fields{display:grid!important;gap:10px!important;margin:0!important}
-.inspector-body .item-fields>label{margin:0!important}
+
 .inspector-body .entry-animation-inspector{display:flex!important;flex-direction:column!important;gap:10px!important;margin:0!important}
 
 #mNativeApp .inspector-body{padding-top:12px!important;display:flex!important;flex-direction:column!important;gap:12px!important}
 #mNativeApp .inspector-body>*+*{margin-top:0!important}
-#mNativeApp .inspector-body .item-fields{display:flex!important;flex-direction:column!important;gap:12px!important}
+
 #mNativeApp .inspector-body .entry-animation-inspector{gap:12px!important}
 #mNativeApp .inspector-body>*{margin:0!important}
 #createCustomPageBtn[hidden],#customPageRows[hidden]{display:none!important}
@@ -1987,10 +1977,10 @@ body.m-native-open{overflow:hidden!important;overflow-y:hidden!important}
  .inspector-body .item-fields{margin:12px 0 0!important;gap:10px!important}
  .inspector-body .item-fields label{padding:10px 11px!important}
  
- .inspector-body .reference-panel{margin-top:12px!important}
- .inspector-body .item-actions{margin-top:16px!important;padding-top:14px!important}
  
- .inspector-body .reference-panel{margin-left:11px!important;margin-right:11px!important;width:auto!important}
+ 
+ 
+ 
  .inspector-body .item-media-row{grid-template-columns:72px minmax(0,1fr)!important;gap:10px!important;align-items:center!important}
  
  .inspector-body .item-media-row>div:last-child{display:flex!important;align-items:center!important;gap:8px!important;min-width:0}
