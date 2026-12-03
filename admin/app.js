@@ -3,6 +3,7 @@ import {createProjectSync} from '/admin/project-sync.js';
 import {renderProjectList} from '/admin/project-list.js';
 import {createSettings} from '/admin/settings.js';
 import {renderRecycleBin,updateRecycleBar} from '/admin/recycle-bin.js';
+import {createStats} from '/admin/stats.js';
 import {listTemplates,TEMPLATE_GROUPS,DEFAULT_TEMPLATE_ID,getTemplate} from '/v8/templates/registry.js';
 import {mountCost,copyCost,removeCost} from '/admin/cost.js';
 import {mountDeadlines} from '/admin/deadlines.js';
@@ -118,7 +119,19 @@ const settings=createSettings({
  listTrash:listCloudTrash,
  restoreCloudProjects:()=>restoreCloudProjects(),
  syncCloudTrash:()=>syncCloudTrash()
-});function daysLeft(project){return Math.max(0,TRASH_DAYS-Math.floor((Date.now()-(Date.parse(project.deletedAt)||Date.now()))/DAY_MS))}
+});
+const stats=createStats({
+ getProjects:()=>projects,
+ projectOptionLabel,
+ hasSession:()=>!!readCloudSession(),
+ ensureProject:ensureCloudProjectFor,
+ getStats:getProjectStats,
+ channelLabel,
+ networkMessage:authNetworkMessage,
+ setMessage:text=>authSetMessage('statsMessage',text),
+ defaultTemplateId:DEFAULT_TEMPLATE_ID
+});
+function daysLeft(project){return Math.max(0,TRASH_DAYS-Math.floor((Date.now()-(Date.parse(project.deletedAt)||Date.now()))/DAY_MS))}
 function renderBinBadge(){const badge=$('#binCount');if(!badge)return;badge.hidden=!trash.length;badge.textContent=String(trash.length)}
 let selectMode=false,visibleIds=[];
 const selected=new Set(),binSelected=new Set();
@@ -203,44 +216,8 @@ async function duplicateProjects(list){
 function renderBin(){renderRecycleBin({trash,selected:binSelected,getTemplate,formatTime,daysLeft,restoreFromTrash,purgeFromTrash,updateBar:updateBinBar})}
 function updateBinBar(){updateRecycleBar({trash,selected:binSelected})}
 /* ---- visit statistics ---- */
-async function loadStats(){
-  const project=projects.find(p=>p.id===$('#statsProject').value);
-  $('#statsCards').hidden=true;$('#statsChartBox').hidden=true;$('#statsChannelBox').hidden=true;$('#statsDeviceBox').hidden=true;$('#statsClickBox').hidden=true;authSetMessage('statsMessage','');
-  if(!project){authSetMessage('statsMessage','还没有活动，先去「模板库」新建一个。');return}
-  if(!readCloudSession()){authSetMessage('statsMessage','请先登录主办方账号。');return}
-  try{
-    const cid=await ensureCloudProjectFor({templateId:project.templateId||DEFAULT_TEMPLATE_ID,projectId:project.id,name:project.name});
-    const s=await getProjectStats(cid);
-    if(!s.published){authSetMessage('statsMessage','这个活动还没发布，发布后才有数据。');return}
-    $('#statToday').textContent=s.today;$('#statWeek').textContent=s.last7;$('#statMonth').textContent=s.last30;$('#statTotal').textContent=s.total;
-    const max=Math.max(1,...s.days.map(d=>d.views)),bars=$('#statsBars');bars.innerHTML='';
-    s.days.forEach(d=>{const bar=document.createElement('i');bar.style.height=Math.round(d.views/max*100)+'%';bar.title=d.day+'：'+d.views+' 次';bar.classList.toggle('zero',!d.views);bars.appendChild(bar)});
-    const tagged=(s.channels||[]).reduce((n,c)=>n+c.views,0),rows=[...(s.channels||[]).map(c=>[channelLabel(c.channel),c.views])];
-    if(s.last30-tagged>0)rows.push(['直接访问',s.last30-tagged]);
-    const top=Math.max(1,...rows.map(r=>r[1]));
-    $('#statsChannels').innerHTML=rows.length?rows.map(r=>'<div class="stats-channel"><span></span><i style="width:'+Math.round(r[1]/top*100)+'%"></i><b></b></div>').join(''):'<p>还没有访问。</p>';
-    $('#statsChannels').querySelectorAll('.stats-channel').forEach((el,i)=>{el.querySelector('span').textContent=rows[i][0];el.querySelector('b').textContent=rows[i][1]+' 次'});
-    const deviceLabels={mobile:'手机',tablet:'平板',desktop:'桌面'};
-    const deviceRows=['mobile','tablet','desktop'].map(k=>[deviceLabels[k],(s.devices||[]).find(d=>d.device===k)?.views||0]);
-    const deviceTop=Math.max(1,...deviceRows.map(r=>r[1]));
-    $('#statsDevices').innerHTML=deviceRows.map(r=>'<div class="stats-channel"><span></span><i style="width:'+Math.round(r[1]/deviceTop*100)+'%"></i><b></b></div>').join('');
-    $('#statsDevices').querySelectorAll('.stats-channel').forEach((el,i)=>{el.querySelector('span').textContent=deviceRows[i][0];el.querySelector('b').textContent=deviceRows[i][1]+' 次'});
-    const renderClicks=(selector,items)=>{
-      const box=$(selector);box.textContent='';
-      if(!items?.length){const p=document.createElement('p');p.className='stats-click-empty';p.textContent='还没有点击';box.appendChild(p);return}
-      items.forEach(item=>{const row=document.createElement('div');row.className='stats-click-row';const label=document.createElement('span');label.textContent=item.label||item.key;const n=document.createElement('b');n.textContent=item.views+' 次';row.append(label,n);box.appendChild(row)});
-    };
-    renderClicks('#statsClickBooths',s.clicks?.booth);
-    renderClicks('#statsClickProducts',s.clicks?.product);
-    renderClicks('#statsClickTickets',s.clicks?.ticket);
-    $('#statsCards').hidden=false;$('#statsChartBox').hidden=false;$('#statsChannelBox').hidden=false;$('#statsDeviceBox').hidden=false;$('#statsClickBox').hidden=false;
-  }catch(err){authSetMessage('statsMessage',authNetworkMessage(err),'error')}
-}
-function renderStatsProjects(){
-  const select=$('#statsProject'),keep=select.value;
-  select.innerHTML='';projects.forEach(p=>{const o=document.createElement('option');o.value=p.id;o.textContent=projectOptionLabel(p);select.appendChild(o)});
-  if(keep&&projects.some(p=>p.id===keep))select.value=keep;
-}
+async function loadStats(){return stats.load()}
+function renderStatsProjects(){stats.renderProjects()}
 
 /* ---- circle collection ---- */
 let collectCloudId='',collectForm=null,collectEntries=[];
