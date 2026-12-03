@@ -183,3 +183,53 @@ test('does not duplicate a cloud project across repeated pulls', async () => {
     globalThis.localStorage = previous;
   }
 });
+
+test('removes a local ghost project that has no cloud copy and no data', async () => {
+  const projects = [{id: 'ghost', name: 'Ghost', templateId: '01-ip-only'}];
+  const sync = createProjectSync({
+    session: () => true,
+    getProjects: () => projects,
+    commitProjects: next => { projects.splice(0, projects.length, ...next); },
+    getTrash: () => [],
+    commitTrash: () => {},
+    listTrash: async () => [],
+    listProjects: async () => [],
+    getTemplateIds: () => ['01-ip-only'],
+    publishKeyFor: item => 'publish:' + item.id,
+    getSite: async () => null,
+    loadConfig: async () => ({version: 'v1', config: {}}),
+    saveConfig: async () => ({version: 'v2'}),
+    ensureProject: async () => 'prj_new',
+    getCloudId: () => '',
+    setCloudId: () => {},
+    readLocalState: () => null,
+    defaultTemplateId: '01-ip-only'
+  });
+  await sync.pullProjects();
+  assert.equal(projects.length, 0);
+});
+
+test('drops a local trash entry that is no longer in the cloud trash', async () => {
+  const trash = [{id: 'old', name: 'Old', templateId: '01-ip-only', deletedAt: new Date().toISOString()}];
+  const sync = createProjectSync({
+    session: () => true,
+    getProjects: () => [],
+    commitProjects: () => {},
+    getTrash: () => trash,
+    commitTrash: next => { trash.splice(0, trash.length, ...next); },
+    listTrash: async () => [{id: 'cloud', name: 'Cloud', templateId: '01-ip-only'}],
+    listProjects: async () => [],
+    getTemplateIds: () => ['01-ip-only'],
+    publishKeyFor: item => 'publish:' + item.id,
+    getSite: async () => null,
+    loadConfig: async () => ({version: 'v1', config: {}}),
+    saveConfig: async () => ({version: 'v2'}),
+    ensureProject: async () => 'prj_new',
+    getCloudId: () => '',
+    setCloudId: () => {},
+    readLocalState: () => null,
+    defaultTemplateId: '01-ip-only'
+  });
+  await sync.pullTrash();
+  assert.deepEqual(trash.map(project => project.id), ['cloud']);
+});

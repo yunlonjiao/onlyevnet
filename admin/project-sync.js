@@ -100,8 +100,19 @@ export function createProjectSync({
         cloudProjectId: project.id,
         deletedAt: project.deletedAt || new Date().toISOString()
       }));
-    if (added.length) commitTrash([...trash, ...added]);
+    const remoteIds = new Set(remote.map(project => project.id));
+    const next = [...trash, ...added].filter(project => remoteIds.has(project.cloudProjectId || project.id));
+    if (next.length !== trash.length || added.length) commitTrash(next);
     return added.length;
+  }
+
+  function reconcileProjects(remoteIds) {
+    const kept = getProjects().filter(project => {
+      const cloudId = project.cloudProjectId || getCloudId(project.templateId || defaultTemplateId, project.id);
+      if (cloudId) return remoteIds.has(cloudId);
+      return !!readLocalState(project);
+    });
+    if (kept.length !== getProjects().length) commitProjects(kept);
   }
 
   async function pullProjects() {
@@ -189,6 +200,7 @@ export function createProjectSync({
       } catch {}
     }));
     if (added.length) commitProjects([...getProjects(), ...added]);
+    reconcileProjects(new Set(remote.map(project => project.id)));
     return {added: added.length};
   }
 
