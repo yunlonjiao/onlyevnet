@@ -8,6 +8,7 @@ import {createFeedback} from '/admin/feedback.js';
 import {createCollection} from '/admin/collection.js';
 import {createTemplateGallery} from '/admin/templates.js';
 import {createProjectActions} from '/admin/project-actions.js';
+import {createAuth} from '/admin/auth.js';
 import {listTemplates,TEMPLATE_GROUPS,DEFAULT_TEMPLATE_ID,getTemplate} from '/v8/templates/registry.js';
 import {mountCost,copyCost,removeCost} from '/admin/cost.js';
 import {mountDeadlines} from '/admin/deadlines.js';
@@ -172,7 +173,11 @@ const actions=createProjectActions({
  purgeLocalData,projectStorageKey,copyCost,ensureProject:ensureCloudProjectFor,
  saveConfig:saveCloudConfig,hasSession:()=>!!readCloudSession(),
  uid,defaultTemplateId:DEFAULT_TEMPLATE_ID
-});;;
+})
+const auth=createAuth({
+ readSession:readCloudSession,login:loginAccount,register:registerAccount,recover:recoverAccount,
+ logout:logoutAccount,fetchAccount,restoreCloudProjects:()=>restoreCloudProjects(),syncCloudTrash:()=>syncCloudTrash()
+});;;;
 function updateSelectBar(){
   $('#projectSelectBar').hidden=!selectMode;
   $('#selectedCount').textContent=String(selected.size);
@@ -526,141 +531,9 @@ $('#deleteAccountForm').addEventListener('submit',async e=>{
 $('#collectExport').onclick=()=>collection.exportCsv();
 
 
-/* -------------------------------------------------------------------------- */
-/* Organizer accounts v2.0.0 — stored in the convention-publisher Worker (D1). */
-/* -------------------------------------------------------------------------- */
-function authSetMessage(id,text,type=''){
-  const el=$('#'+id);if(!el)return;
-  el.textContent=text||'';
-  el.className='auth-message'+(type?' '+type:'');
-}
-function authNormalizeName(v){return String(v||'').trim().replace(/\s+/g,' ')}
-function authShowAdmin(session){
-  $('#authShell').hidden=true;
-  $('#adminShell').hidden=false;
-  $('#authAccountActions').hidden=false;
-  $('#authCurrentUser').textContent=session?.username||'主办方';
-  const fbBtn=$('#feedbackInboxBtn');if(fbBtn)fbBtn.hidden=String(session?.username||'').toLowerCase()!=='admin';
-  document.body.classList.add('auth-signed-in');
-}
-function authShowGate(){
-  $('#authShell').hidden=false;
-  $('#adminShell').hidden=true;
-  $('#authAccountActions').hidden=true;
-  document.body.classList.remove('auth-signed-in');
-}
-function authShowPage(page){
-  document.querySelectorAll('[data-auth-page]').forEach(btn=>btn.classList.toggle('active',btn.dataset.authPage===page));
-  document.querySelectorAll('[data-auth-panel]').forEach(panel=>{
-    const on=panel.dataset.authPanel===page;
-    panel.hidden=!on;panel.classList.toggle('active',on);
-  });
-  $('#authRecoveryCodeResult').hidden=true;
-  if(page!=='recovery'){
-    $('#authEmailResetForm').hidden=true;
-    $('#authEmailRecoveryForm').hidden=false;
-    $('#authDemoMail').hidden=true;
-  }
-  ['authLoginMessage','authQuickMessage','authEmailMessage','authRecoveryMessage','authRecoveryEmailMessage','authEmailResetMessage'].forEach(id=>authSetMessage(id,''));
-}
-function authSetRegisterMode(mode){
-  document.querySelectorAll('[data-register-mode]').forEach(b=>b.classList.toggle('active',b.dataset.registerMode===mode));
-  document.querySelectorAll('[data-register-panel]').forEach(p=>p.hidden=p.dataset.registerPanel!==mode);
-}
-function authSetRecoveryMode(mode){
-  document.querySelectorAll('[data-recovery-mode]').forEach(b=>b.classList.toggle('active',b.dataset.recoveryMode===mode));
-  document.querySelectorAll('[data-recovery-panel]').forEach(p=>p.hidden=p.dataset.recoveryPanel!==mode);
-  $('#authEmailResetForm').hidden=true;
-}
-function authNetworkMessage(err){
-  return err?.status?err.message:'无法连接账号服务，请检查网络后重试。';
-}
-
-document.querySelectorAll('[data-auth-page]').forEach(btn=>btn.addEventListener('click',()=>authShowPage(btn.dataset.authPage)));
-document.querySelectorAll('[data-register-mode]').forEach(btn=>btn.addEventListener('click',()=>authSetRegisterMode(btn.dataset.registerMode)));
-document.querySelectorAll('[data-recovery-mode]').forEach(btn=>btn.addEventListener('click',()=>authSetRecoveryMode(btn.dataset.recoveryMode)));
-$('#authForgotBtn')?.addEventListener('click',()=>{authShowPage('recovery');authSetRecoveryMode('code')});
-$('#authRecoveryBack')?.addEventListener('click',()=>authShowPage('login'));
-
-$('#authLoginForm')?.addEventListener('submit',async e=>{
-  e.preventDefault();authSetMessage('authLoginMessage','');
-  const btn=e.submitter;btn.disabled=true;
-  try{
-    const session=await loginAccount({username:authNormalizeName($('#authLoginAccount').value),password:$('#authLoginPassword').value});
-    authShowAdmin(session);restoreCloudProjects();syncCloudTrash();
-  }catch(err){authSetMessage('authLoginMessage',authNetworkMessage(err),'error')}
-  finally{btn.disabled=false}
-});
-
-$('#authQuickRegisterForm')?.addEventListener('submit',async e=>{
-  e.preventDefault();authSetMessage('authQuickMessage','');
-  const btn=e.submitter;btn.disabled=true;
-  try{
-    const p=$('#authQuickPassword').value,p2=$('#authQuickPassword2').value;
-    if(p!==p2)throw Object.assign(new Error('两次输入的密码不一致。'),{status:400});
-    const {recoveryCode}=await registerAccount({username:authNormalizeName($('#authQuickName').value),password:p});
-    $('#authRecoveryCodeValue').textContent=recoveryCode;
-    document.querySelectorAll('[data-auth-panel]').forEach(x=>x.hidden=true);
-    $('#authRecoveryCodeResult').hidden=false;
-  }catch(err){authSetMessage('authQuickMessage',authNetworkMessage(err),'error')}
-  finally{btn.disabled=false}
-});
-
-$('#authEmailRegisterForm')?.addEventListener('submit',e=>{
-  e.preventDefault();
-  authSetMessage('authEmailMessage','邮箱注册暂未开放，请使用主办方名称注册。','error');
-});
-
-$('#authCopyRecoveryCode')?.addEventListener('click',async()=>{
-  const code=$('#authRecoveryCodeValue').textContent;
-  try{await navigator.clipboard.writeText(code);$('#authCopyRecoveryCode').textContent='已复制'}catch{prompt('复制找回码',code)}
-});
-$('#authEnterAdmin')?.addEventListener('click',()=>{const session=readCloudSession();if(session){authShowAdmin(session);restoreCloudProjects()}});
-
-$('#authCodeRecoveryForm')?.addEventListener('submit',async e=>{
-  e.preventDefault();authSetMessage('authRecoveryMessage','');
-  const btn=e.submitter;btn.disabled=true;
-  try{
-    const p=$('#authRecoveryPassword').value,p2=$('#authRecoveryPassword2').value;
-    if(p.length<6)throw Object.assign(new Error('新密码至少需要 6 个字符。'),{status:400});
-    if(p!==p2)throw Object.assign(new Error('两次输入的新密码不一致。'),{status:400});
-    await recoverAccount({username:authNormalizeName($('#authRecoveryName').value),recoveryCode:$('#authRecoveryCode').value.trim(),newPassword:p});
-    authSetMessage('authRecoveryMessage','密码已重设，请使用新密码登录。','ok');
-    setTimeout(()=>authShowPage('login'),900);
-  }catch(err){authSetMessage('authRecoveryMessage',authNetworkMessage(err),'error')}
-  finally{btn.disabled=false}
-});
-
-$('#authEmailRecoveryForm')?.addEventListener('submit',e=>{
-  e.preventDefault();
-  authSetMessage('authRecoveryEmailMessage','邮箱找回暂未开放，请使用找回码。','error');
-});
-$('#authLogoutBtn')?.addEventListener('click',async()=>{
-  await logoutAccount().catch(()=>{});
-  authShowGate();authShowPage('login');
-  $('#authLoginPassword').value='';
-});
-
-let lastCloudRefresh=0;
-function refreshAdminCloud(){
- const session=readCloudSession();if(!session)return;
- const now=Date.now();if(now-lastCloudRefresh<3000)return;lastCloudRefresh=now;
- restoreCloudProjects();syncCloudTrash();
-}
-function authSyncView(){
-  const session=readCloudSession();
-  if(session)authShowAdmin(session);
-  else{authShowGate();authShowPage('login')}
-}
-async function authVerifySession(){
-  if(!readCloudSession())return;
-  try{await fetchAccount()}
-  catch(err){if(err?.status===401){authSyncView();return}}
-  restoreCloudProjects();
-}
-authSyncView();authVerifySession();
-window.addEventListener('pageshow',()=>{authSyncView();refreshAdminCloud()});
-document.addEventListener('visibilitychange',()=>{if(!document.hidden){authSyncView();refreshAdminCloud()}});
+function authSetMessage(id,text,type=''){auth.setMessage(id,text,type)}
+function authNetworkMessage(err){return auth.networkMessage(err)}
+auth.boot();
 
 /* ---- feedback ---- */
 $('#feedbackBtn').onclick=()=>{$('#feedbackText').value='';$('#feedbackMessage').textContent='';$('#feedbackDialog').showModal()};
