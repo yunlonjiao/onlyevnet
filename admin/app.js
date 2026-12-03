@@ -315,8 +315,37 @@ async function approveEntry(entry,no){
   await changeEntry(entry,'approved');
   collectMsg('已加入摊位：'+booth.name+(no?'（'+no+'）':'')+'。记得回编辑器点「更新网站」。','ok');
 }
+function renderDiagnosticsLocal(){
+ const session=readCloudSession();
+ $('#diagOrigin')&&($('#diagOrigin').textContent=location.origin);
+ $('#diagUsername')&&($('#diagUsername').textContent=session?.username||'未登录');
+ $('#diagUserId')&&($('#diagUserId').textContent=session?.userId||'—');
+ $('#diagLocalProjects')&&($('#diagLocalProjects').textContent=String(projects.length));
+ $('#diagLocalTrash')&&($('#diagLocalTrash').textContent=String(trash.length));
+}
+async function updateCloudDiagnostics(){
+ const session=readCloudSession();
+ if(!session){$('#diagCloudProjects')&&($('#diagCloudProjects').textContent='未登录');$('#diagCloudTrash')&&($('#diagCloudTrash').textContent='—');return}
+ try{
+  const [remote,remoteTrash]=await Promise.all([listCloudProjects(),listCloudTrash()]);
+  $('#diagCloudProjects')&&($('#diagCloudProjects').textContent=String(remote.length));
+  $('#diagCloudTrash')&&($('#diagCloudTrash').textContent=String(remoteTrash.length));
+ }catch(err){
+  $('#diagCloudProjects')&&($('#diagCloudProjects').textContent='读取失败');
+  $('#diagCloudTrash')&&($('#diagCloudTrash').textContent='—');
+ }
+}
+async function syncFromDiagnostics(){
+ const btn=$('#diagRefreshBtn'),msg=$('#diagMessage');if(btn)btn.disabled=true;if(msg)msg.textContent='正在同步…';
+ try{
+  await Promise.allSettled([restoreCloudProjects(),syncCloudTrash()]);
+  renderDiagnosticsLocal();await updateCloudDiagnostics();if(msg)msg.textContent='已从云端重新同步。';
+ }catch(err){if(msg)msg.textContent='同步失败：'+(err?.message||'网络错误')}
+ finally{if(btn)btn.disabled=false}
+}
 function renderSettings(){
   $('#settingsUsername').textContent=readCloudSession()?.username||'';
+  renderDiagnosticsLocal();updateCloudDiagnostics();
   $('#newRecoveryBox').hidden=true;authSetMessage('changePasswordMessage','');authSetMessage('rotateRecoveryMessage','');
 }
 /* Projects saved in the cloud on another device appear here after signing in. */
@@ -733,6 +762,7 @@ $('#changePasswordForm').addEventListener('submit',async e=>{
   }catch(err){authSetMessage('changePasswordMessage',authNetworkMessage(err),'error')}
   finally{btn.disabled=false}
 });
+$('#diagRefreshBtn')?.addEventListener('click',syncFromDiagnostics);
 $('#rotateRecoveryBtn').onclick=async()=>{
   if(!confirm('重新生成后，旧找回码作废。继续？'))return;
   authSetMessage('rotateRecoveryMessage','');
