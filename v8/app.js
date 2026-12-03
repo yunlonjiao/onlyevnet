@@ -34,8 +34,8 @@ import {PAGE_CONTENT_CONFIG,COLLECTION_PAGE,INLINE_HOME_COLLECTIONS} from '/v8/e
 import {collectionStudioPageFor} from '/v8/editor/studio-collection-page.js';
 import {customPagePreset} from '/v8/editor/studio-custom-page.js';
 import {customPageRowsHtml} from '/v8/editor/studio-custom-page-rows.js';
-import {customPageItemInspectorHtml} from '/v8/editor/studio-custom-page-item-html.js?v=8.52.6';
-import {customPageSettingsHtml} from '/v8/editor/studio-custom-page-settings-html.js?v=8.52.6';
+import {customPageItemInspectorHtml} from '/v8/editor/studio-custom-page-item-html.js';
+import {customPageSettingsHtml} from '/v8/editor/studio-custom-page-settings-html.js';
 import {customPageItemsPanelHtml} from '/v8/editor/studio-custom-page-items-html.js';
 import {customPageNavHtml} from '/v8/editor/studio-custom-page-nav-html.js';
 import {productInspectorHtml} from '/v8/editor/studio-product-inspector-html.js';
