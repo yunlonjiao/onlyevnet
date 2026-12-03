@@ -9,6 +9,7 @@ import {createCollection} from '/admin/collection.js';
 import {createTemplateGallery} from '/admin/templates.js';
 import {createProjectActions} from '/admin/project-actions.js';
 import {createAuth} from '/admin/auth.js';
+import {createOverview} from '/admin/overview.js';
 import {listTemplates,TEMPLATE_GROUPS,DEFAULT_TEMPLATE_ID,getTemplate} from '/v8/templates/registry.js';
 import {mountCost,copyCost,removeCost} from '/admin/cost.js';
 import {mountDeadlines} from '/admin/deadlines.js';
@@ -177,7 +178,15 @@ const actions=createProjectActions({
 const auth=createAuth({
  readSession:readCloudSession,login:loginAccount,register:registerAccount,recover:recoverAccount,
  logout:logoutAccount,fetchAccount,restoreCloudProjects:()=>restoreCloudProjects(),syncCloudTrash:()=>syncCloudTrash()
-});;;;
+})
+const overview=createOverview({
+ getProjects:()=>projects,
+ hasSession:()=>!!readCloudSession(),
+ getOverview,
+ hasUnpublishedChanges:project=>hasUnpublishedChanges(project),
+ mountDeadlines,
+ projectStorageKey
+});;;;;
 function updateSelectBar(){
   $('#projectSelectBar').hidden=!selectMode;
   $('#selectedCount').textContent=String(selected.size);
@@ -253,29 +262,8 @@ const hasUnpublishedChanges=project=>{
   const at=Date.parse(getPublishRecord(project).publishedAt||''),edited=Date.parse(project.updatedAt||'');
   return Number.isFinite(at)&&Number.isFinite(edited)&&edited-at>60000;
 };
-let redrawDeadlines=null;
-function renderDeadlines(){
-  if(!redrawDeadlines)redrawDeadlines=mountDeadlines($('#deadlinePanel'),{getProjects:()=>projects,readState:p=>{try{return JSON.parse(localStorage.getItem(projectStorageKey(p))||'null')}catch{return null}}});
-  else redrawDeadlines();
-}
-function renderOverview(){
-  renderDeadlines();
-  $('#ovProjects').textContent=String(projects.length);
-  $('#ovPublished').textContent=String(projects.filter(p=>p.siteUrl).length);
-  const stale=projects.filter(hasUnpublishedChanges).length;
-  $('#ovStale').hidden=!stale;$('#ovStaleCount').textContent=String(stale);
-  const cloud=overviewCloud;
-  $('#ovPendingBtn').hidden=!cloud||!cloud.pendingCircles;
-  $('#ovViewsBtn').hidden=!cloud||!cloud.views7;
-  if(cloud){
-    $('#ovPending').textContent=String(cloud.pendingCircles);$('#ovViews').textContent=String(cloud.views7);
-    const badge=$('#collectCount');badge.hidden=!cloud.pendingCircles;badge.textContent=String(cloud.pendingCircles);
-  }
-}
-async function loadOverview(){
-  if(!readCloudSession())return;
-  try{overviewCloud=await getOverview();renderOverview()}catch{}
-}
+function renderOverview(){overview.render()}
+async function loadOverview(){return overview.load()}
 let collabProject=null;
 async function manageCollaborators(project){
  if(!readCloudSession()){alert('请先登录主办方账号。');return}
