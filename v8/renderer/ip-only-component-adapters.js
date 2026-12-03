@@ -31,21 +31,20 @@ export function ticketMarkup({state,x,i,field,esc,image}){
   return '<article class="ticket kimetsu-admission"'+common+'><div class="kimetsu-ticket-mark">'+num(i)+'</div><div class="kimetsu-ticket-copy">'+name+gift+note+'</div><div class="kimetsu-ticket-price">'+price+'</div>'+image+'</article>';
 }
 
-export function guestMarkup({state,g,i,field,esc,img,related,worksBlock,introBlock,social,metaLabel,members,metaValue,guestType}){
+export function guestMarkup({state,g,i,field,esc,img,related,worksBlock,introBlock,social,guestType}){
   const id=tid(state); if(usesBase(id,'guestMarkup'))return '';
-  const meta=members?field('guests.'+i+'.members',members,'span','oe-secondary-copy'):'<span class="oe-secondary-copy">'+esc(metaValue)+'</span>';
   const name=field('guests.'+i+'.name',g.name||'','b','guest-poster-name');
   const role=field('guests.'+i+'.role',g.role||'GUEST','small');
   const common=' id="guest-'+esc(g.id)+'" data-oe-item="guests" data-oe-index="'+i+'"';
-  if(id===BL)return '<article class="bl-band guest-type-'+guestType+'"'+common+'><div class="bl-band-no">'+num(i)+'</div><div class="bl-band-photo">'+img+'</div><div class="bl-band-copy">'+role+name+'<div class="bl-band-members">'+meta+'</div>'+worksBlock+introBlock+social+related+'</div></article>';
-  if(id===BD)return '<article class="bd-guest guest-type-'+guestType+'"'+common+'><div class="bd-guest-photo">'+img+'</div><div class="bd-guest-copy">'+role+name+'<div class="bd-guest-meta">'+meta+'</div>'+worksBlock+introBlock+social+related+'</div></article>';
-  if(id===TP)return '<article class="tp-guest guest-type-'+guestType+'"'+common+'><div class="tp-guest-photo">'+img+'</div><div class="tp-guest-copy">'+role+name+'<div class="tp-guest-meta">'+meta+'</div>'+worksBlock+introBlock+social+related+'</div></article>';
-  if(id==='02-scrapbook')return '<article class="scrap-guest guest-type-'+guestType+'"'+common+'><div class="scrap-polaroid">'+img+'<span>MEMORY '+num(i)+'</span></div><div class="scrap-guest-note"><small>'+role+'</small>'+name+'<div class="scrap-tape-meta"><b>'+metaLabel+'</b>'+meta+'</div>'+worksBlock+introBlock+social+related+'</div></article>';
-  if(id==='03-school-festival')return '<article class="school-profile guest-type-'+guestType+'"'+common+'><div class="school-profile-no">'+num(i)+'</div>'+img+'<div class="school-profile-copy"><span>GUEST PROFILE</span>'+name+role+'<div class="school-profile-meta">'+meta+'</div>'+worksBlock+introBlock+social+related+'</div></article>';
-  if(id==='04-museum-editorial')return '<article class="museum-portrait guest-type-'+guestType+'"'+common+'><figure>'+img+'<figcaption>PORTRAIT '+num(i)+'</figcaption></figure><div class="museum-portrait-copy"><div><span>'+role+'</span>'+name+'</div><dl><dt>'+metaLabel+'</dt><dd>'+meta+'</dd></dl>'+worksBlock+introBlock+social+related+'</div></article>';
-  if(id==='05-live-poster')return '<article class="live-performer guest-type-'+guestType+'"'+common+'><div class="live-performer-no">'+num(i)+'</div>'+img+'<div class="live-performer-copy">'+role+name+'<div class="live-performer-meta">'+meta+'</div>'+worksBlock+introBlock+social+related+'</div></article>';
-  if(id==='06-expo-catalogue')return '<article class="expo-guest-row guest-type-'+guestType+'"'+common+'><span>G-'+num(i)+'</span>'+img+'<div>'+name+role+'</div><div>'+meta+'</div><div>'+worksBlock+introBlock+social+related+'</div></article>';
-  return '<article class="kimetsu-person guest-type-'+guestType+'"'+common+'><div class="kimetsu-person-number">'+num(i)+'</div><div class="kimetsu-person-image">'+img+'</div><div class="kimetsu-person-copy"><span>'+role+'</span>'+name+'<div>'+meta+'</div>'+worksBlock+introBlock+social+related+'</div></article>';
+  if(id===BL)return '<article class="bl-band guest-type-'+guestType+'"'+common+'><div class="bl-band-no">'+num(i)+'</div><div class="bl-band-photo">'+img+'</div><div class="bl-band-copy">'+role+name+worksBlock+introBlock+social+related+'</div></article>';
+  if(id===BD)return '<article class="bd-guest guest-type-'+guestType+'"'+common+'><div class="bd-guest-photo">'+img+'</div><div class="bd-guest-copy">'+role+name+worksBlock+introBlock+social+related+'</div></article>';
+  if(id===TP)return '<article class="tp-guest guest-type-'+guestType+'"'+common+'><div class="tp-guest-photo">'+img+'</div><div class="tp-guest-copy">'+role+name+worksBlock+introBlock+social+related+'</div></article>';
+  if(id==='02-scrapbook')return '<article class="scrap-guest guest-type-'+guestType+'"'+common+'><div class="scrap-polaroid">'+img+'<span>MEMORY '+num(i)+'</span></div><div class="scrap-guest-note"><small>'+role+'</small>'+name+worksBlock+introBlock+social+related+'</div></article>';
+  if(id==='03-school-festival')return '<article class="school-profile guest-type-'+guestType+'"'+common+'><div class="school-profile-no">'+num(i)+'</div>'+img+'<div class="school-profile-copy"><span>GUEST PROFILE</span>'+name+role+worksBlock+introBlock+social+related+'</div></article>';
+  if(id==='04-museum-editorial')return '<article class="museum-portrait guest-type-'+guestType+'"'+common+'><figure>'+img+'<figcaption>PORTRAIT '+num(i)+'</figcaption></figure><div class="museum-portrait-copy"><div><span>'+role+'</span>'+name+'</div>'+worksBlock+introBlock+social+related+'</div></article>';
+  if(id==='05-live-poster')return '<article class="live-performer guest-type-'+guestType+'"'+common+'><div class="live-performer-no">'+num(i)+'</div>'+img+'<div class="live-performer-copy">'+role+name+worksBlock+introBlock+social+related+'</div></article>';
+  if(id==='06-expo-catalogue')return '<article class="expo-guest-row guest-type-'+guestType+'"'+common+'><span>G-'+num(i)+'</span>'+img+'<div>'+name+role+'</div><div>'+worksBlock+introBlock+social+related+'</div></article>';
+  return '<article class="kimetsu-person guest-type-'+guestType+'"'+common+'><div class="kimetsu-person-number">'+num(i)+'</div><div class="kimetsu-person-image">'+img+'</div><div class="kimetsu-person-copy"><span>'+role+'</span>'+name+worksBlock+introBlock+social+related+'</div></article>';
 }
 
 export function scheduleMarkup({state,x,i,field,esc,day,area,endTime,guestHtml,planLink,reg}){
