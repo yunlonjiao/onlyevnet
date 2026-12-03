@@ -67,6 +67,8 @@ import {createStreetManager} from '/v8/editor/studio-street-manager.js';
 import {createEntryAnimationInspector} from '/v8/editor/studio-entry-animation.js';
 import {createImageInspector} from '/v8/editor/studio-image-inspector.js';
 import {createImageCropper} from '/v8/editor/studio-image-cropper.js';
+import {migrateDeviceImageTwins} from '/v8/editor/studio-image-variants.js';
+
 import {blobToDataUrl} from '/v8/editor/studio-blob.js';
 import {createSaveController} from '/v8/editor/studio-save.js';
 import {migrateProjectState} from '/v8/editor/studio-state-migration.js';
@@ -213,6 +215,7 @@ state.entryAnimation={
 };
 delete state.entryAnimation.organizer;
 delete state.entryAnimation.serial;
+if(migrateDeviceImageTwins(state)){markLocalDirty();try{localStorage.setItem(STORAGE,JSON.stringify(state))}catch{}}
 publishRecord=loadPublishRecord(PUBLISH_STORAGE);
 state=migrateProjectState({state,template:activeTemplate,storageKey:STORAGE,writeJson,uid,customPageLayouts:CUSTOM_PAGE_LAYOUTS,guideOldPlaceholderText:GUIDE_OLD_PLACEHOLDER_TEXT});
 (state.guests||[]).forEach(guest=>{delete guest.attendanceNote});

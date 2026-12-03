@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {imageTwinPath,mirrorImageIfEmpty,clearImageTwin} from '../../v8/editor/studio-image-variants.js';
+import {imageTwinPath,mirrorImageIfEmpty,clearImageTwin,migrateDeviceImageTwins} from '../../v8/editor/studio-image-variants.js';
 
 test('device-specific image paths have a twin', () => {
   assert.equal(imageTwinPath('heroImage'),'mobileHeroImage');
@@ -28,4 +28,12 @@ test('clear removes the twin only when it still matches', () => {
   const separate={heroImage:'desktop',mobileHeroImage:'mobile'};
   assert.equal(clearImageTwin(separate,'heroImage','desktop'),'');
   assert.equal(separate.mobileHeroImage,'mobile');
+});
+
+test('existing one-sided images backfill the other side', () => {
+  const state={heroImage:'',mobileHeroImage:'phone',entryAnimation:{kvDesktop:'',kvMobile:'ticket'}};
+  assert.equal(migrateDeviceImageTwins(state),true);
+  assert.equal(state.heroImage,'phone');
+  assert.equal(state.entryAnimation.kvDesktop,'ticket');
+  assert.equal(migrateDeviceImageTwins(state),false);
 });

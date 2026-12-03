@@ -44,3 +44,15 @@ export function clearImageTwin(state,path,value){
   writeStatePath(state,twin,'');
   return twin;
 }
+
+export function migrateDeviceImageTwins(state){
+  let changed=false;
+  for(const [path,twin] of Object.entries(IMAGE_TWINS)){
+    if(path>twin)continue;
+    const value=readStatePath(state,path);
+    const other=readStatePath(state,twin);
+    if(value&&!other){writeStatePath(state,twin,value);changed=true}
+    else if(!value&&other){writeStatePath(state,path,other);changed=true}
+  }
+  return changed;
+}
