@@ -143,8 +143,11 @@ const DIRTY_STORAGE='onlyevent-studio-dirty';
 function hasLocalDirty(){try{return localStorage.getItem(DIRTY_STORAGE)==='1'}catch{return false}}
 function markLocalDirty(){try{localStorage.setItem(DIRTY_STORAGE,'1')}catch{}}
 function markCloudClean(){try{localStorage.removeItem(DIRTY_STORAGE)}catch{}}
-const projectStorageSuffix=projectId==='default'?activeTemplate.id:(activeTemplate.id+':'+projectId);
-const STORAGE=embedPreview?'onlyevent-preview-scratch:'+activeTemplate.id:`onlyevent-studio-v8:${projectStorageSuffix}:iframe`,LEGACY_STORAGE='onlyevent-studio-v8:01:iframe',PUBLISH_STORAGE=`onlyevent-studio-publish:${projectStorageSuffix}:iframe`,ORIGIN=location.origin;
+const initialProjectId=projectId;
+let projectStorageSuffix=projectId==='default'?activeTemplate.id:(activeTemplate.id+':'+projectId);
+let STORAGE=embedPreview?'onlyevent-preview-scratch:'+activeTemplate.id:`onlyevent-studio-v8:${projectStorageSuffix}:iframe`;
+let PUBLISH_STORAGE=`onlyevent-studio-publish:${projectStorageSuffix}:iframe`;
+const LEGACY_STORAGE='onlyevent-studio-v8:01:iframe',ORIGIN=location.origin;
 let state=structuredClone(activeTemplate.defaults),preview=embedPreview,saveTimer=null,iframe=null,frameReady=false,focusCheckpointTaken=false,currentPage='home',publishIntent='site',publishRecord={};
 let hasSavedProject=false;
 // Storage migration and loading live in studio-storage; boot only consumes the result.
@@ -163,8 +166,9 @@ if(!embedPreview&&readCloudSession()){
   let hit=projects.find(p=>p.id===wanted||p.localProjectId===wanted||p.cloudProjectId===wanted);
   if(!hit&&wanted==='default'){
    const name=String(initialProjectName||'').trim();
-   const same=projects.filter(p=>String(p.templateId||'')===activeTemplate.id&&(!name||String(p.name||'').trim()===name));
-   if(same.length===1)hit=same[0];
+   let same=projects.filter(p=>!p.shared&&String(p.templateId||'')===activeTemplate.id);
+   if(name){const named=same.filter(p=>String(p.name||'').trim()===name);if(named.length)same=named;}
+   if(same.length)hit=[...same].sort((a,b)=>String(b.updatedAt||'').localeCompare(String(a.updatedAt||'')))[0];
   }
   if(hit){
    cloudProjectResolved=true;
@@ -186,6 +190,17 @@ if(!embedPreview&&readCloudSession()){
  }catch(e){/* offline or not signed in: keep the local/default project */}
 }
 if(!embedPreview&&readCloudSession()&&!cloudProjectResolved&&hasSavedProject&&localHasContent)markLocalDirty();
+if(projectId!==initialProjectId){
+ projectStorageSuffix=projectId==='default'?activeTemplate.id:(activeTemplate.id+':'+projectId);
+ const nextStorage=embedPreview?'onlyevent-preview-scratch:'+activeTemplate.id:`onlyevent-studio-v8:${projectStorageSuffix}:iframe`;
+ try{localStorage.setItem(nextStorage,JSON.stringify(state))}catch{}
+ STORAGE=nextStorage;
+ PUBLISH_STORAGE=`onlyevent-studio-publish:${projectStorageSuffix}:iframe`;
+}
+if(!embedPreview&&projectId!=='default'){
+ const next=new URL(location.href);
+ if(next.searchParams.get('project')!==projectId){next.searchParams.set('project',projectId);history.replaceState(null,'',next.href)}
+}
 if(!hasSavedProject&&initialProjectName)state.eventName=initialProjectName;
 migrateDemoEventName(state,projectId);
 state.templateId=activeTemplate.id;
