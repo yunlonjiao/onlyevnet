@@ -108,7 +108,9 @@
     function autoGrowTextareas() {
       screens.fields.querySelectorAll('textarea').forEach((ta) => {
         ta.style.height = 'auto';
-        ta.style.height = Math.max(40, ta.scrollHeight) + 'px';
+        const lineHeight = parseFloat(getComputedStyle(ta).lineHeight) || 20;
+        const lines = Math.max(1, Math.round(ta.scrollHeight / lineHeight));
+        ta.style.height = (lines * lineHeight) + 'px';
       });
     }
     screens.fields.addEventListener('input', (event) => {
