@@ -176,6 +176,33 @@ test('local project id reuse does not revive a trashed project',async()=>{
   assert.equal((await call(env,'/api/config',{token:owner.token,project:second.data.project.id})).status,200);
 });
 
+test('project sync keeps config, reuses an active local id and survives trash restore',async()=>{
+  const env=createEnv();
+  const owner=await signUp(env,'sync-owner');
+  const body={name:'SYNC PROJECT',template:'01-ip-only',localProjectId:'local-sync'};
+  const first=await call(env,'/api/projects',{method:'POST',token:owner.token,body});
+  assert.equal(first.status,201,JSON.stringify(first.data));
+  const id=first.data.project.id;
+  const again=await call(env,'/api/projects',{method:'POST',token:owner.token,body});
+  assert.equal(again.status,200);
+  assert.equal(again.data.reused,true);
+  assert.equal(again.data.project.id,id);
+
+  const current=await call(env,'/api/config',{token:owner.token,project:id});
+  assert.equal(current.status,200);
+  const saved=await call(env,'/api/config',{method:'PUT',token:owner.token,project:id,body:{config:{eventName:'SYNC PROJECT',templateId:'01-ip-only'},baseVersion:current.data.version}});
+  assert.equal(saved.status,200,JSON.stringify(saved.data));
+  assert.equal((await call(env,'/api/config',{token:owner.token,project:id})).data.config.eventName,'SYNC PROJECT');
+
+  assert.equal((await call(env,'/api/projects/'+id,{method:'DELETE',token:owner.token})).status,200);
+  const trash=await call(env,'/api/projects?trash=1',{token:owner.token});
+  assert.equal(trash.data.projects.some(project=>project.id===id),true);
+  assert.equal((await call(env,'/api/projects/'+id+'/restore',{method:'POST',token:owner.token})).status,200);
+  const restored=await call(env,'/api/config',{token:owner.token,project:id});
+  assert.equal(restored.status,200);
+  assert.equal(restored.data.config.eventName,'SYNC PROJECT');
+});
+
 test('purging a trashed project removes its site, media and project rows',async()=>{
   const env=createEnv();
   const owner=await signUp(env,'purge-owner');
