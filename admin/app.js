@@ -1,6 +1,7 @@
 import {makeProjectBackup,restoreProjectBackup} from '/admin/project-backup.js';
 import {createProjectSync} from '/admin/project-sync.js';
 import {renderProjectList} from '/admin/project-list.js';
+import {createSettings} from '/admin/settings.js';
 import {listTemplates,TEMPLATE_GROUPS,DEFAULT_TEMPLATE_ID,getTemplate} from '/v8/templates/registry.js';
 import {mountCost,copyCost,removeCost} from '/admin/cost.js';
 import {mountDeadlines} from '/admin/deadlines.js';
@@ -106,7 +107,17 @@ const projectSync=createProjectSync({
   readLocalState:readLocalProjectState,
   defaultTemplateId:DEFAULT_TEMPLATE_ID
 });
-function daysLeft(project){return Math.max(0,TRASH_DAYS-Math.floor((Date.now()-(Date.parse(project.deletedAt)||Date.now()))/DAY_MS))}
+
+const settings=createSettings({
+ session:readCloudSession,
+ getProjects:()=>projects,
+ getTrash:()=>trash,
+ projectSync,
+ listProjects:listCloudProjects,
+ listTrash:listCloudTrash,
+ restoreCloudProjects:()=>restoreCloudProjects(),
+ syncCloudTrash:()=>syncCloudTrash()
+});function daysLeft(project){return Math.max(0,TRASH_DAYS-Math.floor((Date.now()-(Date.parse(project.deletedAt)||Date.now()))/DAY_MS))}
 function renderBinBadge(){const badge=$('#binCount');if(!badge)return;badge.hidden=!trash.length;badge.textContent=String(trash.length)}
 let selectMode=false,visibleIds=[];
 const selected=new Set(),binSelected=new Set();
@@ -348,42 +359,10 @@ async function approveEntry(entry,no){
   await changeEntry(entry,'approved');
   collectMsg('已加入摊位：'+booth.name+(no?'（'+no+'）':'')+'。记得回编辑器点「更新网站」。','ok');
 }
-function renderSyncReport(){
- const r=projectSync.report(),el=document.querySelector('#diagSyncReport');
- if(el)el.textContent='本次本地补传：新上传 '+r.uploaded+'，无本地数据 '+r.noState+'，失败 '+r.failed+'，已在云端 '+r.already+'。';
-}
-function renderDiagnosticsLocal(){
- const session=readCloudSession();
- $('#diagOrigin')&&($('#diagOrigin').textContent=location.origin);
- $('#diagUsername')&&($('#diagUsername').textContent=session?.username||'未登录');
- $('#diagUserId')&&($('#diagUserId').textContent=session?.userId||'—');
- $('#diagLocalProjects')&&($('#diagLocalProjects').textContent=String(projects.length));
- $('#diagLocalTrash')&&($('#diagLocalTrash').textContent=String(trash.length));
-}
-async function updateCloudDiagnostics(){
- const session=readCloudSession();
- if(!session){$('#diagCloudProjects')&&($('#diagCloudProjects').textContent='未登录');$('#diagCloudTrash')&&($('#diagCloudTrash').textContent='—');return}
- try{
-  const [remote,remoteTrash]=await Promise.all([listCloudProjects(),listCloudTrash()]);
-  $('#diagCloudProjects')&&($('#diagCloudProjects').textContent=String(remote.length));
-  $('#diagCloudTrash')&&($('#diagCloudTrash').textContent=String(remoteTrash.length));
- }catch(err){
-  $('#diagCloudProjects')&&($('#diagCloudProjects').textContent='读取失败');
-  $('#diagCloudTrash')&&($('#diagCloudTrash').textContent='—');
- }
-}
-async function syncFromDiagnostics(){
- const btn=$('#diagRefreshBtn'),msg=$('#diagMessage');if(btn)btn.disabled=true;if(msg)msg.textContent='正在同步…';
- try{
-  await Promise.allSettled([restoreCloudProjects(),syncCloudTrash()]);
-  renderDiagnosticsLocal();renderSyncReport();await updateCloudDiagnostics();if(msg)msg.textContent='已从云端重新同步。';
- }catch(err){if(msg)msg.textContent='同步失败：'+(err?.message||'网络错误')}
- finally{if(btn)btn.disabled=false}
-}
+function renderSyncReport(){settings.renderReport()}
 function renderSettings(){
-  $('#settingsUsername').textContent=readCloudSession()?.username||'';
-  renderDiagnosticsLocal();updateCloudDiagnostics();
-  $('#newRecoveryBox').hidden=true;authSetMessage('changePasswordMessage','');authSetMessage('rotateRecoveryMessage','');
+ settings.render();
+ $('#newRecoveryBox').hidden=true;authSetMessage('changePasswordMessage','');authSetMessage('rotateRecoveryMessage','');
 }
 /* Projects saved in the cloud on another device appear here after signing in. */
 async function syncCloudTrash(){await projectSync.pullTrash()}
@@ -716,7 +695,7 @@ $('#changePasswordForm').addEventListener('submit',async e=>{
   }catch(err){authSetMessage('changePasswordMessage',authNetworkMessage(err),'error')}
   finally{btn.disabled=false}
 });
-$('#diagRefreshBtn')?.addEventListener('click',syncFromDiagnostics);
+$('#diagRefreshBtn')?.addEventListener('click',()=>settings.sync());
 $('#rotateRecoveryBtn').onclick=async()=>{
   if(!confirm('重新生成后，旧找回码作废。继续？'))return;
   authSetMessage('rotateRecoveryMessage','');
