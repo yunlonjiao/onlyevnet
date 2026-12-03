@@ -2,6 +2,7 @@ import {makeProjectBackup,restoreProjectBackup} from '/admin/project-backup.js';
 import {createProjectSync} from '/admin/project-sync.js';
 import {renderProjectList} from '/admin/project-list.js';
 import {createSettings} from '/admin/settings.js';
+import {renderRecycleBin,updateRecycleBar} from '/admin/recycle-bin.js';
 import {listTemplates,TEMPLATE_GROUPS,DEFAULT_TEMPLATE_ID,getTemplate} from '/v8/templates/registry.js';
 import {mountCost,copyCost,removeCost} from '/admin/cost.js';
 import {mountDeadlines} from '/admin/deadlines.js';
@@ -199,32 +200,8 @@ async function duplicateProjects(list){
   }
   return made.length;
 }
-function renderBin(){
-  const grid=$('#binGrid');grid.innerHTML='';
-  $('#emptyBin').hidden=trash.length>0;
-  [...trash].sort((a,b)=>String(b.deletedAt||'').localeCompare(String(a.deletedAt||''))).forEach(project=>{
-    const frag=$('#binCardTemplate').content.cloneNode(true),card=frag.querySelector('.bin-card');
-    card.dataset.projectId=project.id;
-    card.querySelector('.project-card-title b').textContent=project.name||'未命名活动';
-     if(project.shared){const sb=document.createElement('span');sb.className='shared-badge';sb.textContent='共享';card.querySelector('.project-card-title b').after(sb)}
-    card.querySelector('.project-card-title span').textContent='还剩 '+daysLeft(project)+' 天自动清除';
-    card.querySelector('.project-template').textContent=getTemplate(project.templateId)?.label||project.templateId||'模板';
-    card.querySelector('.project-time').textContent='删除于 '+formatTime(project.deletedAt);
-    const input=card.querySelector('.select-project');input.checked=binSelected.has(project.id);card.classList.toggle('is-selected',input.checked);
-    input.onchange=()=>{input.checked?binSelected.add(project.id):binSelected.delete(project.id);card.classList.toggle('is-selected',input.checked);updateBinBar()};
-    card.querySelector('.restore-project').onclick=()=>restoreFromTrash([project]);
-    card.querySelector('.purge-project').onclick=()=>purgeFromTrash([project]);
-    grid.appendChild(frag);
-  });
-  updateBinBar();
-}
-function updateBinBar(){
-  for(const id of [...binSelected])if(!trash.some(p=>p.id===id))binSelected.delete(id);
-  $('#binSelectedCount').textContent=String(binSelected.size);
-  $('#binRestoreBtn').disabled=!binSelected.size;$('#binPurgeBtn').disabled=!binSelected.size;
-  $('#binEmptyBtn').hidden=!trash.length;
-  $('#selectAllBin').checked=!!trash.length&&trash.every(p=>binSelected.has(p.id));
-}
+function renderBin(){renderRecycleBin({trash,selected:binSelected,getTemplate,formatTime,daysLeft,restoreFromTrash,purgeFromTrash,updateBar:updateBinBar})}
+function updateBinBar(){updateRecycleBar({trash,selected:binSelected})}
 /* ---- visit statistics ---- */
 async function loadStats(){
   const project=projects.find(p=>p.id===$('#statsProject').value);
