@@ -154,4 +154,17 @@ body[data-oe-template="02-scrapbook"] .trip-site .trip-feature .featured-activit
  body[data-oe-template="02-scrapbook"] .trip-site #home-guests .scrap-polaroid{width:100%!important;max-width:none!important;margin:0!important}
  body[data-oe-template="02-scrapbook"] .trip-site #home-guests .scrap-polaroid .guest-image{width:50%!important;max-width:260px!important;margin:0 auto!important}
 }
+
+/* 02 community artwork fills the whole face; no coral frame or corner arrow. */
+body[data-oe-template="02-scrapbook"] .trip-site .trip-community .scrap-social-face{
+ padding:0!important;border:0!important;background:transparent!important
+}
+body[data-oe-template="02-scrapbook"] .trip-site .trip-community .scrap-social-face .social-image{
+ position:absolute!important;inset:0!important;width:100%!important;height:100%!important;
+ padding:0!important;margin:0!important;border:0!important;background:transparent!important;overflow:hidden!important
+}
+body[data-oe-template="02-scrapbook"] .trip-site .trip-community .scrap-social-face img{
+ width:100%!important;height:100%!important;padding:0!important;margin:0!important;
+ object-fit:cover!important;object-position:center!important;border-radius:inherit!important
+}
 `;

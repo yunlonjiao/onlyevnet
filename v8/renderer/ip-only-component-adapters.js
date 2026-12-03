@@ -173,7 +173,7 @@ export function communityMarkup({state,x,i,field,esc,img,action}){
   if(id===BL)return '<article class="bl-follow"'+common+'><span class="bl-follow-no">'+num(i)+'</span><div class="bl-follow-text">'+label+note+'</div><div class="bl-follow-qr">'+img+'</div>'+action+'</article>';
   if(id===TP)return '<article class="tp-seat"'+common+'><div class="tp-seat-face">'+img+'</div>'+label+note+action+'</article>';
   if(id===BD)return '<article class="bd-bubble"'+common+'><div class="bd-bubble-text">'+label+note+'</div><div class="bd-bubble-face">'+img+'</div>'+action+'</article>';
-  if(id==='02-scrapbook')return '<article class="scrap-social"'+common+'><div class="scrap-social-face">'+img+'<span class="scrap-social-stamp">↗</span></div><div class="scrap-social-caption">'+label+note+action+'</div></article>';
+  if(id==='02-scrapbook')return '<article class="scrap-social"'+common+'><div class="scrap-social-face">'+img+'</div><div class="scrap-social-caption">'+label+note+action+'</div></article>';
   if(id==='03-school-festival')return '<article class="school-social"'+common+'><span>'+num(i)+'</span>'+img+'<div>'+label+note+action+'</div></article>';
   if(id==='04-museum-editorial')return '<article class="museum-social"'+common+'><span>COMMUNITY '+num(i)+'</span><div>'+label+note+action+'</div>'+img+'</article>';
   if(id==='05-live-poster')return '<article class="live-social'+(img?' has-image':'')+'"'+common+'>'+img+'<div><span>FOLLOW / JOIN</span>'+label+note+action+'</div></article>';
