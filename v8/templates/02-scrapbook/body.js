@@ -29,10 +29,6 @@ export const previewBody = `
 </div>
 <div class="trip-site">
   <header class="trip-header">
-    <a class="trip-logo" href="#top" data-page-link="home">
-      <small>活动导航 / EVENT SITE</small>
-      <b data-oe-field="eventName">ONLY EVENT</b>
-    </a>
     
 
     
