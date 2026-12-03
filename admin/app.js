@@ -358,9 +358,28 @@ async function syncCloudTrash(){
  const added=remote.filter(p=>!known.has(p.id)).map(p=>({id:p.id,name:p.name||'未命名活动',templateId:p.templateId||DEFAULT_TEMPLATE_ID,status:'draft',siteUrl:'',updatedAt:p.updatedAt,cloudProjectId:p.id,deletedAt:p.deletedAt||new Date().toISOString()}));
  if(added.length){writeTrash([...trash,...added]);renderBinBadge();try{renderBin()}catch(e){}}
 }
+async function pushLocalOnlyProjects(){
+ if(!readCloudSession())return;
+ let changed=false;
+ for(const project of projects){
+  if(project.cloudProjectId||getCloudProjectId(project.templateId||DEFAULT_TEMPLATE_ID,project.id))continue;
+  let state=null;try{state=JSON.parse(localStorage.getItem(projectStorageKey(project))||'null')}catch{}
+  if(!state||typeof state!=='object')continue;
+  try{
+   const templateId=project.templateId||DEFAULT_TEMPLATE_ID;
+   const cid=await ensureCloudProjectFor({templateId,projectId:project.id,name:project.name||state.eventName||'未命名活动'});
+   let baseVersion='';try{const current=await loadCloudConfig(cid);baseVersion=current?.version||current?.project?.version||current?.project?.updatedAt||''}catch{}
+   await saveCloudConfig({projectId:cid,config:{...state,templateId},baseVersion});
+   project.cloudProjectId=cid;project.localProjectId=project.id;project.updatedAt=new Date().toISOString();
+   setCloudProjectId(templateId,project.id,cid);changed=true;
+  }catch(err){console.warn('[admin] local project upload failed',project.id,err)}
+ }
+ if(changed)writeProjects(projects);
+}
 async function runCloudImport(){
  loadOverview();
  if(!readCloudSession())return;
+ await pushLocalOnlyProjects();
  cloudImporting=true;
  const ep=$('#emptyProjects'),eb=ep?.querySelector('b'),epP=ep?.querySelector('p');
  if(!projects.length&&ep){ep.hidden=false;if(eb)eb.textContent='正在同步账号里的活动…';if(epP)epP.textContent='稍等，正在从云端拉取活动。'}
