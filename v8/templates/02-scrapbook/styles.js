@@ -6,6 +6,8 @@ import {motionStyle} from './styles/motion.js';
 import {featuresStyle} from './styles/features.js';
 import {pagesStyle} from './styles/pages.js';
 import {entranceStyle} from './styles/entrance.js';
-import {qaStyle} from './styles/qa.js';
+import {qaBaseStyle} from './styles/qa-base.js';
+import {qaTicketsStyle} from './styles/qa-tickets.js';
+import {qaSocialStyle} from './styles/qa-social.js';
 
-export const previewStyle = [baseStyle, layoutStyle, homepageStyle, componentsStyle, motionStyle, featuresStyle, pagesStyle, entranceStyle, qaStyle].join('');
+export const previewStyle = [baseStyle, layoutStyle, homepageStyle, componentsStyle, motionStyle, featuresStyle, pagesStyle, entranceStyle, qaBaseStyle, qaTicketsStyle, qaSocialStyle].join('');
