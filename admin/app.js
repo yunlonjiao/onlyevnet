@@ -41,6 +41,18 @@ function publishStorageKey(project){
 function projectStorageKey(project){
   return 'onlyevent-studio-v8:'+(project.templateId||DEFAULT_TEMPLATE_ID)+':'+project.id+':iframe';
 }
+function readLocalProjectState(project){
+  const direct=localStorage.getItem(projectStorageKey(project));
+  if(direct){try{const parsed=JSON.parse(direct);if(parsed&&typeof parsed==='object')return parsed}catch{}}
+  if(!project.id)return null;
+  const needle=':'+project.id+':iframe';
+  for(let i=0;i<localStorage.length;i++){
+    const key=localStorage.key(i)||'';
+    if(!key.startsWith('onlyevent-studio-v8:')||!key.endsWith(needle))continue;
+    try{const parsed=JSON.parse(localStorage.getItem(key)||'null');if(parsed&&typeof parsed==='object')return parsed}catch{}
+  }
+  return null;
+}
 function getPublishRecord(project){
   try{return JSON.parse(localStorage.getItem(publishStorageKey(project))||'{}')||{}}catch{return {}}
 }
@@ -371,7 +383,7 @@ async function pushLocalOnlyProjects(remoteIds=new Set()){
   const templateId=project.templateId||DEFAULT_TEMPLATE_ID;
   const linked=project.cloudProjectId||getCloudProjectId(templateId,project.id)||'';
   if(linked&&remoteIds.has(linked)){localSyncReport.already++;continue}
-  let state=null;try{state=JSON.parse(localStorage.getItem(projectStorageKey(project))||'null')}catch{}
+  let state=readLocalProjectState(project);
   if(!state||typeof state!=='object'){localSyncReport.noState++;continue}
   try{
    let cid=linked;
