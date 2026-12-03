@@ -91,3 +91,95 @@ test('pullProjects merges a cloud project into the local list', async () => {
     globalThis.localStorage = previous;
   }
 });
+
+test('re-uploads a local project when its stored cloud id is not in the cloud list', async () => {
+  const projects = [{id: 'local-a', cloudProjectId: 'prj_deleted', templateId: '01-ip-only'}];
+  let ensured = 0;
+  const sync = createProjectSync({
+    session: () => true,
+    getProjects: () => projects,
+    commitProjects: () => {},
+    getTrash: () => [],
+    commitTrash: () => {},
+    listTrash: async () => [],
+    listProjects: async () => [],
+    getTemplateIds: () => ['01-ip-only'],
+    publishKeyFor: item => 'publish:' + item.id,
+    getSite: async () => null,
+    loadConfig: async () => ({version: 'v1', config: {templateId: '01-ip-only'}}),
+    saveConfig: async () => ({version: 'v2'}),
+    ensureProject: async () => { ensured++; return 'prj_fresh'; },
+    getCloudId: () => '',
+    setCloudId: () => {},
+    readLocalState: () => ({eventName: 'A', templateId: '01-ip-only'}),
+    defaultTemplateId: '01-ip-only'
+  });
+  const report = await sync.uploadLocalProjects(new Set());
+  assert.equal(ensured, 1);
+  assert.equal(report.uploaded, 1);
+  assert.equal(projects[0].cloudProjectId, 'prj_fresh');
+});
+
+test('counts an upload failure and keeps the local project', async () => {
+  const projects = [{id: 'local-a', templateId: '01-ip-only'}];
+  const sync = createProjectSync({
+    session: () => true,
+    getProjects: () => projects,
+    commitProjects: () => {},
+    getTrash: () => [],
+    commitTrash: () => {},
+    listTrash: async () => [],
+    listProjects: async () => [],
+    getTemplateIds: () => ['01-ip-only'],
+    publishKeyFor: item => 'publish:' + item.id,
+    getSite: async () => null,
+    loadConfig: async () => ({version: 'v1', config: {}}),
+    saveConfig: async () => { throw new Error('offline'); },
+    ensureProject: async () => 'prj_new',
+    getCloudId: () => '',
+    setCloudId: () => {},
+    readLocalState: () => ({eventName: 'A'}),
+    defaultTemplateId: '01-ip-only'
+  });
+  const warn = console.warn;
+  console.warn = () => {};
+  try {
+    const report = await sync.uploadLocalProjects(new Set());
+    assert.equal(report.failed, 1);
+    assert.equal(projects[0].cloudProjectId, undefined);
+  } finally {
+    console.warn = warn;
+  }
+});
+
+test('does not duplicate a cloud project across repeated pulls', async () => {
+  const previous = globalThis.localStorage;
+  globalThis.localStorage = {_d: {}, getItem(k) { return this._d[k] ?? null; }, setItem(k, v) { this._d[k] = String(v); }};
+  const projects = [];
+  try {
+    const sync = createProjectSync({
+      session: () => true,
+      getProjects: () => projects,
+      commitProjects: next => { projects.splice(0, projects.length, ...next); },
+      getTrash: () => [],
+      commitTrash: () => {},
+      listTrash: async () => [],
+      listProjects: async () => [{id: 'prj_cloud', name: 'Cloud', templateId: '01-ip-only'}],
+      getTemplateIds: () => ['01-ip-only'],
+      publishKeyFor: item => 'publish:' + item.id,
+      getSite: async () => null,
+      loadConfig: async () => ({version: 'v1', config: {eventName: 'Cloud', templateId: '01-ip-only'}}),
+      saveConfig: async () => ({version: 'v2'}),
+      ensureProject: async () => 'prj_new',
+      getCloudId: () => '',
+      setCloudId: () => {},
+      readLocalState: () => null,
+      defaultTemplateId: '01-ip-only'
+    });
+    await sync.pullProjects();
+    await sync.pullProjects();
+    assert.equal(projects.length, 1);
+  } finally {
+    globalThis.localStorage = previous;
+  }
+});
