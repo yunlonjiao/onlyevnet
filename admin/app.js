@@ -329,7 +329,7 @@ async function approveEntry(entry,no){
 }
 function renderSyncReport(){
  const r=localSyncReport,el=document.querySelector('#diagSyncReport');
- if(el)el.textContent='本次本地补传：恢复 '+r.restored+'，新上传 '+r.uploaded+'，无本地数据 '+r.noState+'，失败 '+r.failed+'，已在云端 '+r.already+'。';
+ if(el)el.textContent='本次本地补传：新上传 '+r.uploaded+'，无本地数据 '+r.noState+'，失败 '+r.failed+'，已在云端 '+r.already+'。';
 }
 function renderDiagnosticsLocal(){
  const session=readCloudSession();
@@ -374,10 +374,10 @@ async function syncCloudTrash(){
  const added=remote.filter(p=>!known.has(p.id)).map(p=>({id:p.id,name:p.name||'未命名活动',templateId:p.templateId||DEFAULT_TEMPLATE_ID,status:'draft',siteUrl:'',updatedAt:p.updatedAt,cloudProjectId:p.id,deletedAt:p.deletedAt||new Date().toISOString()}));
  if(added.length){writeTrash([...trash,...added]);renderBinBadge();try{renderBin()}catch(e){}}
 }
-let localSyncReport={uploaded:0,restored:0,noState:0,failed:0,already:0};
+let localSyncReport={uploaded:0,noState:0,failed:0,already:0};
 async function pushLocalOnlyProjects(remoteIds=new Set()){
  if(!readCloudSession())return;
- localSyncReport={uploaded:0,restored:0,noState:0,failed:0,already:0};
+ localSyncReport={uploaded:0,noState:0,failed:0,already:0};
  let changed=false;
  for(const project of projects){
   const templateId=project.templateId||DEFAULT_TEMPLATE_ID;
@@ -386,9 +386,8 @@ async function pushLocalOnlyProjects(remoteIds=new Set()){
   let state=readLocalProjectState(project);
   if(!state||typeof state!=='object'){localSyncReport.noState++;continue}
   try{
-   let cid=linked;
-   if(cid){try{await restoreCloudProject(cid);localSyncReport.restored++}catch{setCloudProjectId(templateId,project.id,'');delete project.cloudProjectId;cid=''}}
-   if(!cid){cid=await ensureCloudProjectFor({templateId,projectId:project.id,name:project.name||state.eventName||'未命名活动'});localSyncReport.uploaded++}
+   const cid=await ensureCloudProjectFor({templateId,projectId:project.id,name:project.name||state.eventName||'未命名活动'});
+   localSyncReport.uploaded++;
    let baseVersion='';try{const current=await loadCloudConfig(cid);baseVersion=current?.version||current?.project?.version||current?.project?.updatedAt||''}catch{}
    await saveCloudConfig({projectId:cid,config:{...state,templateId},baseVersion});
    project.cloudProjectId=cid;project.localProjectId=project.id;project.updatedAt=new Date().toISOString();

@@ -70,16 +70,6 @@ export async function logoutAccount(){
   finally{clearCloudSession()}
 }
 
-/* Reuse the cloud project recorded for this local project, or create one. */
-export async function ensureCloudProject({cloudProjectId,name,localProjectId='',templateId='blank'}){
-  if(cloudProjectId){
-    const {projects=[]}=await api('/api/projects');
-    if(projects.some(p=>p.id===cloudProjectId))return cloudProjectId;
-  }
-  const data=await api('/api/projects',{method:'POST',body:{name:String(name||'OnlyEvent').slice(0,160),template:String(templateId||'blank'),localProjectId:String(localProjectId||'')}});
-  return data.project.id;
-}
-
 /* Local project -> cloud project mapping, shared by sync, uploads and publishing. */
 const cloudProjectKey=(templateId,projectId)=>'onlyevent-cloud-project:'+templateId+':'+projectId;
 export function getCloudProjectId(templateId,projectId){
@@ -88,11 +78,12 @@ export function getCloudProjectId(templateId,projectId){
 export function setCloudProjectId(templateId,projectId,cloudProjectId){
   try{localStorage.setItem(cloudProjectKey(templateId,projectId),cloudProjectId)}catch{}
 }
-export async function ensureCloudProjectFor({templateId,projectId,name,known=''}){
+export async function ensureCloudProjectFor({templateId,projectId,name}){
  if(/^prj_/.test(String(projectId||'')))return projectId;
-  const id=await ensureCloudProject({cloudProjectId:known||getCloudProjectId(templateId,projectId),name,localProjectId:projectId,templateId});
-  setCloudProjectId(templateId,projectId,id);
-  return id;
+ const data=await api('/api/projects',{method:'POST',body:{name:String(name||'OnlyEvent').slice(0,160),template:String(templateId||'blank'),localProjectId:String(projectId||'')}});
+ const id=data.project.id;
+ setCloudProjectId(templateId,projectId,id);
+ return id;
 }
 /* The site (if any) published from a cloud project, so any signed-in device can update or take it down. */
 export async function getCloudSite(projectId){
