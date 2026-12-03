@@ -216,10 +216,27 @@ async function runCloudImport(){
  cloudImporting=false;cloudImportDone=true;
  if(eb)eb.textContent='还没有活动项目';if(epP)epP.textContent='还没有活动，先去模板库挑一个模板。';
 }
+const retryInFlight=new Set(), uploadAlerted=new Set();
 async function retryUpload(project){
- await runCloudImport();
- const still=projects.find(item=>item.id===project.id);
- if(still)alert('仍然上传失败：'+(still.pendingUpload?'请检查网络后重试。':'本地数据缺失。'));
+ if(retryInFlight.has(project.id))return;
+ retryInFlight.add(project.id);
+ const card=document.querySelector('[data-project-id="'+CSS.escape(project.id)+'"]');
+ const statusEl=card?.querySelector('.project-status');
+ const edit=card?.querySelector('.edit-project');
+ if(statusEl){statusEl.textContent='上传中';statusEl.classList.add('pending-pill');}
+ if(edit){edit.disabled=true;edit.textContent='上传中…';}
+ try{
+  await runCloudImport();
+  const still=projects.find(item=>item.id===project.id);
+  if(still){
+   if(!uploadAlerted.has(project.id)){uploadAlerted.add(project.id);alert('仍然上传失败：'+(still.pendingUpload?'请检查网络后重试。':'本地数据缺失。'));}
+  }else uploadAlerted.delete(project.id);
+ }catch(err){
+  if(!uploadAlerted.has(project.id)){uploadAlerted.add(project.id);alert('上传失败：'+(err?.message||'请检查网络后重试。'));}
+ }finally{
+  retryInFlight.delete(project.id);
+  renderProjects($('#projectSearch').value);
+ }
 }
 async function restoreCloudProjects(){
  if(cloudImportPromise)return cloudImportPromise;
