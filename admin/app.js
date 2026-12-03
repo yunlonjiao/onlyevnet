@@ -5,6 +5,7 @@ import {createSettings} from '/admin/settings.js';
 import {renderRecycleBin,updateRecycleBar} from '/admin/recycle-bin.js';
 import {createStats} from '/admin/stats.js';
 import {createFeedback} from '/admin/feedback.js';
+import {createCollection} from '/admin/collection.js';
 import {listTemplates,TEMPLATE_GROUPS,DEFAULT_TEMPLATE_ID,getTemplate} from '/v8/templates/registry.js';
 import {mountCost,copyCost,removeCost} from '/admin/cost.js';
 import {mountDeadlines} from '/admin/deadlines.js';
@@ -132,7 +133,28 @@ const stats=createStats({
  setMessage:text=>authSetMessage('statsMessage',text),
  defaultTemplateId:DEFAULT_TEMPLATE_ID
 })
-const feedback=createFeedback({listFeedback,formatTime});;
+const feedback=createFeedback({listFeedback,formatTime});
+const collection=createCollection({
+ getProjects:()=>projects,
+ projectOptionLabel,
+ hasSession:()=>!!readCloudSession(),
+ getTemplate,
+ ensureProject:ensureCloudProjectFor,
+ getCollect,
+ manageCollect,
+ setEntryStatus:setCollectEntryStatus,
+ deleteEntry:deleteCollectEntry,
+ collectLink,
+ cloudMediaUrl,
+ projectStorageKey,
+ loadConfig:loadCloudConfig,
+ saveConfig:saveCloudConfig,
+ uid,
+ formatTime,
+ networkMessage:authNetworkMessage,
+ setMessage:(text,kind)=>authSetMessage('collectMessage',text,kind||''),
+ defaultTemplateId:DEFAULT_TEMPLATE_ID
+});;
 function daysLeft(project){return Math.max(0,TRASH_DAYS-Math.floor((Date.now()-(Date.parse(project.deletedAt)||Date.now()))/DAY_MS))}
 function renderBinBadge(){const badge=$('#binCount');if(!badge)return;badge.hidden=!trash.length;badge.textContent=String(trash.length)}
 let selectMode=false,visibleIds=[];
@@ -221,100 +243,9 @@ function updateBinBar(){updateRecycleBar({trash,selected:binSelected})}
 async function loadStats(){return stats.load()}
 function renderStatsProjects(){stats.renderProjects()}
 
-/* ---- circle collection ---- */
-let collectCloudId='',collectForm=null,collectEntries=[];
-const collectProject=()=>projects.find(p=>p.id===$('#collectProject').value)||null;
-function collectMsg(text,kind){authSetMessage('collectMessage',text,kind||'')}
-function renderCollectProjects(){
-  const select=$('#collectProject'),keep=select.value;
-  select.innerHTML=projects.map(p=>'<option value="'+p.id+'">'+String(projectOptionLabel(p)).replace(/[<>&"]/g,c=>({'<':'&lt;','>':'&gt;','&':'&amp;','"':'&quot;'})[c])+'</option>').join('');
-  if(keep&&projects.some(p=>p.id===keep))select.value=keep;
-}
-async function loadCollect(){
-  const project=collectProject();
-  $('#collectSetup').hidden=true;$('#collectLinkBox').hidden=true;$('#collectList').innerHTML='';$('#collectEmpty').hidden=true;collectMsg('');
-  collectCloudId='';collectForm=null;collectEntries=[];
-  if(!project){collectMsg('还没有活动，先去「模板库」新建一个。');return}
-  if(!readCloudSession()){collectMsg('请先登录主办方账号。');return}
-  if((getTemplate(project.templateId)?.studioPages?.hidden||[]).includes('booths')){collectMsg('这个活动用的模板没有摊位页，不能收集社团。');return}
-  try{
-    collectCloudId=await ensureCloudProjectFor({templateId:project.templateId||DEFAULT_TEMPLATE_ID,projectId:project.id,name:project.name});
-    const data=await getCollect(collectCloudId);collectForm=data.form;collectEntries=data.entries||[];
-  }catch(err){collectMsg(authNetworkMessage(err),'error');return}
-  renderCollect();
-}
-function renderCollect(){
-  const form=collectForm;
-  $('#collectSetup').hidden=!!form;$('#collectLinkBox').hidden=!form;
-  if(form){
-    $('#collectLinkInput').value=collectLink(form.token);
-    $('#collectState').textContent=form.open?'收集中':'已关闭';$('#collectState').classList.toggle('off',!form.open);
-    $('#collectToggle').textContent=form.open?'关闭收集':'重新开启';
-  }
-  const list=$('#collectList');list.innerHTML='';
-  $('#collectEmpty').hidden=!form||collectEntries.length>0;
-  const label={pending:'待审核',approved:'已加入摊位',rejected:'未通过'};
-  const pending=collectEntries.filter(e=>e.status==='pending').length,badge=$('#collectCount');
-  badge.hidden=!pending;badge.textContent=String(pending);
-  collectEntries.forEach(entry=>{
-    const d=entry.data||{},frag=$('#collectEntryTemplate').content.cloneNode(true),card=frag.querySelector('.collect-entry');
-    card.classList.add('is-'+entry.status);
-    card.querySelector('.collect-title b').textContent=d.name||'未命名社团';
-    card.querySelector('.collect-title small').textContent=[d.type,formatTime(entry.createdAt)].filter(Boolean).join(' · ');
-    card.querySelector('.collect-pill').textContent=label[entry.status]||entry.status;
-    if(d.logo)card.querySelector('.collect-logo').style.backgroundImage='url("'+cloudMediaUrl(d.logo)+'")';
-    card.querySelector('.collect-intro').textContent=d.intro||'（没有填写介绍）';
-    card.querySelector('.collect-contact').textContent='联系方式：'+(d.contact||'—');
-    const products=card.querySelector('.collect-products');
-    (d.products||[]).forEach(p=>{
-      const item=document.createElement('div');item.className='collect-product';
-      const img=document.createElement('i');if(p.image)img.style.backgroundImage='url("'+cloudMediaUrl(p.image)+'")';
-      const name=document.createElement('b');name.textContent=p.name;
-      const price=document.createElement('span');price.textContent=p.price||'';
-      item.append(img,name,price);products.appendChild(item);
-    });
-    card.querySelector('.approve').onclick=()=>approveEntry(entry,card.querySelector('.collect-no input').value.trim());
-    card.querySelector('.reject').onclick=()=>changeEntry(entry,'rejected');
-    card.querySelector('.remove').onclick=async()=>{if(!confirm('删除这条提交？删除后找不回来。'))return;try{await deleteCollectEntry(collectCloudId,entry.id);collectEntries=collectEntries.filter(e=>e.id!==entry.id);renderCollect()}catch(err){collectMsg(authNetworkMessage(err),'error')}};
-    if(entry.status==='rejected'){const back=document.createElement('button');back.type='button';back.className='quiet';back.textContent='恢复待审';back.onclick=()=>changeEntry(entry,'pending');card.querySelector('.collect-ops').prepend(back)}
-    list.appendChild(frag);
-  });
-}
-// CSV with a BOM so Excel opens the Chinese text correctly.
-function exportCollect(){
-  const project=collectProject();if(!project)return;
-  if(!collectEntries.length){collectMsg('还没有人提交。');return}
-  let booths=[];try{booths=JSON.parse(localStorage.getItem(projectStorageKey(project))||'{}').booths||[]}catch{}
-  const noByName=new Map(booths.map(b=>[b.name,b.no]));
-  const label={pending:'待审核',approved:'已通过',rejected:'未通过'};
-  const cell=v=>{const s=String(v??'');return /[",\n\r]/.test(s)?'"'+s.replace(/"/g,'""')+'"':s};
-  const contactText=v=>v===''||v==null? '': '\t'+v;
-  const rows=[['摊位号','社团名称','类型','介绍','联系方式','制品','状态','提交时间']];
-  [...collectEntries].sort((a,b)=>(a.status==='approved'?0:1)-(b.status==='approved'?0:1)||String(a.createdAt).localeCompare(String(b.createdAt))).forEach(e=>{
-    const d=e.data||{};
-    rows.push([noByName.get(d.name)||'',d.name,d.type,d.intro,contactText(d.contact),(d.products||[]).map(p=>p.name+(p.price?' '+p.price:'')).join('；'),label[e.status]||e.status,formatTime(e.createdAt)]);
-  });
-  const blob=new Blob(['﻿'+rows.map(r=>r.map(cell).join(',')).join('\r\n')],{type:'text/csv;charset=utf-8'});
-  const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=(project.name||'活动')+'-社团名单.csv';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),1000);
-}
-async function changeEntry(entry,status){
-  try{await setCollectEntryStatus(collectCloudId,entry.id,status);entry.status=status;renderCollect()}
-  catch(err){collectMsg(authNetworkMessage(err),'error')}
-}
-// The approved entry becomes a normal booth in the project, so every template shows it the same way.
-async function approveEntry(entry,no){
-  const project=collectProject();if(!project)return;
-  const d=entry.data||{},key=projectStorageKey(project);
-  let state=null;try{state=JSON.parse(localStorage.getItem(key)||'null')}catch{}
-  try{if(!state)state=await loadCloudConfig(collectCloudId)}catch(err){collectMsg(authNetworkMessage(err),'error');return}
-  if(!state||typeof state!=='object'){collectMsg('这个活动还没在编辑器里保存过，请先进编辑器保存一次。','error');return}
-  const booth={id:uid(),no,name:d.name||'',logo:cloudMediaUrl(d.logo||''),type:d.type||'',intro:d.intro||'',products:(d.products||[]).map(p=>({id:uid(),name:p.name||'',tag:'',price:p.price||'',note:p.note||'',image:cloudMediaUrl(p.image||'')}))};
-  state.booths=[...(Array.isArray(state.booths)?state.booths:[]),booth];
-  try{localStorage.setItem(key,JSON.stringify(state))}catch{collectMsg('浏览器存储空间不足，没能加入摊位。','error');return}
-  try{await saveCloudConfig({projectId:collectCloudId,config:state})}catch{}
-  await changeEntry(entry,'approved');
-  collectMsg('已加入摊位：'+booth.name+(no?'（'+no+'）':'')+'。记得回编辑器点「更新网站」。','ok');
-}
+function renderCollectProjects(){collection.renderProjects()}
+async function loadCollect(){return collection.load()}
+
 function renderSyncReport(){settings.renderReport()}
 function renderSettings(){
  settings.render();
@@ -636,9 +567,9 @@ $('#statsProject').onchange=loadStats;
 $('#statsRefresh').onclick=loadStats;
 $('#collectProject').onchange=loadCollect;
 $('#collectRefresh').onclick=loadCollect;
-$('#collectEnable').onclick=async()=>{try{collectForm=(await manageCollect(collectCloudId,'enable')).form;renderCollect()}catch(err){collectMsg(authNetworkMessage(err),'error')}};
-$('#collectToggle').onclick=async()=>{try{collectForm=(await manageCollect(collectCloudId,collectForm.open?'close':'open')).form;renderCollect()}catch(err){collectMsg(authNetworkMessage(err),'error')}};
-$('#collectReset').onclick=async()=>{if(!confirm('换新链接后，已经发出去的旧链接会马上失效。继续吗？'))return;try{collectForm=(await manageCollect(collectCloudId,'reset')).form;renderCollect()}catch(err){collectMsg(authNetworkMessage(err),'error')}};
+$('#collectEnable').onclick=()=>collection.enable();
+$('#collectToggle').onclick=()=>collection.toggle();
+$('#collectReset').onclick=()=>collection.reset();
 $('#collectCopy').onclick=async()=>{const v=$('#collectLinkInput').value;try{await navigator.clipboard.writeText(v);$('#collectCopy').textContent='已复制';setTimeout(()=>{$('#collectCopy').textContent='复制链接'},1500)}catch{$('#collectLinkInput').select()}};
 $('#changePasswordForm').addEventListener('submit',async e=>{
   e.preventDefault();authSetMessage('changePasswordMessage','');
@@ -676,7 +607,7 @@ $('#deleteAccountForm').addEventListener('submit',async e=>{
     location.reload();
   }catch(err){authSetMessage('deleteAccountMessage',authNetworkMessage(err),'error');btn.disabled=false}
 });
-$('#collectExport').onclick=()=>exportCollect();
+$('#collectExport').onclick=()=>collection.exportCsv();
 
 
 /* -------------------------------------------------------------------------- */
