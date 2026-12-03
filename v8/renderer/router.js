@@ -61,13 +61,26 @@ export function createRouter({qs:$,qsa:qa,getState,getMode,renderParticipation,o
     if(lifecycleStatus()==='ended')defs=defs.filter(x=>x[0]!=='tickets');
     grid.innerHTML=defs.map((x,i)=>quickMarkup({state:getState(),x,i,esc:s=>String(s??'').replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]))})||'<a class="quick-card reveal in" href="#'+x[1]+'" data-target-mode="'+x[4]+'" data-page-link="'+x[1]+'"><span>'+String(i+1).padStart(2,'0')+'</span><b>'+x[2]+'</b><small>'+x[3]+'</small></a>').join('');
   }
+  const NAV_SUFFIXES=['展示页','自由行','作品展','展示','专区','指南','阵容','展商','物贩','试玩','交换','企划','展览','活动','特展','展'];
+  function shortNavLabel(value){
+    let label=String(value||'').trim();
+    for(const suffix of NAV_SUFFIXES){
+      if(label.endsWith(suffix)&&Array.from(label).length>3){label=label.slice(0,-suffix.length);break}
+    }
+    label=label.trim();
+    const chars=Array.from(label);
+    if(chars.length<=3)return label;
+    const ascii=(label.match(/[A-Za-z0-9]+/g)||[]).join('');
+    if(ascii&&Array.from(ascii).length<=3)return ascii;
+    return chars.slice(0,3).join('');
+  }
   function renderCustomNav(){
     const pages=getState().customPages||[],desktop=mount('nav-links','.nav .links'),mobile=mount('mobile-nav','[data-oe-mount="mobile-nav"]');
     qa('[data-custom-nav]').forEach(x=>x.remove());
     pages.forEach(page=>{
       const key='custom-'+page.id,label=page.title||'专题页面';
       if(desktop){const a=document.createElement('a');a.href='#'+key;a.dataset.targetMode='page';a.dataset.pageLink=key;a.dataset.customNav='1';a.textContent=label;a.title=label;desktop.appendChild(a)}
-      if(mobile){const a=document.createElement('a');a.href='#'+key;a.dataset.targetMode='page';a.dataset.pageLink=key;a.dataset.customNav='1';const strong=document.createElement('strong');strong.textContent=label;a.appendChild(strong);a.title=label;mobile.appendChild(a)}
+      if(mobile){const a=document.createElement('a');a.href='#'+key;a.dataset.targetMode='page';a.dataset.pageLink=key;a.dataset.customNav='1';const strong=document.createElement('strong');strong.textContent=shortNavLabel(label);a.appendChild(strong);a.title=label;mobile.appendChild(a)}
     });
   }
   function applyModules(){
