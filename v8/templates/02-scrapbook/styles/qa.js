@@ -69,4 +69,9 @@ body[data-oe-template="02-scrapbook"] .trip-site .trip-map-copy h2 small,
 body[data-oe-template="02-scrapbook"] .trip-site #home-guests>.oe-editorial-rail h2 small{
  display:block!important;font-size:clamp(14px,1.2vw,20px)!important;line-height:1.35!important;letter-spacing:.12em!important;margin-top:10px!important
 }
+
+/* Mobile hero ends at the artwork instead of leaving a 100svh gap. */
+@media(max-width:760px){
+body[data-oe-template="02-scrapbook"] .trip-site .trip-hero{min-height:0!important;height:auto!important;padding-top:0!important}
+}
 `;
