@@ -238,4 +238,7 @@ body[data-oe-template="02-scrapbook"] .trip-site .booth-directory-tools>[data-di
  margin:0 0 0 4px!important;padding:0!important;border-radius:0!important;background:transparent!important;
  color:inherit!important;font:inherit!important;line-height:inherit!important;vertical-align:baseline!important
 }
+
+/* Hidden blocks must always stay hidden, even when their base rule uses display:grid!important. */
+body[data-oe-template="02-scrapbook"] .trip-site [hidden]{display:none!important}
 `;

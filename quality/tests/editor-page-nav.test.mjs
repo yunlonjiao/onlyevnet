@@ -19,7 +19,7 @@ const config={
 
 test('03 home content comes from the template editor contract', () => {
   const labels=pageContentItems({page:'home',state:{templateId:'03-creator-market'},template:template03,config}).map(x=>x.label);
-  assert.deepEqual(labels,['基本信息','横幅','活动状态','交通到达','规则与须知','票务','最新公告']);
+  assert.deepEqual(labels,['基本信息','横幅','活动状态','场地图','交通到达','赞助','最新公告','票务','社群','规则与须知']);
 });
 
 test('04 home content is a fixed template-owned list', () => {
