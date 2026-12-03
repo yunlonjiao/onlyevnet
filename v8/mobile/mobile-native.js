@@ -103,7 +103,7 @@
       new MutationObserver(() => { localizeContentLabels(); decorateContentGrid(); }).observe(contentNavEl, {childList: true});
     }
     if (inspector) {
-      new MutationObserver(() => { if (screen === 'fields') syncTitle(); }).observe(inspector, {childList: true});
+      new MutationObserver(() => { if (screen === 'fields') { syncTitle(); autoGrowTextareas(); } }).observe(inspector, {childList: true});
     }
     function autoGrowTextareas() {
       screens.fields.querySelectorAll('textarea').forEach((ta) => {
@@ -161,6 +161,7 @@
       syncTitle();
       if (next === 'contents') decorateContentGrid();
       if (next === 'items') setTimeout(pinItemsAddButton, 60);
+      if (next === 'fields') setTimeout(autoGrowTextareas, 40);
       app.classList.toggle('is-fields', next === 'fields');
     }
     document.addEventListener('oe-mobile-open-fields', () => show('fields'));
