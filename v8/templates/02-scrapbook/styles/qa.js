@@ -201,4 +201,27 @@ body[data-oe-template="02-scrapbook"] .trip-site .trip-community .scrap-social-f
  }
  body[data-oe-template="02-scrapbook"] .trip-site .trip-ticket-list .scrap-pass:has(.scrap-pass-art img) .scrap-pass-watermark .stamp-svg{width:115px!important;height:115px!important}
 }
+
+/* Venue map: full-bleed natural ratio, no letterbox bars or decorative paper. */
+body[data-oe-template="02-scrapbook"] .trip-site #map-home .trip-map-paper{
+ padding:0!important;background:transparent!important;box-shadow:none!important
+}
+body[data-oe-template="02-scrapbook"] .trip-site #map-home .map-static{
+ height:auto!important;min-height:0!important;max-height:none!important;
+ background:transparent!important;box-shadow:none!important;overflow:visible!important
+}
+body[data-oe-template="02-scrapbook"] .trip-site #map-home .map-static img{
+ display:block!important;width:100%!important;height:auto!important;max-height:none!important;
+ object-fit:contain!important;padding:0!important;margin:0!important
+}
+body[data-oe-template="02-scrapbook"] .trip-site #map-home .map-image-view{
+ display:block!important;width:100%!important;height:auto!important;padding:0!important;border:0!important;background:transparent!important
+}
+body[data-oe-template="02-scrapbook"] .trip-site #map-home .map-carousel,
+body[data-oe-template="02-scrapbook"] .trip-site #map-home .map-track,
+body[data-oe-template="02-scrapbook"] .trip-site #map-home .map-slide{
+ height:auto!important;min-height:0!important
+}
+
+body[data-oe-template="02-scrapbook"] .trip-site #map-home .map-static{padding:0!important}
 `;
