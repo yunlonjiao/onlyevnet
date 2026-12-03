@@ -132,7 +132,7 @@ if(window.ResizeObserver)new ResizeObserver(fitCanvasFrame).observe(canvas);
 const query=new URLSearchParams(location.search);
 const requestedTemplateId=query.get('template')||DEFAULT_TEMPLATE_ID;
 const activeTemplate=getTemplate(requestedTemplateId);
-const projectId=query.get('project')||'default';
+let projectId=query.get('project')||'default';
 // ?embed=preview shows the template with its sample content as a visitor would see it (used by the template gallery).
 const embedPreview=query.get('embed')==='preview';
 if(embedPreview)document.documentElement.classList.add('embed-preview');
@@ -144,6 +144,33 @@ let hasSavedProject=false;
 // Storage migration and loading live in studio-storage; boot only consumes the result.
 const storedProject=loadStudioProject({storageKey:STORAGE,legacyDefaultKey:'onlyevent-studio-v8:'+activeTemplate.id+':default:iframe',legacyStorageKey:LEGACY_STORAGE,projectId,templateId:activeTemplate.id,defaultTemplateId:DEFAULT_TEMPLATE_ID,embedPreview});
 if(storedProject.raw){try{let parsed=JSON.parse(storedProject.raw);if(activeTemplate.id==='03-creator-market'||activeTemplate.id==='04-creator-catalogue')parsed=migrateCreatorMarketState(parsed,activeTemplate.defaults);state={...state,...parsed};hasSavedProject=true}catch{}}
+// Cross-device boot: local storage is device-local. Restore the authenticated cloud project when
+// this device has no project, or when its local collections are empty (for example a phone that
+// previously opened an empty editor). Never replace a local project that already has content.
+if(!embedPreview&&readCloudSession()){
+ const collectionKeys=['booths','participation','guests','tickets','updates'];
+ const localHasContent=collectionKeys.some(k=>Array.isArray(state[k])&&state[k].length>0);
+ if(!hasSavedProject||!localHasContent){
+  try{
+   const projects=await listCloudProjects();
+   const wanted=String(projectId||'');
+   let hit=projects.find(p=>p.id===wanted||p.localProjectId===wanted||p.cloudProjectId===wanted);
+   if(!hit&&wanted==='default'){
+    const name=String(initialProjectName||'').trim();
+    const same=projects.filter(p=>String(p.templateId||'')===activeTemplate.id&&(!name||String(p.name||'').trim()===name));
+    if(same.length===1)hit=same[0];
+   }
+   if(hit){
+    const remote=await loadCloudConfig(hit.id);
+    if(remote&&remote.config&&typeof remote.config==='object'){
+     state={...state,...remote.config};
+     hasSavedProject=true;
+     projectId=hit.id;
+    }
+   }
+  }catch(e){/* offline or not signed in: keep the local/default project */}
+ }
+}
 if(!hasSavedProject&&initialProjectName)state.eventName=initialProjectName;
 migrateDemoEventName(state,projectId);
 state.templateId=activeTemplate.id;
