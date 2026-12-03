@@ -156,7 +156,7 @@ body[data-oe-template="02-scrapbook"] .trip-site .trip-feature .featured-activit
 }
 
 /* 02 community artwork fills the whole face; no coral frame or corner arrow. */
-body[data-oe-template="02-scrapbook"] .trip-site .trip-community .scrap-social-face{
+body[data-oe-template="02-scrapbook"] .trip-site .trip-community .scrap-social-face:has(img){
  padding:0!important;border:0!important;background:transparent!important
 }
 body[data-oe-template="02-scrapbook"] .trip-site .trip-community .scrap-social-face .social-image{
