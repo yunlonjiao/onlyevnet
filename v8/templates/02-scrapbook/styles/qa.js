@@ -103,25 +103,25 @@ body[data-oe-template="02-scrapbook"] .trip-site .trip-event-fact:last-child str
  font-size:clamp(16px,1.4vw,21px)!important;font-weight:800!important;line-height:1.25!important
 }
 
-/* Mobile tickets: artwork left, copy and price right, no stamp collision. */
+/* Mobile tickets: copy left, square artwork right, no stamp collision. */
 @media(max-width:900px){
  body[data-oe-template="02-scrapbook"] .trip-site .trip-ticket-list .scrap-pass:has(.scrap-pass-art img){
-  grid-template-columns:104px minmax(0,1fr)!important;
+  grid-template-columns:minmax(0,1fr) 96px!important;
   grid-template-rows:1fr auto!important;
-  grid-template-areas:"art main" "art aside"!important;
+  grid-template-areas:"main art" "aside art"!important;
   align-items:stretch!important
  }
- body[data-oe-template="02-scrapbook"] .trip-site .trip-ticket-list .scrap-pass:has(.scrap-pass-art img) .scrap-pass-art{grid-area:art!important;display:block!important;position:relative!important;overflow:hidden!important;border-radius:8px!important;padding:0!important;margin:12px 0 12px 12px!important;align-self:stretch!important}
+ body[data-oe-template="02-scrapbook"] .trip-site .trip-ticket-list .scrap-pass:has(.scrap-pass-art img) .scrap-pass-art{grid-area:art!important;display:block!important;position:relative!important;overflow:hidden!important;border-radius:8px!important;padding:0!important;margin:12px 12px 12px 0!important;align-self:center!important;width:100%!important;aspect-ratio:1!important}
  body[data-oe-template="02-scrapbook"] .trip-site .trip-ticket-list .scrap-pass:has(.scrap-pass-art img) .scrap-pass-art img{position:absolute!important;inset:0!important;width:100%!important;height:100%!important;max-height:none!important;object-fit:cover!important;border-radius:0!important}
- body[data-oe-template="02-scrapbook"] .trip-site .trip-ticket-list .scrap-pass:has(.scrap-pass-art img) .scrap-pass-main{grid-area:main!important;padding:18px 18px 6px!important}
- body[data-oe-template="02-scrapbook"] .trip-site .trip-ticket-list .scrap-pass:has(.scrap-pass-art img) aside{grid-area:aside!important;border-left:0!important;border-top:0!important;padding:0 18px 18px!important;align-items:flex-start!important}
+ body[data-oe-template="02-scrapbook"] .trip-site .trip-ticket-list .scrap-pass:has(.scrap-pass-art img) .scrap-pass-main{grid-area:main!important;padding:18px 10px 6px 18px!important}
+ body[data-oe-template="02-scrapbook"] .trip-site .trip-ticket-list .scrap-pass:has(.scrap-pass-art img) aside{grid-area:aside!important;border-left:0!important;border-top:0!important;padding:0 10px 18px 18px!important;align-items:flex-start!important}
  body[data-oe-template="02-scrapbook"] .trip-site .trip-ticket-list .scrap-pass:has(.scrap-pass-art img) .scrap-pass-watermark{display:none!important}
 }
 @media(max-width:560px){
- body[data-oe-template="02-scrapbook"] .trip-site .trip-ticket-list .scrap-pass:has(.scrap-pass-art img){grid-template-columns:88px minmax(0,1fr)!important}
- body[data-oe-template="02-scrapbook"] .trip-site .trip-ticket-list .scrap-pass:has(.scrap-pass-art img) .scrap-pass-art{margin:10px 0 10px 10px!important}
- body[data-oe-template="02-scrapbook"] .trip-site .trip-ticket-list .scrap-pass:has(.scrap-pass-art img) .scrap-pass-main{padding:15px 14px 4px!important}
- body[data-oe-template="02-scrapbook"] .trip-site .trip-ticket-list .scrap-pass:has(.scrap-pass-art img) aside{padding:0 14px 15px!important}
+ body[data-oe-template="02-scrapbook"] .trip-site .trip-ticket-list .scrap-pass:has(.scrap-pass-art img){grid-template-columns:minmax(0,1fr) 80px!important}
+ body[data-oe-template="02-scrapbook"] .trip-site .trip-ticket-list .scrap-pass:has(.scrap-pass-art img) .scrap-pass-art{margin:10px 10px 10px 0!important}
+ body[data-oe-template="02-scrapbook"] .trip-site .trip-ticket-list .scrap-pass:has(.scrap-pass-art img) .scrap-pass-main{padding:15px 8px 4px 14px!important}
+ body[data-oe-template="02-scrapbook"] .trip-site .trip-ticket-list .scrap-pass:has(.scrap-pass-art img) aside{padding:0 8px 15px 14px!important}
 }
 body[data-oe-template="02-scrapbook"] .trip-site .trip-feature{background:#E8F0E2!important}
 
