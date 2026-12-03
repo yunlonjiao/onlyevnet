@@ -408,7 +408,9 @@ qa('[data-preview-device]').forEach(b=>b.onclick=()=>{
 $('#previewClose').onclick=closePreview;
 $('#previewDialog').addEventListener('cancel',()=>{$('#previewFrame').src='about:blank'});
 $('#previewUse').onclick=()=>{const id=gallery.previewId();closePreview();openCreate(id)};
-$('#createCancel').onclick=()=>$('#createDialog').close();
+const closeCreate=()=>$('#createDialog').close();
+$('#createCancel').onclick=closeCreate;
+$('#createClose').onclick=closeCreate;
 $('#createForm').addEventListener('submit',e=>{e.preventDefault();createProject($('#createProjectName').value)});
 let projectSearchTimer=0;
 $('#projectSearch').addEventListener('input',e=>{const value=e.target.value;clearTimeout(projectSearchTimer);projectSearchTimer=setTimeout(()=>renderProjects(value),120)});
