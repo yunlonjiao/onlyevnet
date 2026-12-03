@@ -107,10 +107,12 @@
     }
     function autoGrowTextareas() {
       screens.fields.querySelectorAll('textarea').forEach((ta) => {
-        ta.style.height = 'auto';
+        ta.style.setProperty('height','auto','important');
+        ta.style.setProperty('overflow','hidden','important');
+        ta.style.setProperty('min-height','0','important');
         const lineHeight = parseFloat(getComputedStyle(ta).lineHeight) || 20;
         const lines = Math.max(1, Math.round(ta.scrollHeight / lineHeight));
-        ta.style.height = (lines * lineHeight) + 'px';
+        ta.style.setProperty('height',(lines * lineHeight) + 'px','important');
       });
     }
     screens.fields.addEventListener('input', (event) => {

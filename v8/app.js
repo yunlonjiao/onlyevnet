@@ -34,8 +34,8 @@ import {PAGE_CONTENT_CONFIG,COLLECTION_PAGE,INLINE_HOME_COLLECTIONS} from '/v8/e
 import {collectionStudioPageFor} from '/v8/editor/studio-collection-page.js';
 import {customPagePreset} from '/v8/editor/studio-custom-page.js';
 import {customPageRowsHtml} from '/v8/editor/studio-custom-page-rows.js';
-import {customPageItemInspectorHtml} from '/v8/editor/studio-custom-page-item-html.js';
-import {customPageSettingsHtml} from '/v8/editor/studio-custom-page-settings-html.js';
+import {customPageItemInspectorHtml} from '/v8/editor/studio-custom-page-item-html.js?v=8.52.6';
+import {customPageSettingsHtml} from '/v8/editor/studio-custom-page-settings-html.js?v=8.52.6';
 import {customPageItemsPanelHtml} from '/v8/editor/studio-custom-page-items-html.js';
 import {customPageNavHtml} from '/v8/editor/studio-custom-page-nav-html.js';
 import {productInspectorHtml} from '/v8/editor/studio-product-inspector-html.js';
@@ -368,6 +368,8 @@ function setInspector(kicker,title,html){
  inspector?.querySelectorAll('.inspector-body label').forEach(el=>el.classList.add('oe-inspector-row'));
  inspector?.querySelectorAll('.inspector-body input:not([type=checkbox]):not([type=radio]),.inspector-body select,.inspector-body textarea').forEach(el=>el.classList.add('oe-inspector-control'));
  requestAnimationFrame(()=>{ inspector?.querySelectorAll('.inspector-body label').forEach(el=>el.classList.add('oe-inspector-row')); inspector?.querySelectorAll('.inspector-body input:not([type=checkbox]):not([type=radio]),.inspector-body select,.inspector-body textarea').forEach(el=>el.classList.add('oe-inspector-control')); });
+ requestAnimationFrame(fitMobileInspectorTextareas);
+ setTimeout(fitMobileInspectorTextareas,60);
 }
 function showInspectorEmpty(){
  setInspector('属性','未选择内容','<div class="inspector-empty"><div class="empty-visual"><span></span><span></span><span></span></div><b>从画布或左侧内容库选择内容</b></div>');
@@ -575,6 +577,19 @@ function openFieldInspector(path){fieldInspectorUi.open(path)}
 
 function uid(prefix){return prefix+Math.random().toString(36).slice(2,8)}
 function fitTextarea(el){if(!el)return;el.style.height='auto';el.style.height=Math.max(36,el.scrollHeight)+'px'}
+function fitMobileInspectorTextareas(){
+ if(!document.querySelector('#mNativeApp'))return;
+ const root=document.querySelector('#mNativeApp .inspector-body');if(!root)return;
+ root.querySelectorAll('textarea').forEach(el=>{
+  if(!el.clientWidth)return;
+  el.style.setProperty('height','auto','important');
+  el.style.setProperty('overflow','hidden','important');
+  el.style.setProperty('min-height','0','important');
+  const lh=parseFloat(getComputedStyle(el).lineHeight)||20;
+  const lines=Math.max(1,Math.round(el.scrollHeight/lh));
+  el.style.setProperty('height',(lines*lh)+'px','important');
+ });
+}
 function cleanValue(v){return String(v??'').split('\n').map(x=>x.trimEnd()).join('\n').replace(/^\s*\n+/,'').replace(/\n+\s*$/,'').trim()}
 function guestPlatformName(url){
  const raw=String(url||'').trim();if(!raw)return '未填写';

@@ -9,7 +9,7 @@ import {getTemplatePreview,loadTemplatePreview} from '/v8/templates/preview-regi
 // @ts-ignore -- browser cache-busted absolute ESM URL
 import {qs as $,qsa as qa,escapeHtml as esc,getByPath,setByPath} from '/v8/renderer/utils.js';
 // @ts-ignore -- browser cache-busted absolute ESM URL
-import {runtimeExtraStyle} from '/v8/renderer/runtime-style.js?v=8.52.5';
+import {runtimeExtraStyle} from '/v8/renderer/runtime-style.js?v=8.52.6';
 import {customPaletteCss} from '/v8/renderer/custom-palette.js';
 // @ts-ignore -- browser cache-busted absolute ESM URL
 import {activityLayoutFixStyle} from '/v8/renderer/activity-layout-fix.js';
