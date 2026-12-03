@@ -47,4 +47,12 @@ body[data-oe-template="02-scrapbook"] .trip-site .trip-hero-visual .kv{position:
 body[data-oe-template="02-scrapbook"] .trip-site{padding-bottom:calc(64px + env(safe-area-inset-bottom))!important}
 body[data-oe-template="02-scrapbook"] .trip-mobile-nav{position:fixed!important;left:0!important;right:0!important;bottom:0!important;top:auto!important;z-index:120!important;width:100%!important;padding-bottom:env(safe-area-inset-bottom)!important}
 }
+
+/* Header wordmark: plain white text on the hero, no chip or shadow. */
+body[data-oe-template="02-scrapbook"] .trip-logo,
+body[data-oe-template="02-scrapbook"] .trip-logo b,
+body[data-oe-template="02-scrapbook"] .trip-logo small{
+ background:transparent!important;color:#fff!important;border:0!important;outline:0!important;
+ box-shadow:none!important;text-shadow:none!important;text-decoration:none!important;
+}
 `;
