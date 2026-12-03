@@ -49,6 +49,7 @@ state.guests=(state.guests||[]).map(g=>{
  return next;
 });
 if(!Array.isArray(state.customPages))state.customPages=structuredClone(template.defaults.customPages||[]);
+const normalizePageText=value=>String(value??'').replace(/[ \t]+$/gm,'').replace(/\n{3,}/g,'\n\n').replace(/^\s*\n+/,'').replace(/\n+\s*$/,'').trim();
 state.customPages=(state.customPages||[]).map((p,i)=>{
  const legacyPreset={
    photoStudio:'custom',
@@ -59,16 +60,20 @@ state.customPages=(state.customPages||[]).map((p,i)=>{
    themeStreet:'custom',
    checkin:'custom'
  }[p.preset]||p.preset||'custom';
- return {
+ const next={
    id:p.id||('cp'+(i+1)),
-   title:p.title||'自定义页面',
+   title:String(p.title||'自定义页面').trim(),
    eyebrow:p.eyebrow||'SPECIAL',
-   intro:p.intro||'',
+   intro:normalizePageText(p.intro),
    items:Array.isArray(p.items)?p.items:[],
    ...p,
    preset:legacyPreset,
    layout:p.layout||customPageLayouts[legacyPreset]||'gallery'
  };
+ next.title=String(next.title||'自定义页面').trim();
+ next.intro=normalizePageText(next.intro);
+ next.items=(next.items||[]).map(item=>({...item,title:String(item.title||'').trim(),text:normalizePageText(item.text)}));
+ return next;
 });
 if(!state.venueMap)state.venueMap=structuredClone(template.defaults.venueMap);
 if(!Array.isArray(state.venueMap.links))state.venueMap.links=structuredClone(template.defaults.venueMap.links);
