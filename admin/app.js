@@ -4,6 +4,7 @@ import {renderProjectList} from '/admin/project-list.js';
 import {createSettings} from '/admin/settings.js';
 import {renderRecycleBin,updateRecycleBar} from '/admin/recycle-bin.js';
 import {createStats} from '/admin/stats.js';
+import {createFeedback} from '/admin/feedback.js';
 import {listTemplates,TEMPLATE_GROUPS,DEFAULT_TEMPLATE_ID,getTemplate} from '/v8/templates/registry.js';
 import {mountCost,copyCost,removeCost} from '/admin/cost.js';
 import {mountDeadlines} from '/admin/deadlines.js';
@@ -130,7 +131,8 @@ const stats=createStats({
  networkMessage:authNetworkMessage,
  setMessage:text=>authSetMessage('statsMessage',text),
  defaultTemplateId:DEFAULT_TEMPLATE_ID
-});
+})
+const feedback=createFeedback({listFeedback,formatTime});;
 function daysLeft(project){return Math.max(0,TRASH_DAYS-Math.floor((Date.now()-(Date.parse(project.deletedAt)||Date.now()))/DAY_MS))}
 function renderBinBadge(){const badge=$('#binCount');if(!badge)return;badge.hidden=!trash.length;badge.textContent=String(trash.length)}
 let selectMode=false,visibleIds=[];
@@ -831,20 +833,5 @@ $('#helpClose').onclick=()=>$('#helpDialog').close();
 const __syncBinOnOpen=e=>{if(!e.target.closest?.('[data-admin-page="bin"]'))return;setTimeout(()=>{try{syncCloudTrash()}catch(err){}},60)};
 try{document.addEventListener('click',__syncBinOnOpen,true)}catch(e){}
 
-async function renderFeedbackPage(){
-  const box=$('#feedbackList');if(!box)return;
-  box.textContent='加载中…';
-  try{
-    const data=await listFeedback();
-    const items=Array.isArray(data?.items)?data.items:[];
-    box.textContent='';
-    if(!items.length){const p=document.createElement('p');p.className='auth-message';p.textContent='还没有反馈。';box.append(p);return}
-    for(const item of items){
-      const art=document.createElement('article');art.className='feedback-item';
-      const head=document.createElement('header');const b=document.createElement('b');b.textContent=item.username||'主办方';const t=document.createElement('time');t.textContent=formatTime(item.created_at);head.append(b,t);
-      const p=document.createElement('p');p.textContent=item.message||'';
-      art.append(head,p);box.append(art);
-    }
-  }catch(e){box.textContent=(e&&e.message)||'加载失败';}
-}
+async function renderFeedbackPage(){return feedback.render()}
 $('#feedbackRefresh')?.addEventListener('click',()=>renderFeedbackPage());
