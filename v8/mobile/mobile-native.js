@@ -87,11 +87,12 @@
       });
     }
     function decorateContentGrid() {
-      const icons = {basic:'✎',lifecycle:'◷',hero:'▣',cover:'▣',banner:'▤',memo:'✎',intro:'¶',seo:'⌕',recap:'◉',entryAnimation:'▶',updates:'✉',tickets:'◫',map:'⌖',streets:'⌁',traffic:'➜',guide:'ⓘ',booths:'☷',socialLinks:'◎',sponsors:'◆',community:'◎'};
+      const textIcon=(ch)=>ch+'\uFE0E';
+    const icons = {basic:textIcon('✎'),lifecycle:textIcon('◷'),hero:textIcon('▣'),cover:textIcon('▣'),banner:textIcon('▤'),memo:textIcon('✎'),intro:textIcon('¶'),seo:textIcon('⌕'),recap:textIcon('◉'),entryAnimation:textIcon('▶'),updates:textIcon('✉'),tickets:textIcon('◫'),map:textIcon('⌖'),streets:textIcon('⌁'),traffic:textIcon('➜'),guide:textIcon('ⓘ'),booths:textIcon('☷'),socialLinks:textIcon('◎'),sponsors:textIcon('◆'),community:textIcon('◎')};
       screens.contents.querySelectorAll('#pageContentNav button').forEach((btn) => {
         const key = btn.dataset.pageTool || btn.dataset.pageContentManager || '';
         let icon = icons[key];
-        if (!icon) { const t = btn.textContent || ''; icon = /公告|更新/.test(t) ? '✉' : /精选|探索/.test(t) ? '✦' : /票/.test(t) ? '◫' : /地图/.test(t) ? '⌖' : /社群/.test(t) ? '◎' : /赞助/.test(t) ? '◆' : '▢'; }
+        if (!icon) { const t = btn.textContent || ''; icon = textIcon(/公告|更新/.test(t) ? '✉' : /精选|探索/.test(t) ? '✦' : /票/.test(t) ? '◫' : /地图/.test(t) ? '⌖' : /社群/.test(t) ? '◎' : /赞助/.test(t) ? '◆' : '▢'); }
         btn.dataset.mnIcon = icon;
         btn.dataset.mnKey = key;
       });
