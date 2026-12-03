@@ -59,4 +59,13 @@ html[data-oe-template="01-ip-only"] #booths .booth-directory-tools>button[data-d
  button{min-width:44px;min-height:44px}
 }}}
 html[data-oe-template="01-ip-only"] #updates .updates-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));width:100%}html[data-oe-template="01-ip-only"] #updates .update-item{display:grid;grid-template-columns:max-content minmax(0,1fr) auto;align-items:center;gap:12px;width:auto;min-width:0;padding:18px 20px;white-space:normal}html[data-oe-template="01-ip-only"] #updates .update-item time{white-space:nowrap}html[data-oe-template="01-ip-only"] #updates .update-item b{min-width:0;overflow-wrap:anywhere}@media(max-width:700px){html[data-oe-template="01-ip-only"] #updates .updates-list{grid-template-columns:1fr}}
-@media(max-width:900px){html[data-oe-template="01-ip-only"] .hero{padding-bottom:32px}html[data-oe-template="01-ip-only"] .hero-copy{padding-top:48px;padding-bottom:28px}html[data-oe-template="01-ip-only"] .hero-grid{gap:22px}}`;
+@media(max-width:900px){html[data-oe-template="01-ip-only"] .hero{padding-bottom:32px}html[data-oe-template="01-ip-only"] .hero-copy{padding-top:48px;padding-bottom:28px}html[data-oe-template="01-ip-only"] .hero-grid{gap:22px}}
+/* Mobile navigation: keep the existing nav links, as a second scrollable row. */
+@media(max-width:900px){
+ .nav .wrap{height:auto;min-height:58px;flex-wrap:wrap;gap:8px;padding:10px 0 8px}
+ .nav .links{display:flex;order:3;flex:0 0 100%;justify-content:flex-start;gap:8px;overflow-x:auto;font-size:12px;padding:0 0 2px;scrollbar-width:none}
+ .nav .links::-webkit-scrollbar{display:none}
+ .nav .links a{flex:0 0 auto;min-height:38px;padding:8px 11px;border:1.5px solid var(--ink);border-radius:999px;background:#fff;box-shadow:2px 2px 0 var(--ink);font-size:12px;white-space:nowrap}
+ .nav .links a[data-custom-nav]{max-width:none}
+}
+`;
