@@ -326,7 +326,7 @@ async function syncCloudTrash(){
  if(!remote.length)return;
  const known=new Set(trash.map(p=>p.cloudProjectId||p.id));
  const templateIds=new Set(listTemplates().map(t=>t.id));
- const added=remote.filter(p=>!known.has(p.id)&&p.templateId&&templateIds.has(p.templateId)).map(p=>({id:p.id,name:p.name,templateId:p.templateId,status:'draft',siteUrl:'',updatedAt:p.updatedAt,cloudProjectId:p.id,deletedAt:p.deletedAt||new Date().toISOString()}));
+ const added=remote.filter(p=>!known.has(p.id)).map(p=>({id:p.id,name:p.name||'未命名活动',templateId:p.templateId||DEFAULT_TEMPLATE_ID,status:'draft',siteUrl:'',updatedAt:p.updatedAt,cloudProjectId:p.id,deletedAt:p.deletedAt||new Date().toISOString()}));
  if(added.length){writeTrash([...trash,...added]);renderBinBadge();try{renderBin()}catch(e){}}
 }
 async function runCloudImport(){
@@ -343,7 +343,7 @@ async function runCloudImport(){
  const templateIds=new Set(listTemplates().map(t=>t.id));
  const added=[];
  const restorePublication=async item=>{
-  if(!item.visitorSiteUrl||!templateIds.has(item.templateId))return;
+  if(!item.visitorSiteUrl)return;
   const key='onlyevent-studio-publish:'+item.templateId+':'+(projects.find(p=>(p.cloudProjectId||getCloudProjectId(p.templateId||DEFAULT_TEMPLATE_ID,p.id))===item.id)?.id||item.id)+':iframe';
   try{if(JSON.parse(localStorage.getItem(key)||'{}').siteId)return}catch{}
   if(item.siteId){try{localStorage.setItem(key,JSON.stringify({siteId:item.siteId,cloudProjectId:item.id,slug:(String(item.visitorSiteUrl||'').replace(/^https?:\/\//,'').split('.onlyevent.cn')[0])||'',url:item.visitorSiteUrl,publishedAt:item.updatedAt}))}catch{};return}
@@ -354,16 +354,17 @@ async function runCloudImport(){
  const remoteResolved=remote.map(item=>{let tpl=item.templateId;if(!tpl){tpl=localTemplateByCloud.get(item.id)||localTemplateByLocalId.get(item.localProjectId)||''}return {...item,templateId:tpl,_backfill:!!tpl&&!item.templateId}});
  const knownHits=remoteResolved.filter(item=>known.has(item.id)||projects.some(p=>p.id===item.id));
  await Promise.all(knownHits.map(restorePublication));
- const candidates=remoteResolved.filter(item=>item.templateId&&templateIds.has(item.templateId)&&!known.has(item.id)&&!projects.some(p=>p.id===item.id));
+ const candidates=remoteResolved.filter(item=>!known.has(item.id)&&!projects.some(p=>p.id===item.id));
  await Promise.all(candidates.map(async item=>{
   try{
    let config=item.config||await loadCloudConfig(item.id);
    if(!config||typeof config!=='object')return;
-   if(item._backfill&&!config.templateId){config={...config,templateId:item.templateId};try{await saveCloudConfig({projectId:item.id,config})}catch(e){}}
-   localStorage.setItem('onlyevent-studio-v8:'+item.templateId+':'+item.id+':iframe',JSON.stringify({...config,projectId:item.id,templateId:item.templateId}));
-   setCloudProjectId(item.templateId,item.id,item.id);
-   await restorePublication(item);
-   added.push({id:item.id,name:item.name||config.eventName||'未命名活动',templateId:item.templateId,status:item.visitorSiteUrl?'published':'draft',siteUrl:item.visitorSiteUrl||'',updatedAt:item.updatedAt,cloudProjectId:item.id,shared:!!item.shared});
+   const resolvedTemplate=(item.templateId&&templateIds.has(item.templateId))?item.templateId:((config.templateId&&templateIds.has(config.templateId))?config.templateId:DEFAULT_TEMPLATE_ID);
+   if(item._backfill&&!config.templateId){config={...config,templateId:resolvedTemplate};try{await saveCloudConfig({projectId:item.id,config})}catch(e){}}
+   localStorage.setItem('onlyevent-studio-v8:'+resolvedTemplate+':'+item.id+':iframe',JSON.stringify({...config,projectId:item.id,templateId:resolvedTemplate}));
+   setCloudProjectId(resolvedTemplate,item.id,item.id);
+   await restorePublication({...item,templateId:resolvedTemplate});
+   added.push({id:item.id,name:item.name||config.eventName||'未命名活动',templateId:resolvedTemplate,status:item.visitorSiteUrl?'published':'draft',siteUrl:item.visitorSiteUrl||'',updatedAt:item.updatedAt,cloudProjectId:item.id,shared:!!item.shared});
   }catch(e){}
  }));
  if(added.length){writeProjects([...projects,...added]);renderProjects($('#projectSearch').value);try{const active=document.querySelector('[data-admin-page].active')?.dataset.adminPage;if(active&&active!=='projects')showPage(active)}catch(e){}}
