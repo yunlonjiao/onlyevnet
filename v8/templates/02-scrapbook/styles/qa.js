@@ -71,4 +71,10 @@ html.oe-edit body[data-oe-template="02-scrapbook"] .trip-mobile-nav{display:none
  .trip-site .trip-community .community{gap:16px!important;padding-bottom:34px!important;scroll-padding-inline:16px}
  .trip-site .trip-community .scrap-social{margin-right:0!important}
  .trip-site .trip-community .scrap-social-caption{position:relative;z-index:2}
-}`;
+}
+/* Mobile hero: full-bleed 3:4 artwork instead of an 80vw inset card. */
+@media(max-width:900px){
+body[data-oe-template="02-scrapbook"]:not([data-oe-hero-mode="wide"]) .trip-hero-visual{padding:0!important;display:block!important;background:#d7e7e4!important}
+body[data-oe-template="02-scrapbook"]:not([data-oe-hero-mode="wide"]) .trip-hero-visual .kv{position:relative!important;inset:auto!important;width:100%!important;max-width:none!important;height:auto!important;aspect-ratio:3/4!important;max-height:none!important;transform:none!important;background-size:cover!important;background-position:center!important;box-shadow:none!important;border:0!important;border-radius:0!important}
+}
+`;
