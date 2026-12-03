@@ -246,6 +246,12 @@
 
     app.querySelector('[data-mn-back]').addEventListener('click', () => {
       if (screen === 'fields' && fromCreatePreset) { fromCreatePreset = false; show('pages'); return; }
+      if (screen === 'fields') {
+        const productBack = app.querySelector('[data-direct-product-back]');
+        if (productBack) { productBack.click(); return; }
+        const boothProductsBack = app.querySelector('[data-booth-product-back]');
+        if (boothProductsBack) { boothProductsBack.click(); return; }
+      }
       if (screen === 'fields') { const p = lastEditPath || lastSection; show(fromManager ? 'items' : 'contents'); schedulePreviewScroll(p); return; }
       else if (screen === 'items') { show('contents'); schedulePreviewScroll(lastSection); }
       else if (screen === 'contents') show('pages');
