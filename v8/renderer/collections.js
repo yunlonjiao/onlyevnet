@@ -96,6 +96,14 @@ export function createCollections({qs:$,qsa:qa,escapeHtml:esc,getState,getMode,s
     const head='<div class="oe-booth-detail-kicker">BOOTH DETAIL</div><div class="oe-booth-detail-head">'+(booth.logo?'<img src="'+esc(booth.logo)+'" alt="'+esc(booth.name||'')+'">':'<span class="oe-booth-detail-logo">'+esc(booth.no||'摊')+'</span>')+'<div><h2>'+esc(booth.name||'未命名摊位')+'</h2><p>'+esc([booth.no,booth.type].filter(Boolean).join(' · '))+'</p></div></div>'+(booth.intro?'<p class="oe-booth-detail-intro">'+esc(booth.intro)+'</p>':'')+'<ol class="oe-booth-detail-products">'+(products.length?products.map(p=>'<li>'+(p.image?'<img src="'+esc(p.image)+'" alt="'+esc(p.name||'')+'">':'<span class="oe-booth-detail-noimg">NEW</span>')+'<div><b>'+esc(p.name||'未命名制品')+'</b><small>'+esc([p.price,p.tag].filter(Boolean).join(' · '))+'</small></div></li>').join(''):'<li><div><b>暂未上传制品</b><small>可以联系摊主了解详情</small></div></li>')+'</ol>';
     dlg.querySelector('.oe-booth-detail-body').innerHTML=head;guardDialogScroll(dlg);dlg.showModal();
   }
+  function equalizeTicketCards(box){
+    if(!box||!matchMedia('(max-width:560px)').matches)return;
+    const cards=[...box.querySelectorAll(':scope > .scrap-pass')];
+    if(cards.length<2)return;
+    cards.forEach(card=>card.style.removeProperty('height'));
+    const tallest=Math.max(...cards.map(card=>card.getBoundingClientRect().height));
+    if(tallest>0)cards.forEach(card=>card.style.height=tallest+'px');
+  }
   function renderTickets(){
     const box=mount('tickets','#tickets .ticket-grid');if(!box)return;const state=getState();
     box.innerHTML=(state.tickets||[]).map((x,i)=>{
@@ -104,6 +112,7 @@ export function createCollections({qs:$,qsa:qa,escapeHtml:esc,getState,getMode,s
       if(adapted)return adapted;
       return '<article class="ticket cut-ticket reveal in" data-oe-item="tickets" data-oe-index="'+i+'"><div class="ticket-top"><div class="ticket-copy">'+field('tickets.'+i+'.name',x.name,'h3')+'<div class="price" data-oe-field="tickets.'+i+'.price" contenteditable="'+(getMode()==='edit')+'" spellcheck="false">'+esc(x.price)+'</div></div>'+image+'</div><div class="gift"><b>包含 / 特典</b>\n'+field('tickets.'+i+'.gift',x.gift,'span')+'</div>'+field('tickets.'+i+'.note',x.note||'','small')+'</article>';
     }).join('');
+    requestAnimationFrame(()=>equalizeTicketCards(box));
     const raw=String(state.ticketUrl||'').trim(),href=externalHref(raw),valid=!!href,label=String(state.ticketLinkLabel||'前往官方售票平台').trim()||'前往官方售票平台';
     const ticketWrap=mount('ticket-actions','#tickets .ticket-actions');
     if(ticketWrap){
