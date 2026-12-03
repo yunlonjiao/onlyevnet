@@ -10,6 +10,7 @@ import {getTemplatePreview,loadTemplatePreview} from '/v8/templates/preview-regi
 import {qs as $,qsa as qa,escapeHtml as esc,getByPath,setByPath} from '/v8/renderer/utils.js';
 // @ts-ignore -- browser cache-busted absolute ESM URL
 import {runtimeExtraStyle} from '/v8/renderer/runtime-style.js';
+// @ts-ignore -- browser cache-busted absolute ESM URL
 import {customPaletteCss} from '/v8/renderer/custom-palette.js';
 // @ts-ignore -- browser cache-busted absolute ESM URL
 import {activityLayoutFixStyle} from '/v8/renderer/activity-layout-fix.js';
@@ -120,7 +121,7 @@ const fields=createFields({...rendererContext,setModeState:next=>{mode=next},set
 const runtime=createRuntime(rendererContext);
 function applyReadableType(){
   if(!window.matchMedia('(min-width:821px)').matches){
-    document.querySelectorAll('.oe-readable-type').forEach(el=>{el.classList.remove('oe-readable-type');el.style.removeProperty('font-size')});
+    document.querySelectorAll('.oe-readable-type').forEach(el=>{const node=/** @type {HTMLElement} */(el);node.classList.remove('oe-readable-type');node.style.removeProperty('font-size')});
     return;
   }
   const walker=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT),parents=new Set();
@@ -136,7 +137,7 @@ function applyReadableType(){
     const size=parseFloat(style.fontSize);
     if(size>0&&size<12)parents.add(el);
   }
-  parents.forEach(el=>{el.classList.add('oe-readable-type');el.style.setProperty('font-size','clamp(14px,1.15vw,16px)','important')});
+  parents.forEach(el=>{const node=/** @type {HTMLElement} */(el);node.classList.add('oe-readable-type');node.style.setProperty('font-size','clamp(14px,1.15vw,16px)','important')});
 }
 let readableTypeTimer=0;
 function scheduleReadableType(){

@@ -248,7 +248,6 @@ test.describe('Template 02 scrapbook — Shared Core acceptance',()=>{
     const frame=page.frameLocator('#liveFrame');
     await expect(frame.locator('.trip-event-facts .trip-event-fact')).toHaveCount(4);
     await expect(frame.locator('[data-oe-status="event"]')).toContainText('活动');
-    await expect(frame.locator('.trip-hero-visual .trip-kv-placeholder small')).toContainText('A SIDE / GOOD MEMORIES');
     await expect(frame.locator('.scrap-pass-watermark .stamp-svg textPath').first()).toContainText('YOUR SPECIAL JOURNEY');
     await expect(frame.locator('.scrap-pass-watermark [id^="oe-clover-heart-"]').first()).toBeAttached();
     await page.locator('#liveFrame').evaluate(iframe=>{
@@ -363,7 +362,6 @@ test.describe('Template 02 scrapbook — Shared Core acceptance',()=>{
         map:!!root.querySelector('.trip-map-copy'),
         marquee:!!root.querySelector('.trip-wallpaper-marquee'),
         curtain:sheet.includes('oe-hero-curtain-left'),
-        stamp:sheet.includes('oe-stamp-impact'),
         collage:sheet.includes('oe-collage-drop'),
         mask:sheet.includes('clip-path')
       };

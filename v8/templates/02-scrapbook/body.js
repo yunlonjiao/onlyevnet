@@ -31,7 +31,7 @@ export const previewBody = `
   <header class="trip-header">
     <a class="trip-logo" href="#top" data-page-link="home">
       <small>活动导航 / EVENT SITE</small>
-      <b data-oe-field="eventName">ONLY EVENT</b>
+      <h1 class="trip-logo-title"><b data-oe-field="eventName">ONLY EVENT</b></h1>
     </a>
     
 

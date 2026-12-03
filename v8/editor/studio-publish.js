@@ -9,7 +9,7 @@ export function downloadStudioHtml(html,name){
 export function hasLiveSite(publication){return !!(publication?.siteId&&publication?.cloudProjectId)}
 export async function publishStudioSite({html,title,slug,templateId,localProjectId='default',publication}){
  // The cloud project is shared with project sync and image uploads for this local project.
- const cloudProjectId=await ensureCloudProjectFor({templateId,projectId:localProjectId,name:title,known:publication?.cloudProjectId});
+ const cloudProjectId=await ensureCloudProjectFor({templateId,projectId:localProjectId,name:title});
  const payload={html,title,slug,templateId,projectId:cloudProjectId};
  const existing=hasLiveSite(publication)&&publication.cloudProjectId===cloudProjectId;
  const result=existing?await updateSite({...payload,siteId:publication.siteId}):await createSite(payload);

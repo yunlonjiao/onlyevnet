@@ -241,4 +241,10 @@ body[data-oe-template="02-scrapbook"] .trip-site .booth-directory-tools>[data-di
 
 /* Hidden blocks must always stay hidden, even when their base rule uses display:grid!important. */
 body[data-oe-template="02-scrapbook"] .trip-site [hidden]{display:none!important}
+
+/* The header event name is the page h1; reset heading defaults so the logo stays identical. */
+body[data-oe-template="02-scrapbook"] .trip-site .trip-logo .trip-logo-title{margin:0!important;font:inherit!important;line-height:inherit!important;color:inherit!important}
+
+/* The admission grid uses display:flex!important; make the hidden attribute win. */
+body[data-oe-template="02-scrapbook"] .trip-site .trip-ticket-list .ticket-grid[hidden]{display:none!important}
 `;
