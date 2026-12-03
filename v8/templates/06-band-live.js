@@ -7,7 +7,7 @@ export const template06=makeIpOnlyTemplate({
  theme:'#ffd500',heroTitleColor:'#ffffff',heroTitleAccentColor:'#ffd500',
  presentationProfile:{ribbon:true,entryAnimation:false,mobileDock:false},
  studioPages:{hidden:['booths','animation','activities','guests','guide'],hiddenContent:['ribbonItems','featuredActivities','explore'],customPages:false},
- editor:{hideStreets:false,guideLabel:"观演秩序",imageSlots:{heroImage:{label:"首屏主视觉",ratio:0.8,ratioLabel:"首屏主视觉 · 4:5（竖版）",width:1000,height:1250,fixed:true}},homeContentTail:[{collection:"participation",label:"现场活动"},{collection:"guests",label:"出演阵容"},{collection:"guide",label:"观演秩序"},{collection:"schedule",label:"活动日程"}]},
+ editor:{hideStreets:false,guideLabel:"观演秩序",homeContent:[{tool:'basic',label:'基本信息'},{tool:'lifecycle',label:'活动状态'},{tool:'hero',label:'主视觉'},{collection:'ribbonItems',label:'滚动公告'},{collection:'updates',label:'最新消息'},{collection:'tickets',label:'门票'},{tool:'map',label:'场地'},{collection:'guests',label:'出演乐队'},{collection:'schedule',label:'活动日程'},{collection:'participation',label:'现场企划'},{collection:'guide',label:'入场须知'},{collection:'socialLinks',label:'社群'},{collection:'sponsors',label:'赞助'}],imageSlots:{heroImage:{label:"首屏主视觉",ratio:0.8,ratioLabel:"首屏主视觉 · 4:5（竖版）",width:1000,height:1250,fixed:true}},homeContentTail:[{collection:"participation",label:"现场活动"},{collection:"guests",label:"出演阵容"},{collection:"guide",label:"观演秩序"},{collection:"schedule",label:"活动日程"}]},
  group:'stage',
  design:{hero:'split-tilted-photo',motif:'photocopy-tape'}
 });
