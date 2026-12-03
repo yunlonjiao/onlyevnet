@@ -6,7 +6,7 @@ export function createCloudSync({
   let timer = 0, syncing = false, conflicted = false;
 
   function available() {
-    return getProjectId() !== 'default' && !!readCloudSession();
+    return !!readCloudSession();
   }
 
   function schedule() {

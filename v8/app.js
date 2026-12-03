@@ -154,6 +154,7 @@ if(storedProject.raw){try{let parsed=JSON.parse(storedProject.raw);if(activeTemp
 // a dirty local project is kept and uploaded instead of being overwritten.
 const localContentKeys=['booths','participation','guests','tickets','updates'];
 const localHasContent=localContentKeys.some(k=>Array.isArray(state[k])&&state[k].length>0);
+let cloudProjectResolved=false;
 if(!embedPreview&&readCloudSession()){
  const localDirty=hasLocalDirty();
  try{
@@ -166,6 +167,7 @@ if(!embedPreview&&readCloudSession()){
    if(same.length===1)hit=same[0];
   }
   if(hit){
+   cloudProjectResolved=true;
    projectId=hit.id;
    if(!localDirty||!localHasContent){
     const remote=await loadCloudConfig(hit.id);
@@ -183,6 +185,7 @@ if(!embedPreview&&readCloudSession()){
   }
  }catch(e){/* offline or not signed in: keep the local/default project */}
 }
+if(!embedPreview&&readCloudSession()&&!cloudProjectResolved&&hasSavedProject&&localHasContent)markLocalDirty();
 if(!hasSavedProject&&initialProjectName)state.eventName=initialProjectName;
 migrateDemoEventName(state,projectId);
 state.templateId=activeTemplate.id;
