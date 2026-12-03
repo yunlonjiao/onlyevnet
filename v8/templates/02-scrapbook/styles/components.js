@@ -425,4 +425,6 @@ body:not([data-oe-current-page]) .trip-site .trip-logo b{text-shadow:none!import
 .trip-site .trip-community .scrap-social,.trip-site .trip-community .scrap-social-stamp{transition:none!important}
 }
 
+
+@media(max-width:900px){html.oe-edit .trip-mobile-nav{display:none!important}}
 `;
