@@ -1,16 +1,19 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
-import {STUDIO_VERSION} from '../../v8/version.js';
 
 const root = new URL('../../', import.meta.url);
 
-test('editor asset cache version matches the Studio version', () => {
-  const files = ['v8/index.html', 'v8/render.html', 'v8/renderer/main.js'];
+test('source entries carry no hardcoded asset cache version', () => {
+  const files = ['v8/index.html', 'v8/render.html', 'v8/renderer/main.js', 'admin/index.html'];
   for (const file of files) {
     const source = readFileSync(new URL(file, root), 'utf8');
-    const versions = [...source.matchAll(/\?v=([\d.]+)/g)].map((match) => match[1]);
-    assert.ok(versions.length > 0, file + ' has no versioned asset');
-    for (const version of versions) assert.equal(version, STUDIO_VERSION, file);
+    assert.ok(!/\?v=/.test(source), file + ' still contains a hardcoded ?v=');
   }
+});
+
+test('the build injects the content hash into every versioned asset', () => {
+  const script = readFileSync(new URL('cloud/scripts/sync-web.mjs', root), 'utf8');
+  assert.match(script, /params\.set\('v',\s*BUILD_VERSION\)/);
+  assert.match(script, /const BUILD_VERSION=/);
 });

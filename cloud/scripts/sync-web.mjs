@@ -89,7 +89,7 @@ const hash=createHash('sha256');
 for(const file of cacheFiles){hash.update(path.relative(out,file));hash.update(readFileSync(file))}
 const BUILD_VERSION=hash.digest('hex').slice(0,12);
 const LOCAL_IMPORT=/(\bfrom\s*|\bimport\s*\(\s*|\bimport\s+)(['"])((?:\.{1,2}\/|\/)[^'"\s]+?\.js(?:\?[^'"\s]*)?)\2/g;
-const ver=url=>/[?&]v=/.test(url)?url:url+(url.includes('?')?'&':'?')+'v='+BUILD_VERSION;
+const ver=url=>{const [base,hash='']=String(url).split('#');const [pathname,query='']=base.split('?');const params=new URLSearchParams(query);params.set('v',BUILD_VERSION);return pathname+'?'+params.toString()+(hash?'#'+hash:'')};
 for(const file of cacheFiles.filter(f=>f.endsWith('.js'))){
   const text=readFileSync(file,'utf8');
   const next=text.replace(LOCAL_IMPORT,(m,prefix,quote,url)=>prefix+quote+ver(url)+quote);
