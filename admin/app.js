@@ -1,4 +1,5 @@
 import {makeProjectBackup,restoreProjectBackup} from '/admin/project-backup.js';
+import {createProjectSync} from '/admin/project-sync.js';
 import {listTemplates,TEMPLATE_GROUPS,DEFAULT_TEMPLATE_ID,getTemplate} from '/v8/templates/registry.js';
 import {mountCost,copyCost,removeCost} from '/admin/cost.js';
 import {mountDeadlines} from '/admin/deadlines.js';
@@ -85,6 +86,21 @@ function readTrash(){try{return JSON.parse(localStorage.getItem(TRASH_KEY)||'[]'
 let trash=readTrash();
 function writeTrash(next){trash=next;localStorage.setItem(TRASH_KEY,JSON.stringify(trash));renderBinBadge()}
 const cloudIdOf=project=>project.cloudProjectId||getCloudProjectId(project.templateId||DEFAULT_TEMPLATE_ID,project.id)||'';
+const projectSync=createProjectSync({
+  session:()=>!!readCloudSession(),
+  getProjects:()=>projects,
+  commitProjects:writeProjects,
+  getTrash:()=>trash,
+  commitTrash:writeTrash,
+  listTrash:listCloudTrash,
+  loadConfig:loadCloudConfig,
+  saveConfig:saveCloudConfig,
+  ensureProject:ensureCloudProjectFor,
+  getCloudId:getCloudProjectId,
+  setCloudId:setCloudProjectId,
+  readLocalState:readLocalProjectState,
+  defaultTemplateId:DEFAULT_TEMPLATE_ID
+});
 function daysLeft(project){return Math.max(0,TRASH_DAYS-Math.floor((Date.now()-(Date.parse(project.deletedAt)||Date.now()))/DAY_MS))}
 function renderBinBadge(){const badge=$('#binCount');if(!badge)return;badge.hidden=!trash.length;badge.textContent=String(trash.length)}
 let selectMode=false,visibleIds=[];
@@ -328,7 +344,7 @@ async function approveEntry(entry,no){
   collectMsg('已加入摊位：'+booth.name+(no?'（'+no+'）':'')+'。记得回编辑器点「更新网站」。','ok');
 }
 function renderSyncReport(){
- const r=localSyncReport,el=document.querySelector('#diagSyncReport');
+ const r=projectSync.report(),el=document.querySelector('#diagSyncReport');
  if(el)el.textContent='本次本地补传：新上传 '+r.uploaded+'，无本地数据 '+r.noState+'，失败 '+r.failed+'，已在云端 '+r.already+'。';
 }
 function renderDiagnosticsLocal(){
@@ -365,37 +381,7 @@ function renderSettings(){
   $('#newRecoveryBox').hidden=true;authSetMessage('changePasswordMessage','');authSetMessage('rotateRecoveryMessage','');
 }
 /* Projects saved in the cloud on another device appear here after signing in. */
-async function syncCloudTrash(){
- if(!readCloudSession())return;
- let remote=[];try{remote=await listCloudTrash()}catch{return}
- if(!remote.length)return;
- const known=new Set(trash.map(p=>p.cloudProjectId||p.id));
- const templateIds=new Set(listTemplates().map(t=>t.id));
- const added=remote.filter(p=>!known.has(p.id)).map(p=>({id:p.id,name:p.name||'未命名活动',templateId:p.templateId||DEFAULT_TEMPLATE_ID,status:'draft',siteUrl:'',updatedAt:p.updatedAt,cloudProjectId:p.id,deletedAt:p.deletedAt||new Date().toISOString()}));
- if(added.length){writeTrash([...trash,...added]);renderBinBadge();try{renderBin()}catch(e){}}
-}
-let localSyncReport={uploaded:0,noState:0,failed:0,already:0};
-async function pushLocalOnlyProjects(remoteIds=new Set()){
- if(!readCloudSession())return;
- localSyncReport={uploaded:0,noState:0,failed:0,already:0};
- let changed=false;
- for(const project of projects){
-  const templateId=project.templateId||DEFAULT_TEMPLATE_ID;
-  const linked=project.cloudProjectId||getCloudProjectId(templateId,project.id)||'';
-  if(linked&&remoteIds.has(linked)){localSyncReport.already++;continue}
-  let state=readLocalProjectState(project);
-  if(!state||typeof state!=='object'){localSyncReport.noState++;continue}
-  try{
-   const cid=await ensureCloudProjectFor({templateId,projectId:project.id,name:project.name||state.eventName||'未命名活动'});
-   localSyncReport.uploaded++;
-   let baseVersion='';try{const current=await loadCloudConfig(cid);baseVersion=current?.version||current?.project?.version||current?.project?.updatedAt||''}catch{}
-   await saveCloudConfig({projectId:cid,config:{...state,templateId},baseVersion});
-   project.cloudProjectId=cid;project.localProjectId=project.id;project.updatedAt=new Date().toISOString();
-   setCloudProjectId(templateId,project.id,cid);changed=true;
-  }catch(err){localSyncReport.failed++;console.warn('[admin] local project upload failed',project.id,err)}
- }
- if(changed)writeProjects(projects);
-}
+async function syncCloudTrash(){await projectSync.pullTrash()}
 async function runCloudImport(){
  loadOverview();
  if(!readCloudSession())return;
@@ -403,7 +389,7 @@ async function runCloudImport(){
  const ep=$('#emptyProjects'),eb=ep?.querySelector('b'),epP=ep?.querySelector('p');
  if(!projects.length&&ep){ep.hidden=false;if(eb)eb.textContent='正在同步账号里的活动…';if(epP)epP.textContent='稍等，正在从云端拉取活动。'}
  let remote=[];try{remote=await listCloudProjects()}catch{cloudImporting=false;cloudImportDone=true;return}
- await pushLocalOnlyProjects(new Set(remote.map(p=>p.id)));
+ await projectSync.uploadLocalProjects(new Set(remote.map(p=>p.id)));
  try{remote=await listCloudProjects()}catch{}
  const remoteIds=new Set(remote.map(p=>p.id));
  const staleShared=projects.filter(p=>p.shared&&!remoteIds.has(p.cloudProjectId||p.id));
@@ -438,7 +424,8 @@ async function runCloudImport(){
  }));
  if(added.length){writeProjects([...projects,...added]);renderProjects($('#projectSearch').value);try{const active=document.querySelector('[data-admin-page].active')?.dataset.adminPage;if(active&&active!=='projects')showPage(active)}catch(e){}}
  cloudImporting=false;cloudImportDone=true;
- if(eb)eb.textContent='还没有活动项目';if(epP)epP.textContent='还没有活动，先去模板库挑一个模板。';cloudImporting=false;cloudImportDone=true;cloudImportDone=true;
+ renderSyncReport();
+ if(eb)eb.textContent='还没有活动项目';if(epP)epP.textContent='还没有活动，先去模板库挑一个模板。';
 }
 async function restoreCloudProjects(){
  if(cloudImportPromise)return cloudImportPromise;

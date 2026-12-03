@@ -1,0 +1,61 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {createProjectSync} from '../../admin/project-sync.js';
+
+function makeSync({projects, states = {}, remoteIds = new Set()}) {
+  const trash = [];
+  const saved = [];
+  const sync = createProjectSync({
+    session: () => true,
+    getProjects: () => projects,
+    commitProjects: () => {},
+    getTrash: () => trash,
+    commitTrash: next => trash.splice(0, trash.length, ...next),
+    listTrash: async () => [{id: 'prj_deleted', name: '已删除', templateId: '01-ip-only', deletedAt: '2026-01-01'}],
+    loadConfig: async id => ({version: 'v1', project: {id}}),
+    saveConfig: async payload => { saved.push(payload); return {version: 'v2'}; },
+    ensureProject: async ({projectId}) => 'prj_' + projectId,
+    getCloudId: () => '',
+    setCloudId: () => {},
+    readLocalState: project => states[project.id] || null,
+    defaultTemplateId: '01-ip-only'
+  });
+  return {sync, trash, saved, remoteIds};
+}
+
+test('uploads local projects through the idempotent cloud endpoint', async () => {
+  const projects = [{id: 'local-a', name: 'A', templateId: '01-ip-only'}];
+  const {sync, saved} = makeSync({projects, states: {'local-a': {eventName: 'A'}}});
+  const report = await sync.uploadLocalProjects(new Set());
+  assert.equal(report.uploaded, 1);
+  assert.equal(report.failed, 0);
+  assert.equal(projects[0].cloudProjectId, 'prj_local-a');
+  assert.equal(saved.length, 1);
+  assert.equal(saved[0].config.templateId, '01-ip-only');
+});
+
+test('does not re-upload a project already present in the cloud list', async () => {
+  const projects = [{id: 'local-a', cloudProjectId: 'prj_a', templateId: '01-ip-only'}];
+  const {sync, saved} = makeSync({projects, remoteIds: new Set(['prj_a']), states: {'local-a': {}}});
+  const report = await sync.uploadLocalProjects(new Set(['prj_a']));
+  assert.equal(report.already, 1);
+  assert.equal(report.uploaded, 0);
+  assert.equal(saved.length, 0);
+});
+
+test('reports local projects without data instead of silently skipping them', async () => {
+  const projects = [{id: 'ghost', name: 'ghost', templateId: '01-ip-only'}];
+  const {sync} = makeSync({projects, states: {}});
+  const report = await sync.uploadLocalProjects(new Set());
+  assert.equal(report.noState, 1);
+  assert.equal(report.uploaded, 0);
+});
+
+test('pulls trash records and removes duplicates', async () => {
+  const projects = [];
+  const {sync, trash} = makeSync({projects});
+  assert.equal(await sync.pullTrash(), 1);
+  assert.equal(trash.length, 1);
+  assert.equal(await sync.pullTrash(), 0);
+  assert.equal(trash.length, 1);
+});
