@@ -1841,7 +1841,7 @@ body.m-native-open.m-native-fields .canvas-wrap{bottom:30dvh;display:none}
 #mNativeApp .inspector-body input[type="datetime-local"]::-webkit-datetime-edit,#mNativeApp .inspector-body input[type="date"]::-webkit-datetime-edit,#mNativeApp .inspector-body input[type="time"]::-webkit-datetime-edit{text-align:left}
 #mNativeApp .inspector-body select{text-align:left!important}
 #mNativeApp .inspector-body input[type="color"]{-webkit-appearance:none;appearance:none;width:44px;height:30px;padding:0;border:1px solid #e7e7ec;border-radius:7px;overflow:hidden}
-#mNativeApp .inspector-body label:has(textarea){height:auto;max-height:none;flex-wrap:nowrap;padding-top:8px;padding-bottom:8px;flex-direction:column;display:flex;align-items:stretch}
+#mNativeApp .inspector-body label:has(textarea){height:auto;max-height:none;flex-wrap:nowrap;padding:12px 14px;flex-direction:column;display:flex;align-items:stretch}
 #mNativeApp .inspector-body label textarea{grid-column:1/-1;text-align:left;flex:1 1 100%;width:100%;min-height:0;margin:4px 0 0;border:0;background:#fafafa;border-radius:8px;padding:0;font-size:15px;box-sizing:border-box;max-width:100%;display:block;float:none;resize:none;min-block-size:0;height:auto;line-height:1.35;overflow:hidden;field-sizing:content}
 body.m-native-open .canvas-wrap,body.m-native-open.m-native-fields .canvas-wrap{bottom:32dvh;height:auto}
 #mNativeApp.is-fields{height:100vh;height:100dvh;border-radius:0}
@@ -2159,6 +2159,6 @@ body.m-native-open{overflow:hidden!important;overflow-y:hidden!important}
   .stage-top{grid-template-columns:minmax(0,1fr) minmax(0,1.3fr) 28px;gap:7px}
   .stage-top input{height:32px;font-size:12px;border-radius:8px}
 }
-#mNativeApp .inspector-body label textarea{min-height:0!important}
-#mNativeApp .inspector-body>label.oe-inspector-row:has(>textarea){min-height:0!important}
-#mNativeApp .mn-fields>label:has(>textarea){min-height:0!important}
+/* Unified mobile field rows: content height, no fixed 80px filler. */
+#mNativeApp .mn-fields>label:not(.check-row):not(.entry-switch):not(.page-inline-switch),#mNativeApp .inspector-body>label.oe-inspector-row:not(.check-row):not(.entry-switch):not(.page-inline-switch){min-height:0!important}
+#mNativeApp .mn-fields textarea,#mNativeApp .inspector-body textarea{min-height:0!important}
