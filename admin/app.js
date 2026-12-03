@@ -93,6 +93,10 @@ const projectSync=createProjectSync({
   getTrash:()=>trash,
   commitTrash:writeTrash,
   listTrash:listCloudTrash,
+  listProjects:listCloudProjects,
+  getTemplateIds:()=>listTemplates().map(t=>t.id),
+  publishKeyFor:(item,local)=>publishStorageKey(local||{templateId:item.templateId||DEFAULT_TEMPLATE_ID,id:item.id}),
+  getSite:getCloudSite,
   loadConfig:loadCloudConfig,
   saveConfig:saveCloudConfig,
   ensureProject:ensureCloudProjectFor,
@@ -388,44 +392,13 @@ async function runCloudImport(){
  cloudImporting=true;
  const ep=$('#emptyProjects'),eb=ep?.querySelector('b'),epP=ep?.querySelector('p');
  if(!projects.length&&ep){ep.hidden=false;if(eb)eb.textContent='正在同步账号里的活动…';if(epP)epP.textContent='稍等，正在从云端拉取活动。'}
- let remote=[];try{remote=await listCloudProjects()}catch{cloudImporting=false;cloudImportDone=true;return}
- await projectSync.uploadLocalProjects(new Set(remote.map(p=>p.id)));
- try{remote=await listCloudProjects()}catch{}
- const remoteIds=new Set(remote.map(p=>p.id));
- const staleShared=projects.filter(p=>p.shared&&!remoteIds.has(p.cloudProjectId||p.id));
- if(staleShared.length){writeProjects(projects.filter(p=>!staleShared.includes(p)));try{renderProjects($('#projectSearch').value)}catch(e){}}
- const known=new Set([...projects,...trash].map(p=>p.cloudProjectId||getCloudProjectId(p.templateId||DEFAULT_TEMPLATE_ID,p.id)).filter(Boolean));
- const templateIds=new Set(listTemplates().map(t=>t.id));
- const added=[];
- const restorePublication=async item=>{
-  if(!item.visitorSiteUrl)return;
-  const key='onlyevent-studio-publish:'+item.templateId+':'+(projects.find(p=>(p.cloudProjectId||getCloudProjectId(p.templateId||DEFAULT_TEMPLATE_ID,p.id))===item.id)?.id||item.id)+':iframe';
-  try{if(JSON.parse(localStorage.getItem(key)||'{}').siteId)return}catch{}
-  if(item.siteId){try{localStorage.setItem(key,JSON.stringify({siteId:item.siteId,cloudProjectId:item.id,slug:(String(item.visitorSiteUrl||'').replace(/^https?:\/\//,'').split('.onlyevent.cn')[0])||'',url:item.visitorSiteUrl,publishedAt:item.updatedAt}))}catch{};return}
-  try{const site=await getCloudSite(item.id);if(site)localStorage.setItem(key,JSON.stringify({siteId:site.id,cloudProjectId:item.id,slug:site.slug,url:site.url,publishedAt:site.updated_at}))}catch{}
- };
- const localTemplateByCloud=new Map(),localTemplateByLocalId=new Map();
- for(const p of [...projects,...trash]){const cid=p.cloudProjectId||getCloudProjectId(p.templateId||DEFAULT_TEMPLATE_ID,p.id);if(cid)localTemplateByCloud.set(cid,p.templateId||'');if(p.localProjectId)localTemplateByLocalId.set(p.localProjectId,p.templateId||'')}
- const remoteResolved=remote.map(item=>{let tpl=item.templateId;if(!tpl){tpl=localTemplateByCloud.get(item.id)||localTemplateByLocalId.get(item.localProjectId)||''}return {...item,templateId:tpl,_backfill:!!tpl&&!item.templateId}});
- const knownHits=remoteResolved.filter(item=>known.has(item.id)||projects.some(p=>p.id===item.id));
- await Promise.all(knownHits.map(restorePublication));
- const candidates=remoteResolved.filter(item=>!known.has(item.id)&&!projects.some(p=>p.id===item.id));
- await Promise.all(candidates.map(async item=>{
-  try{
-   let config=item.config||await loadCloudConfig(item.id);
-   if(!config||typeof config!=='object')return;
-   const resolvedTemplate=(item.templateId&&templateIds.has(item.templateId))?item.templateId:((config.templateId&&templateIds.has(config.templateId))?config.templateId:DEFAULT_TEMPLATE_ID);
-   if(item._backfill&&!config.templateId){config={...config,templateId:resolvedTemplate};try{await saveCloudConfig({projectId:item.id,config})}catch(e){}}
-   localStorage.setItem('onlyevent-studio-v8:'+resolvedTemplate+':'+item.id+':iframe',JSON.stringify({...config,projectId:item.id,templateId:resolvedTemplate}));
-   setCloudProjectId(resolvedTemplate,item.id,item.id);
-   await restorePublication({...item,templateId:resolvedTemplate});
-   added.push({id:item.id,name:item.name||config.eventName||'未命名活动',templateId:resolvedTemplate,status:item.visitorSiteUrl?'published':'draft',siteUrl:item.visitorSiteUrl||'',updatedAt:item.updatedAt,cloudProjectId:item.id,shared:!!item.shared});
-  }catch(e){}
- }));
- if(added.length){writeProjects([...projects,...added]);renderProjects($('#projectSearch').value);try{const active=document.querySelector('[data-admin-page].active')?.dataset.adminPage;if(active&&active!=='projects')showPage(active)}catch(e){}}
+ try{
+  const {added}=await projectSync.pullProjects();
+  if(added){renderProjects($('#projectSearch').value);try{const active=document.querySelector('[data-admin-page].active')?.dataset.adminPage;if(active&&active!=='projects')showPage(active)}catch(e){}}
+ }catch(err){console.warn('[admin] cloud pull failed',err)}
  cloudImporting=false;cloudImportDone=true;
- renderSyncReport();
  if(eb)eb.textContent='还没有活动项目';if(epP)epP.textContent='还没有活动，先去模板库挑一个模板。';
+ renderSyncReport();
 }
 async function restoreCloudProjects(){
  if(cloudImportPromise)return cloudImportPromise;

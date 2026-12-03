@@ -9,6 +9,10 @@ export function createProjectSync({
   session,
   getProjects,
   commitProjects,
+  listProjects,
+  getTemplateIds,
+  publishKeyFor,
+  getSite,
   getTrash,
   commitTrash,
   listTrash,
@@ -100,8 +104,97 @@ export function createProjectSync({
     return added.length;
   }
 
+  async function pullProjects() {
+    if (!session()) return {added: 0};
+    let remote = await listProjects();
+    await uploadLocalProjects(new Set(remote.map(project => project.id)));
+    try {
+      remote = await listProjects();
+    } catch {}
+    const remoteIds = new Set(remote.map(project => project.id));
+    const projects = getProjects();
+    const staleShared = projects.filter(project => project.shared && !remoteIds.has(project.cloudProjectId || project.id));
+    if (staleShared.length) commitProjects(projects.filter(project => !staleShared.includes(project)));
+
+    const known = new Set(
+      [...getProjects(), ...getTrash()]
+        .map(project => project.cloudProjectId || getCloudId(project.templateId || defaultTemplateId, project.id))
+        .filter(Boolean)
+    );
+    const templateIds = new Set(getTemplateIds());
+    const added = [];
+
+    const restorePublication = async item => {
+      if (!item.visitorSiteUrl) return;
+      const local = getProjects().find(project => (project.cloudProjectId || getCloudId(project.templateId || defaultTemplateId, project.id)) === item.id);
+      const key = publishKeyFor(item, local);
+      try {
+        if (JSON.parse(localStorage.getItem(key) || '{}').siteId) return;
+      } catch {}
+      if (item.siteId) {
+        try {
+          localStorage.setItem(key, JSON.stringify({
+            siteId: item.siteId,
+            cloudProjectId: item.id,
+            slug: (String(item.visitorSiteUrl || '').replace(/^https?:\/\//, '').split('.onlyevent.cn')[0]) || '',
+            url: item.visitorSiteUrl,
+            publishedAt: item.updatedAt
+          }));
+        } catch {}
+        return;
+      }
+      try {
+        const site = await getSite(item.id);
+        if (site) localStorage.setItem(key, JSON.stringify({siteId: site.id, cloudProjectId: item.id, slug: site.slug, url: site.url, publishedAt: site.updated_at}));
+      } catch {}
+    };
+
+    const localTemplateByCloud = new Map();
+    const localTemplateByLocalId = new Map();
+    for (const project of [...getProjects(), ...getTrash()]) {
+      const cloudId = project.cloudProjectId || getCloudId(project.templateId || defaultTemplateId, project.id);
+      if (cloudId) localTemplateByCloud.set(cloudId, project.templateId || '');
+      if (project.localProjectId) localTemplateByLocalId.set(project.localProjectId, project.templateId || '');
+    }
+    const remoteResolved = remote.map(item => {
+      let templateId = item.templateId;
+      if (!templateId) templateId = localTemplateByCloud.get(item.id) || localTemplateByLocalId.get(item.localProjectId) || '';
+      return {...item, templateId, _backfill: !!templateId && !item.templateId};
+    });
+    const knownHits = remoteResolved.filter(item => known.has(item.id) || getProjects().some(project => project.id === item.id));
+    await Promise.all(knownHits.map(restorePublication));
+    const candidates = remoteResolved.filter(item => !known.has(item.id) && !getProjects().some(project => project.id === item.id));
+    await Promise.all(candidates.map(async item => {
+      try {
+        let config = item.config || await loadConfig(item.id);
+        if (!config || typeof config !== 'object') return;
+        const resolvedTemplate = (item.templateId && templateIds.has(item.templateId)) ? item.templateId : ((config.templateId && templateIds.has(config.templateId)) ? config.templateId : defaultTemplateId);
+        if (item._backfill && !config.templateId) {
+          config = {...config, templateId: resolvedTemplate};
+          try { await saveConfig({projectId: item.id, config}); } catch {}
+        }
+        localStorage.setItem('onlyevent-studio-v8:' + resolvedTemplate + ':' + item.id + ':iframe', JSON.stringify({...config, projectId: item.id, templateId: resolvedTemplate}));
+        setCloudId(resolvedTemplate, item.id, item.id);
+        await restorePublication({...item, templateId: resolvedTemplate});
+        added.push({
+          id: item.id,
+          name: item.name || config.eventName || '未命名活动',
+          templateId: resolvedTemplate,
+          status: item.visitorSiteUrl ? 'published' : 'draft',
+          siteUrl: item.visitorSiteUrl || '',
+          updatedAt: item.updatedAt,
+          cloudProjectId: item.id,
+          shared: !!item.shared
+        });
+      } catch {}
+    }));
+    if (added.length) commitProjects([...getProjects(), ...added]);
+    return {added: added.length};
+  }
+
   return {
     uploadLocalProjects,
+    pullProjects,
     pullTrash,
     report: () => ({ ...report })
   };

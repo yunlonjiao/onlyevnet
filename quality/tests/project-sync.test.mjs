@@ -59,3 +59,35 @@ test('pulls trash records and removes duplicates', async () => {
   assert.equal(await sync.pullTrash(), 0);
   assert.equal(trash.length, 1);
 });
+
+test('pullProjects merges a cloud project into the local list', async () => {
+  const previous = globalThis.localStorage;
+  globalThis.localStorage = {_d: {}, getItem(k) { return this._d[k] ?? null; }, setItem(k, v) { this._d[k] = String(v); }};
+  const projects = [];
+  try {
+    const sync = createProjectSync({
+      session: () => true,
+      getProjects: () => projects,
+      commitProjects: next => { projects.splice(0, projects.length, ...next); },
+      getTrash: () => [],
+      commitTrash: () => {},
+      listTrash: async () => [],
+      listProjects: async () => [{id: 'prj_cloud', name: 'Cloud', templateId: '01-ip-only'}],
+      getTemplateIds: () => ['01-ip-only'],
+      publishKeyFor: item => 'publish:' + item.id,
+      getSite: async () => null,
+      loadConfig: async () => ({version: 'v1', config: {eventName: 'Cloud', templateId: '01-ip-only'}}),
+      saveConfig: async () => ({version: 'v2'}),
+      ensureProject: async () => 'prj_new',
+      getCloudId: () => '',
+      setCloudId: () => {},
+      readLocalState: () => null,
+      defaultTemplateId: '01-ip-only'
+    });
+    assert.deepEqual(await sync.pullProjects(), {added: 1});
+    assert.equal(projects.length, 1);
+    assert.equal(projects[0].cloudProjectId, 'prj_cloud');
+  } finally {
+    globalThis.localStorage = previous;
+  }
+});
