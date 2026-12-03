@@ -641,9 +641,10 @@ function liveImageFrameRatio(path){
   return ratio;
  }catch{return 0}
 }
-function imageSlotConfigBase(path){return imageSlotConfigBaseFor(path,{templateId:state.templateId,template:activeTemplate,state,viewportWidth:window.innerWidth,presets:CUSTOM_PAGE_PRESETS})}
+function imageSlotConfigBase(path,viewportWidth=window.innerWidth){return imageSlotConfigBaseFor(path,{templateId:state.templateId,template:activeTemplate,state,viewportWidth,presets:CUSTOM_PAGE_PRESETS})}
 // Extra venue maps: with more than one map, visitors swipe between them on every template.
-function imageSlotConfig(path){return resolveImageSlotConfig(imageSlotConfigBase(path),liveImageFrameRatio(path))}
+function imageSlotConfig(path,viewportWidth=window.innerWidth){return resolveImageSlotConfig(imageSlotConfigBase(path,viewportWidth),liveImageFrameRatio(path))}
+function imageSlotConfigForTwin(path,viewportWidth=window.innerWidth){return imageSlotConfigBase(path,viewportWidth)}
 
 function moreMapsMarkup(){
  const more=state.venueMap?.more||[];
@@ -670,7 +671,7 @@ function openImageInspector(path){
 function openImageCropper(src,path,returnCollection,returnIndex,ownedUrl){cropperUi.open(src,path,returnCollection,returnIndex,ownedUrl)}
 function closeImageCropper(){cropperUi.close()}
 
-const cropperUi=createImageCropper({$,getState:()=>state,send,setDeep,checkpoint,toast,storeCroppedImage,imageSlotConfig,createStudioCropper,loadStudioCropper,openImageInspector,refreshHero:openHeroTitleInspector,renderRecapDialog,openEntryAnimationInspector,openCustomPageItemInspector,openProductInspector,openItemInspector});
+const cropperUi=createImageCropper({$,getState:()=>state,send,setDeep,checkpoint,toast,storeCroppedImage,imageSlotConfig,imageSlotConfigForTwin,createStudioCropper,loadStudioCropper,openImageInspector,refreshHero:openHeroTitleInspector,renderRecapDialog,openEntryAnimationInspector,openCustomPageItemInspector,openProductInspector,openItemInspector});
 cropperUi.bind();
 initDeviceControls({$,canvas,setStudioDevice});
 function __openPreviewTab(){

@@ -1,8 +1,8 @@
-import {mirrorImageIfEmpty,imageTwinPath} from './studio-image-variants.js';
+import {readStatePath,imageTwinPath} from './studio-image-variants.js';
 import {editorContractFor} from './studio-template-editor.js';
 import {canvasToBlob} from './studio-canvas-download.js';
 
-export function createImageCropper({ $, getState, send, setDeep, checkpoint, toast, storeCroppedImage, imageSlotConfig, createStudioCropper, loadStudioCropper, openImageInspector, refreshHero, renderRecapDialog, openEntryAnimationInspector, openCustomPageItemInspector, openProductInspector, openItemInspector }){
+export function createImageCropper({ $, getState, send, setDeep, checkpoint, toast, storeCroppedImage, imageSlotConfig, imageSlotConfigForTwin, createStudioCropper, loadStudioCropper, openImageInspector, refreshHero, renderRecapDialog, openEntryAnimationInspector, openCustomPageItemInspector, openProductInspector, openItemInspector }){
 let activeCropper=null,cropContext=null;
 const getCropperModule=loadStudioCropper;
 async function prepareCropFile(file,cfg){
@@ -75,6 +75,17 @@ async function renderCropPreview(){
  }catch(err){console.warn('[OnlyEvent crop preview]',err)}
 }
 
+async function centerCropFromSource(src,cfg){
+ const img=await new Promise((resolve,reject)=>{const im=new Image();im.onload=()=>resolve(im);im.onerror=reject;im.src=src});
+ const iw=img.naturalWidth||img.width,ih=img.naturalHeight||img.height;
+ const ratio=cfg.width&&cfg.height?cfg.width/cfg.height:(Number(cfg.ratio)||1);
+ let sw=iw,sh=iw/ratio;if(sh>ih){sh=ih;sw=ih*ratio}
+ const outW=Math.max(1,Math.min(2000,Math.round(cfg.width||1600))),outH=Math.max(1,Math.round(outW/ratio));
+ const canvas=document.createElement('canvas');canvas.width=outW;canvas.height=outH;
+ const ctx=canvas.getContext('2d',{alpha:false});ctx.fillStyle='#fff';ctx.fillRect(0,0,outW,outH);
+ ctx.drawImage(img,(iw-sw)/2,(ih-sh)/2,sw,sh,0,0,outW,outH);
+ return canvasToBlob(canvas,'image/webp',.9);
+}
 async function open(src,path,returnCollection='',returnIndex='',ownedUrl=''){
  const dlg=$('#imageCropDialog'),stage=$('#cropStage'),img=$('#cropImage'),cfg=imageSlotConfig(path);
  cropContext={path,returnCollection,returnIndex,cfg,src,ownedUrl};
@@ -124,7 +135,14 @@ async function apply(){
    const blob=await canvasToBlob(canvas,'image/webp',.9);
    const data=await storeCroppedImage(blob);
    checkpoint();setDeep(cropContext.path,data);
-   if(mirrorImageIfEmpty(getState(),cropContext.path,data))setDeep(imageTwinPath(cropContext.path),data);
+   const twinPath=imageTwinPath(cropContext.path);
+   if(twinPath&&!readStatePath(getState(),twinPath)){
+     try{
+       const twinCfg=imageSlotConfigForTwin(twinPath,/Desktop$/.test(twinPath)||twinPath==='heroImage'?1440:390);
+       const twinBlob=await centerCropFromSource(cropContext.src,twinCfg);
+       setDeep(twinPath,await storeCroppedImage(twinBlob));
+     }catch(err){console.warn('[OnlyEvent twin crop]',err);setDeep(twinPath,data)}
+   }
    if(!/^(?:heroImage|mobileHeroImage)$/.test(cropContext.path)&&!/^tickets\.\d+\.image$/.test(cropContext.path))send({type:'OE_REPLACE_STATE',state:getState()});
    toast('图片已应用');
    const c=cropContext.returnCollection,i=Number(cropContext.returnIndex),croppedPath=cropContext.path;close();
