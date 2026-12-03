@@ -6,6 +6,7 @@ import {renderRecycleBin,updateRecycleBar} from '/admin/recycle-bin.js';
 import {createStats} from '/admin/stats.js';
 import {createFeedback} from '/admin/feedback.js';
 import {createCollection} from '/admin/collection.js';
+import {createTemplateGallery} from '/admin/templates.js';
 import {listTemplates,TEMPLATE_GROUPS,DEFAULT_TEMPLATE_ID,getTemplate} from '/v8/templates/registry.js';
 import {mountCost,copyCost,removeCost} from '/admin/cost.js';
 import {mountDeadlines} from '/admin/deadlines.js';
@@ -154,7 +155,8 @@ const collection=createCollection({
  networkMessage:authNetworkMessage,
  setMessage:(text,kind)=>authSetMessage('collectMessage',text,kind||''),
  defaultTemplateId:DEFAULT_TEMPLATE_ID
-});;
+})
+const gallery=createTemplateGallery({listTemplates,groups:TEMPLATE_GROUPS,getTemplate,templateTag});;;
 function daysLeft(project){return Math.max(0,TRASH_DAYS-Math.floor((Date.now()-(Date.parse(project.deletedAt)||Date.now()))/DAY_MS))}
 function renderBinBadge(){const badge=$('#binCount');if(!badge)return;badge.hidden=!trash.length;badge.textContent=String(trash.length)}
 let selectMode=false,visibleIds=[];
@@ -288,43 +290,9 @@ function migrateLegacyProject(){
 }
 migrateLegacyProject();projects=readProjects();
 
-let templateFilter='all';
-function renderTemplateFilters(){
-  const all=listTemplates(),row=$('#templateFilters');row.innerHTML='';
-  const options=[{id:'all',label:'全部',count:all.length},...TEMPLATE_GROUPS.map(g=>({id:g.id,label:g.label,count:all.filter(t=>t.group===g.id).length})).filter(g=>g.count)];
-  options.forEach(o=>{
-    const b=document.createElement('button');b.type='button';b.setAttribute('role','tab');b.dataset.filter=o.id;
-    b.className=o.id===templateFilter?'active':'';b.setAttribute('aria-selected',String(o.id===templateFilter));
-    b.innerHTML='<span></span><i></i>';b.firstChild.textContent=o.label;b.lastChild.textContent=String(o.count);
-    row.appendChild(b);
-  });
-}
-function renderTemplates(){
-  renderTemplateFilters();
-  const templates=listTemplates().filter(t=>templateFilter==='all'||t.group===templateFilter),grid=$('#templateGrid');grid.innerHTML='';
-  templates.forEach(template=>{
-    const card=document.createElement('article');
-    card.className='template-card template-art-'+String(template.artDirection||'default').replace(/[^a-z0-9-]/gi,'');
-    card.dataset.templateId=template.id;card.dataset.group=template.group||'';
-    const label=template.label.replace(/[<>&"]/g,'');
-    card.innerHTML='<button class="template-cover" type="button" data-preview="'+template.id+'" aria-label="预览 '+label+'"><img src="/admin/covers/template-'+template.id.slice(0,2)+'.png" alt="'+label+' 的首页" loading="lazy"><span class="template-cover-hint">点击预览</span></button>'+
-      '<div class="template-card-body"><span>模板 '+template.id.slice(0,2)+'</span><h2>'+label+'</h2><p></p><div class="template-card-footer"><span class="template-tag"></span><div class="template-card-actions"><button class="preview-template" data-preview="'+template.id+'" type="button">预览</button><button class="use-template" data-template="'+template.id+'" type="button">使用此模板</button></div></div></div>';
-    card.querySelector('p').textContent=template.description;
-    card.querySelector('.template-tag').textContent=templateTag(template);
-    grid.appendChild(card);
-  });
-}
-// Preview: the real template with its sample content, on a desktop or a phone width, without creating a project.
-function openPreview(templateId){
-  const t=getTemplate(templateId);previewTemplateId=t.id;
-  $('#previewTitle').textContent=t.label;$('#previewText').textContent=templateTag(t);
-  qa('[data-preview-device]').forEach(b=>b.classList.toggle('active',b.dataset.previewDevice==='desktop'));
-  $('#previewStage').classList.remove('mobile');
-  $('#previewFrame').src='/v8/preview.html?template='+encodeURIComponent(t.id)+'&project=default&embed=1';
-  $('#previewDialog').showModal();
-}
-function closePreview(){$('#previewDialog').close();$('#previewFrame').src='about:blank'}
-let previewTemplateId='';
+function renderTemplates(){gallery.render()}
+function openPreview(templateId){gallery.openPreview(templateId)}
+function closePreview(){gallery.closePreview()}
 // Start-page numbers: the local ones are always known, the cloud ones arrive after sign-in.
 let overviewCloud=null;
 const hasUnpublishedChanges=project=>{
@@ -501,14 +469,14 @@ $('#templateGrid').addEventListener('click',e=>{
   const p=e.target.closest('[data-preview]');if(p){openPreview(p.dataset.preview);return}
   const b=e.target.closest('[data-template]');if(b)openCreate(b.dataset.template);
 });
-$('#templateFilters').addEventListener('click',e=>{const b=e.target.closest('[data-filter]');if(!b)return;templateFilter=b.dataset.filter;renderTemplates()});
+$('#templateFilters').addEventListener('click',e=>{const b=e.target.closest('[data-filter]');if(!b)return;gallery.setFilter(b.dataset.filter);gallery.render()});
 qa('[data-preview-device]').forEach(b=>b.onclick=()=>{
   qa('[data-preview-device]').forEach(x=>x.classList.toggle('active',x===b));
   $('#previewStage').classList.toggle('mobile',b.dataset.previewDevice==='mobile');
 });
 $('#previewClose').onclick=closePreview;
 $('#previewDialog').addEventListener('cancel',()=>{$('#previewFrame').src='about:blank'});
-$('#previewUse').onclick=()=>{const id=previewTemplateId;closePreview();openCreate(id)};
+$('#previewUse').onclick=()=>{const id=gallery.previewId();closePreview();openCreate(id)};
 $('#createCancel').onclick=()=>$('#createDialog').close();
 $('#createForm').addEventListener('submit',e=>{e.preventDefault();createProject($('#createProjectName').value)});
 let projectSearchTimer=0;
