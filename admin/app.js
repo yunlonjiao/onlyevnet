@@ -171,7 +171,7 @@ const actions=createProjectActions({
  selected,binSelected,renderProjects,renderBin,currentSearch,
  daysLeft,cloudIdOf,getPublishRecord,publishStorageKey,deleteSite,
  deleteCloudProject,restoreCloudProject,purgeCloudProject,
- purgeLocalData,projectStorageKey,copyCost,ensureProject:ensureCloudProjectFor,
+ purgeLocalData,projectStorageKey,copyCost,ensureProject:ensureCloudProjectFor,uploadImage:uploadCloudImage,
  saveConfig:saveCloudConfig,hasSession:()=>!!readCloudSession(),
  uid,defaultTemplateId:DEFAULT_TEMPLATE_ID
 })

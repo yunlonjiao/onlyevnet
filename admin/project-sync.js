@@ -19,15 +19,53 @@ export function createProjectSync({
   loadConfig,
   saveConfig,
   ensureProject,
+  uploadImage,
   getCloudId,
   setCloudId,
   readLocalState,
   defaultTemplateId
 }) {
-  let report = { uploaded: 0, noState: 0, failed: 0, already: 0 };
+  let report = { uploaded: 0, noState: 0, failed: 0, already: 0, lastError: '' };
 
   function resetReport() {
-    report = { uploaded: 0, noState: 0, failed: 0, already: 0 };
+    report = { uploaded: 0, noState: 0, failed: 0, already: 0, lastError: '' };
+  }
+
+  async function replaceInlineImages(value, projectId) {
+    if (!uploadImage) return value;
+    if (typeof value === 'string' && value.startsWith('data:image/')) {
+      const blob = await (await fetch(value)).blob();
+      return await uploadImage({blob, projectId, filename: 'migrated.webp'});
+    }
+    if (Array.isArray(value)) {
+      return await Promise.all(value.map(item => replaceInlineImages(item, projectId)));
+    }
+    if (value && typeof value === 'object') {
+      const out = {};
+      for (const [key, item] of Object.entries(value)) out[key] = await replaceInlineImages(item, projectId);
+      return out;
+    }
+    return value;
+  }
+
+  async function saveWithRetry(projectId, config) {
+    let lastError;
+    for (let attempt = 0; attempt < 3; attempt++) {
+      try {
+        let baseVersion = '';
+        try {
+          const current = await loadConfig(projectId);
+          baseVersion = current?.version || current?.project?.version || current?.project?.updatedAt || '';
+        } catch {}
+        await saveConfig({projectId, config, baseVersion});
+        return;
+      } catch (err) {
+        lastError = err;
+        if (err?.status === 413) throw err;
+        if (attempt < 2) await new Promise(resolve => setTimeout(resolve, 400 * (attempt + 1)));
+      }
+    }
+    throw lastError;
   }
 
   async function uploadLocalProjects(remoteIds = new Set()) {
@@ -52,16 +90,8 @@ export function createProjectSync({
           projectId: project.id,
           name: project.name || state.eventName || '未命名活动'
         });
-        let baseVersion = '';
-        try {
-          const current = await loadConfig(cloudProjectId);
-          baseVersion = current?.version || current?.project?.version || current?.project?.updatedAt || '';
-        } catch {}
-        await saveConfig({
-          projectId: cloudProjectId,
-          config: { ...state, templateId },
-          baseVersion
-        });
+        const config = await replaceInlineImages({...state, templateId}, cloudProjectId);
+        await saveWithRetry(cloudProjectId, config);
         project.cloudProjectId = cloudProjectId;
         project.localProjectId = project.id;
         project.updatedAt = new Date().toISOString();
@@ -70,6 +100,7 @@ export function createProjectSync({
         changed = true;
       } catch (err) {
         report.failed++;
+        report.lastError = (project.name || project.id) + '：' + (err?.message || '上传失败');
         console.warn('[project-sync] upload failed', project.id, err);
       }
     }

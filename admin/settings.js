@@ -17,7 +17,7 @@ export function createSettings({
   function renderReport() {
     const report = projectSync.report();
     const el = $('#diagSyncReport');
-    if (el) el.textContent = `本次本地补传：新上传 ${report.uploaded}，无本地数据 ${report.noState}，失败 ${report.failed}，已在云端 ${report.already}。`;
+    if (el) el.textContent = `本次本地补传：新上传 ${report.uploaded}，无本地数据 ${report.noState}，失败 ${report.failed}，已在云端 ${report.already}。` + (report.lastError ? ' 最后错误：' + report.lastError : '');
   }
 
   function renderLocal() {
