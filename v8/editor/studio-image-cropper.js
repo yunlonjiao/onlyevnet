@@ -1,3 +1,4 @@
+import {mirrorImageIfEmpty,imageTwinPath} from './studio-image-variants.js';
 import {editorContractFor} from './studio-template-editor.js';
 import {canvasToBlob} from './studio-canvas-download.js';
 
@@ -123,6 +124,7 @@ async function apply(){
    const blob=await canvasToBlob(canvas,'image/webp',.9);
    const data=await storeCroppedImage(blob);
    checkpoint();setDeep(cropContext.path,data);
+   if(mirrorImageIfEmpty(getState(),cropContext.path,data))setDeep(imageTwinPath(cropContext.path),data);
    if(!/^(?:heroImage|mobileHeroImage)$/.test(cropContext.path)&&!/^tickets\.\d+\.image$/.test(cropContext.path))send({type:'OE_REPLACE_STATE',state:getState()});
    toast('图片已应用');
    const c=cropContext.returnCollection,i=Number(cropContext.returnIndex),croppedPath=cropContext.path;close();

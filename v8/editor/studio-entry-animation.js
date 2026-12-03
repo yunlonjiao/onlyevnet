@@ -1,3 +1,4 @@
+import {clearImageTwin} from './studio-image-variants.js';
 import {entryAnimationHtml, coverKvHtml} from './studio-entry-animation-html.js';
 import {editorContractFor} from './studio-template-editor.js';
 
@@ -25,9 +26,12 @@ export function createEntryAnimationInspector({$, getState, setInspector, inspec
     }));
     inspector.querySelectorAll('[data-kv-image-remove]').forEach((btn) => btn.addEventListener('click', () => {
       checkpoint();
-      state.entryAnimation[btn.dataset.kvImageRemove] = '';
+      const key = btn.dataset.kvImageRemove;
+      const old = state.entryAnimation[key];
+      state.entryAnimation[key] = '';
+      clearImageTwin(state, 'entryAnimation.' + key, old);
       save();
-      send({type: 'OE_PATCH_FIELD', path: 'entryAnimation.' + btn.dataset.kvImageRemove, value: ''});
+      send({type: 'OE_REPLACE_STATE', state});
       open();
     }));
     inspector.querySelector('[data-entry-enabled]')?.addEventListener('change', (e) => {

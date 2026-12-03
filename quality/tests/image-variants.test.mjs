@@ -1,0 +1,31 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {imageTwinPath,mirrorImageIfEmpty,clearImageTwin} from '../../v8/editor/studio-image-variants.js';
+
+test('device-specific image paths have a twin', () => {
+  assert.equal(imageTwinPath('heroImage'),'mobileHeroImage');
+  assert.equal(imageTwinPath('mobileHeroImage'),'heroImage');
+  assert.equal(imageTwinPath('entryAnimation.kvDesktop'),'entryAnimation.kvMobile');
+  assert.equal(imageTwinPath('entryAnimation.kvMobile'),'entryAnimation.kvDesktop');
+  assert.equal(imageTwinPath('tickets.0.image'),'');
+});
+
+test('mirror fills only an empty twin', () => {
+  const state={heroImage:'',mobileHeroImage:'',entryAnimation:{kvDesktop:'',kvMobile:''}};
+  state.heroImage='photo';
+  assert.equal(mirrorImageIfEmpty(state,'heroImage','photo'),'mobileHeroImage');
+  assert.equal(state.mobileHeroImage,'photo');
+  assert.equal(mirrorImageIfEmpty(state,'mobileHeroImage','other'),'');
+  assert.equal(state.heroImage,'photo');
+  assert.equal(mirrorImageIfEmpty(state,'entryAnimation.kvMobile','portrait'),'entryAnimation.kvDesktop');
+  assert.equal(state.entryAnimation.kvDesktop,'portrait');
+});
+
+test('clear removes the twin only when it still matches', () => {
+  const state={heroImage:'same',mobileHeroImage:'same'};
+  assert.equal(clearImageTwin(state,'heroImage','same'),'mobileHeroImage');
+  assert.equal(state.mobileHeroImage,'');
+  const separate={heroImage:'desktop',mobileHeroImage:'mobile'};
+  assert.equal(clearImageTwin(separate,'heroImage','desktop'),'');
+  assert.equal(separate.mobileHeroImage,'mobile');
+});
