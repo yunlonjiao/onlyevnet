@@ -55,4 +55,18 @@ body[data-oe-template="02-scrapbook"] .trip-logo small{
  background:transparent!important;color:#fff!important;border:0!important;outline:0!important;
  box-shadow:none!important;text-shadow:none!important;text-decoration:none!important;
 }
+
+/* One responsive type scale for all editorial section headings. */
+body[data-oe-template="02-scrapbook"] .trip-site .trip-intro-copy h2,
+body[data-oe-template="02-scrapbook"] .trip-site .trip-feature>header>h2,
+body[data-oe-template="02-scrapbook"] .trip-site .trip-map-copy h2,
+body[data-oe-template="02-scrapbook"] .trip-site #home-guests>.oe-editorial-rail h2{
+ font-size:clamp(37px,3.3vw,58px)!important;line-height:1.13!important;letter-spacing:-.03em!important
+}
+body[data-oe-template="02-scrapbook"] .trip-site .trip-intro-copy h2 small,
+body[data-oe-template="02-scrapbook"] .trip-site .trip-feature>header>h2 small,
+body[data-oe-template="02-scrapbook"] .trip-site .trip-map-copy h2 small,
+body[data-oe-template="02-scrapbook"] .trip-site #home-guests>.oe-editorial-rail h2 small{
+ display:block!important;font-size:clamp(14px,1.2vw,20px)!important;line-height:1.35!important;letter-spacing:.12em!important;margin-top:10px!important
+}
 `;

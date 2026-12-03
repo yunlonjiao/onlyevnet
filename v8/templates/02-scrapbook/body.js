@@ -51,10 +51,6 @@ export const previewBody = `
         <div class="kv"></div>
         
       </div>
-      <div class="trip-hero-copy hero-copy">
-        <div class="trip-route">EVENT DIARY · <span data-oe-field="date">2030.01.01</span></div>
-        <p data-oe-field="tagline">一次相遇，一段值得珍藏的旅程。</p>
-      </div>
     </section>
 
     <div class="trip-route-ticker ribbon oe-home-only"><div class="trip-route-ticker-track ribbon-track"></div></div>
