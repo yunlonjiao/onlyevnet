@@ -87,7 +87,7 @@
       });
     }
     function decorateContentGrid() {
-      const icons = {basic:'✎',lifecycle:'◷',hero:'▣',cover:'▣',banner:'▤',memo:'✎',intro:'¶',seo:'⌕',recap:'◉',entryAnimation:'▶',updates:'✉',tickets:'◫',map:'⌖',streets:'⌁',traffic:'➜',guide:'ℹ',booths:'☷',socialLinks:'◎',sponsors:'◆',community:'◎'};
+      const icons = {basic:'✎',lifecycle:'◷',hero:'▣',cover:'▣',banner:'▤',memo:'✎',intro:'¶',seo:'⌕',recap:'◉',entryAnimation:'▶',updates:'✉',tickets:'◫',map:'⌖',streets:'⌁',traffic:'➜',guide:'ⓘ',booths:'☷',socialLinks:'◎',sponsors:'◆',community:'◎'};
       screens.contents.querySelectorAll('#pageContentNav button').forEach((btn) => {
         const key = btn.dataset.pageTool || btn.dataset.pageContentManager || '';
         let icon = icons[key];
