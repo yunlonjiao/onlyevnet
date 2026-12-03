@@ -1,6 +1,5 @@
 /* 02 motion styles. Keep source order when editing. */
-export const motionStyle = `/* Low-cost homepage motion: compositor-only transforms/opacity; no libraries,
-   media requests, looping hero animations or loading gates. */
+export const motionStyle = `/* Low-cost homepage motion: compositor-only transforms/opacity; no libraries,media requests,looping hero animations or loading gates. */
 @media (hover:hover) and (prefers-reduced-motion:no-preference){
 .trip-site .trip-feature .featured-activity-card,
 .trip-site .trip-feature .scrap-activity{
@@ -34,54 +33,29 @@ export const motionStyle = `/* Low-cost homepage motion: compositor-only transfo
   transform:translateX(4px)!important;
 }
 }
-@media(prefers-reduced-motion:reduce){
-.trip-site .trip-feature .featured-activity-card,
-.trip-site .trip-feature .scrap-activity,
-.trip-site .trip-feature img,
-.trip-site .trip-ticket-section .scrap-pass,
-.trip-site .trip-map-copy .map-link-list a,
-.trip-site .trip-news .scrap-update{
+@media(prefers-reduced-motion:reduce){.trip-site .trip-feature .featured-activity-card,.trip-site .trip-feature .scrap-activity,.trip-site .trip-feature img,.trip-site .trip-ticket-section .scrap-pass,.trip-site .trip-map-copy .map-link-list a,.trip-site .trip-news .scrap-update{
   transition:none!important;
 }
-}
-
-/* Seamless typography: lower half of COMMUNITY at top, upper half at bottom.
-   Matching font, size, letterspacing, and x coordinate forms one cyclic word. */
-.trip-site .trip-social-wallpaper .trip-wallpaper-top,
-.trip-site .trip-social-wallpaper .trip-wallpaper-bottom{
+}/* Seamless typography: lower half of COMMUNITY at top,upper half at bottom.
+   Matching font,size,letterspacing,and x coordinate forms one cyclic word. */
+.trip-site .trip-social-wallpaper .trip-wallpaper-top,.trip-site .trip-social-wallpaper .trip-wallpaper-bottom{
   left:0!important;width:max-content!important;
   font:900 clamp(160px,24vw,385px)/1 Arial,Helvetica,sans-serif!important;
   letter-spacing:-.075em!important;white-space:nowrap!important;
+}.trip-site .trip-social-wallpaper .trip-wallpaper-top{top:-.50em!important}.trip-site .trip-social-wallpaper .trip-wallpaper-bottom{bottom:-.50em!important}
+@media(max-width:760px){.trip-site .trip-social-wallpaper .trip-wallpaper-top,.trip-site .trip-social-wallpaper .trip-wallpaper-bottom{font-size:clamp(110px,33vw,195px)!important}
 }
-.trip-site .trip-social-wallpaper .trip-wallpaper-top{top:-.50em!important}
-.trip-site .trip-social-wallpaper .trip-wallpaper-bottom{bottom:-.50em!important}
-@media(max-width:760px){
-.trip-site .trip-social-wallpaper .trip-wallpaper-top,
-.trip-site .trip-social-wallpaper .trip-wallpaper-bottom{font-size:clamp(110px,33vw,195px)!important}
+@media(hover:hover) and (prefers-reduced-motion:no-preference){.trip-site .trip-index .quick-grid>*{transition:translate .26s ease,filter .26s ease!important}.trip-site .trip-index .quick-grid>*:hover{translate:0 -5px;filter:brightness(1.04)}.trip-site .trip-ticket-section .scrap-pass:hover{filter:brightness(1.035)}.trip-site .trip-map .map-static img{transition:scale .45s ease!important}.trip-site .trip-map .map-static:hover img{scale:1.012}
 }
-@media(hover:hover) and (prefers-reduced-motion:no-preference){
-.trip-site .trip-index .quick-grid>*{transition:translate .26s ease,filter .26s ease!important}
-.trip-site .trip-index .quick-grid>*:hover{translate:0 -5px;filter:brightness(1.04)}
-.trip-site .trip-ticket-section .scrap-pass:hover{filter:brightness(1.035)}
-.trip-site .trip-map .map-static img{transition:scale .45s ease!important}
-.trip-site .trip-map .map-static:hover img{scale:1.012}
-}
-@media(prefers-reduced-motion:reduce){
-.trip-site .trip-index .quick-grid>*,.trip-site .trip-map .map-static img{transition:none!important}
-}
-
-
-/* Single deterministic entry motion; renderer marks elements when visible.
-   Unlike CSS view-timelines, works in the editable iframe and preview mode. */
+@media(prefers-reduced-motion:reduce){.trip-site .trip-index .quick-grid>*,.trip-site .trip-map .map-static img{transition:none!important}
+}/* Single deterministic entry motion; renderer marks elements when visible.
+   Unlike CSS view-timelines,works in the editable iframe and preview mode. */
 @media(prefers-reduced-motion:no-preference){
 .trip-site .oe-motion-target{animation:none!important;transition:opacity .72s cubic-bezier(.2,.7,.2,1),translate .72s cubic-bezier(.2,.7,.2,1)!important;opacity:0!important;translate:0 48px!important}
 .trip-site .oe-motion-target.oe-motion-visible{opacity:1!important;translate:0 0!important}
 }
-@media(prefers-reduced-motion:reduce){
-.trip-site .oe-motion-target{animation:none!important;transition:none!important;opacity:1!important;translate:none!important}
-}
-
-/* Complete the original no-extra-assets animation plan. All use GPU-friendly
+@media(prefers-reduced-motion:reduce){.trip-site .oe-motion-target{animation:none!important;transition:none!important;opacity:1!important;translate:none!important}
+}/* Complete the original no-extra-assets animation plan. All use GPU-friendly
    transform/opacity; editing / reduced-motion remain unaffected. */
 @media(prefers-reduced-motion:no-preference){
 /* Hero: once-only gentle settle, no loading gate or hidden content. */
@@ -110,15 +84,8 @@ body:not([data-oe-current-page]) .trip-site .trip-hero-visual .kv{
 .trip-site .trip-news .scrap-update{transition:translate .2s ease!important}
 .trip-site .trip-news .scrap-update:hover{translate:4px 0}
 }
-@media(prefers-reduced-motion:reduce){
-.trip-site .trip-hero-visual .kv,.trip-site .trip-event-fact{animation:none!important}
-.trip-site .trip-feature .featured-activity-media img,
-.trip-site .trip-ticket-list .scrap-pass-watermark,
-.trip-site .trip-map .map-link-list a,.trip-site .trip-news .scrap-update{transition:none!important}
-}
-
-/* Two identically phased seamless marquees; top shows glyph lower half,
-   bottom glyph upper half. No JS, media requests, or extra libraries. */
+@media(prefers-reduced-motion:reduce){.trip-site .trip-hero-visual .kv,.trip-site .trip-event-fact{animation:none!important}.trip-site .trip-feature .featured-activity-media img,.trip-site .trip-ticket-list .scrap-pass-watermark,.trip-site .trip-map .map-link-list a,.trip-site .trip-news .scrap-update{transition:none!important}
+}/* Two identically phased seamless marquees; top shows glyph lower half,bottom glyph upper half. No JS,media requests,or extra libraries. */
 .trip-site .trip-social-wallpaper .trip-wallpaper-marquee{
  position:absolute!important;left:0!important;right:auto!important;
  display:flex!important;width:max-content!important;max-width:none!important;
@@ -127,22 +94,15 @@ body:not([data-oe-current-page]) .trip-site .trip-hero-visual .kv{
  letter-spacing:-.075em!important;color:#c8ff5a!important;
  animation:oe-community-marquee 36s linear infinite!important;
  will-change:transform;
-}
-.trip-site .trip-social-wallpaper .trip-wallpaper-marquee b{
+}.trip-site .trip-social-wallpaper .trip-wallpaper-marquee b{
  display:block!important;flex:0 0 auto!important;font:inherit!important;
  letter-spacing:inherit!important;white-space:nowrap!important;
-}
-.trip-site .trip-social-wallpaper .trip-wallpaper-top{top:-.50em!important;bottom:auto!important}
-.trip-site .trip-social-wallpaper .trip-wallpaper-bottom{bottom:-.50em!important;top:auto!important}
+}.trip-site .trip-social-wallpaper .trip-wallpaper-top{top:-.50em!important;bottom:auto!important}.trip-site .trip-social-wallpaper .trip-wallpaper-bottom{bottom:-.50em!important;top:auto!important}
 @keyframes oe-community-marquee{from{transform:translateX(0)}to{transform:translateX(-50%)}}
-@media(max-width:760px){
-.trip-site .trip-social-wallpaper .trip-wallpaper-marquee{font-size:clamp(110px,33vw,195px)!important}
+@media(max-width:760px){.trip-site .trip-social-wallpaper .trip-wallpaper-marquee{font-size:clamp(110px,33vw,195px)!important}
 }
-@media(prefers-reduced-motion:reduce){
-.trip-site .trip-social-wallpaper .trip-wallpaper-marquee{animation:none!important;will-change:auto!important}
-}
-
-/* Distinct homepage animation language — native CSS only, no download delay. */
+@media(prefers-reduced-motion:reduce){.trip-site .trip-social-wallpaper .trip-wallpaper-marquee{animation:none!important;will-change:auto!important}
+}/* Distinct homepage animation language — native CSS only,no download delay. */
 @media(prefers-reduced-motion:no-preference){
 /* KV opens like two translucent travel shutters, without blocking interaction. */
 .trip-site .trip-hero:before,.trip-site .trip-hero:after{
@@ -238,23 +198,11 @@ to{opacity:1;translate:0 0;scale:1}
 /* Quick directory responds with a slight tilt, without pointer tracking or CPU loops. */
 @media(hover:hover){.trip-site .trip-index .quick-grid>*:hover{rotate:-1.5deg}}
 }
-@media(prefers-reduced-motion:reduce){
-.trip-site .trip-hero:before,.trip-site .trip-hero:after,.trip-site .trip-news>header:after,.trip-site .trip-map-copy:after{display:none!important}
-.trip-site .trip-intro-copy,.trip-site .trip-feature .featured-activity-grid{clip-path:none!important}
-.trip-site .trip-community .scrap-social,.trip-site .trip-ticket-list .scrap-pass-watermark{animation:none!important}
-}
-
-/* Hero paint-order repair: keep the entry curtain below all labels/nav.
+@media(prefers-reduced-motion:reduce){.trip-site .trip-hero:before,.trip-site .trip-hero:after,.trip-site .trip-news>header:after,.trip-site .trip-map-copy:after{display:none!important}.trip-site .trip-intro-copy,.trip-site .trip-feature .featured-activity-grid{clip-path:none!important}.trip-site .trip-community .scrap-social,.trip-site .trip-ticket-list .scrap-pass-watermark{animation:none!important}
+}/* Hero paint-order repair: keep the entry curtain below all labels/nav.
    The former z-index:8 overlay obscured the opening typography. */
-.trip-site .trip-hero{isolation:isolate!important}
-.trip-site .trip-hero-visual{z-index:0!important}
-.trip-site .trip-hero:before,.trip-site .trip-hero:after{z-index:1!important}
-.trip-site .trip-hero-copy{z-index:3!important}
-body[data-oe-current-page="home"] .trip-site .trip-header,
-body:not([data-oe-current-page]) .trip-site .trip-header{z-index:90!important}
-.trip-site .trip-logo,.trip-site .trip-logo b{position:relative;isolation:isolate}
-@media(prefers-reduced-motion:reduce){
-.trip-site .trip-hero:before,.trip-site .trip-hero:after{animation:none!important;display:none!important}
+.trip-site .trip-hero{isolation:isolate!important}.trip-site .trip-hero-visual{z-index:0!important}.trip-site .trip-hero:before,.trip-site .trip-hero:after{z-index:1!important}.trip-site .trip-hero-copy{z-index:3!important}body[data-oe-current-page="home"] .trip-site .trip-header,body:not([data-oe-current-page]) .trip-site .trip-header{z-index:90!important}.trip-site .trip-logo,.trip-site .trip-logo b{position:relative;isolation:isolate}
+@media(prefers-reduced-motion:reduce){.trip-site .trip-hero:before,.trip-site .trip-hero:after{animation:none!important;display:none!important}
 }
 
 `;

@@ -24,49 +24,35 @@ export const featuresStyle = `/* Feature v8.40.51: consistent full-width editori
 .trip-site .trip-feature .featured-activity-grid > :nth-child(1){grid-column:1 / 10!important;grid-row:1!important;z-index:1}
 .trip-site .trip-feature .featured-activity-grid > :nth-child(2){grid-column:6 / 13!important;grid-row:2!important;margin-top:-42px!important;z-index:2}
 .trip-site .trip-feature .featured-activity-grid > :nth-child(3){grid-column:2 / 11!important;grid-row:3!important;margin-top:-42px!important;z-index:3}
-}
-.trip-site .trip-feature .featured-activity-grid>.featured-activity-card,
-.trip-site .trip-feature .featured-activity-grid>.scrap-activity{
+}.trip-site .trip-feature .featured-activity-grid>.featured-activity-card,.trip-site .trip-feature .featured-activity-grid>.scrap-activity{
   display:flex!important;flex-direction:column!important;width:100%!important;
   min-width:0!important;max-width:none!important;height:auto!important;
   padding:0!important;gap:0!important;overflow:hidden!important;
   background:#fff!important;border:1px solid #cad4cf!important;
   box-shadow:0 14px 34px rgba(34,55,51,.12)!important;
-}
-.trip-site .trip-feature .featured-activity-media,
-.trip-site .trip-feature .scrap-activity-photo{
+}.trip-site .trip-feature .featured-activity-media,.trip-site .trip-feature .scrap-activity-photo{
   display:block!important;position:relative!important;aspect-ratio:16/9!important;
   width:100%!important;height:auto!important;max-height:none!important;
   min-height:0!important;padding:0!important;margin:0!important;
   border:0!important;background:#dbe7e2!important;overflow:hidden!important;
-}
-.trip-site .trip-feature .featured-activity-media img,
-.trip-site .trip-feature .scrap-activity-photo img{
+}.trip-site .trip-feature .featured-activity-media img,.trip-site .trip-feature .scrap-activity-photo img{
   display:block!important;position:absolute!important;inset:0!important;
   width:100%!important;height:100%!important;max-width:none!important;
   object-fit:cover!important;object-position:center!important;
   background:transparent!important;padding:0!important;
-}
-.trip-site .trip-feature .featured-activity-copy,
-.trip-site .trip-feature .scrap-activity-copy{
+}.trip-site .trip-feature .featured-activity-copy{
   background:#fff!important;color:#293946!important;padding:clamp(17px,2.2vw,30px)!important;
 }
-@media(max-width:900px){
-.trip-site .trip-feature.oe-editorial-section{display:grid!important;grid-template-columns:1fr!important;padding:0!important;gap:0!important}
-.trip-site .trip-feature.oe-editorial-section>header{grid-column:1!important;grid-row:1!important;background:#c9fb62!important}
-.trip-site .trip-feature.oe-editorial-section>.featured-activity-grid{
+@media(max-width:900px){.trip-site .trip-feature.oe-editorial-section{display:grid!important;grid-template-columns:1fr!important;padding:0!important;gap:0!important}.trip-site .trip-feature.oe-editorial-section>header{grid-column:1!important;grid-row:1!important;background:#c9fb62!important}.trip-site .trip-feature.oe-editorial-section>.featured-activity-grid{
   grid-column:1!important;grid-row:2!important;display:grid!important;
   grid-template-columns:minmax(0,1fr)!important;gap:18px!important;
   padding:clamp(18px,4vw,32px)!important;min-height:0!important;
   background:#e9f0ed!important;border:0!important;
-}
-.trip-site .trip-feature .featured-activity-grid>*{
+}.trip-site .trip-feature .featured-activity-grid>*{
   position:relative!important;grid-column:auto!important;grid-row:auto!important;
   margin:0!important;width:100%!important;transform:none!important;
 }
-}
-
-/* v8.40.52: no overlapping copy — alternating poster cards with balanced text.
+}/* v8.40.52: no overlapping copy — alternating poster cards with balanced text.
    Earlier negative margins collided with variable-length CMS activity descriptions. */
 @media(min-width:901px){
 .trip-site .trip-feature.oe-editorial-section>.featured-activity-grid{
@@ -82,37 +68,24 @@ export const featuresStyle = `/* Feature v8.40.51: consistent full-width editori
 .trip-site .trip-feature .featured-activity-grid>:nth-child(3){
  grid-column:2 / 12!important;grid-row:3!important;margin:0!important;z-index:1;
 }
-}
-.trip-site .trip-feature .featured-activity-grid>.featured-activity-card,
-.trip-site .trip-feature .featured-activity-grid>.scrap-activity{
+}.trip-site .trip-feature .featured-activity-grid>.featured-activity-card,.trip-site .trip-feature .featured-activity-grid>.scrap-activity{
  overflow:visible!important;box-sizing:border-box!important;
-}
-.trip-site .trip-feature .featured-activity-grid .featured-activity-copy,
-.trip-site .trip-feature .featured-activity-grid .scrap-activity-copy{
+}.trip-site .trip-feature .featured-activity-grid .featured-activity-copy{
  position:relative!important;inset:auto!important;transform:none!important;
  width:100%!important;max-width:100%!important;min-width:0!important;
  height:auto!important;max-height:none!important;overflow:visible!important;
  box-sizing:border-box!important;background:#fff!important;
  color:#293946!important;text-shadow:none!important;
  padding:clamp(20px,2.4vw,32px)!important;
-}
-.trip-site .trip-feature .featured-activity-grid .featured-activity-copy *,
-.trip-site .trip-feature .featured-activity-grid .scrap-activity-copy *{
+}.trip-site .trip-feature .featured-activity-grid .featured-activity-copy *{
  position:relative;max-width:100%;overflow-wrap:break-word;
  color:#293946!important;text-shadow:none!important;
-}
-.trip-site .trip-feature .featured-activity-grid .featured-activity-copy h2,
-.trip-site .trip-feature .featured-activity-grid .featured-activity-copy h3,
-.trip-site .trip-feature .featured-activity-grid .scrap-activity-copy h2,
-.trip-site .trip-feature .featured-activity-grid .scrap-activity-copy h3{
+}.trip-site .trip-feature .featured-activity-grid .featured-activity-copy h2,.trip-site .trip-feature .featured-activity-grid .featured-activity-copy h3{
  font-size:clamp(24px,2.5vw,38px)!important;line-height:1.25!important;
  letter-spacing:-.025em!important;margin:8px 0 12px!important;
 }
-@media(max-width:900px){
-.trip-site .trip-feature .featured-activity-grid>*{margin:0!important}
-}
-
-/* v8.40.53: compact overlapping editorial activities and shorter staggered tickets.
+@media(max-width:900px){.trip-site .trip-feature .featured-activity-grid>*{margin:0!important}
+}/* v8.40.53: compact overlapping editorial activities and shorter staggered tickets.
    Preserve content height and editing hooks; only visual surfaces overlap. */
 @media(min-width:901px){
 .trip-site .trip-feature.oe-editorial-section>.featured-activity-grid{
@@ -172,15 +145,9 @@ export const featuresStyle = `/* Feature v8.40.51: consistent full-width editori
 .trip-site .trip-ticket-list .scrap-pass-watermark{width:86px!important;height:86px!important}
 .trip-site .trip-ticket-list .ticket-grid h3{font-size:clamp(17px,1.5vw,23px)!important;line-height:1.25!important}
 }
-@media(max-width:900px){
-.trip-site .trip-feature .featured-activity-grid>*{margin:0!important}
-.trip-site .trip-ticket-list .ticket-grid{gap:12px!important}
-.trip-site .trip-ticket-list .scrap-pass{min-height:112px!important}
-.trip-site .trip-ticket-list .scrap-pass-main{padding:12px 15px!important}
-}
-
-/* v8.40.54: moderate size correction after compact v8.40.53.
-   Keep stagger and content flow, restore readable card and ticket proportions. */
+@media(max-width:900px){.trip-site .trip-feature .featured-activity-grid>*{margin:0!important}.trip-site .trip-ticket-list .ticket-grid{gap:12px!important}.trip-site .trip-ticket-list .scrap-pass{min-height:112px!important}.trip-site .trip-ticket-list .scrap-pass-main{padding:12px 15px!important}
+}/* v8.40.54: moderate size correction after compact v8.40.53.
+   Keep stagger and content flow,restore readable card and ticket proportions. */
 @media(min-width:901px){
 .trip-site .trip-feature.oe-editorial-section>.featured-activity-grid{
  padding:clamp(23px,2.9vw,43px)!important;
@@ -221,27 +188,17 @@ export const featuresStyle = `/* Feature v8.40.51: consistent full-width editori
 .trip-site .trip-ticket-list .scrap-pass-art{max-height:180px!important}
 .trip-site .trip-ticket-list .scrap-pass-watermark{width:108px!important;height:108px!important}
 .trip-site .trip-ticket-list .ticket-grid h3{font-size:clamp(19px,1.7vw,27px)!important}
-}
-/* Enlarge the venue map's actual display area without cropping uploaded plans. */
+}/* Enlarge the venue map's actual display area without cropping uploaded plans. */
 .trip-site .trip-map.oe-editorial-section>.trip-map-paper{
  padding:clamp(12px,1.6vw,24px)!important;
-}
-.trip-site .trip-map-paper .map-static{
+}.trip-site .trip-map-paper .map-static{
  height:clamp(370px,42vw,640px)!important;
  max-height:640px!important;
-}
-.trip-site .trip-map-paper .map-static img{
+}.trip-site .trip-map-paper .map-static img{
  width:100%!important;height:100%!important;object-fit:contain!important;
 }
-@media(max-width:900px){
-.trip-site .trip-feature .featured-activity-grid{gap:20px!important}
-.trip-site .trip-ticket-list .scrap-pass{min-height:145px!important}
-.trip-site .trip-ticket-list .scrap-pass-main{padding:17px 19px!important}
-.trip-site .trip-map.oe-editorial-section>.trip-map-paper{padding:14px!important}
-.trip-site .trip-map-paper .map-static{height:clamp(330px,60vw,540px)!important}
-}
-
-/* v8.40.55: taller feature cards with safe 3-line copy and top-right action.
+@media(max-width:900px){.trip-site .trip-feature .featured-activity-grid{gap:20px!important}.trip-site .trip-ticket-list .scrap-pass{min-height:145px!important}.trip-site .trip-ticket-list .scrap-pass-main{padding:17px 19px!important}.trip-site .trip-map.oe-editorial-section>.trip-map-paper{padding:14px!important}.trip-site .trip-map-paper .map-static{height:clamp(330px,60vw,540px)!important}
+}/* v8.40.55: taller feature cards with safe 3-line copy and top-right action.
    Direct-child anchors stay within each card's right-hand content column. */
 @media(min-width:901px){
 .trip-site .trip-feature .featured-activity-grid .featured-activity-media,
@@ -270,10 +227,7 @@ export const featuresStyle = `/* Feature v8.40.51: consistent full-width editori
  font-size:12px!important;white-space:nowrap!important;
  text-decoration:none!important;
 }
-}
-
-/* v8.40.56: wider feature cards at the SAME height, souvenir-ticket ratio,
-   and image-first venue map cover without the extra white letterbox. */
+}/* v8.40.56: wider feature cards at the SAME height,souvenir-ticket ratio,and image-first venue map cover without the extra white letterbox. */
 @media(min-width:901px){
 .trip-site .trip-feature.oe-editorial-section>.featured-activity-grid{
  padding:clamp(12px,1.8vw,25px)!important;
@@ -308,29 +262,21 @@ export const featuresStyle = `/* Feature v8.40.51: consistent full-width editori
  width:130px!important;height:130px!important;
 }
 .trip-site .trip-ticket-list .ticket-grid h3{font-size:clamp(23px,2.05vw,32px)!important}
-}
-/* Map poster uses the whole white stage. Cover is intentional: slight edge
+}/* Map poster uses the whole white stage. Cover is intentional: slight edge
    crop is preferable to empty horizontal/vertical bars. */
 .trip-site .trip-map.oe-editorial-section>.trip-map-paper{
  padding:0!important;
-}
-.trip-site .trip-map-paper .map-static{
+}.trip-site .trip-map-paper .map-static{
  width:100%!important;height:clamp(370px,42vw,640px)!important;
  max-height:640px!important;background:#e8eeec!important;
  overflow:hidden!important;
-}
-.trip-site .trip-map-paper .map-static img{
+}.trip-site .trip-map-paper .map-static img{
  display:block!important;width:100%!important;height:100%!important;
  object-fit:cover!important;object-position:center!important;
  padding:0!important;margin:0!important;max-width:none!important;
 }
-@media(max-width:900px){
-.trip-site .trip-map.oe-editorial-section>.trip-map-paper{padding:0!important}
-.trip-site .trip-map-paper .map-static{height:clamp(330px,60vw,540px)!important}
-.trip-site .trip-ticket-list .scrap-pass{min-height:175px!important}
-}
-
-/* v8.40.57 — undo mistaken full-width feature cards.
+@media(max-width:900px){.trip-site .trip-map.oe-editorial-section>.trip-map-paper{padding:0!important}.trip-site .trip-map-paper .map-static{height:clamp(330px,60vw,540px)!important}.trip-site .trip-ticket-list .scrap-pass{min-height:175px!important}
+}/* v8.40.57 — undo mistaken full-width feature cards.
    Restore three staggered magazine widths and increase only their height. */
 @media(min-width:901px){
 .trip-site .trip-feature .featured-activity-grid>:nth-child(1){
@@ -370,29 +316,23 @@ export const featuresStyle = `/* Feature v8.40.51: consistent full-width editori
 }
 .trip-site .trip-ticket-list .scrap-pass-main,
 .trip-site .trip-ticket-list .ticket-top{min-height:0!important;align-self:stretch!important}
-}
-/* Ticket height is independent of edit / preview mode and visible card state. */
+}/* Ticket height is independent of edit / preview mode and visible card state. */
 .trip-site .trip-ticket-list .ticket-grid>.ticket{
  box-sizing:border-box!important;
  min-height:175px!important;
 }
-@media(max-width:900px){
-.trip-site .trip-ticket-list .ticket-grid>.ticket{
+@media(max-width:900px){.trip-site .trip-ticket-list .ticket-grid>.ticket{
  min-height:175px!important;height:auto!important;
 }
-}
-
-/* v8.40.60: fully opaque, seam-free KV; do not tint artwork.
-   02 uses full-bleed hero exclusively, regardless of stale mode attributes. */
+}/* v8.40.60: fully opaque,seam-free KV; do not tint artwork.
+   02 uses full-bleed hero exclusively,regardless of stale mode attributes. */
 body[data-oe-template="02-scrapbook"] .trip-site .trip-hero{
  border:0!important;outline:0!important;margin:0!important;
  background:transparent!important;
-}
-body[data-oe-template="02-scrapbook"] .trip-site .trip-hero-visual{
+}body[data-oe-template="02-scrapbook"] .trip-site .trip-hero-visual{
  inset:-1px!important;width:calc(100% + 2px)!important;
  height:calc(100% + 2px)!important;background:transparent!important;
-}
-body[data-oe-template="02-scrapbook"] .trip-site .trip-hero-visual .kv{
+}body[data-oe-template="02-scrapbook"] .trip-site .trip-hero-visual .kv{
  inset:0!important;width:100%!important;height:100%!important;
  background-image:var(--oe-hero-image-desktop,none)!important;
  background-size:cover!important;background-repeat:no-repeat!important;
@@ -400,25 +340,14 @@ body[data-oe-template="02-scrapbook"] .trip-site .trip-hero-visual .kv{
  filter:none!important;opacity:1!important;
  border:0!important;outline:0!important;box-shadow:none!important;
  transform:none!important;
-}
-body[data-oe-template="02-scrapbook"] .trip-site .trip-hero-visual .kv.empty{
+}body[data-oe-template="02-scrapbook"] .trip-site .trip-hero-visual .kv.empty{
  background-image:none!important;background-color:#c7dedc!important;
-}
-body[data-oe-template="02-scrapbook"] .trip-site .trip-hero-visual .kv.empty .trip-kv-placeholder{
- display:flex!important;position:absolute;inset:0;
- align-items:center;justify-content:center;flex-direction:column;
-}
-body[data-oe-template="02-scrapbook"] .trip-site .trip-hero:before,
-body[data-oe-template="02-scrapbook"] .trip-site .trip-hero:after{display:none!important}
-.trip-site .trip-event-fact .venue-nav{
+}body[data-oe-template="02-scrapbook"] .trip-site .trip-hero:before,body[data-oe-template="02-scrapbook"] .trip-site .trip-hero:after{display:none!important}.trip-site .trip-event-fact .venue-nav{
  display:inline-flex!important;align-items:center;gap:5px;
  color:inherit!important;text-decoration:none!important;
  cursor:pointer!important;min-width:0;
-}
-.trip-site .trip-event-fact .venue-nav:hover{text-decoration:underline!important;text-underline-offset:3px}
-.trip-site .trip-event-fact .venue-nav strong{color:inherit;font:inherit;overflow-wrap:anywhere}
-@media(max-width:900px){
-body[data-oe-template="02-scrapbook"] .trip-site .trip-hero-visual .kv{
+}.trip-site .trip-event-fact .venue-nav:hover{text-decoration:underline!important;text-underline-offset:3px}.trip-site .trip-event-fact .venue-nav strong{color:inherit;font:inherit;overflow-wrap:anywhere}
+@media(max-width:900px){body[data-oe-template="02-scrapbook"] .trip-site .trip-hero-visual .kv{
  background-image:var(--oe-hero-image-mobile,var(--oe-hero-image-desktop,none))!important;
  background-position:var(--oe-hero-focal-mobile,center)!important;
 }
