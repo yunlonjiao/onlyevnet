@@ -113,7 +113,7 @@ body[data-oe-template="02-scrapbook"] .trip-site .trip-event-fact:last-child str
  body[data-oe-template="02-scrapbook"] .trip-site .trip-ticket-list .scrap-pass:has(.scrap-pass-art img){grid-template-columns:minmax(0,1fr) 66px 88px!important}
  body[data-oe-template="02-scrapbook"] .trip-site .trip-ticket-list .scrap-pass-art img{max-height:92px!important}
 }
-body[data-oe-template="02-scrapbook"] .trip-site .trip-feature{background:#c9ded8!important}
+body[data-oe-template="02-scrapbook"] .trip-site .trip-feature{background:#f0dfe0!important}
 
 body[data-oe-template="02-scrapbook"] .trip-site .trip-ticket-list .scrap-pass-art:not(:has(img)){display:none!important}
 `;
