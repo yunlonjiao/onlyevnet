@@ -11,12 +11,19 @@ import {template05} from '../../v8/templates/05-live-poster.js';
 import {template06} from '../../v8/templates/06-band-live.js';
 import {template07} from '../../v8/templates/07-tea-party.js';
 import {template08} from '../../v8/templates/08-birthday.js';
+import {validateIpOnlyTemplateDefinition} from '../../v8/templates/ip-only-core-contract.js';
 
 const templates=[template01,template02,template03,template04,template05,template06,template07,template08];
 
 test('every template exposes an editor contract', () => {
   for(const template of templates){
     assert.equal(typeof template.editor,'object',template.id);
+  }
+});
+
+test('all templates satisfy the same core contract', () => {
+  for(const template of templates){
+    assert.deepEqual(validateIpOnlyTemplateDefinition(template),[],template.id);
   }
 });
 

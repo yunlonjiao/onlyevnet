@@ -13,7 +13,7 @@ import {template08} from '/v8/templates/08-birthday.js';
 export const DEFAULT_TEMPLATE_ID='01-ip-only';
 
 const all=[template01,template02,template03,template04,template05,template06,template07,template08];
-const contractErrors=all.filter(t=>t.eventType!=='creator-market').flatMap(template=>validateIpOnlyTemplateDefinition(template).map(message=>template.id+': '+message));
+const contractErrors=all.flatMap(template=>validateIpOnlyTemplateDefinition(template).map(message=>template.id+': '+message));
 if(contractErrors.length)console.error('[OnlyEvent IP ONLY Core Contract]',contractErrors);
 
 // Gallery sections, in display order. A template names its own group; the first four predate the field.
