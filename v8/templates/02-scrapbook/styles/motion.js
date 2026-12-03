@@ -184,10 +184,8 @@ from{opacity:.65;translate:0 20px;scale:.975}
 to{opacity:1;translate:0 0;scale:1}
 }
 }
-/* Ticket: stamp presses down then rebounds after ticket enters viewport. */
-.trip-site .trip-ticket-list.oe-motion-target .scrap-pass-watermark{animation:none!important}
-.trip-site .trip-ticket-list.oe-motion-visible .scrap-pass-watermark{animation:oe-stamp-impact .7s cubic-bezier(.2,.8,.2,1) both!important}
-@keyframes oe-stamp-impact{0%{transform:translateY(-24px) scale(1.4) rotate(-12deg)}55%{transform:translateY(2px) scale(.93) rotate(3deg)}77%{transform:translateY(-2px) scale(1.035) rotate(-2deg)}100%{transform:translateY(0) scale(1) rotate(0)}}
+/* Ticket stamps stay static so every ticket card uses the identical seal. */
+.trip-site .trip-ticket-list .scrap-pass-watermark{animation:none!important}
 /* Collage: cards arrive with their existing quirky angle preserved. */
 .trip-site .trip-community .scrap-social{animation:oe-collage-drop .72s backwards;animation-play-state:paused}
 .trip-site .trip-community .community.oe-motion-visible .scrap-social{animation-play-state:running}
