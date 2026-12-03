@@ -52,6 +52,14 @@ export function createCollections({qs:$,qsa:qa,escapeHtml:esc,getState,getMode,s
     dlg.classList.toggle('single',lightboxList.length<2);
   }
   function stepLightbox(d){if(!lightboxList.length)return;lightboxAt=(lightboxAt+d+lightboxList.length)%lightboxList.length;paintLightbox()}
+  function guardDialogScroll(dlg){
+    if(!dlg||dlg.dataset.oeScrollGuard==='1')return;
+    dlg.dataset.oeScrollGuard='1';
+    let y=0;
+    const open=dlg.showModal.bind(dlg);
+    dlg.showModal=()=>{y=window.scrollY;open()};
+    dlg.addEventListener('close',()=>requestAnimationFrame(()=>window.scrollTo(0,y)));
+  }
   function ensureLightbox(){
     let dlg=$('#giftLightbox');if(dlg)return dlg;
     dlg=document.createElement('dialog');dlg.id='giftLightbox';dlg.className='gift-lightbox';
@@ -62,7 +70,7 @@ export function createCollections({qs:$,qsa:qa,escapeHtml:esc,getState,getMode,s
     setStyle(dlg.querySelector('.prev'),'position:absolute;top:50%;left:-58px;transform:translateY(-50%);z-index:3;width:46px;height:46px;border:0;border-radius:50%;background:#ffffffd9;color:#1b1240;font-size:26px;line-height:1;cursor:pointer;display:grid;place-items:center;box-shadow:0 6px 18px #0005');
     setStyle(dlg.querySelector('.next'),'position:absolute;top:50%;right:-58px;transform:translateY(-50%);z-index:3;width:46px;height:46px;border:0;border-radius:50%;background:#ffffffd9;color:#1b1240;font-size:26px;line-height:1;cursor:pointer;display:grid;place-items:center;box-shadow:0 6px 18px #0005');
     setStyle(dlg.querySelector('.gift-lightbox-count'),'position:absolute;bottom:-34px;left:50%;transform:translateX(-50%);color:#fff;font:800 12px/1 system-ui;letter-spacing:.12em;opacity:.85');
-    document.body.appendChild(dlg);
+    document.body.appendChild(dlg);guardDialogScroll(dlg);
     dlg.querySelector('.gift-lightbox-close').onclick=()=>dlg.close();
     dlg.addEventListener('click',e=>{if(e.target===dlg)dlg.close()});
     dlg.querySelector('.prev').onclick=e=>{e.stopPropagation();stepLightbox(-1)};
@@ -86,7 +94,7 @@ export function createCollections({qs:$,qsa:qa,escapeHtml:esc,getState,getMode,s
     if(!dlg){dlg=document.createElement('dialog');dlg.id='oeBoothDetail';dlg.className='oe-booth-detail';dlg.innerHTML='<button type="button" class="oe-booth-detail-close" aria-label="关闭">×</button><div class="oe-booth-detail-body"></div>';document.body.appendChild(dlg);dlg.querySelector('.oe-booth-detail-close').onclick=()=>dlg.close();dlg.addEventListener('click',e=>{if(e.target===dlg)dlg.close()});}
     const products=(booth.products||[]).filter(p=>p&&(p.name||p.image));
     const head='<div class="oe-booth-detail-kicker">BOOTH DETAIL</div><div class="oe-booth-detail-head">'+(booth.logo?'<img src="'+esc(booth.logo)+'" alt="'+esc(booth.name||'')+'">':'<span class="oe-booth-detail-logo">'+esc(booth.no||'摊')+'</span>')+'<div><h2>'+esc(booth.name||'未命名摊位')+'</h2><p>'+esc([booth.no,booth.type].filter(Boolean).join(' · '))+'</p></div></div>'+(booth.intro?'<p class="oe-booth-detail-intro">'+esc(booth.intro)+'</p>':'')+'<ol class="oe-booth-detail-products">'+(products.length?products.map(p=>'<li>'+(p.image?'<img src="'+esc(p.image)+'" alt="'+esc(p.name||'')+'">':'<span class="oe-booth-detail-noimg">NEW</span>')+'<div><b>'+esc(p.name||'未命名制品')+'</b><small>'+esc([p.price,p.tag].filter(Boolean).join(' · '))+'</small></div></li>').join(''):'<li><div><b>暂未上传制品</b><small>可以联系摊主了解详情</small></div></li>')+'</ol>';
-    dlg.querySelector('.oe-booth-detail-body').innerHTML=head;dlg.showModal();
+    dlg.querySelector('.oe-booth-detail-body').innerHTML=head;guardDialogScroll(dlg);dlg.showModal();
   }
   function renderTickets(){
     const box=mount('tickets','#tickets .ticket-grid');if(!box)return;const state=getState();
