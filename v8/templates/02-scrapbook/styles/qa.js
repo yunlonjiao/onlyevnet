@@ -86,4 +86,20 @@ body[data-oe-template="02-scrapbook"] .trip-site .trip-news>header>small{
  font-family:"Courier New",monospace!important;
  font-size:clamp(11px,1vw,14px)!important;font-weight:700!important;letter-spacing:.14em!important
 }
+
+/* Event facts: one label and one value style for all four cells. */
+body[data-oe-template="02-scrapbook"] .trip-site .trip-event-fact>span{
+ font-family:"Courier New",monospace!important;font-size:clamp(10px,1vw,12px)!important;
+ font-weight:800!important;letter-spacing:.14em!important;line-height:1.2!important
+}
+body[data-oe-template="02-scrapbook"] .trip-site .trip-event-fact strong,
+body[data-oe-template="02-scrapbook"] .trip-site .trip-event-fact .venue-nav,
+body[data-oe-template="02-scrapbook"] .trip-site .trip-event-fact .venue-nav strong{
+ font-family:Inter,"Noto Sans SC","Microsoft YaHei",system-ui,sans-serif!important;
+ font-size:clamp(16px,1.4vw,21px)!important;font-weight:800!important;line-height:1.25!important
+}
+
+body[data-oe-template="02-scrapbook"] .trip-site .trip-event-fact:last-child strong[data-oe-status]{
+ font-size:clamp(16px,1.4vw,21px)!important;font-weight:800!important;line-height:1.25!important
+}
 `;
