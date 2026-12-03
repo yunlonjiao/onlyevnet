@@ -45,7 +45,12 @@ async function api(path,{method='GET',body,projectId,auth=true}={}){
   if(auth&&!session)throw Object.assign(new Error('请先登录主办方账号'),{status:401});
   if(session)headers.Authorization='Bearer '+session.token;
   if(projectId)headers['X-OnlyEvent-Project']=projectId;
-  const response=await fetch(PUBLISHER_ORIGIN+path,{method,headers:/** @type {Record<string,string>} */ (/** @type {unknown} */ (headers)),body:body===undefined?undefined:JSON.stringify(body)});
+  const controller=new AbortController();
+  const timer=setTimeout(()=>controller.abort(),25000);
+  let response;
+  try{response=await fetch(PUBLISHER_ORIGIN+path,{method,headers:/** @type {Record<string,string>} */ (/** @type {unknown} */ (headers)),body:body===undefined?undefined:JSON.stringify(body),signal:controller.signal});}
+  catch(err){if(err?.name==='AbortError')throw Object.assign(new Error('网络请求超时，请检查网络后重试'),{status:0,timeout:true});throw err}
+  finally{clearTimeout(timer)}
   return readJson(response);
 }
 
@@ -186,7 +191,12 @@ export async function uploadCloudImage({blob,projectId,filename='image.webp'}){
   const session=readCloudSession();
   if(!session)throw Object.assign(new Error('请先登录主办方账号'),{status:401});
   const form=new FormData();form.append('file',blob,filename);
-  const response=await fetch(PUBLISHER_ORIGIN+'/api/upload',{method:'POST',headers:{Authorization:'Bearer '+session.token,'X-OnlyEvent-Project':projectId},body:form});
+  const controller=new AbortController();
+  const timer=setTimeout(()=>controller.abort(),60000);
+  let response;
+  try{response=await fetch(PUBLISHER_ORIGIN+'/api/upload',{method:'POST',headers:{Authorization:'Bearer '+session.token,'X-OnlyEvent-Project':projectId},body:form,signal:controller.signal});}
+  catch(err){if(err?.name==='AbortError')throw Object.assign(new Error('图片上传超时，请检查网络后重试'),{status:0,timeout:true});throw err}
+  finally{clearTimeout(timer)}
   const data=await readJson(response);
   return PUBLISHER_ORIGIN+data.url;
 }

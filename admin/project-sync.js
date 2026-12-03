@@ -62,7 +62,8 @@ export function createProjectSync({
         return;
       } catch (err) {
         lastError = err;
-        if (err?.status === 413) throw err;
+        const status = Number(err?.status || 0);
+        if (status >= 400 && status < 500 && ![408, 409, 425, 429].includes(status)) throw err;
         if (attempt < 4) await new Promise(resolve => setTimeout(resolve, Math.min(2000, 300 * 2 ** attempt)));
       }
     }
