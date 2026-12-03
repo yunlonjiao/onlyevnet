@@ -1,7 +1,7 @@
 export function createCloudSync({
   getState, getTemplate, getProjectId, readCloudSession,
   ensureCloudProjectFor, loadCloudConfig, saveCloudConfig, getCloudConfigVersion,
-  syncAdminProject, saveStateEl, getRevision, toast = (_message = '') => {}
+  syncAdminProject, saveStateEl, getRevision, toast = (_message = '') => {}, onSynced = () => {}
 }) {
   let timer = 0, syncing = false, conflicted = false;
 
@@ -30,6 +30,7 @@ export function createCloudSync({
       }
       await saveCloudConfig({projectId: cloudProjectId, config: {...state, templateId: template.id}, baseVersion});
       syncAdminProject({cloudProjectId});
+      onSynced();
       if (getRevision() !== revision) {
         saveStateEl.textContent = '已保存 · 有新修改等待同步';
         schedule();

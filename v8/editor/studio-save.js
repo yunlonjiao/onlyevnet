@@ -1,6 +1,6 @@
 export function createSaveController({
   getState, saveStateEl, storageKey, syncContentCounts, syncStudioIdentity,
-  syncAdminProject, scheduleCloudSync
+  syncAdminProject, scheduleCloudSync, onSaved = () => {}
 }) {
   let timer = 0, revision = 0;
   function save() {
@@ -13,6 +13,7 @@ export function createSaveController({
       try {
         localStorage.setItem(storageKey, JSON.stringify(getState()));
         syncAdminProject();
+        onSaved();
         saveStateEl.textContent = '已保存';
         scheduleCloudSync();
       } catch {
