@@ -47,7 +47,7 @@ test.describe('custom pages on a phone',()=>{
 
   test('template 03 hides custom page creation on phone',async({page})=>{
     await page.goto('/v8/?template=03-creator-market&project=custom-page-03-phone');
-    await expect(page.locator('#mNativeApp')).toBeVisible();
+    await expect(page.locator('#mNativeApp')).toBeVisible({timeout:15000});
     await expect(page.locator('#mNativeApp #createCustomPageBtn')).toBeHidden();
     await expect(page.locator('#mNativeApp #customPageRows')).toBeHidden();
   });

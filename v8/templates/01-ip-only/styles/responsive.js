@@ -71,5 +71,5 @@ html[data-oe-template="01-ip-only"] #updates .updates-list{display:grid;grid-tem
 
 @media(max-width:900px){html.oe-edit .nav .links{display:none!important}}
 
-@media(max-width:720px){html[data-oe-template="01-ip-only"] .nav .links a{min-height:44px!important;min-width:44px!important;display:inline-flex!important;align-items:center!important;justify-content:center!important}}`;
+@media(max-width:720px){html[data-oe-template="01-ip-only"] .nav .links a{min-height:44px;min-width:44px;display:inline-flex;align-items:center;justify-content:center}}`;
 
