@@ -315,6 +315,10 @@ async function approveEntry(entry,no){
   await changeEntry(entry,'approved');
   collectMsg('已加入摊位：'+booth.name+(no?'（'+no+'）':'')+'。记得回编辑器点「更新网站」。','ok');
 }
+function renderSyncReport(){
+ const r=localSyncReport,el=document.querySelector('#diagSyncReport');
+ if(el)el.textContent='本次本地补传：恢复 '+r.restored+'，新上传 '+r.uploaded+'，无本地数据 '+r.noState+'，失败 '+r.failed+'，已在云端 '+r.already+'。';
+}
 function renderDiagnosticsLocal(){
  const session=readCloudSession();
  $('#diagOrigin')&&($('#diagOrigin').textContent=location.origin);
@@ -339,7 +343,7 @@ async function syncFromDiagnostics(){
  const btn=$('#diagRefreshBtn'),msg=$('#diagMessage');if(btn)btn.disabled=true;if(msg)msg.textContent='正在同步…';
  try{
   await Promise.allSettled([restoreCloudProjects(),syncCloudTrash()]);
-  renderDiagnosticsLocal();await updateCloudDiagnostics();if(msg)msg.textContent='已从云端重新同步。';
+  renderDiagnosticsLocal();renderSyncReport();await updateCloudDiagnostics();if(msg)msg.textContent='已从云端重新同步。';
  }catch(err){if(msg)msg.textContent='同步失败：'+(err?.message||'网络错误')}
  finally{if(btn)btn.disabled=false}
 }
@@ -358,24 +362,26 @@ async function syncCloudTrash(){
  const added=remote.filter(p=>!known.has(p.id)).map(p=>({id:p.id,name:p.name||'未命名活动',templateId:p.templateId||DEFAULT_TEMPLATE_ID,status:'draft',siteUrl:'',updatedAt:p.updatedAt,cloudProjectId:p.id,deletedAt:p.deletedAt||new Date().toISOString()}));
  if(added.length){writeTrash([...trash,...added]);renderBinBadge();try{renderBin()}catch(e){}}
 }
+let localSyncReport={uploaded:0,restored:0,noState:0,failed:0,already:0};
 async function pushLocalOnlyProjects(remoteIds=new Set()){
  if(!readCloudSession())return;
+ localSyncReport={uploaded:0,restored:0,noState:0,failed:0,already:0};
  let changed=false;
  for(const project of projects){
   const templateId=project.templateId||DEFAULT_TEMPLATE_ID;
   const linked=project.cloudProjectId||getCloudProjectId(templateId,project.id)||'';
-  if(linked&&remoteIds.has(linked))continue;
+  if(linked&&remoteIds.has(linked)){localSyncReport.already++;continue}
   let state=null;try{state=JSON.parse(localStorage.getItem(projectStorageKey(project))||'null')}catch{}
-  if(!state||typeof state!=='object')continue;
+  if(!state||typeof state!=='object'){localSyncReport.noState++;continue}
   try{
    let cid=linked;
-   if(cid){try{await restoreCloudProject(cid)}catch{setCloudProjectId(templateId,project.id,'');delete project.cloudProjectId;cid=''}}
-   if(!cid)cid=await ensureCloudProjectFor({templateId,projectId:project.id,name:project.name||state.eventName||'未命名活动'});
+   if(cid){try{await restoreCloudProject(cid);localSyncReport.restored++}catch{setCloudProjectId(templateId,project.id,'');delete project.cloudProjectId;cid=''}}
+   if(!cid){cid=await ensureCloudProjectFor({templateId,projectId:project.id,name:project.name||state.eventName||'未命名活动'});localSyncReport.uploaded++}
    let baseVersion='';try{const current=await loadCloudConfig(cid);baseVersion=current?.version||current?.project?.version||current?.project?.updatedAt||''}catch{}
    await saveCloudConfig({projectId:cid,config:{...state,templateId},baseVersion});
    project.cloudProjectId=cid;project.localProjectId=project.id;project.updatedAt=new Date().toISOString();
    setCloudProjectId(templateId,project.id,cid);changed=true;
-  }catch(err){console.warn('[admin] local project upload failed',project.id,err)}
+  }catch(err){localSyncReport.failed++;console.warn('[admin] local project upload failed',project.id,err)}
  }
  if(changed)writeProjects(projects);
 }
