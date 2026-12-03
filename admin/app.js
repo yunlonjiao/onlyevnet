@@ -217,6 +217,12 @@ async function runCloudImport(){
  if(eb)eb.textContent='还没有活动项目';if(epP)epP.textContent='还没有活动，先去模板库挑一个模板。';
 }
 const retryInFlight=new Set(), uploadAlerted=new Set();
+function uploadFailureDetail(report,fallback){
+ if(!readCloudSession())return '登录已失效，请重新登录后再上传。';
+ if(report?.lastError)return report.lastError;
+ if(report?.noState)return '本地数据缺失：请打开该项目编辑器保存一次，再回来重新上传。';
+ return fallback;
+}
 async function retryUpload(project){
  if(retryInFlight.has(project.id))return;
  retryInFlight.add(project.id);
@@ -229,10 +235,10 @@ async function retryUpload(project){
   await runCloudImport();
   const still=projects.find(item=>item.id===project.id);
   if(still){
-   if(!uploadAlerted.has(project.id)){uploadAlerted.add(project.id);alert('仍然上传失败：'+(still.pendingUpload?'请检查网络后重试。':'本地数据缺失。'));}
+   if(!uploadAlerted.has(project.id)){uploadAlerted.add(project.id);alert('仍然上传失败：'+uploadFailureDetail(projectSync.report?.(),still.pendingUpload?'请检查网络后重试。':'本地数据缺失。'));}
   }else uploadAlerted.delete(project.id);
  }catch(err){
-  if(!uploadAlerted.has(project.id)){uploadAlerted.add(project.id);alert('上传失败：'+(err?.message||'请检查网络后重试。'));}
+  if(!uploadAlerted.has(project.id)){uploadAlerted.add(project.id);alert('上传失败：'+uploadFailureDetail(projectSync.report?.(),err?.message||'请检查网络后重试。'));}
  }finally{
   retryInFlight.delete(project.id);
   renderProjects($('#projectSearch').value);
