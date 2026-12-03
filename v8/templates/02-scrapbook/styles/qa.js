@@ -228,4 +228,14 @@ body[data-oe-template="02-scrapbook"] .trip-site #map-home .map-static{padding:0
 @media(max-width:900px){
  body[data-oe-template="02-scrapbook"] .trip-site #home-guests .scrap-polaroid{padding:22px 0!important}
 }
+
+/* Wishlist count is inline text in the 02 pill, not a white badge. */
+body[data-oe-template="02-scrapbook"] .trip-site .booth-directory-tools>[data-directory-saved]{
+ justify-content:flex-start!important;text-align:left!important
+}
+body[data-oe-template="02-scrapbook"] .trip-site .booth-directory-tools>[data-directory-saved] b[data-wishlist-count]{
+ display:inline!important;place-items:initial!important;min-width:0!important;width:auto!important;height:auto!important;
+ margin:0 0 0 4px!important;padding:0!important;border-radius:0!important;background:transparent!important;
+ color:inherit!important;font:inherit!important;line-height:inherit!important;vertical-align:baseline!important
+}
 `;
