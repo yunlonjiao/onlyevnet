@@ -14,7 +14,7 @@ export const paperStyle=`
 .cc-site .cb-page-head{border-bottom:2px solid var(--cc-ink)}
 .cc-site .cb-cover{background-color:#7d2a1e;background-image:linear-gradient(160deg,#9a3a28,#6e2418);color:#fbf6ea}
 .cc-site .cb-cover.has-art:after{background:linear-gradient(transparent 55%,#2a2622d9)}
-.cc-site .cb-cover h3{-webkit-text-stroke:0;text-shadow:none;font-family:inherit;letter-spacing:.02em}
+.cc-site .cb-cover h1{-webkit-text-stroke:0;text-shadow:none;font-family:inherit;letter-spacing:.02em}
 .cc-site .cb-cover-badge{background:#fbf6ea;color:var(--cc-ink);border-radius:2px;box-shadow:none;border:1px solid var(--cc-ink)}
 .cc-site .cb-cover-star{color:#fbf6ea;text-shadow:none}
 .cc-site .cb-ribbon{background:var(--cc-pink)}

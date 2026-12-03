@@ -9,7 +9,7 @@ export const style=`
 /* header */
 .tp-site .nav{position:sticky;top:0;z-index:40;height:64px;background:#fff6ece6;border:0;border-bottom:2px dotted var(--tp-line);box-shadow:none;backdrop-filter:none}
 .tp-site .nav .wrap{height:100%;display:flex;align-items:center;gap:20px}
-.tp-site .brand{font-family:"Noto Serif SC",serif;font-size:19px;font-weight:900;color:var(--tp-brown);border:0;background:none;padding:0;box-shadow:none}
+.tp-site .brand{margin:0}.tp-site .brand a{color:inherit;text-decoration:none}.tp-site .brand{font-family:"Noto Serif SC",serif;font-size:19px;font-weight:900;color:var(--tp-brown);border:0;background:none;padding:0;box-shadow:none}
 .tp-site .brand:before{content:"✿ ";color:var(--tp-pink)}
 .tp-site .nav .links{display:flex;gap:4px;margin-left:auto}
 .tp-site .nav .links a{padding:8px 13px;border-radius:999px;color:var(--tp-brown);font-size:13px;font-weight:700;border:0;background:none;white-space:nowrap}

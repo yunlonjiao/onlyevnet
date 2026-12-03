@@ -37,4 +37,5 @@ export const ownStyle=`
 .bl-note-no{font:400 34px Impact,"Arial Black",sans-serif;opacity:.3}
 .bl-index{display:grid;grid-template-columns:44px minmax(0,1fr) auto;gap:10px;padding:10px 0;border-bottom:2px solid #111;color:#111;text-decoration:none}
 @media(max-width:760px){.bl-map{grid-template-columns:1fr}.bl-map-frame{border-right:0;border-bottom:4px solid #111}.bl-follow{grid-template-columns:36px minmax(0,1fr) 60px}.bl-follow .social-action{grid-column:2/4}}
-`;
+@media(max-width:820px){.bl-site .social-image.empty{min-height:44px;display:inline-flex;align-items:center;justify-content:center}}`;
+

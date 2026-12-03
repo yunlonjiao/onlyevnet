@@ -190,25 +190,25 @@ export function createCollections({qs:$,qsa:qa,escapeHtml:esc,getState,getMode,s
     const kindLabel={traffic:'ACCESS',admission:'ENTRY',facilities:'FACILITY',cosplay:'COSPLAY',safety:'SAFETY'};
     const card=(x,i,scope)=>{
       const preset=x.preset||'custom',traffic=preset==='traffic';
-      if(scope==='detail'&&traffic){
+      if(scope.startsWith('detail')&&traffic){
         const image=x.image
           ?'<button class="guide-access-media" type="button" data-product-lightbox="'+esc(x.image)+'" data-oe-image="guide.items.'+i+'.image"><img src="'+esc(x.image)+'" alt="'+esc(x.title||'交通路线图')+'"></button>'
           :(getMode()==='edit'?'<button class="guide-access-media guide-access-media-empty" type="button" data-oe-image="guide.items.'+i+'.image"><span>ROUTE / MAP</span><small>上传交通路线图或入口示意图</small></button>':'');
         const navigationHref=externalHref(state.navigationUrl),navigation=navigationHref?'<a class="btn guide-venue-nav" data-navigation-settings href="'+esc(navigationHref)+'" target="_blank" rel="noopener">导航到场馆 <span>↗</span></a>':'<button class="btn guide-venue-nav guide-venue-nav-empty" type="button" data-navigation-settings>设置场馆导航 <span>↗</span></button>';
         const adapted=guideMarkup({state,x,i,field,esc,image,navigation,preset,kindLabel,scope});
         if(adapted)return adapted;
-        return '<article class="guide-access'+(x.image?' has-media':'')+'" id="guide-'+esc(x.id||String(i))+'" data-oe-item="guide" data-oe-index="'+i+'"><div class="guide-access-copy"><div class="guide-access-head"><span class="guide-chapter-no guide-access-no">'+String(i+1).padStart(2,'0')+'</span><b class="guide-access-heading">'+field('guide.items.'+i+'.title',x.title||'','span')+'</b><small class="guide-access-label">'+esc(x.label||kindLabel[preset]||'GUIDE')+'</small></div><div class="guide-access-rule"></div><div class="guide-body">'+field('guide.items.'+i+'.text',x.text||'','p')+'</div>'+navigation+'</div>'+image+'</article>';
+        return '<article class="guide-access'+(x.image?' has-media':'')+'" id="guide-'+scope+'-'+esc(x.id||String(i))+'" data-oe-item="guide" data-oe-index="'+i+'"><div class="guide-access-copy"><div class="guide-access-head"><span class="guide-chapter-no guide-access-no">'+String(i+1).padStart(2,'0')+'</span><b class="guide-access-heading">'+field('guide.items.'+i+'.title',x.title||'','span')+'</b><small class="guide-access-label">'+esc(x.label||kindLabel[preset]||'GUIDE')+'</small></div><div class="guide-access-rule"></div><div class="guide-body">'+field('guide.items.'+i+'.text',x.text||'','p')+'</div>'+navigation+'</div>'+image+'</article>';
       }
       const adapted=guideMarkup({state,x,i,field,esc,image:'',navigation:'',preset,kindLabel,scope});
       if(adapted)return adapted;
-      return '<article class="guide-chapter guide-kind-'+esc(preset)+'" id="guide-'+esc(x.id||String(i))+'" data-oe-item="guide" data-oe-index="'+i+'"><span class="guide-chapter-no">'+String(i+1).padStart(2,'0')+'</span><div class="guide-chapter-main"><div class="guide-chapter-head"><b>'+field('guide.items.'+i+'.title',x.title||'','span')+'</b><small>'+esc(x.label||kindLabel[preset]||'GUIDE')+'</small></div><div class="guide-body">'+field('guide.items.'+i+'.text',x.text||'','p')+'</div></div></article>';
+      return '<article class="guide-chapter guide-kind-'+esc(preset)+'" id="guide-'+scope+'-'+esc(x.id||String(i))+'" data-oe-item="guide" data-oe-index="'+i+'"><span class="guide-chapter-no">'+String(i+1).padStart(2,'0')+'</span><div class="guide-chapter-main"><div class="guide-chapter-head"><b>'+field('guide.items.'+i+'.title',x.title||'','span')+'</b><small>'+esc(x.label||kindLabel[preset]||'GUIDE')+'</small></div><div class="guide-body">'+field('guide.items.'+i+'.text',x.text||'','p')+'</div></div></article>';
     };
     const home=$('#guide-home .guide-home-grid');if(home)home.innerHTML=items.slice(0,homeCount).map((x,i)=>card(x,i,'home')).join('');
     const trafficBox=mount('guide-traffic'),rulesBox=mount('guide-rules');
     if(trafficBox||rulesBox){
       const traffic=items.filter(x=>x.preset==='traffic'),rules=items.filter(x=>x.preset!=='traffic');
-      if(trafficBox)trafficBox.innerHTML='<div class="guide-detail-content">'+traffic.map((x,i)=>card(x,i,'detail')).join('')+'</div>';
-      if(rulesBox)rulesBox.innerHTML='<div class="guide-detail-content">'+rules.map((x,i)=>card(x,i,'detail')).join('')+'</div>';
+      if(trafficBox)trafficBox.innerHTML='<div class="guide-detail-content">'+traffic.map((x,i)=>card(x,i,'detail-traffic')).join('')+'</div>';
+      if(rulesBox)rulesBox.innerHTML='<div class="guide-detail-content">'+rules.map((x,i)=>card(x,i,'detail-rules')).join('')+'</div>';
     }
     // 05/06 keep the guide inline: prefer the home section over any leftover hidden page, because
     // document order alone used to let the hidden #guide page take the cards.

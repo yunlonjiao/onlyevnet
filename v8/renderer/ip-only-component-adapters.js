@@ -149,7 +149,7 @@ export function activityMarkup({state,x,i,field,esc,image,scheduleInfo,venueInfo
 
 export function guideMarkup({state,x,i,field,esc,image,navigation,preset,kindLabel,scope}){
   const id=tid(state);if(usesBase(id,'guideMarkup'))return '';
-  const common=' id="guide-'+esc(x.id||String(i))+'" data-oe-item="guide" data-oe-index="'+i+'"';
+  const common=' id="guide-'+scope+'-'+esc(x.id||String(i))+'" data-oe-item="guide" data-oe-index="'+i+'"';
   const title=field('guide.items.'+i+'.title',x.title||'','span'),text=field('guide.items.'+i+'.text',x.text||'','p');
   const label=esc(x.label||kindLabel[preset]||'GUIDE');
   if(id===CM)return '<article class="cm-guide"'+common+'><div class="cm-guide-icon">'+num(i)+'</div><div class="cm-guide-body"><small>'+label+'</small><h3>'+title+'</h3>'+text+navigation+'</div>'+image+'</article>';

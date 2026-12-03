@@ -60,7 +60,7 @@ export const catalogueStyle=`
 .cc-site .cb-cover.has-art{background-size:cover}
 .cc-site .cb-cover.has-art:after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 45%,#1b1240cc);pointer-events:none}
 .cc-site .cb-cover>*{position:relative;z-index:1}
-.cc-site .cb-cover h3{-webkit-text-stroke:2px var(--cc-ink);paint-order:stroke fill;text-shadow:4px 4px 0 var(--cc-pink)}
+.cc-site .cb-cover h1{-webkit-text-stroke:2px var(--cc-ink);paint-order:stroke fill;text-shadow:4px 4px 0 var(--cc-pink)}
 .cc-site .cb-cover-badge{position:absolute;top:18px;left:18px;padding:6px 10px;background:#fff;color:var(--cc-ink);border-radius:8px;font-size:11px;font-weight:1000;letter-spacing:.15em;box-shadow:3px 3px 0 var(--cc-ink)}
 .cc-site .cb-cover-vol{font-size:12px;font-weight:900;letter-spacing:.2em;color:#fff}
 .cc-site .cb-cover-star{position:absolute;top:16px;right:22px;font-size:40px;color:#e9c46a;font-style:normal;text-shadow:3px 3px 0 var(--cc-ink)}
