@@ -17,7 +17,8 @@ export function renderProjectList({
   duplicateProjects,
   manageCollaborators,
   unpublishProject,
-  moveToTrash
+  moveToTrash,
+  retryUpload
 }) {
   const unique = dedupeProjects(projects);
   if (unique.length !== projects.length) writeProjects(unique);
@@ -39,6 +40,7 @@ export function renderProjectList({
     .forEach(project => {
       const frag = document.querySelector('#projectCardTemplate').content.cloneNode(true);
       const card = frag.querySelector('.project-card');
+      const pending = !!project.pendingUpload;
       const status = project.siteUrl ? 'published' : 'draft';
       card.dataset.projectId = project.id;
       card.classList.toggle('is-selected', selected.has(project.id));
@@ -73,13 +75,18 @@ export function renderProjectList({
 
       const statusEl = card.querySelector('.project-status');
       const stale = hasUnpublishedChanges(project);
-      statusEl.textContent = stale ? '有未发布修改' : status === 'published' ? '已发布' : '草稿';
+      statusEl.textContent = pending ? '尚未上传' : stale ? '有未发布修改' : status === 'published' ? '已发布' : '草稿';
+      statusEl.classList.toggle('pending-pill', pending);
       statusEl.classList.toggle('published', status === 'published' && !stale);
-      statusEl.classList.toggle('stale-pill', stale);
+      statusEl.classList.toggle('stale-pill', stale || pending);
 
-      card.querySelector('.edit-project').onclick = () => {
-        location.href = studioUrl(project);
-      };
+      const edit = card.querySelector('.edit-project');
+      if (pending) {
+        edit.textContent = '重新上传';
+        edit.onclick = () => retryUpload(project);
+      } else {
+        edit.onclick = () => { location.href = studioUrl(project); };
+      }
       const open = card.querySelector('.open-site');
       const unpublish = card.querySelector('.unpublish-site');
       if (project.siteUrl) {

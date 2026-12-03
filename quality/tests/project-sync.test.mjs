@@ -8,7 +8,7 @@ function makeSync({projects, states = {}, remoteIds = new Set()}) {
   const sync = createProjectSync({
     session: () => true,
     getProjects: () => projects,
-    commitProjects: () => {},
+    commitProjects: next => { projects.splice(0, projects.length, ...next); },
     getTrash: () => trash,
     commitTrash: next => trash.splice(0, trash.length, ...next),
     listTrash: async () => [{id: 'prj_deleted', name: '已删除', templateId: '01-ip-only', deletedAt: '2026-01-01'}],
@@ -29,7 +29,7 @@ test('uploads local projects through the idempotent cloud endpoint', async () =>
   const report = await sync.uploadLocalProjects(new Set());
   assert.equal(report.uploaded, 1);
   assert.equal(report.failed, 0);
-  assert.equal(projects[0].cloudProjectId, 'prj_local-a');
+  assert.equal(projects.length, 0);
   assert.equal(saved.length, 1);
   assert.equal(saved[0].config.templateId, '01-ip-only');
 });

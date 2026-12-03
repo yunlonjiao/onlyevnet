@@ -1,7 +1,6 @@
 import {makeProjectBackup,restoreProjectBackup} from '/admin/project-backup.js';
 import {createProjectSync} from '/admin/project-sync.js';
 import {renderProjectList} from '/admin/project-list.js';
-import {createSettings} from '/admin/settings.js';
 import {renderRecycleBin,updateRecycleBar} from '/admin/recycle-bin.js';
 import {createStats} from '/admin/stats.js';
 import {createFeedback} from '/admin/feedback.js';
@@ -116,16 +115,7 @@ const projectSync=createProjectSync({
   defaultTemplateId:DEFAULT_TEMPLATE_ID
 });
 
-const settings=createSettings({
- session:readCloudSession,
- getProjects:()=>projects,
- getTrash:()=>trash,
- projectSync,
- listProjects:listCloudProjects,
- listTrash:listCloudTrash,
- restoreCloudProjects:()=>restoreCloudProjects(),
- syncCloudTrash:()=>syncCloudTrash()
-});
+
 const stats=createStats({
  getProjects:()=>projects,
  projectOptionLabel,
@@ -210,11 +200,7 @@ function renderStatsProjects(){stats.renderProjects()}
 function renderCollectProjects(){collection.renderProjects()}
 async function loadCollect(){return collection.load()}
 
-function renderSyncReport(){settings.renderReport()}
-function renderSettings(){
- settings.render();
- $('#newRecoveryBox').hidden=true;authSetMessage('changePasswordMessage','');authSetMessage('rotateRecoveryMessage','');
-}
+function renderSettings(){const session=readCloudSession();$('#settingsUsername').textContent=session?.username||'';$('#newRecoveryBox').hidden=true;authSetMessage('changePasswordMessage','');authSetMessage('rotateRecoveryMessage','')}
 /* Projects saved in the cloud on another device appear here after signing in. */
 async function syncCloudTrash(){await projectSync.pullTrash()}
 async function runCloudImport(){
@@ -229,7 +215,11 @@ async function runCloudImport(){
  }catch(err){console.warn('[admin] cloud pull failed',err)}
  cloudImporting=false;cloudImportDone=true;
  if(eb)eb.textContent='还没有活动项目';if(epP)epP.textContent='还没有活动，先去模板库挑一个模板。';
- renderSyncReport();
+}
+async function retryUpload(project){
+ await runCloudImport();
+ const still=projects.find(item=>item.id===project.id);
+ if(still)alert('仍然上传失败：'+(still.pendingUpload?'请检查网络后重试。':'本地数据缺失。'));
 }
 async function restoreCloudProjects(){
  if(cloudImportPromise)return cloudImportPromise;
@@ -336,7 +326,7 @@ function renderProjects(filter=''){
  const result=renderProjectList({
   projects,filter,selected,selectMode,
   getTemplate,formatTime,studioUrl,hasUnpublishedChanges,writeProjects,renderOverview,updateSelectBar,
-  duplicateProjects,manageCollaborators,unpublishProject,moveToTrash
+  duplicateProjects,manageCollaborators,unpublishProject,moveToTrash,retryUpload
  });
  projects=result.projects;visibleIds=result.visibleIds;
 }
@@ -491,7 +481,6 @@ $('#changePasswordForm').addEventListener('submit',async e=>{
   }catch(err){authSetMessage('changePasswordMessage',authNetworkMessage(err),'error')}
   finally{btn.disabled=false}
 });
-$('#diagRefreshBtn')?.addEventListener('click',()=>settings.sync());
 $('#rotateRecoveryBtn').onclick=async()=>{
   if(!confirm('重新生成后，旧找回码作废。继续？'))return;
   authSetMessage('rotateRecoveryMessage','');

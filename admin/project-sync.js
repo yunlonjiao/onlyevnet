@@ -22,6 +22,7 @@ export function createProjectSync({
   uploadImage,
   getCloudId,
   setCloudId,
+  removeState,
   readLocalState,
   defaultTemplateId
 }) {
@@ -72,6 +73,7 @@ export function createProjectSync({
     if (!session()) return report;
     resetReport();
     let changed = false;
+    const removed = new Set();
     for (const project of getProjects()) {
       const templateId = project.templateId || defaultTemplateId;
       const linked = project.cloudProjectId || getCloudId(templateId, project.id) || '';
@@ -96,15 +98,19 @@ export function createProjectSync({
         project.localProjectId = project.id;
         project.updatedAt = new Date().toISOString();
         setCloudId(templateId, project.id, cloudProjectId);
+        removeState?.(project);
+        removed.add(project.id);
         report.uploaded++;
-        changed = true;
       } catch (err) {
+        project.pendingUpload = true;
         report.failed++;
         report.lastError = (project.name || project.id) + '：' + (err?.message || '上传失败');
         console.warn('[project-sync] upload failed', project.id, err);
+        changed = true;
       }
     }
-    if (changed) commitProjects(getProjects());
+    if (removed.size) commitProjects(getProjects().filter(project => !removed.has(project.id)));
+    else if (changed) commitProjects(getProjects());
     return report;
   }
 
