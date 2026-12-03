@@ -6,7 +6,7 @@ export function customPageItemInspectorHtml(page,item,index,preset,escapeHtml){
   const fields=fieldsBlock([
     fieldRow(escapeHtml(preset.titleLabel),'<input data-custom-item-field="title" value="'+escapeHtml(item.title||'')+'">'),
     fieldRow(escapeHtml(preset.metaLabel),'<input data-custom-item-field="meta" value="'+escapeHtml(item.meta||'')+'">'),
-    fieldRow(escapeHtml(preset.textLabel),'<textarea data-custom-item-field="text" rows="4">'+escapeHtml(item.text||'')+'</textarea>'),
+    fieldRow(escapeHtml(preset.textLabel),'<textarea data-custom-item-field="text" rows="1">'+escapeHtml(item.text||'')+'</textarea>'),
     fieldRow('外部链接（可选）','<input data-custom-item-field="url" value="'+escapeHtml(item.url||'')+'">')
   ]);
   return head+fields+
