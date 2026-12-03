@@ -92,9 +92,7 @@ export const featuresStyle = `/* Feature v8.40.51: consistent full-width editori
  padding:clamp(16px,2vw,28px)!important;
  row-gap:0!important;
 }
-.trip-site .trip-feature .featured-activity-grid>:nth-child(1){
- grid-column:1 / 11!important;grid-row:1!important;margin:0!important;z-index:1;
-}
+
 .trip-site .trip-feature .featured-activity-grid>:nth-child(2){
  grid-column:4 / 13!important;grid-row:2!important;margin-top:-58px!important;z-index:2;
 }
@@ -145,7 +143,7 @@ export const featuresStyle = `/* Feature v8.40.51: consistent full-width editori
 .trip-site .trip-ticket-list .scrap-pass-watermark{width:86px!important;height:86px!important}
 .trip-site .trip-ticket-list .ticket-grid h3{font-size:clamp(17px,1.5vw,23px)!important;line-height:1.25!important}
 }
-@media(max-width:900px){.trip-site .trip-feature .featured-activity-grid>*{margin:0!important}.trip-site .trip-ticket-list .ticket-grid{gap:12px!important}.trip-site .trip-ticket-list .scrap-pass{min-height:112px!important}.trip-site .trip-ticket-list .scrap-pass-main{padding:12px 15px!important}
+@media(max-width:900px){.trip-site .trip-ticket-list .ticket-grid{gap:12px!important}.trip-site .trip-ticket-list .scrap-pass{min-height:112px!important}.trip-site .trip-ticket-list .scrap-pass-main{padding:12px 15px!important}
 }/* v8.40.54: moderate size correction after compact v8.40.53.
    Keep stagger and content flow,restore readable card and ticket proportions. */
 @media(min-width:901px){
@@ -275,7 +273,7 @@ export const featuresStyle = `/* Feature v8.40.51: consistent full-width editori
  object-fit:cover!important;object-position:center!important;
  padding:0!important;margin:0!important;max-width:none!important;
 }
-@media(max-width:900px){.trip-site .trip-map.oe-editorial-section>.trip-map-paper{padding:0!important}.trip-site .trip-map-paper .map-static{height:clamp(330px,60vw,540px)!important}.trip-site .trip-ticket-list .scrap-pass{min-height:175px!important}
+@media(max-width:900px){.trip-site .trip-map.oe-editorial-section>.trip-map-paper{padding:0!important}.trip-site .trip-ticket-list .scrap-pass{min-height:175px!important}
 }/* v8.40.57 — undo mistaken full-width feature cards.
    Restore three staggered magazine widths and increase only their height. */
 @media(min-width:901px){
