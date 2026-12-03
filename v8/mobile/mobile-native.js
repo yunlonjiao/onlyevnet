@@ -159,7 +159,7 @@
       const idx = Math.max(0, order.indexOf(next));
       const main = app.querySelector('.mn-main');
       if (main) main.scrollLeft = 0;
-      if (next === 'pages') { screens.pages.scrollTop = 0; screens.pages.scrollLeft = 0; }
+      if (next === 'pages') { fromManager = false; screens.pages.scrollTop = 0; screens.pages.scrollLeft = 0; }
       track.style.transform = 'translateX(' + (-idx * 100) + '%)';
       document.body.classList.toggle('m-native-fields', next === 'fields');
       syncTitle();
@@ -263,7 +263,7 @@
     });
     screens.contents.addEventListener('click', (event) => {
       const customNav = event.target.closest('[data-custom-page-nav]');
-      if (customNav) { setTimeout(() => show(customNav.dataset.customPageNav === 'settings' ? 'fields' : 'items'), 80); }
+      if (customNav) { const next = customNav.dataset.customPageNav === 'settings' ? 'fields' : 'items'; fromManager = next === 'items'; setTimeout(() => show(next), 80); }
       const hit = event.target.closest('[data-page-tool],[data-page-content-manager]');
       if (hit) lastSection = hit.dataset.pageTool || hit.dataset.pageContentManager || '';
       const manager = event.target.closest('[data-page-content-manager]');
@@ -277,6 +277,7 @@
         setTimeout(() => show('items'), 80);
       }
     }, true);
+    document.addEventListener('oe-mobile-nested-manager', () => { fromManager = true; });
     screens.items.addEventListener('click', (event) => {
       if (event.target.closest('[data-open-item]')) { fromManager = true; setTimeout(() => show('fields'), 100); }
       if (event.target.closest('[data-street-open]')) { fromManager = true; setTimeout(() => show('fields'), 100); }

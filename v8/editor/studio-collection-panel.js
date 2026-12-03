@@ -30,6 +30,7 @@ function addPresetItem(collection,key){
 }
 
 function openCollectionManager(collection,selectedIndex=-1){
+  try{document.dispatchEvent(new CustomEvent('oe-mobile-nested-manager'))}catch(e){}
   setLast(collection,selectedIndex);
   if(selectedIndex<0){const m=contentManagerMeta[collection];if(m)try{setInspector('内容',m.title,'<div class="inspector-note">选择左侧条目开始编辑</div>')}catch(e){}}
  const editor=editorContractFor(state.templateId);
