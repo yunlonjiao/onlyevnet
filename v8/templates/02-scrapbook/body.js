@@ -48,12 +48,11 @@ export const previewBody = `
   <main id="top">
     <section class="trip-hero hero oe-home-only" id="home">
       <div class="trip-hero-visual">
-        <div class="kv"><span class="trip-kv-placeholder" aria-hidden="true">TRAVEL DIARY<small>A SIDE / GOOD MEMORIES</small></span></div>
+        <div class="kv"></div>
         
       </div>
       <div class="trip-hero-copy hero-copy">
         <div class="trip-route">EVENT DIARY · <span data-oe-field="date">2030.01.01</span></div>
-        <h1 data-oe-field="eventName">BILIBILI ONLY</h1>
         <p data-oe-field="tagline">一次相遇，一段值得珍藏的旅程。</p>
       </div>
     </section>

@@ -10,7 +10,7 @@ export const layoutStyle = `/* v8.40.1 — purpose-built travel editorial art di
 .trip-ticket{background:#f2ddbc}
 .trip-hero{grid-template-columns:minmax(0,1.35fr) minmax(360px,.65fr);background:#e5f2f2;min-height:760px}
 .trip-hero-visual{overflow:hidden;background:radial-gradient(circle at 22% 14%,#fff9d5 0 8%,transparent 9%),linear-gradient(145deg,#b9dce7 0%,#d9eceb 43%,#f6ebe0 100%);min-height:700px}
-.trip-hero-visual:after{content:"TRAVEL DIARY / 02";position:absolute;right:25px;top:22px;font:800 10px/1.3 monospace;letter-spacing:.18em;color:#37596a;writing-mode:vertical-rl}
+
 .trip-hero-visual .kv{inset:5vw 9% 4.5vw 7%;border:10px solid white;border-bottom-width:44px;transform:rotate(-1deg);box-shadow:16px 22px 40px rgba(37,61,65,.19);transition:transform .8s cubic-bezier(.2,.8,.2,1)}
 .trip-hero-visual:hover .kv{transform:rotate(0) scale(1.018)}
 .trip-hero-copy{background:#f7f4e9;padding:6vw 4vw 5vw 4vw}
