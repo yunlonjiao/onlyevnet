@@ -11,6 +11,8 @@ function open(collection,index){
  const itemActions=itemActionsHtml(collection);
  setInspector('内容',meta.title+' · '+itemTitle,itemInspectorHeadHtml(index,count)+'<div class="item-fields">'+itemFieldsHtml(inspectorFields,item,esc,isLong)+'</div>'+media+guideMedia+extraInspector(collection,index,item)+itemActions);
  inspector.querySelectorAll('textarea').forEach(fitTextarea);
+ let previewRefreshTimer=0;
+ const refreshPreviewSoon=()=>{clearTimeout(previewRefreshTimer);previewRefreshTimer=setTimeout(()=>send({type:'OE_REPLACE_STATE',state:getState()}),180)};
  try{const h=inspector.querySelector('textarea[data-key="setlist"]');
   if(h&&!h.dataset.chips){h.dataset.chips='1';
    const wrap=document.createElement('div');wrap.className='chip-editor';
@@ -35,13 +37,14 @@ function open(collection,index){
      if(!started){checkpoint();started=true}
      const key=e.target.dataset.key;
      let value=e.target.value;
-     item[key]=value;save();if(key==='url'||key==='target')send({type:'OE_REPLACE_STATE',state:getState()});else send({type:'OE_PATCH_FIELD',path:collectionPath(collection,index,key),value});
+     item[key]=value;save();if(key==='url'||key==='target')send({type:'OE_REPLACE_STATE',state:getState()});else{send({type:'OE_PATCH_FIELD',path:collectionPath(collection,index,key),value});refreshPreviewSoon()}
      if(e.target.tagName==='TEXTAREA')fitTextarea(e.target);
    });
    input.addEventListener('blur',e=>{
      if(e.target.type==='color')return;
      const key=e.target.dataset.key,cleaned=cleanValue(e.target.value);
      if(cleaned!==e.target.value){e.target.value=cleaned;item[key]=cleaned;save();if(key==='url'||key==='target')send({type:'OE_REPLACE_STATE',state:getState()});else send({type:'OE_PATCH_FIELD',path:collectionPath(collection,index,key),value:cleaned});if(e.target.tagName==='TEXTAREA')fitTextarea(e.target)}
+   send({type:'OE_REPLACE_STATE',state:getState()});
    });
  });
  inspector.querySelectorAll('[data-ref]').forEach(sel=>sel.addEventListener('change',e=>{checkpoint();item[e.target.dataset.ref]=e.target.value;save();send({type:'OE_REPLACE_STATE',state})}));
