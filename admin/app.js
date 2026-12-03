@@ -1,5 +1,6 @@
 import {makeProjectBackup,restoreProjectBackup} from '/admin/project-backup.js';
 import {createProjectSync} from '/admin/project-sync.js';
+import {renderProjectList} from '/admin/project-list.js';
 import {listTemplates,TEMPLATE_GROUPS,DEFAULT_TEMPLATE_ID,getTemplate} from '/v8/templates/registry.js';
 import {mountCost,copyCost,removeCost} from '/admin/cost.js';
 import {mountDeadlines} from '/admin/deadlines.js';
@@ -556,60 +557,13 @@ async function addCollabMember(){
  try{await addProjectMember(ctx.cid,name);msg.textContent='已添加：'+name;$('#collabName').value='';await refreshCollabDialog()}
  catch(err){msg.textContent=err&&err.message||'添加失败'}
 }
-function dedupeProjects(list){
-  const seen=new Set(),out=[];
-  for(const p of [...list].sort((a,b)=>String(b.updatedAt||'').localeCompare(String(a.updatedAt||'')))){
-    const keys=[p.cloudProjectId&&'c:'+p.cloudProjectId,p.localProjectId&&'l:'+p.localProjectId,'i:'+p.id].filter(Boolean);
-    if(keys.some(k=>seen.has(k)))continue;
-    keys.forEach(k=>seen.add(k));out.push(p);
-  }
-  return out;
-}
 function renderProjects(filter=''){
-  const unique=dedupeProjects(projects);
-  if(unique.length!==projects.length){projects=unique;writeProjects(projects)}
-  const term=filter.trim().toLocaleLowerCase(),grid=$('#projectGrid'),empty=$('#emptyProjects');
-  grid.innerHTML='';
-  const visible=projects.filter(p=>!term||String(p.name||'').toLocaleLowerCase().includes(term));
-  visibleIds=visible.map(p=>p.id);
-  $('#projectCount').textContent=String(projects.length);
-  renderOverview();
-  empty.hidden=projects.length>0;
-  visible.sort((a,b)=>String(b.updatedAt||'').localeCompare(String(a.updatedAt||''))).forEach(project=>{
-    const frag=$('#projectCardTemplate').content.cloneNode(true),card=frag.querySelector('.project-card');
-    const status=project.siteUrl?'published':'draft';
-    card.dataset.projectId=project.id;
-    card.classList.toggle('is-selected',selected.has(project.id));
-    const pick=card.querySelector('.card-select'),pickInput=pick.querySelector('input');
-    pick.hidden=!selectMode;pickInput.checked=selected.has(project.id);
-    pickInput.onchange=()=>{pickInput.checked?selected.add(project.id):selected.delete(project.id);card.classList.toggle('is-selected',pickInput.checked);updateSelectBar()};
-    card.querySelector('.duplicate-project').onclick=async()=>{await duplicateProjects([project])};
-     const collabBtn=card.querySelector('.collab-project');if(collabBtn)collabBtn.onclick=()=>manageCollaborators(project);
-    card.querySelector('.project-card-title b').textContent=project.name||'未命名活动';
-    card.querySelector('.project-card-title span').textContent=project.siteUrl||'尚未发布游客网站';
-     if(project.shared){const sb=document.createElement('span');sb.className='shared-badge';sb.textContent='共享';card.querySelector('.project-card-title b').after(sb)}
-    card.querySelector('.project-template').textContent=getTemplate(project.templateId)?.label||project.templateId||'模板';
-    const timeEl=card.querySelector('.project-time');timeEl.textContent='更新 '+formatTime(project.updatedAt);
-    
-    const st=card.querySelector('.project-status'),stale=hasUnpublishedChanges(project);st.textContent=stale?'有未发布修改':status==='published'?'已发布':'草稿';st.classList.toggle('published',status==='published'&&!stale);st.classList.toggle('stale-pill',stale);
-    card.querySelector('.edit-project').onclick=()=>location.href=studioUrl(project);
-    const open=card.querySelector('.open-site'),unpublish=card.querySelector('.unpublish-site');
-    if(project.siteUrl){
-      open.hidden=false;open.href=project.siteUrl;unpublish.hidden=false;
-      open.addEventListener('click',e=>{
-        e.preventDefault();
-        const url=String(project.siteUrl||'').trim();
-        if(!/^https?:\/\//i.test(url)){alert('这个项目没有有效的游客网站地址。');return}
-        const win=window.open(url,'_blank','noopener');
-        if(!win)location.href=url;
-      });
-    }
-    unpublish.onclick=()=>unpublishProject(project);
-    card.querySelector('.delete-project').onclick=()=>moveToTrash([project]);
-    grid.appendChild(frag);
-  });
-  if(!visible.length&&projects.length){grid.innerHTML='<div class="empty-projects" style="grid-column:1/-1"><b>没有找到匹配项目</b><p>换一个关键词试试。</p></div>'}
-  updateSelectBar();
+ const result=renderProjectList({
+  projects,filter,selected,selectMode,
+  getTemplate,formatTime,studioUrl,hasUnpublishedChanges,writeProjects,renderOverview,updateSelectBar,
+  duplicateProjects,manageCollaborators,unpublishProject,moveToTrash
+ });
+ projects=result.projects;visibleIds=result.visibleIds;
 }
 function showPage(name){
   qa('[data-admin-page]').forEach(b=>b.classList.toggle('active',b.dataset.adminPage===name));
