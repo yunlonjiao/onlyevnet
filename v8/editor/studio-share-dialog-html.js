@@ -3,7 +3,7 @@ import {mediaFieldHtml} from './media-field-html.js';
 export function shareDialogHtml(state,publishRecord,channels,escapeHtml){
   state.seo??={};
   const seo=state.seo,url=publishRecord?.url||'',host=url?url.replace(/^https?:\/\//,'').replace(/\/$/,''):'发布后显示网址';
-  const title=seo.ogTitle||seo.pageTitle||state.eventName||'活动网站',desc=seo.ogDescription||seo.metaDescription||state.tagline||'',img=seo.ogImage||state.heroImage||'';
+  const title=seo.ogTitle||seo.pageTitle||state.eventName||'活动网站',desc=seo.ogDescription||seo.metaDescription||state.tagline||'',img=seo.ogImage||state.heroImage||state.mobileHeroImage||'';
   return '<section class="share-block"><h3>网站地址</h3>'+(url?'<div class="share-url"><b>'+escapeHtml(url)+'</b><button type="button" data-share-copy-url>复制链接</button><button type="button" data-share-open>打开网站 ↗</button></div>':'<p class="inspector-note">还没有发布。发布后这里会显示游客网址。</p>')+'</section>'+
   (url?'<section class="share-block"><h3>二维码</h3><div class="share-qr"><div id="shareQr" aria-label="活动网站二维码"></div><div><p class="inspector-note">印在海报或写进群公告，扫一下就能打开活动网站。</p><button type="button" id="shareQrSave">下载二维码</button></div></div></section>':'')+
   (url?'<section class="share-block"><h3>各平台的宣传链接</h3><p class="inspector-note">不同平台发不同的链接，后台「数据统计」里就能看到哪个平台带来的访问多。</p>'+channels.map(c=>'<div class="share-channel"><b>'+c.label+'</b><code>'+escapeHtml(url.replace(/\/$/,'')+'/?from='+c.key)+'</code><button type="button" data-share-channel="'+c.key+'">复制</button></div>').join('')+'</section>':'')+

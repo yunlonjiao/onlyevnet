@@ -9,7 +9,7 @@ export function catalogueBookData(state){
   const maps=[...(first?[{image:first,title:String(state?.venueMap?.imageTitle||'')}]:[]),...(Array.isArray(state?.venueMap?.more)?state.venueMap.more:[]).filter(m=>String(m?.image||'').trim()).map(m=>({image:String(m.image),title:String(m.title||'')}))];
   return {
     eventName:String(state?.eventName||''),date:String(state?.date||''),location:String(state?.location||''),venue:String(state?.edition||''),
-    tagline:String(state?.tagline||''),cover:String(state?.heroImage||''),
+    tagline:String(state?.tagline||''),cover:String(state?.heroImage||state?.mobileHeroImage||''),
     rules:(state?.guide?.items||[]).filter(g=>g.preset!=='traffic').slice(0,6).map(g=>({title:String(g.title||''),text:String(g.text||'').split('\n').filter(Boolean).slice(0,4).join('\n')})),
     traffic:(state?.guide?.items||[]).filter(g=>g.preset==='traffic').map(g=>({title:String(g.title||'交通到达'),text:String(g.text||'')}))[0]||null,
     transitImage:String(state?.venueMap?.transitImage||''),

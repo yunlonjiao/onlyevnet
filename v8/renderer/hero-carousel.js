@@ -3,7 +3,7 @@ export function heroCarouselItems(state){
   const out=[];
   const seen=new Set();
   const add=(image,label,kind)=>{const src=String(image||'').trim();if(!src||seen.has(src))return;seen.add(src);out.push({src,label:String(label||'').trim(),kind})};
-  add(state?.heroImage,state?.eventName||'活动主视觉','主视觉');
+  add(state?.heroImage||state?.mobileHeroImage,state?.eventName||'活动主视觉','主视觉');
   (state?.streets||[]).forEach(s=>add(s?.image,s?.name||'街道','街道'));
   (state?.booths||[]).forEach(b=>{
     add(b?.logo,b?.name||b?.no||'社团','社团');

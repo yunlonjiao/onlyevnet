@@ -265,7 +265,7 @@ export function createStandaloneExporter({getState,previewStyle,runtimeExtraStyl
     const canonical=String(seo.canonical||'').trim();
     const ogTitle=String(seo.ogTitle||title).trim();
     const ogDescription=String(seo.ogDescription||description).trim();
-    const ogImage=String(seo.ogImage||state.heroImage||'').trim();
+    const ogImage=String(seo.ogImage||state.heroImage||state.mobileHeroImage||'').trim();
     const meta=[
       '<title>'+esc(title)+'</title>',
       description?'<meta name="description" content="'+esc(description)+'">':'',
