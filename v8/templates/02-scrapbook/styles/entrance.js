@@ -22,17 +22,14 @@ export const entranceStyle = `/* v8.40.87 — youthful journey entrance{display:
 @keyframes oe-journey-move{from{offset-distance:0%}to{offset-distance:100%}}
 @keyframes oe-journey-photo{to{opacity:1;transform:rotate(-4deg) scale(1)}}
 @keyframes oe-journey-cloud{to{transform:translateX(38px)}}
-@keyframes oe-journey-depart{to{transform:scale(1.035);filter:brightness(1.07)}}
-@media(max-width:760px){.scrap-entry .scrap-entry-gate{height:100dvh;min-height:0;padding:22px 20px 48px!important;overflow:auto!important}.scrap-entry .entry-ticket-title{font-size:clamp(37px,10vw,65px)!important}.scrap-entry .entry-ticket-subtitle{font-size:15px!important}.scrap-entry .skip{bottom:15px;right:14px}
-}
-@media(prefers-reduced-motion:reduce){.scrap-entry.entry-playing .scrap-entry-gate{
+@keyframes oe-journey-depart{to{transform:scale(1.035);filter:brightness(1.07)}}@media(max-width:760px){.scrap-entry .scrap-entry-gate{height:100dvh;min-height:0;padding:22px 20px 48px!important;overflow:auto!important}.scrap-entry .entry-ticket-title{font-size:clamp(37px,10vw,65px)!important}.scrap-entry .entry-ticket-subtitle{font-size:15px!important}.scrap-entry .skip{bottom:15px;right:14px}
+}@media(prefers-reduced-motion:reduce){.scrap-entry.entry-playing .scrap-entry-gate{
  animation:none!important;transform:none!important;opacity:1!important}
 }/* Trigger journey on direct click{animation-play-state:paused!important}.scrap-entry.entry-playing .scrap-entry-gate{
  animation:oe-journey-depart .45s ease 2.45s both!important;
 }.scrap-entry.entry-playing .scrap-entry-gate{
  animation:oe-journey-depart .52s 2.2s ease both!important;
-}
-@media(prefers-reduced-motion:reduce){.scrap-entry.entry-playing .scrap-entry-gate{animation:none!important}
+}@media(prefers-reduced-motion:reduce){.scrap-entry.entry-playing .scrap-entry-gate{animation:none!important}
 }/* v8.40.89: Template 01-compatible entrance visibility gate.
    Editor/normal site never shows the entrance; only explicit preview
    (or animation editor) enables it. Playback still requires entry-playing. */
@@ -42,11 +39,8 @@ html.oe-entry-preview .scrap-entry.loader{display:grid!important}html:not(.oe-en
 }/* v8.40.91: minimal dashed road and single moving car. */
 .scrap-entry.loader{background:#e6f3ee!important}.scrap-entry .scrap-entry-gate{display:grid!important;place-items:center!important;padding:0!important}.scrap-entry.entry-playing .scrap-entry-gate{animation:oe-simple-car-exit .5s 5.35s ease both!important}.scrap-entry .skip{position:fixed!important;bottom:24px!important;right:28px!important}
 @keyframes oe-simple-car-drive{from{offset-distance:0%}to{offset-distance:100%}}
-@keyframes oe-simple-car-exit{to{opacity:0;transform:scale(1.015)}}
-@media(max-width:760px){}
-@media(prefers-reduced-motion:reduce){.scrap-entry.entry-playing .scrap-entry-gate{animation:none!important}}/* v8.40.92: separate wide and portrait travel routes with light travel doodles. */
-.scrap-entry .journey-scene-shell{width:100%;height:100%;min-height:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0;padding:clamp(20px,4vh,50px) 0!important;box-sizing:border-box}.scrap-entry .journey-kicker{font:850 clamp(13px,1.5vw,20px)/1.5 "Microsoft YaHei",sans-serif;letter-spacing:.16em;color:#426b70;text-align:center}.scrap-entry .journey-kicker span{color:#e48c8f}
-@media(max-width:760px){.scrap-entry .journey-scene-shell{padding:clamp(20px,4vh,42px) 0!important}.scrap-entry .journey-kicker{font-size:14px!important}
+@keyframes oe-simple-car-exit{to{opacity:0;transform:scale(1.015)}}@media(prefers-reduced-motion:reduce){.scrap-entry.entry-playing .scrap-entry-gate{animation:none!important}}/* v8.40.92: separate wide and portrait travel routes with light travel doodles. */
+.scrap-entry .journey-scene-shell{width:100%;height:100%;min-height:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0;padding:clamp(20px,4vh,50px) 0!important;box-sizing:border-box}.scrap-entry .journey-kicker{font:850 clamp(13px,1.5vw,20px)/1.5 "Microsoft YaHei",sans-serif;letter-spacing:.16em;color:#426b70;text-align:center}.scrap-entry .journey-kicker span{color:#e48c8f}@media(max-width:760px){.scrap-entry .journey-scene-shell{padding:clamp(20px,4vh,42px) 0!important}.scrap-entry .journey-kicker{font-size:14px!important}
 }/* v8.40.93: summer picture-book ambience; NOW LOADING is the only copy. */
 .scrap-entry.loader{background:linear-gradient(180deg,#cfedf3 0%,#e7f4ec 65%,#d9ebcd 100%)!important}.scrap-entry .scrap-entry-gate{background:transparent!important}.scrap-entry .journey-scene-shell{position:relative}.scrap-entry .journey-scene-shell:before{
  content:"";position:absolute;top:12%;right:12%;width:clamp(60px,9vw,135px);
@@ -56,8 +50,7 @@ html.oe-entry-preview .scrap-entry.loader{display:grid!important}html:not(.oe-en
  order:2!important;font:850 clamp(13px,1.35vw,18px)/1.5 Arial,sans-serif!important;
  letter-spacing:.24em!important;color:#496d75!important;margin-top:4px!important;
 }.scrap-entry .journey-loading-dots{display:inline-block;min-width:1.8em;letter-spacing:.12em;animation:none}.scrap-entry.entry-playing .journey-loading-dots{animation:oe-loading-dots 1.6s steps(3,end) infinite}
-@keyframes oe-loading-dots{0%{opacity:.2}50%{opacity:1}100%{opacity:.2}}.scrap-entry .skip{font:800 11px/1 Arial,sans-serif!important;letter-spacing:.12em}
-@media(prefers-reduced-motion:reduce){.scrap-entry .journey-loading-dots{animation:none!important}}/* QA: remove legacy header spacing reserved for the eliminated LINK headline. */
+@keyframes oe-loading-dots{0%{opacity:.2}50%{opacity:1}100%{opacity:.2}}.scrap-entry .skip{font:800 11px/1 Arial,sans-serif!important;letter-spacing:.12em}@media(prefers-reduced-motion:reduce){.scrap-entry .journey-loading-dots{animation:none!important}}/* QA: remove legacy header spacing reserved for the eliminated LINK headline. */
 .trip-site .trip-community>header{justify-content:flex-start!important}.trip-site .trip-community>header h2{display:none!important}/* Existing scroll observer owns enter animations. Never cover a card's
    specialized animation with a parent-level blanket keyframe. */
 @media(prefers-reduced-motion:no-preference){
@@ -68,7 +61,6 @@ html.oe-entry-preview .scrap-entry.loader{display:grid!important}html:not(.oe-en
 @keyframes oe-clover-show{to{opacity:1}}
 @keyframes oe-clover-breathe{50%{transform:scale(1.035)}100%{transform:scale(1)}}
 @keyframes oe-clover-progress{to{transform:scaleX(1)}}
-@keyframes oe-clover-fade{to{opacity:0}}
-@media(max-width:760px){.scrap-entry .oe-clover-scene{width:min(84vw,350px)}.scrap-entry .oe-clover-progress{width:min(65vw,280px)}}
+@keyframes oe-clover-fade{to{opacity:0}}@media(max-width:760px){.scrap-entry .oe-clover-scene{width:min(84vw,350px)}.scrap-entry .oe-clover-progress{width:min(65vw,280px)}}
 
 `;

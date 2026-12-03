@@ -42,8 +42,7 @@ export const featuresStyle = `/* Feature v8.40.51: consistent full-width editori
   background:transparent!important;padding:0!important;
 }.trip-site .trip-feature .featured-activity-copy{
   background:#fff!important;color:#293946!important;padding:clamp(17px,2.2vw,30px)!important;
-}
-@media(max-width:900px){.trip-site .trip-feature.oe-editorial-section{display:grid!important;grid-template-columns:1fr!important;padding:0!important;gap:0!important}.trip-site .trip-feature.oe-editorial-section>header{grid-column:1!important;grid-row:1!important;background:#c9fb62!important}.trip-site .trip-feature.oe-editorial-section>.featured-activity-grid{
+}@media(max-width:900px){.trip-site .trip-feature.oe-editorial-section{display:grid!important;grid-template-columns:1fr!important;padding:0!important;gap:0!important}.trip-site .trip-feature.oe-editorial-section>header{grid-column:1!important;grid-row:1!important;background:#c9fb62!important}.trip-site .trip-feature.oe-editorial-section>.featured-activity-grid{
   grid-column:1!important;grid-row:2!important;display:grid!important;
   grid-template-columns:minmax(0,1fr)!important;gap:18px!important;
   padding:clamp(18px,4vw,32px)!important;min-height:0!important;
@@ -83,8 +82,7 @@ export const featuresStyle = `/* Feature v8.40.51: consistent full-width editori
 }.trip-site .trip-feature .featured-activity-grid .featured-activity-copy h2,.trip-site .trip-feature .featured-activity-grid .featured-activity-copy h3{
  font-size:clamp(24px,2.5vw,38px)!important;line-height:1.25!important;
  letter-spacing:-.025em!important;margin:8px 0 12px!important;
-}
-@media(max-width:900px){.trip-site .trip-feature .featured-activity-grid>*{margin:0!important}
+}@media(max-width:900px){.trip-site .trip-feature .featured-activity-grid>*{margin:0!important}
 }/* v8.40.53: compact overlapping editorial activities and shorter staggered tickets.
    Preserve content height and editing hooks; only visual surfaces overlap. */
 @media(min-width:901px){
@@ -142,8 +140,7 @@ export const featuresStyle = `/* Feature v8.40.51: consistent full-width editori
 .trip-site .trip-ticket-list .scrap-pass-art{max-height:140px!important}
 .trip-site .trip-ticket-list .scrap-pass-watermark{width:86px!important;height:86px!important}
 .trip-site .trip-ticket-list .ticket-grid h3{font-size:clamp(17px,1.5vw,23px)!important;line-height:1.25!important}
-}
-@media(max-width:900px){.trip-site .trip-ticket-list .ticket-grid{gap:12px!important}.trip-site .trip-ticket-list .scrap-pass{min-height:112px!important}.trip-site .trip-ticket-list .scrap-pass-main{padding:12px 15px!important}
+}@media(max-width:900px){.trip-site .trip-ticket-list .ticket-grid{gap:12px!important}.trip-site .trip-ticket-list .scrap-pass{min-height:112px!important}.trip-site .trip-ticket-list .scrap-pass-main{padding:12px 15px!important}
 }/* v8.40.54: moderate size correction after compact v8.40.53.
    Keep stagger and content flow,restore readable card and ticket proportions. */
 @media(min-width:901px){
@@ -194,8 +191,7 @@ export const featuresStyle = `/* Feature v8.40.51: consistent full-width editori
  max-height:640px!important;
 }.trip-site .trip-map-paper .map-static img{
  width:100%!important;height:100%!important;object-fit:contain!important;
-}
-@media(max-width:900px){.trip-site .trip-feature .featured-activity-grid{gap:20px!important}.trip-site .trip-ticket-list .scrap-pass{min-height:145px!important}.trip-site .trip-ticket-list .scrap-pass-main{padding:17px 19px!important}.trip-site .trip-map.oe-editorial-section>.trip-map-paper{padding:14px!important}.trip-site .trip-map-paper .map-static{height:clamp(330px,60vw,540px)!important}
+}@media(max-width:900px){.trip-site .trip-feature .featured-activity-grid{gap:20px!important}.trip-site .trip-ticket-list .scrap-pass{min-height:145px!important}.trip-site .trip-ticket-list .scrap-pass-main{padding:17px 19px!important}.trip-site .trip-map.oe-editorial-section>.trip-map-paper{padding:14px!important}.trip-site .trip-map-paper .map-static{height:clamp(330px,60vw,540px)!important}
 }/* v8.40.55: taller feature cards with safe 3-line copy and top-right action.
    Direct-child anchors stay within each card's right-hand content column. */
 @media(min-width:901px){
@@ -272,8 +268,7 @@ export const featuresStyle = `/* Feature v8.40.51: consistent full-width editori
  display:block!important;width:100%!important;height:100%!important;
  object-fit:cover!important;object-position:center!important;
  padding:0!important;margin:0!important;max-width:none!important;
-}
-@media(max-width:900px){.trip-site .trip-map.oe-editorial-section>.trip-map-paper{padding:0!important}.trip-site .trip-ticket-list .scrap-pass{min-height:175px!important}
+}@media(max-width:900px){.trip-site .trip-map.oe-editorial-section>.trip-map-paper{padding:0!important}.trip-site .trip-ticket-list .scrap-pass{min-height:175px!important}
 }/* v8.40.57 — undo mistaken full-width feature cards.
    Restore three staggered magazine widths and increase only their height. */
 @media(min-width:901px){
@@ -318,8 +313,7 @@ export const featuresStyle = `/* Feature v8.40.51: consistent full-width editori
 .trip-site .trip-ticket-list .ticket-grid>.ticket{
  box-sizing:border-box!important;
  min-height:175px!important;
-}
-@media(max-width:900px){.trip-site .trip-ticket-list .ticket-grid>.ticket{
+}@media(max-width:900px){.trip-site .trip-ticket-list .ticket-grid>.ticket{
  min-height:175px!important;height:auto!important;
 }
 }/* v8.40.60: fully opaque,seam-free KV; do not tint artwork.
@@ -344,8 +338,7 @@ body[data-oe-template="02-scrapbook"] .trip-site .trip-hero{
  display:inline-flex!important;align-items:center;gap:5px;
  color:inherit!important;text-decoration:none!important;
  cursor:pointer!important;min-width:0;
-}.trip-site .trip-event-fact .venue-nav:hover{text-decoration:underline!important;text-underline-offset:3px}.trip-site .trip-event-fact .venue-nav strong{color:inherit;font:inherit;overflow-wrap:anywhere}
-@media(max-width:900px){body[data-oe-template="02-scrapbook"] .trip-site .trip-hero-visual .kv{
+}.trip-site .trip-event-fact .venue-nav:hover{text-decoration:underline!important;text-underline-offset:3px}.trip-site .trip-event-fact .venue-nav strong{color:inherit;font:inherit;overflow-wrap:anywhere}@media(max-width:900px){body[data-oe-template="02-scrapbook"] .trip-site .trip-hero-visual .kv{
  background-image:var(--oe-hero-image-mobile,var(--oe-hero-image-desktop,none))!important;
  background-position:var(--oe-hero-focal-mobile,center)!important;
 }

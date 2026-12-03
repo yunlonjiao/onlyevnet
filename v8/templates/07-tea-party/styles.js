@@ -7,8 +7,6 @@ import {ownStyle} from './styles/ownStyle.js';
 import {featuredFix} from './styles/featuredFix.js';
 import {featuredShape} from './styles/featuredShape.js';
 import {mobileAuditStyle} from './styles/mobileAuditStyle.js';
-import {navMobileFix} from './styles/navMobileFix.js';
-import {navLegacyFix} from './styles/navLegacyFix.js';
-import {navCenterFix} from './styles/navCenterFix.js';
+import {navFix} from './styles/navFix.js';
 
-export const previewStyle=mobileAuditStyle+coreStyle+style+heroStyle+referenceStyle+ownStyle+featuredFix+menuStyle+featuredShape+navMobileFix+navLegacyFix+navCenterFix;
+export const previewStyle=mobileAuditStyle+coreStyle+style+heroStyle+referenceStyle+ownStyle+featuredFix+menuStyle+featuredShape+navFix;
