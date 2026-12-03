@@ -224,4 +224,8 @@ body[data-oe-template="02-scrapbook"] .trip-site #map-home .map-slide{
 }
 
 body[data-oe-template="02-scrapbook"] .trip-site #map-home .map-static{padding:0!important}
+
+@media(max-width:900px){
+ body[data-oe-template="02-scrapbook"] .trip-site #home-guests .scrap-polaroid{padding:22px 0!important}
+}
 `;
