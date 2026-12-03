@@ -128,4 +128,8 @@ body[data-oe-template="02-scrapbook"] .trip-site .trip-feature{background:#E8F0E
 body[data-oe-template="02-scrapbook"] .trip-site .trip-ticket-list .scrap-pass-art:not(:has(img)){display:none!important}
 
 body[data-oe-template="02-scrapbook"] .trip-site .trip-feature .featured-activity-grid{background:transparent!important}
+
+@media(max-width:900px){
+ body[data-oe-template="02-scrapbook"] .trip-site #home-guests .scrap-polaroid{width:50%!important;max-width:260px!important;margin:0 auto!important}
+}
 `;
