@@ -67,7 +67,7 @@ export function createRouter({qs:$,qsa:qa,getState,getMode,renderParticipation,o
     pages.forEach(page=>{
       const key='custom-'+page.id,label=page.title||'专题页面';
       if(desktop){const a=document.createElement('a');a.href='#'+key;a.dataset.targetMode='page';a.dataset.pageLink=key;a.dataset.customNav='1';a.textContent=label;a.title=label;desktop.appendChild(a)}
-      if(mobile){const a=document.createElement('a');a.href='#'+key;a.dataset.targetMode='page';a.dataset.pageLink=key;a.dataset.customNav='1';a.textContent=label;a.title=label;mobile.appendChild(a)}
+      if(mobile){const a=document.createElement('a');a.href='#'+key;a.dataset.targetMode='page';a.dataset.pageLink=key;a.dataset.customNav='1';const strong=document.createElement('strong');strong.textContent=label;a.appendChild(strong);a.title=label;mobile.appendChild(a)}
     });
   }
   function applyModules(){

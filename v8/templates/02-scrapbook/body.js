@@ -39,10 +39,10 @@ export const previewBody = `
   </header>
 
   <nav class="trip-mobile-nav" data-oe-mount="mobile-nav">
-    <a href="#top" data-page-link="home"><small>00</small><strong>首页</strong><em>HOME</em></a>
-    <a href="#booths" data-target-mode="page" data-page-link="booths"><small>01</small><strong>摊位</strong><em>BOOTH</em></a>
-    <a href="#activities" data-target-mode="page" data-page-link="activities"><small>02</small><strong>活动</strong><em>EVENT</em></a>
-    <a href="#guide" data-target-mode="page" data-page-link="guide"><small>04</small><strong>指南</strong><em>GUIDE</em></a>
+    <a href="#top" data-page-link="home"><small>00</small><strong>首页</strong></a>
+    <a href="#booths" data-target-mode="page" data-page-link="booths"><small>01</small><strong>摊位</strong></a>
+    <a href="#activities" data-target-mode="page" data-page-link="activities"><small>02</small><strong>活动</strong></a>
+    <a href="#guide" data-target-mode="page" data-page-link="guide"><small>04</small><strong>指南</strong></a>
   </nav>
 
   <main id="top">
