@@ -102,4 +102,18 @@ body[data-oe-template="02-scrapbook"] .trip-site .trip-event-fact .venue-nav str
 body[data-oe-template="02-scrapbook"] .trip-site .trip-event-fact:last-child strong[data-oe-status]{
  font-size:clamp(16px,1.4vw,21px)!important;font-weight:800!important;line-height:1.25!important
 }
+
+/* Mobile tickets keep their artwork; FEATURED gets a distinct surface. */
+@media(max-width:900px){
+ body[data-oe-template="02-scrapbook"] .trip-site .trip-ticket-list .scrap-pass:has(.scrap-pass-art img){grid-template-columns:minmax(0,1fr) 86px 105px!important}
+ body[data-oe-template="02-scrapbook"] .trip-site .trip-ticket-list .scrap-pass-art{display:block!important;max-height:none!important;align-self:stretch!important;padding:8px!important}
+ body[data-oe-template="02-scrapbook"] .trip-site .trip-ticket-list .scrap-pass-art img{width:100%!important;height:100%!important;max-height:108px!important;object-fit:cover!important;border-radius:6px!important}
+}
+@media(max-width:560px){
+ body[data-oe-template="02-scrapbook"] .trip-site .trip-ticket-list .scrap-pass:has(.scrap-pass-art img){grid-template-columns:minmax(0,1fr) 66px 88px!important}
+ body[data-oe-template="02-scrapbook"] .trip-site .trip-ticket-list .scrap-pass-art img{max-height:92px!important}
+}
+body[data-oe-template="02-scrapbook"] .trip-site .trip-feature{background:#c9ded8!important}
+
+body[data-oe-template="02-scrapbook"] .trip-site .trip-ticket-list .scrap-pass-art:not(:has(img)){display:none!important}
 `;
