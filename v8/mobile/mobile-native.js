@@ -294,7 +294,7 @@
         const raw = localStorage.getItem('onlyevent-studio-v8:' + tpl + ':' + project + ':iframe') || localStorage.getItem('onlyevent-studio-v8:' + tpl + ':default:iframe') || '{}';
         localStorage.setItem('oe-preview-state:' + tpl + ':' + project, raw);
       } catch (error) {}
-      window.open('/v8/preview.html?template=' + encodeURIComponent(tpl) + '&project=' + encodeURIComponent(project), '_blank', 'noopener');
+      window.open('/v8/preview.html?template=' + encodeURIComponent(tpl) + '&project=' + encodeURIComponent(project) + '&v=' + Date.now(), '_blank', 'noopener');
     }
     app.querySelector('[data-mn-preview]').addEventListener('click', openMobilePreview);
     app.querySelector('[data-mn-publish]').addEventListener('click', () => document.querySelector('#publishBtn')?.click());
