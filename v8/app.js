@@ -29,10 +29,10 @@ import {createHistoryUi} from '/v8/editor/studio-history-ui.js';
 import {createCloudSync} from '/v8/editor/studio-cloud-sync.js';
 import {createCroppedImageStore} from '/v8/editor/studio-cropped-image.js';
 import {createContentManagerMeta} from '/v8/editor/studio-content-manager.js';
-import {GUIDE_PRESETS,PARTICIPATION_PRESETS,CUSTOM_PAGE_PRESETS,CUSTOM_PAGE_STARTERS} from '/v8/editor/studio-presets.js';
+import {GUIDE_PRESETS,PARTICIPATION_PRESETS,CUSTOM_PAGE_PRESETS} from '/v8/editor/studio-presets.js';
 import {PAGE_CONTENT_CONFIG,COLLECTION_PAGE,INLINE_HOME_COLLECTIONS} from '/v8/editor/studio-page-content.js';
 import {collectionStudioPageFor} from '/v8/editor/studio-collection-page.js';
-import {buildStarterItems,customPagePreset} from '/v8/editor/studio-custom-page.js';
+import {customPagePreset} from '/v8/editor/studio-custom-page.js';
 import {customPageRowsHtml} from '/v8/editor/studio-custom-page-rows.js';
 import {customPageItemInspectorHtml} from '/v8/editor/studio-custom-page-item-html.js';
 import {customPageSettingsHtml} from '/v8/editor/studio-custom-page-settings-html.js';
@@ -385,7 +385,6 @@ function customPageIndex(id){return pageIndexFor(state.customPages||[],id)}
 
 const contentManagerMeta=createContentManagerMeta({getState:()=>state,pageLabel,guideLabelText});
 
-function buildCustomPageStarterItems(presetKey){return buildStarterItems(presetKey,uid)}
 function guideLabelText(){return guideLabelFor(activeTemplate?.id||'')}
 function collectionStudioPage(collection){return collectionStudioPageFor(collection,{currentPage,templateId:activeTemplate.id})}
 
@@ -736,7 +735,7 @@ const optionalPageUi=createOptionalPageInspector({$,getState:()=>state,setInspec
 const bannerInspectorUi=createBannerInspector({$,getState:()=>state,setInspector,inspector,esc,checkpoint,setDeep,save,send});
 const trafficInspectorUi=createTrafficInspector({$,getState:()=>state,setInspector,inspector,esc,checkpoint,save,send});
 customPagesUi=createCustomPages({
-  $, inspector, getState:()=>state, getCurrentPage:()=>currentPage, customPageKey, customPageIndex, customPageFieldLabels, CUSTOM_PAGE_PRESETS, CUSTOM_PAGE_LAYOUTS, buildCustomPageStarterItems, uid, checkpoint, save, send, setStudioPage, syncStudioPageUI, syncContentCounts, toast, showInspectorEmpty, bindInspectorStateInput, setInspector, esc, customPageRowsHtml, customPageSettingsHtml, customPageItemsPanelHtml, customPageItemInspectorHtml, escapeHtml:esc
+  $, inspector, getState:()=>state, getCurrentPage:()=>currentPage, customPageKey, customPageIndex, customPageFieldLabels, CUSTOM_PAGE_PRESETS, CUSTOM_PAGE_LAYOUTS, uid, checkpoint, save, send, setStudioPage, syncStudioPageUI, syncContentCounts, toast, showInspectorEmpty, bindInspectorStateInput, setInspector, esc, customPageRowsHtml, customPageSettingsHtml, customPageItemsPanelHtml, customPageItemInspectorHtml, escapeHtml:esc
 });
 const syncModuleControls=createModuleControls({getState:()=>state,getTemplate:()=>activeTemplate,guideLabelText,checkpoint,save,send});
 syncStudioIdentity();syncPublishButton();renderCustomPageRows();syncModuleControls();syncContentCounts();setWorkspace('pages');bindModuleControls();bindStageRows();bindRecapDialog();$('#recapClose').onclick=()=>recapDialog.close();mountFrame();syncHistory();setStudioPage('home');if(removedCustomPages)save();

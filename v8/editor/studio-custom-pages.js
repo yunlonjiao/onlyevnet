@@ -1,5 +1,5 @@
 export function createCustomPages(ctx){
-  const { $, inspector, getState, getCurrentPage, customPageKey, customPageIndex, customPageFieldLabels, CUSTOM_PAGE_PRESETS, CUSTOM_PAGE_LAYOUTS, buildCustomPageStarterItems, uid, checkpoint, save, send, setStudioPage, syncStudioPageUI, syncContentCounts, toast, showInspectorEmpty, bindInspectorStateInput, setInspector, esc, customPageRowsHtml, customPageSettingsHtml, customPageItemsPanelHtml, customPageItemInspectorHtml, escapeHtml } = ctx;
+  const { $, inspector, getState, getCurrentPage, customPageKey, customPageIndex, customPageFieldLabels, CUSTOM_PAGE_PRESETS, CUSTOM_PAGE_LAYOUTS, uid, checkpoint, save, send, setStudioPage, syncStudioPageUI, syncContentCounts, toast, showInspectorEmpty, bindInspectorStateInput, setInspector, esc, customPageRowsHtml, customPageSettingsHtml, customPageItemsPanelHtml, customPageItemInspectorHtml, escapeHtml } = ctx;
 function renderCustomPageRows(){
  const box=$('#customPageRows');if(!box)return;
  const pages=getState().customPages||[];
@@ -25,7 +25,7 @@ function moveCustomPage(pageId,dir){
 function createCustomPage(presetKey){
  const preset=CUSTOM_PAGE_PRESETS[presetKey]||CUSTOM_PAGE_PRESETS.custom;
  checkpoint();
- const page={id:uid('cp'),preset:presetKey,layout:CUSTOM_PAGE_LAYOUTS[presetKey]||'gallery',title:preset.title,eyebrow:preset.eyebrow,intro:'',ratio:preset.ratio||1.333333,items:buildCustomPageStarterItems(presetKey)};
+ const page={id:uid('cp'),preset:presetKey,layout:CUSTOM_PAGE_LAYOUTS[presetKey]||'gallery',title:preset.title,eyebrow:preset.eyebrow,intro:'',ratio:preset.ratio||1.333333,items:[]};
  getState().customPages??=[];getState().customPages.push(page);save();renderCustomPageRows();send({type:'OE_REPLACE_STATE',state:getState()});
  setStudioPage(customPageKey(page.id));
 }
