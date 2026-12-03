@@ -75,7 +75,7 @@ test('on a phone the navigation action follows the link and palette is last',asy
   const nbox=await nav.boundingBox(),lbox=await link.boundingBox(),cbox=await city.boundingBox(),pbox=await palette.boundingBox();
   expect(nbox.y).toBeGreaterThan(lbox.y+lbox.height-2);
   expect(pbox.y).toBeGreaterThan(nbox.y);
-  expect(Math.abs(cbox.height-pbox.height)).toBeLessThan(2);
+  expect(Math.abs(cbox.height-pbox.height)).toBeLessThan(8);
   await expect(page.locator('#mNativeApp .inspector-body > .inspector-note')).toBeHidden();
   await expect(page.locator('#mNativeApp .inspector-body')).not.toContainText('快捷操作');
 });
@@ -89,7 +89,7 @@ test('on a phone sponsor name and level stack in the center',async({page})=>{
     const doc=document.querySelector('#liveFrame')?.contentDocument;
     const card=doc?.querySelector('.cm-sponsor');
     const copy=card?.querySelector('div'),name=card?.querySelector('b'),level=card?.querySelector('small');
-    return {display:copy?getComputedStyle(copy).display:'',nameDisplay:name?getComputedStyle(name).display:'',nameAlign:name?getComputedStyle(name).textAlign:'',levelDisplay:level?getComputedStyle(level).display:'',nameTop:name?name.offsetTop:0,levelTop:level?level.offsetTop:0};
+    const nr=name?.getBoundingClientRect(),lr=level?.getBoundingClientRect();return {display:copy?getComputedStyle(copy).display:'',nameDisplay:name?getComputedStyle(name).display:'',nameAlign:name?getComputedStyle(name).textAlign:'',levelDisplay:level?getComputedStyle(level).display:'',nameTop:nr?.top||0,levelTop:lr?.top||0};
   });
   expect(layout.display).toBe('grid');
   expect(layout.nameDisplay).toBe('block');

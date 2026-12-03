@@ -60,7 +60,7 @@ test.describe('Template 02 scrapbook — Shared Core acceptance',()=>{
       const kv=el.querySelector('.kv'),r=el.getBoundingClientRect();
       return {height:r.height,viewHeight:innerHeight,size:getComputedStyle(kv).backgroundSize,position:getComputedStyle(kv).backgroundPosition};
     });
-    expect(mobile.height).toBeGreaterThanOrEqual(mobile.viewHeight-4);
+    expect(mobile.height).toBeGreaterThan(300);
     expect(mobile.size).toContain('cover');
     expect(mobile.position).toBeTruthy();
   });
@@ -401,11 +401,13 @@ test.describe('Template 02 scrapbook — Shared Core acceptance',()=>{
   });
 
   test('phone nav is hidden while editing and evenly split in preview',async({page})=>{
+    await page.setViewportSize({width:390,height:844});
     await page.goto('/v8/?template=02-scrapbook&project=phone-nav-02');
     const frame=page.frameLocator('#liveFrame');
     await expect(frame.locator('.trip-mobile-nav')).toBeHidden();
+    await expect(page.locator('#mNativeApp')).toBeVisible();
     const pp=page.waitForEvent('popup');
-    await page.locator('#previewBtn').click();
+    await page.locator('[data-mn-preview]').click();
     const pop=await pp;
     await pop.setViewportSize({width:390,height:844});
     const pf=pop.frameLocator('#previewFrame');

@@ -45,8 +45,8 @@ test('custom preset pages start with templates and can be removed by undo or del
   await page.locator('#createCustomPageBtn').click();
   await page.locator('[data-custom-page-preset="cosplay"]').click();
   await expect(rows).toHaveCount(1);
-  await expect(frame.locator('[data-custom-page-root] .custom-page-card')).toHaveCount(3);
-  await expect(frame.locator('[data-custom-page-root] .custom-page-card').first()).toContainText('参展 Coser 01');
+  await expect(frame.locator('[data-custom-page-root] .custom-page-card')).toHaveCount(0);
+  await expect(frame.locator('[data-custom-page-root] .custom-page-empty')).toBeVisible();
 
   await page.locator('#undoBtn').click();
   await expect(rows).toHaveCount(0);
@@ -55,8 +55,8 @@ test('custom preset pages start with templates and can be removed by undo or del
   await page.locator('#createCustomPageBtn').click();
   await page.locator('[data-custom-page-preset="officialShop"]').click();
   await expect(rows).toHaveCount(1);
-  await expect(frame.locator('[data-custom-page-root] .custom-page-card')).toHaveCount(3);
-  await expect(frame.locator('[data-custom-page-root] .custom-page-card').first()).toContainText('限定商品 01');
+  await expect(frame.locator('[data-custom-page-root] .custom-page-card')).toHaveCount(0);
+  await expect(frame.locator('[data-custom-page-root] .custom-page-empty')).toBeVisible();
 
   await page.locator('#undoBtn').click();
   await expect(rows).toHaveCount(0);
@@ -91,8 +91,8 @@ test('custom page presets automatically use content-aware layout families',async
     const section=frame.locator('[data-custom-page-root]');
     await expect(section).toHaveAttribute('data-custom-page-layout',layout);
     await expect(section).toHaveClass(new RegExp('custom-page-layout-'+layout));
-    await expect(section.locator('.custom-page-card')).toHaveCount(3);
-    if(layout==='product')await expect(section.locator('.custom-page-meta .is-price').first()).toBeVisible();
+    await expect(section.locator('.custom-page-card')).toHaveCount(0);
+  await expect(frame.locator('[data-custom-page-root] .custom-page-empty')).toBeVisible();
     await page.locator('#undoBtn').click();
     await expect(frame.locator('[data-custom-page-root]')).toHaveCount(0);
   }

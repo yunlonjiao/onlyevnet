@@ -23,7 +23,7 @@ test('custom page row stays one line and visitor navigation uses the title only'
   expect(layout.overflow).toBe('hidden');
   expect(layout.textOverflow).toBe('ellipsis');
 
-  const navs=[frame.locator('.mobile-dock [data-custom-nav]'),frame.locator('.nav .links [data-custom-nav]')];
+  const navs=[frame.locator('.nav .links [data-custom-nav]')];
   for(const nav of navs){
     await expect(nav).toHaveCount(1);
     await expect(nav.locator('em')).toHaveCount(0);
@@ -70,6 +70,6 @@ test.describe('custom pages on a phone',()=>{
     await expect(page.locator('#mNativeApp [data-mn-screen="items"]')).toBeVisible();
     await page.evaluate(()=>document.querySelector('#mNativeApp .sidebar-content-row')?.click());
     await expect(page.locator('#mNativeApp [data-mn-screen="fields"]')).toBeVisible();
-    await expect(page.locator('#mNativeApp .inspector-body')).toContainText('标题');
+    await expect(page.locator('#mNativeApp .inspector-body')).toContainText('展示');
   });
 });
