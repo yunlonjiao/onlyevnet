@@ -373,7 +373,6 @@ async function runCloudImport(){
 }
 async function restoreCloudProjects(){
  if(cloudImportPromise)return cloudImportPromise;
- if(cloudImportDone)return;
  cloudImportPromise=runCloudImport().finally(()=>{cloudImportPromise=null;cloudImportDone=true});
  return cloudImportPromise;
 }
@@ -876,6 +875,12 @@ $('#authLogoutBtn')?.addEventListener('click',async()=>{
   $('#authLoginPassword').value='';
 });
 
+let lastCloudRefresh=0;
+function refreshAdminCloud(){
+ const session=readCloudSession();if(!session)return;
+ const now=Date.now();if(now-lastCloudRefresh<3000)return;lastCloudRefresh=now;
+ restoreCloudProjects();syncCloudTrash();
+}
 function authSyncView(){
   const session=readCloudSession();
   if(session)authShowAdmin(session);
@@ -888,8 +893,8 @@ async function authVerifySession(){
   restoreCloudProjects();
 }
 authSyncView();authVerifySession();
-window.addEventListener('pageshow',()=>authSyncView());
-document.addEventListener('visibilitychange',()=>{if(!document.hidden)authSyncView()});
+window.addEventListener('pageshow',()=>{authSyncView();refreshAdminCloud()});
+document.addEventListener('visibilitychange',()=>{if(!document.hidden){authSyncView();refreshAdminCloud()}});
 
 /* ---- feedback ---- */
 $('#feedbackBtn').onclick=()=>{$('#feedbackText').value='';$('#feedbackMessage').textContent='';$('#feedbackDialog').showModal()};
