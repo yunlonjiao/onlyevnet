@@ -74,4 +74,16 @@ body[data-oe-template="02-scrapbook"] .trip-site #home-guests>.oe-editorial-rail
 @media(max-width:760px){
 body[data-oe-template="02-scrapbook"] .trip-site .trip-hero{min-height:0!important;height:auto!important;padding-top:0!important}
 }
+
+/* One contract for editorial rail labels: Chinese sans, English mono. */
+body[data-oe-template="02-scrapbook"] .trip-site .oe-editorial-rail>span,
+body[data-oe-template="02-scrapbook"] .trip-site .trip-news>header>span{
+ font-family:Inter,"Noto Sans SC","Microsoft YaHei",system-ui,sans-serif!important;
+ font-size:clamp(11px,1vw,13px)!important;font-weight:800!important;letter-spacing:.12em!important
+}
+body[data-oe-template="02-scrapbook"] .trip-site .oe-editorial-rail>small,
+body[data-oe-template="02-scrapbook"] .trip-site .trip-news>header>small{
+ font-family:"Courier New",monospace!important;
+ font-size:clamp(11px,1vw,14px)!important;font-weight:700!important;letter-spacing:.14em!important
+}
 `;
