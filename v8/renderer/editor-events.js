@@ -108,7 +108,7 @@ export function bindEditorEvents({getMode,getState,setDeep,send,router,openGiftL
       e.preventDefault();send({type:'OE_SELECT_CUSTOM_ITEM',pageId:customItem.dataset.oeCustomPage,index:Number(customItem.dataset.oeCustomIndex)});return
     }
     const customPageSettings=e.target.closest?.('[data-oe-custom-page-settings]');
-    if(customPageSettings&&getMode()==='edit'){
+    if(customPageSettings&&getMode()==='edit'&&!e.target.closest?.('a[href],button')){
       e.preventDefault();send({type:'OE_SELECT_CUSTOM_PAGE',pageId:customPageSettings.dataset.oeCustomPageSettings});return
     }
     const giftImage=e.target.closest?.('[data-ticket-image]');
