@@ -41,4 +41,10 @@ body[data-oe-template="02-scrapbook"] .trip-ticket-list [hidden],body[data-oe-te
 body[data-oe-template="02-scrapbook"]:not([data-oe-hero-mode="wide"]) .trip-hero-visual{padding:0!important;display:block!important;background:#d7e7e4!important}
 body[data-oe-template="02-scrapbook"]:not([data-oe-hero-mode="wide"]) .trip-hero-visual .kv{position:relative!important;inset:auto!important;width:100%!important;max-width:none!important;height:auto!important;aspect-ratio:3/4!important;max-height:none!important;transform:none!important;background-size:cover!important;background-position:center!important;box-shadow:none!important;border:0!important;border-radius:0!important}
 }
+
+/* Put the 02 mobile navigation at the bottom instead of over the hero. */
+@media(max-width:760px){
+body[data-oe-template="02-scrapbook"] .trip-site{padding-bottom:calc(64px + env(safe-area-inset-bottom))!important}
+body[data-oe-template="02-scrapbook"] .trip-mobile-nav{position:fixed!important;left:0!important;right:0!important;bottom:0!important;top:auto!important;z-index:120!important;width:100%!important;padding-bottom:env(safe-area-inset-bottom)!important}
+}
 `;
