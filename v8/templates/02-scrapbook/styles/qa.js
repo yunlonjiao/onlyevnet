@@ -148,4 +148,10 @@ body[data-oe-template="02-scrapbook"] .trip-site .trip-feature .featured-activit
 @media(max-width:900px){
  body[data-oe-template="02-scrapbook"] .trip-site #home-guests .scrap-guest-note{width:100%!important;max-width:none!important;align-self:stretch!important;padding:0 18px 18px!important}
 }
+
+@media(max-width:900px){
+ body[data-oe-template="02-scrapbook"] .trip-site #home-guests .scrap-guest{flex:0 0 88%!important;width:88%!important;max-width:480px!important;margin:0 auto!important}
+ body[data-oe-template="02-scrapbook"] .trip-site #home-guests .scrap-polaroid{width:100%!important;max-width:none!important;margin:0!important}
+ body[data-oe-template="02-scrapbook"] .trip-site #home-guests .scrap-polaroid .guest-image{width:50%!important;max-width:260px!important;margin:0 auto!important}
+}
 `;
