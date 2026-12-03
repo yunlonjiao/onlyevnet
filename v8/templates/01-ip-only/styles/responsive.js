@@ -68,4 +68,6 @@ html[data-oe-template="01-ip-only"] #updates .updates-list{display:grid;grid-tem
  .nav .links a{flex:0 0 auto;min-height:38px;padding:8px 11px;border:1.5px solid var(--ink);border-radius:999px;background:#fff;box-shadow:2px 2px 0 var(--ink);font-size:12px;white-space:nowrap}
  .nav .links a[data-custom-nav]{max-width:none}
 }
+
+@media(max-width:900px){html.oe-edit .nav .links{display:none!important}}
 `;
