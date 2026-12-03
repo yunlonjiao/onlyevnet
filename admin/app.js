@@ -7,6 +7,7 @@ import {createStats} from '/admin/stats.js';
 import {createFeedback} from '/admin/feedback.js';
 import {createCollection} from '/admin/collection.js';
 import {createTemplateGallery} from '/admin/templates.js';
+import {createProjectActions} from '/admin/project-actions.js';
 import {listTemplates,TEMPLATE_GROUPS,DEFAULT_TEMPLATE_ID,getTemplate} from '/v8/templates/registry.js';
 import {mountCost,copyCost,removeCost} from '/admin/cost.js';
 import {mountDeadlines} from '/admin/deadlines.js';
@@ -156,12 +157,22 @@ const collection=createCollection({
  setMessage:(text,kind)=>authSetMessage('collectMessage',text,kind||''),
  defaultTemplateId:DEFAULT_TEMPLATE_ID
 })
-const gallery=createTemplateGallery({listTemplates,groups:TEMPLATE_GROUPS,getTemplate,templateTag});;;
+const gallery=createTemplateGallery({listTemplates,groups:TEMPLATE_GROUPS,getTemplate,templateTag});
 function daysLeft(project){return Math.max(0,TRASH_DAYS-Math.floor((Date.now()-(Date.parse(project.deletedAt)||Date.now()))/DAY_MS))}
 function renderBinBadge(){const badge=$('#binCount');if(!badge)return;badge.hidden=!trash.length;badge.textContent=String(trash.length)}
 let selectMode=false,visibleIds=[];
 const selected=new Set(),binSelected=new Set();
 const currentSearch=()=>$('#projectSearch')?.value||'';
+const actions=createProjectActions({
+ getProjects:()=>projects,commitProjects:writeProjects,
+ getTrash:()=>trash,commitTrash:writeTrash,
+ selected,binSelected,renderProjects,renderBin,currentSearch,
+ daysLeft,cloudIdOf,getPublishRecord,publishStorageKey,deleteSite,
+ deleteCloudProject,restoreCloudProject,purgeCloudProject,
+ purgeLocalData,projectStorageKey,copyCost,ensureProject:ensureCloudProjectFor,
+ saveConfig:saveCloudConfig,hasSession:()=>!!readCloudSession(),
+ uid,defaultTemplateId:DEFAULT_TEMPLATE_ID
+});;;
 function updateSelectBar(){
   $('#projectSelectBar').hidden=!selectMode;
   $('#selectedCount').textContent=String(selected.size);
@@ -170,75 +181,12 @@ function updateSelectBar(){
   $('#selectModeBtn').textContent=selectMode?'退出批量管理':'批量管理';
 }
 // A published site has to go offline before its project can be deleted; its content is kept.
-async function takeSiteOffline(project){
-  const record=getPublishRecord(project);
-  if(!record.siteId||!record.cloudProjectId)return false;
-  try{await deleteSite({siteId:record.siteId,projectId:record.cloudProjectId});localStorage.removeItem(publishStorageKey(project));return true}
-  catch{return false}
-}
-async function moveToTrash(list){
-  if(!list.length)return;
-  const published=list.filter(p=>p.siteUrl).length;
-  const ask='把 '+list.length+' 个活动移入回收站？'+(published?'\n其中 '+published+' 个已发布，会先下线网站。':'')+'\n30 天内可以恢复。';
-  if(!confirm(ask))return;
-  const moved=[],skipped=[];
-  for(const project of list){
-    if(project.siteUrl&&!(await takeSiteOffline(project))){skipped.push(project.name||'未命名活动');continue}
-    moved.push(project);
-  }
-  if(moved.length){
-    const ids=new Set(moved.map(p=>p.id)),when=new Date().toISOString();
-    writeTrash([...moved.map(p=>({...p,siteUrl:'',status:'draft',deletedAt:when,cloudProjectId:cloudIdOf(p)||undefined})),...trash]);
-    writeProjects(projects.filter(p=>!ids.has(p.id)));
-    // Without this the project would come back from the cloud on the next sign-in.
-    if(readCloudSession())for(const p of moved){const cid=cloudIdOf(p);if(cid)deleteCloudProject(cid).catch(()=>{})}
-  }
-  selected.clear();renderProjects(currentSearch());
-  if(skipped.length)alert('下面的活动没能删除，网站下线失败：\n'+skipped.join('、')+'\n请稍后再试。');
-}
-async function restoreFromTrash(list){
-  if(!list.length)return;
-  const ids=new Set(list.map(p=>p.id)),now=new Date().toISOString();
-  writeProjects([...projects,...list.map(({deletedAt,...p})=>({...p,status:'draft',siteUrl:'',updatedAt:now}))]);
-  writeTrash(trash.filter(p=>!ids.has(p.id)));
-  if(readCloudSession())for(const p of list){if(p.cloudProjectId)restoreCloudProject(p.cloudProjectId).catch(()=>{})}
-  binSelected.clear();renderBin();renderProjects(currentSearch());
-}
+async function moveToTrash(list){return actions.moveToTrash(list)}
+async function restoreFromTrash(list){return actions.restoreFromTrash(list)}
+function purgeFromTrash(list,options){return actions.purgeFromTrash(list,options)}
+function purgeExpiredTrash(){return actions.purgeExpiredTrash()}
+async function duplicateProjects(list){return actions.duplicateProjects(list)}
 function purgeLocalData(project){clearProjectLocalData(project);setCloudProjectId(project.templateId||DEFAULT_TEMPLATE_ID,project.id,'')}
-function purgeFromTrash(list,{ask=true}={}){
-  if(!list.length)return;
-  if(ask&&!confirm('永久删除 '+list.length+' 个活动？图片也会一起删掉，无法恢复。'))return;
-  const ids=new Set(list.map(p=>p.id));
-  for(const p of list){purgeLocalData(p);if(p.cloudProjectId&&readCloudSession())purgeCloudProject(p.cloudProjectId).catch(()=>{})}
-  writeTrash(trash.filter(p=>!ids.has(p.id)));binSelected.clear();renderBin();
-}
-function purgeExpiredTrash(){purgeFromTrash(trash.filter(p=>p.deletedAt&&daysLeft(p)<=0),{ask:false})}
-async function duplicateProjects(list){
-  const made=[];
-  for(const project of list){
-    const templateId=project.templateId||DEFAULT_TEMPLATE_ID,id=uid();
-    const baseName=String(project.name||'未命名活动').replace(/(\s*副本(\s*\d+)?)+$/,'').trim()||'未命名活动';
-     const used=new Set([...projects,...trash].map(p=>String(p.name||'')));
-     let name=baseName+' 副本',n=2;while(used.has(name)){name=baseName+' 副本 '+n;n++}
-     name=name.slice(0,80);
-    let state=null;try{state=JSON.parse(localStorage.getItem(projectStorageKey(project))||'null')}catch{}
-    if(state&&typeof state==='object'){
-      state={...state,projectId:id,templateId,eventName:name};
-      try{localStorage.setItem('onlyevent-studio-v8:'+templateId+':'+id+':iframe',JSON.stringify(state))}
-      catch{alert('浏览器存储空间不足，没能复制「'+(project.name||'未命名活动')+'」。');continue}
-    }
-    copyCost(project.id,id);
-    made.push({project:{id,name,templateId,status:'draft',siteUrl:'',updatedAt:new Date().toISOString()},state});
-  }
-  if(!made.length)return 0;
-  writeProjects([...projects,...made.map(m=>m.project)]);
-  selected.clear();renderProjects(currentSearch());
-  // Keep the copy in the cloud right away so deleting the original later cannot take shared images with it.
-  if(readCloudSession())for(const {project,state} of made){
-    if(state)ensureCloudProjectFor({templateId:project.templateId,projectId:project.id,name:project.name}).then(cid=>saveCloudConfig({projectId:cid,config:state})).catch(()=>{});
-  }
-  return made.length;
-}
 function renderBin(){renderRecycleBin({trash,selected:binSelected,getTemplate,formatTime,daysLeft,restoreFromTrash,purgeFromTrash,updateBar:updateBinBar})}
 function updateBinBar(){updateRecycleBar({trash,selected:binSelected})}
 /* ---- visit statistics ---- */
