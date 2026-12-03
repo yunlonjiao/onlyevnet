@@ -82,6 +82,7 @@ export function createRouter({qs:$,qsa:qa,getState,getMode,renderParticipation,o
       if(desktop){const a=document.createElement('a');a.href='#'+key;a.dataset.targetMode='page';a.dataset.pageLink=key;a.dataset.customNav='1';a.textContent=label;a.title=label;desktop.appendChild(a)}
       if(mobile){const a=document.createElement('a');a.href='#'+key;a.dataset.targetMode='page';a.dataset.pageLink=key;a.dataset.customNav='1';const strong=document.createElement('strong');strong.textContent=shortNavLabel(label);a.appendChild(strong);a.title=label;mobile.appendChild(a)}
     });
+    if(mobile){const visible=[...mobile.querySelectorAll(':scope > a')].filter(a=>!a.hidden);mobile.classList.toggle('is-scroll',visible.length>6)}
   }
   function applyModules(){
     $('.ribbon')?.classList.toggle('oe-page-hidden',!moduleOn('ribbon'));
