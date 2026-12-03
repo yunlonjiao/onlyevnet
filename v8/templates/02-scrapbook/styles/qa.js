@@ -116,4 +116,6 @@ body[data-oe-template="02-scrapbook"] .trip-site .trip-event-fact:last-child str
 body[data-oe-template="02-scrapbook"] .trip-site .trip-feature{background:#f0dfe0!important}
 
 body[data-oe-template="02-scrapbook"] .trip-site .trip-ticket-list .scrap-pass-art:not(:has(img)){display:none!important}
+
+body[data-oe-template="02-scrapbook"] .trip-site .trip-feature .featured-activity-grid{background:transparent!important}
 `;
