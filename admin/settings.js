@@ -70,5 +70,19 @@ export function createSettings({
     }
   }
 
-  return {render, renderReport, sync};
+  async function mirror() {
+    if (!confirm('以云端为准清理本地？本地还没上传的活动会从列表移除，且无法恢复。')) return;
+    const message = $('#diagMessage');
+    if (message) message.textContent = '正在清理…';
+    try {
+      const result = await projectSync.mirrorToCloud();
+      renderLocal();
+      await updateCloud();
+      if (message) message.textContent = '已清理：活动 ' + result.projects + ' 条，回收站 ' + result.trash + ' 条。';
+    } catch (err) {
+      if (message) message.textContent = '清理失败：' + (err?.message || '网络错误');
+    }
+  }
+
+  return {render, renderReport, sync, mirror};
 }

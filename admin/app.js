@@ -492,6 +492,7 @@ $('#changePasswordForm').addEventListener('submit',async e=>{
   finally{btn.disabled=false}
 });
 $('#diagRefreshBtn')?.addEventListener('click',()=>settings.sync());
+$('#diagMirrorBtn')?.addEventListener('click',()=>settings.mirror());
 $('#rotateRecoveryBtn').onclick=async()=>{
   if(!confirm('重新生成后，旧找回码作废。继续？'))return;
   authSetMessage('rotateRecoveryMessage','');

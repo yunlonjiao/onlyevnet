@@ -233,3 +233,37 @@ test('drops a local trash entry that is no longer in the cloud trash', async () 
   await sync.pullTrash();
   assert.deepEqual(trash.map(project => project.id), ['cloud']);
 });
+
+test('mirrorToCloud keeps only projects and trash that exist in the cloud', async () => {
+  let projects = [
+    {id: 'keep', name: 'Keep', templateId: '01-ip-only'},
+    {id: 'drop', name: 'Drop', templateId: '01-ip-only'}
+  ];
+  let trash = [
+    {id: 'old', name: 'Old', templateId: '01-ip-only'},
+    {id: 'cloud-old', cloudProjectId: 'prj_old', name: 'Cloud old', templateId: '01-ip-only'}
+  ];
+  const sync = createProjectSync({
+    session: () => true,
+    getProjects: () => projects,
+    commitProjects: next => { projects = next; },
+    getTrash: () => trash,
+    commitTrash: next => { trash = next; },
+    listTrash: async () => [{id: 'prj_old', name: 'Cloud old', templateId: '01-ip-only'}],
+    listProjects: async () => [{id: 'prj_keep', name: 'Keep', templateId: '01-ip-only'}],
+    getTemplateIds: () => ['01-ip-only'],
+    publishKeyFor: item => 'publish:' + item.id,
+    getSite: async () => null,
+    loadConfig: async () => ({version: 'v1', config: {}}),
+    saveConfig: async () => ({version: 'v2'}),
+    ensureProject: async () => 'prj_new',
+    getCloudId: (template, id) => id === 'keep' ? 'prj_keep' : '',
+    setCloudId: () => {},
+    readLocalState: () => ({}),
+    defaultTemplateId: '01-ip-only'
+  });
+  const result = await sync.mirrorToCloud();
+  assert.deepEqual(result, {projects: 1, trash: 1});
+  assert.deepEqual(projects.map(project => project.id), ['keep']);
+  assert.deepEqual(trash.map(project => project.id), ['cloud-old']);
+});

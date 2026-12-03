@@ -204,9 +204,27 @@ export function createProjectSync({
     return {added: added.length};
   }
 
+  async function mirrorToCloud() {
+    if (!session()) return {projects: 0, trash: 0};
+    const [remote, remoteTrash] = await Promise.all([listProjects(), listTrash()]);
+    const activeIds = new Set(remote.map(project => project.id));
+    const trashIds = new Set(remoteTrash.map(project => project.id));
+    const localProjects = getProjects();
+    const localTrash = getTrash();
+    const keptProjects = localProjects.filter(project => {
+      const cloudId = project.cloudProjectId || getCloudId(project.templateId || defaultTemplateId, project.id);
+      return !!cloudId && activeIds.has(cloudId);
+    });
+    const keptTrash = localTrash.filter(project => trashIds.has(project.cloudProjectId || project.id));
+    if (keptProjects.length !== localProjects.length) commitProjects(keptProjects);
+    if (keptTrash.length !== localTrash.length) commitTrash(keptTrash);
+    return {projects: localProjects.length - keptProjects.length, trash: localTrash.length - keptTrash.length};
+  }
+
   return {
     uploadLocalProjects,
     pullProjects,
+    mirrorToCloud,
     pullTrash,
     report: () => ({ ...report })
   };
