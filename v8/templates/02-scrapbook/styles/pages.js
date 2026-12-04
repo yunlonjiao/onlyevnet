@@ -178,13 +178,13 @@ body[data-oe-template="02-scrapbook"] #home-guests .guest-related-note{
  position:absolute!important;bottom:5px!important;left:16px!important;
  margin:0!important;font-size:9px!important;
 }@media(min-width:901px){body[data-oe-template="02-scrapbook"] #activities .activity-project-list{
- display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;
- gap:22px!important;align-items:start!important;
- border:0!important;
+ display:grid;grid-template-columns:repeat(2,minmax(0,1fr));
+ gap:22px;align-items:start;
+ border:0;
 }body[data-oe-template="02-scrapbook"] #activities .activity-project-list>.activity-feature,body[data-oe-template="02-scrapbook"] #activities .activity-project-list>.scrap-activity{
- min-width:0!important;width:100%!important;height:auto!important;
- box-sizing:border-box!important;border:1px solid #c2c8c8!important;
- align-self:start!important;
+ min-width:0;width:100%;height:auto;
+ box-sizing:border-box;border:1px solid #c2c8c8;
+ align-self:start;
 }
 }@media(max-width:900px){body[data-oe-template="02-scrapbook"] #activities .activity-project-list{
  grid-template-columns:minmax(0,1fr)!important;gap:16px!important;
@@ -194,11 +194,11 @@ body[data-oe-template="02-scrapbook"] #home-guests .guest-related-note{
 body[data-oe-template="02-scrapbook"] #activities .activity-project-list::before{
  content:none!important;display:none!important;
 }@media(min-width:901px){body[data-oe-template="02-scrapbook"] #activities .activity-project-list{
- grid-template-columns:repeat(2,minmax(0,1fr))!important;
- grid-auto-flow:row!important;align-items:start!important;
+ grid-template-columns:repeat(2,minmax(0,1fr));
+ grid-auto-flow:row;align-items:start;
 }body[data-oe-template="02-scrapbook"] #activities .activity-project-list>.activity-feature{
- grid-column:auto!important;grid-row:auto!important;
- margin-top:0!important;transform:none!important;
+ grid-column:auto;grid-row:auto;
+ margin-top:0;transform:none;
 }
 }/* v8.40.70: compact related-event pills and restrained guest KV proportions. */
 body[data-oe-template="02-scrapbook"] #home-guests .guest-related-note{
