@@ -87,12 +87,10 @@ body[data-oe-template="02-scrapbook"][data-oe-current-page]:not([data-oe-current
  min-height:70vh!important;padding:clamp(20px,2.6vw,38px) clamp(20px,3.8vw,60px) 80px!important;
 }body[data-oe-template="02-scrapbook"] .trip-site .trip-page:not(.oe-page-hidden)>.trip-page-head{
  display:flex!important;justify-content:flex-end!important;align-items:center!important;
- margin:0 0 24px!important;padding:0!important;min-height:38px!important;
- border:0!important;max-width:none!important;
+ margin:0 0 24px!important;padding:0!important;min-height:38px!important;border:0;max-width:none!important;
 }body[data-oe-template="02-scrapbook"] .trip-site .trip-page-head>span,body[data-oe-template="02-scrapbook"] .trip-site .trip-page-head>h2,body[data-oe-template="02-scrapbook"] .trip-site .trip-page:before{display:none!important;content:none!important}body[data-oe-template="02-scrapbook"] .trip-site .trip-page-head .section-back{
  display:inline-flex!important;align-items:center!important;justify-content:center!important;
- position:static!important;margin:0!important;padding:10px 16px!important;
- border:1px solid #9aa9a9!important;border-radius:0;background:#fff;color:#293946;
+ position:static!important;margin:0!important;padding:10px 16px!important;border:1px solid #9aa9a9;border-radius:0;background:#fff;color:#293946;
  font:750 13px/1.4 "Microsoft YaHei",sans-serif!important;text-decoration:none;
 }/* No large unused space below sparse booth details. */
 body[data-oe-template="02-scrapbook"] #booths .scrap-booth{
@@ -153,7 +151,7 @@ body[data-oe-template="02-scrapbook"] #home-guests .guest-related-note{
 }body[data-oe-template="02-scrapbook"] #home-guests .guest-related-links>a{
  display:block!important;width:100%!important;min-width:0!important;
  box-sizing:border-box!important;padding:14px 16px!important;
- margin:0!important;border:1px solid #ccd6d5!important;border-radius:12px;background:#f7f9f7;color:#293946;text-decoration:none;line-height:1.5!important;
+ margin:0!important;border:1px solid #ccd6d5;border-radius:12px;background:#f7f9f7;color:#293946;text-decoration:none;line-height:1.5!important;
  overflow-wrap:anywhere!important;white-space:normal;
 }body[data-oe-template="02-scrapbook"] #home-guests .guest-related-links>a:hover{background:#ebf5f1;border-color:#869f9b;
 }body[data-oe-template="02-scrapbook"] #home-guests .scrap-polaroid{
@@ -200,8 +198,7 @@ body[data-oe-template="02-scrapbook"] #home-guests .guest-related-note{
 }body[data-oe-template="02-scrapbook"] #home-guests .guest-related-links>a{
  display:inline-flex!important;align-items:center!important;justify-content:center!important;
  width:auto!important;max-width:100%!important;min-width:0!important;
- padding:8px 14px!important;margin:0!important;
- border:1px solid #d3d7d6!important;border-radius:999px;background:#fff;box-shadow:none;color:#293946;font:750 12px/1.4 "Microsoft YaHei",sans-serif!important;text-decoration:none;white-space:normal;
+ padding:8px 14px!important;margin:0!important;border:1px solid #d3d7d6;border-radius:999px;background:#fff;box-shadow:none;color:#293946;font:750 12px/1.4 "Microsoft YaHei",sans-serif!important;text-decoration:none;white-space:normal;
 }body[data-oe-template="02-scrapbook"] #home-guests .scrap-polaroid{
  justify-content:center!important;align-items:center!important;
  padding:16px!important;
@@ -215,8 +212,7 @@ body[data-oe-template="02-scrapbook"] #home-guests .guest-related-note{
 @media(min-width:901px){
 body[data-oe-template="02-scrapbook"] #home-guests .scrap-guest{
  flex:0 0 min(94%,840px)!important;min-height:0!important;
- align-items:stretch!important;background:#eaf0ed;
- border:1px solid #90aaa9!important;box-sizing:border-box!important;
+ align-items:stretch!important;background:#eaf0ed;border:1px solid #90aaa9;box-sizing:border-box!important;
 }
 body[data-oe-template="02-scrapbook"] #home-guests .scrap-polaroid{
  width:43%!important;flex:0 0 43%!important;
@@ -269,7 +265,7 @@ body[data-oe-template="02-scrapbook"] .trip-site #home-guests{background:#f2f0ff
 }
 }/* v8.40.79: lavender admission-ticket inspired two-tone guest card.
    Keep the established geometry and portrait crop unchanged. */
-body[data-oe-template="02-scrapbook"] #home-guests .scrap-guest{background:#f9f7ff;border:1px solid #bcb1df!important;box-shadow:0 8px 22px rgba(94,79,146,.075);
+body[data-oe-template="02-scrapbook"] #home-guests .scrap-guest{background:#f9f7ff;border:1px solid #bcb1df;box-shadow:0 8px 22px rgba(94,79,146,.075);
 }body[data-oe-template="02-scrapbook"] #home-guests .scrap-polaroid{background:#e3dcf8;
  border-right:1px solid #c8bde5!important;
 }body[data-oe-template="02-scrapbook"] #home-guests .scrap-guest-note{background:#f9f7ff;color:#293946;
@@ -287,8 +283,7 @@ body[data-oe-template="02-scrapbook"] .trip-site .custom-page-view:not(.oe-page-
  display:grid!important;grid-template-columns:minmax(0,1fr) auto!important;
  align-items:end!important;gap:12px 24px!important;
  padding:0 0 24px!important;margin:0 0 30px!important;
- min-height:0!important;max-width:none!important;
- border:0!important;border-bottom:1px solid #aebfc0!important;background:transparent;
+ min-height:0!important;max-width:none!important;border:0;border-bottom:1px solid #aebfc0!important;background:transparent;
 }body[data-oe-template="02-scrapbook"] .trip-site .custom-page-view .head>div{
  min-width:0!important;display:contents!important;
 }body[data-oe-template="02-scrapbook"] .trip-site .custom-page-view .head .ey{
@@ -303,8 +298,7 @@ body[data-oe-template="02-scrapbook"] .trip-site .custom-page-view:not(.oe-page-
 }body[data-oe-template="02-scrapbook"] .trip-site .custom-page-view .head .section-back{
  display:inline-flex!important;grid-column:2!important;
  align-self:end!important;align-items:center!important;justify-content:center!important;
- position:static!important;margin:0!important;padding:10px 16px!important;
- border:1px solid #9aa9a9!important;border-radius:0;background:#fff;color:#293946;text-decoration:none;
+ position:static!important;margin:0!important;padding:10px 16px!important;border:1px solid #9aa9a9;border-radius:0;background:#fff;color:#293946;text-decoration:none;
  font:750 13px/1.4 "Microsoft YaHei",sans-serif!important;white-space:nowrap;
 }body[data-oe-template="02-scrapbook"] .trip-site .custom-page-view .custom-page-intro{
  margin:0 0 30px!important;max-width:1100px!important;color:#4b5960;line-height:1.8!important;
@@ -316,21 +310,18 @@ body[data-oe-template="02-scrapbook"] .trip-site .custom-page-view:not(.oe-page-
 body[data-oe-template="02-scrapbook"] .trip-site :is(#booths,#activities,#guide,.custom-page-view).oe-page-view:not(.oe-page-hidden){
  --oe-page-surface:#f8f8f1;
  --oe-page-ink:#293342;
- --oe-page-divider:#aebfc0;background:var(--oe-page-surface);color:var(--oe-page-ink);box-shadow:none;border:0!important;
+ --oe-page-divider:#aebfc0;background:var(--oe-page-surface);color:var(--oe-page-ink);box-shadow:none;border:0;
 }body[data-oe-template="02-scrapbook"] .trip-site :is(#booths,#activities,#guide,.custom-page-view).oe-page-view:not(.oe-page-hidden) :is(.trip-page-head,.head){
  border-bottom:1px solid #aebfc0!important;background:transparent;
 }body[data-oe-template="02-scrapbook"] .trip-site :is(#booths,#activities,#guide,.custom-page-view).oe-page-view:not(.oe-page-hidden) :is(.trip-page-head h2,.head h2){color:#293342;text-transform:none;
  font-family:Arial,"Microsoft YaHei","PingFang SC",sans-serif!important;font-weight:900;line-height:1.1!important;letter-spacing:-.04em;
 }body[data-oe-template="02-scrapbook"] .trip-site :is(#booths,#activities,#guide,.custom-page-view).oe-page-view:not(.oe-page-hidden) :is(.trip-page-head>span,.head .ey){color:#e46b73;
-}body[data-oe-template="02-scrapbook"] .trip-site :is(#booths,#activities,#guide,.custom-page-view).oe-page-view:not(.oe-page-hidden) .section-back{
- border:1px solid #9aa9a9!important;background:#fff;color:#293946;border-radius:0;
+}body[data-oe-template="02-scrapbook"] .trip-site :is(#booths,#activities,#guide,.custom-page-view).oe-page-view:not(.oe-page-hidden) .section-back{border:1px solid #9aa9a9;background:#fff;color:#293946;border-radius:0;
 }/* v8.40.83: activity tabs are controls,not a second framed page header.
    Remove both redundant separator lines; preserve the single title divider. */
-body[data-oe-template="02-scrapbook"] .trip-site #activities .trip-activity-switch{
- border:0!important;border-top:0!important;border-bottom:0!important;box-shadow:none;
+body[data-oe-template="02-scrapbook"] .trip-site #activities .trip-activity-switch{border:0;border-top:0!important;border-bottom:0!important;box-shadow:none;
  padding:0!important;margin:0 0 28px!important;min-height:0!important;
-}body[data-oe-template="02-scrapbook"] .trip-site #activities .activity-view-tabs{
- border:0!important;box-shadow:none;
+}body[data-oe-template="02-scrapbook"] .trip-site #activities .activity-view-tabs{border:0;box-shadow:none;
 }/* Custom templates keep their individual content layouts,but share precisely
    the same section canvas,title-divider spacing and return control as inner pages. */
 body[data-oe-template="02-scrapbook"] .trip-site .custom-page-view.oe-page-view:not(.oe-page-hidden){background:#f8f8f1;color:#293342;
@@ -341,23 +332,20 @@ body[data-oe-template="02-scrapbook"] .trip-site .custom-page-view.oe-page-view:
  border-bottom:1px solid #aebfc0!important;
 }body[data-oe-template="02-scrapbook"] .trip-site .custom-page-view .custom-page-grid,body[data-oe-template="02-scrapbook"] .trip-site .custom-page-view .custom-page-intro{
  max-width:none!important;width:100%!important;box-sizing:border-box!important;
-}body[data-oe-template="02-scrapbook"] .trip-site .custom-page-view .head .section-back{
- border:1px solid #9aa9a9!important;border-radius:0;background:#fff;color:#293946;
+}body[data-oe-template="02-scrapbook"] .trip-site .custom-page-view .head .section-back{border:1px solid #9aa9a9;border-radius:0;background:#fff;color:#293946;
 }/* v8.40.84 — single Template 02 first-level page visual language.
    Hide duplicate prose and legacy pseudo-headings without deleting editable data. */
 body[data-oe-template="02-scrapbook"] .trip-site .custom-page-view .custom-page-intro,body[data-oe-template="02-scrapbook"] .trip-site #guide .guide-detail-grid::before,body[data-oe-template="02-scrapbook"] .trip-site #booths .booth-directory-rich::before,body[data-oe-template="02-scrapbook"] .trip-site #activities .activity-detail-list::before,body[data-oe-template="02-scrapbook"] .trip-site #activities .activity-project-list::before{
  content:none!important;display:none!important;
 }body[data-oe-template="02-scrapbook"] .trip-site .custom-page-view .head::before,body[data-oe-template="02-scrapbook"] .trip-site .custom-page-view .head::after,body[data-oe-template="02-scrapbook"] .trip-site .custom-page-view .custom-page-grid::before,body[data-oe-template="02-scrapbook"] .trip-site .custom-page-view .custom-page-grid::after{
  content:none!important;display:none!important;
-}body[data-oe-template="02-scrapbook"] .trip-site .custom-page-view.oe-page-view:not(.oe-page-hidden)>.wrap{background:transparent;border:0!important;box-shadow:none;
+}body[data-oe-template="02-scrapbook"] .trip-site .custom-page-view.oe-page-view:not(.oe-page-hidden)>.wrap{background:transparent;border:0;box-shadow:none;
 }/* All custom content presets share the neutral page's card surfaces.
    Grid layout variants (gallery/product/reading/activity/etc.) stay intact. */
-body[data-oe-template="02-scrapbook"] .trip-site .custom-page-view .custom-page-grid{background:transparent;color:#293342;
- border:0!important;box-shadow:none;
+body[data-oe-template="02-scrapbook"] .trip-site .custom-page-view .custom-page-grid{background:transparent;color:#293342;border:0;box-shadow:none;
  gap:clamp(16px,2vw,26px)!important;
  padding:0!important;margin:0!important;
-}body[data-oe-template="02-scrapbook"] .trip-site .custom-page-view .custom-page-card{background:#fffefa;color:#293342;
- border:1px solid #c9d2cf!important;border-radius:0;box-shadow:none;transform:none!important;
+}body[data-oe-template="02-scrapbook"] .trip-site .custom-page-view .custom-page-card{background:#fffefa;color:#293342;border:1px solid #c9d2cf;border-radius:0;box-shadow:none;transform:none!important;
  min-width:0!important;box-sizing:border-box!important;
 }body[data-oe-template="02-scrapbook"] .trip-site .custom-page-view .custom-page-card::before,body[data-oe-template="02-scrapbook"] .trip-site .custom-page-view .custom-page-card::after{
  content:none!important;display:none!important;
@@ -365,27 +353,25 @@ body[data-oe-template="02-scrapbook"] .trip-site .custom-page-view .custom-page-
  padding:clamp(16px,2vw,26px)!important;min-width:0!important;
 }body[data-oe-template="02-scrapbook"] .trip-site .custom-page-view .custom-page-card-copy>b{color:#293342;font-family:Arial,"Microsoft YaHei","PingFang SC",sans-serif!important;font-weight:800;line-height:1.25!important;
 }body[data-oe-template="02-scrapbook"] .trip-site .custom-page-view .custom-page-card-copy p,body[data-oe-template="02-scrapbook"] .trip-site .custom-page-view .custom-page-meta{color:#56636a;line-height:1.65!important;
-}body[data-oe-template="02-scrapbook"] .trip-site .custom-page-view .custom-page-image{background:#e6eeeb;border:0!important;border-radius:0;
+}body[data-oe-template="02-scrapbook"] .trip-site .custom-page-view .custom-page-image{background:#e6eeeb;border:0;border-radius:0;
  overflow:hidden!important;box-shadow:none;
 }body[data-oe-template="02-scrapbook"] .trip-site .custom-page-view .custom-page-image img{
  width:100%!important;height:100%!important;object-fit:cover!important;
-}body[data-oe-template="02-scrapbook"] .trip-site .custom-page-view .custom-page-action{color:#293342;background:transparent;
- border:0!important;border-bottom:1px solid currentColor!important;border-radius:0;box-shadow:none;
+}body[data-oe-template="02-scrapbook"] .trip-site .custom-page-view .custom-page-action{color:#293342;background:transparent;border:0;border-bottom:1px solid currentColor!important;border-radius:0;box-shadow:none;
 }/* v8.40.85: guide page follows the same clean inner-page visual system.
    Detail mount has an extra .guide-detail-content wrapper; constrain that
    wrapper,not only its parent. Remove old decorative pseudo-labels. */
 body[data-oe-template="02-scrapbook"] .trip-site #guide .guide-detail-grid,body[data-oe-template="02-scrapbook"] .trip-site #guide .guide-detail-content{
  display:grid!important;grid-template-columns:minmax(0,1fr)!important;
  gap:22px!important;width:100%!important;max-width:none!important;
- margin:0!important;padding:0!important;min-width:0!important;
- border:0!important;background:transparent;
+ margin:0!important;padding:0!important;min-width:0!important;border:0;background:transparent;
 }body[data-oe-template="02-scrapbook"] .trip-site #guide .guide-detail-content::before,body[data-oe-template="02-scrapbook"] .trip-site #guide .guide-detail-grid::before,body[data-oe-template="02-scrapbook"] .trip-site #guide .scrap-guide::before,body[data-oe-template="02-scrapbook"] .trip-site #guide .scrap-guide::after{
  display:none!important;content:none!important;
 }body[data-oe-template="02-scrapbook"] .trip-site #guide .scrap-guide{
  display:grid!important;grid-template-columns:84px minmax(0,1fr)!important;
  column-gap:clamp(18px,2.5vw,40px)!important;row-gap:20px!important;
  align-items:start!important;min-width:0!important;
- padding:clamp(20px,3vw,42px)!important;background:#fffefa;border:1px solid #c9d2cf!important;border-radius:0;box-shadow:none;
+ padding:clamp(20px,3vw,42px)!important;background:#fffefa;border:1px solid #c9d2cf;border-radius:0;box-shadow:none;
 }body[data-oe-template="02-scrapbook"] .trip-site #guide .scrap-guide>span{
  grid-column:1!important;color:#73868b;
  font:800 12px/1.5 monospace!important;letter-spacing:.09em;
@@ -402,8 +388,7 @@ body[data-oe-template="02-scrapbook"] .trip-site #guide .guide-detail-grid,body[
  width:100%!important;min-width:0!important;max-width:100%!important;
  height:auto!important;min-height:220px!important;
  padding:0!important;margin:0!important;overflow:hidden!important;
- aspect-ratio:16/9!important;background:#e6eeeb;
- border:0!important;
+ aspect-ratio:16/9!important;background:#e6eeeb;border:0;
 }body[data-oe-template="02-scrapbook"] .trip-site #guide .scrap-guide>.guide-access-media img{
  display:block!important;width:100%!important;height:100%!important;
  max-width:none!important;min-height:0!important;aspect-ratio:auto!important;

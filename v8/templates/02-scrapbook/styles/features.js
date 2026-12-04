@@ -16,7 +16,7 @@ export const featuresStyle = `/* Feature v8.40.51: consistent full-width editori
   grid-template-columns:repeat(12,minmax(0,1fr))!important;
   grid-template-rows:none!important;grid-auto-rows:auto!important;
   gap:0!important;align-items:start!important;align-content:start!important;
-  min-height:0!important;padding:clamp(30px,4vw,64px)!important;background:#e9f0ed;border:0!important;overflow:visible!important;
+  min-height:0!important;padding:clamp(30px,4vw,64px)!important;background:#e9f0ed;border:0;overflow:visible!important;
 }
 .trip-site .trip-feature .featured-activity-grid > :nth-child(1){grid-column:1 / 10!important;grid-row:1!important;z-index:1}
 .trip-site .trip-feature .featured-activity-grid > :nth-child(2){grid-column:6 / 13!important;grid-row:2!important;margin-top:-42px!important;z-index:2}
@@ -24,12 +24,11 @@ export const featuresStyle = `/* Feature v8.40.51: consistent full-width editori
 }.trip-site .trip-feature .featured-activity-grid>.featured-activity-card,.trip-site .trip-feature .featured-activity-grid>.scrap-activity{
   display:flex!important;flex-direction:column!important;width:100%!important;
   min-width:0!important;max-width:none!important;height:auto!important;
-  padding:0!important;gap:0!important;overflow:hidden!important;background:#fff;border:1px solid #cad4cf!important;box-shadow:0 14px 34px rgba(34,55,51,.12);
+  padding:0!important;gap:0!important;overflow:hidden!important;background:#fff;border:1px solid #cad4cf;box-shadow:0 14px 34px rgba(34,55,51,.12);
 }.trip-site .trip-feature .featured-activity-media,.trip-site .trip-feature .scrap-activity-photo{
   display:block!important;position:relative!important;aspect-ratio:16/9!important;
   width:100%!important;height:auto!important;max-height:none!important;
-  min-height:0!important;padding:0!important;margin:0!important;
-  border:0!important;background:#dbe7e2;overflow:hidden!important;
+  min-height:0!important;padding:0!important;margin:0!important;border:0;background:#dbe7e2;overflow:hidden!important;
 }.trip-site .trip-feature .featured-activity-media img,.trip-site .trip-feature .scrap-activity-photo img{
   display:block!important;position:absolute!important;inset:0!important;
   width:100%!important;height:100%!important;max-width:none!important;
@@ -38,7 +37,7 @@ export const featuresStyle = `/* Feature v8.40.51: consistent full-width editori
 }@media(max-width:900px){.trip-site .trip-feature.oe-editorial-section{display:grid!important;grid-template-columns:1fr!important;padding:0!important;gap:0!important}.trip-site .trip-feature.oe-editorial-section>header{grid-column:1!important;grid-row:1!important;background:#c9fb62}.trip-site .trip-feature.oe-editorial-section>.featured-activity-grid{
   grid-column:1!important;grid-row:2!important;display:grid!important;
   grid-template-columns:minmax(0,1fr)!important;gap:18px!important;
-  padding:clamp(18px,4vw,32px)!important;min-height:0!important;background:#e9f0ed;border:0!important;
+  padding:clamp(18px,4vw,32px)!important;min-height:0!important;background:#e9f0ed;border:0;
 }.trip-site .trip-feature .featured-activity-grid>*{
   position:relative!important;grid-column:auto!important;grid-row:auto!important;
   margin:0!important;width:100%!important;transform:none!important;
@@ -305,8 +304,7 @@ export const featuresStyle = `/* Feature v8.40.51: consistent full-width editori
 }
 }/* v8.40.60: fully opaque,seam-free KV; do not tint artwork.
    02 uses full-bleed hero exclusively,regardless of stale mode attributes. */
-body[data-oe-template="02-scrapbook"] .trip-site .trip-hero{
- border:0!important;outline:0!important;margin:0!important;background:transparent;
+body[data-oe-template="02-scrapbook"] .trip-site .trip-hero{border:0;outline:0;margin:0!important;background:transparent;
 }body[data-oe-template="02-scrapbook"] .trip-site .trip-hero-visual{
  inset:-1px!important;width:calc(100% + 2px)!important;
  height:calc(100% + 2px)!important;background:transparent;
@@ -315,8 +313,7 @@ body[data-oe-template="02-scrapbook"] .trip-site .trip-hero{
  background-image:var(--oe-hero-image-desktop,none)!important;
  background-size:cover!important;background-repeat:no-repeat!important;
  background-position:var(--oe-hero-focal-desktop,center)!important;
- filter:none!important;opacity:1;
- border:0!important;outline:0!important;box-shadow:none;
+ filter:none!important;opacity:1;border:0;outline:0;box-shadow:none;
  transform:none!important;
 }body[data-oe-template="02-scrapbook"] .trip-site .trip-hero-visual .kv.empty{
  background-image:none!important;background-color:#c7dedc;
