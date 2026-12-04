@@ -7,7 +7,7 @@ export default defineConfig({
   testDir:'./tests',
   testIgnore:['**/*.test.mjs',...(process.env.OE_SKIP_VISUAL==='1'?['**/visual-baseline.spec.mjs']:[])],
   timeout:45000,
-  retries:1,
+  retries:process.env.CI?1:0,
   expect:{timeout:10000},
   workers:process.env.CI?2:undefined,
   use:{
