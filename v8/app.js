@@ -391,7 +391,6 @@ function bindInspectorStateInput(input,path,{clean=false,number=false}={}){
  });
 }
 
-
 /* ---- live updates and recap ---- */
 const recapDialog=$('#recapDialog'),shareDialog=$('#shareDialog');
 const shareRecap=createShareRecap({
@@ -405,9 +404,6 @@ const openShareDialog=shareRecap.openShareDialog;
 const openSeoInspector=shareRecap.openSeoInspector;
 
 function openFieldInspector(path){fieldInspectorUi.open(path)}
-
-
-
 
 const imageSlotController=createImageSlotController({getState:()=>state,getTemplate:()=>activeTemplate,getFrame:()=>previewFrame.frame,presets:CUSTOM_PAGE_PRESETS,resolveImageSlotConfig,imageSlotConfigBaseFor});
 const imageSlotConfig=imageSlotController.config;
@@ -487,15 +483,8 @@ syncStudioIdentity();syncPublishButton();renderCustomPageRows();syncModuleContro
 /* Shared mobile drawers, identical across every template. */
 restorePublishFromCloud();
 
-
-
 const __cleanGuestPanels=()=>{document.querySelectorAll('.inspector .reference-panel').forEach(p=>{const tpl=String(state.templateId||'');const t=(p.querySelector('b')?.textContent||'').trim();if(/^0[56]/.test(tpl)&&(t==='嘉宾类型'||t==='关联活动'))p.remove()})};
 try{new MutationObserver(__cleanGuestPanels).observe(document.body,{childList:true,subtree:true})}catch(e){console.warn('[OnlyEvent]',e)}
-
-
-
-
-
 
 const mobileRuntime=createMobileRuntime({
  getState:()=>state,send,openCollectionManager,refreshPublishChecks,stageRowRefresh:__stageRowRefresh,
@@ -504,12 +493,3 @@ const mobileRuntime=createMobileRuntime({
 mobileRuntime.start();
 
 function openInspectorSheetOnPhone(){if(document.querySelector('#mNativeApp'))document.dispatchEvent(new CustomEvent('oe-mobile-open-fields'))}
-try{
- const __mediaTapOpenPicker=e=>{
-  const box=e.target.closest&&e.target.closest('.inspector .item-media,.inspector .item-media-empty');
-  if(!box||e.target.closest('button,input,textarea,select,a'))return;
-  const btn=/** @type {HTMLButtonElement|null} */ (document.querySelector('.inspector #replaceImage'));
-  if(btn){e.preventDefault();btn.click()}
- };
- document.addEventListener('click',__mediaTapOpenPicker,false);
-}catch(e){console.warn('[OnlyEvent]',e)}
