@@ -125,7 +125,7 @@ height:auto!important;max-height:none!important;overflow:visible!important;
 .trip-site .trip-community .scrap-social:hover .scrap-social-stamp{transform:translate(3px,-4px) rotate(12deg)}
 .trip-site .trip-community>header h2 i{display:inline-block;animation:oe-community-arrow 2.8s ease-in-out infinite}
 @keyframes oe-community-arrow{0%,100%{transform:translate(0,0)}50%{transform:translate(5px,-5px)}}
-}@media(max-width:760px){.trip-site .trip-community{padding:34px 12px 38px!important}.trip-site .trip-social-wallpaper span{font-size:clamp(110px,33vw,195px)}.trip-site .trip-community .community{padding:16px 2vw 22px!important}
+}@media(max-width:760px){.trip-site .trip-community{padding:34px 12px 38px}.trip-site .trip-social-wallpaper span{font-size:clamp(110px,33vw,195px)}.trip-site .trip-community .community{padding:16px 2vw 22px!important}
 }@media(prefers-reduced-motion:reduce){.trip-site .trip-community>header h2 i{animation:none}.trip-site .trip-community .scrap-social,.trip-site .trip-community .scrap-social-stamp{transition:none!important}
 }@media(max-width:900px){html.oe-edit .trip-mobile-nav{display:none!important}}
 `;
