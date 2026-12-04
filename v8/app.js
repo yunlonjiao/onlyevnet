@@ -14,6 +14,7 @@ import {createImageSlotController} from '/v8/editor/studio-image-slot-controller
 import {createInspectorShell} from '/v8/editor/studio-inspector-shell.js';
 import {createPublishRecordController} from '/v8/editor/studio-publish-record-controller.js';
 import {createShareRecap} from '/v8/editor/studio-share-recap.js';
+import {createCollectionMediaActions} from '/v8/editor/studio-collection-media-actions.js';
 import {bindRendererMessages} from '/v8/editor/studio-renderer-messages.js';
 import {bindStudioField} from '/v8/editor/studio-field.js';
 import {renderInspector,syncStudioIdentity as renderStudioIdentity,migrateDemoEventName} from '/v8/editor/studio-chrome.js';
@@ -239,6 +240,22 @@ function syncStudioIdentity(){renderStudioIdentity(activeTemplate,state.eventNam
 function syncAdminProject(extra={}){
  upsertAdminProject({projectId,templateId:activeTemplate.id,name:state.eventName,extra});
 }
+const collectionMedia=createCollectionMediaActions({
+ getState:()=>state,checkpoint,commit:(...args)=>projectStore.commit(...args),uid,getItemMutations:()=>itemMutations,
+ openProduct:openProductInspector,openBoothProducts:openBoothProductManager,getImageInspectorUi:()=>imageInspectorUi,openHeroTitleInspector,isTitleInspectorPath:path=>path==='heroImage'&&activeTemplate.id!=='04-creator-catalogue',
+ inspector,$,setDeep,cleanupDeletedReferencesIn,escapeHtml:esc,guideLabelText,customPageKey,guestPlatformName,collectionArrayFor,collectionPathFor,extraInspectorHtml
+});
+const collectionArray=collectionMedia.collectionArray;
+const collectionPath=collectionMedia.collectionPath;
+const extraInspector=collectionMedia.extraInspector;
+const moveBoothProduct=collectionMedia.moveBoothProduct;
+const addBoothProduct=collectionMedia.addBoothProduct;
+const cleanupDeletedReferences=collectionMedia.cleanupDeletedReferences;
+const mutateItem=collectionMedia.mutateItem;
+const moreMapsMarkup=collectionMedia.moreMapsMarkup;
+const bindMoreMaps=collectionMedia.bindMoreMaps;
+const openImageInspector=collectionMedia.openImageInspector;
+
 const syncContentCounts=createContentCounts({collectionArray,getState:()=>state});
 // Signed-in organizers also keep each project in the Worker (D1), so it follows them across devices.
 const cloudSync=createCloudSync({
@@ -430,56 +447,10 @@ function openFieldInspector(path){fieldInspectorUi.open(path)}
 
 
 
-function collectionArray(collection){return collectionArrayFor(collection,state)}
-function collectionPath(collection,index,key){return collectionPathFor(collection,index,key)}
-function extraInspector(collection,index,item){return extraInspectorHtml(collection,index,item,state,{esc,guideLabelText,customPageKey,guestPlatformName})}
 
-function moveBoothProduct(boothIndex,productIndex,dir){
- const booth=state.booths?.[boothIndex],products=booth?.products||[],next=productIndex+Number(dir||0);
- if(!booth||productIndex<0||next<0||next>=products.length||productIndex===next)return;
- checkpoint();[products[productIndex],products[next]]=[products[next],products[productIndex]];
- projectStore.commit();openBoothProductManager(boothIndex);
-}
-function addBoothProduct(boothIndex){
- const booth=state.booths?.[boothIndex];if(!booth)return;
- checkpoint();booth.products??=[];
- booth.products.push({id:uid('p'),name:'新制品',tag:'',price:'',note:'',image:''});
- const productIndex=booth.products.length-1;
- projectStore.commit();
- openProductInspector(boothIndex,productIndex);
-}
-function clearExploreItemRef(itemType,itemId){
- (state.venueMap?.links||[]).forEach(link=>{
-   if(link.itemType===itemType&&String(link.itemId||'')===String(itemId||'')){link.itemType='page';link.itemId=''}
- });
-}
-function cleanupDeletedReferences(collection,item){cleanupDeletedReferencesIn(state,collection,item,clearExploreItemRef)}
-function mutateItem(collection,index,op){return itemMutations(collection,index,op)}
 const imageSlotController=createImageSlotController({getState:()=>state,getTemplate:()=>activeTemplate,getFrame:()=>previewFrame.frame,presets:CUSTOM_PAGE_PRESETS,resolveImageSlotConfig,imageSlotConfigBaseFor});
 const imageSlotConfig=imageSlotController.config;
 const imageSlotConfigForTwin=imageSlotController.base;
-function moreMapsMarkup(){
- const more=state.venueMap?.more||[];
- return '<div class="item-media more-maps-editor"><span>更多场地图（多张时游客可左右滑动）</span>'+
-  more.map((m,i)=>'<div class="more-map-row" data-more-map="'+i+'">'+
-   (m.image?'<img src="'+esc(m.image)+'" alt="">':'')+
-   '<div class="more-map-body"><input data-more-map-title="'+i+'" value="'+esc(m.title||'')+'" placeholder="名称，例如 二层 / B 馆" aria-label="场地图名称">'+
-   '<div class="more-map-actions">'+(m.image?'':'<button type="button" class="more-map-upload" data-more-map-replace="'+i+'">＋ 上传</button>')+
-   '<button type="button" class="ghost danger" data-more-map-remove="'+i+'">移除</button></div></div></div>').join('')+
-  '<button type="button" class="ghost" id="addMoreMap">＋ 添加一张场地图</button></div>';
-}
-function bindMoreMaps(){
- const pick=i=>{$('#imageInput').dataset.path='venueMap.more.'+i+'.image';$('#imageInput').click()};
- const refresh=()=>openImageInspector('venueMap.image');
- inspector.querySelectorAll('[data-more-map-replace]').forEach(b=>b.addEventListener('click',()=>pick(Number(b.dataset.moreMapReplace))));
- inspector.querySelectorAll('[data-more-map-remove]').forEach(b=>b.addEventListener('click',()=>{checkpoint();state.venueMap.more.splice(Number(b.dataset.moreMapRemove),1);projectStore.commit({structural:false});refresh()}));
- inspector.querySelectorAll('[data-more-map-title]').forEach(input=>input.addEventListener('change',()=>{checkpoint();setDeep('venueMap.more.'+input.dataset.moreMapTitle+'.title',input.value)}));
- $('#addMoreMap')?.addEventListener('click',()=>{checkpoint();state.venueMap.more??=[];state.venueMap.more.push({id:uid('map'),title:'',image:''});projectStore.commit({structural:false});openImageInspector('venueMap.image');pick(state.venueMap.more.length-1)});
-}
-function openImageInspector(path){
-  if(path==='heroImage'&&state.templateId!=='04-creator-catalogue'){openHeroTitleInspector();return}
-  imageInspectorUi.open(path);
-}
 const cropperController=createCropperController({$,getState:()=>state,send,setDeep,checkpoint,toast,storeCroppedImage,imageSlotConfig,imageSlotConfigForTwin,createStudioCropper,loadStudioCropper,openImageInspector,refreshHero:openHeroTitleInspector,renderRecapDialog,openEntryAnimationInspector,openCustomPageItemInspector,openProductInspector,openItemInspector});
 const openImageCropper=cropperController.open;
 const closeImageCropper=cropperController.close;
