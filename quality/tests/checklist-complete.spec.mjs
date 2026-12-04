@@ -1,10 +1,18 @@
 import {test,expect} from '@playwright/test';
-import {readFileSync} from 'node:fs';
+import {readFileSync,readdirSync,statSync} from 'node:fs';
 import {openPreview} from './preview-utils.mjs';
 import {resolve} from 'node:path';
 
 const ROOT=resolve(process.cwd(),'..');
 const STORAGE='onlyevent-studio-v8:01-ip-only:iframe';
+
+function readAllJs(dir){
+  return readdirSync(dir).flatMap(name=>{
+    const file=resolve(dir,name);
+    if(statSync(file).isDirectory())return readAllJs(file);
+    return name.endsWith('.js')?[readFileSync(file,'utf8')]:[];
+  }).join('\n');
+}
 
 async function loadState(page,mutator=()=>{}){
   await page.goto('/v8/');
@@ -134,7 +142,7 @@ test('same-origin assets do not return 404 and renderer has no runtime errors',a
 
 test('source has reduced-motion fallback, no autoplay video, and no unpinned latest dependency',async()=>{
   const preview=readFileSync(resolve(ROOT,'v8/templates/01-ip-only-preview.js'),'utf8');
-  const runtime=readFileSync(resolve(ROOT,'v8/renderer/runtime-style.js'),'utf8');
+  const runtime=readAllJs(resolve(ROOT,'v8/renderer/runtime-style'))+readAllJs(resolve(ROOT,'v8/templates/01-ip-only/styles'));
   const motion=readFileSync(resolve(ROOT,'motion-resources.md'),'utf8');
   const pkg=readFileSync(resolve(ROOT,'quality/package.json'),'utf8');
   expect(preview+runtime).toContain('prefers-reduced-motion');
