@@ -692,6 +692,13 @@ function ensureCropperUi(){
 }
 function openImageCropper(src,path,returnCollection,returnIndex,ownedUrl){ensureCropperUi().then(ui=>ui.open(src,path,returnCollection,returnIndex,ownedUrl)).catch(err=>{console.error('[OnlyEvent crop]',err);toast('图片编辑器加载失败')})}
 function closeImageCropper(){cropperUi?.close()}
+
+// The cropper binds #imageInput's change handler lazily. Start loading when the
+// upload control is clicked, and warm it during idle so a picked file is never lost.
+const imageInputEl=document.getElementById('imageInput');
+if(imageInputEl)imageInputEl.addEventListener('click',()=>ensureCropperUi(),{capture:true});
+if('requestIdleCallback' in window)requestIdleCallback(()=>ensureCropperUi(),{timeout:2500});
+else setTimeout(()=>ensureCropperUi(),1200);
 initDeviceControls({$,canvas,setStudioDevice});
 function __openPreviewTab(){
  const projectId=state.projectId||'default';
