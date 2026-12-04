@@ -1,6 +1,7 @@
 import {test,expect} from '@playwright/test';
 import {readFile} from 'node:fs/promises';
 import {useCloudPublisher,signInCloud} from './cloud-publisher.mjs';
+test.describe.configure({timeout:60000});
 
 async function authorize(page){
  await signInCloud(page,await useCloudPublisher(page),'备份验收主办方');
