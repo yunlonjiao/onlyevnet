@@ -85,7 +85,7 @@ document.head.appendChild(customPaletteStyle);
 
 let currentTemplateId='',currentPreview={id:'',style:'',body:''};
 const CORE_TEMPLATES=new Set(['03-creator-market','04-creator-catalogue']);
-const CORE_HREF='/v8/shared/core-01.css';
+const CORE_HREF='/v8/shared/core.css';
 let coreCssPromise=null;
 function syncCoreCss(id){
  const existing=document.getElementById('oeCore01');
