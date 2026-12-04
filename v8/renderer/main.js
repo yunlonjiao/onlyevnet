@@ -99,6 +99,25 @@ async function loadCoreCss(){
 const setlistLayoutStyle='.timetable-main .bl-setlist{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}.timetable-main .bl-setlist span{font-size:13px;font-weight:700;line-height:1.5}.custom-page-image.empty{aspect-ratio:auto!important;height:160px!important;min-height:160px!important}';
 const metaPillStyle='.meta .pill,.meta .pill.venue-nav{display:inline-flex!important;align-items:center!important;justify-content:center!important;line-height:1.2!important}.meta .event-status-badge{margin-bottom:0!important}';
 const readableTypeStyle='@media(min-width:821px){.oe-readable-type{font-size:clamp(14px,1.15vw,16px)!important}}';
+let imageObserver=null,imageRaf=0;
+function optimizeImages(root=document.body){
+  root.querySelectorAll('img:not([data-oe-optimized])').forEach(node=>{
+    const img=/** @type {HTMLImageElement} */(node);
+    img.dataset.oeOptimized='1';
+    if(!img.hasAttribute('decoding'))img.decoding='async';
+    const priority=!!img.closest('.loader,.hero,.kv,.entry,.trip-hero-visual');
+    if(!img.hasAttribute('loading'))img.loading=priority?'eager':'lazy';
+    if(priority)img.fetchPriority='high';
+  });
+}
+function watchImages(){
+  if(imageObserver)return;
+  imageObserver=new MutationObserver(()=>{
+    cancelAnimationFrame(imageRaf);
+    imageRaf=requestAnimationFrame(()=>optimizeImages());
+  });
+  imageObserver.observe(document.body,{childList:true,subtree:true});
+}
 function mountTemplate(templateId=DEFAULT_TEMPLATE_ID){
   const next=getTemplatePreview(templateId);
   if(currentTemplateId===next.id&&document.body.children.length)return;
@@ -106,8 +125,10 @@ function mountTemplate(templateId=DEFAULT_TEMPLATE_ID){
   document.documentElement.dataset.oeTemplate=next.id;
   document.documentElement.dataset.oeGuideLabel=next.id.indexOf('03')===0||next.id.indexOf('04')===0?'创作展指南':next.id.indexOf('05')===0||next.id.indexOf('06')===0?'观演秩序':next.id.indexOf('07')===0||next.id.indexOf('08')===0?'活动须知':'观展指南';
   document.body.dataset.oeTemplate=next.id;
+  watchImages();
   runtimeStyle.textContent=currentPreview.style+runtimeExtraStyle+activityLayoutFixStyle+mapCarouselStyle+catalogueBookStyle+OE_MOBILE_CSS+setlistLayoutStyle+metaPillStyle+readableTypeStyle;
   document.body.innerHTML=currentPreview.body.replace('这不是后台功能，而是一种前台视觉表达。主办方只需要配置哪些企划需要展示，网站负责把它做得像活动场刊。','');
+  optimizeImages();
   if(next.id==='07-tea-party')document.querySelectorAll('.tp-site').forEach(site=>site.classList.remove('tp-nav-final','tp-nav-clean','tp-inner-clean','tp-breathe','tp-nav-last','tp-nav-last2','tp-nav-wide','tp-nav-tall','tp-tight-nav'));
   const sponsorSection=$('.sponsors')?.closest('section');if(sponsorSection)sponsorSection.id='sponsors';
 }

@@ -42,6 +42,24 @@ await build({
   writeFileSync(file,html);
 }
 
+/* Production admin: one minified ESM bundle instead of 14 module requests. */
+await build({
+  entryPoints:[path.join(repo,'admin/app.js')],
+  bundle:true,
+  minify:true,
+  format:'esm',
+  platform:'browser',
+  target:'esnext',
+  outfile:path.join(out,'admin/dist/app.js'),
+  logLevel:'warning',
+  plugins:[{name:'admin',setup(b){b.onResolve({filter:/^\/(v8|admin)\//},args=>({path:path.join(repo,args.path)}))}}]
+});
+{
+  const file=path.join(out,'admin/index.html');
+  const html=readFileSync(file,'utf8').replace('/admin/app.js','/admin/dist/app.js');
+  writeFileSync(file,html);
+}
+
 /* Module preload hints. The editor is plain ES modules: each file is only discovered after its
    importer has loaded, so a cold visit pays one network round trip per level of the import tree
    (about 6 for the editor, then about 5 more for the preview frame it creates). Hints listing the whole

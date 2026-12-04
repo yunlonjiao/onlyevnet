@@ -327,7 +327,7 @@ const {available:cloudSyncAvailable, schedule:scheduleCloudSync, sync:syncToClou
 if(hasLocalDirty())scheduleCloudSync();
 let saveImpl;
 function save(){saveImpl()}
-saveImpl=createSaveController({getState:()=>state,saveStateEl:saveState,storageKey:STORAGE,syncContentCounts,syncStudioIdentity,syncAdminProject,scheduleCloudSync,onSaved:markLocalDirty});
+saveImpl=createSaveController({getState:()=>state,saveStateEl:saveState,storageKey:STORAGE,syncContentCounts,syncStudioIdentity,syncAdminProject,scheduleCloudSync,onSaved:markLocalDirty,onError:error=>toast(error?.message==='LOCAL_STORAGE_TOO_LARGE'?'项目过大：请压缩图片或连接云端保存':'保存失败：浏览器存储不足')});
 const projectStore=createProjectStore({getState:()=>state,replaceState:next=>{state=next},save,send,syncContentCounts});
 const storeCroppedImageImpl=createCroppedImageStore({
   cloudAvailable:cloudSyncAvailable, getTemplateId:()=>activeTemplate.id, getProjectId:()=>projectId, getEventName:()=>state.eventName,
