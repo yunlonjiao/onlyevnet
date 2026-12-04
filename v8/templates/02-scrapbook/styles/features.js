@@ -3,52 +3,41 @@ export const featuresStyle = `/* Feature v8.40.51: consistent full-width editori
    activity posters. Keep all cards in document flow so variable copy is safe. */
 @media(min-width:901px){
 .trip-site .trip-feature.oe-editorial-section{
-  display:grid!important;grid-template-columns:minmax(0,27%) minmax(0,73%)!important;padding:0;gap:0;align-items:stretch!important;background:#e6f0eb;
+  display:grid!important;grid-template-columns:minmax(0,27%) minmax(0,73%);padding:0;gap:0;align-items:stretch;background:#e6f0eb;
 }
-.trip-site .trip-feature.oe-editorial-section>header{
-  grid-column:1!important;grid-row:1!important;position:relative!important;background:#c9fb62;color:#293946;
+.trip-site .trip-feature.oe-editorial-section>header{grid-column:1;grid-row:1;position:relative;background:#c9fb62;color:#293946;
   border-right:1px solid #bdc9bd!important;padding:clamp(34px,4vw,66px) clamp(24px,3vw,48px);
 }
-.trip-site .trip-feature.oe-editorial-section>.featured-activity-grid{
-  grid-column:2!important;grid-row:1!important;display:grid!important;
-  grid-template-columns:repeat(12,minmax(0,1fr))!important;
-  grid-template-rows:none!important;grid-auto-rows:auto!important;gap:0;align-items:start!important;align-content:start!important;min-height:0;padding:clamp(30px,4vw,64px);background:#e9f0ed;border:0;overflow:visible!important;
+.trip-site .trip-feature.oe-editorial-section>.featured-activity-grid{grid-column:2;grid-row:1;display:grid!important;grid-template-columns:repeat(12,minmax(0,1fr));grid-template-rows:none;grid-auto-rows:auto!important;gap:0;align-items:start;align-content:start!important;min-height:0;padding:clamp(30px,4vw,64px);background:#e9f0ed;border:0;overflow:visible!important;
 }
-.trip-site .trip-feature .featured-activity-grid > :nth-child(1){grid-column:1 / 10!important;grid-row:1!important;z-index:1}
-.trip-site .trip-feature .featured-activity-grid > :nth-child(2){grid-column:6 / 13!important;grid-row:2!important;margin-top:-42px;z-index:2}
-.trip-site .trip-feature .featured-activity-grid > :nth-child(3){grid-column:2 / 11!important;grid-row:3!important;margin-top:-42px;z-index:3}
+.trip-site .trip-feature .featured-activity-grid > :nth-child(1){grid-column:1 / 10;grid-row:1;z-index:1}
+.trip-site .trip-feature .featured-activity-grid > :nth-child(2){grid-column:6 / 13;grid-row:2;margin-top:-42px;z-index:2}
+.trip-site .trip-feature .featured-activity-grid > :nth-child(3){grid-column:2 / 11;grid-row:3;margin-top:-42px;z-index:3}
 }.trip-site .trip-feature .featured-activity-grid>.featured-activity-card,.trip-site .trip-feature .featured-activity-grid>.scrap-activity{
-  display:flex!important;flex-direction:column!important;width:100%;min-width:0;max-width:none;height:auto;padding:0;gap:0;overflow:hidden!important;background:#fff;border:1px solid #cad4cf;box-shadow:0 14px 34px rgba(34,55,51,.12);
+  display:flex!important;flex-direction:column;width:100%;min-width:0;max-width:none;height:auto;padding:0;gap:0;overflow:hidden!important;background:#fff;border:1px solid #cad4cf;box-shadow:0 14px 34px rgba(34,55,51,.12);
 }.trip-site .trip-feature .featured-activity-media,.trip-site .trip-feature .scrap-activity-photo{
-  display:block!important;position:relative!important;aspect-ratio:16/9;width:100%;height:auto;max-height:none;min-height:0;padding:0;margin:0;border:0;background:#dbe7e2;overflow:hidden!important;
+  display:block!important;position:relative;aspect-ratio:16/9;width:100%;height:auto;max-height:none;min-height:0;padding:0;margin:0;border:0;background:#dbe7e2;overflow:hidden!important;
 }.trip-site .trip-feature .featured-activity-media img,.trip-site .trip-feature .scrap-activity-photo img{
-  display:block!important;position:absolute!important;inset:0!important;width:100%;height:100%;max-width:none;
+  display:block!important;position:absolute;inset:0;width:100%;height:100%;max-width:none;
   object-fit:cover!important;object-position:center!important;background:transparent;padding:0;
 }.trip-site .trip-feature .featured-activity-copy{background:#fff;color:#293946;padding:clamp(17px,2.2vw,30px);
-}@media(max-width:900px){.trip-site .trip-feature.oe-editorial-section{display:grid!important;grid-template-columns:1fr!important;padding:0;gap:0}.trip-site .trip-feature.oe-editorial-section>header{grid-column:1!important;grid-row:1!important;background:#c9fb62}.trip-site .trip-feature.oe-editorial-section>.featured-activity-grid{
-  grid-column:1!important;grid-row:2!important;display:grid!important;
-  grid-template-columns:minmax(0,1fr)!important;gap:18px;padding:clamp(18px,4vw,32px);min-height:0;background:#e9f0ed;border:0;
-}.trip-site .trip-feature .featured-activity-grid>*{
-  position:relative!important;grid-column:auto!important;grid-row:auto!important;margin:0;width:100%;transform:none!important;
+}@media(max-width:900px){.trip-site .trip-feature.oe-editorial-section{display:grid!important;grid-template-columns:1fr;padding:0;gap:0}.trip-site .trip-feature.oe-editorial-section>header{grid-column:1;grid-row:1;background:#c9fb62}.trip-site .trip-feature.oe-editorial-section>.featured-activity-grid{grid-column:1;grid-row:2;display:grid!important;grid-template-columns:minmax(0,1fr);gap:18px;padding:clamp(18px,4vw,32px);min-height:0;background:#e9f0ed;border:0;
+}.trip-site .trip-feature .featured-activity-grid>*{position:relative;grid-column:auto;grid-row:auto;margin:0;width:100%;transform:none!important;
 }
 }/* v8.40.52: no overlapping copy — alternating poster cards with balanced text.
    Earlier negative margins collided with variable-length CMS activity descriptions. */
 @media(min-width:901px){
 .trip-site .trip-feature.oe-editorial-section>.featured-activity-grid{row-gap:clamp(22px,3vw,42px);padding:clamp(24px,3vw,48px);
 }
-.trip-site .trip-feature .featured-activity-grid>:nth-child(1){
- grid-column:1 / 11!important;grid-row:1!important;margin:0;z-index:1;
+.trip-site .trip-feature .featured-activity-grid>:nth-child(1){grid-column:1 / 11;grid-row:1;margin:0;z-index:1;
 }
-.trip-site .trip-feature .featured-activity-grid>:nth-child(2){
- grid-column:3 / 13!important;grid-row:2!important;margin:0;z-index:1;
+.trip-site .trip-feature .featured-activity-grid>:nth-child(2){grid-column:3 / 13;grid-row:2;margin:0;z-index:1;
 }
-.trip-site .trip-feature .featured-activity-grid>:nth-child(3){
- grid-column:2 / 12!important;grid-row:3!important;margin:0;z-index:1;
+.trip-site .trip-feature .featured-activity-grid>:nth-child(3){grid-column:2 / 12;grid-row:3;margin:0;z-index:1;
 }
 }.trip-site .trip-feature .featured-activity-grid>.featured-activity-card,.trip-site .trip-feature .featured-activity-grid>.scrap-activity{
  overflow:visible!important;box-sizing:border-box!important;
-}.trip-site .trip-feature .featured-activity-grid .featured-activity-copy{
- position:relative!important;inset:auto!important;transform:none!important;width:100%;max-width:100%;min-width:0;height:auto;max-height:none;overflow:visible!important;
+}.trip-site .trip-feature .featured-activity-grid .featured-activity-copy{position:relative;inset:auto;transform:none!important;width:100%;max-width:100%;min-width:0;height:auto;max-height:none;overflow:visible!important;
  box-sizing:border-box!important;background:#fff;color:#293946;text-shadow:none!important;padding:clamp(20px,2.4vw,32px);
 }.trip-site .trip-feature .featured-activity-grid .featured-activity-copy *{
  position:relative;max-width:100%;overflow-wrap:break-word;color:#293946;text-shadow:none!important;
@@ -61,25 +50,20 @@ export const featuresStyle = `/* Feature v8.40.51: consistent full-width editori
 .trip-site .trip-feature.oe-editorial-section>.featured-activity-grid{padding:clamp(16px,2vw,28px);row-gap:0;
 }
 
-.trip-site .trip-feature .featured-activity-grid>:nth-child(2){
- grid-column:4 / 13!important;grid-row:2!important;margin-top:-58px;z-index:2;
+.trip-site .trip-feature .featured-activity-grid>:nth-child(2){grid-column:4 / 13;grid-row:2;margin-top:-58px;z-index:2;
 }
-.trip-site .trip-feature .featured-activity-grid>:nth-child(3){
- grid-column:1 / 11!important;grid-row:3!important;margin-top:-58px;z-index:3;
+.trip-site .trip-feature .featured-activity-grid>:nth-child(3){grid-column:1 / 11;grid-row:3;margin-top:-58px;z-index:3;
 }
 .trip-site .trip-feature .featured-activity-grid>.featured-activity-card,
 .trip-site .trip-feature .featured-activity-grid>.scrap-activity{
- display:grid!important;grid-template-columns:minmax(0,45%) minmax(0,55%)!important;
- align-items:stretch!important;min-height:0;
+ display:grid!important;grid-template-columns:minmax(0,45%) minmax(0,55%);align-items:stretch;min-height:0;
  overflow:hidden!important;
 }
 .trip-site .trip-feature .featured-activity-grid .featured-activity-media,
-.trip-site .trip-feature .featured-activity-grid .scrap-activity-photo{
- grid-column:1!important;grid-row:1!important;aspect-ratio:auto;height:100%;min-height:190px;
+.trip-site .trip-feature .featured-activity-grid .scrap-activity-photo{grid-column:1;grid-row:1;aspect-ratio:auto;height:100%;min-height:190px;
 }
 .trip-site .trip-feature .featured-activity-grid .featured-activity-copy,
-.trip-site .trip-feature .featured-activity-grid .scrap-activity-copy{
- grid-column:2!important;grid-row:1!important;align-self:center!important;padding:clamp(15px,1.6vw,25px);
+.trip-site .trip-feature .featured-activity-grid .scrap-activity-copy{grid-column:2;grid-row:1;align-self:center;padding:clamp(15px,1.6vw,25px);
 }
 .trip-site .trip-feature .featured-activity-grid h2,
 .trip-site .trip-feature .featured-activity-grid h3{
@@ -92,12 +76,12 @@ export const featuresStyle = `/* Feature v8.40.51: consistent full-width editori
 /* Ticket display: stacked offset passes with a compact horizontal silhouette. */
 .trip-site .trip-ticket-list{padding:clamp(20px,2.6vw,36px)}
 .trip-site .trip-ticket-list .ticket-grid{
- display:flex!important;flex-direction:column!important;align-items:stretch!important;gap:12px;padding:0 5%;
+ display:flex!important;flex-direction:column;align-items:stretch;gap:12px;padding:0 5%;
 }
-.trip-site .trip-ticket-list .ticket-grid>.scrap-pass{width:90%;min-height:112px;max-height:none;margin:0;grid-template-columns:minmax(0,1fr) 16% 22%!important;box-shadow:0 8px 22px #23382e14;
+.trip-site .trip-ticket-list .ticket-grid>.scrap-pass{width:90%;min-height:112px;max-height:none;margin:0;grid-template-columns:minmax(0,1fr) 16% 22%;box-shadow:0 8px 22px #23382e14;
 }
-.trip-site .trip-ticket-list .ticket-grid>.scrap-pass:nth-child(odd){align-self:flex-start!important}
-.trip-site .trip-ticket-list .ticket-grid>.scrap-pass:nth-child(even){align-self:flex-end!important}
+.trip-site .trip-ticket-list .ticket-grid>.scrap-pass:nth-child(odd){align-self:flex-start}
+.trip-site .trip-ticket-list .ticket-grid>.scrap-pass:nth-child(even){align-self:flex-end}
 .trip-site .trip-ticket-list .scrap-pass-main{padding:12px 18px;gap:4px}
 .trip-site .trip-ticket-list .scrap-pass aside{padding:10px 13px}
 .trip-site .trip-ticket-list .scrap-pass-art{max-height:140px}
@@ -113,8 +97,7 @@ export const featuresStyle = `/* Feature v8.40.51: consistent full-width editori
 .trip-site .trip-feature .featured-activity-grid>:nth-child(3){margin-top:-44px;
 }
 .trip-site .trip-feature .featured-activity-grid>.featured-activity-card,
-.trip-site .trip-feature .featured-activity-grid>.scrap-activity{
- grid-template-columns:minmax(0,65%) minmax(0,35%)!important;
+.trip-site .trip-feature .featured-activity-grid>.scrap-activity{grid-template-columns:minmax(0,65%) minmax(0,35%);
 }
 .trip-site .trip-feature .featured-activity-grid .featured-activity-media,
 .trip-site .trip-feature .featured-activity-grid .scrap-activity-photo{min-height:265px;
@@ -131,8 +114,7 @@ export const featuresStyle = `/* Feature v8.40.51: consistent full-width editori
 }
 .trip-site .trip-ticket-list{padding:clamp(24px,3vw,43px)}
 .trip-site .trip-ticket-list .ticket-grid{gap:18px;padding:0 3%}
-.trip-site .trip-ticket-list .ticket-grid>.scrap-pass{width:94%;min-height:155px;
- grid-template-columns:minmax(0,1fr) 19% 22%!important;
+.trip-site .trip-ticket-list .ticket-grid>.scrap-pass{width:94%;min-height:155px;grid-template-columns:minmax(0,1fr) 19% 22%;
 }
 .trip-site .trip-ticket-list .scrap-pass-main{padding:19px 23px;gap:6px}
 .trip-site .trip-ticket-list .scrap-pass aside{padding:16px 18px}
@@ -151,10 +133,8 @@ export const featuresStyle = `/* Feature v8.40.51: consistent full-width editori
 .trip-site .trip-feature .featured-activity-grid .scrap-activity-photo{min-height:330px;
 }
 .trip-site .trip-feature .featured-activity-grid .featured-activity-copy,
-.trip-site .trip-feature .featured-activity-grid .scrap-activity-copy{
- position:relative!important;align-self:stretch!important;
- display:flex!important;flex-direction:column!important;
- justify-content:center!important;min-height:330px;padding:65px clamp(24px,2.5vw,38px) 26px;
+.trip-site .trip-feature .featured-activity-grid .scrap-activity-copy{position:relative;align-self:stretch;
+ display:flex!important;flex-direction:column;justify-content:center;min-height:330px;padding:65px clamp(24px,2.5vw,38px) 26px;
  box-sizing:border-box!important;
 }
 .trip-site .trip-feature .featured-activity-grid .featured-activity-copy p,
@@ -163,23 +143,18 @@ export const featuresStyle = `/* Feature v8.40.51: consistent full-width editori
 .trip-site .trip-feature .featured-activity-grid .featured-activity-copy > a,
 .trip-site .trip-feature .featured-activity-grid .scrap-activity-copy > a,
 .trip-site .trip-feature .featured-activity-grid .featured-activity-copy .featured-activity-link,
-.trip-site .trip-feature .featured-activity-grid .scrap-activity-copy .featured-activity-link{
- position:absolute!important;top:22px!important;right:clamp(20px,2.4vw,36px)!important;
- bottom:auto!important;left:auto!important;z-index:5!important;margin:0;width:auto;max-width:55%;
+.trip-site .trip-feature .featured-activity-grid .scrap-activity-copy .featured-activity-link{position:absolute;top:22px;right:clamp(20px,2.4vw,36px);bottom:auto;left:auto;z-index:5;margin:0;width:auto;max-width:55%;
  font-size:12px!important;white-space:nowrap;text-decoration:none;
 }
 }/* v8.40.56: wider feature cards at the SAME height,souvenir-ticket ratio,and image-first venue map cover without the extra white letterbox. */
 @media(min-width:901px){
 .trip-site .trip-feature.oe-editorial-section>.featured-activity-grid{padding:clamp(12px,1.8vw,25px);
 }
-.trip-site .trip-feature .featured-activity-grid>:nth-child(1){
- grid-column:1 / 13!important;
+.trip-site .trip-feature .featured-activity-grid>:nth-child(1){grid-column:1 / 13;
 }
-.trip-site .trip-feature .featured-activity-grid>:nth-child(2){
- grid-column:2 / 13!important;
+.trip-site .trip-feature .featured-activity-grid>:nth-child(2){grid-column:2 / 13;
 }
-.trip-site .trip-feature .featured-activity-grid>:nth-child(3){
- grid-column:1 / 13!important;
+.trip-site .trip-feature .featured-activity-grid>:nth-child(3){grid-column:1 / 13;
 }
 /* Preserve the present visual length and three-line copy area. */
 .trip-site .trip-feature .featured-activity-grid .featured-activity-media,
@@ -188,8 +163,7 @@ export const featuresStyle = `/* Feature v8.40.51: consistent full-width editori
 .trip-site .trip-feature .featured-activity-grid .scrap-activity-copy{min-height:330px;
 }
 /* Souvenir pass: less extreme width-to-height aspect, retaining editorial stagger. */
-.trip-site .trip-ticket-list .ticket-grid>.scrap-pass{min-height:222px;width:94%;
- grid-template-columns:minmax(0,1fr) 23% 22%!important;
+.trip-site .trip-ticket-list .ticket-grid>.scrap-pass{min-height:222px;width:94%;grid-template-columns:minmax(0,1fr) 23% 22%;
 }
 .trip-site .trip-ticket-list .scrap-pass-main{
  padding:24px 29px;gap:10px;
@@ -211,14 +185,11 @@ export const featuresStyle = `/* Feature v8.40.51: consistent full-width editori
 }/* v8.40.57 — undo mistaken full-width feature cards.
    Restore three staggered magazine widths and increase only their height. */
 @media(min-width:901px){
-.trip-site .trip-feature .featured-activity-grid>:nth-child(1){
- grid-column:1 / 11!important;
+.trip-site .trip-feature .featured-activity-grid>:nth-child(1){grid-column:1 / 11;
 }
-.trip-site .trip-feature .featured-activity-grid>:nth-child(2){
- grid-column:4 / 13!important;
+.trip-site .trip-feature .featured-activity-grid>:nth-child(2){grid-column:4 / 13;
 }
-.trip-site .trip-feature .featured-activity-grid>:nth-child(3){
- grid-column:1 / 11!important;
+.trip-site .trip-feature .featured-activity-grid>:nth-child(3){grid-column:1 / 11;
 }
 .trip-site .trip-feature .featured-activity-grid .featured-activity-media,
 .trip-site .trip-feature .featured-activity-grid .scrap-activity-photo,
@@ -230,21 +201,17 @@ export const featuresStyle = `/* Feature v8.40.51: consistent full-width editori
 }
 /* Keep the admission layout in both editor and preview, including iframe. */
 .trip-site .trip-ticket-section .trip-ticket-list .ticket-grid{
- display:flex!important;flex-direction:column!important;
- align-items:stretch!important;gap:20px;
+ display:flex!important;flex-direction:column;align-items:stretch;gap:20px;
 }
 .trip-site .trip-ticket-section .trip-ticket-list .ticket-grid>.ticket,
 .trip-site .trip-ticket-section .trip-ticket-list .ticket-grid>.scrap-pass{
- display:grid!important;box-sizing:border-box!important;width:94%;min-height:222px;height:auto;
- grid-template-columns:minmax(0,1fr) 23% 22%!important;
- grid-auto-rows:minmax(222px,auto)!important;
- flex:none!important;align-self:flex-start!important;
+ display:grid!important;box-sizing:border-box!important;width:94%;min-height:222px;height:auto;grid-template-columns:minmax(0,1fr) 23% 22%;
+ grid-auto-rows:minmax(222px,auto)!important;flex:none;align-self:flex-start;
 }
-.trip-site .trip-ticket-section .trip-ticket-list .ticket-grid>:nth-child(even){
- align-self:flex-end!important;
+.trip-site .trip-ticket-section .trip-ticket-list .ticket-grid>:nth-child(even){align-self:flex-end;
 }
 .trip-site .trip-ticket-list .scrap-pass-main,
-.trip-site .trip-ticket-list .ticket-top{min-height:0;align-self:stretch!important}
+.trip-site .trip-ticket-list .ticket-top{min-height:0;align-self:stretch}
 }/* Ticket height is independent of edit / preview mode and visible card state. */
 .trip-site .trip-ticket-list .ticket-grid>.ticket{
  box-sizing:border-box!important;min-height:175px;
@@ -253,10 +220,8 @@ export const featuresStyle = `/* Feature v8.40.51: consistent full-width editori
 }/* v8.40.60: fully opaque,seam-free KV; do not tint artwork.
    02 uses full-bleed hero exclusively,regardless of stale mode attributes. */
 body[data-oe-template="02-scrapbook"] .trip-site .trip-hero{border:0;outline:0;margin:0;background:transparent;
-}body[data-oe-template="02-scrapbook"] .trip-site .trip-hero-visual{
- inset:-1px!important;width:calc(100% + 2px);height:calc(100% + 2px);background:transparent;
-}body[data-oe-template="02-scrapbook"] .trip-site .trip-hero-visual .kv{
- inset:0!important;width:100%;height:100%;
+}body[data-oe-template="02-scrapbook"] .trip-site .trip-hero-visual{inset:-1px;width:calc(100% + 2px);height:calc(100% + 2px);background:transparent;
+}body[data-oe-template="02-scrapbook"] .trip-site .trip-hero-visual .kv{inset:0;width:100%;height:100%;
  background-image:var(--oe-hero-image-desktop,none)!important;
  background-size:cover!important;background-repeat:no-repeat!important;
  background-position:var(--oe-hero-focal-desktop,center)!important;
