@@ -8,6 +8,7 @@
   "v8/renderer/export.js": 5,
   "v8/renderer/main.js": 43,
   "v8/renderer/runtime-style.js": 1145,
+  "v8/shared/core-01.css": 76,
   "v8/styles.css": 527,
   "v8/templates/01-ip-only/styles/entry.js": 56,
   "v8/templates/01-ip-only/styles/pages.js": 13,

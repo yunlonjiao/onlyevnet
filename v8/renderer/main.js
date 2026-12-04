@@ -84,13 +84,28 @@ customPaletteStyle.dataset.oeCustomPalette='1';
 document.head.appendChild(customPaletteStyle);
 
 let currentTemplateId='',currentPreview={id:'',style:'',body:''};
+const CORE_TEMPLATES=new Set(['03-creator-market','04-creator-catalogue']);
+const CORE_HREF='/v8/shared/core-01.css';
+let coreCssPromise=null;
+function syncCoreCss(id){
+ const existing=document.getElementById('oeCore01');
+ if(!CORE_TEMPLATES.has(id)){existing?.remove();return}
+ if(existing)return;
+ const link=document.createElement('link');link.id='oeCore01';link.rel='stylesheet';link.href=CORE_HREF;
+ const runtime=document.querySelector('style[data-oe-runtime]');
+ if(runtime&&runtime.parentNode===document.head)document.head.insertBefore(link,runtime);else document.head.appendChild(link);
+}
+async function loadCoreCss(){
+ if(!coreCssPromise)coreCssPromise=fetch(CORE_HREF).then(r=>r.ok?r.text():'').catch(()=>'');
+ return coreCssPromise;
+}
 const setlistLayoutStyle='.timetable-main .bl-setlist{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}.timetable-main .bl-setlist span{font-size:13px;font-weight:700;line-height:1.5}.custom-page-image.empty{aspect-ratio:auto!important;height:160px!important;min-height:160px!important}';
 const metaPillStyle='.meta .pill,.meta .pill.venue-nav{display:inline-flex!important;align-items:center!important;justify-content:center!important;line-height:1.2!important}.meta .event-status-badge{margin-bottom:0!important}';
 const readableTypeStyle='@media(min-width:821px){.oe-readable-type{font-size:clamp(14px,1.15vw,16px)!important}}';
 function mountTemplate(templateId=DEFAULT_TEMPLATE_ID){
   const next=getTemplatePreview(templateId);
   if(currentTemplateId===next.id&&document.body.children.length)return;
-  currentTemplateId=next.id;currentPreview=next;
+  currentTemplateId=next.id;currentPreview=next;syncCoreCss(next.id);
   document.documentElement.dataset.oeTemplate=next.id;
   document.documentElement.dataset.oeGuideLabel=next.id.indexOf('03')===0||next.id.indexOf('04')===0?'创作展指南':next.id.indexOf('05')===0||next.id.indexOf('06')===0?'观演秩序':next.id.indexOf('07')===0||next.id.indexOf('08')===0?'活动须知':'观展指南';
   document.body.dataset.oeTemplate=next.id;
@@ -144,7 +159,7 @@ function scheduleReadableType(){
   clearTimeout(readableTypeTimer);
   readableTypeTimer=setTimeout(applyReadableType,120);
 }
-const buildStandaloneHtml=()=>{applyReadableType();return createStandaloneExporter({getState:()=>state,previewStyle:currentPreview.style,runtimeExtraStyle:runtimeExtraStyle+activityLayoutFixStyle+mapCarouselStyle+catalogueBookStyle+setlistLayoutStyle+metaPillStyle+readableTypeStyle+customPaletteCss(state.paletteColor,currentTemplateId),escapeHtml:esc})()};
+const buildStandaloneHtml=async()=>{applyReadableType();const core=CORE_TEMPLATES.has(currentTemplateId)?await loadCoreCss():'';return createStandaloneExporter({getState:()=>state,previewStyle:core+currentPreview.style,runtimeExtraStyle:runtimeExtraStyle+activityLayoutFixStyle+mapCarouselStyle+catalogueBookStyle+setlistLayoutStyle+metaPillStyle+readableTypeStyle+customPaletteCss(state.paletteColor,currentTemplateId),escapeHtml:esc})()};
 try{new MutationObserver(scheduleReadableType).observe(document.body,{childList:true,subtree:true,characterData:true})}catch{}
 window.addEventListener('resize',scheduleReadableType,{passive:true});
 scheduleReadableType();
@@ -346,7 +361,7 @@ async function handleMessage(m){
   if(m.type==='OE_PREVIEW_ENTRY')previewEntry({play:!!m.play});
   if(m.type==='OE_HIDE_ENTRY_PREVIEW')hideEntryPreview();
   if(m.type==='OE_SHOW_PAGE'){router.showPage(m.page||'home');requestAnimationFrame(setupHomeMotion)}
-  if(m.type==='OE_EXPORT_HTML')send({type:'OE_EXPORT_HTML_RESULT',html:buildStandaloneHtml()});
+  if(m.type==='OE_EXPORT_HTML')buildStandaloneHtml().then(html=>send({type:'OE_EXPORT_HTML_RESULT',html})).catch(err=>console.error('[OnlyEvent export]',err));
  if(m.type==='OE_BLUR'){try{if(document.activeElement instanceof HTMLElement)document.activeElement.blur()}catch(e){}}
  if(m.type==='OE_SAVE_SELECTION'){try{const s=getSelection();if(s&&s.rangeCount&&!s.isCollapsed){window.__oeSel=s.getRangeAt(0).cloneRange()}}catch(e){}}
  if(m.type==='OE_RESTORE_SELECTION'){try{const r=window.__oeSel;if(!r)return;const node=r.commonAncestorContainer;const host=node instanceof Element?node:node.parentElement;const ed=host?.closest('[contenteditable="true"]');if(ed instanceof HTMLElement)ed.focus({preventScroll:true});const s=getSelection();s.removeAllRanges();s.addRange(r)}catch(e){}}

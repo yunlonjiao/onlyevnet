@@ -12,6 +12,9 @@ for(const dir of ['admin','v8','collect','signup']){
   if(!existsSync(path.join(repo,dir)))throw new Error('missing '+dir+'/ in the repository root');
   cpSync(path.join(repo,dir),path.join(out,dir),{recursive:true,filter:src=>!/[\/](node_modules|\.git)([\/]|$)/.test(src)});
 }
+/* Shared 01 core CSS: copied out for 03/04 while 01 keeps its inline source. */
+mkdirSync(path.join(out,'v8/shared'),{recursive:true});
+cpSync(path.join(repo,'v8/shared/core-01.css'),path.join(out,'v8/shared/core-01.css'));
 writeFileSync(path.join(out,'index.html'),'<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="refresh" content="0;url=/admin/"><title>OnlyEvent Studio</title></head><body><p>正在进入 OnlyEvent Studio… <a href="/admin/">点击进入</a></p></body></html>\n');
 // The organizer platform and editor are tools, not content to be indexed. Visitor sites get their own robots.txt from the Worker.
 writeFileSync(path.join(out,'robots.txt'),'User-agent: *\nDisallow: /admin/\nDisallow: /v8/\nDisallow: /collect/\nDisallow: /signup/\nDisallow: /api/\nDisallow: /media/\n');
@@ -96,7 +99,7 @@ const LOCAL_IMPORT=/(\bfrom\s*|\bimport\s*\(\s*|\bimport\s+)(['"])((?:\.{1,2}\/|
 const ver=url=>{const [base,hash='']=String(url).split('#');const [pathname,query='']=base.split('?');const params=new URLSearchParams(query);params.set('v',BUILD_VERSION);return pathname+'?'+params.toString()+(hash?'#'+hash:'')};
 for(const file of cacheFiles.filter(f=>f.endsWith('.js'))){
   const text=readFileSync(file,'utf8');
-  const next=text.replace(LOCAL_IMPORT,(m,prefix,quote,url)=>prefix+quote+ver(url)+quote);
+  const next=text.replace(LOCAL_IMPORT,(m,prefix,quote,url)=>prefix+quote+ver(url)+quote).replace('/v8/shared/core-01.css','/v8/shared/core-01.css?v='+BUILD_VERSION);
   if(next!==text)writeFileSync(file,next);
 }
 for(const file of walkFiles(out).filter(f=>/\.html$/.test(f))){

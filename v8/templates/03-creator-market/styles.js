@@ -1,4 +1,3 @@
-import {previewStyle as coreStyle} from '../01-ip-only-preview.js';
 import {marketStyle} from './styles/marketStyle.js';
 import {referenceStyle} from './styles/referenceStyle.js';
 import {hotStyle} from './styles/hotStyle.js';
@@ -9,4 +8,4 @@ import {overrideStyle} from './styles/overrideStyle.js';
 import {mobileAuditStyle} from './styles/mobileAuditStyle.js';
 import {carouselStyle} from './styles/carouselStyle.js';
 
-export const previewStyle=mobileAuditStyle+coreStyle+marketStyle+referenceStyle+hotStyle+spaceStyle+phoneFix+layoutStyle+overrideStyle+carouselStyle;
+export const previewStyle=mobileAuditStyle+marketStyle+referenceStyle+hotStyle+spaceStyle+phoneFix+layoutStyle+overrideStyle+carouselStyle;

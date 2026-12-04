@@ -1,4 +1,3 @@
-import {previewStyle as coreStyle} from '../01-ip-only-preview.js';
 import {catalogueStyle} from './styles/catalogueStyle.js';
 import {shapeStyle} from './styles/shapeStyle.js';
 import {heroStyle} from './styles/heroStyle.js';
@@ -9,4 +8,4 @@ import {paperStyle} from './styles/paperStyle.js';
 import {fullBookStyle} from './styles/fullBookStyle.js';
 import {mobileAuditStyle} from './styles/mobileAuditStyle.js';
 
-export const previewStyle=mobileAuditStyle+coreStyle+catalogueStyle+shapeStyle+heroStyle+referenceStyle+listStyle+bookPagesStyle+paperStyle+fullBookStyle;
+export const previewStyle=mobileAuditStyle+catalogueStyle+shapeStyle+heroStyle+referenceStyle+listStyle+bookPagesStyle+paperStyle+fullBookStyle;
