@@ -6,6 +6,7 @@ import {createProjectStore} from '/v8/editor/studio-project-store.js';
 import {publishChecks} from '/v8/editor/publish-checks.js';
 import {downloadStudioHtml,publishStudioSite,hasLiveSite} from '/v8/editor/studio-publish.js';
 import {loadStudioCropper,createStudioCropper} from '/v8/editor/studio-crop.js';
+import {createCropperController} from '/v8/editor/studio-cropper-controller.js';
 import {bindStudioField} from '/v8/editor/studio-field.js';
 import {renderInspector,syncStudioIdentity as renderStudioIdentity,migrateDemoEventName} from '/v8/editor/studio-chrome.js';
 import {streetGroups} from '/v8/renderer/street-spotlight.js';
@@ -666,24 +667,10 @@ function openImageInspector(path){
   if(path==='heroImage'&&state.templateId!=='04-creator-catalogue'){openHeroTitleInspector();return}
   imageInspectorUi.open(path);
 }
-let cropperUi=null,cropperUiPromise=null;
-function ensureCropperUi(){
- if(cropperUiPromise)return cropperUiPromise;
- cropperUiPromise=import('/v8/editor/studio-image-cropper.js').then(({createImageCropper})=>{
-  cropperUi=createImageCropper({$,getState:()=>state,send,setDeep,checkpoint,toast,storeCroppedImage,imageSlotConfig,imageSlotConfigForTwin,createStudioCropper,loadStudioCropper,openImageInspector,refreshHero:openHeroTitleInspector,renderRecapDialog,openEntryAnimationInspector,openCustomPageItemInspector,openProductInspector,openItemInspector});
-  cropperUi.bind();return cropperUi;
- });
- return cropperUiPromise;
-}
-function openImageCropper(src,path,returnCollection,returnIndex,ownedUrl){ensureCropperUi().then(ui=>ui.open(src,path,returnCollection,returnIndex,ownedUrl)).catch(err=>{console.error('[OnlyEvent crop]',err);toast('图片编辑器加载失败')})}
-function closeImageCropper(){cropperUi?.close()}
-
-// The cropper binds #imageInput's change handler lazily. Start loading when the
-// upload control is clicked, and warm it during idle so a picked file is never lost.
-const imageInputEl=document.getElementById('imageInput');
-if(imageInputEl)imageInputEl.addEventListener('click',()=>ensureCropperUi(),{capture:true});
-if('requestIdleCallback' in window)requestIdleCallback(()=>ensureCropperUi(),{timeout:2500});
-else setTimeout(()=>ensureCropperUi(),1200);
+const cropperController=createCropperController({$,getState:()=>state,send,setDeep,checkpoint,toast,storeCroppedImage,imageSlotConfig,imageSlotConfigForTwin,createStudioCropper,loadStudioCropper,openImageInspector,refreshHero:openHeroTitleInspector,renderRecapDialog,openEntryAnimationInspector,openCustomPageItemInspector,openProductInspector,openItemInspector});
+const openImageCropper=cropperController.open;
+const closeImageCropper=cropperController.close;
+cropperController.warm();
 initDeviceControls({$,canvas,setStudioDevice});
 function __openPreviewTab(){
  const projectId=state.projectId||'default';
