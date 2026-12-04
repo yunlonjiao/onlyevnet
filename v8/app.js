@@ -10,6 +10,7 @@ import {createCropperController} from '/v8/editor/studio-cropper-controller.js';
 import {createCanvasFrame} from '/v8/editor/studio-canvas-frame.js';
 import {uid,fitTextarea,fitMobileInspectorTextareas,cleanValue} from '/v8/editor/studio-text-utils.js';
 import {createPreviewFrame} from '/v8/editor/studio-preview-frame.js';
+import {createImageSlotController} from '/v8/editor/studio-image-slot-controller.js';
 import {bindStudioField} from '/v8/editor/studio-field.js';
 import {renderInspector,syncStudioIdentity as renderStudioIdentity,migrateDemoEventName} from '/v8/editor/studio-chrome.js';
 import {streetGroups} from '/v8/renderer/street-spotlight.js';
@@ -519,31 +520,9 @@ function clearExploreItemRef(itemType,itemId){
 }
 function cleanupDeletedReferences(collection,item){cleanupDeletedReferencesIn(state,collection,item,clearExploreItemRef)}
 function mutateItem(collection,index,op){return itemMutations(collection,index,op)}
-function liveImageFrameRatio(path){
- try{
-  const doc=previewFrame.frame?.contentDocument;if(!doc)return 0;
-  let el=null,loader=null,oldDisplay='',wasHidden=false;
-  if(/^entryAnimation\.kv/.test(path)){
-   loader=doc.querySelector('#loader');
-   if(loader){oldDisplay=loader.style.display;wasHidden=loader.classList.contains('hide');loader.style.display='grid';loader.classList.remove('hide')}
-   el=doc.querySelector('.loader .entry-photo')||doc.querySelector('.entry-photo');
-  }else if(path==='heroImage'||path==='mobileHeroImage'){
-   el=doc.querySelector('.kv');
-  }else{
-   el=doc.querySelector('[data-oe-field="'+path+'"]')||doc.querySelector('[data-oe-image="'+path+'"]');
-  }
-  if(!el)return 0;
-  const r=el.getBoundingClientRect(),ratio=r.width/r.height;
-  if(loader){loader.style.display=oldDisplay;if(wasHidden)loader.classList.add('hide')}
-  if(!Number.isFinite(ratio)||ratio<0.25||ratio>4)return 0;
-  return ratio;
- }catch{return 0}
-}
-function imageSlotConfigBase(path,viewportWidth=window.innerWidth){return imageSlotConfigBaseFor(path,{templateId:state.templateId,template:activeTemplate,state,viewportWidth,presets:CUSTOM_PAGE_PRESETS})}
-// Extra venue maps: with more than one map, visitors swipe between them on every template.
-function imageSlotConfig(path,viewportWidth=window.innerWidth){return resolveImageSlotConfig(imageSlotConfigBase(path,viewportWidth),liveImageFrameRatio(path))}
-function imageSlotConfigForTwin(path,viewportWidth=window.innerWidth){return imageSlotConfigBase(path,viewportWidth)}
-
+const imageSlotController=createImageSlotController({getState:()=>state,getTemplate:()=>activeTemplate,getFrame:()=>previewFrame.frame,presets:CUSTOM_PAGE_PRESETS,resolveImageSlotConfig,imageSlotConfigBaseFor});
+const imageSlotConfig=imageSlotController.config;
+const imageSlotConfigForTwin=imageSlotController.base;
 function moreMapsMarkup(){
  const more=state.venueMap?.more||[];
  return '<div class="item-media more-maps-editor"><span>更多场地图（多张时游客可左右滑动）</span>'+
