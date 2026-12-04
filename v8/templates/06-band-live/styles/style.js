@@ -141,7 +141,7 @@ export const style=`
 .bl-site .hero h1{font-size:clamp(40px,min(10vw,5vw + 12px),76px)}
 .bl-site .bl-ticket{border-width:3px}
 @media(max-width:820px){
- .bl-site .hero-grid{grid-template-columns:minmax(0,1fr)}.bl-site .hero-art{order:-1;aspect-ratio:16/11;max-height:none}
+ .bl-site .hero-art{order:-1;aspect-ratio:16/11;max-height:none}
  .bl-site .nav .links{display:none}.bl-site .nav .wrap>.btn{margin-left:auto}
  .bl-site .lineup-card{grid-template-columns:64px minmax(0,1fr);gap:14px}.bl-site .lineup-img{width:64px;height:64px}.bl-site .lineup-card small{display:none}
  .bl-site .timeline-row{grid-template-columns:104px minmax(0,1fr)}.bl-site .timeline-row time{font-size:20px}.bl-site .timeline-row b{font-size:16px}

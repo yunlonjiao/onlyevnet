@@ -116,7 +116,7 @@ html[data-oe-template="08-birthday"] #guide .guide-access-media img{position:sta
 .bd-site .nav .wrap>.btn{background:var(--bd-accent);color:#fff;border:0;border-radius:999px;padding:10px 20px;font-size:13px;font-weight:800;box-shadow:0 4px 0 color-mix(in srgb,var(--bd-accent) 70%,#000);white-space:nowrap}
 /* hero */
 .bd-site .hero{min-height:0;padding:70px 0 40px;background:none;display:block;overflow:visible;position:relative}
-.bd-site .hero:before,.bd-site .hero:after{display:none}
+
 .bd-site .hero-grid{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:48px;align-items:center}
 .bd-site .hero-copy{position:relative;text-align:center}
 .bd-site .event-status-badge{display:inline-block;margin:0 6px 12px 0;padding:4px 14px;border-radius:999px;background:var(--bd-mint);color:#2c6a53;font-size:12px;font-weight:800}
