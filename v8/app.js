@@ -26,7 +26,7 @@ import {cleanSlug,suggestSlug,isValidSlug,readCloudSession,ensureCloudProjectFor
 import {migrateCreatorMarketState} from '/v8/templates/creator-market-migration.js';
 import {GUIDE_OLD_PLACEHOLDER_TEXT,CUSTOM_PAGE_LAYOUTS} from '/v8/editor/studio-constants.js';
 import {esc} from '/v8/editor/studio-format.js';
-import {readJson,writeJson,removeKey,loadStudioProjectAsync} from '/v8/editor/studio-storage.js';
+import {readJson,writeJson,removeKey,loadStudioProjectAsync,readText,writeText} from '/v8/editor/studio-storage.js';
 import {upsertAdminProject} from '/v8/editor/studio-admin-cache.js';
 import {createToast} from '/v8/editor/studio-toast.js';
 import {revealStages,stateAtStage} from '/v8/editor/studio-stage-state.js';
@@ -143,9 +143,9 @@ const embedPreview=query.get('embed')==='preview';
 if(embedPreview)document.documentElement.classList.add('embed-preview');
 const initialProjectName=String(query.get('name')||'').trim();
 const DIRTY_STORAGE='onlyevent-studio-dirty';
-function hasLocalDirty(){try{return localStorage.getItem(DIRTY_STORAGE)==='1'}catch{return false}}
-function markLocalDirty(){try{localStorage.setItem(DIRTY_STORAGE,'1')}catch(error){console.warn('[OnlyEvent]',error)}}
-function markCloudClean(){try{localStorage.removeItem(DIRTY_STORAGE)}catch(error){console.warn('[OnlyEvent]',error)}}
+function hasLocalDirty(){return readText(DIRTY_STORAGE)==='1'}
+function markLocalDirty(){if(!writeText(DIRTY_STORAGE,'1'))console.warn('[OnlyEvent]','local dirty flag not saved')}
+function markCloudClean(){removeKey(DIRTY_STORAGE)}
 const initialProjectId=projectId;
 let projectStorageSuffix=projectId==='default'?activeTemplate.id:(activeTemplate.id+':'+projectId);
 let STORAGE=embedPreview?'onlyevent-preview-scratch:'+activeTemplate.id:`onlyevent-studio-v8:${projectStorageSuffix}:iframe`;
@@ -167,7 +167,7 @@ state=cloudBoot.state;projectId=cloudBoot.projectId;hasSavedProject=cloudBoot.ha
 if(projectId!==initialProjectId){
  projectStorageSuffix=projectId==='default'?activeTemplate.id:(activeTemplate.id+':'+projectId);
  const nextStorage=embedPreview?'onlyevent-preview-scratch:'+activeTemplate.id:`onlyevent-studio-v8:${projectStorageSuffix}:iframe`;
- try{localStorage.setItem(nextStorage,JSON.stringify(state))}catch(error){console.warn('[OnlyEvent]',error)}
+ if(!writeJson(nextStorage,state))console.warn('[OnlyEvent]','project state not saved')
  STORAGE=nextStorage;
  PUBLISH_STORAGE=`onlyevent-studio-publish:${projectStorageSuffix}:iframe`;
 }
@@ -178,7 +178,7 @@ if(!embedPreview&&projectId!=='default'){
 const streetsEnabled=activeTemplate.id!=='01-ip-only'&&activeTemplate.id!=='02-scrapbook';
 const heroWide=activeTemplate.id==='02-scrapbook';
 state=normalizeTemplateState(state,{activeTemplate,projectId,hasSavedProject,initialProjectName,migrateDemoEventName,streetsEnabled,heroWide});
-if(migrateDeviceImageTwins(state)){markLocalDirty();try{localStorage.setItem(STORAGE,JSON.stringify(state))}catch(error){console.warn('[OnlyEvent]',error)}}
+if(migrateDeviceImageTwins(state)){markLocalDirty();if(!writeJson(STORAGE,state))console.warn('[OnlyEvent]','project state not saved')}
 publishRecord=loadPublishRecord(PUBLISH_STORAGE);
 state=migrateProjectState({state,template:activeTemplate,storageKey:STORAGE,writeJson,uid,customPageLayouts:CUSTOM_PAGE_LAYOUTS,guideOldPlaceholderText:GUIDE_OLD_PLACEHOLDER_TEXT});
 (state.guests||[]).forEach(guest=>{delete guest.attendanceNote});
