@@ -85,9 +85,10 @@ test('03 inspector keeps one header and first-module rhythm',async({page})=>{
     return {basic,traffic:measure()};
   });
   expect(metrics.basic.header).toBe(metrics.traffic.header);
-  expect(metrics.basic.firstOffset).toBe(20);
-  expect(metrics.traffic.firstOffset).toBe(8);
-  expect(metrics.basic.gap).toBe(16);
+  expect(metrics.basic.firstOffset).toBe(12);
+  expect(metrics.traffic.firstOffset).toBe(12);
+  // Basic fields are one grouped module; there is intentionally no second sibling gap.
+  expect(metrics.basic.gap).toBe(-1);
 });
 
 test('03 metadata pills share one height and baseline',async({page})=>{
