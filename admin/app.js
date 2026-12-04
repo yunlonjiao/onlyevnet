@@ -233,6 +233,7 @@ async function runCloudImport(){
   if(added||remapped){renderProjects($('#projectSearch').value);try{const active=document.querySelector('[data-admin-page].active')?.dataset.adminPage;if(active&&active!=='projects')showPage(active)}catch(e){}}
  }catch(err){console.warn('[admin] cloud pull failed',err)}
  cloudImporting=false;cloudImportDone=true;
+ document.body.dataset.cloudImport='done';
  if(eb)eb.textContent='还没有活动项目';if(epP)epP.textContent='还没有活动，先去模板库挑一个模板。';
 }
 const retryInFlight=new Set(), uploadAlerted=new Set();

@@ -120,6 +120,7 @@ test('organizer can export JSON, import it, and reopen a restored project',async
   localStorage.removeItem('onlyevent-studio-v8:03-creator-market:my-event:iframe');
  });
  await page.reload();
+ await page.waitForFunction(()=>document.body.dataset.cloudImport==='done',null,{timeout:15000});
  page.once('dialog',dialog=>dialog.accept());
  await page.locator('#importProjectBackupFile').setInputFiles({name:'backup.json',mimeType:'application/json',buffer:bytes});
  const restored=page.locator('#projectGrid .project-card[data-project-id="my-event"]');
