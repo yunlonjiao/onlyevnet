@@ -1,9 +1,8 @@
 /* Building blocks for templates that keep Template 01's hooks (so the shared renderer, editor and
    exporter work unchanged) but compose their own page. Sections are taken from 01's markup and given
    a new heading, so a hook that 01 adds later reaches every template that uses them. */
-import {previewStyle as coreStyle,previewBody as coreBody} from './01-ip-only-preview.js';
-
-export {coreStyle};
+import {previewBody as coreBody} from './01-ip-only-preview.js';
+
 
 export function coreSection(id,{ey,title,back}={}){
   const match=coreBody.match(new RegExp('<section[^>]*id="'+id+'"[\\s\\S]*?</section>'));

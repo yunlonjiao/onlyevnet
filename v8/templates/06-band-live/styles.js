@@ -1,4 +1,4 @@
-import {coreStyle} from '../shared-sections.js';
+import {visualCoreStyle} from './styles/visual-core.js';
 import {style} from './styles/style.js';
 import {heroStyle} from './styles/heroStyle.js';
 import {referenceStyle} from './styles/referenceStyle.js';
@@ -9,4 +9,4 @@ import {phoneFix} from './styles/phoneFix.js';
 import {featuredShape} from './styles/featuredShape.js';
 import {bandPalettes} from './styles/bandPalettes.js';
 
-export const previewStyle=coreStyle+style+heroStyle+referenceStyle+ownStyle+featuredFix+phoneFix+splitStyle+featuredShape+bandPalettes;
+export const previewStyle=visualCoreStyle+style+heroStyle+referenceStyle+ownStyle+featuredFix+phoneFix+splitStyle+featuredShape+bandPalettes;
