@@ -12,6 +12,7 @@ import {uid,fitTextarea,fitMobileInspectorTextareas,cleanValue} from '/v8/editor
 import {createPreviewFrame} from '/v8/editor/studio-preview-frame.js';
 import {createImageSlotController} from '/v8/editor/studio-image-slot-controller.js';
 import {createInspectorShell} from '/v8/editor/studio-inspector-shell.js';
+import {createPublishRecordController} from '/v8/editor/studio-publish-record-controller.js';
 import {bindStudioField} from '/v8/editor/studio-field.js';
 import {renderInspector,syncStudioIdentity as renderStudioIdentity,migrateDemoEventName} from '/v8/editor/studio-chrome.js';
 import {streetGroups} from '/v8/renderer/street-spotlight.js';
@@ -180,33 +181,14 @@ const removedCustomPages=Number(state.customPagesReset||0)<1;
 if(removedCustomPages){state.customPages=[];state.customPagesReset=1}
 const toast=createToast(toastEl);
 const publishDialog=$('#publishDialog'),publishSlug=$('#publishSlug'),publishPrimary=$('#publishPrimary'),publishStatus=$('#publishStatus'),publishResult=$('#publishResult'),publishUrl=$('#publishUrl');
-function syncPublishButton(){
- const label=$('#publishBtnLabel');if(label)label.textContent=hasLiveSite(publishRecord)?'更新网站':'发布网站';
-}
-function savePublishRecord(next){
- publishRecord={...publishRecord,...next};persistPublishRecord(PUBLISH_STORAGE,publishRecord);syncPublishButton();
-}
-async function restorePublishFromCloud(){
- try{
-  if(!readCloudSession())return;
-  if(hasLiveSite(publishRecord)){
-   let live=null;
-   try{live=await getCloudSite(publishRecord.cloudProjectId)}catch(e){return}
-   if(!live){publishRecord={};clearPublishRecord(PUBLISH_STORAGE);syncPublishButton();renderPublishDialog()}
-   return;
-  }
-  const projects=await listCloudProjects();if(!Array.isArray(projects)||!projects.length)return;
-  const wanted=String(projectId||''),tpl=String(state.templateId||activeTemplate.id||''),name=String(state.eventName||'').trim();
-  let hit=projects.find(p=>p.id===wanted)||projects.find(p=>p.localProjectId===wanted)||projects.find(p=>p.cloudProjectId===wanted);
-  if(!hit&&name){const same=projects.filter(p=>String(p.templateId||'')===tpl&&String(p.name||'').trim()===name);if(same.length===1)hit=same[0]}
-  if(!hit)return;
-  const site=await getCloudSite(hit.id);if(!site)return;
-  const slug=site.slug||hit.slug||'',url=site.url||hit.visitorSiteUrl||(slug?'https://'+slug+'.onlyevent.cn':'');
-  if(!site.id&&!slug)return;
-  savePublishRecord({siteId:site.id||site.siteId,cloudProjectId:hit.id,slug,url,publishedAt:site.publishedAt||hit.publishedAt||new Date().toISOString(),staged:false});
-  renderPublishDialog();
- }catch(e){console.warn('[OnlyEvent]',e)}
-}
+const publishRecordController=createPublishRecordController({
+ getState:()=>state,getProjectId:()=>projectId,getTemplate:()=>activeTemplate,getRecord:()=>publishRecord,setRecord:value=>{publishRecord=value},
+ storageKey:PUBLISH_STORAGE,hasLiveSite,persistRecord:persistPublishRecord,clearRecord:clearPublishRecord,
+ readCloudSession,getCloudSite,listCloudProjects,renderDialog:()=>renderPublishDialog()
+});
+const syncPublishButton=publishRecordController.syncButton;
+const savePublishRecord=publishRecordController.save;
+const restorePublishFromCloud=publishRecordController.restore;
 let renamingSite=false;
 // Sharing starts from defaults (event name, intro, key visual); the organizer only decides whether to change them.
 $('#publishShareEdit').onclick=()=>openShareDialog();
