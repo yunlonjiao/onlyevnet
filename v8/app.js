@@ -32,6 +32,7 @@ import {createPublishFlow} from '/v8/editor/studio-publish-flow.js';
 import {createHistoryUi} from '/v8/editor/studio-history-ui.js';
 import {createCloudSync} from '/v8/editor/studio-cloud-sync.js';
 import {resolveCloudProject} from '/v8/editor/studio-cloud-bootstrap.js';
+import {normalizeTemplateState} from '/v8/editor/studio-startup-state.js';
 import {createCroppedImageStore} from '/v8/editor/studio-cropped-image.js';
 import {createContentManagerMeta} from '/v8/editor/studio-content-manager.js';
 import {GUIDE_PRESETS,PARTICIPATION_PRESETS,CUSTOM_PAGE_PRESETS} from '/v8/editor/studio-presets.js';
@@ -164,38 +165,9 @@ if(!embedPreview&&projectId!=='default'){
  const next=new URL(location.href);
  if(next.searchParams.get('project')!==projectId){next.searchParams.set('project',projectId);history.replaceState(null,'',next.href)}
 }
-if(!hasSavedProject&&initialProjectName)state.eventName=initialProjectName;
-migrateDemoEventName(state,projectId);
-state.templateId=activeTemplate.id;
-state.projectId=projectId;
-if(state.templateId==='01-ip-only'||state.templateId==='02-scrapbook'){
- state.streets=[];
- (state.booths||[]).forEach(booth=>{delete booth.street});
-}
-if(state.eventStatusMode===undefined)state.eventStatusMode=activeTemplate.defaults.eventStatusMode||'auto';
-if(state.eventStatus===undefined)state.eventStatus=activeTemplate.defaults.eventStatus||'upcoming';
-if(state.eventStartDateTime===undefined)state.eventStartDateTime=activeTemplate.defaults.eventStartDateTime||'';
-if(state.eventEndDateTime===undefined)state.eventEndDateTime=activeTemplate.defaults.eventEndDateTime||'';
-if(state.heroImage===undefined)state.heroImage=activeTemplate.defaults.heroImage||'';
-if(state.templateId==='02-scrapbook')state.heroDisplayMode='wide';
-else if(state.heroDisplayMode===undefined)state.heroDisplayMode='poster';
-if(state.mobileHeroImage===undefined)state.mobileHeroImage=activeTemplate.defaults.mobileHeroImage||'';
-state.seo={...structuredClone(activeTemplate.defaults.seo||{}),...(state.seo||{})};
-if(!state.entryAnimation)state.entryAnimation=structuredClone(activeTemplate.defaults.entryAnimation||{enabled:true,showSkip:true,style:'ticket-tear',title:'',subtitle:'SPECIAL EVENT PASS',ticketLabel:'SPECIAL PASS',accent:'#ff5f91',duration:1800});
-state.entryAnimation={...structuredClone(activeTemplate.defaults.entryAnimation||{}),...state.entryAnimation};
-state.entryAnimation={
-  imageMode:'linked',image:'',
-  showLabel:true,labelText:'MEMORIAL TICKET',
-  showTitle:true,titleText:'',
-  showSubtitle:false,subtitleText:'',
-  showDate:true,dateText:'',
-  showTime:false,timeText:'',
-  showLocation:true,locationText:'',
-  showBarcode:true,showTicketNumber:true,ticketPrefix:'NO.',
-  ...state.entryAnimation
-};
-delete state.entryAnimation.organizer;
-delete state.entryAnimation.serial;
+const streetsEnabled=activeTemplate.id!=='01-ip-only'&&activeTemplate.id!=='02-scrapbook';
+const heroWide=activeTemplate.id==='02-scrapbook';
+state=normalizeTemplateState(state,{activeTemplate,projectId,hasSavedProject,initialProjectName,migrateDemoEventName,streetsEnabled,heroWide});
 if(migrateDeviceImageTwins(state)){markLocalDirty();try{localStorage.setItem(STORAGE,JSON.stringify(state))}catch(error){console.warn('[OnlyEvent]',error)}}
 publishRecord=loadPublishRecord(PUBLISH_STORAGE);
 state=migrateProjectState({state,template:activeTemplate,storageKey:STORAGE,writeJson,uid,customPageLayouts:CUSTOM_PAGE_LAYOUTS,guideOldPlaceholderText:GUIDE_OLD_PLACEHOLDER_TEXT});
