@@ -15,6 +15,8 @@ for(const item of cases){
     await page.waitForTimeout(900);
     const frame=page.frames().find(f=>f!==page.mainFrame());
     expect(frame).toBeTruthy();
+    await frame.locator('h1').first().waitFor({state:'attached',timeout:5000}).catch(()=>{});
+    await page.waitForTimeout(150);
     const audit=await frame.evaluate(()=>{
       const visible=el=>{const s=getComputedStyle(el),b=el.getBoundingClientRect();return s.display!=='none'&&s.visibility!=='hidden'&&Number(s.opacity)!==0&&b.width>0&&b.height>0};
       const seen={},dups=[];
