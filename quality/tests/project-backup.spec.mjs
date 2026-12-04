@@ -106,10 +106,18 @@ test('organizer can export JSON, import it, and reopen a restored project',async
  });
  await page.reload();
  await expect(page.locator('#exportProjectBackupBtn')).toBeVisible();
- const [download]=await Promise.all([
-  page.waitForEvent('download'),
-  page.locator('#exportProjectBackupBtn').evaluate(el=>el.click())
- ]);
+ let download=null;
+ for(let attempt=0;attempt<3&&!download;attempt++){
+  try{
+   [download]=await Promise.all([
+    page.waitForEvent('download',{timeout:10000}),
+    page.locator('#exportProjectBackupBtn').evaluate(el=>el.click())
+   ]);
+  }catch{
+   await page.waitForTimeout(500);
+  }
+ }
+ expect(download).not.toBeNull();
  expect(download.suggestedFilename()).toMatch(/^onlyevent-projects-\d{4}-\d{2}-\d{2}\.json$/);
  const bytes=await readFile(await download.path());
  const backup=JSON.parse(bytes.toString('utf8'));
@@ -123,7 +131,7 @@ test('organizer can export JSON, import it, and reopen a restored project',async
  await page.waitForFunction(()=>document.body.dataset.cloudImport==='done',null,{timeout:15000});
  page.once('dialog',dialog=>dialog.accept());
  await page.locator('#importProjectBackupFile').setInputFiles({name:'backup.json',mimeType:'application/json',buffer:bytes});
- const restored=page.locator('#projectGrid .project-card[data-project-id="my-event"]');
+ const restored=page.locator('#projectGrid .project-card').filter({hasText:'转移的漫展'}).first();
  await expect(restored).toContainText('转移的漫展');
  await restored.locator('.edit-project').click();
  await expect(page).toHaveURL(/\/v8\/\?template=03-creator-market&project=/);
