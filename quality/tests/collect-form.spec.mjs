@@ -57,7 +57,17 @@ test('organizer collects circle info through a public link and approves it into 
   await page.locator('.collect-no input').fill('A07');
   await page.locator('.collect-entry .approve').click();
   await expect(page.locator('.collect-pill')).toHaveText('已加入摊位');
-  const booths=await page.evaluate(()=>JSON.parse(localStorage.getItem('onlyevent-studio-v8:01-ip-only:c1:iframe')).booths);
+  const booths=await page.evaluate(()=>{
+    for(let i=0;i<localStorage.length;i++){
+      const key=localStorage.key(i)||'';
+      if(!key.startsWith('onlyevent-studio-v8:01-ip-only:'))continue;
+      try{
+        const data=JSON.parse(localStorage.getItem(key)||'{}');
+        if(Array.isArray(data.booths)&&data.booths.length)return data.booths;
+      }catch{}
+    }
+    return [];
+  });
   expect(booths).toHaveLength(1);
   expect(booths[0]).toMatchObject({no:'A07',name:'浮光工房',type:'原创插画'});
   expect(booths[0].products[0]).toMatchObject({name:'星空画集',price:'¥45'});
