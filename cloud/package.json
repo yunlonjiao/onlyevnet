@@ -5,12 +5,12 @@
   "type": "module",
   "scripts": {
     "sync": "node ./scripts/sync-web.mjs",
-    "check": "node ./scripts/sync-web.mjs && node ./scripts/check-config.mjs && node --check ./src/worker.js",
+    "check": "node ./scripts/sync-web.mjs && node ./scripts/check-budgets.mjs && node ./scripts/check-config.mjs && node --check ./src/worker.js",
     "db:remote": "wrangler d1 execute DB --remote --file=./schema.sql",
     "db:local": "wrangler d1 execute DB --local --file=./schema.sql",
     "deploy": "npm run check && npm test && wrangler deploy",
     "dev": "node ./scripts/sync-web.mjs && wrangler dev",
-    "test": "node ./scripts/sync-web.mjs && node --test scripts/api-test.mjs && node ./scripts/check-config.mjs && node --check ./src/worker.js && node ./scripts/self-test.mjs"
+    "test": "node ./scripts/sync-web.mjs && node ./scripts/check-budgets.mjs && node --test scripts/api-test.mjs && node ./scripts/check-config.mjs && node --check ./src/worker.js && node ./scripts/self-test.mjs"
   },
   "devDependencies": {
     "wrangler": "^4.144.0"

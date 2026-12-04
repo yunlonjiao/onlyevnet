@@ -3,7 +3,7 @@
 (function(){const qs=new URLSearchParams(location.search);const tpl=(document.documentElement.dataset.oeTemplate||qs.get('template')||'');const label=tpl.startsWith('03')||tpl.startsWith('04')?'创作展指南':tpl.startsWith('05')||tpl.startsWith('06')?'观演秩序':tpl.startsWith('07')||tpl.startsWith('08')?'活动须知':'观展指南';document.documentElement.dataset.oeGuideLabel=label})();
 // @ts-ignore -- browser cache-busted absolute ESM URL
 import {renderRecap} from '/v8/renderer/recap.js';
-import {DEFAULT_TEMPLATE_ID} from '/v8/templates/registry.js';
+import {DEFAULT_TEMPLATE_ID} from '../templates/template-meta.js';
 // @ts-ignore -- browser cache-busted absolute ESM URL
 import {getTemplatePreview,loadTemplatePreview} from '/v8/templates/preview-registry.js';
 // @ts-ignore -- browser cache-busted absolute ESM URL

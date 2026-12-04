@@ -9,7 +9,7 @@ import {loadStudioCropper,createStudioCropper} from '/v8/editor/studio-crop.js';
 import {bindStudioField} from '/v8/editor/studio-field.js';
 import {renderInspector,syncStudioIdentity as renderStudioIdentity,migrateDemoEventName} from '/v8/editor/studio-chrome.js';
 import {streetGroups} from '/v8/renderer/street-spotlight.js';
-import {DEFAULT_TEMPLATE_ID,getTemplate} from '/v8/templates/registry.js';
+import {DEFAULT_TEMPLATE_ID,getTemplate,ensureTemplate} from '/v8/templates/lazy-registry.js';
 import {cleanSlug,suggestSlug,isValidSlug,readCloudSession,ensureCloudProjectFor,loadCloudConfig,saveCloudConfig,getCloudConfigVersion,uploadCloudImage,PROMO_CHANNELS,setSiteStages,listCloudProjects,getCloudSite} from '/v8/publisher.js';
 import {migrateCreatorMarketState} from '/v8/templates/creator-market-migration.js';
 import {GUIDE_OLD_PLACEHOLDER_TEXT,CUSTOM_PAGE_LAYOUTS} from '/v8/editor/studio-constants.js';
@@ -133,6 +133,7 @@ new MutationObserver(fitCanvasFrame).observe(canvas,{attributes:true,attributeFi
 if(window.ResizeObserver)new ResizeObserver(fitCanvasFrame).observe(canvas);
 const query=new URLSearchParams(location.search);
 const requestedTemplateId=query.get('template')||DEFAULT_TEMPLATE_ID;
+await ensureTemplate(requestedTemplateId);
 const activeTemplate=getTemplate(requestedTemplateId);
 let projectId=query.get('project')||'default';
 // ?embed=preview shows the template with its sample content as a visitor would see it (used by the template gallery).

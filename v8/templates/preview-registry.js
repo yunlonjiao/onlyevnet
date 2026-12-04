@@ -1,4 +1,4 @@
-import {DEFAULT_TEMPLATE_ID} from '/v8/templates/registry.js';
+import {DEFAULT_TEMPLATE_ID} from './template-meta.js';
 
 /* Each template's preview (markup + style) is loaded on demand: the editor only needs the one that is open.
    The build script (cloud/scripts/sync-web.mjs) reads this table to add preload hints for the open template. */
