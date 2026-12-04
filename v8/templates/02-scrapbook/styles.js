@@ -12,5 +12,6 @@ import {qaSocialStyle} from './styles/qa-social.js';
 import {sponsorsStyle} from './styles/sponsors.js';
 import {ticketCoverStyle} from './styles/ticket-cover.js';
 import {ticketArtStyle} from './styles/ticket-art.js';
+import {ticketMobileFixStyle} from './styles/ticket-mobile-fix.js';
 
-export const previewStyle = [baseStyle, layoutStyle, homepageStyle, componentsStyle, motionStyle, featuresStyle, pagesStyle, entranceStyle, qaBaseStyle, qaTicketsStyle, qaSocialStyle, sponsorsStyle, ticketCoverStyle, ticketArtStyle].join('');
+export const previewStyle = [baseStyle, layoutStyle, homepageStyle, componentsStyle, motionStyle, featuresStyle, pagesStyle, entranceStyle, qaBaseStyle, qaTicketsStyle, qaSocialStyle, sponsorsStyle, ticketCoverStyle, ticketArtStyle, ticketMobileFixStyle].join('');
