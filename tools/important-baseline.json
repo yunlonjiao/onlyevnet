@@ -6,7 +6,6 @@
   "v8/renderer/custom-palette.js": 14,
   "v8/renderer/export.js": 5,
   "v8/renderer/main.js": 43,
-  "v8/renderer/runtime-style/activities-consolidated.js": 149,
   "v8/renderer/runtime-style/activities-detail.js": 95,
   "v8/renderer/runtime-style/activities-overview.js": 83,
   "v8/renderer/runtime-style/activities-program.js": 136,
