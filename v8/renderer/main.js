@@ -84,13 +84,10 @@ customPaletteStyle.dataset.oeCustomPalette='1';
 document.head.appendChild(customPaletteStyle);
 
 let currentTemplateId='',currentPreview={id:'',style:'',body:''};
-const CORE_TEMPLATES=new Set(['03-creator-market','04-creator-catalogue']);
 const CORE_HREF='/v8/shared/core.css';
 let coreCssPromise=null;
-function syncCoreCss(id){
- const existing=document.getElementById('oeCore01');
- if(!CORE_TEMPLATES.has(id)){existing?.remove();return}
- if(existing)return;
+function syncCoreCss(){
+ if(document.getElementById('oeCore01'))return;
  const link=document.createElement('link');link.id='oeCore01';link.rel='stylesheet';link.href=CORE_HREF;
  const runtime=document.querySelector('style[data-oe-runtime]');
  if(runtime&&runtime.parentNode===document.head)document.head.insertBefore(link,runtime);else document.head.appendChild(link);
@@ -105,7 +102,7 @@ const readableTypeStyle='@media(min-width:821px){.oe-readable-type{font-size:cla
 function mountTemplate(templateId=DEFAULT_TEMPLATE_ID){
   const next=getTemplatePreview(templateId);
   if(currentTemplateId===next.id&&document.body.children.length)return;
-  currentTemplateId=next.id;currentPreview=next;syncCoreCss(next.id);
+  currentTemplateId=next.id;currentPreview=next;syncCoreCss();
   document.documentElement.dataset.oeTemplate=next.id;
   document.documentElement.dataset.oeGuideLabel=next.id.indexOf('03')===0||next.id.indexOf('04')===0?'创作展指南':next.id.indexOf('05')===0||next.id.indexOf('06')===0?'观演秩序':next.id.indexOf('07')===0||next.id.indexOf('08')===0?'活动须知':'观展指南';
   document.body.dataset.oeTemplate=next.id;
@@ -159,7 +156,7 @@ function scheduleReadableType(){
   clearTimeout(readableTypeTimer);
   readableTypeTimer=setTimeout(applyReadableType,120);
 }
-const buildStandaloneHtml=async()=>{applyReadableType();const core=CORE_TEMPLATES.has(currentTemplateId)?await loadCoreCss():'';return createStandaloneExporter({getState:()=>state,previewStyle:core+currentPreview.style,runtimeExtraStyle:runtimeExtraStyle+activityLayoutFixStyle+mapCarouselStyle+catalogueBookStyle+setlistLayoutStyle+metaPillStyle+readableTypeStyle+customPaletteCss(state.paletteColor,currentTemplateId),escapeHtml:esc})()};
+const buildStandaloneHtml=async()=>{applyReadableType();const core=await loadCoreCss();return createStandaloneExporter({getState:()=>state,previewStyle:core+currentPreview.style,runtimeExtraStyle:runtimeExtraStyle+activityLayoutFixStyle+mapCarouselStyle+catalogueBookStyle+setlistLayoutStyle+metaPillStyle+readableTypeStyle+customPaletteCss(state.paletteColor,currentTemplateId),escapeHtml:esc})()};
 try{new MutationObserver(scheduleReadableType).observe(document.body,{childList:true,subtree:true,characterData:true})}catch{}
 window.addEventListener('resize',scheduleReadableType,{passive:true});
 scheduleReadableType();
