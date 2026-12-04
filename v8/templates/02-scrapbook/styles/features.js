@@ -5,8 +5,7 @@ export const featuresStyle = `/* Feature v8.40.51: consistent full-width editori
 .trip-site .trip-feature.oe-editorial-section{
   display:grid!important;grid-template-columns:minmax(0,27%) minmax(0,73%);padding:0;gap:0;align-items:stretch;background:#e6f0eb;
 }
-.trip-site .trip-feature.oe-editorial-section>header{grid-column:1;grid-row:1;position:relative;background:#c9fb62;color:#293946;
-  border-right:1px solid #bdc9bd!important;padding:clamp(34px,4vw,66px) clamp(24px,3vw,48px);
+.trip-site .trip-feature.oe-editorial-section>header{grid-column:1;grid-row:1;position:relative;background:#c9fb62;color:#293946;border-right:1px solid #bdc9bd;padding:clamp(34px,4vw,66px) clamp(24px,3vw,48px);
 }
 .trip-site .trip-feature.oe-editorial-section>.featured-activity-grid{grid-column:2;grid-row:1;display:grid!important;grid-template-columns:repeat(12,minmax(0,1fr));grid-template-rows:none;grid-auto-rows:auto!important;gap:0;align-items:start;align-content:start!important;min-height:0;padding:clamp(30px,4vw,64px);background:#e9f0ed;border:0;overflow:visible!important;
 }
@@ -36,9 +35,8 @@ export const featuresStyle = `/* Feature v8.40.51: consistent full-width editori
 .trip-site .trip-feature .featured-activity-grid>:nth-child(3){grid-column:2 / 12;grid-row:3;margin:0;z-index:1;
 }
 }.trip-site .trip-feature .featured-activity-grid>.featured-activity-card,.trip-site .trip-feature .featured-activity-grid>.scrap-activity{
- overflow:visible!important;box-sizing:border-box!important;
-}.trip-site .trip-feature .featured-activity-grid .featured-activity-copy{position:relative;inset:auto;transform:none!important;width:100%;max-width:100%;min-width:0;height:auto;max-height:none;overflow:visible!important;
- box-sizing:border-box!important;background:#fff;color:#293946;text-shadow:none!important;padding:clamp(20px,2.4vw,32px);
+ overflow:visible!important;box-sizing:border-box;
+}.trip-site .trip-feature .featured-activity-grid .featured-activity-copy{position:relative;inset:auto;transform:none!important;width:100%;max-width:100%;min-width:0;height:auto;max-height:none;overflow:visible!important;box-sizing:border-box;background:#fff;color:#293946;text-shadow:none!important;padding:clamp(20px,2.4vw,32px);
 }.trip-site .trip-feature .featured-activity-grid .featured-activity-copy *{
  position:relative;max-width:100%;overflow-wrap:break-word;color:#293946;text-shadow:none!important;
 }.trip-site .trip-feature .featured-activity-grid .featured-activity-copy h2,.trip-site .trip-feature .featured-activity-grid .featured-activity-copy h3{
@@ -134,8 +132,7 @@ export const featuresStyle = `/* Feature v8.40.51: consistent full-width editori
 }
 .trip-site .trip-feature .featured-activity-grid .featured-activity-copy,
 .trip-site .trip-feature .featured-activity-grid .scrap-activity-copy{position:relative;align-self:stretch;
- display:flex!important;flex-direction:column;justify-content:center;min-height:330px;padding:65px clamp(24px,2.5vw,38px) 26px;
- box-sizing:border-box!important;
+ display:flex!important;flex-direction:column;justify-content:center;min-height:330px;padding:65px clamp(24px,2.5vw,38px) 26px;box-sizing:border-box;
 }
 .trip-site .trip-feature .featured-activity-grid .featured-activity-copy p,
 .trip-site .trip-feature .featured-activity-grid .scrap-activity-copy p{min-height:calc(1.65em * 3);
@@ -205,7 +202,7 @@ export const featuresStyle = `/* Feature v8.40.51: consistent full-width editori
 }
 .trip-site .trip-ticket-section .trip-ticket-list .ticket-grid>.ticket,
 .trip-site .trip-ticket-section .trip-ticket-list .ticket-grid>.scrap-pass{
- display:grid!important;box-sizing:border-box!important;width:94%;min-height:222px;height:auto;grid-template-columns:minmax(0,1fr) 23% 22%;
+ display:grid!important;box-sizing:border-box;width:94%;min-height:222px;height:auto;grid-template-columns:minmax(0,1fr) 23% 22%;
  grid-auto-rows:minmax(222px,auto)!important;flex:none;align-self:flex-start;
 }
 .trip-site .trip-ticket-section .trip-ticket-list .ticket-grid>:nth-child(even){align-self:flex-end;
@@ -213,8 +210,7 @@ export const featuresStyle = `/* Feature v8.40.51: consistent full-width editori
 .trip-site .trip-ticket-list .scrap-pass-main,
 .trip-site .trip-ticket-list .ticket-top{min-height:0;align-self:stretch}
 }/* Ticket height is independent of edit / preview mode and visible card state. */
-.trip-site .trip-ticket-list .ticket-grid>.ticket{
- box-sizing:border-box!important;min-height:175px;
+.trip-site .trip-ticket-list .ticket-grid>.ticket{box-sizing:border-box;min-height:175px;
 }@media(max-width:900px){.trip-site .trip-ticket-list .ticket-grid>.ticket{min-height:175px;height:auto;
 }
 }/* v8.40.60: fully opaque,seam-free KV; do not tint artwork.
