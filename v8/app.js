@@ -13,6 +13,7 @@ import {createPreviewFrame} from '/v8/editor/studio-preview-frame.js';
 import {createImageSlotController} from '/v8/editor/studio-image-slot-controller.js';
 import {createInspectorShell} from '/v8/editor/studio-inspector-shell.js';
 import {createPublishRecordController} from '/v8/editor/studio-publish-record-controller.js';
+import {createShareRecap} from '/v8/editor/studio-share-recap.js';
 import {bindRendererMessages} from '/v8/editor/studio-renderer-messages.js';
 import {bindStudioField} from '/v8/editor/studio-field.js';
 import {renderInspector,syncStudioIdentity as renderStudioIdentity,migrateDemoEventName} from '/v8/editor/studio-chrome.js';
@@ -414,21 +415,16 @@ function bindInspectorStateInput(input,path,{clean=false,number=false}={}){
 
 
 /* ---- live updates and recap ---- */
-const recapDialog=$('#recapDialog');
-const recapUi=createRecapDialog({$,getState:()=>state,recapDialog,recapCommit:(...args)=>recapCommit(...args),uid,checkpoint});
-function openRecapDialog(){recapUi.open()}
-function renderRecapDialog(){recapUi.render()}
-function bindRecapDialog(){recapUi.bind()}
-const shareDialog=$('#shareDialog');
-const shareUi=createShareDialog({
-  $, getState:()=>state, getRecord:()=>publishRecord, shareDialog, PROMO_CHANNELS, esc,
-  checkpoint, save, send, bindInspectorStateInput, toast, qrSvg, downloadSvg, shareTextFor
+const recapDialog=$('#recapDialog'),shareDialog=$('#shareDialog');
+const shareRecap=createShareRecap({
+ $,getState:()=>state,getRecord:()=>publishRecord,shareDialog,recapDialog,checkpoint,save,send,bindInspectorStateInput,toast,projectStore,uid,PROMO_CHANNELS,escapeHtml:esc,qrSvg,downloadSvg
 });
-function shareText(){return shareTextFor(state,publishRecord)}
-function renderShareDialog(){shareUi.render();stripImageActions(document.querySelector('#shareDialog .share-body'))}
-function openShareDialog(){shareUi.open()}
-function openSeoInspector(){shareUi.openSeo()}
-const recapCommit=({structural=false}={})=>{projectStore.commit({structural:false});if(structural)renderRecapDialog()};
+const openRecapDialog=shareRecap.openRecapDialog;
+const renderRecapDialog=shareRecap.renderRecapDialog;
+const bindRecapDialog=shareRecap.bindRecapDialog;
+const renderShareDialog=shareRecap.renderShareDialog;
+const openShareDialog=shareRecap.openShareDialog;
+const openSeoInspector=shareRecap.openSeoInspector;
 
 function openFieldInspector(path){fieldInspectorUi.open(path)}
 
