@@ -103,9 +103,9 @@ height:auto!important;max-height:none!important;overflow:visible!important;
   }
 }/* Community typography: one cropped word at each edge,no repeated LINK wallpaper. */
 .trip-site .trip-community{
-  padding:clamp(34px,4vw,56px) 2.5vw clamp(34px,4vw,56px)!important;
-  min-height:0!important;
-  overflow:hidden!important;
+  padding:clamp(34px,4vw,56px) 2.5vw clamp(34px,4vw,56px);
+  min-height:0;
+  overflow:hidden;
 }.trip-site .trip-social-wallpaper{
   position:absolute!important;inset:0!important;
   z-index:0!important;width:100%!important;height:100%!important;
@@ -117,11 +117,11 @@ height:auto!important;max-height:none!important;overflow:visible!important;
   font:900 clamp(160px,24vw,385px)/1 Arial,Helvetica,sans-serif;
   letter-spacing:-.075em;color:#c8ff5a;
   user-select:none;
-}.trip-site .trip-social-wallpaper .trip-wallpaper-top{top:-.51em}.trip-site .trip-social-wallpaper .trip-wallpaper-bottom{bottom:-.52em}.trip-site .trip-community>header{z-index:2!important;margin:0 0 clamp(8px,1.5vw,22px)!important}.trip-site .trip-community .community{padding:clamp(18px,2.5vw,35px) 3vw clamp(18px,2.5vw,35px)!important}/* Small interaction polish without moving cards until visitors engage. */
+}.trip-site .trip-social-wallpaper .trip-wallpaper-top{top:-.51em}.trip-site .trip-social-wallpaper .trip-wallpaper-bottom{bottom:-.52em}.trip-site .trip-community>header{z-index:2;margin:0 0 clamp(8px,1.5vw,22px)}.trip-site .trip-community .community{padding:clamp(18px,2.5vw,35px) 3vw clamp(18px,2.5vw,35px)!important}/* Small interaction polish without moving cards until visitors engage. */
 @media(prefers-reduced-motion:no-preference){
-.trip-site .trip-community .scrap-social{transition:transform .45s cubic-bezier(.2,.8,.2,1),filter .35s ease!important}
+.trip-site .trip-community .scrap-social{transition:transform .45s cubic-bezier(.2,.8,.2,1),filter .35s ease}
 .trip-site .trip-community .scrap-social:hover{filter:brightness(1.035);z-index:5}
-.trip-site .trip-community .scrap-social-stamp{transition:transform .3s ease!important}
+.trip-site .trip-community .scrap-social-stamp{transition:transform .3s ease}
 .trip-site .trip-community .scrap-social:hover .scrap-social-stamp{transform:translate(3px,-4px) rotate(12deg)}
 .trip-site .trip-community>header h2 i{display:inline-block;animation:oe-community-arrow 2.8s ease-in-out infinite}
 @keyframes oe-community-arrow{0%,100%{transform:translate(0,0)}50%{transform:translate(5px,-5px)}}
