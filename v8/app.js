@@ -16,6 +16,7 @@ import {createPublishRecordController} from '/v8/editor/studio-publish-record-co
 import {createShareRecap} from '/v8/editor/studio-share-recap.js';
 import {createCollectionMediaActions} from '/v8/editor/studio-collection-media-actions.js';
 import {createPageNavigation} from '/v8/editor/studio-page-navigation.js';
+import {createMobileRuntime} from '/v8/editor/studio-mobile-runtime.js';
 import {bindRendererMessages} from '/v8/editor/studio-renderer-messages.js';
 import {bindStudioField} from '/v8/editor/studio-field.js';
 import {renderInspector,syncStudioIdentity as renderStudioIdentity,migrateDemoEventName} from '/v8/editor/studio-chrome.js';
@@ -496,59 +497,11 @@ try{new MutationObserver(__cleanGuestPanels).observe(document.body,{childList:tr
 
 
 
-const __homeEntryClick=(e)=>{
- if(e.target.closest?.('#mNativeApp,.page-content-nav,#pageContentNav,.inspector'))return;
- let el=e.target;
- while(el&&el!==document.body){
-  const txt=(el.textContent||'').trim();
-  const keys=['现场活动','出演阵容','观演秩序','活动日程'];
-  const hit=(txt.length<=18&&!el.closest('.inspector'))?keys.find(k=>txt.startsWith(k)):null;
-  if(hit){
-   const map={'现场活动':'participation','出演阵容':'guests','观演秩序':'guide','活动日程':'schedule'};
-   e.preventDefault();e.stopPropagation();
-   try{openCollectionManager(map[hit])}catch(err){console.warn('[home entry]',err)}
-   return;
-  }
-  el=el.parentElement;
- }
-};
-document.addEventListener('click',__homeEntryClick,true);
-
-
-
-
-
-/* 07/08 do not ship an entry-animation page: remove the row instead of hiding it */
-const __dropAnimationPage=()=>{if(!/^0[78]/.test(String(state.templateId||'')))return;document.querySelectorAll('[data-page="animation"],.page-nav [data-market-page="animation"]').forEach(el=>el.remove())};
-try{new MutationObserver(__dropAnimationPage).observe(document.body,{childList:true,subtree:true});__dropAnimationPage()}catch(e){console.warn('[OnlyEvent]',e)}
-
-
-/* 导出 HTML 已废弃：只保留网站链接发布 */
-const __removeExportHtml=()=>{document.querySelectorAll('#publishDownload,[data-export-html]').forEach(el=>el.remove())};
-try{new MutationObserver(__removeExportHtml).observe(document.body,{childList:true,subtree:true});__removeExportHtml()}catch(e){console.warn('[OnlyEvent]',e)}
-
-try{document.addEventListener('input',__stageRowRefresh);document.addEventListener('change',__stageRowRefresh)}catch(e){console.warn('[OnlyEvent]',e)}
-
-const __stageAddRefresh=e=>{if(!e.target.closest?.('#stageAdd')&&!e.target.closest?.('.stage-remove'))return;setTimeout(()=>{try{refreshPublishChecks()}catch(err){console.warn('[OnlyEvent]',err)}},0)};
-try{document.addEventListener('click',__stageAddRefresh,true)}catch(e){console.warn('[OnlyEvent]',e)}
-
-try{const __vv=window.visualViewport;if(__vv){const __syncKb=()=>{const kb=Math.max(0,window.innerHeight-__vv.height-(__vv.offsetTop||0));document.documentElement.style.setProperty('--kb-inset',kb+'px')};__vv.addEventListener('resize',__syncKb);__vv.addEventListener('scroll',__syncKb);__syncKb()}}catch(e){console.warn('[OnlyEvent]',e)}
-
-
-
-try{
- if(innerWidth<=820){
-  const done=document.createElement('button');done.id='mobileKeyboardDone';done.type='button';done.textContent='完成';
-  document.body.appendChild(done);
-  const syncDone=()=>{const kb=parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--kb-inset'))||0;done.hidden=kb<80};
-  const vv=window.visualViewport;if(vv){vv.addEventListener('resize',syncDone);vv.addEventListener('scroll',syncDone)}
-  syncDone();
-  done.addEventListener('click',()=>{try{if(document.activeElement instanceof HTMLElement)document.activeElement.blur()}catch(e){console.warn('[OnlyEvent]',e)};try{window.frames[0].postMessage({type:'OE_BLUR'},'*')}catch(e){console.warn('[OnlyEvent]',e)};try{send({type:'OE_BLUR'})}catch(e){console.warn('[OnlyEvent]',e)}});
- }
-}catch(e){console.warn('[OnlyEvent]',e)}
-
-try{const __vv=window.visualViewport;if(__vv){const __syncSafari=()=>{const docH=document.documentElement.clientHeight||window.innerHeight;const extra=Math.min(140,Math.max(0,docH-__vv.height,window.innerHeight-(__vv.height+(__vv.offsetTop||0))));document.documentElement.style.setProperty('--safari-inset',extra+'px')};__vv.addEventListener('resize',__syncSafari);__vv.addEventListener('scroll',__syncSafari);window.addEventListener('orientationchange',()=>setTimeout(__syncSafari,300));__syncSafari()}}catch(e){console.warn('[OnlyEvent]',e)}
-
+const mobileRuntime=createMobileRuntime({
+ getState:()=>state,send,openCollectionManager,refreshPublishChecks,stageRowRefresh:__stageRowRefresh,
+ shouldDropAnimationPage:current=>/^0[78]/.test(String(current.templateId||''))
+});
+mobileRuntime.start();
 
 function openInspectorSheetOnPhone(){if(document.querySelector('#mNativeApp'))document.dispatchEvent(new CustomEvent('oe-mobile-open-fields'))}
 try{
