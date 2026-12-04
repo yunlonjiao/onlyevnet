@@ -1,21 +1,16 @@
-/* Building blocks for templates that keep Template 01's hooks (so the shared renderer, editor and
-   exporter work unchanged) but compose their own page. Sections are taken from 01's markup and given
-   a new heading, so a hook that 01 adds later reaches every template that uses them. */
-import {previewBody as coreBody} from './01-ip-only-preview.js';
-
-
-export function coreSection(id,{ey,title,back}={}){
-  const match=coreBody.match(new RegExp('<section[^>]*id="'+id+'"[\\s\\S]*?</section>'));
-  if(!match)throw new Error('Template 01 has no #'+id+' section');
+/* Generic section helpers. Each template passes its own local body markup. */
+export function coreSection(body,id,{ey,title,back}={}){
+  const match=body.match(new RegExp('<section[^>]*id="'+id+'"[\\s\\S]*?</section>'));
+  if(!match)throw new Error('Template has no #'+id+' section');
   let html=match[0];
   if(ey||title)html=html.replace(/<span class="ey">[^<]*<\/span><h2>[^<]*<\/h2>/,'<span class="ey">'+(ey||'')+'</span><h2>'+(title||'')+'</h2>');
   if(back===false)html=html.replace(/<a class="section-back"[^>]*>[^<]*<\/a>/,'');
   return html.replace(/<span class="section-no">[^<]*<\/span>/g,'');
 }
 
-export function coreRibbon(){
-  const match=coreBody.match(/<div class="ribbon"[\s\S]*?<\/div><\/div>(?=\s*<section)/);
-  if(!match)throw new Error('Template 01 has no ribbon');
+export function coreRibbon(body){
+  const match=body.match(/<div class="ribbon"[\s\S]*?<\/div><\/div>(?=\s*<section)/);
+  if(!match)throw new Error('Template has no ribbon');
   return match[0];
 }
 
