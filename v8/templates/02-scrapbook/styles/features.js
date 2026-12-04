@@ -28,8 +28,7 @@ export const featuresStyle = `/* Feature v8.40.51: consistent full-width editori
   display:flex!important;flex-direction:column!important;width:100%!important;
   min-width:0!important;max-width:none!important;height:auto!important;
   padding:0!important;gap:0!important;overflow:hidden!important;
-  background:#fff!important;border:1px solid #cad4cf!important;
-  box-shadow:0 14px 34px rgba(34,55,51,.12)!important;
+  background:#fff!important;border:1px solid #cad4cf!important;box-shadow:0 14px 34px rgba(34,55,51,.12);
 }.trip-site .trip-feature .featured-activity-media,.trip-site .trip-feature .scrap-activity-photo{
   display:block!important;position:relative!important;aspect-ratio:16/9!important;
   width:100%!important;height:auto!important;max-height:none!important;
@@ -130,8 +129,7 @@ export const featuresStyle = `/* Feature v8.40.51: consistent full-width editori
 }
 .trip-site .trip-ticket-list .ticket-grid>.scrap-pass{
  width:90%!important;min-height:112px!important;max-height:none!important;
- margin:0!important;grid-template-columns:minmax(0,1fr) 16% 22%!important;
- box-shadow:0 8px 22px #23382e14!important;
+ margin:0!important;grid-template-columns:minmax(0,1fr) 16% 22%!important;box-shadow:0 8px 22px #23382e14;
 }
 .trip-site .trip-ticket-list .ticket-grid>.scrap-pass:nth-child(odd){align-self:flex-start!important}
 .trip-site .trip-ticket-list .ticket-grid>.scrap-pass:nth-child(even){align-self:flex-end!important}
@@ -330,7 +328,7 @@ body[data-oe-template="02-scrapbook"] .trip-site .trip-hero{
  background-size:cover!important;background-repeat:no-repeat!important;
  background-position:var(--oe-hero-focal-desktop,center)!important;
  filter:none!important;opacity:1!important;
- border:0!important;outline:0!important;box-shadow:none!important;
+ border:0!important;outline:0!important;box-shadow:none;
  transform:none!important;
 }body[data-oe-template="02-scrapbook"] .trip-site .trip-hero-visual .kv.empty{
  background-image:none!important;background-color:#c7dedc!important;
