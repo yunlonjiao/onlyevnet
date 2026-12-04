@@ -7,6 +7,8 @@ import {publishChecks} from '/v8/editor/publish-checks.js';
 import {downloadStudioHtml,publishStudioSite,hasLiveSite} from '/v8/editor/studio-publish.js';
 import {loadStudioCropper,createStudioCropper} from '/v8/editor/studio-crop.js';
 import {createCropperController} from '/v8/editor/studio-cropper-controller.js';
+import {createCanvasFrame} from '/v8/editor/studio-canvas-frame.js';
+import {uid,fitTextarea,fitMobileInspectorTextareas,cleanValue} from '/v8/editor/studio-text-utils.js';
 import {bindStudioField} from '/v8/editor/studio-field.js';
 import {renderInspector,syncStudioIdentity as renderStudioIdentity,migrateDemoEventName} from '/v8/editor/studio-chrome.js';
 import {streetGroups} from '/v8/renderer/street-spotlight.js';
@@ -118,20 +120,7 @@ function openCustomPageItemInspector(pageId,index){return customPagesUi.openCust
 function mutateCustomPageItem(pageId,index,op){return customPagesUi.mutateCustomPageItem(pageId,index,op)}
 function customPageFieldLabels(page){return customPagePreset(page)}
 const canvas=$('#canvas'),inspector=$('#inspector'),saveState=$('#saveState'),toastEl=$('#toast');
-function fitCanvasFrame(){
- const frame=$('#liveFrame');
- if(!frame)return;
- if(canvas.classList.contains('mobile')){frame.style.width='';frame.style.height='';frame.style.transform='';frame.style.marginLeft='';return}
- const width=canvas.clientWidth,height=canvas.clientHeight,design=1180,scale=Math.min(1,width/design);
- frame.style.width=design+'px';
- frame.style.height=Math.max(1,height/scale)+'px';
- frame.style.transformOrigin='top left';
- frame.style.transform='scale('+scale+')';
- frame.style.marginLeft=width>design?((width-design)/2)+'px':'0';
-}
-window.addEventListener('resize',fitCanvasFrame,{passive:true});
-new MutationObserver(fitCanvasFrame).observe(canvas,{attributes:true,attributeFilter:['class']});
-if(window.ResizeObserver)new ResizeObserver(fitCanvasFrame).observe(canvas);
+const canvasFrame=createCanvasFrame(canvas),fitCanvasFrame=canvasFrame.fit;
 const query=new URLSearchParams(location.search);
 const requestedTemplateId=query.get('template')||DEFAULT_TEMPLATE_ID;
 await ensureTemplate(requestedTemplateId);
@@ -577,22 +566,6 @@ const recapCommit=({structural=false}={})=>{projectStore.commit({structural:fals
 
 function openFieldInspector(path){fieldInspectorUi.open(path)}
 
-function uid(prefix){return prefix+Math.random().toString(36).slice(2,8)}
-function fitTextarea(el){if(!el)return;el.style.height='auto';el.style.height=Math.max(36,el.scrollHeight)+'px'}
-function fitMobileInspectorTextareas(){
- if(!document.querySelector('#mNativeApp'))return;
- const root=document.querySelector('#mNativeApp .inspector-body');if(!root)return;
- root.querySelectorAll('textarea').forEach(el=>{
-  if(!el.clientWidth)return;
-  el.style.setProperty('height','auto','important');
-  el.style.setProperty('overflow','hidden','important');
-  el.style.setProperty('min-height','0','important');
-  const lh=parseFloat(getComputedStyle(el).lineHeight)||20;
-  const lines=Math.max(1,Math.round(el.scrollHeight/lh));
-  el.style.setProperty('height',(lines*lh)+'px','important');
- });
-}
-function cleanValue(v){return String(v??'').split('\n').map(x=>x.trimEnd()).join('\n').replace(/^\s*\n+/,'').replace(/\n+\s*$/,'').trim()}
 
 
 function collectionArray(collection){return collectionArrayFor(collection,state)}
