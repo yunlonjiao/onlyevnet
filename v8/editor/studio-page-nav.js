@@ -10,5 +10,10 @@ export function pageContentItems({page,state,template,config}){
     const extra=editor.appendHomeContent?items.filter(x=>!exclude.has(x.collection||x.tool)&&!baseKeys.has(x.collection||x.tool)):[];
     items=[...editor.homeContent,...extra];
   }
-  return editor.hideStreets ? items.filter(x=>x.tool!=='streets') : items;
+  const hidden=new Set(template.studioPages?.hiddenContent||[]);
+  return items.filter(item=>{
+    const key=item.collection||item.tool;
+    if(hidden.has(key))return false;
+    return !(editor.hideStreets&&item.tool==='streets');
+  });
 }
