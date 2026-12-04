@@ -15,6 +15,7 @@ import {createInspectorShell} from '/v8/editor/studio-inspector-shell.js';
 import {createPublishRecordController} from '/v8/editor/studio-publish-record-controller.js';
 import {createShareRecap} from '/v8/editor/studio-share-recap.js';
 import {createCollectionMediaActions} from '/v8/editor/studio-collection-media-actions.js';
+import {createPageNavigation} from '/v8/editor/studio-page-navigation.js';
 import {bindRendererMessages} from '/v8/editor/studio-renderer-messages.js';
 import {bindStudioField} from '/v8/editor/studio-field.js';
 import {renderInspector,syncStudioIdentity as renderStudioIdentity,migrateDemoEventName} from '/v8/editor/studio-chrome.js';
@@ -335,54 +336,13 @@ function openTrafficInspector(){trafficInspectorUi.open()}
 function openEntryAnimationInspector(){entryAnimationUi.open()}
 function openStreetManager(){streetUi.open()}
 function openPageTool(tool){pageTool(tool)}
-function renderPageContentNav(page,{openDefault=true}={}){
- const nav=$('#pageContentNav'),title=$('#pageContentTitle'),panel=$('#contentListPanel'),custom=customPageByKey(page);
- if(title)title.textContent=pageLabel(page)+'内容';
- if(!nav)return;
- if(custom){
-   nav.innerHTML=customPageNavHtml((custom.items||[]).length);
-   nav.querySelector('[data-custom-page-nav="items"]')?.addEventListener('click',()=>{nav.querySelectorAll('[data-custom-page-nav]').forEach(x=>x.classList.toggle('active',x.dataset.customPageNav==='items'));openCustomPageItemsManager(custom.id)});
-   if(panel)panel.innerHTML='';
-   if(openDefault){nav.querySelector('[data-custom-page-nav="items"]')?.classList.add('active');openCustomPageItemsManager(custom.id)}
-   return;
- }
- const visibleItems=pageContentItems({page,state,template:activeTemplate,config:PAGE_CONTENT_CONFIG});
- nav.innerHTML=pageNavHtml(visibleItems,esc);
- syncContentCounts();
- nav.querySelectorAll('[data-page-content-manager]').forEach(btn=>btn.addEventListener('click',()=>openCollectionManager(btn.dataset.pageContentManager)));
- nav.querySelectorAll('[data-page-tool]').forEach(btn=>btn.addEventListener('click',()=>openPageTool(btn.dataset.pageTool)));
- if(panel)panel.innerHTML='<div class="sidebar-content-empty">选择上方内容进行管理。</div>';
- if(openDefault&&visibleItems[0]){
-   if(visibleItems[0].collection)openCollectionManager(visibleItems[0].collection);
-   else openPageTool(visibleItems[0].tool);
- }
-}
-function syncStudioPageUI(page,{openContent=true}={}){
- if(page==='guests'&&state.templateId==='02-scrapbook')page='home';
- currentPage=page||'home';
- /** @type {NodeListOf<HTMLElement>} */ (document.querySelectorAll('.page-nav [data-page]')).forEach(btn=>btn.classList.toggle('active',btn.dataset.page===currentPage));
- /** @type {NodeListOf<HTMLElement>} */ (document.querySelectorAll('[data-page-row]')).forEach(row=>row.classList.toggle('active',row.dataset.pageRow===currentPage));
- const title=document.querySelector('.canvas-title b');if(title)title.textContent=pageLabel(currentPage);
- if(openContent)renderPageContentNav(currentPage);
-}
-function setStudioPage(page,{openContent=true}={}){
- syncStudioPageUI(page,{openContent});
- if(currentPage==='animation'){
-   send({type:'OE_SHOW_PAGE',page:'home'});
-   send(state.entryAnimation?.enabled!==false?{type:'OE_PREVIEW_ENTRY',state,play:false}:{type:'OE_HIDE_ENTRY_PREVIEW'});
- }else{
-   send({type:'OE_HIDE_ENTRY_PREVIEW'});
-   send({type:'OE_SHOW_PAGE',page:currentPage});
- }
-}
-function bindModuleControls(){
- /** @type {NodeListOf<HTMLInputElement>} */ (document.querySelectorAll('[data-module]')).forEach(input=>input.addEventListener('change',()=>{
-   checkpoint();state.modules??={};state.modules[input.dataset.module]=input.checked;projectStore.commit({structural:false});
-   if(!input.checked&&currentPage===input.dataset.module)setStudioPage('home');
-   syncModuleControls();
- }));
-}
-
+const pageNavigation=createPageNavigation({
+ $,getState:()=>state,getCurrentPage:()=>currentPage,setCurrentPage:page=>{currentPage=page},getTemplate:()=>activeTemplate,pageLabel,customPageByKey,pageContentItems,PAGE_CONTENT_CONFIG,pageNavHtml,customPageNavHtml,escapeHtml:esc,syncContentCounts,openCustomPageItemsManager,openCollectionManager,openPageTool,send,checkpoint,commit:projectStore.commit,syncModuleControls:()=>syncModuleControls(),guestPageFallsBackHome:()=>activeTemplate.id==='02-scrapbook'
+});
+const renderPageContentNav=pageNavigation.renderPageContentNav;
+const syncStudioPageUI=pageNavigation.syncStudioPageUI;
+const setStudioPage=pageNavigation.setStudioPage;
+const bindModuleControls=pageNavigation.bindModuleControls;
 
 bindRendererMessages({
  origin:ORIGIN,
