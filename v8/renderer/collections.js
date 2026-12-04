@@ -1,4 +1,5 @@
 import {socialPlatformHost, socialPlatformMeta, socialPlatformName as guestPlatformName} from '/v8/shared/social-platform.js';
+import {CUSTOM_PAGE_LAYOUTS} from '/v8/shared/custom-page-layouts.js';
 import {boothStreetName} from '/v8/shared/booth-street.js';
 import {spotlightItems,mountProductSpotlight} from '/v8/renderer/product-spotlight.js';
 import {streetGroups,mountStreetCard,mountStreetLegend,mountProductTiles,mountStreetBanners} from '/v8/renderer/street-spotlight.js';
@@ -482,16 +483,6 @@ export function createCollections({qs:$,qsa:qa,escapeHtml:esc,getState,getMode,s
     $('#sponsors')?.classList.toggle('oe-page-hidden',items.length===0);
   }
 
-  const CUSTOM_PAGE_LAYOUTS={
-    custom:'gallery',
-    cosplay:'people',photographer:'people',
-    officialShop:'product',freebie:'product',
-    food:'place',
-    itasha:'showcase',model:'showcase',prop:'showcase',brand:'showcase',
-    oc:'gallery',illustration:'gallery',craft:'gallery',exhibition:'gallery',
-    comic:'reading',novel:'reading',
-    gameDemo:'activity',tabletop:'activity',cardGame:'activity',support:'activity'
-  };
   function customPageLayout(page){
     return page?.layout||CUSTOM_PAGE_LAYOUTS[page?.preset]||'gallery';
   }
