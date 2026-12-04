@@ -1,3 +1,4 @@
+import {idbWrite,idbRemove} from './studio-storage.js';
 export function createSaveController({
   getState, saveStateEl, storageKey, syncContentCounts, syncStudioIdentity,
   syncAdminProject, scheduleCloudSync, onSaved = () => {}, onError = () => {}
@@ -10,7 +11,7 @@ export function createSaveController({
     syncContentCounts();
     syncStudioIdentity();
     clearTimeout(timer);
-    timer = setTimeout(() => {
+    timer = setTimeout(async () => {
       try {
         const text = JSON.stringify(getState());
         if (text.length > MAX_LOCAL_BYTES) {
@@ -20,12 +21,21 @@ export function createSaveController({
           throw error;
         }
         localStorage.setItem(storageKey, text);
+        idbRemove(storageKey).catch(()=>{});
         syncAdminProject();
         onSaved();
         saveStateEl.textContent = '已保存';
         scheduleCloudSync();
       } catch (error) {
-        console.error('[OnlyEvent save]', error);
+        try {
+          await idbWrite(storageKey, getState());
+          onSaved();
+          saveStateEl.textContent = '已保存到本机大存储';
+          scheduleCloudSync();
+          return;
+        } catch (idbError) {
+          console.error('[OnlyEvent save]', error, idbError);
+        }
         const tooLarge = error?.message === 'LOCAL_STORAGE_TOO_LARGE';
         saveStateEl.textContent = tooLarge ? '保存失败：项目过大，请压缩图片或连接云端' : '保存失败：浏览器存储不足';
         onError(error);
