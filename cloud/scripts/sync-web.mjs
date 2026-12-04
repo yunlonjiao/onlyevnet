@@ -22,6 +22,7 @@ console.log('cloud/web ready: '+count(out)+' files');
 await build({
   entryPoints:[path.join(repo,'v8/editor/studio-entry.js')],
   bundle:true,
+  minify:true,
   format:'esm',
   platform:'browser',
   target:'esnext',
