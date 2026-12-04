@@ -47,7 +47,7 @@ for(const id of ids){
     // 04 keeps tickets and announcements inside its catalogue book: open the cover, then turn to that page.
     if(id==='04-creator-catalogue'){
       const coverHero=frame.locator('[data-oe-image="heroImage"]:visible').first();
-      await coverHero.click({position:{x:14,y:14},force:true});
+      await coverHero.click({force:true});
       await expect(page.locator('#inspector [data-hero-image],#inspector #replaceImage,#inspector [data-media-path]').first()).toBeVisible();
       await frame.locator('.cb-cover-badge').click();
       await page.waitForTimeout(900);

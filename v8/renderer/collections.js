@@ -701,7 +701,11 @@ export function createCollections({qs:$,qsa:qa,escapeHtml:esc,getState,getMode,s
       target.classList.add('cm-jump-hit');setTimeout(()=>target.classList.remove('cm-jump-hit'),1600);
     });
   }
-  return {openGiftLightbox,renderRibbon,renderTickets,renderHighlights,renderSchedule,renderGuide,renderMap,renderBooths,renderGuests,renderHomeMirrors,renderUpdates,renderCommunity,renderSponsors,renderCustomPages,renderOptionalPages,renderFooter,renderCollections,renderProductSpotlight,renderCatalogueBook,enhanceImages};
+  function syncCatalogueEditing(){
+    const box=mount('catalogue-book');
+    if(box)box.classList.toggle('is-editing',getMode()==='edit');
+  }
+  return {openGiftLightbox,renderRibbon,renderTickets,renderHighlights,renderSchedule,renderGuide,renderMap,renderBooths,renderGuests,renderHomeMirrors,renderUpdates,renderCommunity,renderSponsors,renderCustomPages,renderOptionalPages,renderFooter,renderCollections,renderProductSpotlight,renderCatalogueBook,enhanceImages,syncCatalogueEditing};
 }
 
 function guideLabel(){return document.documentElement.dataset.oeGuideLabel||'观展指南'}

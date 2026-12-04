@@ -359,7 +359,7 @@ async function handleMessage(m){
      if(__setlistLive)__setlistLive(m.path,m.value);if(m.path!=='heroImage'&&m.path!=='mobileHeroImage')applyEntryState();else{collections.renderProductSpotlight?.();collections.renderCatalogueBook?.()}if(['eventStatus','eventStatusMode','eventStartDateTime','eventEndDateTime'].includes(m.path))applyLifecycleState()}
   if(m.type==='OE_REPLACE_STATE'){mountTemplate(m.state?.templateId||DEFAULT_TEMPLATE_ID);state=m.state||{};applyState(state);runtime.initRuntime();requestAnimationFrame(setupHomeMotion)}
   if(m.type==='OE_SET_MODE'){
-    fields.setMode(m.mode);collections.renderBooths();
+    fields.setMode(m.mode);collections.renderBooths();collections.syncCatalogueEditing?.();
     if(m.mode==='preview'&&state.entryAnimation?.enabled!==false)previewEntry({play:false});
     else if(m.mode!=='preview')hideEntryPreview();
     applyLifecycleState();
