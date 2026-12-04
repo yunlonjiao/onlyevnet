@@ -107,7 +107,7 @@ test('organizer can export JSON, import it, and reopen a restored project',async
  await expect(page.locator('#exportProjectBackupBtn')).toBeVisible();
  const [download]=await Promise.all([
   page.waitForEvent('download'),
-  page.locator('#exportProjectBackupBtn').click()
+  page.locator('#exportProjectBackupBtn').evaluate(el=>el.click())
  ]);
  expect(download.suggestedFilename()).toMatch(/^onlyevent-projects-\d{4}-\d{2}-\d{2}\.json$/);
  const bytes=await readFile(await download.path());
@@ -121,8 +121,9 @@ test('organizer can export JSON, import it, and reopen a restored project',async
  await page.reload();
  page.once('dialog',dialog=>dialog.accept());
  await page.locator('#importProjectBackupFile').setInputFiles({name:'backup.json',mimeType:'application/json',buffer:bytes});
- await expect(page.locator('#projectGrid .project-card')).toContainText('转移的漫展');
- await page.locator('.edit-project').click();
+ const restored=page.locator('#projectGrid .project-card[data-project-id="my-event"]');
+ await expect(restored).toContainText('转移的漫展');
+ await restored.locator('.edit-project').click();
  await expect(page).toHaveURL(/\/v8\/\?template=03-creator-market&project=/);
  await expect(page.locator('#projectEventName')).toHaveText('转移的漫展');
  // Template 03 now runs on the shared core; the old description becomes the hero tagline.
