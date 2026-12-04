@@ -1,6 +1,6 @@
 /* 03 overrideStyle styles. Keep source order when editing. */
 export const overrideStyle=`
-.cm-site .cm-market-grid{align-items:stretch}
+
 .cm-site .cm-market-left,.cm-site .cm-market-right{height:clamp(240px,21vw,340px)!important}
 .cm-site .cm-market-right{aspect-ratio:auto!important;grid-template-rows:repeat(2,minmax(0,1fr))!important;grid-auto-rows:minmax(0,1fr)!important}
 .cm-site .cm-street-card{aspect-ratio:auto!important;height:clamp(240px,21vw,340px)!important;box-sizing:border-box!important}
@@ -160,10 +160,7 @@ export const overrideStyle=`
 }
 
 /* 手机端：街道 2 张并排、制品 2 个一行 */
-@media(max-width:720px){
- .cm-site .cm-street-banners{grid-template-columns:repeat(2,minmax(0,1fr))!important}
- .cm-site .cm-market-right{grid-template-columns:repeat(2,minmax(0,1fr))!important}
-}
+
 .cm-site{overflow-x:hidden}
 .cm-site .cm-market-left{display:grid!important;gap:12px!important;align-content:start}
 .cm-site .cm-market-left .cm-street-card.secondary{display:none!important}
