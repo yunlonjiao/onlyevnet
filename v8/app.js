@@ -9,6 +9,7 @@ import {loadStudioCropper,createStudioCropper} from '/v8/editor/studio-crop.js';
 import {createCropperController} from '/v8/editor/studio-cropper-controller.js';
 import {createCanvasFrame} from '/v8/editor/studio-canvas-frame.js';
 import {uid,fitTextarea,fitMobileInspectorTextareas,cleanValue} from '/v8/editor/studio-text-utils.js';
+import {createPreviewFrame} from '/v8/editor/studio-preview-frame.js';
 import {bindStudioField} from '/v8/editor/studio-field.js';
 import {renderInspector,syncStudioIdentity as renderStudioIdentity,migrateDemoEventName} from '/v8/editor/studio-chrome.js';
 import {streetGroups} from '/v8/renderer/street-spotlight.js';
@@ -123,6 +124,7 @@ function mutateCustomPageItem(pageId,index,op){return customPagesUi.mutateCustom
 function customPageFieldLabels(page){return customPagePreset(page)}
 const canvas=$('#canvas'),inspector=$('#inspector'),saveState=$('#saveState'),toastEl=$('#toast');
 const canvasFrame=createCanvasFrame(canvas),fitCanvasFrame=canvasFrame.fit;
+const previewFrame=createPreviewFrame({canvas,fitCanvasFrame,origin:location.origin});
 const query=new URLSearchParams(location.search);
 const requestedTemplateId=query.get('template')||DEFAULT_TEMPLATE_ID;
 await ensureTemplate(requestedTemplateId);
@@ -141,7 +143,7 @@ let projectStorageSuffix=projectId==='default'?activeTemplate.id:(activeTemplate
 let STORAGE=embedPreview?'onlyevent-preview-scratch:'+activeTemplate.id:`onlyevent-studio-v8:${projectStorageSuffix}:iframe`;
 let PUBLISH_STORAGE=`onlyevent-studio-publish:${projectStorageSuffix}:iframe`;
 const LEGACY_STORAGE='onlyevent-studio-v8:01:iframe',ORIGIN=location.origin;
-let state=structuredClone(activeTemplate.defaults),preview=embedPreview,saveTimer=null,iframe=null,frameReady=false,focusCheckpointTaken=false,currentPage='home',publishIntent='site',publishRecord={};
+let state=structuredClone(activeTemplate.defaults),preview=embedPreview,saveTimer=null,focusCheckpointTaken=false,currentPage='home',publishIntent='site',publishRecord={};
 let hasSavedProject=false;
 // Storage migration and loading live in studio-storage; boot only consumes the result.
 const storedProject=await loadStudioProjectAsync({storageKey:STORAGE,legacyDefaultKey:'onlyevent-studio-v8:'+activeTemplate.id+':default:iframe',legacyStorageKey:LEGACY_STORAGE,projectId,templateId:activeTemplate.id,defaultTemplateId:DEFAULT_TEMPLATE_ID,embedPreview});
@@ -283,7 +285,7 @@ function checkpoint(){historyUi.checkpoint(state)}
 function syncHistory(){historyUi.sync()}
 function setDeep(path,value){projectStore.set(path,value)}
 function getDeep(path){return path.split('.').reduce((o,k)=>o?.[/^\d+$/.test(k)?Number(k):k],state)}
-function send(message){if(frameReady&&iframe?.contentWindow)iframe.contentWindow.postMessage(message,ORIGIN)}
+function send(message){previewFrame.send(message)}
 function stripImageActions(root){
  if(!root)return;
  const keep='[data-remove-media],[data-hero-image-remove],[data-custom-item-image-remove],[data-cover-kv-remove],[data-kv-image-remove],[data-optional-image-remove],[data-banner-remove],[data-traffic-image-remove],[data-direct-product-remove-image],[data-seo-image-remove],[data-more-map-remove],.item-media-remove,.mn-media-remove,#removeImage';
@@ -404,31 +406,11 @@ function bindModuleControls(){
  }));
 }
 
-function mountFrame(){
- let frame=$('#liveFrame');
- if(!frame){
-  frame=document.createElement('iframe');
-  frame.id='liveFrame';frame.className='live-frame';frame.src='/v8/render.html';frame.title='OnlyEvent live canvas';
-  canvas.replaceChildren(frame);
- }else if(frame.parentElement!==canvas)canvas.replaceChildren(frame);
- document.querySelectorAll('iframe#liveFrame').forEach((node)=>{if(node!==frame)node.remove()});
- iframe=frame;
- frame.addEventListener('load',fitCanvasFrame);
- requestAnimationFrame(fitCanvasFrame);
- const guardWindow=/** @type {any} */ (window);
- if(!guardWindow.__oeLiveFrameGuard){
-  guardWindow.__oeLiveFrameGuard=true;
-  new MutationObserver((records)=>{
-   if(!records.some(record=>[...record.addedNodes].some(node=>node instanceof HTMLElement&&(node.id==='liveFrame'||node.querySelector('iframe#liveFrame')))))return;
-   const frames=[...document.querySelectorAll('iframe#liveFrame')];
-   frames.slice(1).forEach(node=>node.remove());
-  }).observe(document.body,{childList:true,subtree:true});
- }
-}
+
 window.addEventListener('message',e=>{
- if(e.origin!==ORIGIN||e.source!==iframe?.contentWindow)return;
+ if(e.origin!==ORIGIN||e.source!==previewFrame.frame?.contentWindow)return;
  const m=e.data||{};
- if(m.type==='OE_READY'){if(frameReady)return;frameReady=true;send({type:'OE_INIT_STATE',state,mode:preview?'preview':'edit',page:currentPage});return}
+ if(m.type==='OE_READY'){if(previewFrame.ready)return;previewFrame.markReady();send({type:'OE_INIT_STATE',state,mode:preview?'preview':'edit',page:currentPage});return}
  if(m.type==='OE_RENDER_ERROR'){toast(m.stage==='fallback'?'预览加载失败':'模块加载异常，已自动切换安全渲染');return}
  if(m.type==='OE_PAGE_NAVIGATED'){
    const page=String(m.page||'home');
@@ -539,7 +521,7 @@ function cleanupDeletedReferences(collection,item){cleanupDeletedReferencesIn(st
 function mutateItem(collection,index,op){return itemMutations(collection,index,op)}
 function liveImageFrameRatio(path){
  try{
-  const doc=iframe?.contentDocument;if(!doc)return 0;
+  const doc=previewFrame.frame?.contentDocument;if(!doc)return 0;
   let el=null,loader=null,oldDisplay='',wasHidden=false;
   if(/^entryAnimation\.kv/.test(path)){
    loader=doc.querySelector('#loader');
@@ -654,7 +636,7 @@ customPagesUi=createCustomPages({
   $, inspector, getState:()=>state, getCurrentPage:()=>currentPage, customPageKey, customPageIndex, customPageFieldLabels, CUSTOM_PAGE_PRESETS, CUSTOM_PAGE_LAYOUTS, uid, checkpoint, save, send, setStudioPage, syncStudioPageUI, syncContentCounts, toast, showInspectorEmpty, bindInspectorStateInput, setInspector, esc, customPageRowsHtml, customPageSettingsHtml, customPageItemsPanelHtml, customPageItemInspectorHtml, escapeHtml:esc
 });
 const syncModuleControls=createModuleControls({getState:()=>state,getTemplate:()=>activeTemplate,guideLabelText,checkpoint,save,send});
-syncStudioIdentity();syncPublishButton();renderCustomPageRows();syncModuleControls();syncContentCounts();setWorkspace('pages');bindModuleControls();bindStageRows();bindRecapDialog();$('#recapClose').onclick=()=>recapDialog.close();mountFrame();syncHistory();setStudioPage('home');if(removedCustomPages)save();
+syncStudioIdentity();syncPublishButton();renderCustomPageRows();syncModuleControls();syncContentCounts();setWorkspace('pages');bindModuleControls();bindStageRows();bindRecapDialog();$('#recapClose').onclick=()=>recapDialog.close();previewFrame.mount();syncHistory();setStudioPage('home');if(removedCustomPages)save();
 
 /* Shared mobile drawers, identical across every template. */
 restorePublishFromCloud();
