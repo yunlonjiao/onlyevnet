@@ -19,10 +19,7 @@ export const referenceStyle=`
 .cm-site .hero-copy .hero-kicker{background:#fb7299;color:#fff;border-radius:4px;padding:2px 7px;letter-spacing:.06em}
 .cm-site .hero-copy .meta{flex-direction:row;flex-wrap:wrap;gap:6px 22px;font-size:14px;font-weight:700;color:#fff}
 .cm-site .hero-copy .meta .venue-nav{font-size:14px;color:#fff;text-decoration:underline}
-.cm-channels{margin-top:4px;border-top:1px solid var(--cm-line);border-bottom:1px solid var(--cm-line);background:#fff}
 .cm-channels .wrap{display:flex;gap:8px;overflow:auto;padding-top:10px;padding-bottom:10px}
-.cm-channels a{flex:0 0 auto;padding:6px 16px;border-radius:999px;background:#f1f2f3;color:var(--cm-ink);font-size:14px;font-weight:600;text-decoration:none}
-.cm-channels a:hover{background:#e8f7ff;color:var(--cm-accent-ink)}
 .cm-spotlight{padding:20px 0 6px}
 .cm-feed-head{display:flex;align-items:baseline;gap:12px;margin-bottom:14px}
 .cm-feed-head h2{margin:0;font-size:22px;font-weight:850;letter-spacing:-.03em}

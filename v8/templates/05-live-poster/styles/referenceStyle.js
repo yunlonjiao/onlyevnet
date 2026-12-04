@@ -5,7 +5,6 @@ export const referenceStyle=`
 .ls-site .brand{font-size:clamp(28px,4vw,52px);text-align:center;line-height:1}
 .ls-site .brand:before{display:none}
 .ls-site .nav .wrap>.btn{position:absolute;right:22px;top:50%;transform:translateY(-50%)}
-.ls-titlebar{background:linear-gradient(90deg,var(--ls-pink),var(--ls-violet));color:#fff;font-weight:900;letter-spacing:.3em;font-size:13px}
 .ls-titlebar .wrap{padding-top:7px;padding-bottom:7px}
 .ls-site .hero{min-height:0;padding:30px 0 10px}
 .ls-site .hero-grid{grid-template-columns:minmax(0,.78fr) minmax(0,1.22fr);gap:44px;padding:20px 0;align-items:start}
@@ -18,9 +17,6 @@ export const referenceStyle=`
 .ls-site .hero .meta.ls-info .pill{display:flex!important;justify-content:flex-start!important;gap:14px;align-items:baseline!important;clip-path:none;border:0;border-bottom:1px dotted #ffffff44;background:none;padding:9px 0;font-size:15px;font-weight:700}
 .ls-info .pill:before{flex:0 0 3.6em;white-space:nowrap}
 .ls-info .pill:nth-child(1):before{content:"日程";color:var(--ls-soft);font-weight:400}.ls-info .pill:nth-child(2):before{content:"会场";color:var(--ls-soft);font-weight:400}.ls-info .pill:nth-child(3):before{content:"详情";color:var(--ls-soft);font-weight:400}
-.ls-pills{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;padding:6px 22px 22px;max-width:1100px;margin:0 auto}
-.ls-pills a{padding:9px 20px;background:linear-gradient(180deg,var(--ls-violet),#6a46d8);color:#fff;font-weight:800;font-size:14px;text-decoration:none;border-radius:4px;border:1px solid #ffffff33}
-.ls-pills a:hover{background:var(--ls-pink)}
 .ls-site .timeline-day{background:#ffffff10;border:1px solid #ffffff26;border-radius:4px;padding:18px 22px 10px;margin-bottom:18px}
 .ls-site .timeline-day h3{display:block;background:none;color:#fff;transform:none;padding:0;margin:0 0 8px;font-size:20px;letter-spacing:.1em}
 .ls-site .timeline-day h3:before{content:"＜ "}.ls-site .timeline-day h3:after{content:" ＞"}

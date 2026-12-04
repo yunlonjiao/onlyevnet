@@ -23,9 +23,6 @@ export const catalogueStyle=`
 .cc-site .kv{position:absolute;inset:0;border:6px solid #fff;border-radius:22px;box-shadow:12px 12px 0 var(--cc-pink),0 30px 80px #0008;background-color:#3a2b78;background-image:var(--oe-hero-image-desktop),linear-gradient(160deg,#b9895a,#d9a066 60%,#ffd27f);background-size:cover;background-position:var(--oe-hero-focal-desktop),center;transform:rotate(-2deg);display:flex;align-items:center;justify-content:center;overflow:hidden}
 .cc-site .kv:before{display:none}.cc-site .kv:after{display:none}
 .cc-site .kv.empty{background-image:radial-gradient(circle at 50% 38%,#ffffff55 0 18%,transparent 19%),repeating-radial-gradient(circle at 50% 38%,transparent 0 22px,#ffffff14 22px 24px),linear-gradient(160deg,#b9895a,#d9a066 60%,#ffd27f)!important}
-.cc-kv-fallback{display:none;max-width:86%;text-align:center;font-size:clamp(46px,6vw,96px);font-weight:1000;line-height:.95;color:#fff;-webkit-text-stroke:3px var(--cc-ink);paint-order:stroke fill;text-shadow:6px 6px 0 var(--cc-ink);transform:rotate(-6deg);overflow-wrap:anywhere}
-.cc-site .kv.empty .cc-kv-fallback{display:block}
-.cc-sticker{position:absolute;z-index:3;padding:8px 14px;border-radius:12px;font-weight:1000;font-size:13px;letter-spacing:.08em;border:3px solid var(--cc-ink);box-shadow:4px 4px 0 var(--cc-ink)}
 .cc-sticker.one{top:22px;left:-14px;background:var(--cc-cyan);color:var(--cc-ink);transform:rotate(-9deg)}
 .cc-sticker.two{bottom:34px;right:-12px;background:#e9c46a;color:var(--cc-ink);transform:rotate(7deg)}
 .cc-site .hero-copy{order:1;position:relative;display:flex;flex-direction:column;gap:14px;background:none;border:0;padding:0;box-shadow:none}
@@ -36,7 +33,6 @@ export const catalogueStyle=`
 .cc-site .hero-copy .meta .pill{border:2px solid #ffffff55;background:#ffffff14;color:#fff;border-radius:999px;padding:8px 14px;font-weight:900;box-shadow:none}
 .cc-site .hero-copy .meta .venue-nav{border-color:var(--cc-cyan);color:var(--cc-cyan)}
 .cc-site .event-status-badge{align-self:flex-start;border:0;box-shadow:none;background:var(--cc-pink);color:#2b1036;border-radius:8px;padding:5px 10px;font-weight:900}
-.cc-cta{align-self:flex-start;display:inline-flex;align-items:center;gap:8px;padding:14px 22px;border-radius:999px;background:#fff;color:var(--cc-ink);font-weight:1000;box-shadow:5px 5px 0 var(--cc-pink)}
 /* Sections */
 .cc-site .section{padding:64px 0 20px;background:transparent;border:0}
 .cc-site .section.alt{background:transparent}
@@ -90,7 +86,7 @@ export const catalogueStyle=`
 .cc-site .footer{background:#120b2e;color:#cbbdf5;border-top:1px solid var(--cc-line);margin-top:60px}
 .cc-site .footer h2{color:#fff}
 @media(max-width:900px){.cc-site .hero-grid{grid-template-columns:1fr;gap:26px}.cc-site .hero-art{max-width:440px;margin:0 auto}.cc-site .nav .links{gap:10px}.cc-site .nav .links a{font-size:11px}.cc-site .brand{font-size:16px}}
-@media(max-width:760px){.cc-site .nav .wrap{gap:10px}.cc-site .nav .links{gap:12px;overflow-x:auto;min-width:0}.cc-site .nav .wrap>.btn{display:none}.cc-site .wrap{padding:0 14px}.cc-sticker{font-size:11px}.cc-site .kv{background-image:var(--oe-hero-image-mobile),linear-gradient(160deg,#b9895a,#d9a066 60%,#ffd27f);background-position:var(--oe-hero-focal-mobile),center}}
+@media(max-width:760px){.cc-site .nav .wrap{gap:10px}.cc-site .nav .links{gap:12px;overflow-x:auto;min-width:0}.cc-site .nav .wrap>.btn{display:none}.cc-site .wrap{padding:0 14px}.cc-site .kv{background-image:var(--oe-hero-image-mobile),linear-gradient(160deg,#b9895a,#d9a066 60%,#ffd27f);background-position:var(--oe-hero-focal-mobile),center}}
 
 /* 04 entry: a closed pamphlet whose cover swings open */
 .cc-site .loader.cc-entry{background:radial-gradient(circle at 50% 40%,#3a2580,#1b1240 70%)!important;place-items:center}

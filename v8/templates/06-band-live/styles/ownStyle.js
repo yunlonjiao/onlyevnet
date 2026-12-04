@@ -3,13 +3,11 @@ export const ownStyle=`
 
 .bl-map-box{position:relative;min-height:220px;display:flex;align-items:center;justify-content:center}
 .bl-map-box .map-image-view{display:block;width:100%;padding:0;border:0;background:none;cursor:zoom-in;position:relative}
-.bl-map-box img{display:block;width:100%;height:auto}
 .bl-map-box .map-image-view span{position:absolute;right:10px;bottom:10px;font-size:12px;padding:4px 10px;background:#000a;color:#fff;border-radius:999px}
 .bl-map-box .map-static-placeholder{display:grid;gap:4px;text-align:center;padding:40px 16px;opacity:.7}
 .bl-routes[hidden]{display:none}
 .bl-routes h3{margin:0}
-.bl-people .social-image,.bl-thanks .sponsor-logo{border:0;background:none;padding:0;cursor:pointer}
-.bl-people img,.bl-thanks img{display:block;max-width:100%}
+.bl-people .social-image,.bl-thanks .sponsor-logo{border:0;background:none;padding:0;cursor:pointer}.bl-thanks img{display:block;max-width:100%}
 .bl-people .social-image.empty,.bl-thanks .sponsor-logo.empty{font-size:12px;opacity:.6;padding:10px}
 .bl-people .social-action,.bl-thanks .sponsor-link{font-weight:800;font-size:13px;text-decoration:none;color:inherit}
 .bl-people .social-action.muted{opacity:.5}

@@ -3,13 +3,10 @@ export const ownStyle=`
 
 .tp-map-box{position:relative;min-height:220px;display:flex;align-items:center;justify-content:center}
 .tp-map-box .map-image-view{display:block;width:100%;padding:0;border:0;background:none;cursor:zoom-in;position:relative}
-.tp-map-box img{display:block;width:100%;height:auto}
 .tp-map-box .map-image-view span{position:absolute;right:10px;bottom:10px;font-size:12px;padding:4px 10px;background:#000a;color:#fff;border-radius:999px}
 .tp-map-box .map-static-placeholder{display:grid;gap:4px;text-align:center;padding:40px 16px;opacity:.7}
-.tp-routes[hidden]{display:none}
 .tp-routes h3{margin:0}
-.tp-people .social-image,.tp-thanks .sponsor-logo{border:0;background:none;padding:0;cursor:pointer}
-.tp-people img,.tp-thanks img{display:block;max-width:100%}
+.tp-people .social-image,.tp-thanks .sponsor-logo{border:0;background:none;padding:0;cursor:pointer}.tp-thanks img{display:block;max-width:100%}
 .tp-people .social-image.empty,.tp-thanks .sponsor-logo.empty{font-size:12px;opacity:.6;padding:10px}
 .tp-people .social-action,.tp-thanks .sponsor-link{font-weight:800;font-size:13px;text-decoration:none;color:inherit}
 .tp-people .social-action.muted{opacity:.5}

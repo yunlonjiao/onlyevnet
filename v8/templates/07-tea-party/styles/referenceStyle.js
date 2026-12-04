@@ -24,13 +24,11 @@ export const referenceStyle=`
 .tp-row b{background:var(--tp-rose);padding:10px 14px;font-size:13px}
 .tp-row .pill{border:0;background:none;border-radius:0;padding:10px 14px;font-weight:700}
 .tp-site .tp-cta{justify-content:center}
-.tp-reserve{position:fixed;right:18px;bottom:84px;z-index:60;width:104px;height:104px;border-radius:50%;background:var(--tp-brown);color:#fff;display:grid;place-content:center;text-align:center;text-decoration:none;box-shadow:0 0 0 4px var(--tp-brown),0 0 0 6px #fff inset,0 10px 22px #0003}
 .tp-reserve:before{content:"";position:absolute;inset:6px;border-radius:50%;border:2px dotted #ffffffaa}
-.tp-reserve b{font-size:13px;letter-spacing:.08em;color:#ffe27a;position:relative}.tp-reserve small{font-size:11px;position:relative}
 .tp-site .tp-title{order:-1}
 .tp-site .featured-activity-grid{grid-template-rows:none!important;grid-auto-rows:auto!important;align-items:start}
 .tp-site #participation .featured-activity-card,.tp-site #participation .featured-activity-card:first-child{grid-row:auto!important;grid-column:auto!important;height:auto!important;min-height:0!important}
-@media(max-width:820px){.tp-site .nav .links{overflow:auto;justify-content:flex-start}.tp-site .nav .links a{padding:10px 14px}.tp-reserve{width:68px;height:68px;right:8px;bottom:80px}.tp-reserve:before{inset:4px}.tp-reserve b{font-size:9px}.tp-reserve small{display:none}.tp-reserve b{font-size:11px}}
+@media(max-width:820px){.tp-site .nav .links{overflow:auto;justify-content:flex-start}.tp-site .nav .links a{padding:10px 14px}.tp-reserve:before{inset:4px}}
 
 /* skeleton: a cafe menu. Narrow centred sheets, tickets as a priced menu with dotted leaders, the schedule as a dotted timeline, bands that alternate with rounded tops */
 .tp-site #tickets .ticket-grid{display:block;background:var(--tp-paper);border:3px solid var(--tp-brown);border-radius:26px;padding:8px 30px;box-shadow:8px 8px 0 #ffffff99}

@@ -137,7 +137,6 @@ html[data-oe-template="08-birthday"] #guide .guide-access-media img{position:sta
 .bd-site .kv.empty .bd-kv-fallback{display:flex}
 .bd-site .hero-art:before{content:"";position:absolute;left:50%;top:-26px;width:110px;height:34px;background:var(--bd-yellow)cc;transform:translateX(-50%) rotate(-3deg);z-index:2}
 .bd-site .hero-art:after{content:"★";position:absolute;right:-28px;bottom:-14px;font-size:46px;color:var(--bd-yellow);text-shadow:2px 2px 0 #e0b23a;z-index:2}
-.bd-balloon{position:absolute;width:64px;height:78px;border-radius:50% 50% 48% 48%;z-index:1;pointer-events:none}
 .bd-balloon:after{content:"";position:absolute;left:50%;top:100%;width:2px;height:70px;background:#4a335855}
 .bd-balloon.a{left:2%;top:30px;background:radial-gradient(circle at 32% 28%,#fff9,transparent 30%),var(--bd-accent);transform:rotate(-8deg)}
 .bd-balloon.b{left:calc(2% + 52px);top:76px;background:radial-gradient(circle at 32% 28%,#fff9,transparent 30%),var(--bd-sky);transform:rotate(6deg)}
@@ -242,7 +241,6 @@ html[data-oe-template="08-birthday"] #guide .guide-access-media img{position:sta
 .bd-site .meta,.bd-site .bd-cta{justify-content:flex-start}
 .bd-site .pill{background:#fff;border-color:#fff}
 .bd-site .bd-btn{background:transparent;color:#fff;border-color:#fff}.bd-site .bd-btn.accent{background:#fff;color:var(--bd-accent);box-shadow:none}
-.bd-balloon{display:none}
 .bd-site .head{flex-direction:row;flex-wrap:wrap;align-items:flex-end;text-align:left}.bd-site .head>div{width:auto;flex:1}
 .bd-site .head h2{background:linear-gradient(transparent 62%,var(--bd-yellow) 62%);padding:0 6px;display:inline-block;font-weight:700;letter-spacing:.02em}
 .bd-site .head h2:after{display:none}
@@ -269,7 +267,6 @@ html[data-oe-template="08-birthday"] #guide .guide-access-media img{position:sta
 .bd-site .kv{border-radius:24px}
 @media(max-width:820px){
  .bd-site .hero{padding-top:56px}.bd-site .hero-grid{grid-template-columns:minmax(0,1fr);gap:34px}.bd-site .hero-art{order:-1;max-width:250px}
- .bd-balloon{display:none}
  .bd-site .nav .links{display:none}.bd-site .nav .wrap>.btn{margin-left:auto;padding:9px 16px}
  .bd-site .bd-activity{grid-template-columns:1fr}
  .bd-site .bd-step{grid-template-columns:40px minmax(0,1fr);gap:4px 12px}.bd-site .bd-step-time{grid-column:2}.bd-site .bd-step-body{grid-column:2}
