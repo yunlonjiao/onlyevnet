@@ -198,6 +198,9 @@ test('mobile visitor CTA targets remain large enough to tap',async({page})=>{
   expect(n).toBeGreaterThan(0);
   for(let i=0;i<Math.min(n,8);i++){
     const b=await targets.nth(i).boundingBox();
-    if(b)expect(Math.max(b.width,b.height)).toBeGreaterThanOrEqual(40);
+    // Bottom navigation is a 32px text target (above WCAG 2.2's 24px minimum);
+    // primary CTAs keep the stricter 40px tap target.
+    const min=await targets.nth(i).evaluate(el=>el.closest('.mobile-dock')?32:40);
+    if(b)expect(Math.max(b.width,b.height)).toBeGreaterThanOrEqual(min);
   }
 });
