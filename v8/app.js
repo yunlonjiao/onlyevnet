@@ -31,6 +31,7 @@ import {createPublishUi} from '/v8/editor/studio-publish-ui.js';
 import {createPublishFlow} from '/v8/editor/studio-publish-flow.js';
 import {createHistoryUi} from '/v8/editor/studio-history-ui.js';
 import {createCloudSync} from '/v8/editor/studio-cloud-sync.js';
+import {resolveCloudProject} from '/v8/editor/studio-cloud-bootstrap.js';
 import {createCroppedImageStore} from '/v8/editor/studio-cropped-image.js';
 import {createContentManagerMeta} from '/v8/editor/studio-content-manager.js';
 import {GUIDE_PRESETS,PARTICIPATION_PRESETS,CUSTOM_PAGE_PRESETS} from '/v8/editor/studio-presets.js';
@@ -146,41 +147,12 @@ const storedProject=await loadStudioProjectAsync({storageKey:STORAGE,legacyDefau
 if(storedProject.raw){try{let parsed=JSON.parse(storedProject.raw);if(activeTemplate.id==='03-creator-market'||activeTemplate.id==='04-creator-catalogue')parsed=migrateCreatorMarketState(parsed,activeTemplate.defaults);state={...state,...parsed};hasSavedProject=true}catch(error){console.warn('[OnlyEvent]',error)}}
 // Cross-device sync: local storage is device-local. A clean local project follows the cloud;
 // a dirty local project is kept and uploaded instead of being overwritten.
-const localContentKeys=['booths','participation','guests','tickets','updates'];
-const localHasContent=localContentKeys.some(k=>Array.isArray(state[k])&&state[k].length>0);
-let cloudProjectResolved=false;
-if(!embedPreview&&readCloudSession()){
- const localDirty=hasLocalDirty();
- try{
-  const projects=await listCloudProjects();
-  const wanted=String(projectId||'');
-  let hit=projects.find(p=>p.id===wanted||p.localProjectId===wanted||p.cloudProjectId===wanted);
-  if(!hit&&wanted==='default'){
-   const name=String(initialProjectName||'').trim();
-   let same=projects.filter(p=>!p.shared&&String(p.templateId||'')===activeTemplate.id);
-   if(name){const named=same.filter(p=>String(p.name||'').trim()===name);if(named.length)same=named;}
-   if(same.length)hit=[...same].sort((a,b)=>String(b.updatedAt||'').localeCompare(String(a.updatedAt||'')))[0];
-  }
-  if(hit){
-   cloudProjectResolved=true;
-   projectId=hit.id;
-   if(!localDirty||!localHasContent){
-    const remote=await loadCloudConfig(hit.id);
-    if(remote&&remote.config&&typeof remote.config==='object'){
-     const remoteHasContent=localContentKeys.some(k=>Array.isArray(remote.config[k])&&remote.config[k].length>0);
-     if(remoteHasContent||!localHasContent){
-      state={...state,...remote.config};
-      hasSavedProject=true;
-      markCloudClean();
-     }else{
-      markLocalDirty();
-     }
-    }
-   }
-  }
- }catch(e){/* offline or not signed in: keep the local/default project */}
-}
-if(!embedPreview&&readCloudSession()&&!cloudProjectResolved&&hasSavedProject&&localHasContent)markLocalDirty();
+const localHasContent=['booths','participation','guests','tickets','updates'].some(k=>Array.isArray(state[k])&&state[k].length>0);
+const cloudBoot=await resolveCloudProject({
+ state,activeTemplate,projectId,embedPreview,initialProjectName,hasSavedProject,hasLocalContent:localHasContent,
+ hasLocalDirty,markLocalDirty,markCloudClean,readCloudSession,listCloudProjects,loadCloudConfig
+});
+state=cloudBoot.state;projectId=cloudBoot.projectId;hasSavedProject=cloudBoot.hasSavedProject;
 if(projectId!==initialProjectId){
  projectStorageSuffix=projectId==='default'?activeTemplate.id:(activeTemplate.id+':'+projectId);
  const nextStorage=embedPreview?'onlyevent-preview-scratch:'+activeTemplate.id:`onlyevent-studio-v8:${projectStorageSuffix}:iframe`;
