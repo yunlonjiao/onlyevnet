@@ -83,12 +83,25 @@ export function getCloudProjectId(templateId,projectId){
 export function setCloudProjectId(templateId,projectId,cloudProjectId){
   try{localStorage.setItem(cloudProjectKey(templateId,projectId),cloudProjectId)}catch(error){console.warn('[OnlyEvent]',error)}
 }
+const ensureProjectRequests=new Map();
 export async function ensureCloudProjectFor({templateId,projectId,name}){
  if(/^prj_/.test(String(projectId||'')))return projectId;
- const data=await api('/api/projects',{method:'POST',body:{name:String(name||'OnlyEvent').slice(0,160),template:String(templateId||'blank'),localProjectId:String(projectId||'')}});
- const id=data.project.id;
- setCloudProjectId(templateId,projectId,id);
- return id;
+ const stored=getCloudProjectId(templateId,projectId);
+ if(stored)return stored;
+ const key=String(templateId||'')+'\n'+String(projectId||'');
+ if(ensureProjectRequests.has(key))return ensureProjectRequests.get(key);
+ const request=api('/api/projects',{method:'POST',body:{name:String(name||'OnlyEvent').slice(0,160),template:String(templateId||'blank'),localProjectId:String(projectId||'')}})
+  .then(data=>{
+   const id=data.project.id;
+   setCloudProjectId(templateId,projectId,id);
+   return id;
+  })
+  .catch(error=>{
+   ensureProjectRequests.delete(key);
+   throw error;
+  });
+ ensureProjectRequests.set(key,request);
+ return request;
 }
 /* The site (if any) published from a cloud project, so any signed-in device can update or take it down. */
 export async function getCloudSite(projectId){

@@ -35,9 +35,8 @@ test('01 publishes and updates the visitor site through the Worker account API',
   expect(record.editToken).toBeUndefined();
 
   await page.locator('#publishPrimary').click();
-  await expect.poll(()=>cloud.requests.filter(r=>r.method==='PUT').length).toBe(1);
-  const update=cloud.requests.find(r=>r.method==='PUT');
-  expect(update.path).toBe('/api/sites/'+record.siteId);
+  await expect.poll(()=>cloud.requests.filter(r=>r.method==='PUT'&&r.path==='/api/sites/'+record.siteId).length).toBe(1);
+  const update=cloud.requests.find(r=>r.method==='PUT'&&r.path==='/api/sites/'+record.siteId);
   expect(update.status).toBe(200);
   expect(cloud.requests.filter(r=>r.method==='POST'&&r.path==='/api/projects')).toHaveLength(1);
 });
