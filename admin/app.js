@@ -203,6 +203,23 @@ async function loadCollect(){return collection.load()}
 function renderSettings(){const session=readCloudSession();$('#settingsUsername').textContent=session?.username||'';$('#newRecoveryBox').hidden=true;authSetMessage('changePasswordMessage','');authSetMessage('rotateRecoveryMessage','')}
 /* Projects saved in the cloud on another device appear here after signing in. */
 async function syncCloudTrash(){await projectSync.pullTrash()}
+function remapSelection(previous=[]){
+ const before=new Set(selected);
+ const oldById=new Map(previous.map(project=>[String(project.id),project]));
+ selected.clear();
+ for(const oldId of before){
+  const direct=projects.find(project=>String(project.id)===String(oldId));
+  if(direct){selected.add(direct.id);continue}
+  const old=oldById.get(String(oldId));
+  const migrated=projects.find(project=>
+   String(project.localProjectId||'')===String(oldId)||
+   String(project.cloudProjectId||'')===String(oldId)||
+   (old&&project.name===old.name&&project.templateId===old.templateId)
+  );
+  if(migrated)selected.add(migrated.id);
+ }
+ return before.size!==selected.size||[...before].some(id=>!selected.has(id));
+}
 async function runCloudImport(){
  loadOverview();
  if(!readCloudSession())return;
@@ -210,8 +227,10 @@ async function runCloudImport(){
  const ep=$('#emptyProjects'),eb=ep?.querySelector('b'),epP=ep?.querySelector('p');
  if(!projects.length&&ep){ep.hidden=false;if(eb)eb.textContent='正在同步账号里的活动…';if(epP)epP.textContent='稍等，正在从云端拉取活动。'}
  try{
+  const previous=projects.map(project=>({id:project.id,name:project.name,templateId:project.templateId}));
   const {added}=await projectSync.pullProjects();
-  if(added){renderProjects($('#projectSearch').value);try{const active=document.querySelector('[data-admin-page].active')?.dataset.adminPage;if(active&&active!=='projects')showPage(active)}catch(e){}}
+  const remapped=remapSelection(previous);
+  if(added||remapped){renderProjects($('#projectSearch').value);try{const active=document.querySelector('[data-admin-page].active')?.dataset.adminPage;if(active&&active!=='projects')showPage(active)}catch(e){}}
  }catch(err){console.warn('[admin] cloud pull failed',err)}
  cloudImporting=false;cloudImportDone=true;
  if(eb)eb.textContent='还没有活动项目';if(epP)epP.textContent='还没有活动，先去模板库挑一个模板。';

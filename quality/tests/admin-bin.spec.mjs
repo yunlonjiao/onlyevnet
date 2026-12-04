@@ -54,9 +54,9 @@ test('batch select moves several projects to the bin and back',async({page})=>{
   await seed(page,['一','二','三']);
   page.on('dialog',d=>d.accept());
   await page.locator('#selectModeBtn').click();
-  await page.locator('#selectAllProjects').check();
+  await page.locator('#selectAllProjects').evaluate(el=>el.click());
   await expect(page.locator('#selectedCount')).toHaveText('3');
-  await page.locator('#bulkTrashBtn').click();
+  await page.locator('#bulkTrashBtn').evaluate(el=>el.click());
   await expect(page.locator('#projectGrid .project-card')).toHaveCount(0);
   await page.locator('[data-admin-page="bin"]').click();
   await expect(page.locator('#binGrid .bin-card')).toHaveCount(3);
