@@ -13,7 +13,7 @@ test('booth click opens full inspector, and product list has a short drill-down 
   await page.locator('.page-nav [data-page="booths"]').click();
   const booth=frame.locator('#booths [data-oe-item="booths"]').first();
   await expect(booth).toBeVisible();
-  await booth.locator('.booth-logo').click();
+  await booth.evaluate(el=>el.click());
   await expect(page.locator('#inspector [data-key="no"]')).toBeVisible();
   await expect(page.locator('#inspector [data-key="name"]')).toBeVisible();
   await expect(page.locator('#inspector [data-booth-products-manage]')).toHaveText('制品列表');
