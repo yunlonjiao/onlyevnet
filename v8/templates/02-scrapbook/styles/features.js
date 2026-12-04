@@ -38,8 +38,7 @@ export const featuresStyle = `/* Feature v8.40.51: consistent full-width editori
 }.trip-site .trip-feature .featured-activity-grid .featured-activity-copy{position:relative;inset:auto;transform:none!important;width:100%;max-width:100%;min-width:0;height:auto;max-height:none;overflow:visible!important;box-sizing:border-box;background:#fff;color:#293946;text-shadow:none!important;padding:clamp(20px,2.4vw,32px);
 }.trip-site .trip-feature .featured-activity-grid .featured-activity-copy *{
  position:relative;max-width:100%;overflow-wrap:break-word;color:#293946;text-shadow:none!important;
-}.trip-site .trip-feature .featured-activity-grid .featured-activity-copy h2,.trip-site .trip-feature .featured-activity-grid .featured-activity-copy h3{
- font-size:clamp(24px,2.5vw,38px)!important;line-height:1.25!important;letter-spacing:-.025em;margin:8px 0 12px;
+}.trip-site .trip-feature .featured-activity-grid .featured-activity-copy h2,.trip-site .trip-feature .featured-activity-grid .featured-activity-copy h3{font-size:clamp(24px,2.5vw,38px);line-height:1.25;letter-spacing:-.025em;margin:8px 0 12px;
 }@media(max-width:900px){.trip-site .trip-feature .featured-activity-grid>*{margin:0}
 }/* v8.40.53: compact overlapping editorial activities and shorter staggered tickets.
    Preserve content height and editing hooks; only visual surfaces overlap. */
@@ -63,12 +62,9 @@ export const featuresStyle = `/* Feature v8.40.51: consistent full-width editori
 .trip-site .trip-feature .featured-activity-grid .scrap-activity-copy{grid-column:2;grid-row:1;align-self:center;padding:clamp(15px,1.6vw,25px);
 }
 .trip-site .trip-feature .featured-activity-grid h2,
-.trip-site .trip-feature .featured-activity-grid h3{
- font-size:clamp(21px,2vw,31px)!important;line-height:1.22!important;margin:5px 0 9px;
+.trip-site .trip-feature .featured-activity-grid h3{font-size:clamp(21px,2vw,31px);line-height:1.22;margin:5px 0 9px;
 }
-.trip-site .trip-feature .featured-activity-grid p{
- font-size:clamp(12px,.95vw,15px)!important;
- line-height:1.5!important;margin:5px 0 10px;
+.trip-site .trip-feature .featured-activity-grid p{font-size:clamp(12px,.95vw,15px);line-height:1.5;margin:5px 0 10px;
 }
 /* Ticket display: stacked offset passes with a compact horizontal silhouette. */
 .trip-site .trip-ticket-list{padding:clamp(20px,2.6vw,36px)}
@@ -83,7 +79,7 @@ export const featuresStyle = `/* Feature v8.40.51: consistent full-width editori
 .trip-site .trip-ticket-list .scrap-pass aside{padding:10px 13px}
 .trip-site .trip-ticket-list .scrap-pass-art{max-height:140px}
 .trip-site .trip-ticket-list .scrap-pass-watermark{width:86px;height:86px}
-.trip-site .trip-ticket-list .ticket-grid h3{font-size:clamp(17px,1.5vw,23px)!important;line-height:1.25!important}
+.trip-site .trip-ticket-list .ticket-grid h3{font-size:clamp(17px,1.5vw,23px);line-height:1.25}
 }@media(max-width:900px){.trip-site .trip-ticket-list .ticket-grid{gap:12px}.trip-site .trip-ticket-list .scrap-pass{min-height:112px}.trip-site .trip-ticket-list .scrap-pass-main{padding:12px 15px}
 }/* v8.40.54: moderate size correction after compact v8.40.53.
    Keep stagger and content flow,restore readable card and ticket proportions. */
@@ -103,11 +99,9 @@ export const featuresStyle = `/* Feature v8.40.51: consistent full-width editori
 .trip-site .trip-feature .featured-activity-grid .scrap-activity-copy{padding:clamp(21px,2vw,31px);
 }
 .trip-site .trip-feature .featured-activity-grid h2,
-.trip-site .trip-feature .featured-activity-grid h3{
- font-size:clamp(25px,2.45vw,37px)!important;line-height:1.25!important;margin:8px 0 13px;
+.trip-site .trip-feature .featured-activity-grid h3{font-size:clamp(25px,2.45vw,37px);line-height:1.25;margin:8px 0 13px;
 }
-.trip-site .trip-feature .featured-activity-grid p{
- font-size:clamp(13px,1.12vw,17px)!important;line-height:1.65!important;margin:7px 0 12px;
+.trip-site .trip-feature .featured-activity-grid p{font-size:clamp(13px,1.12vw,17px);line-height:1.65;margin:7px 0 12px;
 }
 .trip-site .trip-ticket-list{padding:clamp(24px,3vw,43px)}
 .trip-site .trip-ticket-list .ticket-grid{gap:18px;padding:0 3%}
@@ -117,7 +111,7 @@ export const featuresStyle = `/* Feature v8.40.51: consistent full-width editori
 .trip-site .trip-ticket-list .scrap-pass aside{padding:16px 18px}
 .trip-site .trip-ticket-list .scrap-pass-art{max-height:180px}
 .trip-site .trip-ticket-list .scrap-pass-watermark{width:108px;height:108px}
-.trip-site .trip-ticket-list .ticket-grid h3{font-size:clamp(19px,1.7vw,27px)!important}
+.trip-site .trip-ticket-list .ticket-grid h3{font-size:clamp(19px,1.7vw,27px)}
 }/* Enlarge the venue map's actual display area without cropping uploaded plans. */
 .trip-site .trip-map.oe-editorial-section>.trip-map-paper{padding:clamp(12px,1.6vw,24px);
 }.trip-site .trip-map-paper .map-static{height:clamp(370px,42vw,640px);max-height:640px;
@@ -139,8 +133,7 @@ export const featuresStyle = `/* Feature v8.40.51: consistent full-width editori
 .trip-site .trip-feature .featured-activity-grid .featured-activity-copy > a,
 .trip-site .trip-feature .featured-activity-grid .scrap-activity-copy > a,
 .trip-site .trip-feature .featured-activity-grid .featured-activity-copy .featured-activity-link,
-.trip-site .trip-feature .featured-activity-grid .scrap-activity-copy .featured-activity-link{position:absolute;top:22px;right:clamp(20px,2.4vw,36px);bottom:auto;left:auto;z-index:5;margin:0;width:auto;max-width:55%;
- font-size:12px!important;white-space:nowrap;text-decoration:none;
+.trip-site .trip-feature .featured-activity-grid .scrap-activity-copy .featured-activity-link{position:absolute;top:22px;right:clamp(20px,2.4vw,36px);bottom:auto;left:auto;z-index:5;margin:0;width:auto;max-width:55%;font-size:12px;white-space:nowrap;text-decoration:none;
 }
 }/* v8.40.56: wider feature cards at the SAME height,souvenir-ticket ratio,and image-first venue map cover without the extra white letterbox. */
 @media(min-width:901px){
@@ -168,7 +161,7 @@ export const featuresStyle = `/* Feature v8.40.51: consistent full-width editori
 .trip-site .trip-ticket-list .scrap-pass-art{max-height:none;min-height:0}
 .trip-site .trip-ticket-list .scrap-pass-watermark{width:130px;height:130px;
 }
-.trip-site .trip-ticket-list .ticket-grid h3{font-size:clamp(23px,2.05vw,32px)!important}
+.trip-site .trip-ticket-list .ticket-grid h3{font-size:clamp(23px,2.05vw,32px)}
 }/* Map poster uses the whole white stage. Cover is intentional: slight edge
    crop is preferable to empty horizontal/vertical bars. */
 .trip-site .trip-map.oe-editorial-section>.trip-map-paper{padding:0;
