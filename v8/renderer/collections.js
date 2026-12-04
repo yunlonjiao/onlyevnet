@@ -350,14 +350,14 @@ export function createCollections({qs:$,qsa:qa,escapeHtml:esc,getState,getMode,s
       box.dataset.directoryView=next;box.dataset.directoryPage='1';box.dataset.directorySaved='0';box.dataset.directoryBoothFilter='';box.dataset.directoryBoothLabel='';
       if(searchInput)searchInput.value=next==='products'?(box.dataset.productQuery||''):(box.dataset.boothQuery||'');
       box.querySelectorAll('[data-directory-view-btn]').forEach(x=>x.classList.toggle('active',x===btn));
-      box.querySelector('[data-directory-saved]')?.classList.remove('active');apply();
+      box.querySelector('[data-directory-saved]')?.classList.remove('active');apply();enhanceImages();
     }));
     box.querySelectorAll('[data-view-booth-products]').forEach(btn=>btn.addEventListener('click',e=>{
       if(btn.disabled)return;e.preventDefault();e.stopPropagation();
       box.dataset.directoryView='products';box.dataset.directoryPage='1';box.dataset.directorySaved='0';box.dataset.directoryBoothFilter=btn.dataset.viewBoothProducts;box.dataset.directoryBoothLabel=btn.dataset.boothLabel||'';box.dataset.productQuery='';
       if(searchInput)searchInput.value='';
       box.querySelectorAll('[data-directory-view-btn]').forEach(x=>x.classList.toggle('active',x.dataset.directoryViewBtn==='products'));
-      box.querySelector('[data-directory-saved]')?.classList.remove('active');apply();
+      box.querySelector('[data-directory-saved]')?.classList.remove('active');apply();enhanceImages();
     }));
     box.querySelector('[data-clear-booth-filter]')?.addEventListener('click',e=>{e.preventDefault();e.stopPropagation();box.dataset.directoryBoothFilter='';box.dataset.directoryBoothLabel='';box.dataset.directoryPage='1';apply()});
     box.querySelector('[data-directory-reset]')?.addEventListener('click',e=>{e.preventDefault();e.stopPropagation();box.dataset.directorySaved='0';box.dataset.directoryBoothFilter='';box.dataset.directoryBoothLabel='';box.dataset.directoryPage='1';if(box.dataset.directoryView==='products')box.dataset.productQuery='';else box.dataset.boothQuery='';if(searchInput)searchInput.value='';box.querySelector('[data-directory-saved]')?.classList.remove('active');apply()});
