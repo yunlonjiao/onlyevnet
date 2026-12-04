@@ -9,7 +9,7 @@ export const fullBookStyle=`
 .cc-site .cb-book.is-single{height:calc(var(--cc-page-w) * 1.3889)!important;aspect-ratio:auto!important}
 .cc-site .cb-book.is-single .cb-page{height:100%!important;max-height:100%!important;overflow-y:auto!important;overflow-x:hidden!important;padding-bottom:64px!important}
 .cc-site .cb-book.is-single .cb-folio{display:none!important}
-.cc-site .cb-book.is-single .cb-page::-webkit-scrollbar{width:4px}
+
 .cc-site .cb-book.is-single .cb-page.has-scroll{padding-bottom:72px!important}
 
 /* 封底：像封面一样单页居中，不再左右各一半 */

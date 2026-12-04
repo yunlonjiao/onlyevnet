@@ -83,10 +83,7 @@ body[data-oe-template="02-scrapbook"] #booths .product-directory-grid{
  margin:0!important;top:0!important;bottom:0!important;
  box-sizing:border-box!important;background:#c9fb62!important;
 }
-}.trip-site #home-guests .trip-guest-carousel,.trip-site #home-guests .guest-grid{
- scrollbar-width:none!important;-ms-overflow-style:none!important;
-}.trip-site #home-guests .trip-guest-carousel::-webkit-scrollbar,.trip-site #home-guests .guest-grid::-webkit-scrollbar{
- display:none!important;width:0!important;height:0!important;
+}.trip-site #home-guests .trip-guest-carousel,.trip-site #home-guests .guest-grid{;
 }.trip-site #home-guests .guest-grid{padding-bottom:0!important}/* v8.40.66: consistent inner-page return,no duplicated masthead or giant route banners. */
 body[data-oe-template="02-scrapbook"][data-oe-current-page]:not([data-oe-current-page="home"]) .trip-site .trip-header,body[data-oe-template="02-scrapbook"][data-oe-current-page]:not([data-oe-current-page="home"]) .trip-site .trip-mobile-nav{display:none!important}body[data-oe-template="02-scrapbook"] .trip-site .trip-page:not(.oe-page-hidden),body[data-oe-template="02-scrapbook"] .trip-site .custom-page-view:not(.oe-page-hidden){
  margin:0!important;max-width:100%!important;width:100%!important;

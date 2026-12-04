@@ -32,8 +32,7 @@ export function bindMapCarousels(root){
 
 export const mapCarouselStyle=`
 .map-carousel{position:relative;width:100%;height:100%;min-height:inherit}
-.map-track{display:flex;width:100%;height:100%;min-height:inherit;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scrollbar-width:none;-webkit-overflow-scrolling:touch}
-.map-track::-webkit-scrollbar{display:none}
+.map-track{display:flex;width:100%;height:100%;min-height:inherit;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch}
 .map-slide{flex:0 0 100%;margin:0;scroll-snap-align:start;position:relative;display:flex;flex-direction:column;min-height:inherit}
 .map-slide .map-image-view{flex:1;width:100%}
 .map-slide figcaption{position:absolute;left:14px;top:14px;padding:5px 10px;border-radius:999px;background:#000000a0;color:#fff;font-size:12px;font-weight:800}

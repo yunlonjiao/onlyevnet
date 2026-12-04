@@ -63,8 +63,7 @@ html[data-oe-template="01-ip-only"] #updates .updates-list{display:grid;grid-tem
 /* Mobile navigation: keep the existing nav links, as a second scrollable row. */
 @media(max-width:900px){
  .nav .wrap{height:auto;min-height:58px;flex-wrap:wrap;gap:8px;padding:10px 0 8px}
- .nav .links{display:flex;order:3;flex:0 0 100%;justify-content:flex-start;gap:8px;overflow-x:auto;font-size:12px;padding:0 0 2px;scrollbar-width:none}
- .nav .links::-webkit-scrollbar{display:none}
+ .nav .links{display:flex;order:3;flex:0 0 100%;justify-content:flex-start;gap:8px;overflow-x:auto;font-size:12px;padding:0 0 2px}
  .nav .links a{flex:0 0 auto;min-height:38px;padding:8px 11px;border:1.5px solid var(--ink);border-radius:999px;background:#fff;box-shadow:2px 2px 0 var(--ink);font-size:12px;white-space:nowrap}
  .nav .links a[data-custom-nav]{max-width:none}
 }
