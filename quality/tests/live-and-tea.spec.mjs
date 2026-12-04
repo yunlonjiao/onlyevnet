@@ -337,7 +337,10 @@ test('circle collection says so when the template has no booth page',async({page
   const cloud=await useCloudPublisher(page);
   await signInCloud(page,cloud,'no-booth-organizer');
   await page.goto('/admin/');
-  await page.evaluate(()=>localStorage.setItem('onlyevent-admin-projects-v1',JSON.stringify([{id:'nb1',name:'茶会',templateId:'07-tea-party',status:'draft',siteUrl:'',updatedAt:new Date().toISOString()}])));
+  await page.evaluate(()=>{
+    localStorage.setItem('onlyevent-admin-projects-v1',JSON.stringify([{id:'nb1',name:'茶会',templateId:'07-tea-party',status:'draft',siteUrl:'',updatedAt:new Date().toISOString()}]));
+    localStorage.setItem('onlyevent-studio-v8:07-tea-party:nb1:iframe',JSON.stringify({eventName:'茶会'}));
+  });
   await page.reload();
   await page.locator('[data-admin-page="collect"]').click();
   await expect(page.locator('#collectMessage')).toContainText('没有摊位页');
