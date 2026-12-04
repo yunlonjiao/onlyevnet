@@ -123,7 +123,10 @@ function dedupeProjects(list) {
     const keys = [
       project.cloudProjectId && 'c:' + project.cloudProjectId,
       project.localProjectId && 'l:' + project.localProjectId,
-      'i:' + project.id
+      'i:' + project.id,
+      // The same event can arrive once from the cloud and once from a backup import. Keep one
+      // card when template, name and last update all match; duplicated projects get a new name.
+      project.templateId && project.name && project.updatedAt && 'n:' + project.templateId + ':' + project.name + ':' + project.updatedAt
     ].filter(Boolean);
     if (keys.some(key => seen.has(key))) continue;
     keys.forEach(key => seen.add(key));
