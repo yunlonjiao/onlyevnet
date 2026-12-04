@@ -79,8 +79,7 @@ export const featuresStyle = `/* Feature v8.40.51: consistent full-width editori
  position:relative;max-width:100%;overflow-wrap:break-word;
  color:#293946!important;text-shadow:none!important;
 }.trip-site .trip-feature .featured-activity-grid .featured-activity-copy h2,.trip-site .trip-feature .featured-activity-grid .featured-activity-copy h3{
- font-size:clamp(24px,2.5vw,38px)!important;line-height:1.25!important;
- letter-spacing:-.025em!important;margin:8px 0 12px!important;
+ font-size:clamp(24px,2.5vw,38px)!important;line-height:1.25!important;letter-spacing:-.025em;margin:8px 0 12px!important;
 }@media(max-width:900px){.trip-site .trip-feature .featured-activity-grid>*{margin:0!important}
 }/* v8.40.53: compact overlapping editorial activities and shorter staggered tickets.
    Preserve content height and editing hooks; only visual surfaces overlap. */
@@ -216,8 +215,7 @@ export const featuresStyle = `/* Feature v8.40.51: consistent full-width editori
  position:absolute!important;top:22px!important;right:clamp(20px,2.4vw,36px)!important;
  bottom:auto!important;left:auto!important;z-index:5!important;
  margin:0!important;width:auto!important;max-width:55%!important;
- font-size:12px!important;white-space:nowrap!important;
- text-decoration:none!important;
+ font-size:12px!important;white-space:nowrap;text-decoration:none;
 }
 }/* v8.40.56: wider feature cards at the SAME height,souvenir-ticket ratio,and image-first venue map cover without the extra white letterbox. */
 @media(min-width:901px){
@@ -334,9 +332,9 @@ body[data-oe-template="02-scrapbook"] .trip-site .trip-hero{
  background-image:none!important;background-color:#c7dedc!important;
 }body[data-oe-template="02-scrapbook"] .trip-site .trip-hero:before,body[data-oe-template="02-scrapbook"] .trip-site .trip-hero:after{display:none!important}.trip-site .trip-event-fact .venue-nav{
  display:inline-flex!important;align-items:center;gap:5px;
- color:inherit!important;text-decoration:none!important;
+ color:inherit!important;text-decoration:none;
  cursor:pointer!important;min-width:0;
-}.trip-site .trip-event-fact .venue-nav:hover{text-decoration:underline!important;text-underline-offset:3px}.trip-site .trip-event-fact .venue-nav strong{color:inherit;font:inherit;overflow-wrap:anywhere}@media(max-width:900px){body[data-oe-template="02-scrapbook"] .trip-site .trip-hero-visual .kv{
+}.trip-site .trip-event-fact .venue-nav:hover{text-decoration:underline;text-underline-offset:3px}.trip-site .trip-event-fact .venue-nav strong{color:inherit;font:inherit;overflow-wrap:anywhere}@media(max-width:900px){body[data-oe-template="02-scrapbook"] .trip-site .trip-hero-visual .kv{
  background-image:var(--oe-hero-image-mobile,var(--oe-hero-image-desktop,none))!important;
  background-position:var(--oe-hero-focal-mobile,center)!important;
 }

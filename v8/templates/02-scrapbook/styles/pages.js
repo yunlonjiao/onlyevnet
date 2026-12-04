@@ -27,7 +27,7 @@ body[data-oe-template="02-scrapbook"][data-oe-current-page]:not([data-oe-current
  position:static!important;inset:auto!important;display:flex!important;
  flex-direction:column!important;align-items:flex-start!important;
  margin:0!important;padding:0!important;max-width:42%!important;
- color:#fff!important;white-space:normal!important;
+ color:#fff!important;white-space:normal;
 }
 body[data-oe-template="02-scrapbook"][data-oe-current-page]:not([data-oe-current-page="home"]) .trip-site .trip-nav{
  position:static!important;inset:auto!important;z-index:auto!important;
@@ -40,7 +40,7 @@ body[data-oe-template="02-scrapbook"][data-oe-current-page]:not([data-oe-current
 body[data-oe-template="02-scrapbook"][data-oe-current-page]:not([data-oe-current-page="home"]) .trip-site .trip-nav a{
  display:flex!important;flex-direction:column!important;align-items:flex-start!important;
  min-width:0!important;width:auto!important;padding:6px 0!important;
- margin:0!important;color:#fff!important;white-space:nowrap!important;
+ margin:0!important;color:#fff!important;white-space:nowrap;
 }
 body[data-oe-template="02-scrapbook"][data-oe-current-page]:not([data-oe-current-page="home"]) .trip-site .trip-page,
 body[data-oe-template="02-scrapbook"][data-oe-current-page]:not([data-oe-current-page="home"]) .trip-site .custom-page-view{
@@ -69,7 +69,7 @@ body[data-oe-template="02-scrapbook"] #booths .product-directory-grid{
  display:flex!important;flex-wrap:wrap!important;justify-content:flex-start!important;
  align-items:center!important;gap:12px!important;
 }body[data-oe-template="02-scrapbook"] #booths .scrap-product footer button{
- flex-shrink:0!important;white-space:nowrap!important;
+ flex-shrink:0!important;white-space:nowrap;
 }@media(max-width:700px){body[data-oe-template="02-scrapbook"] #booths .product-directory-grid{grid-template-columns:1fr!important}body[data-oe-template="02-scrapbook"] #booths .scrap-product{
  grid-template-columns:minmax(92px,32%) minmax(0,1fr)!important;
  padding:14px 14px 14px 21px!important;gap:12px!important;
@@ -97,7 +97,7 @@ body[data-oe-template="02-scrapbook"][data-oe-current-page]:not([data-oe-current
  position:static!important;margin:0!important;padding:10px 16px!important;
  border:1px solid #9aa9a9!important;border-radius:0;
  background:#fff!important;color:#293946!important;
- font:750 13px/1.4 "Microsoft YaHei",sans-serif!important;text-decoration:none!important;
+ font:750 13px/1.4 "Microsoft YaHei",sans-serif!important;text-decoration:none;
 }/* No large unused space below sparse booth details. */
 body[data-oe-template="02-scrapbook"] #booths .scrap-booth{
  min-height:0!important;height:auto!important;
@@ -110,14 +110,12 @@ body[data-oe-template="02-scrapbook"] .trip-site #home-guests>.oe-editorial-rail
  display:flex!important;flex-direction:column!important;align-items:flex-start!important;
  justify-content:flex-start!important;box-sizing:border-box!important;
 }body[data-oe-template="02-scrapbook"] .trip-site #home-guests>.oe-editorial-rail>span{
- font:800 clamp(11px,.85vw,14px)/1.5 "Courier New",monospace!important;
- letter-spacing:.08em!important;margin:0 0 clamp(21px,2.8vw,44px)!important;
+ font:800 clamp(11px,.85vw,14px)/1.5 "Courier New",monospace!important;letter-spacing:.08em;margin:0 0 clamp(21px,2.8vw,44px)!important;
 }body[data-oe-template="02-scrapbook"] .trip-site #home-guests>.oe-editorial-rail h2{
  font:850 clamp(37px,3.3vw,58px)/1.13 "Microsoft YaHei","PingFang SC",sans-serif!important;
- margin:0!important;letter-spacing:0!important;
+ margin:0!important;letter-spacing:0;
 }body[data-oe-template="02-scrapbook"] .trip-site #home-guests>.oe-editorial-rail h2 small{
- display:block!important;font:850 clamp(17px,1.4vw,24px)/1.25 Arial,sans-serif!important;
- letter-spacing:0!important;margin-top:13px!important;
+ display:block!important;font:850 clamp(17px,1.4vw,24px)/1.25 Arial,sans-serif!important;letter-spacing:0;margin-top:13px!important;
 }@media(max-width:900px){body[data-oe-template="02-scrapbook"] .trip-site #home-guests>.oe-editorial-rail{padding:32px 22px!important}
 }/* v8.40.67: keep full-size inner page headings,only remove dark masthead. */
 body[data-oe-template="02-scrapbook"] .trip-site .trip-page:not(.oe-page-hidden)>.trip-page-head{
@@ -135,7 +133,7 @@ body[data-oe-template="02-scrapbook"] .trip-site .trip-page:not(.oe-page-hidden)
  display:block!important;content:normal!important;
  grid-column:1!important;
  font:900 clamp(45px,6vw,100px)/.95 Arial,"Microsoft YaHei",sans-serif!important;
- margin:0!important;letter-spacing:-.065em!important;
+ margin:0!important;letter-spacing:-.065em;
 }body[data-oe-template="02-scrapbook"] .trip-site .trip-page-head .section-back{
  grid-column:2!important;align-self:end!important;
 }/* Media/cards must size to actual poster,not preserve stale stretched tracks. */
@@ -161,9 +159,8 @@ body[data-oe-template="02-scrapbook"] #home-guests .guest-related-note{
  display:block!important;width:100%!important;min-width:0!important;
  box-sizing:border-box!important;padding:14px 16px!important;
  margin:0!important;border:1px solid #ccd6d5!important;border-radius:12px;
- background:#f7f9f7!important;color:#293946!important;
- text-decoration:none!important;line-height:1.5!important;
- overflow-wrap:anywhere!important;white-space:normal!important;
+ background:#f7f9f7!important;color:#293946!important;text-decoration:none;line-height:1.5!important;
+ overflow-wrap:anywhere!important;white-space:normal;
 }body[data-oe-template="02-scrapbook"] #home-guests .guest-related-links>a:hover{
  background:#ebf5f1!important;border-color:#869f9b!important;
 }body[data-oe-template="02-scrapbook"] #home-guests .scrap-polaroid{
@@ -213,8 +210,7 @@ body[data-oe-template="02-scrapbook"] #home-guests .guest-related-note{
  padding:8px 14px!important;margin:0!important;
  border:1px solid #d3d7d6!important;border-radius:999px;
  background:#fff!important;box-shadow:none;
- color:#293946!important;font:750 12px/1.4 "Microsoft YaHei",sans-serif!important;
- text-decoration:none!important;white-space:normal!important;
+ color:#293946!important;font:750 12px/1.4 "Microsoft YaHei",sans-serif!important;text-decoration:none;white-space:normal;
 }body[data-oe-template="02-scrapbook"] #home-guests .scrap-polaroid{
  justify-content:center!important;align-items:center!important;
  padding:16px!important;
@@ -262,7 +258,7 @@ body[data-oe-template="02-scrapbook"] #home-guests .guest-platform-list{
 }body[data-oe-template="02-scrapbook"] #home-guests .guest-platform-list>a{
  display:inline-flex!important;align-items:center!important;gap:7px!important;
  width:auto!important;max-width:100%!important;min-width:0!important;
- padding:7px 10px!important;text-decoration:none!important;
+ padding:7px 10px!important;text-decoration:none;
 }body[data-oe-template="02-scrapbook"] #home-guests .guest-platform-logo{
  display:block!important;width:22px!important;height:22px!important;
  min-width:22px!important;max-width:22px!important;
@@ -318,23 +314,21 @@ body[data-oe-template="02-scrapbook"] .trip-site .custom-page-view:not(.oe-page-
 }body[data-oe-template="02-scrapbook"] .trip-site .custom-page-view .head .ey{
  display:block!important;grid-column:1 / -1!important;
  font:800 12px/1.5 "Courier New",monospace!important;
- color:#e46b73!important;letter-spacing:.15em!important;
+ color:#e46b73!important;letter-spacing:.15em;
  margin:0!important;
 }body[data-oe-template="02-scrapbook"] .trip-site .custom-page-view .head h2{
  display:block!important;grid-column:1!important;
  font:900 clamp(45px,6vw,100px)/.95 Arial,"Microsoft YaHei",sans-serif!important;
- color:#293342!important;letter-spacing:-.065em!important;
- margin:0!important;padding:0!important;text-transform:uppercase!important;
+ color:#293342!important;letter-spacing:-.065em;
+ margin:0!important;padding:0!important;text-transform:uppercase;
  overflow-wrap:anywhere!important;
 }body[data-oe-template="02-scrapbook"] .trip-site .custom-page-view .head .section-back{
  display:inline-flex!important;grid-column:2!important;
  align-self:end!important;align-items:center!important;justify-content:center!important;
  position:static!important;margin:0!important;padding:10px 16px!important;
  border:1px solid #9aa9a9!important;border-radius:0;
- background:#fff!important;color:#293946!important;
- text-decoration:none!important;
- font:750 13px/1.4 "Microsoft YaHei",sans-serif!important;
- white-space:nowrap!important;
+ background:#fff!important;color:#293946!important;text-decoration:none;
+ font:750 13px/1.4 "Microsoft YaHei",sans-serif!important;white-space:nowrap;
 }body[data-oe-template="02-scrapbook"] .trip-site .custom-page-view .custom-page-intro{
  margin:0 0 30px!important;max-width:1100px!important;
  color:#4b5960!important;line-height:1.8!important;
@@ -351,10 +345,8 @@ body[data-oe-template="02-scrapbook"] .trip-site :is(#booths,#activities,#guide,
 }body[data-oe-template="02-scrapbook"] .trip-site :is(#booths,#activities,#guide,.custom-page-view).oe-page-view:not(.oe-page-hidden) :is(.trip-page-head,.head){
  border-bottom:1px solid #aebfc0!important;background:transparent!important;
 }body[data-oe-template="02-scrapbook"] .trip-site :is(#booths,#activities,#guide,.custom-page-view).oe-page-view:not(.oe-page-hidden) :is(.trip-page-head h2,.head h2){
- color:#293342!important;text-transform:none!important;
- font-family:Arial,"Microsoft YaHei","PingFang SC",sans-serif!important;
- font-weight:900!important;line-height:1.1!important;
- letter-spacing:-.04em!important;
+ color:#293342!important;text-transform:none;
+ font-family:Arial,"Microsoft YaHei","PingFang SC",sans-serif!important;font-weight:900;line-height:1.1!important;letter-spacing:-.04em;
 }body[data-oe-template="02-scrapbook"] .trip-site :is(#booths,#activities,#guide,.custom-page-view).oe-page-view:not(.oe-page-hidden) :is(.trip-page-head>span,.head .ey){
  color:#e46b73!important;
 }body[data-oe-template="02-scrapbook"] .trip-site :is(#booths,#activities,#guide,.custom-page-view).oe-page-view:not(.oe-page-hidden) .section-back{
@@ -406,8 +398,7 @@ body[data-oe-template="02-scrapbook"] .trip-site .custom-page-view .custom-page-
  background:transparent!important;color:#293342!important;
  padding:clamp(16px,2vw,26px)!important;min-width:0!important;
 }body[data-oe-template="02-scrapbook"] .trip-site .custom-page-view .custom-page-card-copy>b{
- color:#293342!important;font-family:Arial,"Microsoft YaHei","PingFang SC",sans-serif!important;
- font-weight:800!important;line-height:1.25!important;
+ color:#293342!important;font-family:Arial,"Microsoft YaHei","PingFang SC",sans-serif!important;font-weight:800;line-height:1.25!important;
 }body[data-oe-template="02-scrapbook"] .trip-site .custom-page-view .custom-page-card-copy p,body[data-oe-template="02-scrapbook"] .trip-site .custom-page-view .custom-page-meta{
  color:#56636a!important;line-height:1.65!important;
 }body[data-oe-template="02-scrapbook"] .trip-site .custom-page-view .custom-page-image{
@@ -436,7 +427,7 @@ body[data-oe-template="02-scrapbook"] .trip-site #guide .guide-detail-grid,body[
  background:#fffefa!important;border:1px solid #c9d2cf!important;border-radius:0;box-shadow:none;
 }body[data-oe-template="02-scrapbook"] .trip-site #guide .scrap-guide>span{
  grid-column:1!important;color:#73868b!important;
- font:800 12px/1.5 monospace!important;letter-spacing:.09em!important;
+ font:800 12px/1.5 monospace!important;letter-spacing:.09em;
 }body[data-oe-template="02-scrapbook"] .trip-site #guide .scrap-guide>div{
  grid-column:2!important;min-width:0!important;
 }body[data-oe-template="02-scrapbook"] .trip-site #guide .scrap-guide h3{
@@ -462,8 +453,7 @@ body[data-oe-template="02-scrapbook"] .trip-site #guide .guide-detail-grid,body[
  grid-column:1!important;
 }
 }/* v8.40.86: preserve organizer-authored line breaks in visitor guide text. */
-body[data-oe-template="02-scrapbook"] .trip-site #guide .scrap-guide p[data-oe-field],body[data-oe-template="02-scrapbook"] .trip-site #guide .scrap-guide p{
- white-space:pre-wrap!important;
+body[data-oe-template="02-scrapbook"] .trip-site #guide .scrap-guide p[data-oe-field],body[data-oe-template="02-scrapbook"] .trip-site #guide .scrap-guide p{white-space:pre-wrap;
  overflow-wrap:anywhere!important;
  word-break:normal!important;
 }
