@@ -30,6 +30,21 @@ for (const top of SCAN) {
 }
 
 if (process.argv.includes('--write')) {
+  if (existsSync(baselinePath)) {
+    const previous = JSON.parse(readFileSync(baselinePath, 'utf8'));
+    const increases = [];
+    for (const [file, n] of Object.entries(counts)) {
+      if (!(file in previous)) {
+        if (n > 0) increases.push(`${file}: ${n} > new file baseline 0`);
+        continue;
+      }
+      if (n > previous[file]) increases.push(`${file}: ${n} > baseline ${previous[file]}`);
+    }
+    if (increases.length) {
+      console.error('!important baseline may only go down; refusing --write:\n  ' + increases.join('\n  '));
+      process.exit(1);
+    }
+  }
   const sorted = Object.fromEntries(Object.entries(counts).sort(([a], [b]) => a.localeCompare(b)));
   writeFileSync(baselinePath, JSON.stringify(sorted, null, 2) + '\n');
   console.log('baseline written:', Object.keys(sorted).length, 'files');

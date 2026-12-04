@@ -27,6 +27,8 @@ concurrency:
 jobs:
   renderer-quality:
     runs-on: ubuntu-latest
+    env:
+      OE_SKIP_VISUAL: '1'
     defaults:
       run:
         working-directory: quality
@@ -41,3 +43,17 @@ jobs:
       - name: Publisher Worker API tests
         run: node --test scripts/api-test.mjs && node scripts/self-test.mjs
         working-directory: cloud
+
+  visual-baseline:
+    runs-on: windows-latest
+    defaults:
+      run:
+        working-directory: quality
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm install
+      - run: npx playwright install chromium
+      - run: npx playwright test visual-baseline.spec.mjs

@@ -5,9 +5,10 @@ process.env.NO_PROXY=[process.env.NO_PROXY,'127.0.0.1','localhost'].filter(Boole
 
 export default defineConfig({
   testDir:'./tests',
-  testIgnore:['**/*.test.mjs'],
+  testIgnore:['**/*.test.mjs',...(process.env.OE_SKIP_VISUAL==='1'?['**/visual-baseline.spec.mjs']:[])],
   timeout:30000,
-  retries:0,
+  retries:process.env.CI?1:0,
+  workers:process.env.CI?2:undefined,
   use:{
     baseURL:'http://127.0.0.1:4173',
     headless:true

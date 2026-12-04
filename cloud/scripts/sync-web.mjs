@@ -113,6 +113,19 @@ const cacheFiles=walkFiles(out).filter(f=>/\.(?:js|css)$/.test(f)&&/[\\/](?:v8|a
 const hash=createHash('sha256');
 for(const file of cacheFiles){hash.update(path.relative(out,file));hash.update(readFileSync(file))}
 const BUILD_VERSION=hash.digest('hex').slice(0,12);
+/* The source version is the readable base; the deployed module gets the content hash
+   appended at build time so releases no longer need a manual version bump commit. */
+{
+  const versionFile=path.join(out,'v8','version.js');
+  if(existsSync(versionFile)){
+    const text=readFileSync(versionFile,'utf8');
+    const base=(text.match(/STUDIO_VERSION='([^'+]+)/)||[])[1];
+    if(base){
+      const next=text.replace(/STUDIO_VERSION='[^']*'/,"STUDIO_VERSION='"+base+'+'+BUILD_VERSION+"'");
+      if(next!==text)writeFileSync(versionFile,next);
+    }
+  }
+}
 const LOCAL_IMPORT=/(\bfrom\s*|\bimport\s*\(\s*|\bimport\s+)(['"])((?:\.{1,2}\/|\/)[^'"\s]+?\.js(?:\?[^'"\s]*)?)\2/g;
 const ver=url=>{const [base,hash='']=String(url).split('#');const [pathname,query='']=base.split('?');const params=new URLSearchParams(query);params.set('v',BUILD_VERSION);return pathname+'?'+params.toString()+(hash?'#'+hash:'')};
 for(const file of cacheFiles.filter(f=>f.endsWith('.js'))){

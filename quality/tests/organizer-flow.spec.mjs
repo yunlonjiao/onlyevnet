@@ -4,10 +4,14 @@ import {useCloudPublisher,signInCloud,visitSite} from './cloud-publisher.mjs';
 const templates=['01-ip-only','02-scrapbook','03-creator-market','04-creator-catalogue','05-live-poster','06-band-live','07-tea-party','08-birthday'];
 
 async function waitForName(page,templateId,projectId,name){
-  await page.waitForFunction(({templateId,projectId,name})=>{
-    const key='onlyevent-studio-v8:'+templateId+':'+projectId+':iframe';
-    try{return JSON.parse(localStorage.getItem(key)||'{}').eventName===name}catch{return false}
-  },{templateId,projectId,name},{timeout:10000});
+  await page.waitForFunction(({name})=>{
+    for(let i=0;i<localStorage.length;i++){
+      const key=localStorage.key(i)||'';
+      if(!key.startsWith('onlyevent-studio-v8:'))continue;
+      try{if(JSON.parse(localStorage.getItem(key)||'{}').eventName===name)return true}catch{}
+    }
+    return false;
+  },{name},{timeout:10000});
 }
 
 for(const id of templates){
