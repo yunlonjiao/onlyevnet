@@ -21,7 +21,7 @@ export function mountProductSpotlight(root,items,{autoplay=true,storageKey='oe-s
     for(let n=0;n<8&&order.length>1&&sig()===previous;n++)order=shuffle(items);
     if(order.length>1&&sig()===previous)order.push(order.shift());
     sessionStorage.setItem(storageKey,sig());
-  }catch{}
+  }catch(error){console.warn('[OnlyEvent]',error)}
   clearInterval(root._oeSpotlightTimer);
   if(!order.length){root.innerHTML='<p class="spotlight-empty">暂无可推荐制品。</p>';return}
   // Editor clicks use data-product-edit-* to open the product; visitors follow the booth link.

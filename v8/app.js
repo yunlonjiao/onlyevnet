@@ -142,8 +142,8 @@ if(embedPreview)document.documentElement.classList.add('embed-preview');
 const initialProjectName=String(query.get('name')||'').trim();
 const DIRTY_STORAGE='onlyevent-studio-dirty';
 function hasLocalDirty(){try{return localStorage.getItem(DIRTY_STORAGE)==='1'}catch{return false}}
-function markLocalDirty(){try{localStorage.setItem(DIRTY_STORAGE,'1')}catch{}}
-function markCloudClean(){try{localStorage.removeItem(DIRTY_STORAGE)}catch{}}
+function markLocalDirty(){try{localStorage.setItem(DIRTY_STORAGE,'1')}catch(error){console.warn('[OnlyEvent]',error)}}
+function markCloudClean(){try{localStorage.removeItem(DIRTY_STORAGE)}catch(error){console.warn('[OnlyEvent]',error)}}
 const initialProjectId=projectId;
 let projectStorageSuffix=projectId==='default'?activeTemplate.id:(activeTemplate.id+':'+projectId);
 let STORAGE=embedPreview?'onlyevent-preview-scratch:'+activeTemplate.id:`onlyevent-studio-v8:${projectStorageSuffix}:iframe`;
@@ -153,7 +153,7 @@ let state=structuredClone(activeTemplate.defaults),preview=embedPreview,saveTime
 let hasSavedProject=false;
 // Storage migration and loading live in studio-storage; boot only consumes the result.
 const storedProject=await loadStudioProjectAsync({storageKey:STORAGE,legacyDefaultKey:'onlyevent-studio-v8:'+activeTemplate.id+':default:iframe',legacyStorageKey:LEGACY_STORAGE,projectId,templateId:activeTemplate.id,defaultTemplateId:DEFAULT_TEMPLATE_ID,embedPreview});
-if(storedProject.raw){try{let parsed=JSON.parse(storedProject.raw);if(activeTemplate.id==='03-creator-market'||activeTemplate.id==='04-creator-catalogue')parsed=migrateCreatorMarketState(parsed,activeTemplate.defaults);state={...state,...parsed};hasSavedProject=true}catch{}}
+if(storedProject.raw){try{let parsed=JSON.parse(storedProject.raw);if(activeTemplate.id==='03-creator-market'||activeTemplate.id==='04-creator-catalogue')parsed=migrateCreatorMarketState(parsed,activeTemplate.defaults);state={...state,...parsed};hasSavedProject=true}catch(error){console.warn('[OnlyEvent]',error)}}
 // Cross-device sync: local storage is device-local. A clean local project follows the cloud;
 // a dirty local project is kept and uploaded instead of being overwritten.
 const localContentKeys=['booths','participation','guests','tickets','updates'];
@@ -194,7 +194,7 @@ if(!embedPreview&&readCloudSession()&&!cloudProjectResolved&&hasSavedProject&&lo
 if(projectId!==initialProjectId){
  projectStorageSuffix=projectId==='default'?activeTemplate.id:(activeTemplate.id+':'+projectId);
  const nextStorage=embedPreview?'onlyevent-preview-scratch:'+activeTemplate.id:`onlyevent-studio-v8:${projectStorageSuffix}:iframe`;
- try{localStorage.setItem(nextStorage,JSON.stringify(state))}catch{}
+ try{localStorage.setItem(nextStorage,JSON.stringify(state))}catch(error){console.warn('[OnlyEvent]',error)}
  STORAGE=nextStorage;
  PUBLISH_STORAGE=`onlyevent-studio-publish:${projectStorageSuffix}:iframe`;
 }
@@ -234,7 +234,7 @@ state.entryAnimation={
 };
 delete state.entryAnimation.organizer;
 delete state.entryAnimation.serial;
-if(migrateDeviceImageTwins(state)){markLocalDirty();try{localStorage.setItem(STORAGE,JSON.stringify(state))}catch{}}
+if(migrateDeviceImageTwins(state)){markLocalDirty();try{localStorage.setItem(STORAGE,JSON.stringify(state))}catch(error){console.warn('[OnlyEvent]',error)}}
 publishRecord=loadPublishRecord(PUBLISH_STORAGE);
 state=migrateProjectState({state,template:activeTemplate,storageKey:STORAGE,writeJson,uid,customPageLayouts:CUSTOM_PAGE_LAYOUTS,guideOldPlaceholderText:GUIDE_OLD_PLACEHOLDER_TEXT});
 (state.guests||[]).forEach(guest=>{delete guest.attendanceNote});
@@ -267,7 +267,7 @@ async function restorePublishFromCloud(){
   if(!site.id&&!slug)return;
   savePublishRecord({siteId:site.id||site.siteId,cloudProjectId:hit.id,slug,url,publishedAt:site.publishedAt||hit.publishedAt||new Date().toISOString(),staged:false});
   renderPublishDialog();
- }catch(e){}
+ }catch(e){console.warn('[OnlyEvent]',e)}
 }
 let renamingSite=false;
 // Sharing starts from defaults (event name, intro, key visual); the organizer only decides whether to change them.
@@ -710,7 +710,7 @@ function reconcilePageAfterHistory(){
  if(String(currentPage).startsWith('custom-'))renderPageContentNav(currentPage,{openDefault:false});
 }
 $('#undoBtn').onclick=()=>{const next=studioHistory.undo(state);if(!next)return;projectStore.replace(next);renderCustomPageRows();syncHistory();reconcilePageAfterHistory()
-  try{const rows=collectionArray(lastCollection);if(lastCollection&&Array.isArray(rows)){if(lastItemIndex>=0&&lastItemIndex<rows.length){openCollectionManager(lastCollection,lastItemIndex);openItemInspector(lastCollection,lastItemIndex)}else{openCollectionManager(lastCollection)}}}catch(e){}
+  try{const rows=collectionArray(lastCollection);if(lastCollection&&Array.isArray(rows)){if(lastItemIndex>=0&&lastItemIndex<rows.length){openCollectionManager(lastCollection,lastItemIndex);openItemInspector(lastCollection,lastItemIndex)}else{openCollectionManager(lastCollection)}}}catch(e){console.warn('[OnlyEvent]',e)}
 };
 $('#redoBtn').onclick=()=>{const next=studioHistory.redo(state);if(!next)return;projectStore.replace(next);renderCustomPageRows();syncHistory();reconcilePageAfterHistory()
   try{const rows=collectionArray(lastCollection);if(lastCollection&&Array.isArray(rows)){if(lastItemIndex>=0&&lastItemIndex<rows.length){openCollectionManager(lastCollection,lastItemIndex);openItemInspector(lastCollection,lastItemIndex)}else{openCollectionManager(lastCollection)}}}catch(e){console.warn("[history refresh]",e&&e.message||e)}
@@ -758,7 +758,7 @@ restorePublishFromCloud();
 
 
 const __cleanGuestPanels=()=>{document.querySelectorAll('.inspector .reference-panel').forEach(p=>{const tpl=String(state.templateId||'');const t=(p.querySelector('b')?.textContent||'').trim();if(/^0[56]/.test(tpl)&&(t==='嘉宾类型'||t==='关联活动'))p.remove()})};
-try{new MutationObserver(__cleanGuestPanels).observe(document.body,{childList:true,subtree:true})}catch(e){}
+try{new MutationObserver(__cleanGuestPanels).observe(document.body,{childList:true,subtree:true})}catch(e){console.warn('[OnlyEvent]',e)}
 
 
 
@@ -789,19 +789,19 @@ document.addEventListener('click',__homeEntryClick,true);
 
 /* 07/08 do not ship an entry-animation page: remove the row instead of hiding it */
 const __dropAnimationPage=()=>{if(!/^0[78]/.test(String(state.templateId||'')))return;document.querySelectorAll('[data-page="animation"],.page-nav [data-market-page="animation"]').forEach(el=>el.remove())};
-try{new MutationObserver(__dropAnimationPage).observe(document.body,{childList:true,subtree:true});__dropAnimationPage()}catch(e){}
+try{new MutationObserver(__dropAnimationPage).observe(document.body,{childList:true,subtree:true});__dropAnimationPage()}catch(e){console.warn('[OnlyEvent]',e)}
 
 
 /* 导出 HTML 已废弃：只保留网站链接发布 */
 const __removeExportHtml=()=>{document.querySelectorAll('#publishDownload,[data-export-html]').forEach(el=>el.remove())};
-try{new MutationObserver(__removeExportHtml).observe(document.body,{childList:true,subtree:true});__removeExportHtml()}catch(e){}
+try{new MutationObserver(__removeExportHtml).observe(document.body,{childList:true,subtree:true});__removeExportHtml()}catch(e){console.warn('[OnlyEvent]',e)}
 
-try{document.addEventListener('input',__stageRowRefresh);document.addEventListener('change',__stageRowRefresh)}catch(e){}
+try{document.addEventListener('input',__stageRowRefresh);document.addEventListener('change',__stageRowRefresh)}catch(e){console.warn('[OnlyEvent]',e)}
 
-const __stageAddRefresh=e=>{if(!e.target.closest?.('#stageAdd')&&!e.target.closest?.('.stage-remove'))return;setTimeout(()=>{try{refreshPublishChecks()}catch(err){}},0)};
-try{document.addEventListener('click',__stageAddRefresh,true)}catch(e){}
+const __stageAddRefresh=e=>{if(!e.target.closest?.('#stageAdd')&&!e.target.closest?.('.stage-remove'))return;setTimeout(()=>{try{refreshPublishChecks()}catch(err){console.warn('[OnlyEvent]',err)}},0)};
+try{document.addEventListener('click',__stageAddRefresh,true)}catch(e){console.warn('[OnlyEvent]',e)}
 
-try{const __vv=window.visualViewport;if(__vv){const __syncKb=()=>{const kb=Math.max(0,window.innerHeight-__vv.height-(__vv.offsetTop||0));document.documentElement.style.setProperty('--kb-inset',kb+'px')};__vv.addEventListener('resize',__syncKb);__vv.addEventListener('scroll',__syncKb);__syncKb()}}catch(e){}
+try{const __vv=window.visualViewport;if(__vv){const __syncKb=()=>{const kb=Math.max(0,window.innerHeight-__vv.height-(__vv.offsetTop||0));document.documentElement.style.setProperty('--kb-inset',kb+'px')};__vv.addEventListener('resize',__syncKb);__vv.addEventListener('scroll',__syncKb);__syncKb()}}catch(e){console.warn('[OnlyEvent]',e)}
 
 
 
@@ -812,11 +812,11 @@ try{
   const syncDone=()=>{const kb=parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--kb-inset'))||0;done.hidden=kb<80};
   const vv=window.visualViewport;if(vv){vv.addEventListener('resize',syncDone);vv.addEventListener('scroll',syncDone)}
   syncDone();
-  done.addEventListener('click',()=>{try{if(document.activeElement instanceof HTMLElement)document.activeElement.blur()}catch(e){};try{window.frames[0].postMessage({type:'OE_BLUR'},'*')}catch(e){};try{send({type:'OE_BLUR'})}catch(e){}});
+  done.addEventListener('click',()=>{try{if(document.activeElement instanceof HTMLElement)document.activeElement.blur()}catch(e){console.warn('[OnlyEvent]',e)};try{window.frames[0].postMessage({type:'OE_BLUR'},'*')}catch(e){console.warn('[OnlyEvent]',e)};try{send({type:'OE_BLUR'})}catch(e){console.warn('[OnlyEvent]',e)}});
  }
-}catch(e){}
+}catch(e){console.warn('[OnlyEvent]',e)}
 
-try{const __vv=window.visualViewport;if(__vv){const __syncSafari=()=>{const docH=document.documentElement.clientHeight||window.innerHeight;const extra=Math.min(140,Math.max(0,docH-__vv.height,window.innerHeight-(__vv.height+(__vv.offsetTop||0))));document.documentElement.style.setProperty('--safari-inset',extra+'px')};__vv.addEventListener('resize',__syncSafari);__vv.addEventListener('scroll',__syncSafari);window.addEventListener('orientationchange',()=>setTimeout(__syncSafari,300));__syncSafari()}}catch(e){}
+try{const __vv=window.visualViewport;if(__vv){const __syncSafari=()=>{const docH=document.documentElement.clientHeight||window.innerHeight;const extra=Math.min(140,Math.max(0,docH-__vv.height,window.innerHeight-(__vv.height+(__vv.offsetTop||0))));document.documentElement.style.setProperty('--safari-inset',extra+'px')};__vv.addEventListener('resize',__syncSafari);__vv.addEventListener('scroll',__syncSafari);window.addEventListener('orientationchange',()=>setTimeout(__syncSafari,300));__syncSafari()}}catch(e){console.warn('[OnlyEvent]',e)}
 
 
 function openInspectorSheetOnPhone(){if(document.querySelector('#mNativeApp'))document.dispatchEvent(new CustomEvent('oe-mobile-open-fields'))}
@@ -828,4 +828,4 @@ try{
   if(btn){e.preventDefault();btn.click()}
  };
  document.addEventListener('click',__mediaTapOpenPicker,false);
-}catch(e){}
+}catch(e){console.warn('[OnlyEvent]',e)}

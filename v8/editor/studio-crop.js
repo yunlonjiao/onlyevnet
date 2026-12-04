@@ -23,7 +23,7 @@ export async function cropSelectionToDataUrl(selection,{width,height,ratio,maxSi
 export async function createStudioCropper({image,stage,ratio,coverage=.72}={}){
  const mod=await loadStudioCropper(),Cropper=mod.default||mod.Cropper;
  stage.querySelectorAll('cropper-canvas').forEach(node=>node.remove());
- try{await image.decode()}catch{}
+ try{await image.decode()}catch(error){console.warn('[OnlyEvent]',error)}
  const ratioAttr=Number.isFinite(ratio)&&ratio>0?' aspect-ratio="'+ratio+'" initial-aspect-ratio="'+ratio+'"':'';
  
  const template='<cropper-canvas background><cropper-image initial-center-size="contain" rotatable scalable movable></cropper-image><cropper-shade hidden></cropper-shade><cropper-selection initial-coverage="'+coverage+'"'+ratioAttr+' movable resizable outlined><cropper-grid role="grid" bordered covered></cropper-grid><cropper-crosshair centered></cropper-crosshair><cropper-handle action="move" theme-color="rgba(255, 255, 255, 0.35)"></cropper-handle><cropper-handle action="n-resize"></cropper-handle><cropper-handle action="e-resize"></cropper-handle><cropper-handle action="s-resize"></cropper-handle><cropper-handle action="w-resize"></cropper-handle><cropper-handle action="ne-resize"></cropper-handle><cropper-handle action="nw-resize"></cropper-handle><cropper-handle action="se-resize"></cropper-handle><cropper-handle action="sw-resize"></cropper-handle></cropper-selection></cropper-canvas>';

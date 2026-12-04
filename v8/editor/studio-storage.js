@@ -17,7 +17,7 @@ export function writeJson(key, value) {
 }
 
 export function removeKey(key) {
-  try { localStorage.removeItem(key); } catch {}
+  try { localStorage.removeItem(key); } catch(error){console.warn('[OnlyEvent]',error)}
 }
 
 export function readText(key) {

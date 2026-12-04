@@ -35,7 +35,7 @@ import {mapCarouselStyle} from '/v8/renderer/map-carousel.js';
 // @ts-ignore -- browser cache-busted absolute ESM URL
 import {catalogueBookStyle} from '/v8/renderer/catalogue-book.js';
 
-try{history.scrollRestoration='manual'}catch(error){}
+try{history.scrollRestoration='manual'}catch(error){console.warn('[OnlyEvent]',error)}
 const OE_MOBILE_CSS="@media(max-width:720px){#booths .booth-directory-grid,#booths .booth-grid,#booths .lineup-grid,#booths .product-directory-grid,.booth-directory-grid,.product-directory-grid,.lineup-grid,.guest-grid,.sponsor-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}}@media(max-width:820px){.tp-site .nav{height:auto!important;padding:14px 0 0!important;background:#fffdf8!important;border-bottom:3px solid var(--tp-brown)!important}.tp-site .nav .wrap{display:flex!important;flex-wrap:wrap!important;align-items:center!important;justify-content:center!important;gap:8px 18px!important;height:auto!important}.tp-site .nav .brand{margin:0 auto!important;flex:0 0 auto!important;max-width:72%!important;overflow:hidden!important;text-overflow:ellipsis!important;white-space:nowrap!important}.tp-site .nav .links{position:static!important;left:auto!important;transform:none!important;order:3!important;flex:1 1 100%!important;width:100%!important;display:flex!important;justify-content:center!important;gap:0!important;margin:0!important;white-space:normal!important;overflow:auto!important;border-top:1px solid var(--tp-line)!important;border-radius:0!important;padding:0!important}.tp-site .nav .links a{padding:12px 16px!important;font-size:12px!important}}";
 
 
@@ -149,7 +149,7 @@ const rendererContext=validateRendererContext({
 const collections=createCollections({...rendererContext,send});
 const participation=createParticipation({...rendererContext,send});
 const router=createRouter({...rendererContext,renderParticipation:participation.renderParticipation,onPageNavigate:page=>send({type:'OE_PAGE_NAVIGATED',page})});
-  try{window.__oeRouter=router}catch{}
+  try{window.__oeRouter=router}catch(error){console.warn('[OnlyEvent]',error)}
 const fields=createFields({...rendererContext,setModeState:next=>{mode=next},setDeep,renderTickets:collections.renderTickets});
 const runtime=createRuntime(rendererContext);
 function applyReadableType(){
@@ -178,7 +178,7 @@ function scheduleReadableType(){
   readableTypeTimer=setTimeout(applyReadableType,120);
 }
 const buildStandaloneHtml=async()=>{applyReadableType();const core=await loadCoreCss();return createStandaloneExporter({getState:()=>state,previewStyle:core+currentPreview.style,runtimeExtraStyle:runtimeExtraStyle+activityLayoutFixStyle+mapCarouselStyle+catalogueBookStyle+setlistLayoutStyle+metaPillStyle+readableTypeStyle+customPaletteCss(state.paletteColor,currentTemplateId),escapeHtml:esc})()};
-try{new MutationObserver(scheduleReadableType).observe(document.body,{childList:true,subtree:true,characterData:true})}catch{}
+try{new MutationObserver(scheduleReadableType).observe(document.body,{childList:true,subtree:true,characterData:true})}catch(error){console.warn('[OnlyEvent]',error)}
 window.addEventListener('resize',scheduleReadableType,{passive:true});
 scheduleReadableType();
 
@@ -231,10 +231,10 @@ function applyEntryState(){
   const location=String(a.locationText||linkedLocation).trim();
   const ticketKey='oe-memorial-ticket:'+String(state.projectId||linkedTitle||'default');
   let ticketNo='';
-  try{ticketNo=localStorage.getItem(ticketKey)||''}catch{}
+  try{ticketNo=localStorage.getItem(ticketKey)||''}catch(error){console.warn('[OnlyEvent]',error)}
   if(ticketNo.length!==6){
     ticketNo=String(Math.floor(Math.random()*1000000)).padStart(6,'0');
-    try{localStorage.setItem(ticketKey,ticketNo)}catch{}
+    try{localStorage.setItem(ticketKey,ticketNo)}catch(error){console.warn('[OnlyEvent]',error)}
   }
   loader.style.setProperty('--entry-accent',String(state.theme||'#ff5f91'));
   const set=(sel,value)=>{const el=$(sel);if(el)el.textContent=value};
@@ -311,7 +311,7 @@ function __setlistLive(path,value){
     if(!box){box=document.createElement('div');box.className='bl-setlist';const host=row.querySelector('.timetable-main, .bl-set-body, .tp-activity-copy, .bd-activity-copy, .bl-activity-copy')||row;host.appendChild(box)}
     const songs=String(value||'').split(/(?=《)|[\/、,，\n]+/).map(t=>{const s=t.trim();return s?(/^《.*》$/.test(s)?s:'《'+s+'》'):''}).filter(Boolean);
     box.innerHTML=songs.map(t=>'<span>'+t.replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]))+'</span>').join('');
-   }catch(err){}
+   }catch(err){console.warn('[OnlyEvent]',err)}
  }
 function applyState(next){
    if(next&&Array.isArray(next.socialLinks)&&/^0[5678]/.test(String(next.templateId||""))){next={...next,socialLinks:next.socialLinks.filter(x=>!/摊主|COS|报名/.test(String(x&&x.label||"")))}}
@@ -373,16 +373,16 @@ async function handleMessage(m){
     send({type:'OE_INIT_ACK',session:m.session});
   }
     if(m.type==='OE_CROP_ACTIVE'){
-    document.getAnimations().forEach(animation=>{try{m.active?animation.pause():animation.play()}catch{}});
+    document.getAnimations().forEach(animation=>{try{m.active?animation.pause():animation.play()}catch(error){console.warn('[OnlyEvent]',error)}});
     document.documentElement.classList.toggle('oe-crop-active',!!m.active);
   }
   if(m.type==='OE_PREVIEW_ENTRY')previewEntry({play:!!m.play});
   if(m.type==='OE_HIDE_ENTRY_PREVIEW')hideEntryPreview();
   if(m.type==='OE_SHOW_PAGE'){router.showPage(m.page||'home');requestAnimationFrame(setupHomeMotion)}
   if(m.type==='OE_EXPORT_HTML')buildStandaloneHtml().then(html=>send({type:'OE_EXPORT_HTML_RESULT',html})).catch(err=>console.error('[OnlyEvent export]',err));
- if(m.type==='OE_BLUR'){try{if(document.activeElement instanceof HTMLElement)document.activeElement.blur()}catch(e){}}
- if(m.type==='OE_SAVE_SELECTION'){try{const s=getSelection();if(s&&s.rangeCount&&!s.isCollapsed){window.__oeSel=s.getRangeAt(0).cloneRange()}}catch(e){}}
- if(m.type==='OE_RESTORE_SELECTION'){try{const r=window.__oeSel;if(!r)return;const node=r.commonAncestorContainer;const host=node instanceof Element?node:node.parentElement;const ed=host?.closest('[contenteditable="true"]');if(ed instanceof HTMLElement)ed.focus({preventScroll:true});const s=getSelection();s.removeAllRanges();s.addRange(r)}catch(e){}}
+ if(m.type==='OE_BLUR'){try{if(document.activeElement instanceof HTMLElement)document.activeElement.blur()}catch(e){console.warn('[OnlyEvent]',e)}}
+ if(m.type==='OE_SAVE_SELECTION'){try{const s=getSelection();if(s&&s.rangeCount&&!s.isCollapsed){window.__oeSel=s.getRangeAt(0).cloneRange()}}catch(e){console.warn('[OnlyEvent]',e)}}
+ if(m.type==='OE_RESTORE_SELECTION'){try{const r=window.__oeSel;if(!r)return;const node=r.commonAncestorContainer;const host=node instanceof Element?node:node.parentElement;const ed=host?.closest('[contenteditable="true"]');if(ed instanceof HTMLElement)ed.focus({preventScroll:true});const s=getSelection();s.removeAllRanges();s.addRange(r)}catch(e){console.warn('[OnlyEvent]',e)}}
 }
 // Synchronize native browser Back/Forward with the in-page router.
 window.addEventListener('popstate',()=>{
@@ -403,9 +403,9 @@ setTimeout(sendReady,900);
 
 /* PAGE TOP and #top links must scroll the preview iframe, not the outer editor */
 try{
- const __oeTopScroll=e=>{const a=e.target&&e.target.closest&&e.target.closest('a[href="#top"],.bd-top');if(!a)return;e.preventDefault();window.scrollTo({top:0,left:0,behavior:'auto'});try{history.replaceState(null,'',location.pathname+location.search)}catch(err){}};
+ const __oeTopScroll=e=>{const a=e.target&&e.target.closest&&e.target.closest('a[href="#top"],.bd-top');if(!a)return;e.preventDefault();window.scrollTo({top:0,left:0,behavior:'auto'});try{history.replaceState(null,'',location.pathname+location.search)}catch(err){console.warn('[OnlyEvent]',err)}};
  document.addEventListener('click',__oeTopScroll,true);
-}catch(e){}
+}catch(e){console.warn('[OnlyEvent]',e)}
 
 /* activity day tabs must work in the editor preview too */
 document.addEventListener('click',(e)=>{
@@ -425,6 +425,6 @@ try{
  };
  new MutationObserver(__fixTouchTargets).observe(document.body,{childList:true,subtree:true});
  setTimeout(__fixTouchTargets,400);setTimeout(__fixTouchTargets,1500);
-}catch(e){}
+}catch(e){console.warn('[OnlyEvent]',e)}
 
 

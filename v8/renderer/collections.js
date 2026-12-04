@@ -327,7 +327,7 @@ export function createCollections({qs:$,qsa:qa,escapeHtml:esc,getState,getMode,s
     const toggleDirectorySaved=(kind,id)=>{
       const wish=readWishlist(),key=kind==='booth'?'booths':'products',set=new Set(wish[key]);
       set.has(id)?set.delete(id):set.add(id);wish[key]=[...set];
-      try{localStorage.setItem(wishlistKey(),JSON.stringify(wish))}catch{}
+      try{localStorage.setItem(wishlistKey(),JSON.stringify(wish))}catch(error){console.warn('[OnlyEvent]',error)}
       const boothSet=new Set(wish.booths),productSet=new Set(wish.products);
       box.querySelectorAll('[data-favorite-booth]').forEach(btn=>{const on=boothSet.has(btn.dataset.favoriteBooth);btn.classList.toggle('active',on);btn.setAttribute('aria-pressed',String(on));btn.textContent=on?'♥ 已收藏':'♡ 收藏社团'});
       box.querySelectorAll('[data-wishlist-product]').forEach(btn=>{const on=productSet.has(btn.dataset.wishlistProduct);btn.classList.toggle('active',on);btn.setAttribute('aria-pressed',String(on));btn.textContent=on?'★ 已加入':'☆ 心愿'});

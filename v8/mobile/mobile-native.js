@@ -214,7 +214,7 @@
         }
         if (!el) return;
         el.scrollIntoView({ behavior: 'smooth', block: 'center' });
-      } catch (error) {}
+      } catch(error){console.warn('[OnlyEvent]',error)}
     }
     function pinItemsAddButton() {
       const add = screens.items.querySelector('.sidebar-content-add, [data-add-custom-item]');
@@ -294,7 +294,7 @@
       try {
         const raw = localStorage.getItem('onlyevent-studio-v8:' + tpl + ':' + project + ':iframe') || localStorage.getItem('onlyevent-studio-v8:' + tpl + ':default:iframe') || '{}';
         localStorage.setItem('oe-preview-state:' + tpl + ':' + project, raw);
-      } catch (error) {}
+      } catch(error){console.warn('[OnlyEvent]',error)}
       window.open('/v8/preview.html?template=' + encodeURIComponent(tpl) + '&project=' + encodeURIComponent(project) + '&v=' + Date.now(), '_blank', 'noopener');
     }
     app.querySelector('[data-mn-preview]').addEventListener('click', openMobilePreview);

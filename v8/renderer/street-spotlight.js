@@ -38,7 +38,7 @@ export function mountStreetCard(root,state,{esc=v=>String(v??''),storageKey='oe-
       const prev=sessionStorage.getItem(storageKey)||'';
       for(let i=0;i<6&&pick.name===prev;i++)pick=groups[Math.floor(Math.random()*groups.length)];
       sessionStorage.setItem(storageKey,pick.name);
-    }catch{}
+    }catch(error){console.warn('[OnlyEvent]',error)}
   }
   const range=[pick.from,pick.to].filter(Boolean).join('–');
   const streetImg=(Array.isArray(state.streets)?state.streets:[]).find(s=>String(s.name||'')===pick.name)?.image||'';
@@ -86,7 +86,7 @@ export function mountProductTiles(root,items,{count=6,esc=v=>String(v??''),stora
       const prev=sessionStorage.getItem(storageKey)||'',sig=()=>order.slice(0,count).map(p=>p.id).join('|');
       for(let n=0;n<8&&sig()===prev;n++)order=shuffle(pool);
       sessionStorage.setItem(storageKey,sig());
-    }catch{}
+    }catch(error){console.warn('[OnlyEvent]',error)}
   }
   const art=p=>p.image?'<img src="'+esc(p.image)+'" alt="'+esc(p.name)+'" loading="lazy" decoding="async">':'<span class="cm-tile-ph" aria-hidden="true">'+(p.tag?esc(p.tag):'')+'</span>';
   root.innerHTML=order.slice(0,count).map(p=>'<a class="cm-tile" href="#booths" data-target-mode="page" data-page-link="booths" data-spotlight-booth="'+esc(p.boothId)+'" data-product-edit-booth="'+p.boothIndex+'" data-product-edit-index="'+p.productIndex+'">'

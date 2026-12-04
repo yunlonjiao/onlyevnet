@@ -30,9 +30,9 @@ function addPresetItem(collection,key){
 }
 
 function openCollectionManager(collection,selectedIndex=-1){
-  try{document.dispatchEvent(new CustomEvent('oe-mobile-nested-manager'))}catch(e){}
+  try{document.dispatchEvent(new CustomEvent('oe-mobile-nested-manager'))}catch(e){console.warn('[OnlyEvent]',e)}
   setLast(collection,selectedIndex);
-  if(selectedIndex<0){const m=contentManagerMeta[collection];if(m)try{setInspector('内容',m.title,'<div class="inspector-note">选择左侧条目开始编辑</div>')}catch(e){}}
+  if(selectedIndex<0){const m=contentManagerMeta[collection];if(m)try{setInspector('内容',m.title,'<div class="inspector-note">选择左侧条目开始编辑</div>')}catch(e){console.warn('[OnlyEvent]',e)}}
  const editor=editorContractFor(state.templateId);
  if((editor.hiddenCollections||[]).includes(collection))return;
  const meta=contentManagerMeta[collection],arr=collectionArray(collection),panel=$('#contentListPanel');if(!meta||!Array.isArray(arr)||!panel)return;

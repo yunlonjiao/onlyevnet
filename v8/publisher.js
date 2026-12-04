@@ -81,7 +81,7 @@ export function getCloudProjectId(templateId,projectId){
   try{return localStorage.getItem(cloudProjectKey(templateId,projectId))||''}catch{return ''}
 }
 export function setCloudProjectId(templateId,projectId,cloudProjectId){
-  try{localStorage.setItem(cloudProjectKey(templateId,projectId),cloudProjectId)}catch{}
+  try{localStorage.setItem(cloudProjectKey(templateId,projectId),cloudProjectId)}catch(error){console.warn('[OnlyEvent]',error)}
 }
 export async function ensureCloudProjectFor({templateId,projectId,name}){
  if(/^prj_/.test(String(projectId||'')))return projectId;
@@ -107,7 +107,7 @@ export function getCloudConfigVersion(projectId){
   try{return localStorage.getItem(CONFIG_VERSION_KEY+projectId)||''}catch{return ''}
 }
 export function setCloudConfigVersion(projectId,version){
-  try{if(version)localStorage.setItem(CONFIG_VERSION_KEY+projectId,String(version))}catch{}
+  try{if(version)localStorage.setItem(CONFIG_VERSION_KEY+projectId,String(version))}catch(error){console.warn('[OnlyEvent]',error)}
 }
 export async function loadCloudConfig(projectId){
   return api('/api/config',{projectId});

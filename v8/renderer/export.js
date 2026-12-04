@@ -233,10 +233,10 @@ export function createStandaloneExporter({getState,previewStyle,runtimeExtraStyl
         else{
           const key="oe-memorial-ticket:"+String(S.projectId||S.eventName||"default");
           let no="";
-          try{no=localStorage.getItem(key)||""}catch{}
+          try{no=localStorage.getItem(key)||""}catch(error){console.warn('[OnlyEvent]',error)}
           if(no.length!==6){
             no=String(Math.floor(Math.random()*1000000)).padStart(6,"0");
-            try{localStorage.setItem(key,no)}catch{}
+            try{localStorage.setItem(key,no)}catch(error){console.warn('[OnlyEvent]',error)}
           }
           const serial=$(".entry-serial");if(serial)serial.textContent=String(entry.ticketPrefix||"NO.")+" "+no;
           loader.classList.remove("hide","entry-playing");

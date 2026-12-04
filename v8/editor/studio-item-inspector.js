@@ -21,7 +21,7 @@ function open(collection,index){
    wrap.append(list,inp);h.parentElement.insertBefore(wrap,h);h.classList.add('chip-source');
    const fmtSong=v=>{const s=String(v||'').trim();return s?(/^《.*》$/.test(s)?s:'《'+s+'》'):''};
     const splitSongs=v=>String(v||'').split(/(?=《)|[\/、,，\n]+/).map(fmtSong).filter(Boolean);
-   const sync=()=>{h.value=[...list.querySelectorAll('.chip')].map(c=>/** @type {HTMLElement} */ (c).dataset.v).join('\n');h.dispatchEvent(new Event('input',{bubbles:true}));h.dispatchEvent(new Event('change',{bubbles:true}));h.blur&&h.blur();try{send({type:'OE_PATCH_FIELD',path:collection+'.'+index+'.setlist',value:h.value})}catch(e){}};
+   const sync=()=>{h.value=[...list.querySelectorAll('.chip')].map(c=>/** @type {HTMLElement} */ (c).dataset.v).join('\n');h.dispatchEvent(new Event('input',{bubbles:true}));h.dispatchEvent(new Event('change',{bubbles:true}));h.blur&&h.blur();try{send({type:'OE_PATCH_FIELD',path:collection+'.'+index+'.setlist',value:h.value})}catch(e){console.warn('[OnlyEvent]',e)}};
    const add=v=>{if(!v)return;const c=document.createElement('span');c.className='chip';c.dataset.v=v;c.innerHTML=esc(v)+'<button type="button" aria-label="删除">×</button>';c.querySelector('button').onclick=()=>{c.remove();sync()};list.appendChild(c)};
    splitSongs(h.value).forEach(add);
    let composing=false;

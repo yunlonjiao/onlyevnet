@@ -97,7 +97,7 @@ export function mountCatalogueBook(root,data,{storageKey='oe-catalogue-page'}={}
   const withZones=html=>html+zones;
   const single=()=>root.clientWidth<760;
   // Desktop shows spreads [i-1,i] where i is even (the cover sits alone on the right).
-  let at=0;try{at=Math.max(0,Math.min(total-1,Number(sessionStorage.getItem(storageKey))||0))}catch{}
+  let at=0;try{at=Math.max(0,Math.min(total-1,Number(sessionStorage.getItem(storageKey))||0))}catch(error){console.warn('[OnlyEvent]',error)}
   const spreadOf=i=>single()?i:(i%2?i+1:i);
   const render=()=>{
     at=spreadOf(at);
@@ -105,7 +105,7 @@ export function mountCatalogueBook(root,data,{storageKey='oe-catalogue-page'}={}
     book.innerHTML=withZones(single()?page(at,'solo'):page(at-1,'left')+page(at,'right'));
     requestAnimationFrame(()=>{book.querySelectorAll('.cb-page').forEach(p=>p.classList.toggle('has-scroll',p.scrollHeight>p.clientHeight+4))});
     count.textContent=single()?(at+1)+' / '+total:(at===0?'封面':at>=total?'封底':at+'-'+(at+1))+' / '+total;
-    try{sessionStorage.setItem(storageKey,String(at))}catch{}
+    try{sessionStorage.setItem(storageKey,String(at))}catch(error){console.warn('[OnlyEvent]',error)}
   };
   let busy=false;
   const go=next=>{
@@ -210,10 +210,10 @@ export function mountCatalogueBook(root,data,{storageKey='oe-catalogue-page'}={}
   try{
     window.__oeCatalogueReplay=()=>{
       busy=false;at=0;render();
-      try{root.scrollIntoView({block:'start'})}catch{}
+      try{root.scrollIntoView({block:'start'})}catch(error){console.warn('[OnlyEvent]',error)}
       setTimeout(()=>{if(!busy)go(2)},260);
     };
-  }catch{}
+  }catch(error){console.warn('[OnlyEvent]',error)}
 }
 
 export const catalogueBookStyle=`
