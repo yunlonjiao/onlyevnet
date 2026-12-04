@@ -135,12 +135,12 @@ export const featuresStyle = `/* Feature v8.40.51: consistent full-width editori
 }
 .trip-site .trip-ticket-list .ticket-grid>.scrap-pass:nth-child(odd){align-self:flex-start!important}
 .trip-site .trip-ticket-list .ticket-grid>.scrap-pass:nth-child(even){align-self:flex-end!important}
-.trip-site .trip-ticket-list .scrap-pass-main{padding:12px 18px!important;gap:4px!important}
+.trip-site .trip-ticket-list .scrap-pass-main{padding:12px 18px;gap:4px}
 .trip-site .trip-ticket-list .scrap-pass aside{padding:10px 13px!important}
 .trip-site .trip-ticket-list .scrap-pass-art{max-height:140px!important}
 .trip-site .trip-ticket-list .scrap-pass-watermark{width:86px!important;height:86px!important}
 .trip-site .trip-ticket-list .ticket-grid h3{font-size:clamp(17px,1.5vw,23px)!important;line-height:1.25!important}
-}@media(max-width:900px){.trip-site .trip-ticket-list .ticket-grid{gap:12px!important}.trip-site .trip-ticket-list .scrap-pass{min-height:112px!important}.trip-site .trip-ticket-list .scrap-pass-main{padding:12px 15px!important}
+}@media(max-width:900px){.trip-site .trip-ticket-list .ticket-grid{gap:12px!important}.trip-site .trip-ticket-list .scrap-pass{min-height:112px!important}.trip-site .trip-ticket-list .scrap-pass-main{padding:12px 15px}
 }/* v8.40.54: moderate size correction after compact v8.40.53.
    Keep stagger and content flow,restore readable card and ticket proportions. */
 @media(min-width:901px){
@@ -178,7 +178,7 @@ export const featuresStyle = `/* Feature v8.40.51: consistent full-width editori
  width:94%!important;min-height:155px!important;
  grid-template-columns:minmax(0,1fr) 19% 22%!important;
 }
-.trip-site .trip-ticket-list .scrap-pass-main{padding:19px 23px!important;gap:6px!important}
+.trip-site .trip-ticket-list .scrap-pass-main{padding:19px 23px;gap:6px}
 .trip-site .trip-ticket-list .scrap-pass aside{padding:16px 18px!important}
 .trip-site .trip-ticket-list .scrap-pass-art{max-height:180px!important}
 .trip-site .trip-ticket-list .scrap-pass-watermark{width:108px!important;height:108px!important}
@@ -248,7 +248,7 @@ export const featuresStyle = `/* Feature v8.40.51: consistent full-width editori
  grid-template-columns:minmax(0,1fr) 23% 22%!important;
 }
 .trip-site .trip-ticket-list .scrap-pass-main{
- padding:24px 29px!important;gap:10px!important;
+ padding:24px 29px;gap:10px;
 }
 .trip-site .trip-ticket-list .scrap-pass aside{padding:20px!important}
 .trip-site .trip-ticket-list .scrap-pass-art{max-height:none!important;min-height:0!important}
