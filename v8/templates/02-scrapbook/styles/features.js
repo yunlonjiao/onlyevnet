@@ -4,12 +4,10 @@ export const featuresStyle = `/* Feature v8.40.51: consistent full-width editori
 @media(min-width:901px){
 .trip-site .trip-feature.oe-editorial-section{
   display:grid!important;grid-template-columns:minmax(0,27%) minmax(0,73%)!important;
-  padding:0!important;gap:0!important;align-items:stretch!important;
-  background:#e6f0eb!important;
+  padding:0!important;gap:0!important;align-items:stretch!important;background:#e6f0eb;
 }
 .trip-site .trip-feature.oe-editorial-section>header{
-  grid-column:1!important;grid-row:1!important;position:relative!important;
-  background:#c9fb62!important;color:#293946!important;
+  grid-column:1!important;grid-row:1!important;position:relative!important;background:#c9fb62;color:#293946;
   border-right:1px solid #bdc9bd!important;
   padding:clamp(34px,4vw,66px) clamp(24px,3vw,48px)!important;
 }
@@ -18,8 +16,7 @@ export const featuresStyle = `/* Feature v8.40.51: consistent full-width editori
   grid-template-columns:repeat(12,minmax(0,1fr))!important;
   grid-template-rows:none!important;grid-auto-rows:auto!important;
   gap:0!important;align-items:start!important;align-content:start!important;
-  min-height:0!important;padding:clamp(30px,4vw,64px)!important;
-  background:#e9f0ed!important;border:0!important;overflow:visible!important;
+  min-height:0!important;padding:clamp(30px,4vw,64px)!important;background:#e9f0ed;border:0!important;overflow:visible!important;
 }
 .trip-site .trip-feature .featured-activity-grid > :nth-child(1){grid-column:1 / 10!important;grid-row:1!important;z-index:1}
 .trip-site .trip-feature .featured-activity-grid > :nth-child(2){grid-column:6 / 13!important;grid-row:2!important;margin-top:-42px!important;z-index:2}
@@ -27,25 +24,21 @@ export const featuresStyle = `/* Feature v8.40.51: consistent full-width editori
 }.trip-site .trip-feature .featured-activity-grid>.featured-activity-card,.trip-site .trip-feature .featured-activity-grid>.scrap-activity{
   display:flex!important;flex-direction:column!important;width:100%!important;
   min-width:0!important;max-width:none!important;height:auto!important;
-  padding:0!important;gap:0!important;overflow:hidden!important;
-  background:#fff!important;border:1px solid #cad4cf!important;box-shadow:0 14px 34px rgba(34,55,51,.12);
+  padding:0!important;gap:0!important;overflow:hidden!important;background:#fff;border:1px solid #cad4cf!important;box-shadow:0 14px 34px rgba(34,55,51,.12);
 }.trip-site .trip-feature .featured-activity-media,.trip-site .trip-feature .scrap-activity-photo{
   display:block!important;position:relative!important;aspect-ratio:16/9!important;
   width:100%!important;height:auto!important;max-height:none!important;
   min-height:0!important;padding:0!important;margin:0!important;
-  border:0!important;background:#dbe7e2!important;overflow:hidden!important;
+  border:0!important;background:#dbe7e2;overflow:hidden!important;
 }.trip-site .trip-feature .featured-activity-media img,.trip-site .trip-feature .scrap-activity-photo img{
   display:block!important;position:absolute!important;inset:0!important;
   width:100%!important;height:100%!important;max-width:none!important;
-  object-fit:cover!important;object-position:center!important;
-  background:transparent!important;padding:0!important;
-}.trip-site .trip-feature .featured-activity-copy{
-  background:#fff!important;color:#293946!important;padding:clamp(17px,2.2vw,30px)!important;
-}@media(max-width:900px){.trip-site .trip-feature.oe-editorial-section{display:grid!important;grid-template-columns:1fr!important;padding:0!important;gap:0!important}.trip-site .trip-feature.oe-editorial-section>header{grid-column:1!important;grid-row:1!important;background:#c9fb62!important}.trip-site .trip-feature.oe-editorial-section>.featured-activity-grid{
+  object-fit:cover!important;object-position:center!important;background:transparent;padding:0!important;
+}.trip-site .trip-feature .featured-activity-copy{background:#fff;color:#293946;padding:clamp(17px,2.2vw,30px)!important;
+}@media(max-width:900px){.trip-site .trip-feature.oe-editorial-section{display:grid!important;grid-template-columns:1fr!important;padding:0!important;gap:0!important}.trip-site .trip-feature.oe-editorial-section>header{grid-column:1!important;grid-row:1!important;background:#c9fb62}.trip-site .trip-feature.oe-editorial-section>.featured-activity-grid{
   grid-column:1!important;grid-row:2!important;display:grid!important;
   grid-template-columns:minmax(0,1fr)!important;gap:18px!important;
-  padding:clamp(18px,4vw,32px)!important;min-height:0!important;
-  background:#e9f0ed!important;border:0!important;
+  padding:clamp(18px,4vw,32px)!important;min-height:0!important;background:#e9f0ed;border:0!important;
 }.trip-site .trip-feature .featured-activity-grid>*{
   position:relative!important;grid-column:auto!important;grid-row:auto!important;
   margin:0!important;width:100%!important;transform:none!important;
@@ -72,12 +65,10 @@ export const featuresStyle = `/* Feature v8.40.51: consistent full-width editori
  position:relative!important;inset:auto!important;transform:none!important;
  width:100%!important;max-width:100%!important;min-width:0!important;
  height:auto!important;max-height:none!important;overflow:visible!important;
- box-sizing:border-box!important;background:#fff!important;
- color:#293946!important;text-shadow:none!important;
+ box-sizing:border-box!important;background:#fff;color:#293946;text-shadow:none!important;
  padding:clamp(20px,2.4vw,32px)!important;
 }.trip-site .trip-feature .featured-activity-grid .featured-activity-copy *{
- position:relative;max-width:100%;overflow-wrap:break-word;
- color:#293946!important;text-shadow:none!important;
+ position:relative;max-width:100%;overflow-wrap:break-word;color:#293946;text-shadow:none!important;
 }.trip-site .trip-feature .featured-activity-grid .featured-activity-copy h2,.trip-site .trip-feature .featured-activity-grid .featured-activity-copy h3{
  font-size:clamp(24px,2.5vw,38px)!important;line-height:1.25!important;letter-spacing:-.025em;margin:8px 0 12px!important;
 }@media(max-width:900px){.trip-site .trip-feature .featured-activity-grid>*{margin:0!important}
@@ -258,7 +249,7 @@ export const featuresStyle = `/* Feature v8.40.51: consistent full-width editori
  padding:0!important;
 }.trip-site .trip-map-paper .map-static{
  width:100%!important;height:clamp(370px,42vw,640px)!important;
- max-height:640px!important;background:#e8eeec!important;
+ max-height:640px!important;background:#e8eeec;
  overflow:hidden!important;
 }.trip-site .trip-map-paper .map-static img{
  display:block!important;width:100%!important;height:100%!important;
@@ -315,24 +306,22 @@ export const featuresStyle = `/* Feature v8.40.51: consistent full-width editori
 }/* v8.40.60: fully opaque,seam-free KV; do not tint artwork.
    02 uses full-bleed hero exclusively,regardless of stale mode attributes. */
 body[data-oe-template="02-scrapbook"] .trip-site .trip-hero{
- border:0!important;outline:0!important;margin:0!important;
- background:transparent!important;
+ border:0!important;outline:0!important;margin:0!important;background:transparent;
 }body[data-oe-template="02-scrapbook"] .trip-site .trip-hero-visual{
  inset:-1px!important;width:calc(100% + 2px)!important;
- height:calc(100% + 2px)!important;background:transparent!important;
+ height:calc(100% + 2px)!important;background:transparent;
 }body[data-oe-template="02-scrapbook"] .trip-site .trip-hero-visual .kv{
  inset:0!important;width:100%!important;height:100%!important;
  background-image:var(--oe-hero-image-desktop,none)!important;
  background-size:cover!important;background-repeat:no-repeat!important;
  background-position:var(--oe-hero-focal-desktop,center)!important;
- filter:none!important;opacity:1!important;
+ filter:none!important;opacity:1;
  border:0!important;outline:0!important;box-shadow:none;
  transform:none!important;
 }body[data-oe-template="02-scrapbook"] .trip-site .trip-hero-visual .kv.empty{
- background-image:none!important;background-color:#c7dedc!important;
+ background-image:none!important;background-color:#c7dedc;
 }body[data-oe-template="02-scrapbook"] .trip-site .trip-hero:before,body[data-oe-template="02-scrapbook"] .trip-site .trip-hero:after{display:none!important}.trip-site .trip-event-fact .venue-nav{
- display:inline-flex!important;align-items:center;gap:5px;
- color:inherit!important;text-decoration:none;
+ display:inline-flex!important;align-items:center;gap:5px;color:inherit;text-decoration:none;
  cursor:pointer!important;min-width:0;
 }.trip-site .trip-event-fact .venue-nav:hover{text-decoration:underline;text-underline-offset:3px}.trip-site .trip-event-fact .venue-nav strong{color:inherit;font:inherit;overflow-wrap:anywhere}@media(max-width:900px){body[data-oe-template="02-scrapbook"] .trip-site .trip-hero-visual .kv{
  background-image:var(--oe-hero-image-mobile,var(--oe-hero-image-desktop,none))!important;
