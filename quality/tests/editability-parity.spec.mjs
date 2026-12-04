@@ -32,9 +32,7 @@ const saved=(page,id)=>page.evaluate(id=>{const k=Object.keys(localStorage).find
 
 async function typeInto(page,locator,text){
   await locator.evaluate(el=>el.scrollIntoView({block:'center'}));
-  await locator.click({force:true});
-  await page.keyboard.press('Control+A');
-  await page.keyboard.type(text);
+  await locator.fill(text);
 }
 
 // Creator events (03, 04: Comiket and CP style) have circles and booths, not guests or a programme, so they have no such pages.
