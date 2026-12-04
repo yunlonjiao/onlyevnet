@@ -55,7 +55,7 @@ body[data-oe-template="02-scrapbook"] #booths .product-directory-grid{
 body[data-oe-template="02-scrapbook"][data-oe-current-page]:not([data-oe-current-page="home"]) .trip-site .trip-header,body[data-oe-template="02-scrapbook"][data-oe-current-page]:not([data-oe-current-page="home"]) .trip-site .trip-mobile-nav{display:none!important}body[data-oe-template="02-scrapbook"] .trip-site .trip-page:not(.oe-page-hidden),body[data-oe-template="02-scrapbook"] .trip-site .custom-page-view:not(.oe-page-hidden){margin:0;max-width:100%;width:100%;min-height:70vh;padding:clamp(20px,2.6vw,38px) clamp(20px,3.8vw,60px) 80px;
 }body[data-oe-template="02-scrapbook"] .trip-site .trip-page:not(.oe-page-hidden)>.trip-page-head{
  display:flex!important;justify-content:flex-end;align-items:center;margin:0 0 24px;padding:0;min-height:38px;border:0;max-width:none;
-}body[data-oe-template="02-scrapbook"] .trip-site .trip-page-head>span,body[data-oe-template="02-scrapbook"] .trip-site .trip-page-head>h2,body[data-oe-template="02-scrapbook"] .trip-site .trip-page:before{display:none!important;content:none!important}body[data-oe-template="02-scrapbook"] .trip-site .trip-page-head .section-back{
+}body[data-oe-template="02-scrapbook"] .trip-site .trip-page-head>span,body[data-oe-template="02-scrapbook"] .trip-site .trip-page-head>h2,body[data-oe-template="02-scrapbook"] .trip-site .trip-page:before{display:none!important;content:none}body[data-oe-template="02-scrapbook"] .trip-site .trip-page-head .section-back{
  display:inline-flex!important;align-items:center;justify-content:center;position:static;margin:0;padding:10px 16px;border:1px solid #9aa9a9;border-radius:0;background:#fff;color:#293946;font:750 13px/1.4 "Microsoft YaHei",sans-serif;text-decoration:none;
 }/* No large unused space below sparse booth details. */
 body[data-oe-template="02-scrapbook"] #booths .scrap-booth{min-height:0;height:auto;padding-top:clamp(14px,2vw,22px);padding-bottom:clamp(14px,2vw,22px);
@@ -72,9 +72,9 @@ body[data-oe-template="02-scrapbook"] .trip-site #home-guests>.oe-editorial-rail
 body[data-oe-template="02-scrapbook"] .trip-site .trip-page:not(.oe-page-hidden)>.trip-page-head{
  display:grid!important;grid-template-columns:minmax(0,1fr) auto;align-items:end;justify-content:stretch;gap:12px 24px;padding:0 0 24px;margin:0 0 30px;min-height:0;border-bottom:1px solid #aebfc0;
 }body[data-oe-template="02-scrapbook"] .trip-site .trip-page-head>span{
- display:block!important;content:normal!important;grid-column:1 / -1;font:800 12px/1.5 "Courier New",monospace;
+ display:block!important;content:normal;grid-column:1 / -1;font:800 12px/1.5 "Courier New",monospace;
 }body[data-oe-template="02-scrapbook"] .trip-site .trip-page-head>h2{
- display:block!important;content:normal!important;grid-column:1;font:900 clamp(45px,6vw,100px)/.95 Arial,"Microsoft YaHei",sans-serif;margin:0;letter-spacing:-.065em;
+ display:block!important;content:normal;grid-column:1;font:900 clamp(45px,6vw,100px)/.95 Arial,"Microsoft YaHei",sans-serif;margin:0;letter-spacing:-.065em;
 }body[data-oe-template="02-scrapbook"] .trip-site .trip-page-head .section-back{grid-column:2;align-self:end;
 }/* Media/cards must size to actual poster,not preserve stale stretched tracks. */
 body[data-oe-template="02-scrapbook"] #activities .activity-project-list{align-items:start;grid-auto-rows:auto!important;
@@ -107,8 +107,7 @@ body[data-oe-template="02-scrapbook"] #home-guests .guest-related-note{
 }
 }/* v8.40.69: the legacy ::before label was a real CSS grid item and
    shifted the first two activity cards into staggered positions. */
-body[data-oe-template="02-scrapbook"] #activities .activity-project-list::before{
- content:none!important;display:none!important;
+body[data-oe-template="02-scrapbook"] #activities .activity-project-list::before{content:none;display:none!important;
 }@media(min-width:901px){body[data-oe-template="02-scrapbook"] #activities .activity-project-list{
  grid-template-columns:repeat(2,minmax(0,1fr));
  grid-auto-flow:row;align-items:start;
@@ -149,8 +148,7 @@ body[data-oe-template="02-scrapbook"] #home-guests .guest-platform-list{
 }body[data-oe-template="02-scrapbook"] #home-guests .guest-platform-logo{
  display:block!important;width:22px;height:22px;min-width:22px;max-width:22px;min-height:22px;max-height:22px;object-fit:contain;flex:0 0 22px;border-radius:0;position:static;
 }body[data-oe-template="02-scrapbook"] #home-guests .guest-platform-list>a span{font-size:13px;line-height:1.4;
-}body[data-oe-template="02-scrapbook"] .trip-site .trip-page::after{
- content:none!important;display:none!important;
+}body[data-oe-template="02-scrapbook"] .trip-site .trip-page::after{content:none;display:none!important;
 }/* v8.40.77: guests section uses a warm editorial palette,visibly distinct
    from the cool blue venue map. Guest cards keep their own framing. */
 body[data-oe-template="02-scrapbook"] .trip-site #home-guests{background:#f2f0ff;border-top:1px solid #d4cdec;
@@ -204,17 +202,14 @@ body[data-oe-template="02-scrapbook"] .trip-site .custom-page-view.oe-page-view:
 }body[data-oe-template="02-scrapbook"] .trip-site .custom-page-view .head .section-back{border:1px solid #9aa9a9;border-radius:0;background:#fff;color:#293946;
 }/* v8.40.84 — single Template 02 first-level page visual language.
    Hide duplicate prose and legacy pseudo-headings without deleting editable data. */
-body[data-oe-template="02-scrapbook"] .trip-site .custom-page-view .custom-page-intro,body[data-oe-template="02-scrapbook"] .trip-site #guide .guide-detail-grid::before,body[data-oe-template="02-scrapbook"] .trip-site #booths .booth-directory-rich::before,body[data-oe-template="02-scrapbook"] .trip-site #activities .activity-detail-list::before,body[data-oe-template="02-scrapbook"] .trip-site #activities .activity-project-list::before{
- content:none!important;display:none!important;
-}body[data-oe-template="02-scrapbook"] .trip-site .custom-page-view .head::before,body[data-oe-template="02-scrapbook"] .trip-site .custom-page-view .head::after,body[data-oe-template="02-scrapbook"] .trip-site .custom-page-view .custom-page-grid::before,body[data-oe-template="02-scrapbook"] .trip-site .custom-page-view .custom-page-grid::after{
- content:none!important;display:none!important;
+body[data-oe-template="02-scrapbook"] .trip-site .custom-page-view .custom-page-intro,body[data-oe-template="02-scrapbook"] .trip-site #guide .guide-detail-grid::before,body[data-oe-template="02-scrapbook"] .trip-site #booths .booth-directory-rich::before,body[data-oe-template="02-scrapbook"] .trip-site #activities .activity-detail-list::before,body[data-oe-template="02-scrapbook"] .trip-site #activities .activity-project-list::before{content:none;display:none!important;
+}body[data-oe-template="02-scrapbook"] .trip-site .custom-page-view .head::before,body[data-oe-template="02-scrapbook"] .trip-site .custom-page-view .head::after,body[data-oe-template="02-scrapbook"] .trip-site .custom-page-view .custom-page-grid::before,body[data-oe-template="02-scrapbook"] .trip-site .custom-page-view .custom-page-grid::after{content:none;display:none!important;
 }body[data-oe-template="02-scrapbook"] .trip-site .custom-page-view.oe-page-view:not(.oe-page-hidden)>.wrap{background:transparent;border:0;box-shadow:none;
 }/* All custom content presets share the neutral page's card surfaces.
    Grid layout variants (gallery/product/reading/activity/etc.) stay intact. */
 body[data-oe-template="02-scrapbook"] .trip-site .custom-page-view .custom-page-grid{background:transparent;color:#293342;border:0;box-shadow:none;gap:clamp(16px,2vw,26px);padding:0;margin:0;
 }body[data-oe-template="02-scrapbook"] .trip-site .custom-page-view .custom-page-card{background:#fffefa;color:#293342;border:1px solid #c9d2cf;border-radius:0;box-shadow:none;transform:none!important;min-width:0;box-sizing:border-box;
-}body[data-oe-template="02-scrapbook"] .trip-site .custom-page-view .custom-page-card::before,body[data-oe-template="02-scrapbook"] .trip-site .custom-page-view .custom-page-card::after{
- content:none!important;display:none!important;
+}body[data-oe-template="02-scrapbook"] .trip-site .custom-page-view .custom-page-card::before,body[data-oe-template="02-scrapbook"] .trip-site .custom-page-view .custom-page-card::after{content:none;display:none!important;
 }body[data-oe-template="02-scrapbook"] .trip-site .custom-page-view .custom-page-card-copy{background:transparent;color:#293342;padding:clamp(16px,2vw,26px);min-width:0;
 }body[data-oe-template="02-scrapbook"] .trip-site .custom-page-view .custom-page-card-copy>b{color:#293342;font-family:Arial,"Microsoft YaHei","PingFang SC",sans-serif;font-weight:800;line-height:1.25;
 }body[data-oe-template="02-scrapbook"] .trip-site .custom-page-view .custom-page-card-copy p,body[data-oe-template="02-scrapbook"] .trip-site .custom-page-view .custom-page-meta{color:#56636a;line-height:1.65;
@@ -228,7 +223,7 @@ body[data-oe-template="02-scrapbook"] .trip-site .custom-page-view .custom-page-
 body[data-oe-template="02-scrapbook"] .trip-site #guide .guide-detail-grid,body[data-oe-template="02-scrapbook"] .trip-site #guide .guide-detail-content{
  display:grid!important;grid-template-columns:minmax(0,1fr);gap:22px;width:100%;max-width:none;margin:0;padding:0;min-width:0;border:0;background:transparent;
 }body[data-oe-template="02-scrapbook"] .trip-site #guide .guide-detail-content::before,body[data-oe-template="02-scrapbook"] .trip-site #guide .guide-detail-grid::before,body[data-oe-template="02-scrapbook"] .trip-site #guide .scrap-guide::before,body[data-oe-template="02-scrapbook"] .trip-site #guide .scrap-guide::after{
- display:none!important;content:none!important;
+ display:none!important;content:none;
 }body[data-oe-template="02-scrapbook"] .trip-site #guide .scrap-guide{
  display:grid!important;grid-template-columns:84px minmax(0,1fr);column-gap:clamp(18px,2.5vw,40px);row-gap:20px;align-items:start;min-width:0;padding:clamp(20px,3vw,42px);background:#fffefa;border:1px solid #c9d2cf;border-radius:0;box-shadow:none;
 }body[data-oe-template="02-scrapbook"] .trip-site #guide .scrap-guide>span{grid-column:1;color:#73868b;font:800 12px/1.5 monospace;letter-spacing:.09em;

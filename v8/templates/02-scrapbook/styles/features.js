@@ -35,9 +35,9 @@ export const featuresStyle = `/* Feature v8.40.51: consistent full-width editori
 }
 }.trip-site .trip-feature .featured-activity-grid>.featured-activity-card,.trip-site .trip-feature .featured-activity-grid>.scrap-activity{
  overflow:visible!important;box-sizing:border-box;
-}.trip-site .trip-feature .featured-activity-grid .featured-activity-copy{position:relative;inset:auto;transform:none!important;width:100%;max-width:100%;min-width:0;height:auto;max-height:none;overflow:visible!important;box-sizing:border-box;background:#fff;color:#293946;text-shadow:none!important;padding:clamp(20px,2.4vw,32px);
+}.trip-site .trip-feature .featured-activity-grid .featured-activity-copy{position:relative;inset:auto;transform:none!important;width:100%;max-width:100%;min-width:0;height:auto;max-height:none;overflow:visible!important;box-sizing:border-box;background:#fff;color:#293946;text-shadow:none;padding:clamp(20px,2.4vw,32px);
 }.trip-site .trip-feature .featured-activity-grid .featured-activity-copy *{
- position:relative;max-width:100%;overflow-wrap:break-word;color:#293946;text-shadow:none!important;
+ position:relative;max-width:100%;overflow-wrap:break-word;color:#293946;text-shadow:none;
 }.trip-site .trip-feature .featured-activity-grid .featured-activity-copy h2,.trip-site .trip-feature .featured-activity-grid .featured-activity-copy h3{font-size:clamp(24px,2.5vw,38px);line-height:1.25;letter-spacing:-.025em;margin:8px 0 12px;
 }@media(max-width:900px){.trip-site .trip-feature .featured-activity-grid>*{margin:0}
 }/* v8.40.53: compact overlapping editorial activities and shorter staggered tickets.
@@ -208,19 +208,13 @@ export const featuresStyle = `/* Feature v8.40.51: consistent full-width editori
    02 uses full-bleed hero exclusively,regardless of stale mode attributes. */
 body[data-oe-template="02-scrapbook"] .trip-site .trip-hero{border:0;outline:0;margin:0;background:transparent;
 }body[data-oe-template="02-scrapbook"] .trip-site .trip-hero-visual{inset:-1px;width:calc(100% + 2px);height:calc(100% + 2px);background:transparent;
-}body[data-oe-template="02-scrapbook"] .trip-site .trip-hero-visual .kv{inset:0;width:100%;height:100%;
- background-image:var(--oe-hero-image-desktop,none)!important;
- background-size:cover!important;background-repeat:no-repeat!important;
- background-position:var(--oe-hero-focal-desktop,center)!important;
+}body[data-oe-template="02-scrapbook"] .trip-site .trip-hero-visual .kv{inset:0;width:100%;height:100%;background-image:var(--oe-hero-image-desktop,none);background-size:cover;background-repeat:no-repeat;background-position:var(--oe-hero-focal-desktop,center);
  filter:none!important;opacity:1;border:0;outline:0;box-shadow:none;
  transform:none!important;
-}body[data-oe-template="02-scrapbook"] .trip-site .trip-hero-visual .kv.empty{
- background-image:none!important;background-color:#c7dedc;
+}body[data-oe-template="02-scrapbook"] .trip-site .trip-hero-visual .kv.empty{background-image:none;background-color:#c7dedc;
 }body[data-oe-template="02-scrapbook"] .trip-site .trip-hero:before,body[data-oe-template="02-scrapbook"] .trip-site .trip-hero:after{display:none!important}.trip-site .trip-event-fact .venue-nav{
  display:inline-flex!important;align-items:center;gap:5px;color:inherit;text-decoration:none;cursor:pointer;min-width:0;
-}.trip-site .trip-event-fact .venue-nav:hover{text-decoration:underline;text-underline-offset:3px}.trip-site .trip-event-fact .venue-nav strong{color:inherit;font:inherit;overflow-wrap:anywhere}@media(max-width:900px){body[data-oe-template="02-scrapbook"] .trip-site .trip-hero-visual .kv{
- background-image:var(--oe-hero-image-mobile,var(--oe-hero-image-desktop,none))!important;
- background-position:var(--oe-hero-focal-mobile,center)!important;
+}.trip-site .trip-event-fact .venue-nav:hover{text-decoration:underline;text-underline-offset:3px}.trip-site .trip-event-fact .venue-nav strong{color:inherit;font:inherit;overflow-wrap:anywhere}@media(max-width:900px){body[data-oe-template="02-scrapbook"] .trip-site .trip-hero-visual .kv{background-image:var(--oe-hero-image-mobile,var(--oe-hero-image-desktop,none));background-position:var(--oe-hero-focal-mobile,center);
 }
 }
 
