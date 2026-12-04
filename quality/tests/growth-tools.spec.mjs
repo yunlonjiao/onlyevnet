@@ -54,7 +54,10 @@ test('cost estimate adds up expenses and finds the break-even head count',async(
   const cloud=await useCloudPublisher(page);
   await signInCloud(page,cloud,'cost-organizer');
   await page.goto('/admin/');
-  await page.evaluate(()=>localStorage.setItem('onlyevent-admin-projects-v1',JSON.stringify([{id:'c1',name:'春季茶会',templateId:'07-tea-party',status:'draft',siteUrl:'',updatedAt:new Date().toISOString()}])));
+  await page.evaluate(()=>{
+    localStorage.setItem('onlyevent-admin-projects-v1',JSON.stringify([{id:'c1',name:'春季茶会',templateId:'07-tea-party',status:'draft',siteUrl:'',updatedAt:new Date().toISOString()}]));
+    localStorage.setItem('onlyevent-studio-v8:07-tea-party:c1:iframe',JSON.stringify({eventName:'春季茶会'}));
+  });
   await page.reload();
   await page.locator('[data-admin-page="cost"]').click();
   await page.locator('[data-group="venue"] [data-add]').click();
@@ -166,7 +169,10 @@ test('sign-up forms can be created, filled by a visitor, reviewed and exported',
   const cloud=await useCloudPublisher(page);
   await signInCloud(page,cloud,'signup-organizer');
   await page.goto('/admin/');
-  await page.evaluate(()=>localStorage.setItem('onlyevent-admin-projects-v1',JSON.stringify([{id:'su1',name:'秋季展',templateId:'01-ip-only',status:'draft',siteUrl:'',updatedAt:new Date().toISOString()}])));
+  await page.evaluate(()=>{
+    localStorage.setItem('onlyevent-admin-projects-v1',JSON.stringify([{id:'su1',name:'秋季展',templateId:'01-ip-only',status:'draft',siteUrl:'',updatedAt:new Date().toISOString()}]));
+    localStorage.setItem('onlyevent-studio-v8:01-ip-only:su1:iframe',JSON.stringify({eventName:'秋季展'}));
+  });
   await page.reload();
   await page.locator('[data-admin-page="signup"]').click();
   await page.locator('[data-new="cos"]').click();
