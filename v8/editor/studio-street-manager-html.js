@@ -1,3 +1,4 @@
+import {boothStreetName} from '/v8/shared/booth-street.js';
 import {streetGroups} from '/v8/renderer/street-spotlight.js';
 import {mediaFieldHtml} from './media-field-html.js';
 import {fieldRow, fieldsBlock} from './studio-inspector-primitives.js';
@@ -25,12 +26,7 @@ export function streetListHtml(state,escapeHtml){
     '<div class="street-list">'+(rows||'<div class="sidebar-content-empty">还没有街道，点击上方按钮添加。</div>')+'</div></div>';
 }
 
-function boothStreetName(booth){
-  const raw=String(booth?.street||'').trim();
-  if(raw)return raw;
-  const letter=(String(booth?.no||'').trim().match(/^[A-Za-z]/)||[])[0];
-  return letter?letter.toUpperCase()+' 区':'未分街道';
-}
+
 
 export function streetDetailHtml(state,escapeHtml,name){
   const group=streetSummaries(state).find((g)=>String(g.name||'')===name)||{name,count:0,from:'',to:''};

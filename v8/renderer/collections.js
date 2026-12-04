@@ -1,3 +1,4 @@
+import {boothStreetName} from '/v8/shared/booth-street.js';
 import {spotlightItems,mountProductSpotlight} from '/v8/renderer/product-spotlight.js';
 import {streetGroups,mountStreetCard,mountStreetLegend,mountProductTiles,mountStreetBanners} from '/v8/renderer/street-spotlight.js';
 import {mountHeroCarousel} from '/v8/renderer/hero-carousel.js';
@@ -688,13 +689,7 @@ export function createCollections({qs:$,qsa:qa,escapeHtml:esc,getState,getMode,s
   }
   const escStreet=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   function streetNameOf(state,cards){return null}
-  function boothStreetName(booth){
-    const raw=String(booth?.street||'').trim();
-    if(raw)return raw;
-    const letter=(String(booth?.no||'').trim().match(/^[A-Za-z]/)||[])[0];
-    return letter?letter.toUpperCase()+' 区':'未分街道';
-  }
-  function applyStreetFilter(name){
+    function applyStreetFilter(name){
     const state=getState(),picked=String(name||'');
     const boothById=new Map((state.booths||[]).map(b=>[String(b.id),b]));
     qa('[data-directory-card]').forEach(card=>{
