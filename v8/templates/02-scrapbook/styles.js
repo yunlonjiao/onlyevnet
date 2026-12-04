@@ -9,5 +9,6 @@ import {entranceStyle} from './styles/entrance.js';
 import {qaBaseStyle} from './styles/qa-base.js';
 import {qaTicketsStyle} from './styles/qa-tickets.js';
 import {qaSocialStyle} from './styles/qa-social.js';
+import {sponsorsStyle} from './styles/sponsors.js';
 
-export const previewStyle = [baseStyle, layoutStyle, homepageStyle, componentsStyle, motionStyle, featuresStyle, pagesStyle, entranceStyle, qaBaseStyle, qaTicketsStyle, qaSocialStyle].join('');
+export const previewStyle = [baseStyle, layoutStyle, homepageStyle, componentsStyle, motionStyle, featuresStyle, pagesStyle, entranceStyle, qaBaseStyle, qaTicketsStyle, qaSocialStyle, sponsorsStyle].join('');
