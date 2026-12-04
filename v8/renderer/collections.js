@@ -638,7 +638,11 @@ export function createCollections({qs:$,qsa:qa,escapeHtml:esc,getState,getMode,s
       if(section)section.hidden=!on('activities')||(!items.length&&!edit);
     }
   }
+  let lastCollectionsSignature='';
   function renderCollections(){
+    const signature=JSON.stringify(getState());
+    if(signature===lastCollectionsSignature)return;
+    lastCollectionsSignature=signature;
     renderProductSpotlight();renderCatalogueBook();renderRibbon();renderTickets();renderSchedule();renderGuide();renderMap();renderBooths();renderGuests();renderHomeMirrors();renderUpdates();renderCommunity();renderSponsors();renderCustomPages();renderOptionalPages();renderFooter();
     enhanceImages();
   }
