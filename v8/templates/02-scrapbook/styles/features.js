@@ -17,8 +17,7 @@ export const featuresStyle = `/* Feature v8.40.51: consistent full-width editori
 }.trip-site .trip-feature .featured-activity-media,.trip-site .trip-feature .scrap-activity-photo{
   display:block!important;position:relative;aspect-ratio:16/9;width:100%;height:auto;max-height:none;min-height:0;padding:0;margin:0;border:0;background:#dbe7e2;overflow:hidden!important;
 }.trip-site .trip-feature .featured-activity-media img,.trip-site .trip-feature .scrap-activity-photo img{
-  display:block!important;position:absolute;inset:0;width:100%;height:100%;max-width:none;
-  object-fit:cover!important;object-position:center!important;background:transparent;padding:0;
+  display:block!important;position:absolute;inset:0;width:100%;height:100%;max-width:none;object-fit:cover;object-position:center;background:transparent;padding:0;
 }.trip-site .trip-feature .featured-activity-copy{background:#fff;color:#293946;padding:clamp(17px,2.2vw,30px);
 }@media(max-width:900px){.trip-site .trip-feature.oe-editorial-section{display:grid!important;grid-template-columns:1fr;padding:0;gap:0}.trip-site .trip-feature.oe-editorial-section>header{grid-column:1;grid-row:1;background:#c9fb62}.trip-site .trip-feature.oe-editorial-section>.featured-activity-grid{grid-column:1;grid-row:2;display:grid!important;grid-template-columns:minmax(0,1fr);gap:18px;padding:clamp(18px,4vw,32px);min-height:0;background:#e9f0ed;border:0;
 }.trip-site .trip-feature .featured-activity-grid>*{position:relative;grid-column:auto;grid-row:auto;margin:0;width:100%;transform:none!important;
@@ -122,7 +121,7 @@ export const featuresStyle = `/* Feature v8.40.51: consistent full-width editori
 }/* Enlarge the venue map's actual display area without cropping uploaded plans. */
 .trip-site .trip-map.oe-editorial-section>.trip-map-paper{padding:clamp(12px,1.6vw,24px);
 }.trip-site .trip-map-paper .map-static{height:clamp(370px,42vw,640px);max-height:640px;
-}.trip-site .trip-map-paper .map-static img{width:100%;height:100%;object-fit:contain!important;
+}.trip-site .trip-map-paper .map-static img{width:100%;height:100%;object-fit:contain;
 }@media(max-width:900px){.trip-site .trip-feature .featured-activity-grid{gap:20px}.trip-site .trip-ticket-list .scrap-pass{min-height:145px}.trip-site .trip-ticket-list .scrap-pass-main{padding:17px 19px}.trip-site .trip-map.oe-editorial-section>.trip-map-paper{padding:14px}.trip-site .trip-map-paper .map-static{height:clamp(330px,60vw,540px)}
 }/* v8.40.55: taller feature cards with safe 3-line copy and top-right action.
    Direct-child anchors stay within each card's right-hand content column. */
@@ -176,8 +175,7 @@ export const featuresStyle = `/* Feature v8.40.51: consistent full-width editori
 }.trip-site .trip-map-paper .map-static{width:100%;height:clamp(370px,42vw,640px);max-height:640px;background:#e8eeec;
  overflow:hidden!important;
 }.trip-site .trip-map-paper .map-static img{
- display:block!important;width:100%;height:100%;
- object-fit:cover!important;object-position:center!important;padding:0;margin:0;max-width:none;
+ display:block!important;width:100%;height:100%;object-fit:cover;object-position:center;padding:0;margin:0;max-width:none;
 }@media(max-width:900px){.trip-site .trip-map.oe-editorial-section>.trip-map-paper{padding:0}.trip-site .trip-ticket-list .scrap-pass{min-height:175px}
 }/* v8.40.57 — undo mistaken full-width feature cards.
    Restore three staggered magazine widths and increase only their height. */
@@ -226,8 +224,7 @@ body[data-oe-template="02-scrapbook"] .trip-site .trip-hero{border:0;outline:0;m
 }body[data-oe-template="02-scrapbook"] .trip-site .trip-hero-visual .kv.empty{
  background-image:none!important;background-color:#c7dedc;
 }body[data-oe-template="02-scrapbook"] .trip-site .trip-hero:before,body[data-oe-template="02-scrapbook"] .trip-site .trip-hero:after{display:none!important}.trip-site .trip-event-fact .venue-nav{
- display:inline-flex!important;align-items:center;gap:5px;color:inherit;text-decoration:none;
- cursor:pointer!important;min-width:0;
+ display:inline-flex!important;align-items:center;gap:5px;color:inherit;text-decoration:none;cursor:pointer;min-width:0;
 }.trip-site .trip-event-fact .venue-nav:hover{text-decoration:underline;text-underline-offset:3px}.trip-site .trip-event-fact .venue-nav strong{color:inherit;font:inherit;overflow-wrap:anywhere}@media(max-width:900px){body[data-oe-template="02-scrapbook"] .trip-site .trip-hero-visual .kv{
  background-image:var(--oe-hero-image-mobile,var(--oe-hero-image-desktop,none))!important;
  background-position:var(--oe-hero-focal-mobile,center)!important;
