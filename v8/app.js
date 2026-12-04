@@ -66,7 +66,6 @@ import {createProductInspector} from '/v8/editor/studio-product-inspector.js';
 import {createStreetManager} from '/v8/editor/studio-street-manager.js';
 import {createEntryAnimationInspector} from '/v8/editor/studio-entry-animation.js';
 import {createImageInspector} from '/v8/editor/studio-image-inspector.js';
-import {createImageCropper} from '/v8/editor/studio-image-cropper.js';
 import {migrateDeviceImageTwins} from '/v8/editor/studio-image-variants.js';
 
 import {blobToDataUrl} from '/v8/editor/studio-blob.js';
@@ -682,11 +681,17 @@ function openImageInspector(path){
   if(path==='heroImage'&&state.templateId!=='04-creator-catalogue'){openHeroTitleInspector();return}
   imageInspectorUi.open(path);
 }
-function openImageCropper(src,path,returnCollection,returnIndex,ownedUrl){cropperUi.open(src,path,returnCollection,returnIndex,ownedUrl)}
-function closeImageCropper(){cropperUi.close()}
-
-const cropperUi=createImageCropper({$,getState:()=>state,send,setDeep,checkpoint,toast,storeCroppedImage,imageSlotConfig,imageSlotConfigForTwin,createStudioCropper,loadStudioCropper,openImageInspector,refreshHero:openHeroTitleInspector,renderRecapDialog,openEntryAnimationInspector,openCustomPageItemInspector,openProductInspector,openItemInspector});
-cropperUi.bind();
+let cropperUi=null,cropperUiPromise=null;
+function ensureCropperUi(){
+ if(cropperUiPromise)return cropperUiPromise;
+ cropperUiPromise=import('/v8/editor/studio-image-cropper.js').then(({createImageCropper})=>{
+  cropperUi=createImageCropper({$,getState:()=>state,send,setDeep,checkpoint,toast,storeCroppedImage,imageSlotConfig,imageSlotConfigForTwin,createStudioCropper,loadStudioCropper,openImageInspector,refreshHero:openHeroTitleInspector,renderRecapDialog,openEntryAnimationInspector,openCustomPageItemInspector,openProductInspector,openItemInspector});
+  cropperUi.bind();return cropperUi;
+ });
+ return cropperUiPromise;
+}
+function openImageCropper(src,path,returnCollection,returnIndex,ownedUrl){ensureCropperUi().then(ui=>ui.open(src,path,returnCollection,returnIndex,ownedUrl)).catch(err=>{console.error('[OnlyEvent crop]',err);toast('图片编辑器加载失败')})}
+function closeImageCropper(){cropperUi?.close()}
 initDeviceControls({$,canvas,setStudioDevice});
 function __openPreviewTab(){
  const projectId=state.projectId||'default';
