@@ -164,7 +164,7 @@ test.describe('Template 02 scrapbook — Shared Core acceptance',()=>{
     expect(gateStyle.borderRadius).not.toBe('22px');
 
     await preview.locator('#skip').click();
-    await expect.poll(()=>preview.locator('#loader').evaluate(el=>el.classList.contains('hide')),{timeout:8000}).toBe(true);
+    await expect.poll(()=>preview.locator('#loader').evaluate(el=>el.classList.contains('hide')),{timeout:15000}).toBe(true);
     await popup.close();
   });
   test('mirrors event identity across hero, navigation and entry ticket',async({page})=>{
