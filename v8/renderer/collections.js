@@ -1,3 +1,4 @@
+import {socialPlatformHost, socialPlatformMeta, socialPlatformName as guestPlatformName} from '/v8/shared/social-platform.js';
 import {boothStreetName} from '/v8/shared/booth-street.js';
 import {spotlightItems,mountProductSpotlight} from '/v8/renderer/product-spotlight.js';
 import {streetGroups,mountStreetCard,mountStreetLegend,mountProductTiles,mountStreetBanners} from '/v8/renderer/street-spotlight.js';
@@ -397,47 +398,10 @@ export function createCollections({qs:$,qsa:qa,escapeHtml:esc,getState,getMode,s
     apply();
   }
 
-  function guestPlatformName(url){
-    const raw=String(url||'').trim();if(!raw)return '';
-    let host='';
-    try{host=new URL(/^https?:\/\//i.test(raw)?raw:'https://'+raw).hostname.toLowerCase().replace(/^www\./,'')}catch{}
-    if(/(^|\.)bilibili\.com$/.test(host)||host==='b23.tv')return 'Bilibili';
-    if(/(^|\.)xiaohongshu\.com$/.test(host)||host==='xhslink.com')return '小红书';
-    if(/(^|\.)douyin\.com$/.test(host)||host==='v.douyin.com')return '抖音';
-    if(/(^|\.)weibo\.com$/.test(host)||host==='weibo.cn')return '微博';
-    if(host==='x.com'||host==='twitter.com'||host.endsWith('.twitter.com'))return 'X / Twitter';
-    if(host==='youtube.com'||host.endsWith('.youtube.com')||host==='youtu.be')return 'YouTube';
-    if(host==='instagram.com'||host.endsWith('.instagram.com'))return 'Instagram';
-    if(host==='tiktok.com'||host.endsWith('.tiktok.com'))return 'TikTok';
-    if(host==='pixiv.net'||host.endsWith('.pixiv.net'))return 'Pixiv';
-    if(host==='lofter.com'||host.endsWith('.lofter.com'))return 'LOFTER';
-    if(host==='facebook.com'||host.endsWith('.facebook.com'))return 'Facebook';
-    if(host==='twitch.tv'||host.endsWith('.twitch.tv'))return 'Twitch';
-    return host||'个人主页';
-  }
-  function guestPlatformHost(url){
-    const raw=String(url||'').trim();if(!raw)return '';
-    let host='';
-    try{host=new URL(/^https?:\/\//i.test(raw)?raw:'https://'+raw).hostname.toLowerCase().replace(/^www\./,'')}catch{}
-    return host;
-  }
-  function guestPlatformMeta(url){
-    const host=guestPlatformHost(url);
-    if(/(^|\.)bilibili\.com$/.test(host)||host==='b23.tv')return {name:'Bilibili',slug:'bilibili'};
-    if(/(^|\.)xiaohongshu\.com$/.test(host)||host==='xhslink.com')return {name:'小红书',slug:'xiaohongshu'};
-    if(/(^|\.)douyin\.com$/.test(host)||host==='v.douyin.com')return {name:'抖音',slug:'douyin'};
-    if(/(^|\.)weibo\.com$/.test(host)||host==='weibo.cn')return {name:'微博',slug:'sinaweibo'};
-    if(host==='x.com'||host==='twitter.com'||host.endsWith('.twitter.com'))return {name:'X / Twitter',slug:'x'};
-    if(host==='youtube.com'||host.endsWith('.youtube.com')||host==='youtu.be')return {name:'YouTube',slug:'youtube'};
-    if(host==='instagram.com'||host.endsWith('.instagram.com'))return {name:'Instagram',slug:'instagram'};
-    if(host==='tiktok.com'||host.endsWith('.tiktok.com'))return {name:'TikTok',slug:'tiktok'};
-    if(host==='pixiv.net'||host.endsWith('.pixiv.net'))return {name:'Pixiv',slug:'pixiv'};
-    if(host==='lofter.com'||host.endsWith('.lofter.com'))return {name:'LOFTER',slug:'lofter'};
-    if(host==='facebook.com'||host.endsWith('.facebook.com'))return {name:'Facebook',slug:'facebook'};
-    if(host==='twitch.tv'||host.endsWith('.twitch.tv'))return {name:'Twitch',slug:'twitch'};
-    return {name:host||'个人主页',slug:''};
-  }
-  function guestPlatformName(url){return guestPlatformMeta(url).name}
+  
+  
+  
+  
   function guestPlatformIcon(url){
     const meta=guestPlatformMeta(url),host=guestPlatformHost(url);
     if(meta.slug)return 'https://cdn.simpleicons.org/'+encodeURIComponent(meta.slug);

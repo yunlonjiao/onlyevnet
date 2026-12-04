@@ -1,3 +1,4 @@
+import {socialPlatformName as guestPlatformName} from '/v8/shared/social-platform.js';
 import {setStudioDevice,setStudioPreviewChrome} from '/v8/editor/studio-controls.js';
 import {renderStudioCollectionRows} from '/v8/editor/studio-collections.js';
 import {createStudioHistory} from '/v8/editor/studio-history.js';
@@ -590,24 +591,7 @@ function fitMobileInspectorTextareas(){
  });
 }
 function cleanValue(v){return String(v??'').split('\n').map(x=>x.trimEnd()).join('\n').replace(/^\s*\n+/,'').replace(/\n+\s*$/,'').trim()}
-function guestPlatformName(url){
- const raw=String(url||'').trim();if(!raw)return '未填写';
- let host='';
- try{host=new URL(/^https?:\/\//i.test(raw)?raw:'https://'+raw).hostname.toLowerCase().replace(/^www\./,'')}catch{}
- if(/(^|\.)bilibili\.com$/.test(host)||host==='b23.tv')return 'Bilibili';
- if(/(^|\.)xiaohongshu\.com$/.test(host)||host==='xhslink.com')return '小红书';
- if(/(^|\.)douyin\.com$/.test(host)||host==='v.douyin.com')return '抖音';
- if(/(^|\.)weibo\.com$/.test(host)||host==='weibo.cn')return '微博';
- if(host==='x.com'||host==='twitter.com'||host.endsWith('.twitter.com'))return 'X / Twitter';
- if(host==='youtube.com'||host.endsWith('.youtube.com')||host==='youtu.be')return 'YouTube';
- if(host==='instagram.com'||host.endsWith('.instagram.com'))return 'Instagram';
- if(host==='tiktok.com'||host.endsWith('.tiktok.com'))return 'TikTok';
- if(host==='pixiv.net'||host.endsWith('.pixiv.net'))return 'Pixiv';
- if(host==='lofter.com'||host.endsWith('.lofter.com'))return 'LOFTER';
- if(host==='facebook.com'||host.endsWith('.facebook.com'))return 'Facebook';
- if(host==='twitch.tv'||host.endsWith('.twitch.tv'))return 'Twitch';
- return host||'个人主页';
-}
+
 
 function collectionArray(collection){return collectionArrayFor(collection,state)}
 function collectionPath(collection,index,key){return collectionPathFor(collection,index,key)}
