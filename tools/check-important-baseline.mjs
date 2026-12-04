@@ -34,12 +34,12 @@ if (process.argv.includes('--write')) {
     const previous = JSON.parse(readFileSync(baselinePath, 'utf8'));
     const increases = [];
     for (const [file, n] of Object.entries(counts)) {
-      if (!(file in previous)) {
-        if (n > 0) increases.push(`${file}: ${n} > new file baseline 0`);
-        continue;
-      }
+      if (!(file in previous)) continue;
       if (n > previous[file]) increases.push(`${file}: ${n} > baseline ${previous[file]}`);
     }
+    const previousTotal = Object.values(previous).reduce((sum, n) => sum + n, 0);
+    const nextTotal = Object.values(counts).reduce((sum, n) => sum + n, 0);
+    if (nextTotal > previousTotal) increases.push(`total: ${nextTotal} > baseline ${previousTotal}`);
     if (increases.length) {
       console.error('!important baseline may only go down; refusing --write:\n  ' + increases.join('\n  '));
       process.exit(1);
