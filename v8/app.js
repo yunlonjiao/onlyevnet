@@ -13,6 +13,7 @@ import {createPreviewFrame} from '/v8/editor/studio-preview-frame.js';
 import {createImageSlotController} from '/v8/editor/studio-image-slot-controller.js';
 import {createInspectorShell} from '/v8/editor/studio-inspector-shell.js';
 import {createPublishRecordController} from '/v8/editor/studio-publish-record-controller.js';
+import {bindRendererMessages} from '/v8/editor/studio-renderer-messages.js';
 import {bindStudioField} from '/v8/editor/studio-field.js';
 import {renderInspector,syncStudioIdentity as renderStudioIdentity,migrateDemoEventName} from '/v8/editor/studio-chrome.js';
 import {streetGroups} from '/v8/renderer/street-spotlight.js';
@@ -365,56 +366,37 @@ function bindModuleControls(){
 }
 
 
-window.addEventListener('message',e=>{
- if(e.origin!==ORIGIN||e.source!==previewFrame.frame?.contentWindow)return;
- const m=e.data||{};
- if(m.type==='OE_READY'){if(previewFrame.ready)return;previewFrame.markReady();send({type:'OE_INIT_STATE',state,mode:preview?'preview':'edit',page:currentPage});return}
- if(m.type==='OE_RENDER_ERROR'){toast(m.stage==='fallback'?'预览加载失败':'模块加载异常，已自动切换安全渲染');return}
- if(m.type==='OE_PAGE_NAVIGATED'){
-   const page=String(m.page||'home');
-   if(currentPage==='animation')return;
-   if(page===currentPage)return;
-   setWorkspace('pages');syncStudioPageUI(page,{openContent:true});showInspectorEmpty();
-   return
- }
- if(m.type==='OE_SELECT_FIELD'){document.querySelectorAll('[data-content-manager]').forEach(x=>x.classList.remove('active'));syncCanvasSelection(m.path);focusCheckpointTaken=false;openFieldInspector(m.path);openInspectorSheetOnPhone();return}
- if(m.type==='OE_FIELD_FOCUS'){if(!focusCheckpointTaken){checkpoint();focusCheckpointTaken=true}return}
- if(m.type==='OE_FIELD_CHANGE'){
- setDeep(m.path,m.value);
- send({type:'OE_PATCH_FIELD',path:m.path,value:m.value});
- const f=$('#fieldInput');if(f&&f.dataset.path===m.path)f.value=m.value;
- const linked=inspector.querySelector('[data-sync-path="'+CSS.escape(m.path)+'"]');if(linked)linked.value=m.value;
- return
-}
- if(m.type==='OE_SELECT_IMAGE'){document.querySelectorAll('[data-content-manager]').forEach(x=>x.classList.remove('active'));syncCanvasSelection(m.path);openImageInspector(m.path);return}
- if(m.type==='OE_SELECT_CUSTOM_PAGE'){
-   const key=customPageKey(m.pageId);setWorkspace('pages');syncStudioPageUI(key,{openContent:false});renderPageContentNav(key,{openDefault:false});openCustomPageSettings(m.pageId);return
- }
- if(m.type==='OE_SELECT_CUSTOM_ITEM'){
-   const key=customPageKey(m.pageId);setWorkspace('pages');syncStudioPageUI(key,{openContent:false});renderPageContentNav(key,{openDefault:false});
-   const nav=$('#pageContentNav');nav?.querySelector('[data-custom-page-nav="items"]')?.classList.add('active');
-   openCustomPageItemsManager(m.pageId,m.index);openCustomPageItemInspector(m.pageId,m.index);return
- }
- if(m.type==='OE_SELECT_COLLECTION'){
-   const page=collectionStudioPage(m.collection);
-   setWorkspace('pages');syncStudioPageUI(page,{openContent:false});renderPageContentNav(page,{openDefault:false});
-   openCollectionManager(m.collection);setPageContentActive({collection:m.collection});showInspectorEmpty();return
- }
- if(m.type==='OE_SELECT_ITEM'){
-   const page=collectionStudioPage(m.collection);
-   setWorkspace('pages');syncStudioPageUI(page,{openContent:false});renderPageContentNav(page,{openDefault:false});
-   openCollectionManager(m.collection,m.index);setPageContentActive({collection:m.collection});openItemInspector(m.collection,m.index);return
- }
- if(m.type==='OE_SELECT_PRODUCT'){
-   const boothIndex=Number(m.boothIndex),productIndex=Number(m.productIndex);
-   if(!Number.isInteger(boothIndex)||!Number.isInteger(productIndex))return;
-   setWorkspace('pages');syncStudioPageUI('booths',{openContent:false});renderPageContentNav('booths',{openDefault:false});
-   openCollectionManager('booths',boothIndex);setPageContentActive({collection:'booths'});
-   openProductInspector(boothIndex,productIndex,{focusImage:!!m.focusImage});
-   return
- }
-
- if(m.type==='OE_EXPORT_HTML_RESULT'){if(exportWaiters.length){exportWaiters.shift()(m.html);return}if(publishIntent==='download'){publishIntent='site';downloadPublishedHtml(m.html)}else publishGeneratedHtml(m.html);return}
+bindRendererMessages({
+ origin:ORIGIN,
+ getFrame:()=>previewFrame.frame,
+ isReady:()=>previewFrame.ready,
+ markReady:()=>previewFrame.markReady(),
+ getState:()=>state,
+ send,
+ getPreview:()=>preview,
+ getPage:()=>currentPage,
+ toast,
+ onPageNavigated(page){
+  if(currentPage==='animation'||page===currentPage)return;
+  setWorkspace('pages');syncStudioPageUI(page,{openContent:true});showInspectorEmpty();
+ },
+ onSelectField(path){
+  document.querySelectorAll('[data-content-manager]').forEach(x=>x.classList.remove('active'));
+  syncCanvasSelection(path);focusCheckpointTaken=false;openFieldInspector(path);openInspectorSheetOnPhone();
+ },
+ onFieldFocus(){if(!focusCheckpointTaken){checkpoint();focusCheckpointTaken=true}},
+ onFieldChange(path,value){
+  setDeep(path,value);send({type:'OE_PATCH_FIELD',path,value});
+  const f=$('#fieldInput');if(f&&f.dataset.path===path)f.value=value;
+  const linked=inspector.querySelector('[data-sync-path="'+CSS.escape(path)+'"]');if(linked)linked.value=value;
+ },
+ onSelectImage(path){document.querySelectorAll('[data-content-manager]').forEach(x=>x.classList.remove('active'));syncCanvasSelection(path);openImageInspector(path)},
+ onCustomPage(id){const key=customPageKey(id);setWorkspace('pages');syncStudioPageUI(key,{openContent:false});renderPageContentNav(key,{openDefault:false});openCustomPageSettings(id)},
+ onCustomItem(id,index){const key=customPageKey(id);setWorkspace('pages');syncStudioPageUI(key,{openContent:false});renderPageContentNav(key,{openDefault:false});$('#pageContentNav')?.querySelector('[data-custom-page-nav="items"]')?.classList.add('active');openCustomPageItemsManager(id,index);openCustomPageItemInspector(id,index)},
+ onCollection(collection){const page=collectionStudioPage(collection);setWorkspace('pages');syncStudioPageUI(page,{openContent:false});renderPageContentNav(page,{openDefault:false});openCollectionManager(collection);setPageContentActive({collection});showInspectorEmpty()},
+ onItem(collection,index){const page=collectionStudioPage(collection);setWorkspace('pages');syncStudioPageUI(page,{openContent:false});renderPageContentNav(page,{openDefault:false});openCollectionManager(collection,index);setPageContentActive({collection});openItemInspector(collection,index)},
+ onProduct(booth,product,focusImage){if(!Number.isInteger(booth)||!Number.isInteger(product))return;setWorkspace('pages');syncStudioPageUI('booths',{openContent:false});renderPageContentNav('booths',{openDefault:false});openCollectionManager('booths',booth);setPageContentActive({collection:'booths'});openProductInspector(booth,product,{focusImage})},
+ onExport(html){if(exportWaiters.length){exportWaiters.shift()(html);return}if(publishIntent==='download'){publishIntent='site';downloadPublishedHtml(html)}else publishGeneratedHtml(html)}
 });
 function downloadPublishedHtml(html){
  downloadStudioHtml(html,state.eventName||'onlyevent');
