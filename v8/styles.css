@@ -603,7 +603,7 @@ body.previewing .canvas-stage:before{display:none}
 .crop-workspace{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(280px,.95fr);gap:18px;padding:18px 24px 20px;min-height:0;background:#fff}
 .crop-pane{min-width:0;display:grid;grid-template-rows:auto minmax(0,1fr);gap:10px}
 .crop-pane-label{font-size:13px;font-weight:800;color:#8b8b95}
-.crop-pane-source{padding-right:0;border-right:1px solid #ececf1}
+.crop-pane-source{padding-right:0;border-right:0}
 .crop-stage{min-height:0;height:100%;border-radius:12px;background:#3c3c42}
 .crop-pane-preview{align-content:start}
 .crop-preview-shell{width:100%;min-height:220px;display:grid;place-items:start center;overflow:auto;border-radius:12px;background:#f6f6f8;padding:0}

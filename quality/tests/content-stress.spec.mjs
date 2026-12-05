@@ -165,9 +165,9 @@ test('desktop crop selection can be dragged without resetting',async({page})=>{
     const image=box('#cropStage cropper-image'),pane=box('.crop-pane-source');
     return {imageLeft:image.left,imageRight:image.right,paneLeft:pane.left,paneRight:pane.right};
   });
-  // The crop image must touch the source pane on both sides; only the 1px divider may remain.
-  expect(Math.abs(edges.imageLeft-edges.paneLeft)).toBeLessThanOrEqual(2);
-  expect(Math.abs(edges.imageRight-edges.paneRight)).toBeLessThanOrEqual(2);
+  // The crop image must touch the source pane exactly on both sides.
+  expect(edges.imageLeft).toBe(edges.paneLeft);
+  expect(edges.imageRight).toBe(edges.paneRight);
   const before=await selection.evaluate(node=>{
     const box=node.getBoundingClientRect();
     return {x:node.x,y:node.y,left:box.left,top:box.top,handles:node.querySelectorAll('cropper-handle').length};
