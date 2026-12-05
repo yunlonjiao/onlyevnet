@@ -1,7 +1,7 @@
 /* 05 warmStage styles. */
 export const warmStage=String.raw`
-html[data-oe-template="05-live-poster"] #home-guide .guide-detail-grid,html[data-oe-template="06-band-live"] #home-guide .guide-detail-grid{grid-template-columns:1fr!important;display:grid!important;gap:14px!important}
-html[data-oe-template="05-live-poster"] #home-guide .guide-card,html[data-oe-template="06-band-live"] #home-guide .guide-card{color:var(--ls-soft,#33251c);background:#fffdf7!important;border:1px solid var(--ls-line,#e3d1b8)!important;border-radius:14px;padding:16px 18px!important}
+html[data-oe-template="05-live-poster"] #home-guide .guide-detail-grid,html[data-oe-template="06-band-live"] #home-guide .guide-detail-grid{grid-template-columns:1fr!important;display:grid!important;gap:14px}
+html[data-oe-template="05-live-poster"] #home-guide .guide-card,html[data-oe-template="06-band-live"] #home-guide .guide-card{color:var(--ls-soft,#33251c);background:#fffdf7!important;border:1px solid var(--ls-line,#e3d1b8);border-radius:14px;padding:16px 18px}
 html[data-oe-template="05-live-poster"] #home-guide .guide-card *,html[data-oe-template="06-band-live"] #home-guide .guide-card *{color:inherit}
 html[data-oe-template="05-live-poster"] #home-guide .guide-card h3,html[data-oe-template="06-band-live"] #home-guide .guide-card h3{color:#b23a22}
 html[data-oe-template="05-live-poster"] .guest-related-links a,html[data-oe-template="06-band-live"] .guest-related-links a{pointer-events:none!important;color:#8a6a52;text-decoration:none;border-color:#e3d1b8!important}
@@ -10,15 +10,15 @@ html[data-oe-template="05-live-poster"] #home-guide .section-back{display:none!i
 /* The inline 观演秩序 section mounts its cards in .guide-detail-content; the shared renderer keeps
    a 112px index rail column for Template 01's guide page, which this template does not use. */
 html[data-oe-template="05-live-poster"] #home-guide .guide-detail-grid{display:block!important}
-html[data-oe-template="05-live-poster"] #home-guide .guide-detail-content{display:grid!important;grid-template-columns:repeat(auto-fit,minmax(280px,1fr))!important;gap:16px!important}
-.ls-site #updates{padding-top:72px!important}.ls-site .ls-news-head{margin-bottom:20px!important}
+html[data-oe-template="05-live-poster"] #home-guide .guide-detail-content{display:grid!important;grid-template-columns:repeat(auto-fit,minmax(280px,1fr))!important;gap:16px}
+.ls-site #updates{padding-top:72px}.ls-site .ls-news-head{margin-bottom:20px}
 .ls-site .live-pass-band{background:var(--ls-pink)!important;color:#fff}
 .ls-site .live-pass-price{color:var(--ls-cyan)}
 .ls-site .live-pass{border-color:var(--ls-line)!important;background:#fffdf7!important}
-.ls-site .ls-news-list .live-update{display:grid!important;grid-template-columns:44px 64px minmax(0,1fr) 20px!important;align-items:center!important;gap:12px!important;background:#fffdf7!important;border:1px solid var(--ls-line)!important;border-radius:14px;padding:14px 16px!important;margin-bottom:10px!important}
+.ls-site .ls-news-list .live-update{display:grid!important;grid-template-columns:44px 64px minmax(0,1fr) 20px!important;align-items:center!important;gap:12px;background:#fffdf7!important;border:1px solid var(--ls-line);border-radius:14px;padding:14px 16px;margin-bottom:10px}
 .ls-site .ls-news-list .live-update span{font-style:italic;font-weight:900;color:var(--ls-pink)}
 .ls-site .ls-news-list .live-update time{color:#8a6a52}
-.ls-site .ls-news-list .live-update b{color:var(--ls-soft);font-size:15px!important}
+.ls-site .ls-news-list .live-update b{color:var(--ls-soft);font-size:15px}
 html[data-oe-template="05-live-poster"] .footer{display:none!important}
 
 html[data-oe-template="05-live-poster"] #home-guests .section-back{display:none!important}
@@ -33,7 +33,7 @@ html[data-oe-template="05-live-poster"] #home-guests .section-back{display:none!
 .ls-site .nav .brand{color:#b23a22}
 .ls-site .ls-btn{background:#fffaf0!important;color:#3a2b22;border-color:#d9c6ae!important;box-shadow:0 4px 0 #0001}
 .ls-site .ls-btn.pink,.ls-site .ls-btn.yellow{background:#d8452b!important;color:#fff;box-shadow:0 4px 0 #0001}
-.ls-site .pill{background:#fffaf0!important;color:#8a4a33;border-color:#d9c6ae!important}.ls-site .pill,.ls-site .pill *{color:#8a4a33}.ls-site .event-status-badge{background:#fffaf0!important;color:#8a4a33;border:1px solid #d9c6ae!important}
+.ls-site .pill{background:#fffaf0!important;color:#8a4a33;border-color:#d9c6ae!important}.ls-site .pill,.ls-site .pill *{color:#8a4a33}.ls-site .event-status-badge{background:#fffaf0!important;color:#8a4a33;border:1px solid #d9c6ae}
 .ls-site .section{background:#fffdf7!important;border-color:#e3d1b8!important;box-shadow:0 10px 30px #b23a2210}
 .ls-site .section h2,.ls-site .section .eyebrow{color:#b23a22}
 .ls-site .timeline .row,.ls-site .timeline>*{border-color:#e3d1b8!important}
