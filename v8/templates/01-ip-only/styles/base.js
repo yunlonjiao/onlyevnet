@@ -27,6 +27,14 @@ export const baseStyle = `
   --radius:18px;
   --gap:18px;
   --section:82px;
+  --muted:#756d75;
+  --line:#eadfe7;
+  --line-strong:#bfb5bd;
+  --soft:#f3f1f4;
+  --soft-text:#8b8187;
+  --panel-soft:#faf8fb;
+  --panel-warm:#fff8fb;
+  --ticket-paper:#f7f3eb;
 }
 body{
   margin:0;
@@ -52,7 +60,7 @@ a{
 .pill{
   display:inline-flex;
   border:2px solid var(--ink);
-  background:#fff;
+  background:var(--panel);
   border-radius:999px;
   padding:8px 12px;
   font-size:12px;
@@ -78,7 +86,7 @@ a{
   position:fixed;
   inset:0;
   z-index:999;
-  background:linear-gradient(145deg,color-mix(in srgb,var(--entry-accent) 86%,#17151b),var(--entry-accent));
+  background:linear-gradient(145deg,color-mix(in srgb,var(--entry-accent) 86%,var(--ink)),var(--entry-accent));
   display:grid;
   place-items:center;
   transition:opacity .5s,visibility .5s;
@@ -122,7 +130,7 @@ a{
   flex-direction:column;
   justify-content:space-between;
   transform-origin:left center;
-  background:linear-gradient(180deg,#fff,#fff8fb);
+  background:linear-gradient(180deg,var(--panel),var(--panel-warm));
 }
 .ticket-half.left:before,.ticket-half.left:after{
   content:"";
@@ -185,7 +193,7 @@ a{
   right:20px;
   bottom:18px;
   border:2px solid var(--ink);
-  background:#fff;
+  background:var(--panel);
   border-radius:999px;
   padding:9px 13px;
   font-size:11px;
@@ -264,7 +272,7 @@ a{
 .topbar{
   height:34px;
   background:var(--ink);
-  color:#fff;
+  color:var(--panel);
   font-size:11px;
 }
 .topbar .wrap{
@@ -283,7 +291,7 @@ a{
   z-index:50;
   background:color-mix(in srgb,var(--paper) 88%,transparent);
   backdrop-filter:blur(16px);
-  border-bottom:1px solid #eadfe7;
+  border-bottom:1px solid var(--line);
 }
 .nav .wrap{
   height:80px;
@@ -325,7 +333,7 @@ a{
   content:"";
   position:absolute;
   inset:0;
-  background:radial-gradient(circle at 82% 27%,color-mix(in srgb,var(--secondary) 75%,transparent) 0 17%,transparent 18%),radial-gradient(circle at 86% 72%,color-mix(in srgb,var(--accent) 80%,transparent) 0 12%,transparent 13%),linear-gradient(135deg,var(--paper),#fff 62%);
+  background:radial-gradient(circle at 82% 27%,color-mix(in srgb,var(--secondary) 75%,transparent) 0 17%,transparent 18%),radial-gradient(circle at 86% 72%,color-mix(in srgb,var(--accent) 80%,transparent) 0 12%,transparent 13%),linear-gradient(135deg,var(--paper),var(--panel) 62%);
 }
 .hero-grid{
   position:relative;
@@ -388,7 +396,7 @@ a{
   position:absolute;
   left:18px;
   bottom:18px;
-  background:#fff;
+  background:var(--panel);
   border:2px solid var(--ink);
   border-radius:999px;
   padding:7px 11px;
@@ -422,7 +430,7 @@ a{
   right:14px;
   bottom:46px;
   background:var(--primary);
-  color:#fff;
+  color:var(--panel);
   transform:rotate(4deg);
   animation-delay:-2.7s;
 }

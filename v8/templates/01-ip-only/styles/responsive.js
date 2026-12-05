@@ -48,7 +48,7 @@ html[data-oe-template="01-ip-only"][data-oe-template="01-ip-only"] #booths .boot
     padding:0 12px;
     border:1px solid #e4e4e9;
     border-radius:999px;
-    background:#fff;
+    background:var(--panel);
     color:#55525f;
     font-size:12px;
     font-weight:700;
@@ -61,20 +61,20 @@ html[data-oe-template="01-ip-only"][data-oe-template="01-ip-only"] #booths .boot
     height:18px;
     padding:0 5px;
     border-radius:6px;
-    background:#f3f1f4;
-    color:#8b8187;
+    background:var(--soft);
+    color:var(--soft-text);
     font-size:11px;
     font-weight:800;
     line-height:1;
   }
   html[data-oe-template="01-ip-only"][data-oe-template="01-ip-only"] #booths .booth-directory-tools>button[data-directory-saved].active{
-    border-color:#17151b;
-    background:#17151b;
-    color:#fff;
+    border-color:var(--ink);
+    background:var(--ink);
+    color:var(--panel);
   }
   html[data-oe-template="01-ip-only"][data-oe-template="01-ip-only"] #booths .booth-directory-tools>button[data-directory-saved].active>b[data-wishlist-count]{
     background:rgba(255,255,255,.16);
-    color:#fff;
+    color:var(--panel);
   }
 }
 /* P0 usability: mobile tap targets ≥44px (WCAG 2.5.5). Scoped to navigation and CTAs only. */
@@ -177,7 +177,7 @@ html[data-oe-template="01-ip-only"][data-oe-template="01-ip-only"] #updates .upd
     padding:8px 11px;
     border:1.5px solid var(--ink);
     border-radius:999px;
-    background:#fff;
+    background:var(--panel);
     box-shadow:2px 2px 0 var(--ink);
     font-size:12px;
     white-space:nowrap;

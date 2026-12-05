@@ -165,7 +165,7 @@ export const pagesStyle = `
   padding:7px 10px;
   border:2px solid var(--ink);
   border-radius:999px;
-  background:#fff;
+  background:var(--panel);
   box-shadow:4px 4px 0 var(--ink);
   font-size:10px;
   font-weight:950;
@@ -206,7 +206,7 @@ export const pagesStyle = `
   display:grid;
   place-items:center;
   min-height:72px;
-  background:repeating-linear-gradient(135deg,#f1eef4 0 12px,#faf8fb 12px 24px);
+  background:repeating-linear-gradient(135deg,#f1eef4 0 12px,var(--panel-soft) 12px 24px);
   color:#8a838d;
   overflow:hidden;
 }
