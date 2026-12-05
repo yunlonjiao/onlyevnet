@@ -23,3 +23,17 @@ test('01 styles keep the current token and do not revive preset palettes', () =>
   assert.match(previewStyle, /--primary:#ff5f91/);
   assert.doesNotMatch(previewStyle, /data-oe-palette/);
 });
+
+test('01 markup has no duplicate attributes or inline styles', () => {
+  for (const tag of previewBody.match(/<[^>]+>/g) || []) {
+    const names = [...tag.matchAll(/\s([\w:-]+)=/g)].map((match) => match[1]);
+    const duplicates = [...new Set(names.filter((name, index) => names.indexOf(name) !== index))];
+    assert.deepEqual(duplicates, [], `duplicate attribute in ${tag}`);
+  }
+  assert.doesNotMatch(previewBody, /\sstyle="/);
+});
+
+test('01 orbit section uses the named host class instead of an inline position', () => {
+  assert.match(previewBody, /<section class="section orbit-host" id="participation">/);
+  assert.match(previewStyle, /\.orbit-host\{position:relative\}/);
+});
