@@ -43,7 +43,7 @@ export const style=`
 .ls-site .section.alt{background:none}
 .ls-site .head{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;margin-bottom:26px;border:0}
 .ls-site .head h2{margin:0;font-size:clamp(28px,3.4vw,42px);font-weight:1000;font-style:italic;line-height:1.1;color:#fff;text-shadow:3px 3px 0 #ff3d8b66}
-.ls-site .head .ey{display:block;margin:0 0 6px;color:var(--ls-cyan)!important;background:none;border:0;padding:0;font-size:13px;font-weight:1000;letter-spacing:.3em;font-style:normal}
+.ls-site .head .ey{display:block;margin:0 0 6px;color:var(--ls-cyan);background:none;border:0;padding:0;font-size:13px;font-weight:1000;letter-spacing:.3em;font-style:normal}
 .ls-site .section-back,.ls-more{color:var(--ls-cyan);font-weight:900;font-size:13px;text-decoration:none;border:1px solid #35e3ff66;padding:8px 16px;background:none;border-radius:0;white-space:nowrap}
 .ls-site .section-back:hover,.ls-more:hover{background:#35e3ff22}
 .ls-more-row{display:flex;justify-content:flex-end;margin-top:20px}
@@ -188,11 +188,11 @@ export const style=`
 /* fixes found on the first render */
 .ls-site .event-status-badge{display:inline-block;margin:0 10px 18px 0;padding:5px 14px;border:1px solid #ffffff55;background:#ffffff14;color:#fff;border-radius:0;font-size:12px;font-weight:900;letter-spacing:.1em;vertical-align:top}
 .ls-site .head,.ls-site .head.activity-main-head{border:0!important;padding-bottom:0!important}
-.ls-site .section-back{background:none!important;color:var(--ls-cyan)!important;border-radius:0!important;box-shadow:none!important}
-.ls-site .activity-view-tabs button,.ls-site .activity-day-tabs button{background:none!important;color:#fff!important;border:1px solid #ffffff44!important}
+.ls-site .section-back{background:none!important;color:var(--ls-cyan);border-radius:0;box-shadow:none}
+.ls-site .activity-view-tabs button,.ls-site .activity-day-tabs button{background:none!important;color:#fff;border:1px solid #ffffff44!important}
 .ls-site .activity-view-tabs button.active,.ls-site .activity-day-tabs button.active{background:var(--ls-pink)!important;border-color:var(--ls-pink)!important}
 .ls-site .ls-btn:not(.pink){background:#ffffff14;border:0;color:#fff}
-.ls-site #activities .activity-view-tabs button.active,.ls-site #activities .activity-day-tabs button.active{background:var(--ls-pink)!important;border-color:var(--ls-pink)!important;color:#fff!important}
+.ls-site #activities .activity-view-tabs button.active,.ls-site #activities .activity-day-tabs button.active{background:var(--ls-pink)!important;border-color:var(--ls-pink)!important;color:#fff}
 .ls-site #activities .activity-view-tabs button:not(.active),.ls-site #activities .activity-day-tabs button:not(.active){background:transparent!important}
 .ls-site #activities .activity-page-subhead{border-color:#ffffff22!important}
 .ls-site .hero{min-height:620px}

@@ -33,7 +33,7 @@ export const referenceStyle=`
 .ls-site .section .head{grid-column:1;grid-row:1 / span 8;position:sticky;top:84px;display:block;margin:0;padding:0;min-height:0;text-align:left;background:none;border:0}
 .ls-site .section .head>div{display:block;text-align:left}
 .ls-site .section:not(.oe-page-view) .head:before{counter-increment:scene;content:counter(scene,decimal-leading-zero);display:block;margin-bottom:8px;font:italic 1000 84px/1 "Noto Sans SC",system-ui,sans-serif;color:transparent;-webkit-text-stroke:2px var(--ls-pink)}
-.ls-site .section .head .ey{display:block;font-size:11px;letter-spacing:.3em;color:var(--ls-cyan)!important;opacity:1}
+.ls-site .section .head .ey{display:block;font-size:11px;letter-spacing:.3em;color:var(--ls-cyan);opacity:1}
 .ls-site .section .head h2{font-size:30px;letter-spacing:0;margin:6px 0 0;text-shadow:3px 3px 0 #ff3d8b66;transform:none;-webkit-text-stroke:0}
 .ls-site .section .head h2:before,.ls-site .section .head h2:after{content:none}
 .ls-site .section .head .section-back{position:static;display:inline-block;margin-top:16px;transform:none;font-size:12px}

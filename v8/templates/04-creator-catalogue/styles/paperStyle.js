@@ -24,8 +24,8 @@ export const paperStyle=`
 .cc-site .cb-space{background:var(--cc-ink);color:#fbf6ea}
 .cc-site .cb-controls button{background:var(--cc-cream);color:var(--cc-ink);border:2px solid var(--cc-ink)}
 .cc-site .cb-controls span{color:var(--cc-ink)}
-.cc-site .head .ey,.cc-site .section-back{color:var(--cc-pink)!important}
-.cc-site .section-back{border-color:var(--cc-ink);color:var(--cc-ink)!important}
+.cc-site .head .ey,.cc-site .section-back{color:var(--cc-pink)}
+.cc-site .section-back{border-color:var(--cc-ink);color:var(--cc-ink)}
 .cc-site .oe-page-view{color:var(--cc-ink)}
 .cc-site .footer{background:#2a2622;color:#d8ccb4}
 .cc-site .footer-brand h2{-webkit-text-stroke:0;text-shadow:none;color:#fbf6ea}

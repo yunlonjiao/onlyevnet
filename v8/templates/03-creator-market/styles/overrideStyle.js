@@ -8,7 +8,7 @@ export const overrideStyle=`
 /* 最终覆盖：开屏铺满、banner 无字、购票按钮、票内礼品图、制品格、街道卡比例 */
 .cm-site .loader.cm-entry{padding:0!important}
 .cm-site .loader .cm-entry-gate{position:fixed!important;inset:0!important;width:100vw!important;height:100vh!important;max-width:none!important;margin:0!important}
-.cm-site .loader .entry-photo{aspect-ratio:auto!important;border:0!important;border-radius:0!important;background-size:cover!important;background-position:center!important;width:100%!important;height:100%!important;inset:0!important}
+.cm-site .loader .entry-photo{aspect-ratio:auto!important;border:0!important;border-radius:0;background-size:cover!important;background-position:center!important;width:100%!important;height:100%!important;inset:0!important}
 .cm-site .hero .cm-kv-fallback{display:none!important}
 .cm-site .nav .wrap>.btn{display:inline-flex!important}
 .cm-site .nav .wrap>.btn[href="#"]{display:none!important}
@@ -92,20 +92,20 @@ export const overrideStyle=`
 
 /* 街道卡：图片就是全部内容；无图时只显示街道名与社团数 */
 .cm-site .cm-street-card{position:relative!important;display:block!important;overflow:hidden!important}
-.cm-site .cm-street-card .cm-street-name{position:absolute!important;left:16px!important;bottom:14px!important;right:16px!important;color:#fff!important;font-size:20px!important;line-height:1.25!important;font-weight:900!important;text-shadow:0 2px 10px #0007;margin:0!important}
+.cm-site .cm-street-card .cm-street-name{position:absolute!important;left:16px!important;bottom:14px!important;right:16px!important;color:#fff;font-size:20px!important;line-height:1.25!important;font-weight:900;text-shadow:0 2px 10px #0007;margin:0!important}
 .cm-site .cm-street-card:not(.has-image){background:linear-gradient(150deg,var(--primary),#63c2f0 55%,#bfe7ff)!important}
 /* 制品卡：只留名字，文字不被压扁 */
-.cm-site .cm-tile b{height:auto!important;max-height:none!important;line-height:1.4!important;padding:9px 10px 11px!important;display:block!important;white-space:nowrap!important;overflow:hidden!important;text-overflow:ellipsis!important}
+.cm-site .cm-tile b{height:auto!important;max-height:none!important;line-height:1.4!important;padding:9px 10px 11px!important;display:block!important;white-space:nowrap;overflow:hidden!important;text-overflow:ellipsis!important}
 .cm-site .cm-tile small{display:none!important}
 
 /* 手机端制品名最多两行，别截成一个字 */
 @media(max-width:720px){
- .cm-site .cm-tile b{white-space:normal!important;display:-webkit-box!important;-webkit-box-orient:vertical!important;-webkit-line-clamp:2!important;overflow:hidden!important;height:auto!important;min-height:2.6em}
+ .cm-site .cm-tile b{white-space:normal;display:-webkit-box!important;-webkit-box-orient:vertical!important;-webkit-line-clamp:2!important;overflow:hidden!important;height:auto!important;min-height:2.6em}
 }
 /* 手机端标题带：胶囊不换行、字号收小 */
 @media(max-width:720px){
  .cm-site .cm-headline .meta{gap:6px!important}
- .cm-site .cm-headline .meta .pill{padding:6px 10px!important;font-size:12px!important;line-height:1.2!important;white-space:nowrap!important;min-width:0!important}
+ .cm-site .cm-headline .meta .pill{padding:6px 10px!important;font-size:12px!important;line-height:1.2!important;white-space:nowrap;min-width:0!important}
  .cm-site .cm-headline .meta .cm-status{padding:5px 9px!important}
 }
 /* 交通到达：文字列更宽，读起来是横排 */
@@ -115,15 +115,15 @@ export const overrideStyle=`
 .cm-site .cm-guide .guide-access-media{display:none!important}
 .cm-site #traffic .cm-guide .guide-access-media{display:none!important}
 /* 入场与规则合并成一张卡：共用外框，内部用分隔线 */
-.cm-site .cm-rules .guide-detail-content{display:block!important;background:#fff!important;border:1px solid var(--cm-line)!important;border-radius:12px!important;overflow:hidden!important}
-.cm-site .cm-rules .cm-guide{border:0!important;border-radius:0!important;border-top:1px solid var(--cm-line)!important;padding:18px!important}
+.cm-site .cm-rules .guide-detail-content{display:block!important;background:#fff!important;border:1px solid var(--cm-line)!important;border-radius:12px;overflow:hidden!important}
+.cm-site .cm-rules .cm-guide{border:0!important;border-radius:0;border-top:1px solid var(--cm-line)!important;padding:18px!important}
 .cm-site .cm-rules .cm-guide:first-child{border-top:0!important}
 /* 去掉卡片上的编号与英文标签 */
 .cm-site .cm-guide-icon{display:none!important}
 .cm-site .cm-guide-body small{display:none!important}
 /* 推荐制品右上角：社团作品按钮 + 换一换 */
 .cm-site .cm-feed-head{display:flex;align-items:center;gap:10px}
-.cm-site .cm-feed-link{display:inline-flex!important;align-items:center;gap:6px;height:36px;padding:0 14px;border:1px solid var(--cm-line);border-radius:999px;background:#fff;color:var(--cm-accent)!important;font-size:13px;font-weight:800;text-decoration:none;margin-left:auto}
+.cm-site .cm-feed-link{display:inline-flex!important;align-items:center;gap:6px;height:36px;padding:0 14px;border:1px solid var(--cm-line);border-radius:999px;background:#fff;color:var(--cm-accent);font-size:13px;font-weight:800;text-decoration:none;margin-left:auto}
 .cm-site .cm-feed-link:hover{border-color:var(--cm-accent)}
 .cm-site .cm-shuffle{margin-left:0!important}
 @media(max-width:720px){.cm-site .cm-feed-link{height:32px;padding:0 10px;font-size:12px}}
@@ -182,7 +182,7 @@ export const overrideStyle=`
 /* 手机端标题带：四颗胶囊同高同圆角，横向可滑 */
 @media(max-width:720px){
  .cm-site .cm-headline .meta{align-items:center!important;gap:5px!important;flex-wrap:nowrap!important;overflow-x:auto!important;overflow-y:hidden;padding:2px 2px 4px!important}
- .cm-site .cm-headline .meta .pill,.cm-site .cm-headline .meta .cm-status{box-sizing:border-box!important;height:40px!important;min-height:40px!important;max-height:40px!important;display:inline-flex!important;align-items:center!important;justify-content:center!important;padding:0 10px!important;font-size:11px!important;line-height:1!important;border-radius:999px!important;white-space:nowrap!important;flex:0 0 auto!important}
+ .cm-site .cm-headline .meta .pill,.cm-site .cm-headline .meta .cm-status{box-sizing:border-box!important;height:40px!important;min-height:40px!important;max-height:40px!important;display:inline-flex!important;align-items:center!important;justify-content:center!important;padding:0 10px!important;font-size:11px!important;line-height:1!important;border-radius:999px;white-space:nowrap;flex:0 0 auto!important}
  .cm-site .cm-headline .meta .cm-status{padding:0 10px!important}
  .cm-site .cm-headline .meta .venue-nav{height:40px!important;min-height:40px!important;max-height:40px!important;padding:0 11px!important;max-width:44vw!important;overflow:hidden!important}
  .cm-site .cm-headline .meta .venue-nav svg{width:14px!important;height:14px!important}

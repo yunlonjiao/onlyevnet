@@ -15,7 +15,7 @@ export const fullBookStyle=`
 /* 封底：像封面一样单页居中，不再左右各一半 */
 .cc-site .cb-book.is-end{grid-template-columns:1fr!important;width:var(--cc-page-w)!important;max-width:var(--cc-page-w)!important;margin:0 auto!important;aspect-ratio:.72!important}
 .cc-site .cb-book.is-end .cb-blank{display:none!important}
-.cc-site .cb-book.is-end .cb-page{border-radius:12px!important}
+.cc-site .cb-book.is-end .cb-page{border-radius:12px}
 .cc-site .cb-buy.cb-nav{margin-top:8px;align-self:flex-start}
 /* 书籍下方的信息条：活动状态 / 日期 / 城市 / 场馆 / 标语 */
 .cc-site .cb-infobar{display:flex;flex-wrap:wrap;justify-content:center;gap:4px 8px;margin:0 auto 10px;max-width:min(900px,92vw);font-size:12px;font-weight:700;color:#5b4a3a;text-align:center}
@@ -28,7 +28,7 @@ export const fullBookStyle=`
 /* 留白页 */
 .cc-site .cb-blank-note{flex:1;display:grid;place-items:center;font-size:12px;letter-spacing:.3em;opacity:.35}
 /* 入场与须知：去掉白底，只用细线分隔 */
-.cc-site .cb-rules article{background:transparent!important;border:1px solid #2b1f4733!important;border-radius:8px!important;padding:8px 12px!important}
+.cc-site .cb-rules article{background:transparent!important;border:1px solid #2b1f4733!important;border-radius:8px;padding:8px 12px!important}
 /* 社团 9 个/页：卡片更紧凑 */
 .cc-site .cb-cuts{gap:8px!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;grid-template-rows:none!important}
 .cc-site .cb-cut{padding:5px!important;gap:2px!important}
@@ -57,12 +57,12 @@ html{background:#e3d4b8}
 .cc-site .cb-book.is-single{width:var(--cc-page-w)!important;max-width:none!important;aspect-ratio:.72}
 .cc-site .cb-page{padding:clamp(18px,2vw,32px) clamp(18px,2vw,32px) clamp(42px,4vw,52px)!important}
 .cc-site .cb-controls{position:fixed!important;left:50%!important;bottom:14px!important;transform:translateX(-50%)!important;z-index:30;margin:0!important;padding:6px 10px;border-radius:999px;background:rgba(255,255,255,.82);backdrop-filter:blur(6px)}
-.cc-site .cb-page{box-shadow:0 12px 28px #2b1f4726!important}
-.cc-site .cb-page.cb-blank{box-shadow:none!important;background:transparent!important}
-.cc-site .cb-page.left{box-shadow:inset -22px 0 24px -20px #2b1f4733,0 12px 28px #2b1f4726!important}
-.cc-site .cb-page.right{box-shadow:inset 22px 0 24px -20px #2b1f4733,0 12px 28px #2b1f4726!important}
-.cc-site .cb-cover{box-shadow:none!important}
-.cc-site .cb-leaf-face{box-shadow:none!important}
+.cc-site .cb-page{box-shadow:0 12px 28px #2b1f4726}
+.cc-site .cb-page.cb-blank{box-shadow:none;background:transparent!important}
+.cc-site .cb-page.left{box-shadow:inset -22px 0 24px -20px #2b1f4733,0 12px 28px #2b1f4726}
+.cc-site .cb-page.right{box-shadow:inset 22px 0 24px -20px #2b1f4733,0 12px 28px #2b1f4726}
+.cc-site .cb-cover{box-shadow:none}
+.cc-site .cb-leaf-face{box-shadow:none}
 .cc-site .cb-book.is-closed{cursor:pointer}
 .cc-site .oe-book-closed .cb-controls{display:none!important}
 .cc-site .cb-kind-cover .cb-cover::after{content:'点击翻开 · CLICK TO OPEN';position:absolute;top:58px;left:32px;font-size:11px;font-weight:800;letter-spacing:.22em;opacity:.72;white-space:nowrap}
