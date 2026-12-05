@@ -71,7 +71,7 @@ export const overrideStyle=`
 @media(max-width:900px){.cm-site .cm-transit{grid-template-columns:1fr}.cm-site .cm-rules .guide-detail-content{grid-template-columns:1fr}}
 @media(max-width:720px){
  .cm-site .cm-headline .wrap{padding-top:12px!important;padding-bottom:12px!important;gap:8px!important}
- .cm-site .cm-headline h1{font-size:22px!important}
+ .cm-site .cm-headline h1{font-size:22px}
  .cm-site .cm-headline p{display:none!important}
  .cm-site .cm-headline .meta{flex-wrap:nowrap!important;overflow-x:auto}
 }
@@ -92,10 +92,10 @@ export const overrideStyle=`
 
 /* 街道卡：图片就是全部内容；无图时只显示街道名与社团数 */
 .cm-site .cm-street-card{position:relative!important;display:block!important;overflow:hidden!important}
-.cm-site .cm-street-card .cm-street-name{position:absolute!important;left:16px!important;bottom:14px!important;right:16px!important;color:#fff;font-size:20px!important;line-height:1.25!important;font-weight:900;text-shadow:0 2px 10px #0007;margin:0!important}
+.cm-site .cm-street-card .cm-street-name{position:absolute!important;left:16px!important;bottom:14px!important;right:16px!important;color:#fff;font-size:20px;line-height:1.25;font-weight:900;text-shadow:0 2px 10px #0007;margin:0!important}
 .cm-site .cm-street-card:not(.has-image){background:linear-gradient(150deg,var(--primary),#63c2f0 55%,#bfe7ff)!important}
 /* 制品卡：只留名字，文字不被压扁 */
-.cm-site .cm-tile b{height:auto!important;max-height:none!important;line-height:1.4!important;padding:9px 10px 11px!important;display:block!important;white-space:nowrap;overflow:hidden!important;text-overflow:ellipsis!important}
+.cm-site .cm-tile b{height:auto!important;max-height:none!important;line-height:1.4;padding:9px 10px 11px!important;display:block!important;white-space:nowrap;overflow:hidden!important;text-overflow:ellipsis!important}
 .cm-site .cm-tile small{display:none!important}
 
 /* 手机端制品名最多两行，别截成一个字 */
@@ -105,7 +105,7 @@ export const overrideStyle=`
 /* 手机端标题带：胶囊不换行、字号收小 */
 @media(max-width:720px){
  .cm-site .cm-headline .meta{gap:6px!important}
- .cm-site .cm-headline .meta .pill{padding:6px 10px!important;font-size:12px!important;line-height:1.2!important;white-space:nowrap;min-width:0!important}
+ .cm-site .cm-headline .meta .pill{padding:6px 10px!important;font-size:12px;line-height:1.2;white-space:nowrap;min-width:0!important}
  .cm-site .cm-headline .meta .cm-status{padding:5px 9px!important}
 }
 /* 交通到达：文字列更宽，读起来是横排 */
@@ -154,7 +154,7 @@ export const overrideStyle=`
  .cm-site .cm-headline .meta{max-width:100%!important;overflow-x:auto!important;padding:0 2px}
 }
 @media(max-width:720px){
- .cm-site .cm-headline p{display:block!important;font-size:13px!important;line-height:1.5!important}
+ .cm-site .cm-headline p{display:block!important;font-size:13px;line-height:1.5}
  .cm-site .cm-headline .wrap{gap:6px!important}
  .cm-site .cm-market-grid.no-street{grid-template-columns:1fr!important}
 }
@@ -170,7 +170,7 @@ export const overrideStyle=`
  .cm-site .cm-market-left .cm-street-card.secondary{display:block!important}
  .cm-site .cm-market-right{grid-column:1/-1!important;grid-template-columns:repeat(3,minmax(0,1fr))!important}
  .cm-site .cm-tile-art{aspect-ratio:1.1/1!important;flex:0 0 auto!important}
- .cm-site .cm-headline .meta .pill{font-size:11px!important;padding:5px 8px!important}
+ .cm-site .cm-headline .meta .pill{font-size:11px;padding:5px 8px!important}
 }
 
 @media(max-width:720px){
@@ -182,7 +182,7 @@ export const overrideStyle=`
 /* 手机端标题带：四颗胶囊同高同圆角，横向可滑 */
 @media(max-width:720px){
  .cm-site .cm-headline .meta{align-items:center!important;gap:5px!important;flex-wrap:nowrap!important;overflow-x:auto!important;overflow-y:hidden;padding:2px 2px 4px!important}
- .cm-site .cm-headline .meta .pill,.cm-site .cm-headline .meta .cm-status{box-sizing:border-box;height:40px!important;min-height:40px!important;max-height:40px!important;display:inline-flex!important;align-items:center!important;justify-content:center!important;padding:0 10px!important;font-size:11px!important;line-height:1!important;border-radius:999px;white-space:nowrap;flex:0 0 auto!important}
+ .cm-site .cm-headline .meta .pill,.cm-site .cm-headline .meta .cm-status{box-sizing:border-box;height:40px!important;min-height:40px!important;max-height:40px!important;display:inline-flex!important;align-items:center!important;justify-content:center!important;padding:0 10px!important;font-size:11px;line-height:1;border-radius:999px;white-space:nowrap;flex:0 0 auto!important}
  .cm-site .cm-headline .meta .cm-status{padding:0 10px!important}
  .cm-site .cm-headline .meta .venue-nav{height:40px!important;min-height:40px!important;max-height:40px!important;padding:0 11px!important;max-width:44vw!important;overflow:hidden!important}
  .cm-site .cm-headline .meta .venue-nav svg{width:14px!important;height:14px!important}

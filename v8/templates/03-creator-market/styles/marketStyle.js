@@ -36,7 +36,7 @@ export const marketStyle=`
 
 .cm-site .oe-page-view .head{border-bottom:1px solid var(--cm-line);padding-bottom:16px;margin-bottom:24px}
 /* Shared runtime CSS sizes page headings by #id; 03 keeps portal-sized headings. */
-.cm-site .oe-page-view>.wrap>.head h2{font-size:clamp(26px,3vw,36px)!important;line-height:1.2!important;margin-top:4px!important}
+.cm-site .oe-page-view>.wrap>.head h2{font-size:clamp(26px,3vw,36px);line-height:1.2;margin-top:4px!important}
 .cm-site .head .ey{color:var(--cm-soft)!important}
 .cm-site .section-back{color:var(--cm-accent-ink);font-weight:700;font-size:14px;border:0;background:none}
 /* Shared product spotlight, 03 art: featured carousel beside a 2 x 3 product grid */
@@ -202,7 +202,7 @@ export const marketStyle=`
 .cm-site #guide .cm-guide>.guide-access-media img{width:100%!important;height:auto!important;min-height:0!important;max-height:340px!important;object-fit:contain;border-radius:10px;border:1px solid var(--cm-line)}
 .cm-site #guide .cm-guide>.guide-access-media-empty{height:64px;border:1px dashed var(--cm-line);border-radius:10px!important;display:grid!important;place-content:center;text-align:center;color:var(--cm-soft)}
 .cm-site #guide .cm-guide>.guide-access-media-empty span{font-size:10px;letter-spacing:.14em;font-weight:800}.cm-site #guide .cm-guide>.guide-access-media-empty small{font-size:11px}
-.cm-site #guide .guide-venue-nav{background:var(--cm-accent)!important;color:#fff!important;border:0;border-radius:6px!important;box-shadow:none!important;font-size:12px!important;padding:7px 14px!important}
+.cm-site #guide .guide-venue-nav{background:var(--cm-accent)!important;color:#fff!important;border:0;border-radius:6px!important;box-shadow:none!important;font-size:12px;padding:7px 14px!important}
 
 `;
 
