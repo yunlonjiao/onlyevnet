@@ -82,7 +82,7 @@ export const marketStyle=`
 .cm-entry .entry-ticket-label,.cm-entry .stub-barcode,.cm-entry .stub-code{display:none!important}
 .cm-entry-gate{cursor:pointer;width:min(760px,92vw);background:none;border:0;padding:0;transform:none;box-shadow:none}
 .cm-entry-card{display:grid;grid-template-columns:1.3fr 1fr;background:#fff;border:1px solid var(--cm-line);border-radius:16px;overflow:hidden;box-shadow:0 20px 60px #0000001a}
-.cm-site .cm-entry-photo{position:relative!important;inset:auto!important;transform:none!important;border:0;border-radius:0!important;width:auto!important;height:auto!important;aspect-ratio:16/10;background-color:#ded4f4;background-image:linear-gradient(130deg,var(--secondary),#ded4f4 45%,#fbc6df);background-size:cover;background-position:center}
+.cm-site .cm-entry-photo{position:relative;inset:auto;transform:none!important;border:0;border-radius:0!important;width:auto!important;height:auto!important;aspect-ratio:16/10;background-color:#ded4f4;background-image:linear-gradient(130deg,var(--secondary),#ded4f4 45%,#fbc6df);background-size:cover;background-position:center}
 .cm-entry-info{padding:28px;display:flex;flex-direction:column;gap:8px;justify-content:center;text-align:left}
 .cm-entry-kicker{font-size:11px;letter-spacing:.14em;color:#00a7de;font-weight:850}
 .cm-entry-info .entry-ticket-title{font-size:28px;line-height:1.15;color:var(--cm-ink);font-weight:900}
@@ -134,8 +134,8 @@ export const marketStyle=`
 .cm-product .wishlist-product{border:0;background:none;color:var(--cm-soft);font-size:12px;box-shadow:none;padding:0}
 .cm-product .wishlist-product.active{color:#fb7299}
 /* 03 guide: two-column help-centre list (no oversized first card) */
-.cm-site .guide-detail-content{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:14px}
-.cm-guide{display:flex;gap:14px;background:#fff;border:1px solid var(--cm-line);border-radius:12px;padding:18px;grid-column:auto!important;min-height:0}
+.cm-site .guide-detail-content{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.cm-guide{display:flex;gap:14px;background:#fff;border:1px solid var(--cm-line);border-radius:12px;padding:18px;grid-column:auto;min-height:0}
 .cm-guide-icon{flex:0 0 40px;height:40px;border-radius:10px;background:#e8f7ff;color:var(--cm-accent-ink);display:grid;place-items:center;font-weight:900}
 .cm-guide-body{flex:1;min-width:0}
 .cm-guide-body small{color:var(--cm-soft);font-size:11px;letter-spacing:.1em;font-weight:700}
@@ -167,7 +167,7 @@ export const marketStyle=`
 .cm-site .sponsors:empty{display:none}
 .cm-site #sponsors:has(.sponsors:empty){display:none}
 .cm-site .oe-page-view{padding-top:24px}
-.cm-site .guide-detail-content{align-items:start!important}
+.cm-site .guide-detail-content{align-items:start}
 .cm-site .sponsors{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:12px}
 .cm-site .cm-sponsor{display:flex;flex-direction:column;align-items:center;gap:8px;background:#fff;border:1px solid var(--cm-line);border-radius:12px;padding:16px;box-shadow:none!important;text-align:center}
 .cm-site .cm-map-wrap{display:grid;grid-template-columns:minmax(0,1fr) 260px;gap:14px}
@@ -183,7 +183,7 @@ export const marketStyle=`
 .cm-site .footer-grid b{font-size:12px;color:var(--cm-soft);font-weight:700}
 .cm-site .footer-grid nav{display:flex;gap:12px}.cm-site .footer-grid nav a{font-size:13px;color:var(--cm-muted)}
 .cm-site .footer-brand h2{font-size:16px;margin:0}.cm-site .footer-brand p{margin:0;font-size:12px;color:var(--cm-soft)}
-@media(max-width:800px){.cm-site .guide-detail-content{grid-template-columns:1fr!important}.cm-site .cm-map-wrap{grid-template-columns:1fr}.cm-entry-card{grid-template-columns:1fr}.cm-site .booth-directory-tools{flex-wrap:wrap}}
+@media(max-width:800px){.cm-site .guide-detail-content{grid-template-columns:1fr}.cm-site .cm-map-wrap{grid-template-columns:1fr}.cm-entry-card{grid-template-columns:1fr}.cm-site .booth-directory-tools{flex-wrap:wrap}}
 
 /* 03 overrides for shared runtime rules (gate filter, editorial guide styling) */
 .cm-site .loader .cm-entry-gate{filter:none!important;display:block!important;width:min(780px,92vw)!important;height:auto!important;min-height:0!important;animation:none!important}
@@ -193,11 +193,11 @@ export const marketStyle=`
 .cm-site #guide .cm-guide:before,.cm-site #guide .cm-guide:after{display:none!important}
 .cm-site #guide .cm-guide-body h3{color:var(--cm-ink)!important}.cm-site #guide .cm-guide-body p{color:var(--cm-muted)!important}
 
-.cm-site #guide .cm-guide{display:flex!important;flex-direction:row!important;align-items:flex-start!important}
-.cm-site #guide .cm-guide-icon{flex:0 0 40px!important;width:40px!important;height:40px!important;margin:0!important}
+.cm-site #guide .cm-guide{display:flex!important;flex-direction:row;align-items:flex-start}
+.cm-site #guide .cm-guide-icon{flex:0 0 40px;width:40px!important;height:40px!important;margin:0!important}
 /* route image sits under the text across the whole card; the empty upload slot is a slim dashed strip */
-.cm-site #guide .cm-guide{flex-wrap:wrap!important}
-.cm-site #guide .cm-guide>.guide-access-media{flex:0 0 100%!important;width:100%!important;min-height:0!important;margin-top:6px!important;border:0;padding:0!important;background:none!important;display:block!important}
+.cm-site #guide .cm-guide{flex-wrap:wrap}
+.cm-site #guide .cm-guide>.guide-access-media{flex:0 0 100%;width:100%!important;min-height:0!important;margin-top:6px!important;border:0;padding:0!important;background:none!important;display:block!important}
 .cm-site #guide .cm-guide>.guide-access-media:before{display:none!important}
 .cm-site #guide .cm-guide>.guide-access-media img{width:100%!important;height:auto!important;min-height:0!important;max-height:340px!important;object-fit:contain;border-radius:10px;border:1px solid var(--cm-line)}
 .cm-site #guide .cm-guide>.guide-access-media-empty{height:64px;border:1px dashed var(--cm-line);border-radius:10px!important;display:grid!important;place-content:center;text-align:center;color:var(--cm-soft)}
