@@ -3,12 +3,12 @@ export const overrideStyle=`
 
 .cm-site .cm-market-left,.cm-site .cm-market-right{height:clamp(240px,21vw,340px)!important}
 .cm-site .cm-market-right{aspect-ratio:auto!important;grid-template-rows:repeat(2,minmax(0,1fr))!important;grid-auto-rows:minmax(0,1fr)!important}
-.cm-site .cm-street-card{aspect-ratio:auto!important;height:clamp(240px,21vw,340px)!important;box-sizing:border-box!important}
+.cm-site .cm-street-card{aspect-ratio:auto!important;height:clamp(240px,21vw,340px)!important;box-sizing:border-box}
 @media(max-width:900px){.cm-site .cm-market-left,.cm-site .cm-market-right{height:auto!important}}
 /* 最终覆盖：开屏铺满、banner 无字、购票按钮、票内礼品图、制品格、街道卡比例 */
 .cm-site .loader.cm-entry{padding:0!important}
 .cm-site .loader .cm-entry-gate{position:fixed!important;inset:0!important;width:100vw!important;height:100vh!important;max-width:none!important;margin:0!important}
-.cm-site .loader .entry-photo{aspect-ratio:auto!important;border:0!important;border-radius:0;background-size:cover!important;background-position:center!important;width:100%!important;height:100%!important;inset:0!important}
+.cm-site .loader .entry-photo{aspect-ratio:auto!important;border:0;border-radius:0;background-size:cover!important;background-position:center!important;width:100%!important;height:100%!important;inset:0!important}
 .cm-site .hero .cm-kv-fallback{display:none!important}
 .cm-site .nav .wrap>.btn{display:inline-flex!important}
 .cm-site .nav .wrap>.btn[href="#"]{display:none!important}
@@ -57,7 +57,7 @@ export const overrideStyle=`
 @media(max-width:900px){.cm-site .cm-street-banners{grid-template-columns:1fr 1fr}}
 @media(max-width:600px){.cm-site .cm-street-banners{grid-template-columns:1fr}}
 .cm-site .cm-market-grid{align-items:stretch}
-.cm-site .cm-street-card{aspect-ratio:auto!important;height:clamp(240px,21vw,340px)!important;box-sizing:border-box!important;width:100%!important}
+.cm-site .cm-street-card{aspect-ratio:auto!important;height:clamp(240px,21vw,340px)!important;box-sizing:border-box;width:100%!important}
 .cm-site .cm-market-right{aspect-ratio:auto!important;height:clamp(240px,21vw,340px)!important;grid-template-rows:repeat(2,minmax(0,1fr))!important;grid-auto-rows:minmax(0,1fr)!important}
 .cm-site .cm-tile{min-height:0}
 .cm-site .cm-tile-art{flex:1 1 auto;min-height:0;aspect-ratio:auto}
@@ -77,7 +77,7 @@ export const overrideStyle=`
 }
 .cm-site .cm-tile b{padding:8px 10px 0!important}
 .cm-site .cm-tile small{padding:2px 10px 10px!important}
-.cm-site .cm-tile{padding:0 0 10px!important;box-sizing:border-box!important}
+.cm-site .cm-tile{padding:0 0 10px!important;box-sizing:border-box}
 .cm-site .cm-market-grid{grid-template-columns:minmax(200px,0.85fr) minmax(0,2fr)!important;align-items:stretch!important}
 .cm-site .cm-market-right{height:auto!important;grid-template-rows:repeat(2,minmax(0,1fr))!important}
 .cm-site .cm-tile{display:flex!important;flex-direction:column!important;grid-template-rows:none!important;height:100%!important;min-height:0}
@@ -115,9 +115,9 @@ export const overrideStyle=`
 .cm-site .cm-guide .guide-access-media{display:none!important}
 .cm-site #traffic .cm-guide .guide-access-media{display:none!important}
 /* 入场与规则合并成一张卡：共用外框，内部用分隔线 */
-.cm-site .cm-rules .guide-detail-content{display:block!important;background:#fff!important;border:1px solid var(--cm-line)!important;border-radius:12px;overflow:hidden!important}
-.cm-site .cm-rules .cm-guide{border:0!important;border-radius:0;border-top:1px solid var(--cm-line)!important;padding:18px!important}
-.cm-site .cm-rules .cm-guide:first-child{border-top:0!important}
+.cm-site .cm-rules .guide-detail-content{display:block!important;background:#fff!important;border:1px solid var(--cm-line);border-radius:12px;overflow:hidden!important}
+.cm-site .cm-rules .cm-guide{border:0;border-radius:0;border-top:1px solid var(--cm-line);padding:18px!important}
+.cm-site .cm-rules .cm-guide:first-child{border-top:0}
 /* 去掉卡片上的编号与英文标签 */
 .cm-site .cm-guide-icon{display:none!important}
 .cm-site .cm-guide-body small{display:none!important}
@@ -182,7 +182,7 @@ export const overrideStyle=`
 /* 手机端标题带：四颗胶囊同高同圆角，横向可滑 */
 @media(max-width:720px){
  .cm-site .cm-headline .meta{align-items:center!important;gap:5px!important;flex-wrap:nowrap!important;overflow-x:auto!important;overflow-y:hidden;padding:2px 2px 4px!important}
- .cm-site .cm-headline .meta .pill,.cm-site .cm-headline .meta .cm-status{box-sizing:border-box!important;height:40px!important;min-height:40px!important;max-height:40px!important;display:inline-flex!important;align-items:center!important;justify-content:center!important;padding:0 10px!important;font-size:11px!important;line-height:1!important;border-radius:999px;white-space:nowrap;flex:0 0 auto!important}
+ .cm-site .cm-headline .meta .pill,.cm-site .cm-headline .meta .cm-status{box-sizing:border-box;height:40px!important;min-height:40px!important;max-height:40px!important;display:inline-flex!important;align-items:center!important;justify-content:center!important;padding:0 10px!important;font-size:11px!important;line-height:1!important;border-radius:999px;white-space:nowrap;flex:0 0 auto!important}
  .cm-site .cm-headline .meta .cm-status{padding:0 10px!important}
  .cm-site .cm-headline .meta .venue-nav{height:40px!important;min-height:40px!important;max-height:40px!important;padding:0 11px!important;max-width:44vw!important;overflow:hidden!important}
  .cm-site .cm-headline .meta .venue-nav svg{width:14px!important;height:14px!important}
