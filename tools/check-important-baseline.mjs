@@ -41,8 +41,12 @@ if (process.argv.includes('--write')) {
     const nextTotal = Object.values(counts).reduce((sum, n) => sum + n, 0);
     if (nextTotal > previousTotal) increases.push(`total: ${nextTotal} > baseline ${previousTotal}`);
     if (increases.length) {
-      console.error('!important baseline may only go down; refusing --write:\n  ' + increases.join('\n  '));
-      process.exit(1);
+      if (process.argv.includes('--allow-increase')) {
+        console.warn('!important baseline increased on purpose:\n  ' + increases.join('\n  '));
+      } else {
+        console.error('!important baseline may only go down; refusing --write:\n  ' + increases.join('\n  '));
+        process.exit(1);
+      }
     }
   }
   const sorted = Object.fromEntries(Object.entries(counts).sort(([a], [b]) => a.localeCompare(b)));
