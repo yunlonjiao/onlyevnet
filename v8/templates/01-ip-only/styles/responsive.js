@@ -32,12 +32,12 @@ export const responsiveStyle = `/* Desktop readable type floor: one token for ev
 html[data-oe-template="01-ip-only"] #booths .booth-directory-tools>button[data-directory-saved]{
   display:inline-flex;align-items:center;justify-content:center;gap:6px;
   min-height:30px;padding:0 12px;border:1px solid #e4e4e9;border-radius:999px;
-  background:#fff;color:#55525f;font-size:12px!important;font-weight:700;line-height:1
+  background:#fff;color:#55525f;font-size:12px;font-weight:700;line-height:1
 }
 html[data-oe-template="01-ip-only"] #booths .booth-directory-tools>button[data-directory-saved]>b[data-wishlist-count]{
   display:inline-grid;place-items:center;min-width:18px;height:18px;padding:0 5px;
   border-radius:6px;background:#f3f1f4;color:#8b8187;
-  font-size:11px!important;font-weight:800;line-height:1
+  font-size:11px;font-weight:800;line-height:1
 }
 html[data-oe-template="01-ip-only"] #booths .booth-directory-tools>button[data-directory-saved].active{
   border-color:#17151b;background:#17151b;color:#fff
