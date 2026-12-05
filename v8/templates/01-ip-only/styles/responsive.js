@@ -187,8 +187,8 @@ html[data-oe-template="01-ip-only"][data-oe-template="01-ip-only"] #updates .upd
   }
 }
 @media(max-width:900px){
-  html.oe-edit .nav .links{
-    display:none!important;
+  html.oe-edit[data-oe-template="01-ip-only"] .nav .links{
+    display:none;
   }
 }
 @media(max-width:720px){
