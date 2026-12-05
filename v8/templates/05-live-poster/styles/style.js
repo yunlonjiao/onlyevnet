@@ -187,9 +187,9 @@ export const style=`
 @keyframes lsBlink{50%{opacity:.35}}
 /* fixes found on the first render */
 .ls-site .event-status-badge{display:inline-block;margin:0 10px 18px 0;padding:5px 14px;border:1px solid #ffffff55;background:#ffffff14;color:#fff;border-radius:0;font-size:12px;font-weight:900;letter-spacing:.1em;vertical-align:top}
-.ls-site .head,.ls-site .head.activity-main-head{border:0;padding-bottom:0}
+.ls-site .head,.ls-site .head.activity-main-head{border:0!important;padding-bottom:0!important}
 .ls-site .section-back{background:none!important;color:var(--ls-cyan);border-radius:0;box-shadow:none}
-.ls-site .activity-view-tabs button,.ls-site .activity-day-tabs button{background:none!important;color:#fff;border:1px solid #ffffff44}
+.ls-site .activity-view-tabs button,.ls-site .activity-day-tabs button{background:none!important;color:#fff;border:1px solid #ffffff44!important}
 .ls-site .activity-view-tabs button.active,.ls-site .activity-day-tabs button.active{background:var(--ls-pink)!important;border-color:var(--ls-pink)!important}
 .ls-site .ls-btn:not(.pink){background:#ffffff14;border:0;color:#fff}
 .ls-site #activities .activity-view-tabs button.active,.ls-site #activities .activity-day-tabs button.active{background:var(--ls-pink)!important;border-color:var(--ls-pink)!important;color:#fff}
@@ -226,8 +226,8 @@ export const style=`
  .ls-site .live-pass-copy{padding:14px 10px;gap:5px}
  .ls-site .live-pass-copy>h3{font-size:18px}
  .ls-site .live-pass-price{justify-items:center;text-align:center;border-left:1px dashed var(--ls-line);border-top:0;padding:10px 8px;font-size:20px}
- html[data-oe-template="05-live-poster"] .ls-site .live-pass.has-art .ticket-gift-image{width:96px;max-width:96px;padding:6px;align-self:center!important}
- html[data-oe-template="05-live-poster"] .ls-site .live-pass.has-art .ticket-gift-image img{width:100%;height:96px;aspect-ratio:1/1;object-fit:cover!important}
+ html[data-oe-template="05-live-poster"] .ls-site .live-pass.has-art .ticket-gift-image{width:96px!important;max-width:96px!important;padding:6px!important;align-self:center!important}
+ html[data-oe-template="05-live-poster"] .ls-site .live-pass.has-art .ticket-gift-image img{width:100%!important;height:96px!important;aspect-ratio:1/1!important;object-fit:cover!important}
  .ls-site .live-performer{grid-template-columns:96px minmax(0,1fr);gap:12px}
  .ls-site .live-social{padding:14px}
  .ls-site .live-social.has-image{grid-template-columns:72px minmax(0,1fr);gap:12px}
