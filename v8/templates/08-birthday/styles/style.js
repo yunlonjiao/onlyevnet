@@ -68,16 +68,16 @@ html[data-oe-template="08-birthday"] #guide .guide-access-media img{position:sta
 .bd-site.bd-final08 .nav .brand::before{margin-right:0!important;transform:none!important}
 
 .bd-site.bd-final08 .oe-page-view .head{position:relative!important;padding:0 150px 18px 0!important;height:auto!important}
-.bd-site.bd-final08 .oe-page-view .head h2{font-size:clamp(30px,3.4vw,52px)!important;line-height:1.05!important}
+.bd-site.bd-final08 .oe-page-view .head h2{font-size:clamp(30px,3.4vw,52px);line-height:1.05}
 .bd-site.bd-final08 .oe-page-view .head .section-back{position:absolute!important;right:0!important;top:12px!important;left:auto!important;transform:none!important}
-.bd-site.bd-final08 .bd-guide-stack .head h2{font-size:clamp(30px,6vw,48px)!important;line-height:1.1!important;white-space:nowrap;text-wrap:balance}
-@media(max-width:620px){.bd-site.bd-final08 .bd-guide-stack .head h2{font-size:clamp(30px,8vw,38px)!important}}
+.bd-site.bd-final08 .bd-guide-stack .head h2{font-size:clamp(30px,6vw,48px);line-height:1.1;white-space:nowrap;text-wrap:balance}
+@media(max-width:620px){.bd-site.bd-final08 .bd-guide-stack .head h2{font-size:clamp(30px,8vw,38px)}}
 .bd-site.bd-final08 #map-home .bd-map{display:block!important;width:100%!important}
 .bd-site.bd-final08 #map-home .bd-map-box{order:-1!important;width:100%!important;min-height:0!important;aspect-ratio:16/9!important;display:grid!important;place-items:center!important}
 .bd-site.bd-final08 #map-home .map-static-placeholder{display:grid!important}
 .bd-site.bd-final08 #map-home .bd-map-box img{width:100%!important;aspect-ratio:16/9!important;object-fit:cover!important;display:block!important}
 
-.bd-site.bd-final08 .nav .brand::before{content:"🎂"!important;font-size:.92em!important;display:inline-block!important;vertical-align:middle!important;line-height:1!important;margin-right:8px!important;transform:translateY(-1px)!important}
+.bd-site.bd-final08 .nav .brand::before{content:"🎂"!important;font-size:.92em;display:inline-block!important;vertical-align:middle!important;line-height:1;margin-right:8px!important;transform:translateY(-1px)!important}
 
 .bd-site.bd-final08 a.bd-route,.bd-site.bd-final08 .bd-route{display:none!important}
 
@@ -87,7 +87,7 @@ html[data-oe-template="08-birthday"] #guide .guide-access-media img{position:sta
 
 .bd-site.bd-final08 .bd-routes,.bd-site.bd-final08 .bd-route-list{display:none!important}
 .bd-site.bd-final08 .activity-main-head{position:relative!important;padding:0 150px 16px 0!important;height:auto!important;border:0!important}
-.bd-site.bd-final08 .activity-main-head h2{font-size:clamp(30px,3.4vw,52px)!important;line-height:1.05!important}
+.bd-site.bd-final08 .activity-main-head h2{font-size:clamp(30px,3.4vw,52px);line-height:1.05}
 .bd-site.bd-final08 .activity-main-head .section-back{position:absolute!important;right:0!important;top:12px!important;left:auto!important;transform:none!important}
 .bd-site.bd-final08 #activities .activity-page-subhead{display:none!important}
 .bd-site.bd-final08 #guide ol{list-style:none!important;counter-reset:g!important;display:grid!important;gap:10px!important;padding-left:0!important}

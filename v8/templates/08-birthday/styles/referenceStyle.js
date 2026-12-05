@@ -47,5 +47,5 @@ export const referenceStyle=`
 .bd-site .timeline-row{position:relative;border:0;border-left:3px dotted var(--bd-accent);border-radius:0;margin:0 0 6px 10px;padding:10px 12px 10px 24px;background:none}
 .bd-site .timeline-row:before{content:"♥";position:absolute;left:-11px;top:10px;color:var(--bd-accent);font-size:18px;background:var(--bd-paper);line-height:1}
 @media(max-width:560px){.bd-site .section{padding:30px 14px 22px;border-radius:26px}}
-.bd-site .section .head .ey{display:inline-block!important;font-size:11px!important;line-height:1.3!important;color:#fff;text-indent:0!important;width:auto!important;height:auto!important}
+.bd-site .section .head .ey{display:inline-block!important;font-size:11px;line-height:1.3;color:#fff;text-indent:0!important;width:auto!important;height:auto!important}
 `;
