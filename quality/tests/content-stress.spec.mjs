@@ -319,3 +319,16 @@ test('interactive-looking controls are keyboard reachable in visitor preview',as
   expect(unlabeled).toBe(0);
   await preview.close();
 });
+
+test('existing map image can be removed',async({page})=>{
+  await page.setViewportSize({width:1440,height:900});
+  await page.goto('/v8/?template=02-scrapbook&project=map-remove-regression');
+  const data=await page.evaluate(()=>{const c=document.createElement('canvas');c.width=600;c.height=400;const x=c.getContext('2d');x.fillStyle='#3366cc';x.fillRect(0,0,600,400);return c.toDataURL('image/png')});
+  await page.evaluate(([key,data])=>localStorage.setItem(key,JSON.stringify({venueMap:{image:data,links:[]}})),['onlyevent-studio-v8:02-scrapbook:map-remove-regression:iframe',data]);
+  await page.reload();
+  await page.locator('[data-page-tool="map"]').click({force:true});
+  await expect(page.locator('#removeImage')).toBeVisible();
+  await page.locator('#removeImage').click();
+  await expect(page.locator('#removeImage')).toHaveCount(0);
+  await expect(page.locator('#replaceImage')).toBeVisible();
+});
