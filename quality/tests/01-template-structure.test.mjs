@@ -37,3 +37,7 @@ test('01 orbit section uses the named host class instead of an inline position',
   assert.match(previewBody, /<section class="section orbit-host" id="participation">/);
   assert.match(previewStyle, /\.orbit-host\{position:relative\}/);
 });
+
+test('01 keeps at most one necessary !important', () => {
+  assert.ok((previewStyle.match(/!important/g) || []).length <= 1);
+});
