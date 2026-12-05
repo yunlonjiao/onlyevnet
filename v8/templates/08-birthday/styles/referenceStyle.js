@@ -23,7 +23,7 @@ export const referenceStyle=`
 .bd-site .pill{background:#fff;border:2px dotted var(--bd-accent);color:var(--bd-ink)}
 .bd-site .bd-btn{background:#fff;color:var(--bd-accent);border:2px solid var(--bd-accent);box-shadow:none}.bd-site .bd-btn.accent{background:var(--bd-accent);color:#fff}
 .bd-site .section{border-top:0}
-.bd-site .head{border-bottom:2px dotted #f0b6cb!important;padding-bottom:12px!important}
+.bd-site .head{border-bottom:2px dotted #f0b6cb;padding-bottom:12px!important}
 .bd-top{display:grid;place-items:center;width:110px;height:56px;margin:56px auto -1px;border-radius:56px 56px 0 0;background:var(--bd-accent);color:#fff;font-size:11px;font-weight:900;letter-spacing:.14em;text-decoration:none}
 .bd-site .footer{margin-top:0}
 .bd-site .bd-title{max-width:640px;text-align:center;margin:0 auto}.bd-site .bd-detail{max-width:640px;text-align:center;margin:0 auto}
@@ -35,7 +35,7 @@ export const referenceStyle=`
 /* skeleton: one narrow column like a phone page. Every section is its own sticker panel with a tab label, stacked with wide gaps */
 .bd-site .section{margin:34px 0 0;padding:34px 22px 26px;background:var(--bd-paper);border:3px dotted var(--bd-accent);border-radius:34px;position:relative}
 .bd-site .section>.wrap{width:auto;max-width:none;padding:0;margin:0}
-.bd-site .section .head{display:block;margin:0 0 20px;padding:0;border:0!important;text-align:center}
+.bd-site .section .head{display:block;margin:0 0 20px;padding:0;border:0;text-align:center}
 .bd-site .section .head>div{display:block}
 .bd-site .section .head .ey{position:absolute;left:26px;top:-16px;background:var(--bd-accent);color:#fff;padding:5px 16px;border-radius:999px;font-size:11px;letter-spacing:.16em;transform:rotate(-2deg);margin:0;border:0}
 .bd-site .section .head h2{font-size:clamp(22px,4vw,30px);margin:0;color:var(--bd-ink);text-shadow:none;transform:none}
