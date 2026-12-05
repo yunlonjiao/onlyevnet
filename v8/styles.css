@@ -603,7 +603,6 @@ body.previewing .canvas-stage:before{display:none}
 .crop-workspace{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(280px,.95fr);gap:18px;padding:18px 24px 20px;min-height:0;background:#fff}
 .crop-pane{min-width:0;display:grid;grid-template-rows:auto minmax(0,1fr);gap:10px}
 .crop-pane-label{font-size:13px;font-weight:800;color:#8b8b95}
-.crop-pane-source{padding-right:0;border-right:0}
 .crop-stage{min-height:0;height:100%;border-radius:12px;background:#3c3c42}
 .crop-pane-preview{align-content:start}
 .crop-preview-shell{width:100%;min-height:220px;display:grid;place-items:start center;overflow:auto;border-radius:12px;background:#f6f6f8;padding:0}
@@ -615,7 +614,6 @@ body.previewing .canvas-stage:before{display:none}
  .image-crop-dialog{width:calc(100vw - 12px)}
  .crop-shell{grid-template-rows:auto auto auto;min-height:0;max-height:94vh;overflow:auto}
  .crop-workspace{grid-template-columns:1fr;padding:14px}
- .crop-pane-source{padding-right:0;border-right:0}
  .crop-stage{min-height:360px;height:54vh}
  .crop-preview-shell{min-height:160px}
  .crop-head{padding:14px 16px}.crop-head b{font-size:15px}
