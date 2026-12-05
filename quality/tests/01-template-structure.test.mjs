@@ -38,6 +38,9 @@ test('01 orbit section uses the named host class instead of an inline position',
   assert.match(previewStyle, /\.orbit-host\s*\{\s*position:\s*relative;?\s*\}/);
 });
 
-test('01 keeps at most one necessary !important', () => {
-  assert.ok((previewStyle.match(/!important/g) || []).length <= 1);
+test('01 styles stay within their readability and color budgets', () => {
+  assert.equal((previewStyle.match(/!important/g) || []).length, 0);
+  assert.ok((previewStyle.match(/#[0-9a-fA-F]{3,8}\b/g) || []).length <= 45);
+  const longest = Math.max(...previewStyle.split('\n').map((line) => line.length));
+  assert.ok(longest <= 400, `longest CSS line is ${longest}`);
 });
