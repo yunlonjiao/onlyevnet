@@ -1,1 +1,235 @@
-export const responsiveStyle="/* Desktop readable type floor: one token for every auxiliary label. */\n@media(min-width:821px){\n  html[data-oe-template=\"01-ip-only\"][data-oe-template=\"01-ip-only\"]{\n    --oe-type-small:clamp(14px,1.15vw,16px);\n  }\n  html[data-oe-template=\"01-ip-only\"][data-oe-template=\"01-ip-only\"] small,\n html[data-oe-template=\"01-ip-only\"][data-oe-template=\"01-ip-only\"] :is(\n   .ey,.section-back,.featured-activity-kicker,.featured-activity-link,.featured-activity-copy p,\n   .map-static-placeholder span,.map-jump-tag,\n   .social-image.empty,.social-action,\n   .guest-poster-kicker span,.guest-poster-kicker small,\n   .guest-unified-meta b,.guest-unified-meta span,\n   .guest-intro-block p,.guest-works-block span,.guest-poster-summary,\n   .booth-card-foot>span,.directory-product-card small,\n   .quick-card small,.ticket small,.booth small,.zone small,\n   .sponsor-card small,.footer p\n ){\n    font-size:var(--oe-type-small);\n  }\n  html[data-oe-template=\"01-ip-only\"][data-oe-template=\"01-ip-only\"] #guests :is(\n   .guest-unified-meta span,.guest-works-block span,.guest-intro-block p,\n   .guest-image.empty,.guest-poster-kicker span,.guest-poster-kicker small,\n   .guest-poster-summary\n ){\n    font-size:var(--oe-type-small);\n  }\n  html[data-oe-template=\"01-ip-only\"][data-oe-template=\"01-ip-only\"] #booths :is(span,small,p,.booth-directory-tools button,.booth-directory-tools b),\n html[data-oe-template=\"01-ip-only\"][data-oe-template=\"01-ip-only\"] #activities :is(span,em,small,p,.activity-view-tabs button,.activity-day-tabs button),\n html[data-oe-template=\"01-ip-only\"][data-oe-template=\"01-ip-only\"] #guide :is(span,small,p){\n    font-size:var(--oe-type-small);\n  }\n  html[data-oe-template=\"01-ip-only\"][data-oe-template=\"01-ip-only\"] :is(\n   #booths .booth-logo-empty,#booths .booth-products-link,#booths .favorite-booth,\n   #activities .timetable-no,\n   #guide .guide-chapter-no,#guide .guide-access-label,#guide .guide-chapter-head small\n ){\n    font-size:var(--oe-type-small);\n  }\n  /* favorites filter: a quiet count, not a pink badge */\nhtml[data-oe-template=\"01-ip-only\"][data-oe-template=\"01-ip-only\"] #booths .booth-directory-tools>button[data-directory-saved]{\n    display:inline-flex;\n    align-items:center;\n    justify-content:center;\n    gap:6px;\n    min-height:30px;\n    padding:0 12px;\n    border:1px solid #e4e4e9;\n    border-radius:999px;\n    background:var(--panel);\n    color:#55525f;\n    font-size:12px;\n    font-weight:700;\n    line-height:1;\n  }\n  html[data-oe-template=\"01-ip-only\"][data-oe-template=\"01-ip-only\"] #booths .booth-directory-tools>button[data-directory-saved]>b[data-wishlist-count]{\n    display:inline-grid;\n    place-items:center;\n    min-width:18px;\n    height:18px;\n    padding:0 5px;\n    border-radius:6px;\n    background:var(--soft);\n    color:var(--soft-text);\n    font-size:11px;\n    font-weight:800;\n    line-height:1;\n  }\n  html[data-oe-template=\"01-ip-only\"][data-oe-template=\"01-ip-only\"] #booths .booth-directory-tools>button[data-directory-saved].active{\n    border-color:var(--ink);\n    background:var(--ink);\n    color:var(--panel);\n  }\n  html[data-oe-template=\"01-ip-only\"][data-oe-template=\"01-ip-only\"] #booths .booth-directory-tools>button[data-directory-saved].active>b[data-wishlist-count]{\n    background:rgba(255,255,255,.16);\n    color:var(--panel);\n  }\n}/* P0 usability: mobile tap targets ≥44px (WCAG 2.5.5). Scoped to navigation and CTAs only. */\n@media(max-width:720px){\n  nav a,nav button,[role=\"tab\"],.tabs a,.tabs button,.cm-tabs a,.cm-tabs button,a.btn,a.pill,.ticket-purchase-link,.skip,.section-back{\n    min-height:44px;\n    min-width:44px;\n    display:inline-flex;\n    align-items:center;\n    justify-content:center;\n    padding-top:10px;\n    padding-bottom:10px;\n  }\n  @media(max-width:720px){\n    .brand,.ls-more,.bl-more,.tp-more,.bd-more,.tp-update,.bd-update,.update-item,.map-jump-tag{\n      min-height:44px;\n      display:inline-flex;\n      align-items:center;\n      justify-content:center;\n      padding-top:10px;\n      padding-bottom:10px;\n    }\n    @media(max-width:720px){\n      .trip-logo,.venue-nav,.scrap-map-tag,.cm-shuffle,.cm-map-tag{\n        min-height:44px;\n        display:inline-flex;\n        align-items:center;\n        justify-content:center;\n        padding-top:8px;\n        padding-bottom:8px;\n      }\n      button{\n        min-width:44px;\n        min-height:44px;\n      }\n    }\n  }\n}html[data-oe-template=\"01-ip-only\"][data-oe-template=\"01-ip-only\"] #updates .updates-list{\n  display:grid;\n  grid-template-columns:repeat(auto-fit,minmax(180px,1fr));\n  width:100%;\n}html[data-oe-template=\"01-ip-only\"][data-oe-template=\"01-ip-only\"] #updates .update-item{\n  display:grid;\n  grid-template-columns:max-content minmax(0,1fr) auto;\n  align-items:center;\n  gap:12px;\n  width:auto;\n  min-width:0;\n  padding:18px 20px;\n  white-space:normal;\n}html[data-oe-template=\"01-ip-only\"][data-oe-template=\"01-ip-only\"] #updates .update-item time{\n  white-space:nowrap;\n}html[data-oe-template=\"01-ip-only\"][data-oe-template=\"01-ip-only\"] #updates .update-item b{\n  min-width:0;\n  overflow-wrap:anywhere;\n}@media(max-width:700px){html[data-oe-template=\"01-ip-only\"][data-oe-template=\"01-ip-only\"] #updates .updates-list{\n    grid-template-columns:1fr;\n  }}@media(max-width:900px){html[data-oe-template=\"01-ip-only\"][data-oe-template=\"01-ip-only\"] .hero{\n    padding-bottom:32px;\n  }html[data-oe-template=\"01-ip-only\"][data-oe-template=\"01-ip-only\"] .hero-copy{\n    padding-top:48px;\n    padding-bottom:28px;\n  }html[data-oe-template=\"01-ip-only\"][data-oe-template=\"01-ip-only\"] .hero-grid{\n    gap:22px;\n  }}/* Mobile navigation: keep the existing nav links,as a second scrollable row. */\n@media(max-width:900px){\n  .nav .wrap{\n    height:auto;\n    min-height:58px;\n    flex-wrap:wrap;\n    gap:8px;\n    padding:10px 0 8px;\n  }\n  .nav .links{\n    display:flex;\n    order:3;\n    flex:0 0 100%;\n    justify-content:flex-start;\n    gap:8px;\n    overflow-x:auto;\n    font-size:12px;\n    padding:0 0 2px;\n  }\n  .nav .links a{\n    flex:0 0 auto;\n    min-height:38px;\n    padding:8px 11px;\n    border:1.5px solid var(--ink);\n    border-radius:999px;\n    background:var(--panel);\n    box-shadow:2px 2px 0 var(--ink);\n    font-size:12px;\n    white-space:nowrap;\n  }\n  .nav .links a[data-custom-nav]{\n    max-width:none;\n  }\n}@media(max-width:900px){html.oe-edit[data-oe-template=\"01-ip-only\"] .nav .links{\n    display:none;\n  }}@media(max-width:720px){html[data-oe-template=\"01-ip-only\"][data-oe-template=\"01-ip-only\"] .nav .links a{\n    min-height:44px;\n    min-width:44px;\n    display:inline-flex;\n    align-items:center;\n    justify-content:center;\n  }}";
+export const responsiveStyle = `
+/* Desktop readable type floor: one token for every auxiliary label. */
+@media(min-width:821px){
+
+  html[data-oe-template="01-ip-only"][data-oe-template="01-ip-only"]{
+
+    --oe-type-small:clamp(14px,1.15vw,16px);
+  }
+html[data-oe-template="01-ip-only"][data-oe-template="01-ip-only"] small,
+ html[data-oe-template="01-ip-only"][data-oe-template="01-ip-only"] :is(
+   .ey,.section-back,.featured-activity-kicker,.featured-activity-link,.featured-activity-copy p,
+   .map-static-placeholder span,.map-jump-tag,
+   .social-image.empty,.social-action,
+   .guest-poster-kicker span,.guest-poster-kicker small,
+   .guest-unified-meta b,.guest-unified-meta span,
+   .guest-intro-block p,.guest-works-block span,.guest-poster-summary,
+   .booth-card-foot>span,.directory-product-card small,
+   .quick-card small,.ticket small,.booth small,.zone small,
+   .sponsor-card small,.footer p
+ ){
+
+    font-size:var(--oe-type-small);
+  }
+html[data-oe-template="01-ip-only"][data-oe-template="01-ip-only"] #guests :is(
+   .guest-unified-meta span,.guest-works-block span,.guest-intro-block p,
+   .guest-image.empty,.guest-poster-kicker span,.guest-poster-kicker small,
+   .guest-poster-summary
+ ){
+
+    font-size:var(--oe-type-small);
+  }
+html[data-oe-template="01-ip-only"][data-oe-template="01-ip-only"] #booths :is(span,small,p,.booth-directory-tools button,.booth-directory-tools b),
+ html[data-oe-template="01-ip-only"][data-oe-template="01-ip-only"] #activities :is(span,em,small,p,.activity-view-tabs button,.activity-day-tabs button),
+ html[data-oe-template="01-ip-only"][data-oe-template="01-ip-only"] #guide :is(span,small,p){
+
+    font-size:var(--oe-type-small);
+  }
+html[data-oe-template="01-ip-only"][data-oe-template="01-ip-only"] :is(
+   #booths .booth-logo-empty,#booths .booth-products-link,#booths .favorite-booth,
+   #activities .timetable-no,
+   #guide .guide-chapter-no,#guide .guide-access-label,#guide .guide-chapter-head small
+ ){
+
+    font-size:var(--oe-type-small);
+  }
+/* favorites filter: a quiet count, not a pink badge */
+html[data-oe-template="01-ip-only"][data-oe-template="01-ip-only"] #booths .booth-directory-tools>button[data-directory-saved]{
+
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+    gap:6px;
+    min-height:30px;
+    padding:0 12px;
+    border:1px solid #e4e4e9;
+    border-radius:999px;
+    background:var(--panel);
+    color:#55525f;
+    font-size:12px;
+    font-weight:700;
+    line-height:1;
+  }
+html[data-oe-template="01-ip-only"][data-oe-template="01-ip-only"] #booths .booth-directory-tools>button[data-directory-saved]>b[data-wishlist-count]{
+
+    display:inline-grid;
+    place-items:center;
+    min-width:18px;
+    height:18px;
+    padding:0 5px;
+    border-radius:6px;
+    background:var(--soft);
+    color:var(--soft-text);
+    font-size:11px;
+    font-weight:800;
+    line-height:1;
+  }
+html[data-oe-template="01-ip-only"][data-oe-template="01-ip-only"] #booths .booth-directory-tools>button[data-directory-saved].active{
+
+    border-color:var(--ink);
+    background:var(--ink);
+    color:var(--panel);
+  }
+html[data-oe-template="01-ip-only"][data-oe-template="01-ip-only"] #booths .booth-directory-tools>button[data-directory-saved].active>b[data-wishlist-count]{
+
+    background:rgba(255,255,255,.16);
+    color:var(--panel);
+  }
+}
+/* P0 usability: mobile tap targets ≥44px (WCAG 2.5.5). Scoped to navigation and CTAs only. */
+@media(max-width:720px){
+
+  nav a,nav button,[role="tab"],.tabs a,.tabs button,.cm-tabs a,.cm-tabs button,a.btn,a.pill,.ticket-purchase-link,.skip,.section-back{
+
+    min-height:44px;
+    min-width:44px;
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+    padding-top:10px;
+    padding-bottom:10px;
+  }
+@media(max-width:720px){
+
+    .brand,.ls-more,.bl-more,.tp-more,.bd-more,.tp-update,.bd-update,.update-item,.map-jump-tag{
+
+      min-height:44px;
+      display:inline-flex;
+      align-items:center;
+      justify-content:center;
+      padding-top:10px;
+      padding-bottom:10px;
+    }
+@media(max-width:720px){
+
+      .trip-logo,.venue-nav,.scrap-map-tag,.cm-shuffle,.cm-map-tag{
+
+        min-height:44px;
+        display:inline-flex;
+        align-items:center;
+        justify-content:center;
+        padding-top:8px;
+        padding-bottom:8px;
+      }
+button{
+
+        min-width:44px;
+        min-height:44px;
+      }
+}
+}
+}
+html[data-oe-template="01-ip-only"][data-oe-template="01-ip-only"] #updates .updates-list{
+
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(180px,1fr));
+  width:100%;
+}
+html[data-oe-template="01-ip-only"][data-oe-template="01-ip-only"] #updates .update-item{
+
+  display:grid;
+  grid-template-columns:max-content minmax(0,1fr) auto;
+  align-items:center;
+  gap:12px;
+  width:auto;
+  min-width:0;
+  padding:18px 20px;
+  white-space:normal;
+}
+html[data-oe-template="01-ip-only"][data-oe-template="01-ip-only"] #updates .update-item time{
+
+  white-space:nowrap;
+}
+html[data-oe-template="01-ip-only"][data-oe-template="01-ip-only"] #updates .update-item b{
+
+  min-width:0;
+  overflow-wrap:anywhere;
+}
+@media(max-width:700px){
+html[data-oe-template="01-ip-only"][data-oe-template="01-ip-only"] #updates .updates-list{
+
+    grid-template-columns:1fr;
+  }
+}
+@media(max-width:900px){
+html[data-oe-template="01-ip-only"][data-oe-template="01-ip-only"] .hero{
+
+    padding-bottom:32px;
+  }
+html[data-oe-template="01-ip-only"][data-oe-template="01-ip-only"] .hero-copy{
+
+    padding-top:48px;
+    padding-bottom:28px;
+  }
+html[data-oe-template="01-ip-only"][data-oe-template="01-ip-only"] .hero-grid{
+
+    gap:22px;
+  }
+}
+/* Mobile navigation: keep the existing nav links,as a second scrollable row. */
+@media(max-width:900px){
+
+  .nav .wrap{
+
+    height:auto;
+    min-height:58px;
+    flex-wrap:wrap;
+    gap:8px;
+    padding:10px 0 8px;
+  }
+.nav .links{
+
+    display:flex;
+    order:3;
+    flex:0 0 100%;
+    justify-content:flex-start;
+    gap:8px;
+    overflow-x:auto;
+    font-size:12px;
+    padding:0 0 2px;
+  }
+.nav .links a{
+
+    flex:0 0 auto;
+    min-height:38px;
+    padding:8px 11px;
+    border:1.5px solid var(--ink);
+    border-radius:999px;
+    background:var(--panel);
+    box-shadow:2px 2px 0 var(--ink);
+    font-size:12px;
+    white-space:nowrap;
+  }
+.nav .links a[data-custom-nav]{
+
+    max-width:none;
+  }
+}
+@media(max-width:900px){
+html.oe-edit[data-oe-template="01-ip-only"] .nav .links{
+
+    display:none;
+  }
+}
+@media(max-width:720px){
+html[data-oe-template="01-ip-only"][data-oe-template="01-ip-only"] .nav .links a{
+
+    min-height:44px;
+    min-width:44px;
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+  }
+}
+
+`;
