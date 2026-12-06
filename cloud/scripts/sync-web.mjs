@@ -80,7 +80,7 @@ function addPreloadHints(htmlPath){
   const file=path.join(out,htmlPath);let html=readFileSync(file,'utf8');
   const entries=[...html.matchAll(/<script[^>]*type="module"[^>]*src="(\/[^"]+)"/g)].map(m=>m[1]);
   for(const m of html.matchAll(/import\((['"])(\/[^'"]+)\1\)/g))entries.push(m[2]);
-  const urls=moduleGraph(entries);
+  const urls=moduleGraph(entries).filter(u=>!/\/v8\/vendor\//.test(u)&&!/\/v8\/templates\/0[2-8]-/.test(u));
   if(!urls.length||!html.includes('</head>'))return 0;
   const hints=urls.slice(0,24);
   html=html.replace('</head>',hints.map(u=>'<link rel="modulepreload" href="'+u+'">').join('')+'</head>');
