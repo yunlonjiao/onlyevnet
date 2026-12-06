@@ -129,3 +129,19 @@ test('04 exported catalogue works on its own, as single pages on phones',async({
     await visitor.close();
   }
 });
+
+test('04 venue map crops at the catalogue page ratio',async({page})=>{
+  await page.goto('/v8/?template=04-creator-catalogue&project=crop04-ratio');
+  await page.locator('[data-page-tool="map"]').click({force:true});
+  const chooserPromise=page.waitForEvent('filechooser');
+  await page.locator('#replaceImage').click({force:true});
+  const chooser=await chooserPromise;
+  const data=await page.evaluate(()=>{const c=document.createElement('canvas');c.width=900;c.height=1200;const x=c.getContext('2d');x.fillStyle='#3366cc';x.fillRect(0,0,900,1200);return c.toDataURL('image/png')});
+  await chooser.setFiles({name:'map.png',mimeType:'image/png',buffer:Buffer.from(data.split(',')[1],'base64')});
+  await expect(page.locator('#imageCropDialog')).toHaveAttribute('open','');
+  await expect(page.locator('#cropRatioLabel')).toContainText('画册内页');
+  const ratio=await page.locator('#cropStage cropper-selection').evaluate(el=>({w:el.width,h:el.height,ratio:el.width/el.height}));
+  expect(ratio.ratio).toBeGreaterThan(.7);
+  expect(ratio.ratio).toBeLessThan(.74);
+  await page.locator('#cropCancel').click();
+});
