@@ -94,7 +94,7 @@ console.log('modulepreload hints: '+Object.entries(hinted).map(([p,n])=>p+' '+n)
    keeps pointing at readable modules for local development; this rewrites only the built copy. */
 {
   const previewFiles=readFileSync(path.join(out,'v8/templates/preview-registry.js'),'utf8');
-  const entries=[...previewFiles.matchAll(/'\/v8\/templates\/(\d\d-[a-z-]+)-preview\.js'/g)].map(m=>path.join(repo,'v8/templates/'+m[1]+'-preview.js'));
+  const entries=[...previewFiles.matchAll(/'\/v8\/templates\/(\d\d-[a-z0-9-]+)-preview\.js'/g)].map(m=>path.join(repo,'v8/templates/'+m[1]+'-preview.js'));
   await build({
     entryPoints:entries,
     bundle:true,
@@ -108,7 +108,7 @@ console.log('modulepreload hints: '+Object.entries(hinted).map(([p,n])=>p+' '+n)
     plugins:[{name:'preview',setup(b){b.onResolve({filter:/^\/v8\//},args=>({path:path.join(repo,args.path)}))}}]
   });
   const registryFile=path.join(out,'v8/templates/preview-registry.js');
-  const rewritten=readFileSync(registryFile,'utf8').replace(/'\/v8\/templates\/(\d\d-[a-z-]+-preview)\.js'/g,"'/v8/dist/previews/$1.js'");
+  const rewritten=readFileSync(registryFile,'utf8').replace(/'\/v8\/templates\/(\d\d-[a-z0-9-]+-preview)\.js'/g,"'/v8/dist/previews/$1.js'");
   writeFileSync(registryFile,rewritten);
   console.log('preview bundles: '+entries.length);
 }
@@ -120,7 +120,7 @@ console.log('modulepreload hints: '+Object.entries(hinted).map(([p,n])=>p+' '+n)
 {
   const registry=readFileSync(path.join(out,'v8/templates/preview-registry.js'),'utf8');
   const graphs={};
-  for(const m of registry.matchAll(/'(\d\d-[a-z-]+)':'(\/v8\/(?:templates|dist\/previews)\/[^']+)'/g))graphs[m[1]]=moduleGraph([m[2]]);
+  for(const m of registry.matchAll(/'(\d\d-[a-z0-9-]+)':'(\/v8\/(?:templates|dist\/previews)\/[^']+)'/g))graphs[m[1]]=moduleGraph([m[2]]);
   const script='<script>(function(){var G='+JSON.stringify(graphs)+',t=new URLSearchParams(location.search).get("template"),l=G[t]||G["01-ip-only"]||[];l.forEach(function(u){var k=document.createElement("link");k.rel="modulepreload";k.href=u;document.head.appendChild(k)})})()</script>';
   let injected=0;
   for(const page of ['v8/index.html','v8/preview.html','v8/render.html']){
