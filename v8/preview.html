@@ -108,7 +108,7 @@ body.embed .pv-bar{display:none}
     if (m.type !== 'OE_READY') return;
     sendState();
   });
-  frame.src = '/v8/render.html?template=' + encodeURIComponent(template) + '&project=' + encodeURIComponent(project);
+  frame.src = '/v8/render.html?template=' + encodeURIComponent(template) + '&project=' + encodeURIComponent(project) + '&v=' + Date.now();
 </script>
 </body>
 </html>
