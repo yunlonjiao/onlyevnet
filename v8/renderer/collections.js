@@ -67,7 +67,7 @@ export function createCollections({qs:$,qsa:qa,escapeHtml:esc,getState,getMode,s
     let dlg=$('#giftLightbox');if(dlg)return dlg;
     dlg=document.createElement('dialog');dlg.id='giftLightbox';dlg.className='gift-lightbox';
     dlg.innerHTML='<button type="button" class="gift-lightbox-close" aria-label="关闭">×</button><button type="button" class="gift-lightbox-nav prev" aria-label="上一张">‹</button><button type="button" class="gift-lightbox-nav next" aria-label="下一张">›</button><img alt="图片预览"><span class="gift-lightbox-count"></span>';
-    dlg.style.position='relative';dlg.style.overflow='visible';
+    dlg.style.position='fixed';dlg.style.inset='0';dlg.style.margin='auto';dlg.style.overflow='visible';
     const setStyle=(el,css)=>{if(el)el.style.cssText=css};
     setStyle(dlg.querySelector('.gift-lightbox-close'),'position:absolute;top:-8px;right:-8px;z-index:3;width:34px;height:34px;border:0;border-radius:50%;background:#fff;color:#1b1240;font-size:18px;line-height:1;cursor:pointer');
     setStyle(dlg.querySelector('.prev'),'position:absolute;top:50%;left:-58px;transform:translateY(-50%);z-index:3;width:46px;height:46px;border:0;border-radius:50%;background:#ffffffd9;color:#1b1240;font-size:26px;line-height:1;cursor:pointer;display:grid;place-items:center;box-shadow:0 6px 18px #0005');
