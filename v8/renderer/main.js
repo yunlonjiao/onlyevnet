@@ -9,7 +9,7 @@ import {getTemplatePreview,loadTemplatePreview} from '/v8/templates/preview-regi
 // @ts-ignore -- browser cache-busted absolute ESM URL
 import {qs as $,qsa as qa,escapeHtml as esc,getByPath,setByPath} from '/v8/renderer/utils.js';
 // @ts-ignore -- browser cache-busted absolute ESM URL
-import {runtimePrefixStyle,runtimeSuffixStyle,templateRuntimeStyle,templateActivityStyle} from '/v8/renderer/runtime-style.js';
+import {runtimePrefixStyle,runtimeSuffixStyle,templateRuntimeStyle,templateActivityStyle,templateSharedStyle} from '/v8/renderer/runtime-style.js';
 // @ts-ignore -- lazy adapter facade
 import {loadComponentAdapters} from '/v8/renderer/ip-only-component-adapters-lazy.js';
 // @ts-ignore -- lazy catalogue module
@@ -130,13 +130,14 @@ async function mountTemplate(templateId=DEFAULT_TEMPLATE_ID){
   document.body.dataset.oeTemplate=next.id;
   watchImages();
   const templateCss=await templateRuntimeStyle(next.id);
+  const sharedCss=await templateSharedStyle(next.id);
   const activityCss=await templateActivityStyle(next.id);
   if(next.id!=='01-ip-only')await loadComponentAdapters();
   const catalogue=next.id==='04-creator-catalogue'?await loadCatalogueBook():null;
   const catalogueCss=catalogue?.catalogueBookStyle||'';
   // @ts-ignore -- mobile-only lazy css module
   const mobileTemplateCss=next.id==='07-tea-party'?(await import('/v8/renderer/runtime-style/mobile-fixes-tea.js')).teaPartyMobileFixes:'';
-  runtimeStyle.textContent=currentPreview.style+runtimePrefixStyle+activityCss+templateCss+runtimeSuffixStyle+activityLayoutFixStyle+mapCarouselStyle+catalogueCss+mobileFixesStyle+mobileTemplateCss+setlistLayoutStyle+metaPillStyle+readableTypeStyle;
+  runtimeStyle.textContent=currentPreview.style+sharedCss+runtimePrefixStyle+activityCss+templateCss+runtimeSuffixStyle+activityLayoutFixStyle+mapCarouselStyle+catalogueCss+mobileFixesStyle+mobileTemplateCss+setlistLayoutStyle+metaPillStyle+readableTypeStyle;
   document.body.innerHTML=currentPreview.body.replace('这不是后台功能，而是一种前台视觉表达。主办方只需要配置哪些企划需要展示，网站负责把它做得像活动场刊。','');
   optimizeImages();
   if(next.id==='07-tea-party')document.querySelectorAll('.tp-site').forEach(site=>site.classList.remove('tp-nav-final','tp-nav-clean','tp-inner-clean','tp-breathe','tp-nav-last','tp-nav-last2','tp-nav-wide','tp-nav-tall','tp-tight-nav'));
@@ -188,7 +189,7 @@ function scheduleReadableType(){
 const buildStandaloneHtml=async()=>{applyReadableType();const core=await loadCoreCss();const templateCss=await templateRuntimeStyle(currentTemplateId);const catalogueCss=currentTemplateId==='04-creator-catalogue'?(await loadCatalogueBook())?.catalogueBookStyle||'':'';if(currentTemplateId!=='01-ip-only')await loadComponentAdapters();
   // @ts-ignore -- export-only lazy module
   const {createStandaloneExporter}=await import('/v8/renderer/export.js');
-  return createStandaloneExporter({getState:()=>state,previewStyle:core+currentPreview.style,runtimeExtraStyle:runtimePrefixStyle+(await templateActivityStyle(currentTemplateId))+templateCss+runtimeSuffixStyle+activityLayoutFixStyle+mapCarouselStyle+catalogueCss+setlistLayoutStyle+metaPillStyle+readableTypeStyle+customPaletteCss(state.paletteColor,currentTemplateId),escapeHtml:esc})()};
+  return createStandaloneExporter({getState:()=>state,previewStyle:core+currentPreview.style,runtimeExtraStyle:(await templateSharedStyle(currentTemplateId))+runtimePrefixStyle+(await templateActivityStyle(currentTemplateId))+templateCss+runtimeSuffixStyle+activityLayoutFixStyle+mapCarouselStyle+catalogueCss+setlistLayoutStyle+metaPillStyle+readableTypeStyle+customPaletteCss(state.paletteColor,currentTemplateId),escapeHtml:esc})()};
 try{new MutationObserver(scheduleReadableType).observe(document.body,{childList:true,subtree:true,characterData:true})}catch(error){console.warn('[OnlyEvent]',error)}
 window.addEventListener('resize',scheduleReadableType,{passive:true});
 scheduleReadableType();

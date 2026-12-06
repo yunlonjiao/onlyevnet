@@ -6,11 +6,11 @@ import {fileURLToPath} from 'node:url';
 
 const here = path.dirname(fileURLToPath(import.meta.url));
 const dir = path.resolve(here, '../../v8/renderer/runtime-style');
-const files = ['activities-overview.js', 'activities-program.js', 'activities-detail.js', 'activities-consolidated.js'];
+const files = ['activities-overview.js', 'activities-program.js', 'activities-detail.js', 'activities-consolidated.js', 'base.js', 'guide.js'];
 
 for (const file of files) {
   const source = fs.readFileSync(path.join(dir, file), 'utf8');
   const stripped = source.replace(/!important/g, '');
   fs.writeFileSync(path.join(dir, file.replace('.js', '-stripped.js')), stripped);
 }
-console.log('stripped activity css regenerated');
+console.log('stripped runtime css regenerated');

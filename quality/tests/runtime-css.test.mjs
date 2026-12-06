@@ -5,7 +5,7 @@ import path from 'node:path';
 import {fileURLToPath} from 'node:url';
 
 const dir = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../../v8/renderer/runtime-style');
-const files = ['activities-overview.js', 'activities-program.js', 'activities-detail.js', 'activities-consolidated.js'];
+const files = ['activities-overview.js', 'activities-program.js', 'activities-detail.js', 'activities-consolidated.js', 'base.js', 'guide.js'];
 
 test('stripped activity css stays generated from the legacy source', () => {
   for (const file of files) {
