@@ -260,6 +260,17 @@ export const homeStyle = `
   flex-direction:column;
   align-items:flex-start;
 }
+.community article .social-image:has(img){
+  width:94px!important;
+  height:94px!important;
+  flex:0 0 94px;
+  margin-top:12px;
+  padding:0;
+  border:1px solid #ddd4db;
+  border-radius:10px;
+  overflow:hidden;
+  background:#faf7f9;
+}
 .community article .social-image.empty{
   display:flex!important;
   width:100%;
