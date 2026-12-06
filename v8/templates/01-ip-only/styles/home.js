@@ -287,11 +287,11 @@ export const homeStyle = `
   font-weight:800;
 }
 .community article .social-action{
-  display:flex!important;
-  width:100%;
+  display:inline-flex!important;
+  width:auto;
   margin-top:10px;
   padding:0;
-  justify-content:center;
+  justify-content:flex-start;
   align-items:center;
   color:#8a8187;
   font-size:12px;
