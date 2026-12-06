@@ -2,14 +2,14 @@ import {DEFAULT_TEMPLATE_ID,GROUP_BY_ID} from './template-meta.js';
 export {DEFAULT_TEMPLATE_ID};
 
 const loaders={
- '01-ip-only':()=>import('./01-ip-only.js').then(m=>m.template01),
- '02-scrapbook':()=>import('./02-scrapbook.js').then(m=>m.template02),
- '03-creator-market':()=>import('./03-creator-market.js').then(m=>m.template03),
- '04-creator-catalogue':()=>import('./04-creator-catalogue.js').then(m=>m.template04),
- '05-live-poster':()=>import('./05-live-poster.js').then(m=>m.template05),
- '06-band-live':()=>import('./06-band-live.js').then(m=>m.template06),
- '07-tea-party':()=>import('./07-tea-party.js').then(m=>m.template07),
- '08-birthday':()=>import('./08-birthday.js').then(m=>m.template08)
+ '01-ip-only':()=>import('/v8/templates/01-ip-only.js').then(m=>m.template01),
+ '02-scrapbook':()=>import('/v8/templates/02-scrapbook.js').then(m=>m.template02),
+ '03-creator-market':()=>import('/v8/templates/03-creator-market.js').then(m=>m.template03),
+ '04-creator-catalogue':()=>import('/v8/templates/04-creator-catalogue.js').then(m=>m.template04),
+ '05-live-poster':()=>import('/v8/templates/05-live-poster.js').then(m=>m.template05),
+ '06-band-live':()=>import('/v8/templates/06-band-live.js').then(m=>m.template06),
+ '07-tea-party':()=>import('/v8/templates/07-tea-party.js').then(m=>m.template07),
+ '08-birthday':()=>import('/v8/templates/08-birthday.js').then(m=>m.template08)
 };
 const loaded=new Map();
 function decorate(template){
