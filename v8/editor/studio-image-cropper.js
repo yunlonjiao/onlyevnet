@@ -35,8 +35,18 @@ function fitCropSelectionToImage(){
  // The dialog can resize after the cropper mounts; re-center before measuring.
  cropperImage.translatable=true;
  cropperImage.$center?.('contain');
-  cropperImage.$center?.();
- const canvasRect=cropperCanvas.getBoundingClientRect(),imageRect=cropperImage.getBoundingClientRect();
+ cropperImage.$center?.();
+ let canvasRect=cropperCanvas.getBoundingClientRect(),imageRect=cropperImage.getBoundingClientRect();
+ // Fractional contain scaling can leave a subpixel checkerboard seam on the right/bottom.
+ // Cover that edge by one physical pixel, then recenter; this preserves the crop contract.
+ const gapW=canvasRect.width-imageRect.width,gapH=canvasRect.height-imageRect.height;
+ const coverW=gapW>0&&gapW<1.5,coverH=gapH>0&&gapH<1.5;
+ if(coverW||coverH){
+   const factor=Math.max(coverW?(imageRect.width+1)/imageRect.width:1,coverH?(imageRect.height+1)/imageRect.height:1);
+   cropperImage.$scale?.(factor);
+   cropperImage.$center?.();
+   canvasRect=cropperCanvas.getBoundingClientRect();imageRect=cropperImage.getBoundingClientRect();
+ }
  const left=Math.max(0,imageRect.left-canvasRect.left),top=Math.max(0,imageRect.top-canvasRect.top);
  const viewW=Math.min(imageRect.width,canvasRect.width),viewH=Math.min(imageRect.height,canvasRect.height);
  if(!viewW||!viewH)return;
