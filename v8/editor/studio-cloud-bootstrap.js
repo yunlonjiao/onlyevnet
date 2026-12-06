@@ -19,11 +19,12 @@ export async function resolveCloudProject({
   let nextHasSaved = hasSavedProject;
   let resolved = false;
   const contentKeys = ['booths', 'participation', 'guests', 'tickets', 'updates'];
+  const withTimeout = (promise, ms, label) => Promise.race([promise, new Promise((_, reject) => setTimeout(() => reject(new Error(label)), ms))]);
 
   if (!embedPreview && readCloudSession()) {
     const localDirty = hasLocalDirty();
     try {
-      const projects = await listCloudProjects();
+      const projects = await withTimeout(listCloudProjects(), 1500, 'cloud projects timeout');
       const wanted = String(nextProjectId || '');
       let hit = projects.find(project => project.id === wanted || project.localProjectId === wanted || project.cloudProjectId === wanted);
       if (!hit && wanted === 'default') {
@@ -39,7 +40,7 @@ export async function resolveCloudProject({
         resolved = true;
         nextProjectId = hit.id;
         if (!localDirty || !hasLocalContent) {
-          const remote = await loadCloudConfig(hit.id);
+          const remote = await withTimeout(loadCloudConfig(hit.id), 2000, 'cloud config timeout');
           if (remote && remote.config && typeof remote.config === 'object') {
             const remoteHasContent = contentKeys.some(key => Array.isArray(remote.config[key]) && remote.config[key].length > 0);
             if (remoteHasContent || !hasLocalContent) {
