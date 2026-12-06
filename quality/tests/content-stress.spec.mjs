@@ -162,12 +162,12 @@ test('desktop crop selection can be dragged without resetting',async({page})=>{
   await expect(selection).toBeVisible();
   const edges=await page.evaluate(()=>{
     const box=selector=>document.querySelector(selector).getBoundingClientRect();
-    const image=box('#cropStage cropper-image'),stage=box('#cropStage');
-    return {imageLeft:image.left,imageRight:image.right,stageLeft:stage.left,stageRight:stage.right};
+    const image=box('#cropStage cropper-image'),pane=box('.crop-pane-source');
+    return {imageLeft:image.left,imageRight:image.right,paneLeft:pane.left,paneRight:pane.right};
   });
-  // Cover the stage horizontally: no checkerboard strip may remain on either side.
-  expect(edges.imageLeft).toBeLessThanOrEqual(edges.stageLeft + 1);
-  expect(edges.imageRight).toBeGreaterThanOrEqual(edges.stageRight - 1);
+  // The crop image should touch the source pane; allow a 1px rendering tolerance.
+  expect(Math.abs(edges.imageLeft - edges.paneLeft)).toBeLessThanOrEqual(1);
+  expect(Math.abs(edges.imageRight - edges.paneRight)).toBeLessThanOrEqual(1);
   const before=await selection.evaluate(node=>{
     const box=node.getBoundingClientRect();
     return {x:node.x,y:node.y,left:box.left,top:box.top,handles:node.querySelectorAll('cropper-handle').length};
