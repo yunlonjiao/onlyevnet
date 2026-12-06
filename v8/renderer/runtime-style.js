@@ -2,15 +2,21 @@ import {baseChunk} from './runtime-style/base.js';
 import {guideChunk} from './runtime-style/guide.js';
 import {guestsChunk} from './runtime-style/guests.js';
 import {boothsChunk} from './runtime-style/booths.js';
-import {activitiesChunk} from './runtime-style/activities.js';
+import {activitiesStrippedChunk} from './runtime-style/activities-stripped.js';
 import {lateChunk} from './runtime-style/late.js';
 import {responsiveChunk} from './runtime-style/responsive.js';
 
 import {__fixMobile,__hClip,__scrollbars,__hiddenRule,__lightboxStyle,__socialShared} from './runtime-style/shared.js';
 
 /* Shared renderer CSS is loaded up front. Template-only CSS is imported only for the template that needs it. */
-export const runtimePrefixStyle=baseChunk+guideChunk+guestsChunk+boothsChunk+activitiesChunk+lateChunk+responsiveChunk+__fixMobile+__hClip+__scrollbars;
+export const runtimePrefixStyle=baseChunk+guideChunk+guestsChunk+boothsChunk+activitiesStrippedChunk+lateChunk+responsiveChunk+__fixMobile+__hClip+__scrollbars;
 export const runtimeSuffixStyle=__hiddenRule+__lightboxStyle+__socialShared;
+
+export async function templateActivityStyle(templateId){
+  if(templateId==='01-ip-only')return '';
+  const m=await import('./runtime-style/activities.js');
+  return m.activitiesChunk;
+}
 
 export async function templateRuntimeStyle(templateId){
   if(templateId==='05-live-poster'){
