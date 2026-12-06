@@ -32,8 +32,9 @@ await build({
   outdir:path.join(out,'v8/dist'),
   entryNames:'editor',
   splitting:false,
+  external:['/v8/vendor/*'],
   logLevel:'warning',
-  plugins:[{name:'v8',setup(b){b.onResolve({filter:/^\/v8\//},args=>({path:path.join(repo,args.path)}))}}]
+  plugins:[{name:'v8',setup(b){b.onResolve({filter:/^\/v8\//},args=>args.path.startsWith('/v8/vendor/')?{path:args.path,external:true}:{path:path.join(repo,args.path)})}}]
 });
 {
   const file=path.join(out,'v8/index.html');

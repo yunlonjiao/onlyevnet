@@ -27,8 +27,6 @@ async function prepareCropFile(file,cfg){
    return {url:URL.createObjectURL(file),optimized:false};
  }
 }
-if('requestIdleCallback' in window)requestIdleCallback(()=>getCropperModule(),{timeout:1800});
-else setTimeout(()=>getCropperModule(),900);
 function fitCropSelectionToImage(){
  const selection=activeCropper?.getCropperSelection?.(),cropperImage=activeCropper?.getCropperImage?.(),cropperCanvas=activeCropper?.getCropperCanvas?.();
  if(!selection||!cropperImage||!cropperCanvas||!cropContext)return;
