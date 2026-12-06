@@ -3,7 +3,7 @@ import {editorContractFor} from './studio-template-editor.js';
 import {canvasToBlob} from './studio-canvas-download.js';
 
 export function createImageCropper({ $, getState, send, setDeep, checkpoint, toast, storeCroppedImage, imageSlotConfig, imageSlotConfigForTwin, createStudioCropper, loadStudioCropper, openImageInspector, refreshHero, renderRecapDialog, openEntryAnimationInspector, openCustomPageItemInspector, openProductInspector, openItemInspector }){
-let activeCropper=null,cropContext=null;
+let activeCropper=null,cropContext=null,cropStageObserver=null;
 const getCropperModule=loadStudioCropper;
 async function prepareCropFile(file,cfg){
  // Old-CMS fast path: most files enter the cropper immediately without re-encoding.
@@ -34,7 +34,7 @@ function fitCropSelectionToImage(){
  if(!selection||!cropperImage||!cropperCanvas||!cropContext)return;
  // The dialog can resize after the cropper mounts; re-center before measuring.
  cropperImage.translatable=true;
- cropperImage.$center?.();
+ cropperImage.$center?.('contain');
  const canvasRect=cropperCanvas.getBoundingClientRect(),imageRect=cropperImage.getBoundingClientRect();
  const left=Math.max(0,imageRect.left-canvasRect.left),top=Math.max(0,imageRect.top-canvasRect.top);
  const viewW=Math.min(imageRect.width,canvasRect.width),viewH=Math.min(imageRect.height,canvasRect.height);
@@ -99,6 +99,9 @@ async function open(src,path,returnCollection='',returnIndex='',ownedUrl=''){
    if(activeCropper?.destroy)activeCropper.destroy();
    await new Promise(res=>{if(img.complete&&img.naturalWidth)return res();img.addEventListener('load',res,{once:true});img.addEventListener('error',res,{once:true});});
    activeCropper=await createStudioCropper({image:img,stage,ratio:cfg.ratio,coverage:.9});
+    cropStageObserver?.disconnect();
+    cropStageObserver=new ResizeObserver(()=>{if(!activeCropper||!cropContext)return;fitCropSelectionToImage();scheduleCropPreview()});
+    cropStageObserver.observe(stage);
    const selection=activeCropper.getCropperSelection?.();
    if(selection){
      if(cfg.fixed&&Number.isFinite(cfg.ratio)){selection.aspectRatio=cfg.ratio;selection.initialAspectRatio=cfg.ratio}
@@ -110,6 +113,7 @@ async function open(src,path,returnCollection='',returnIndex='',ownedUrl=''){
  }finally{stage.classList.remove('loading')}
 }
 function close(){
+ cropStageObserver?.disconnect();cropStageObserver=null;
  cancelAnimationFrame(cropPreviewFrame);cropPreviewSeq++;
  if(activeCropper?.destroy)activeCropper.destroy();
  activeCropper=null;
