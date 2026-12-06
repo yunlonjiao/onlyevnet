@@ -21,7 +21,9 @@ export const guestsChunk = `/* Guest lineup: one canonical card system.
 #guests .guest-poster-media{
   position:relative;
   width:100%;
-  aspect-ratio:4/3;
+  max-width:320px;
+  margin:0 auto;
+  aspect-ratio:3/4;
   overflow:hidden;
   background:#f4eff2;
   border-bottom:2px solid var(--ink);
@@ -160,6 +162,8 @@ export const guestsChunk = `/* Guest lineup: one canonical card system.
   }
   #guests .guest-poster-media{
     width:100%;
+    max-width:none;
+    margin:0;
     aspect-ratio:3/4;
     border-right:0;
     border-bottom:0;
