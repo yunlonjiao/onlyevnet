@@ -1,7 +1,7 @@
 import {idbWrite,idbRemove} from './studio-storage.js';
 export function createSaveController({
   getState, saveStateEl, storageKey, syncContentCounts, syncStudioIdentity,
-  syncAdminProject, scheduleCloudSync, onSaved = () => {}, onError = () => {}
+  syncAdminProject, scheduleCloudSync, onSaved = () => {}, onError = (error) => {}
 }) {
   let timer = 0, revision = 0;
   const MAX_LOCAL_BYTES = 4.5 * 1024 * 1024;
@@ -15,6 +15,7 @@ export function createSaveController({
       try {
         const text = JSON.stringify(getState());
         if (text.length > MAX_LOCAL_BYTES) {
+          /** @type {Error & {size?: number, limit?: number}} */
           const error = new Error('LOCAL_STORAGE_TOO_LARGE');
           error.size = text.length;
           error.limit = MAX_LOCAL_BYTES;

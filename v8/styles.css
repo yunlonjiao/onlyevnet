@@ -2082,5 +2082,4 @@ body.m-native-open{overflow:hidden!important;overflow-y:hidden!important}
 #mNativeApp .mn-fields>label:not(.check-row):not(.entry-switch):not(.page-inline-switch),#mNativeApp .inspector-body>label.oe-inspector-row:not(.check-row):not(.entry-switch):not(.page-inline-switch){min-height:0!important}
 #mNativeApp .mn-fields textarea,#mNativeApp .inspector-body textarea{min-height:0!important}
 
-.inspector textarea.chip-source.chip-source,
 #mNativeApp .inspector-body textarea.chip-source.chip-source{display:none}

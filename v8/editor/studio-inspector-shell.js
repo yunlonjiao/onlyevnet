@@ -35,11 +35,12 @@ export function createInspectorShell({inspector, escapeHtml, fitMobileInspectorT
 
   function setWorkspace(name) {
     const target = document.querySelector('[data-workspace-panel="' + name + '"]') ? name : 'pages';
-    document.querySelectorAll('[data-workspace]').forEach(button => button.classList.toggle('active', button.dataset.workspace === target));
+    document.querySelectorAll('[data-workspace]').forEach(button => /** @type {HTMLElement} */ (button).classList.toggle('active', /** @type {HTMLElement} */ (button).dataset.workspace === target));
     document.querySelectorAll('[data-workspace-panel]').forEach(panel => {
-      const on = panel.dataset.workspacePanel === target;
-      panel.hidden = !on;
-      panel.classList.toggle('active', on);
+      const el = /** @type {HTMLElement} */ (panel);
+      const on = el.dataset.workspacePanel === target;
+      el.hidden = !on;
+      el.classList.toggle('active', on);
     });
   }
 

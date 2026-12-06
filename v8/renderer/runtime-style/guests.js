@@ -1,1 +1,173 @@
-export const guestsChunk = "/* v8.33.32 guest lineup — poster-led convention presentation */\n#guests .guest-grid{\n  display:grid;\n  grid-template-columns:repeat(3,minmax(0,1fr));\n  gap:20px;\n  align-items:start;\n}\n#guests .guest-poster{\n  display:block;\n  min-width:0;\n  padding:0;\n  overflow:hidden;\n  border:2px solid var(--ink);\n  border-radius:var(--page-radius,16px);\n  background:#fff;\n  box-shadow:6px 6px 0 color-mix(in srgb,var(--primary) 13%,transparent);\n}\n#guests .guest-poster-media{\n  position:relative;\n  aspect-ratio:4/5;\n  overflow:hidden;\n  background:#f4eff2;\n  border-bottom:2px solid var(--ink);\n}\n#guests .guest-poster-no{\n  position:absolute;\n  z-index:3;\n  left:12px;\n  top:12px;\n  padding:6px 8px;\n  border:1px solid rgba(23,21,27,.18);\n  background:rgba(255,255,255,.9);\n  backdrop-filter:blur(8px);\n  font-size:8px;\n  font-weight:950;\n  letter-spacing:.16em;\n}\n#guests .guest-poster .guest-image{\n  display:block;\n  width:100%;\n  height:100%;\n  aspect-ratio:auto;\n  border:0;\n  border-radius:0;\n  background:#f4eff2;\n  padding:0;\n}\n#guests .guest-poster .guest-image img{\n  width:100%;\n  height:100%;\n  object-fit:cover;\n}\n#guests .guest-poster .guest-image.empty{\n  width:100%;\n  height:100%;\n  display:grid;\n  place-items:center;\n  color:#9b9298;\n  font-size:11px;\n}\n#guests .guest-poster .guest-copy{\n  display:flex;\n  flex-direction:column;\n  align-items:stretch;\n  padding:16px 16px 18px;\n}\n#guests .guest-poster-head{\n  display:grid;\n  grid-template-columns:minmax(0,1fr) auto;\n  gap:10px;\n  align-items:baseline;\n  padding-bottom:11px;\n  border-bottom:1px solid var(--page-line,#ddd5da);\n}\n#guests .guest-poster-head>b{\n  min-width:0;\n  font-size:26px;\n  line-height:1;\n  letter-spacing:-.045em;\n}\n#guests .guest-poster-head>small{\n  justify-self:end;\n  font-size:8px;\n  font-weight:950;\n  letter-spacing:.14em;\n  color:var(--primary);\n  text-align:right;\n}\n#guests .guest-poster .guest-works{\n  display:block;\n  margin-top:11px;\n  padding:0;\n  border:0;\n  font-size:10px;\n  font-weight:900;\n  color:var(--ink);\n}\n#guests .guest-poster .guest-copy>p{\n  margin:8px 0 0;\n  font-size:10px;\n  line-height:1.7;\n  color:#6b6368;\n}\n#guests .guest-poster .guest-note{\n  margin-top:12px;\n  padding:9px 10px;\n  border:0;\n  border-radius:9px;\n  background:color-mix(in srgb,var(--accent) 35%,#fff);\n}\n#guests .guest-poster .guest-note b{\n  display:block;\n  margin-bottom:3px;\n  font-size:8px;\n  letter-spacing:.08em;\n  color:#7b7077;\n}\n#guests .guest-poster .guest-note span{\n  font-size:10px;\n  font-weight:900;\n}\n#guests .guest-poster .guest-appearances{\n  margin-top:12px;\n  padding-top:11px;\n  border-top:1px solid var(--page-line,#ddd5da);\n}\n#guests .guest-poster .guest-appearances a{\n  font-size:9px;\n  padding:6px 8px;\n}\n#guests .guest-poster .guest-social{\n  align-self:flex-start;\n  margin-top:12px;\n  padding-top:0;\n  border-top:0;\n  font-size:9px;\n  color:var(--primary);\n}\n@media(max-width:980px){\n  #guests .guest-grid{grid-template-columns:repeat(2,minmax(0,1fr))}\n}\n@media(max-width:620px){\n  #guests .guest-grid{grid-template-columns:1fr}\n  #guests .guest-poster{display:grid;grid-template-columns:120px minmax(0,1fr)}\n  #guests .guest-poster-media{aspect-ratio:4/5;border-bottom:0;border-right:2px solid var(--ink)}\n  #guests .guest-poster .guest-copy{padding:14px}\n  #guests .guest-poster-head>b{font-size:22px}\n}\n\n/* v8.33.34 guest lineup — aligned promotional cards */\n#guests .guest-grid{\n  grid-template-columns:repeat(3,minmax(0,1fr));\n  gap:20px;\n  align-items:stretch;\n}\n#guests .guest-poster{\n  display:flex;\n  flex-direction:column;\n  height:100%;\n  min-width:0;\n  padding:0;\n  overflow:hidden;\n  border:2px solid var(--ink);\n  border-radius:var(--page-radius,16px);\n  background:#fff;\n  box-shadow:6px 6px 0 color-mix(in srgb,var(--primary) 13%,transparent);\n}\n#guests .guest-poster-media{\n  position:relative;\n  width:100%;\n  aspect-ratio:4/5;\n  overflow:hidden;\n  background:#f4eff2;\n  border-bottom:2px solid var(--ink);\n}\n#guests .guest-poster .guest-image{\n  width:100%;\n  height:100%;\n  border:0;\n  border-radius:0;\n  padding:0;\n}\n#guests .guest-poster .guest-image img{\n  width:100%;\n  height:100%;\n  object-fit:cover;\n}\n#guests .guest-poster .guest-image.empty{\n  display:grid;\n  place-items:center;\n  color:#9a9197;\n  font-size:11px;\n}\n#guests .guest-poster .guest-copy{\n  flex:1;\n  display:flex;\n  flex-direction:column;\n  align-items:stretch;\n  padding:16px 16px 18px;\n}\n#guests .guest-poster-kicker{\n  display:grid;\n  grid-template-columns:minmax(0,1fr) auto;\n  gap:10px;\n  align-items:center;\n  min-height:18px;\n  padding-bottom:10px;\n  border-bottom:1px solid var(--page-line,#ddd5da);\n}\n#guests .guest-poster-kicker span,\n#guests .guest-poster-kicker small{\n  font-size:8px;\n  font-weight:950;\n  letter-spacing:.15em;\n  line-height:1;\n}\n#guests .guest-poster-kicker span{color:var(--ink)}\n#guests .guest-poster-kicker small{\n  justify-self:end;\n  color:var(--primary);\n  text-align:right;\n  white-space:nowrap;\n}\n#guests .guest-poster-name{\n  display:block;\n  min-height:64px;\n  margin-top:13px;\n  font-size:clamp(28px,2.2vw,38px);\n  line-height:.98;\n  letter-spacing:-.055em;\n}\n#guests .guest-poster-summary{\n  margin:4px 0 0;\n  min-height:34px;\n  font-size:10px;\n  line-height:1.65;\n  color:#6a6267;\n  display:-webkit-box;\n  -webkit-box-orient:vertical;\n  -webkit-line-clamp:2;\n  overflow:hidden;\n}\n#guests .guest-poster .guest-note{\n  margin-top:14px;\n  padding:10px 11px;\n  border:0;\n  border-radius:10px;\n  background:color-mix(in srgb,var(--accent) 34%,#fff);\n}\n#guests .guest-poster .guest-note b{\n  display:block;\n  margin-bottom:4px;\n  font-size:7px;\n  font-weight:950;\n  letter-spacing:.15em;\n  color:#766c72;\n}\n#guests .guest-poster .guest-note span{\n  display:block;\n  font-size:10px;\n  font-weight:900;\n  line-height:1.5;\n}\n#guests .guest-poster .guest-appearances{\n  display:flex;\n  flex-wrap:wrap;\n  gap:6px;\n  margin-top:12px;\n  padding-top:11px;\n  border-top:1px solid var(--page-line,#ddd5da);\n}\n#guests .guest-poster .guest-appearances a{\n  padding:5px 7px;\n  font-size:8px;\n  border:1px solid var(--page-line,#ddd5da);\n  border-radius:999px;\n  background:#fff;\n}\n#guests .guest-poster .guest-social{\n  align-self:flex-start;\n  margin-top:auto;\n  padding-top:14px;\n  border:0;\n  font-size:9px;\n  font-weight:950;\n  color:var(--primary);\n}\n@media(max-width:980px){\n  #guests .guest-grid{grid-template-columns:repeat(2,minmax(0,1fr))}\n}\n@media(max-width:620px){\n  #guests .guest-grid{grid-template-columns:1fr}\n  #guests .guest-poster{display:grid;grid-template-columns:122px minmax(0,1fr);height:auto}\n  #guests .guest-poster-media{aspect-ratio:4/5;border-bottom:0;border-right:2px solid var(--ink)}\n  #guests .guest-poster .guest-copy{padding:14px}\n  #guests .guest-poster-name{min-height:0;font-size:24px}\n  #guests .guest-poster-summary{min-height:0}\n}\n\n/* v8.33.35 mixed guest types — one visual family, adaptive formats */\n#guests .guest-poster.guest-type-duo{\n  grid-column:span 2;\n  display:grid;\n  grid-template-columns:minmax(0,1.08fr) minmax(250px,.92fr);\n  height:100%;\n}\n#guests .guest-poster.guest-type-band,\n#guests .guest-poster.guest-type-group,\n#guests .guest-poster.guest-type-official{\n  grid-column:1/-1;\n  display:grid;\n  grid-template-columns:minmax(0,1.25fr) minmax(320px,.75fr);\n  min-height:330px;\n}\n#guests .guest-poster:not(.guest-type-person) .guest-poster-media{\n  aspect-ratio:16/9;\n  min-height:100%;\n  border-bottom:0;\n  border-right:2px solid var(--ink);\n}\n#guests .guest-poster:not(.guest-type-person) .guest-copy{\n  min-width:0;\n  padding:20px 20px 22px;\n}\n#guests .guest-poster.guest-type-band .guest-poster-name,\n#guests .guest-poster.guest-type-group .guest-poster-name,\n#guests .guest-poster.guest-type-official .guest-poster-name{\n  min-height:0;\n  font-size:clamp(34px,4vw,58px);\n  line-height:.94;\n}\n#guests .guest-poster.guest-type-duo .guest-poster-name{\n  min-height:0;\n  font-size:clamp(30px,3vw,44px);\n}\n#guests .guest-members{\n  display:grid;\n  grid-template-columns:auto minmax(0,1fr);\n  gap:8px;\n  align-items:start;\n  margin-top:12px;\n  padding-top:10px;\n  border-top:1px solid var(--page-line,#ddd5da);\n}\n#guests .guest-members b{\n  font-size:7px;\n  font-weight:950;\n  letter-spacing:.14em;\n  color:#8b8187;\n}\n#guests .guest-members span{\n  font-size:10px;\n  line-height:1.6;\n  font-weight:850;\n  color:#3f393d;\n}\n#guests .guest-attendance{\n  align-self:flex-start;\n  margin-top:9px;\n  padding:5px 7px;\n  border-radius:999px;\n  background:var(--ink);\n  color:#fff;\n  font-size:8px;\n  font-weight:900;\n  letter-spacing:.04em;\n}\n#guests .guest-type-person .guest-members:empty,\n#guests .guest-type-person .guest-attendance:empty{display:none}\n\n/* editor guest-type presets */\n.guest-type-presets{\n  display:grid;\n  grid-template-columns:repeat(2,minmax(0,1fr));\n  gap:6px;\n}\n.guest-type-presets button{\n  border:1px solid #dedee5;\n  border-radius:9px;\n  background:#fafafd;\n  padding:8px 7px;\n  font-size:9px;\n  font-weight:850;\n  cursor:pointer;\n}\n.guest-type-presets button.active{\n  border-color:#17151b;\n  background:#17151b;\n  color:#fff;\n}\n@media(max-width:980px){\n  #guests .guest-poster.guest-type-duo,\n  #guests .guest-poster.guest-type-band,\n  #guests .guest-poster.guest-type-group,\n  #guests .guest-poster.guest-type-official{\n    grid-column:1/-1;\n    grid-template-columns:minmax(0,1.05fr) minmax(280px,.95fr);\n  }\n}\n@media(max-width:620px){\n  #guests .guest-poster.guest-type-duo,\n  #guests .guest-poster.guest-type-band,\n  #guests .guest-poster.guest-type-group,\n  #guests .guest-poster.guest-type-official{\n    display:block;\n    min-height:0;\n  }\n  #guests .guest-poster:not(.guest-type-person) .guest-poster-media{\n    aspect-ratio:16/9;\n    min-height:0;\n    border-right:0;\n    border-bottom:2px solid var(--ink);\n  }\n  #guests .guest-poster:not(.guest-type-person) .guest-copy{\n    padding:15px;\n  }\n  #guests .guest-poster.guest-type-band .guest-poster-name,\n  #guests .guest-poster.guest-type-group .guest-poster-name,\n  #guests .guest-poster.guest-type-official .guest-poster-name{\n    font-size:28px;\n  }\n}\n\n/* v8.33.36 compact mixed guest lineup — thumbnails open full image */\n#guests .guest-grid{\n  grid-template-columns:repeat(3,minmax(0,1fr))!important;\n  gap:18px!important;\n  align-items:stretch!important;\n}\n#guests .guest-poster,\n#guests .guest-poster.guest-type-duo,\n#guests .guest-poster.guest-type-band,\n#guests .guest-poster.guest-type-group,\n#guests .guest-poster.guest-type-official{\n  grid-column:auto!important;\n  display:flex!important;\n  flex-direction:column!important;\n  min-height:0!important;\n  height:100%!important;\n}\n#guests .guest-poster .guest-poster-media,\n#guests .guest-poster:not(.guest-type-person) .guest-poster-media{\n  position:relative;\n  width:100%;\n  min-height:0!important;\n  aspect-ratio:3/4!important;\n  border-right:0!important;\n  border-bottom:2px solid var(--ink)!important;\n  overflow:hidden;\n  background:#f4eff2;\n}\n#guests .guest-poster .guest-image,\n#guests .guest-poster:not(.guest-type-person) .guest-image{\n  width:100%;\n  height:100%;\n  cursor:zoom-in;\n}\n#guests .guest-poster .guest-image img{\n  width:100%;\n  height:100%;\n  object-fit:cover;\n}\n#guests .guest-poster-media:after{\n  content:\"↗\";\n  position:absolute;\n  right:10px;\n  bottom:10px;\n  z-index:3;\n  display:grid;\n  place-items:center;\n  width:27px;\n  height:27px;\n  border:1px solid rgba(23,21,27,.18);\n  border-radius:999px;\n  background:rgba(255,255,255,.9);\n  backdrop-filter:blur(8px);\n  font-size:11px;\n  font-weight:950;\n  pointer-events:none;\n}\n#guests .guest-poster .guest-copy,\n#guests .guest-poster:not(.guest-type-person) .guest-copy{\n  flex:1;\n  min-width:0;\n  padding:14px 15px 16px!important;\n}\n#guests .guest-poster-name,\n#guests .guest-poster.guest-type-duo .guest-poster-name,\n#guests .guest-poster.guest-type-band .guest-poster-name,\n#guests .guest-poster.guest-type-group .guest-poster-name,\n#guests .guest-poster.guest-type-official .guest-poster-name{\n  min-height:46px!important;\n  margin-top:11px;\n  font-size:clamp(24px,2.1vw,32px)!important;\n  line-height:1!important;\n  display:-webkit-box;\n  -webkit-box-orient:vertical;\n  -webkit-line-clamp:2;\n  overflow:hidden;\n}\n#guests .guest-members{\n  margin-top:8px;\n  padding-top:8px;\n}\n#guests .guest-members span{\n  display:-webkit-box;\n  -webkit-box-orient:vertical;\n  -webkit-line-clamp:2;\n  overflow:hidden;\n}\n#guests .guest-attendance{\n  margin-top:7px;\n}\n#guests .guest-poster-summary{\n  min-height:33px;\n  margin-top:7px;\n}\n#guests .guest-poster .guest-note{\n  margin-top:10px;\n}\n#guests .guest-poster .guest-appearances{\n  margin-top:10px;\n  padding-top:9px;\n}\n@media(max-width:980px){\n  #guests .guest-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}\n}\n@media(max-width:620px){\n  #guests .guest-grid{grid-template-columns:1fr!important}\n  #guests .guest-poster,\n  #guests .guest-poster.guest-type-duo,\n  #guests .guest-poster.guest-type-band,\n  #guests .guest-poster.guest-type-group,\n  #guests .guest-poster.guest-type-official{\n    display:grid!important;\n    grid-template-columns:clamp(150px,40vw,210px) minmax(0,1fr)!important;\n    align-items:center!important;\n  }\n  #guests .guest-poster .guest-poster-media,\n  #guests .guest-poster:not(.guest-type-person) .guest-poster-media{\n    width:100%;\n    aspect-ratio:3/4!important;\n    min-height:0!important;\n    border:0!important;\n    align-self:center;\n    justify-self:center;\n  }\n  #guests .guest-poster-name{min-height:0!important;font-size:23px!important}\n  #guests .guest-poster-summary{-webkit-line-clamp:2}\n}\n\n/* v8.33.40 guest cards — one consistent visual grammar across all guest types */\n#guests .guest-poster .guest-copy{\n  display:flex!important;\n  flex-direction:column!important;\n  align-items:stretch!important;\n}\n#guests .guest-poster-kicker{\n  min-height:22px;\n  padding-bottom:10px;\n}\n#guests .guest-poster-name{\n  min-height:52px!important;\n  margin-top:12px!important;\n}\n#guests .guest-unified-meta{\n  display:grid;\n  grid-template-columns:72px minmax(0,1fr);\n  gap:10px;\n  align-items:start;\n  min-height:44px;\n  margin-top:10px;\n  padding-top:10px;\n  border-top:1px solid var(--page-line,#ddd5da);\n}\n#guests .guest-unified-meta b{\n  font-size:7px;\n  font-weight:950;\n  letter-spacing:.15em;\n  color:#8b8187;\n}\n#guests .guest-unified-meta span{\n  min-width:0;\n  font-size:10px;\n  line-height:1.55;\n  font-weight:850;\n  color:#3f393d;\n  display:-webkit-box;\n  -webkit-box-orient:vertical;\n  -webkit-line-clamp:2;\n  overflow:hidden;\n}\n#guests .guest-poster-summary{\n  min-height:34px!important;\n  margin:8px 0 0!important;\n}\n#guests .guest-poster-summary-empty{\n  visibility:hidden;\n}\n#guests .guest-poster .guest-note{\n  margin-top:auto!important;\n  min-height:58px;\n  display:flex;\n  flex-direction:column;\n  justify-content:center;\n}\n#guests .guest-poster .guest-appearances{\n  margin-top:10px;\n}\n#guests .guest-poster .guest-social{\n  margin-top:10px!important;\n  padding-top:0!important;\n}\n#guests .guest-attendance,\n#guests .guest-members{\n  display:none!important;\n}\n@media(max-width:620px){\n  #guests .guest-poster-name{min-height:0!important}\n  #guests .guest-unified-meta{grid-template-columns:64px minmax(0,1fr);min-height:0}\n  #guests .guest-poster-summary{min-height:0!important}\n  #guests .guest-poster .guest-note{min-height:0;margin-top:10px!important}\n}\n\n/* v8.33.41 guest card spacing — stacked meta label and tighter name rhythm */\n#guests .guest-poster-name,\n#guests .guest-poster.guest-type-duo .guest-poster-name,\n#guests .guest-poster.guest-type-band .guest-poster-name,\n#guests .guest-poster.guest-type-group .guest-poster-name,\n#guests .guest-poster.guest-type-official .guest-poster-name{\n  min-height:38px!important;\n  margin-top:10px!important;\n}\n#guests .guest-unified-meta{\n  display:grid;\n  grid-template-columns:1fr;\n  gap:5px;\n  min-height:0;\n  margin-top:6px;\n  padding-top:9px;\n  border-top:1px solid var(--page-line,#ddd5da);\n}\n#guests .guest-unified-meta b{\n  display:block;\n  font-size:7px;\n  line-height:1;\n  letter-spacing:.15em;\n}\n#guests .guest-unified-meta span{\n  display:block;\n  font-size:10px;\n  line-height:1.55;\n  font-weight:850;\n  -webkit-line-clamp:2;\n}\n#guests .guest-poster-summary{\n  min-height:30px!important;\n  margin-top:7px!important;\n}\n@media(max-width:620px){\n  #guests .guest-poster-name{min-height:0!important}\n  #guests .guest-unified-meta{gap:4px;margin-top:6px;padding-top:8px}\n}\n\n/* v8.33.42 guest cards — remove internal separator lines */\n#guests .guest-poster-kicker{\n  border-bottom:0!important;\n  padding-bottom:6px!important;\n}\n#guests .guest-unified-meta{\n  border-top:0!important;\n  padding-top:0!important;\n  margin-top:4px!important;\n}\n\n\n";
+export const guestsChunk = `/* Guest lineup: one canonical card system.
+   Desktop and mobile share the same 3:4 image; only the mobile arrangement changes. */
+#guests .guest-grid{
+  display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:20px;
+  align-items:stretch;
+}
+#guests .guest-poster{
+  display:flex;
+  flex-direction:column;
+  min-width:0;
+  height:100%;
+  padding:0;
+  overflow:hidden;
+  border:2px solid var(--ink);
+  border-radius:var(--page-radius,16px);
+  background:#fff;
+  box-shadow:6px 6px 0 color-mix(in srgb,var(--primary) 13%,transparent);
+}
+#guests .guest-poster-media{
+  position:relative;
+  width:100%;
+  aspect-ratio:3/4;
+  overflow:hidden;
+  background:#f4eff2;
+  border-bottom:2px solid var(--ink);
+}
+#guests .guest-poster .guest-image,
+#guests .guest-poster .guest-image img{
+  display:block;
+  width:100%;
+  height:100%;
+}
+#guests .guest-poster .guest-image{
+  padding:0;
+  border:0;
+  border-radius:0;
+  background:#f4eff2;
+  cursor:zoom-in;
+}
+#guests .guest-poster .guest-image img{
+  object-fit:cover;
+  object-position:center;
+}
+#guests .guest-poster .guest-image.empty{
+  display:grid;
+  place-items:center;
+  color:#9b9298;
+  font-size:11px;
+  cursor:pointer;
+}
+#guests .guest-poster .guest-copy{
+  display:flex;
+  flex:1;
+  flex-direction:column;
+  align-items:stretch;
+  min-width:0;
+  padding:16px 16px 18px;
+}
+#guests .guest-poster-kicker{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:10px;
+  padding-bottom:10px;
+  border-bottom:1px solid var(--page-line,#ddd5da);
+  font-size:8px;
+  font-weight:950;
+  letter-spacing:.16em;
+}
+#guests .guest-poster-kicker span{color:var(--ink)}
+#guests .guest-poster-kicker small{
+  color:var(--primary);
+  font-size:8px;
+  font-weight:950;
+  letter-spacing:.14em;
+  text-align:right;
+}
+#guests .guest-poster-name{
+  display:block;
+  margin-top:12px;
+  font-size:28px;
+  line-height:1;
+  letter-spacing:-.045em;
+}
+#guests .guest-info-block{margin-top:12px}
+#guests .guest-info-block b{
+  display:block;
+  margin-bottom:4px;
+  font-size:9px;
+  line-height:1.2;
+  letter-spacing:.06em;
+}
+#guests .guest-info-block p,
+#guests .guest-info-block span{
+  display:block;
+  margin:0;
+  font-size:10px;
+  line-height:1.7;
+  color:#6b6368;
+}
+#guests .guest-related-note{
+  margin-top:12px;
+  padding:9px 10px;
+  border-radius:9px;
+  background:color-mix(in srgb,var(--accent) 35%,#fff);
+}
+#guests .guest-related-note b{
+  display:block;
+  margin-bottom:5px;
+  font-size:8px;
+  letter-spacing:.08em;
+  color:#7b7077;
+}
+#guests .guest-related-links{
+  display:flex;
+  flex-wrap:wrap;
+  gap:6px;
+}
+#guests .guest-related-links a{
+  padding:6px 8px;
+  border:1px solid var(--page-line,#ddd5da);
+  border-radius:999px;
+  background:#fff;
+  font-size:9px;
+  font-weight:900;
+  color:var(--ink);
+  text-decoration:none;
+}
+#guests .guest-platforms{
+  display:flex;
+  flex-wrap:wrap;
+  align-items:center;
+  gap:6px;
+  margin-top:10px;
+  font-size:9px;
+  color:var(--primary);
+}
+#guests .guest-platforms>b{font-size:8px;letter-spacing:.06em}
+#guests .guest-platform-list{display:flex;flex-wrap:wrap;gap:6px}
+#guests .guest-platform-list a{
+  display:inline-flex;
+  align-items:center;
+  gap:4px;
+  color:inherit;
+  text-decoration:none;
+}
+#guests .guest-platform-logo{flex:0 0 22px}
+@media(max-width:980px){
+  #guests .guest-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:620px){
+  #guests .guest-grid{grid-template-columns:1fr}
+  #guests .guest-poster{
+    display:grid;
+    grid-template-columns:clamp(150px,40vw,210px) minmax(0,1fr);
+    align-items:center;
+    height:auto;
+  }
+  #guests .guest-poster-media{
+    width:100%;
+    aspect-ratio:3/4;
+    border-right:0;
+    border-bottom:0;
+  }
+  #guests .guest-poster .guest-copy{
+    align-self:stretch;
+    padding:14px;
+  }
+  #guests .guest-poster-name{font-size:23px}
+}
+`;

@@ -58,8 +58,8 @@ export function createPageNavigation({
     if (page === 'guests' && guestPageFallsBackHome()) page = 'home';
     const nextPage = page || 'home';
     setCurrentPage(nextPage);
-    document.querySelectorAll('.page-nav [data-page]').forEach(button => button.classList.toggle('active', button.dataset.page === nextPage));
-    document.querySelectorAll('[data-page-row]').forEach(row => row.classList.toggle('active', row.dataset.pageRow === nextPage));
+    document.querySelectorAll('.page-nav [data-page]').forEach(button => /** @type {HTMLElement} */ (button).classList.toggle('active', /** @type {HTMLElement} */ (button).dataset.page === nextPage));
+    document.querySelectorAll('[data-page-row]').forEach(row => /** @type {HTMLElement} */ (row).classList.toggle('active', /** @type {HTMLElement} */ (row).dataset.pageRow === nextPage));
     const title = document.querySelector('.canvas-title b');
     if (title) title.textContent = pageLabel(nextPage);
     if (openContent) renderPageContentNav(nextPage);
@@ -81,13 +81,13 @@ export function createPageNavigation({
   }
 
   function bindModuleControls() {
-    document.querySelectorAll('[data-module]').forEach(input => input.addEventListener('change', () => {
+    document.querySelectorAll('[data-module]').forEach(input => /** @type {HTMLInputElement} */ (input).addEventListener('change', () => {
       checkpoint();
       const state = getState();
       state.modules ??= {};
-      state.modules[input.dataset.module] = input.checked;
+      state.modules[/** @type {HTMLInputElement} */ (input).dataset.module] = /** @type {HTMLInputElement} */ (input).checked;
       commit({structural: false});
-      if (!input.checked && getCurrentPage() === input.dataset.module) setStudioPage('home');
+      if (!/** @type {HTMLInputElement} */ (input).checked && getCurrentPage() === /** @type {HTMLInputElement} */ (input).dataset.module) setStudioPage('home');
       syncModuleControls();
     }));
   }

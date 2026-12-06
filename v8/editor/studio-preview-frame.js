@@ -5,10 +5,10 @@ export function createPreviewFrame({canvas, fitCanvasFrame, origin}) {
   function mount() {
     let next = document.getElementById('liveFrame');
     if (!next) {
-      next = document.createElement('iframe');
+      next = /** @type {HTMLIFrameElement} */ (document.createElement('iframe'));
       next.id = 'liveFrame';
       next.className = 'live-frame';
-      next.src = '/v8/render.html';
+      /** @type {HTMLIFrameElement} */ (next).src = '/v8/render.html';
       next.title = 'OnlyEvent live canvas';
       canvas.replaceChildren(next);
     } else if (next.parentElement !== canvas) {

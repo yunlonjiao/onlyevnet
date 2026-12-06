@@ -159,7 +159,7 @@ export function createMobileRuntime({
       const handler = event => {
         const box = event.target.closest && event.target.closest('.inspector .item-media,.inspector .item-media-empty');
         if (!box || event.target.closest('button,input,textarea,select,a')) return;
-        const button = document.querySelector('.inspector #replaceImage');
+        const button = /** @type {HTMLButtonElement|null} */ (document.querySelector('.inspector #replaceImage'));
         if (button) {
           event.preventDefault();
           button.click();

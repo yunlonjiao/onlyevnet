@@ -18,8 +18,7 @@ export function bindRendererMessages({
   onCollection,
   onItem,
   onProduct,
-  onExport,
-  onDownload
+  onExport
 }) {
   function handler(event) {
     if (event.origin !== origin || event.source !== getFrame()?.contentWindow) return;

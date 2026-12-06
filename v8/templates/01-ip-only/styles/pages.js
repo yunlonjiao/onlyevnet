@@ -187,7 +187,7 @@ export const pagesStyle = `
   box-shadow:0 0 0 4px rgba(40,174,115,.15);
 }
 .event-status-ended .event-status-badge{
-  background:#f1f1f4;
+  background:var(--soft);
   color:#73737c;
   box-shadow:none;
 }
