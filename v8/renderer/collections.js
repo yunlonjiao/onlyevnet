@@ -5,7 +5,8 @@ import {spotlightItems,mountProductSpotlight} from '/v8/renderer/product-spotlig
 import {streetGroups,mountStreetCard,mountStreetLegend,mountProductTiles,mountStreetBanners} from '/v8/renderer/street-spotlight.js';
 import {mountHeroCarousel} from '/v8/renderer/hero-carousel.js';
 import {venueMapList,mapCarouselMarkup,bindMapCarousels} from '/v8/renderer/map-carousel.js';
-import {catalogueBookData,mountCatalogueBook} from '/v8/renderer/catalogue-book.js';
+// @ts-ignore -- lazy catalogue module
+import {catalogueBookData,mountCatalogueBook} from '/v8/renderer/catalogue-book-lazy.js';
 import {ticketMarkup,guestMarkup,scheduleMarkup,updateMarkup,sponsorMarkup,boothMarkup,productMarkup,guideMarkup,communityMarkup,mapLinkMarkup} from '/v8/renderer/ip-only-component-adapters-lazy.js';
 import {createImageLightbox} from '/v8/renderer/image-lightbox.js';
 export function createCollections({qs:$,qsa:qa,escapeHtml:esc,getState,getMode,send}){

@@ -12,6 +12,8 @@ import {qs as $,qsa as qa,escapeHtml as esc,getByPath,setByPath} from '/v8/rende
 import {runtimePrefixStyle,runtimeSuffixStyle,templateRuntimeStyle} from '/v8/renderer/runtime-style.js';
 // @ts-ignore -- lazy adapter facade
 import {loadComponentAdapters} from '/v8/renderer/ip-only-component-adapters-lazy.js';
+// @ts-ignore -- lazy catalogue module
+import {loadCatalogueBook} from '/v8/renderer/catalogue-book-lazy.js';
 // @ts-ignore -- browser cache-busted absolute ESM URL
 import {customPaletteCss} from '/v8/renderer/custom-palette.js';
 // @ts-ignore -- browser cache-busted absolute ESM URL
@@ -34,7 +36,6 @@ import {validateRendererContext} from '/v8/renderer/context.js';
 // @ts-ignore -- browser cache-busted absolute ESM URL
 import {mapCarouselStyle} from '/v8/renderer/map-carousel.js';
 // @ts-ignore -- browser cache-busted absolute ESM URL
-import {catalogueBookStyle} from '/v8/renderer/catalogue-book.js';
 // @ts-ignore -- browser cache-busted absolute ESM URL
 import {mobileFixesStyle} from '/v8/renderer/runtime-style/mobile-fixes.js';
 
@@ -130,9 +131,11 @@ async function mountTemplate(templateId=DEFAULT_TEMPLATE_ID){
   watchImages();
   const templateCss=await templateRuntimeStyle(next.id);
   if(next.id!=='01-ip-only')await loadComponentAdapters();
+  const catalogue=next.id==='04-creator-catalogue'?await loadCatalogueBook():null;
+  const catalogueCss=catalogue?.catalogueBookStyle||'';
   // @ts-ignore -- mobile-only lazy css module
   const mobileTemplateCss=next.id==='07-tea-party'?(await import('/v8/renderer/runtime-style/mobile-fixes-tea.js')).teaPartyMobileFixes:'';
-  runtimeStyle.textContent=currentPreview.style+runtimePrefixStyle+templateCss+runtimeSuffixStyle+activityLayoutFixStyle+mapCarouselStyle+catalogueBookStyle+mobileFixesStyle+mobileTemplateCss+setlistLayoutStyle+metaPillStyle+readableTypeStyle;
+  runtimeStyle.textContent=currentPreview.style+runtimePrefixStyle+templateCss+runtimeSuffixStyle+activityLayoutFixStyle+mapCarouselStyle+catalogueCss+mobileFixesStyle+mobileTemplateCss+setlistLayoutStyle+metaPillStyle+readableTypeStyle;
   document.body.innerHTML=currentPreview.body.replace('这不是后台功能，而是一种前台视觉表达。主办方只需要配置哪些企划需要展示，网站负责把它做得像活动场刊。','');
   optimizeImages();
   if(next.id==='07-tea-party')document.querySelectorAll('.tp-site').forEach(site=>site.classList.remove('tp-nav-final','tp-nav-clean','tp-inner-clean','tp-breathe','tp-nav-last','tp-nav-last2','tp-nav-wide','tp-nav-tall','tp-tight-nav'));
@@ -181,10 +184,10 @@ function scheduleReadableType(){
   clearTimeout(readableTypeTimer);
   readableTypeTimer=setTimeout(applyReadableType,120);
 }
-const buildStandaloneHtml=async()=>{applyReadableType();const core=await loadCoreCss();const templateCss=await templateRuntimeStyle(currentTemplateId);if(currentTemplateId!=='01-ip-only')await loadComponentAdapters();
+const buildStandaloneHtml=async()=>{applyReadableType();const core=await loadCoreCss();const templateCss=await templateRuntimeStyle(currentTemplateId);const catalogueCss=currentTemplateId==='04-creator-catalogue'?(await loadCatalogueBook())?.catalogueBookStyle||'':'';if(currentTemplateId!=='01-ip-only')await loadComponentAdapters();
   // @ts-ignore -- export-only lazy module
   const {createStandaloneExporter}=await import('/v8/renderer/export.js');
-  return createStandaloneExporter({getState:()=>state,previewStyle:core+currentPreview.style,runtimeExtraStyle:runtimePrefixStyle+templateCss+runtimeSuffixStyle+activityLayoutFixStyle+mapCarouselStyle+catalogueBookStyle+setlistLayoutStyle+metaPillStyle+readableTypeStyle+customPaletteCss(state.paletteColor,currentTemplateId),escapeHtml:esc})()};
+  return createStandaloneExporter({getState:()=>state,previewStyle:core+currentPreview.style,runtimeExtraStyle:runtimePrefixStyle+templateCss+runtimeSuffixStyle+activityLayoutFixStyle+mapCarouselStyle+catalogueCss+setlistLayoutStyle+metaPillStyle+readableTypeStyle+customPaletteCss(state.paletteColor,currentTemplateId),escapeHtml:esc})()};
 try{new MutationObserver(scheduleReadableType).observe(document.body,{childList:true,subtree:true,characterData:true})}catch(error){console.warn('[OnlyEvent]',error)}
 window.addEventListener('resize',scheduleReadableType,{passive:true});
 scheduleReadableType();
