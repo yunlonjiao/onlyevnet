@@ -310,7 +310,14 @@ export const homeStyle = `
 .sponsors{
   display:grid;
   grid-template-columns:repeat(6,1fr);
+  justify-items:center;
+  align-items:start;
   gap:10px;
+}
+#sponsors .sponsor-card{
+  width:fit-content;
+  max-width:100%;
+  justify-self:center;
 }
 .sponsors>div:empty{
   height:82px;
