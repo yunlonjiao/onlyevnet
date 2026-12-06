@@ -195,7 +195,7 @@ export function createStandaloneExporter({getState,previewStyle,runtimeExtraStyl
           const srcOf=node=>node.querySelector("img")?.currentSrc||node.querySelector("img")?.src||node.dataset.productLightbox;
           const srcs=[...document.querySelectorAll("[data-product-lightbox]")].filter(n=>n.getClientRects().length>0).map(srcOf).filter(Boolean);
           const richSrc=srcOf(rich);
-          imageLightbox.open(richSrc,srcs,{ratio:rich.closest('.guest-image')?3/4:0});
+          imageLightbox.open(richSrc,srcs);
           return;
         }
         const pin=e.target.closest(".pin");

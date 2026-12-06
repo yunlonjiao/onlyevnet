@@ -385,8 +385,7 @@ export function createCollections({qs:$,qsa:qa,escapeHtml:esc,getState,getMode,s
     box.innerHTML=(state.guests||[]).map((g,i)=>{
       const plans=(state.participation||[]).filter(a=>(a.guestIds||[]).includes(g.id));
       const schedules=(state.schedule||[]).filter(a=>(a.guestIds||[]).includes(g.id));
-      const guestDesktop=String(g.image||'').trim(),guestMobile=String(g.mobileImage||'').trim(),guestShown=guestDesktop||guestMobile;
-      const img=guestShown?'<button class="guest-image" data-product-lightbox="'+esc(guestShown)+'" data-oe-image="guests.'+i+'.image" type="button"><picture><source media="(max-width:820px)" srcset="'+esc(guestMobile||guestDesktop)+'"><img src="'+esc(guestShown)+'" alt="'+esc(g.name||'嘉宾')+'"></picture></button>':(getMode()==='edit'?'<button class="guest-image empty" type="button" data-oe-image="guests.'+i+'.image">＋ 嘉宾图</button>':'<div class="guest-image empty" aria-hidden="true"></div>');
+      const img=g.image?'<button class="guest-image" data-product-lightbox="'+esc(g.image)+'" data-oe-image="guests.'+i+'.image" type="button"><img src="'+esc(g.image)+'" alt="'+esc(g.name||'嘉宾')+'"></button>':(getMode()==='edit'?'<button class="guest-image empty" type="button" data-oe-image="guests.'+i+'.image">＋ 嘉宾图</button>':'<div class="guest-image empty" aria-hidden="true"></div>');
       const planLinks=plans.map(a=>'<a href="#participation" data-target-mode="home" data-activity-plan-id="'+esc(a.id)+'">'+esc((a.time?a.time+' ':'')+a.title)+'</a>');
       const scheduleLinks=[];
       const related=(planLinks.length)?'<div class="guest-note guest-related-note"><b>关联活动</b><div class="guest-related-links">'+[...planLinks,...scheduleLinks].join('')+'</div></div>':'';
