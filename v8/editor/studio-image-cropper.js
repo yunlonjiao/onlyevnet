@@ -98,7 +98,8 @@ async function open(src,path,returnCollection='',returnIndex='',ownedUrl=''){
  try{
    if(activeCropper?.destroy)activeCropper.destroy();
    await new Promise(res=>{if(img.complete&&img.naturalWidth)return res();img.addEventListener('load',res,{once:true});img.addEventListener('error',res,{once:true});});
-   activeCropper=await createStudioCropper({image:img,stage,ratio:cfg.ratio,coverage:.9});
+   stage.style.setProperty('--crop-aspect',img.naturalWidth+' / '+img.naturalHeight);
+    activeCropper=await createStudioCropper({image:img,stage,ratio:cfg.ratio,coverage:.9});
    const selection=activeCropper.getCropperSelection?.();
    if(selection){
      if(cfg.fixed&&Number.isFinite(cfg.ratio)){selection.aspectRatio=cfg.ratio;selection.initialAspectRatio=cfg.ratio}
