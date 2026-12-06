@@ -5,7 +5,7 @@ export function extraInspectorHtml(collection,index,item,state,{esc,guideLabelTe
    const options=(state.participation||[]).map(a=>'<option value="'+esc(a.id)+'" '+(a.id===item.participationId?'selected':'')+'>'+esc(a.title||'活动')+'</option>').join('');
    const linkedIndex=(state.participation||[]).findIndex(a=>a.id===item.participationId);
    return '<div class="item-fields featured-slot-fields">'+
-     mediaFieldHtml({tag:'label',bare:true,extraClass:'featured-image-field',label:'精选活动图片',src:item.image,upload:'data-media-path="featuredActivities.'+index+'.image"',remove:'data-remove-media="featuredActivities.'+index+'.image"'})+
+     mediaFieldHtml({tag:'label',extraClass:'featured-image-field',label:'精选活动图片',src:item.image,upload:'data-media-path="featuredActivities.'+index+'.image"',remove:'data-remove-media="featuredActivities.'+index+'.image"'})+
      '<label><span>选择已有活动</span><select data-featured-activity-select><option value="">未选择</option>'+options+'</select></label></div><p class="inspector-note">这里只决定首页展示哪一个活动，活动内容仍在「活动」里统一维护。</p>';
  }
  if(collection==='schedule'){
