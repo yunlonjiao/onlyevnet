@@ -20,6 +20,7 @@ export function createStreetManager({$, getState, setInspector, inspector, esc, 
   function renderList(selected = '') {
     const panel = document.querySelector('#contentListPanel');
     if (!panel) return;
+    const previousScroll = panel.scrollTop;
     const state = getState();
     const rows = streetSummaries(state).map((g) => {
       const range = [g.from, g.to].filter(Boolean).join('–');
@@ -30,7 +31,7 @@ export function createStreetManager({$, getState, setInspector, inspector, esc, 
     panel.innerHTML = '<div class="sidebar-content-head"><div><b>街道</b><span>' + streetSummaries(state).length + ' 项</span></div></div>' +
       '<div class="sidebar-content-rows">' + (rows || '<div class="sidebar-content-empty">还没有街道，点击下方按钮添加。</div>') + '</div>' +
       '<button type="button" class="sidebar-content-add" data-street-add>＋ 添加街道</button>';
-    panel.scrollTop = 0;
+    panel.scrollTop = previousScroll;
     panel.querySelectorAll('[data-street-open]').forEach((btn) => btn instanceof HTMLElement && btn.addEventListener('click', () => open(btn.dataset.streetOpen)));
     panel.querySelector('[data-street-add]')?.addEventListener('click', addStreet);
   }
