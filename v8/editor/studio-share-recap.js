@@ -1,6 +1,7 @@
 import {createRecapDialog} from './studio-recap-dialog.js';
 import {createShareDialog} from './studio-share-dialog.js';
 import {shareTextFor} from './studio-share-text.js';
+import {stripMediaActions} from './media-action-cleanup.js';
 
 export function createShareRecap({
   $,
@@ -14,7 +15,6 @@ export function createShareRecap({
   bindInspectorStateInput,
   toast,
   projectStore,
-  stripImageActions,
   uid,
   PROMO_CHANNELS,
   escapeHtml,
@@ -59,15 +59,9 @@ export function createShareRecap({
     shareTextFor
   });
 
-  function stripShareImageActions(root) {
-    if (!root) return;
-    const keep = '[data-remove-media],[data-hero-image-remove],[data-custom-item-image-remove],[data-cover-kv-remove],[data-kv-image-remove],[data-optional-image-remove],[data-banner-remove],[data-traffic-image-remove],[data-direct-product-remove-image],[data-seo-image-remove],[data-more-map-remove],.item-media-remove,.mn-media-remove,#removeImage';
-    root.querySelectorAll('.item-media-row:has(img),.mn-media-row:has(img)').forEach(row => {
-      row.querySelectorAll('button,a').forEach(el => {
-        if (!el.matches(keep)) el.remove();
-        else el.classList.add('media-action-remove');
-      });
-    });
+  function renderShareDialogContent() {
+    shareUi.render();
+    stripMediaActions(document.querySelector('#shareDialog .share-body'));
   }
 
   return {
@@ -76,8 +70,7 @@ export function createShareRecap({
     bindRecapDialog: () => recapUi.bind(),
     shareText: () => shareTextFor(getState(), getRecord()),
     renderShareDialog() {
-      shareUi.render();
-      stripShareImageActions(document.querySelector('#shareDialog .share-body'));
+      renderShareDialogContent();
     },
     openShareDialog: () => shareUi.open(),
     openSeoInspector: () => shareUi.openSeo()

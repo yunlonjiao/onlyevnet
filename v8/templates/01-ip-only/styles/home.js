@@ -262,8 +262,7 @@ export const homeStyle = `
   align-items:flex-start;
 }
 .community article .social-image:has(img){
-  width:94px!important;
-  height:94px!important;
+  --oe-social-image-size:94px;
   flex:0 0 94px;
   margin-top:12px;
   padding:0;
@@ -273,11 +272,11 @@ export const homeStyle = `
   background:#faf7f9;
 }
 .community article .social-image.empty{
-  display:flex!important;
   width:100%;
   height:auto;
   min-height:0;
   margin-top:auto;
+  text-align:center;
   padding:12px 0;
   justify-content:center;
   align-items:center;
@@ -288,7 +287,7 @@ export const homeStyle = `
   font-weight:800;
 }
 .community article .social-action{
-  display:inline-flex!important;
+  display:inline-flex;
   width:auto;
   margin-top:10px;
   padding:0;

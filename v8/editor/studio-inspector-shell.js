@@ -1,14 +1,5 @@
+import {stripMediaActions} from './media-action-cleanup.js';
 export function createInspectorShell({inspector, escapeHtml, fitMobileInspectorTextareas, renderInspector}) {
-  function stripImageActions(root) {
-    if (!root) return;
-    const keep = '[data-remove-media],[data-hero-image-remove],[data-custom-item-image-remove],[data-cover-kv-remove],[data-kv-image-remove],[data-optional-image-remove],[data-banner-remove],[data-traffic-image-remove],[data-direct-product-remove-image],[data-seo-image-remove],[data-more-map-remove],.item-media-remove,.mn-media-remove,#removeImage';
-    root.querySelectorAll('.item-media-row:has(img),.mn-media-row:has(img)').forEach(row => {
-      row.querySelectorAll('button,a').forEach(el => {
-        if (!el.matches(keep)) el.remove();
-        else el.classList.add('media-action-remove');
-      });
-    });
-  }
 
   function setInspector(kicker, title, html) {
     renderInspector(inspector, escapeHtml, kicker, title, html);
@@ -26,7 +17,7 @@ export function createInspectorShell({inspector, escapeHtml, fitMobileInspectorT
         });
       });
     }
-    stripImageActions(inspector);
+    stripMediaActions(inspector);
     inspector?.querySelectorAll('button').forEach(btn => btn.classList.add('oe-inspector-action'));
     inspector?.querySelectorAll('.inspector-body label').forEach(el => el.classList.add('oe-inspector-row'));
     inspector?.querySelectorAll('.inspector-body input:not([type=checkbox]):not([type=radio]),.inspector-body select,.inspector-body textarea').forEach(el => el.classList.add('oe-inspector-control'));
