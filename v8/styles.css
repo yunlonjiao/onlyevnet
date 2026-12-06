@@ -600,7 +600,7 @@ body.previewing .canvas-stage:before{display:none}
 .image-crop-dialog{width:min(1220px,calc(100vw - 28px));border-radius:18px}
 .crop-shell{display:grid;grid-template-rows:auto minmax(430px,72vh) auto;min-height:620px}
 .crop-head{padding:18px 24px}.crop-head>div{display:flex;align-items:baseline;gap:12px}.crop-head b{font-size:18px}.crop-head span{font-size:10px}
-.crop-workspace{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(280px,.95fr);gap:18px;padding:18px 24px 20px;min-height:0;background:#fff}
+.crop-workspace{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(280px,.95fr);gap:18px;padding:18px 0 20px;min-height:0;background:#fff}
 .crop-pane{min-width:0;display:grid;grid-template-rows:auto minmax(0,1fr);gap:10px}
 .crop-pane-label{font-size:13px;font-weight:800;color:#8b8b95}
 .crop-stage{min-height:0;height:100%;border-radius:12px;background:#3c3c42}
