@@ -333,7 +333,7 @@
     const waitForCanvas=()=>{
       const frame=document.querySelector('.canvas iframe,.canvas-stage iframe,#canvas iframe');
       if(frame){ setTimeout(startSplitEditor, 400); return; }
-      if ((waitForCanvas.tries = (waitForCanvas.tries || 0) + 1) < 40) setTimeout(waitForCanvas, 250);
+      if ((waitForCanvas.tries = (waitForCanvas.tries || 0) + 1) < 12) setTimeout(waitForCanvas, 250);
       else startSplitEditor();
     };
     setTimeout(waitForCanvas, 600);
