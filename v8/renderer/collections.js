@@ -353,13 +353,6 @@ export function createCollections({qs:$,qsa:qa,escapeHtml:esc,getState,getMode,s
       send?.({type:'OE_SELECT_PRODUCT',boothIndex:Number(card.dataset.productEditBooth),productIndex:Number(card.dataset.productEditIndex),focusImage:!!e.target.closest?.('[data-oe-image]')});
     }));
     box.addEventListener('click',e=>{
-      const image=e.target.closest?.('.directory-product-image[data-product-lightbox]');
-      if(!image||getMode()==='edit')return;
-      e.preventDefault();e.stopImmediatePropagation();
-      const thumb=image.querySelector('img');
-      openGiftLightbox(thumb?.currentSrc||thumb?.src||image.dataset.productLightbox);
-    },true);
-    box.addEventListener('click',e=>{
       const interactive=e.target.closest?.('[data-directory-view-btn],[data-directory-search],[data-directory-search-clear],button[data-directory-saved],[data-view-booth-products],[data-clear-booth-filter],[data-directory-reset],[data-directory-page],[data-product-lightbox],[data-oe-image],[data-wishlist-product],[data-favorite-booth],[data-oe-item],[data-product-edit-booth],[data-directory-card] [data-oe-field]');
       if(!interactive){e.preventDefault();e.stopImmediatePropagation()}
     },true);
