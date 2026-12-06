@@ -481,7 +481,7 @@ customPagesUi=createCustomPages({
 });
 const syncModuleControls=createModuleControls({getState:()=>state,getTemplate:()=>activeTemplate,guideLabelText,checkpoint,save,send});
 syncStudioIdentity();syncPublishButton();renderCustomPageRows();syncModuleControls();syncContentCounts();setWorkspace('pages');bindModuleControls();bindStageRows();bindRecapDialog();$('#recapClose').onclick=()=>recapDialog.close();const mountPreview=()=>previewFrame.mount();
-if("requestIdleCallback" in window)requestIdleCallback(mountPreview,{timeout:1200});else setTimeout(mountPreview,120);
+if("requestIdleCallback" in window)requestIdleCallback(mountPreview,{timeout:innerWidth<=820?2600:1200});else setTimeout(mountPreview,innerWidth<=820?600:120);
 syncHistory();setStudioPage('home');if(removedCustomPages)save();
 
 /* Shared mobile drawers, identical across every template. */
