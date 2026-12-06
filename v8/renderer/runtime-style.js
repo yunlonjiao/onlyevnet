@@ -1,5 +1,6 @@
 import {baseChunk as baseStripped} from './runtime-style/base-stripped.js';
 import {guideChunk as guideStripped} from './runtime-style/guide-stripped.js';
+import {boothsChunk as boothsStripped} from './runtime-style/booths-stripped.js';
 import {guestsChunk} from './runtime-style/guests.js';
 import {boothsChunk} from './runtime-style/booths.js';
 import {activitiesStrippedChunk} from './runtime-style/activities-stripped.js';
@@ -9,13 +10,13 @@ import {responsiveChunk} from './runtime-style/responsive.js';
 import {__fixMobile,__hClip,__scrollbars,__hiddenRule,__lightboxStyle,__socialShared} from './runtime-style/shared.js';
 
 /* Shared renderer CSS is loaded up front. Template-only CSS is imported only for the template that needs it. */
-export const runtimePrefixStyle=guestsChunk+boothsChunk+activitiesStrippedChunk+lateChunk+responsiveChunk+__fixMobile+__hClip+__scrollbars;
+export const runtimePrefixStyle=guestsChunk+activitiesStrippedChunk+lateChunk+responsiveChunk+__fixMobile+__hClip+__scrollbars;
 export const runtimeSuffixStyle=__hiddenRule+__lightboxStyle+__socialShared;
 
 export async function templateSharedStyle(templateId){
-  if(templateId==='01-ip-only')return baseStripped+guideStripped;
-  const [b,g]=await Promise.all([import('./runtime-style/base.js'),import('./runtime-style/guide.js')]);
-  return b.baseChunk+g.guideChunk;
+  if(templateId==='01-ip-only')return baseStripped+guideStripped+boothsStripped;
+  const [b,g,bo]=await Promise.all([import('./runtime-style/base.js'),import('./runtime-style/guide.js'),import('./runtime-style/booths.js')]);
+  return b.baseChunk+g.guideChunk+bo.boothsChunk;
 }
 
 export async function templateActivityStyle(templateId){
