@@ -147,6 +147,14 @@
       const frame = document.querySelector('#liveFrame');
       frame?.contentWindow?.postMessage({ type: 'OE_SET_MODE', mode }, location.origin);
     }
+    function revealMobileItem(){
+      requestAnimationFrame(()=>{
+        const active=screens.items.querySelector('[data-open-item].active,[data-custom-item-index].active,[data-street-open].active')||screens.items.querySelector('[data-open-item].active');
+        if(!active)return;
+        const box=screens.items.getBoundingClientRect(),row=active.getBoundingClientRect();
+        screens.items.scrollTop=Math.max(0,screens.items.scrollTop+row.top-box.top-(box.height-row.height)/2);
+      });
+    }
     function show(next) {
       const wasView = document.body.classList.contains('m-native-view');
       screen = next;
@@ -205,6 +213,7 @@
             else if (/^ticket/.test(p)) el = doc.querySelector('#tickets,#ticket');
             else if (/^venueMap|^map/.test(p)) el = doc.querySelector('#map-home,#map');
             else if (/^booths|^streets/.test(p)) el = doc.querySelector('#booths');
+            else if (/^featuredActivities|^participation/.test(p)) el = doc.querySelector('#participation,#home-participation');
             else if (/^guests/.test(p)) el = doc.querySelector('#guests,#home-guests');
             else if (/^guide/.test(p)) el = doc.querySelector('#guide,#home-guide');
             else if (/^socialLinks|^community/.test(p)) el = doc.querySelector('#community');
@@ -253,7 +262,7 @@
         const boothProductsBack = app.querySelector('[data-booth-product-back]');
         if (boothProductsBack) { boothProductsBack.click(); return; }
       }
-      if (screen === 'fields') { const p = lastEditPath || lastSection; show(fromManager ? 'items' : 'contents'); schedulePreviewScroll(p); return; }
+      if (screen === 'fields') { const p = lastEditPath || lastSection; show(fromManager ? 'items' : 'contents'); revealMobileItem(); schedulePreviewScroll(p); return; }
       else if (screen === 'items') { show('contents'); schedulePreviewScroll(lastSection); }
       else if (screen === 'contents') show('pages');
       else hide();
