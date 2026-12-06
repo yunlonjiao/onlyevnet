@@ -2,6 +2,10 @@
 // Kept separate from runtime-style.js so activity layout can evolve without
 // risking the large generated style string.
 export const activityLayoutFixStyle=`
+/* Feature cards need the full row; the two-column list is only for compact program rows. */
+#activities .activity-project-list:has(> .activity-feature){
+  grid-template-columns:1fr!important;
+}
 @media(min-width:850px){
   #activities .activity-feature{
     display:grid!important;
