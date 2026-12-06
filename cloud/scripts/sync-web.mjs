@@ -133,6 +133,8 @@ function walkFiles(dir,acc=[]){
   return acc;
 }
 const cacheFiles=walkFiles(out).filter(f=>/\.(?:js|css)$/.test(f)&&/[\\/](?:v8|admin)[\\/]/.test(f)).sort();
+const editorFile=path.join(out,'v8/dist/editor.js');
+const EDITOR_VERSION=createHash('sha256').update(readFileSync(editorFile)).digest('hex').slice(0,12);
 const hash=createHash('sha256');
 for(const file of cacheFiles){hash.update(path.relative(out,file));hash.update(readFileSync(file))}
 const BUILD_VERSION=hash.digest('hex').slice(0,12);
@@ -150,8 +152,8 @@ const BUILD_VERSION=hash.digest('hex').slice(0,12);
   }
 }
 const LOCAL_IMPORT=/(\bfrom\s*|\bimport\s*\(\s*|\bimport\s+)(['"])((?:\.{1,2}\/|\/)[^'"\s]+?\.js(?:\?[^'"\s]*)?)\2/g;
-const ver=url=>{const [base,hash='']=String(url).split('#');const [pathname,query='']=base.split('?');const params=new URLSearchParams(query);params.set('v',BUILD_VERSION);return pathname+'?'+params.toString()+(hash?'#'+hash:'')};
-for(const file of cacheFiles.filter(f=>f.endsWith('.js'))){
+const ver=url=>{const [base,hash='']=String(url).split('#');const [pathname,query='']=base.split('?');const params=new URLSearchParams(query);params.set('v',pathname==='/v8/dist/editor.js'?EDITOR_VERSION:BUILD_VERSION);return pathname+'?'+params.toString()+(hash?'#'+hash:'')};
+for(const file of cacheFiles.filter(f=>f.endsWith('.js')&&f!==editorFile)){
   const text=readFileSync(file,'utf8');
   const next=text.replace(LOCAL_IMPORT,(m,prefix,quote,url)=>prefix+quote+ver(url)+quote).replace('/v8/shared/core.css','/v8/shared/core.css?v='+BUILD_VERSION);
   if(next!==text)writeFileSync(file,next);
