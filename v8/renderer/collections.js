@@ -49,7 +49,7 @@ export function createCollections({qs:$,qsa:qa,escapeHtml:esc,getState,getMode,s
   }
 
   const lightbox=createImageLightbox({id:'giftLightbox'});
-  function openGiftLightbox(src,list){lightbox.open(src,list)}
+  function openGiftLightbox(src,list,options){lightbox.open(src,list,options)}
 
   function openBoothDetail(card){
     const state=getState(),booth=(state.booths||[]).find(b=>String(b.id)===String(card.dataset.boothId));if(!booth)return;

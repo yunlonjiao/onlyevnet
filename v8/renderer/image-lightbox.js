@@ -54,7 +54,7 @@ export function createImageLightbox({id='giftLightbox'}={}){
     paint();
   }
 
-  function open(src,sources){
+  function open(src,sources,{ratio=0}={}){
     if(!src)return;
     ensure();
     const all=(Array.isArray(sources)?sources:[]).filter(Boolean);
@@ -63,6 +63,22 @@ export function createImageLightbox({id='giftLightbox'}={}){
     at=found>=0?found:0;
     const scrollY=window.scrollY;
     paint();
+    const image=dialog.querySelector('img');
+    if(ratio>0){
+      const maxW=Math.min(innerWidth*.9,900),maxH=innerHeight*.82;
+      const box=ratio>=1?{w:Math.min(maxW,maxH*ratio),h:Math.min(maxW,maxH*ratio)/ratio}:{h:Math.min(maxH,maxW/ratio),w:Math.min(maxH,maxW/ratio)*ratio};
+      dialog.style.width=box.w+'px';
+      dialog.style.height=box.h+'px';
+      dialog.style.aspectRatio='';
+      dialog.style.maxHeight='';
+      if(image){image.style.width='100%';image.style.height='100%';image.style.objectFit='cover';image.style.objectPosition='center'}
+    }else{
+      dialog.style.width='';
+      dialog.style.height='';
+      dialog.style.aspectRatio='';
+      dialog.style.maxHeight='';
+      if(image){image.style.width='';image.style.height='';image.style.objectFit='';image.style.objectPosition=''}
+    }
     if(dialog.open)dialog.close();
     dialog.showModal();
     // Modal focus can scroll the document; keep the page where the visitor left it.
