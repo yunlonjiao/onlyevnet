@@ -69,7 +69,7 @@ All IP ONLY templates must support the same organizer-owned content and visitor 
 - Name / role
 - Profile / members
 - Works / introduction
-- Guest image / lightbox
+- Desktop guest image / mobile guest image / lightbox
 - Attendance note
 - Social links
 - Related activities and schedule links
