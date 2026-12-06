@@ -332,3 +332,12 @@ test('existing map image can be removed',async({page})=>{
   await expect(page.locator('#removeImage')).toHaveCount(0);
   await expect(page.locator('#replaceImage')).toBeVisible();
 });
+
+test('canvas address field selects the basic-info module on the left',async({page})=>{
+  await page.goto('/v8/?template=01-ip-only&project=canvas-linkage');
+  const frame=page.frameLocator('#liveFrame');
+  await frame.locator('#skip').click({force:true}).catch(()=>{});
+  await frame.locator('.venue-nav').first().evaluate(el=>el.click());
+  await expect(page.locator('[data-page-tool="basic"]')).toHaveClass(/active/);
+  await expect(page.locator('[data-page-tool="lifecycle"]')).not.toHaveClass(/active/);
+});

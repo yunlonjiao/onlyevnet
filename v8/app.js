@@ -313,6 +313,8 @@ function openAddressInspector(){simpleInspectorUi.address()}
 function openTicketSettingsInspector(){simpleInspectorUi.ticket()}
 
 function syncCanvasSelection(path){
+ if(/^(?:eventName|date|location|edition|navigationUrl)$/.test(path)){syncStudioPageUI('home',{openContent:false});setPageContentActive({tool:'basic'});return}
+ if(/^(?:eventStatus|eventStartDateTime|eventEndDateTime)$/.test(path)){syncStudioPageUI('home',{openContent:false});setPageContentActive({tool:'lifecycle'});return}
  if(/^heroTitle|^(?:heroImage|mobileHeroImage)$|^tagline$|^sticker\d+$/.test(path)){syncStudioPageUI('home',{openContent:false});setPageContentActive({tool:'hero'});return}
  if(/^ribbonItems\./.test(path)){syncStudioPageUI('home',{openContent:false});setPageContentActive({collection:'ribbonItems'});return}
  if(/^guide\..+\.image$/.test(path))return {label:'指南配图',ratio:16/9,ratioLabel:'指南配图 · 比例 16:9',width:1600,height:900,fixed:true};
