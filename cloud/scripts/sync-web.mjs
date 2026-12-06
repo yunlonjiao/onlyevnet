@@ -113,6 +113,27 @@ console.log('modulepreload hints: '+Object.entries(hinted).map(([p,n])=>p+' '+n)
   console.log('preview bundles: '+entries.length);
 }
 
+/* One renderer request for the preview frame. Fewer cold requests means one transient network timeout can
+   no longer stall the whole module graph for 20–30 seconds. The template registry stays external. */
+await build({
+  entryPoints:[path.join(repo,'v8/renderer/main.js')],
+  bundle:true,
+  minify:true,
+  format:'esm',
+  platform:'browser',
+  target:'esnext',
+  outfile:path.join(out,'v8/dist/renderer.js'),
+  external:['/v8/templates/preview-registry.js'],
+  logLevel:'warning',
+  plugins:[{name:'renderer',setup(b){b.onResolve({filter:/^\/v8\//},args=>({path:path.join(repo,args.path)}))}}]
+});
+{
+  const file=path.join(out,'v8/render.html');let html=readFileSync(file,'utf8');
+  html=html.replace(/<link rel="modulepreload"[^>]*>/g,'').replace(/import\(['"]\/v8\/renderer\/main\.js['"]\)/,'import("/v8/dist/renderer.js")');
+  if(html.includes('</head>'))html=html.replace('</head>','<link rel="modulepreload" href="/v8/dist/renderer.js"></head>');
+  writeFileSync(file,html);
+}
+
 /* Previews load on demand (see v8/templates/preview-registry.js), so the hint list for the open template is
    chosen in the page from the ?template= parameter: its module graph is fetched in parallel with the editor. */
 {
