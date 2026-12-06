@@ -71,7 +71,6 @@ import {cleanupDeletedReferencesIn} from '/v8/editor/studio-reference-cleanup.js
 import {initDeviceControls} from '/v8/editor/studio-device.js';
 import {createBannerInspector,createTrafficInspector} from '/v8/editor/studio-page-inspectors.js';
 import {createOptionalPageInspector} from '/v8/editor/studio-optional-page.js';
-import {createSimpleInspectors} from '/v8/editor/studio-simple-inspectors.js';
 import {createFieldInspector} from '/v8/editor/studio-field-inspector.js';
 import {createPageTool} from '/v8/editor/studio-page-tool.js';
 import {createCollectionPanel} from '/v8/editor/studio-collection-panel.js';
@@ -305,10 +304,10 @@ function guideLabelText(){return guideLabelFor(activeTemplate?.id||'')}
 function collectionStudioPage(collection){return collectionStudioPageFor(collection,{currentPage,templateId:activeTemplate.id})}
 
 function openOptionalPageInspector(key){optionalPageUi.open(key)}
-function openHeroTitleInspector(){simpleInspectorUi.hero()}
-function openLifecycleInspector(){simpleInspectorUi.lifecycle()}
-function openAddressInspector(){simpleInspectorUi.address()}
-function openTicketSettingsInspector(){simpleInspectorUi.ticket()}
+function openHeroTitleInspector(){return ensurePageInspectors().then(x=>x.hero())}
+function openLifecycleInspector(){return ensurePageInspectors().then(x=>x.lifecycle())}
+function openAddressInspector(){return ensurePageInspectors().then(x=>x.address())}
+function openTicketSettingsInspector(){return ensurePageInspectors().then(x=>x.ticket())}
 
 function syncCanvasSelection(path){
  if(/^(?:eventName|date|location|edition|navigationUrl)$/.test(path)){syncStudioPageUI('home',{openContent:false});setPageContentActive({tool:'basic'});return}
@@ -469,6 +468,7 @@ const visibleCollectionMeta=(state.templateId==='01-ip-only'||state.templateId==
 let itemInspectorUi=null,productUi=null,selectionInspectorsPromise=null;
 function ensureSelectionInspectors(){
  if(selectionInspectorsPromise)return selectionInspectorsPromise;
+  // @ts-ignore -- selection lazy bundle
  selectionInspectorsPromise=import('/v8/dist/selection-inspectors.js').catch(()=>import('/v8/editor/studio-selection-inspectors.js')).then(mod=>{
   productUi=mod.createProductInspector({$,getState:()=>state,setInspector,inspector,esc,fitTextarea,checkpoint,save,send,cleanValue,openBoothProductManager,openImageCropper,openItemInspector,moveBoothProduct,addBoothProduct});
   itemInspectorUi=mod.createItemInspector({$,getState:()=>state,setLast:(c,i)=>{lastCollection=c;lastItemIndex=i},collectionMeta:visibleCollectionMeta,collectionArray,isItemLongField,participationInspectorFields,itemMediaPanels,contentManagerMeta,itemActionsHtml,setInspector,esc,itemInspectorHeadHtml,itemFieldsHtml,extraInspector,fitTextarea,inspector,send,checkpoint,save,collectionPath,cleanValue,setDeep,openCollectionManager,setPageContentActive,mutateItem,addBoothProduct,openBoothProductManager,uid,guestPlatformName});
@@ -478,7 +478,16 @@ function ensureSelectionInspectors(){
 }
 const panelUi=createCollectionPanel({$,state,contentManagerMeta,collectionArray,setInspector,setPageContentActive,renderStudioCollectionRows,esc,presetEntriesFor,contentThumb,openItemInspector,checkpoint,uid,save,send,GUIDE_PRESETS,PARTICIPATION_PRESETS,setLast:(c,i)=>{lastCollection=c;if(i>=0)lastItemIndex=i},syncContentCounts,syncModuleControls:()=>syncModuleControls(),mutateItem});
 const fieldInspectorUi=createFieldInspector({$,getState:()=>state,setInspector,inspector,esc,setWorkspace,syncStudioPageUI,renderPageContentNav,openCollectionManager,setPageContentActive,openItemInspector,openTicketSettingsInspector,openAddressInspector,openLifecycleInspector,openSeoInspector,openHeroTitleInspector,setDeep,send,getDeep,fitTextarea,cleanValue,save,checkpoint});
-const simpleInspectorUi=createSimpleInspectors({$,getState:()=>state,getTemplate:()=>activeTemplate,setInspector,inspector,esc,bindInspectorStateInput,checkpoint,setDeep,save,send,toast});
+let simpleInspectorUi=null,pageInspectorsPromise=null;
+function ensurePageInspectors(){
+ if(pageInspectorsPromise)return pageInspectorsPromise;
+ // @ts-ignore -- production-only lazy bundle has a source fallback
+ pageInspectorsPromise=import('/v8/dist/page-inspectors.js').catch(()=>import('/v8/editor/studio-simple-inspectors.js')).then(mod=>{
+  simpleInspectorUi=mod.createSimpleInspectors({$,getState:()=>state,getTemplate:()=>activeTemplate,setInspector,inspector,esc,bindInspectorStateInput,checkpoint,setDeep,save,send,toast});
+  return simpleInspectorUi;
+ });
+ return pageInspectorsPromise;
+}
 const optionalPageUi=createOptionalPageInspector({$,getState:()=>state,setInspector,inspector,esc,bindInspectorStateInput,checkpoint,setDeep,send});
 const bannerInspectorUi=createBannerInspector({$,getState:()=>state,setInspector,inspector,esc,checkpoint,setDeep,save,send});
 const trafficInspectorUi=createTrafficInspector({$,getState:()=>state,setInspector,inspector,esc,checkpoint,save,send});
