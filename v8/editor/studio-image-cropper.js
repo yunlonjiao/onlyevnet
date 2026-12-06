@@ -35,6 +35,7 @@ function fitCropSelectionToImage(){
  // The dialog can resize after the cropper mounts; re-center before measuring.
  cropperImage.translatable=true;
  cropperImage.$center?.('contain');
+  cropperImage.$center?.();
  const canvasRect=cropperCanvas.getBoundingClientRect(),imageRect=cropperImage.getBoundingClientRect();
  const left=Math.max(0,imageRect.left-canvasRect.left),top=Math.max(0,imageRect.top-canvasRect.top);
  const viewW=Math.min(imageRect.width,canvasRect.width),viewH=Math.min(imageRect.height,canvasRect.height);
