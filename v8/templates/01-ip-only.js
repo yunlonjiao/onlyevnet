@@ -25,5 +25,5 @@ export const template01 = {
   engine:'onlyevent-studio-v8',
   renderer:'01-ip-only',
   presentationProfile:{...DEFAULT_IP_ONLY_PRESENTATION_PROFILE,entryAnimation:true,ribbon:true,quickAccess:true,mobileDock:true,scrollProgress:true,floatingStickers:true,passportProgress:true,decorativeSectionOrbits:true},
-  defaults:createIpOnlyDefaults()
+  defaults:{...createIpOnlyDefaults(),heroTitle1:'BILI',heroTitle2:'BILI',heroTitle3:'ONLY'}
 };
