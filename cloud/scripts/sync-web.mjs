@@ -90,12 +90,35 @@ const hinted={};
 for(const page of ['v8/index.html','v8/render.html','admin/index.html'])hinted[page]=addPreloadHints(page);
 console.log('modulepreload hints: '+Object.entries(hinted).map(([p,n])=>p+' '+n).join(', '));
 
+/* Build one self-contained preview bundle per template. The registry keeps readable source paths in
+   local development; only the built copy is rewritten. */
+{
+  const previewFiles=readFileSync(path.join(out,'v8/templates/preview-registry.js'),'utf8');
+  const entries=[...previewFiles.matchAll(/'\/v8\/templates\/(\d\d-[a-z0-9-]+)-preview\.js'/g)].map(m=>path.join(repo,'v8/templates/'+m[1]+'-preview.js'));
+  await build({
+    entryPoints:entries,
+    bundle:true,
+    minify:true,
+    format:'esm',
+    platform:'browser',
+    target:'esnext',
+    outdir:path.join(out,'v8/dist/previews'),
+    entryNames:'[name]',
+    logLevel:'warning',
+    plugins:[{name:'preview',setup(b){b.onResolve({filter:/^\/v8\//},args=>({path:path.join(repo,args.path)}))}}]
+  });
+  const registryFile=path.join(out,'v8/templates/preview-registry.js');
+  const rewritten=readFileSync(registryFile,'utf8').replace(/'\/v8\/templates\/(\d\d-[a-z0-9-]+-preview)\.js'/g,"'/v8/dist/previews/$1.js'");
+  writeFileSync(registryFile,rewritten);
+  console.log('preview bundles: '+entries.length);
+}
+
 /* Previews load on demand (see v8/templates/preview-registry.js), so the hint list for the open template is
    chosen in the page from the ?template= parameter: its module graph is fetched in parallel with the editor. */
 {
   const registry=readFileSync(path.join(out,'v8/templates/preview-registry.js'),'utf8');
   const graphs={};
-  for(const m of registry.matchAll(/'(\d\d-[a-z0-9-]+)':'(\/v8\/templates\/[^']+)'/g))graphs[m[1]]=moduleGraph([m[2]]);
+  for(const m of registry.matchAll(/'(\d\d-[a-z0-9-]+)':'(\/v8\/(?:templates|dist\/previews)\/[^']+)'/g))graphs[m[1]]=moduleGraph([m[2]]);
   const file=path.join(out,'v8/index.html');let html=readFileSync(file,'utf8');
   const script='<script>(function(){var G='+JSON.stringify(graphs)+',t=new URLSearchParams(location.search).get("template"),l=G[t]||G["01-ip-only"]||[];l.forEach(function(u){var k=document.createElement("link");k.rel="modulepreload";k.href=u;document.head.appendChild(k)})})()</script>';
   if(html.includes('<head>')){writeFileSync(file,html.replace('<head>','<head>'+script));console.log('template preload graphs: '+Object.keys(graphs).length)}
@@ -133,6 +156,9 @@ for(const file of cacheFiles.filter(f=>f.endsWith('.js'))){
   const next=text.replace(LOCAL_IMPORT,(m,prefix,quote,url)=>prefix+quote+ver(url)+quote).replace('/v8/shared/core.css','/v8/shared/core.css?v='+BUILD_VERSION);
   if(next!==text)writeFileSync(file,next);
 }
+const previewRegistryFile=path.join(out,'v8/templates/preview-registry.js');
+const previewBundleRe=new RegExp("'/v8/dist/previews/([^']+)\\.js'","g");
+writeFileSync(previewRegistryFile,readFileSync(previewRegistryFile,'utf8').replace(previewBundleRe,(m,name)=>"'/v8/dist/previews/"+name+".js?v="+BUILD_VERSION+"'"));
 for(const file of walkFiles(out).filter(f=>/\.html$/.test(f))){
   const text=readFileSync(file,'utf8');
   const next=text.replace(/(\b(?:src|href)=["'])(\/(?:v8|admin)\/[^"']+\.(?:js|css))(["'])/g,(m,prefix,url,suffix)=>prefix+ver(url)+suffix)
