@@ -10,7 +10,9 @@ export const guestsChunk = `/* Guest lineup: one canonical card system.
   display:flex;
   flex-direction:column;
   min-width:0;
+  width:min(100%,320px);
   height:100%;
+  justify-self:center;
   padding:0;
   overflow:hidden;
   border:2px solid var(--ink);
@@ -21,8 +23,6 @@ export const guestsChunk = `/* Guest lineup: one canonical card system.
 #guests .guest-poster-media{
   position:relative;
   width:100%;
-  max-width:320px;
-  margin:0 auto;
   aspect-ratio:3/4;
   overflow:hidden;
   background:#f4eff2;
@@ -158,6 +158,8 @@ export const guestsChunk = `/* Guest lineup: one canonical card system.
     display:grid;
     grid-template-columns:clamp(150px,40vw,210px) minmax(0,1fr);
     align-items:center;
+    width:100%;
+    justify-self:stretch;
     height:auto;
   }
   #guests .guest-poster-media{
