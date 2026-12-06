@@ -192,7 +192,12 @@ export function createStandaloneExporter({getState,previewStyle,runtimeExtraStyl
         const rich=e.target.closest("[data-product-lightbox]");
         if(rich){
           e.preventDefault();
-          imageLightbox.open(richSrc,srcs);return;
+          const srcOf=node=>node.querySelector("img")?.currentSrc||node.querySelector("img")?.src||node.dataset.productLightbox;
+          const srcs=[...document.querySelectorAll("[data-product-lightbox]")].filter(n=>n.getClientRects().length>0).map(srcOf).filter(Boolean);
+          const richSrc=srcOf(rich);
+          imageLightbox.open(richSrc,srcs);
+          return;
+        }
         const pin=e.target.closest(".pin");
         if(pin){paintMapPop($("#mapPop"),pin);return}
 
