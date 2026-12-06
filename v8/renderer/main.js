@@ -154,10 +154,8 @@ const router=createRouter({...rendererContext,renderParticipation:participation.
 const fields=createFields({...rendererContext,setModeState:next=>{mode=next},setDeep,renderTickets:collections.renderTickets});
 const runtime=createRuntime(rendererContext);
 function applyReadableType(){
-  if(!window.matchMedia('(min-width:821px)').matches){
-    document.querySelectorAll('.oe-readable-type').forEach(el=>{const node=/** @type {HTMLElement} */(el);node.classList.remove('oe-readable-type');node.style.removeProperty('font-size')});
-    return;
-  }
+  document.querySelectorAll('.oe-readable-type').forEach(el=>{const node=/** @type {HTMLElement} */(el);node.classList.remove('oe-readable-type');node.style.removeProperty('font-size')});
+  if(!window.matchMedia('(min-width:821px)').matches)return;
   const walker=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT),parents=new Set();
   let node;
   while((node=walker.nextNode())){
@@ -165,7 +163,7 @@ function applyReadableType(){
     if(!text.trim()||!/[A-Za-z0-9\u3400-\u9fff]/.test(text))continue;
     const el=node.parentElement;
     if(!el||el.classList.contains('oe-readable-type'))continue;
-    if(el.closest('script,style,svg,textarea,input,select,option,[hidden],[data-directory-saved],[data-wishlist-count]'))continue;
+    if(el.closest('script,style,svg,textarea,input,select,option,[hidden],[data-directory-saved],[data-wishlist-count],h1,h2,h3,h4,h5,h6,.guide-access-heading'))continue;
     const style=getComputedStyle(el);
     if(style.display==='none'||style.visibility==='hidden')continue;
     const size=parseFloat(style.fontSize);
