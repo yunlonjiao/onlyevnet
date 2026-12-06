@@ -237,7 +237,6 @@
       return mnViewBar;
     }
     function hide() {
-      window.__oeMountPreview?.();
       viewReturnScreen = screen;
       app.hidden = true;
       document.body.classList.add('m-native-view');
