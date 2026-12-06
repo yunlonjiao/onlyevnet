@@ -113,27 +113,6 @@ console.log('modulepreload hints: '+Object.entries(hinted).map(([p,n])=>p+' '+n)
   console.log('preview bundles: '+entries.length);
 }
 
-/* Production renderer: one bundle for the renderer tree. The preview registry stays external so its
-   build-time rewrite can still point each template at its own bundle. */
-await build({
-  entryPoints:[path.join(repo,'v8/renderer/main.js')],
-  bundle:true,
-  minify:true,
-  format:'esm',
-  platform:'browser',
-  target:'esnext',
-  outfile:path.join(out,'v8/dist/renderer.js'),
-  external:['/v8/templates/preview-registry.js'],
-  logLevel:'warning',
-  plugins:[{name:'renderer',setup(b){b.onResolve({filter:/^\/v8\//},args=>({path:path.join(repo,args.path)}))}}]
-});
-{
-  const file=path.join(out,'v8/render.html');let html=readFileSync(file,'utf8');
-  html=html.replace(/<link rel="modulepreload"[^>]*>/g,'').replace("import('/v8/renderer/main.js')","import('/v8/dist/renderer.js')");
-  if(html.includes('</head>'))html=html.replace('</head>','<link rel="modulepreload" href="/v8/dist/renderer.js"></head>');
-  writeFileSync(file,html);
-}
-
 /* Previews load on demand (see v8/templates/preview-registry.js), so the hint list for the open template is
    chosen in the page from the ?template= parameter: its module graph is fetched in parallel with the editor.
    The preview shell and its renderer iframe get the same graph: both are separate documents and would
@@ -190,4 +169,7 @@ for(const file of walkFiles(out).filter(f=>/\.html$/.test(f))){
     .replace(/"(\/(?:v8|admin)\/[^"]+\.(?:js|css))"/g,(m,url)=>'"'+ver(url)+'"');
   if(next!==text)writeFileSync(file,next);
 }
+const previewRegistryFile=path.join(out,'v8/templates/preview-registry.js');
+const previewBundleRe=new RegExp("'/v8/dist/previews/([^']+)\\.js'","g");
+writeFileSync(previewRegistryFile,readFileSync(previewRegistryFile,'utf8').replace(previewBundleRe,(m,name)=>"'/v8/dist/previews/"+name+".js?v="+BUILD_VERSION+"'"));
 console.log('asset version: '+BUILD_VERSION);
