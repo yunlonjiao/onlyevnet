@@ -2,10 +2,10 @@ import {mediaFieldHtml} from './media-field-html.js';
 import {fieldRow, fieldsBlock} from './studio-inspector-primitives.js';
 import {editorContractFor} from './studio-template-editor.js';
 
-export function heroTitleInspectorHtml(state,escapeHtml){
+export function heroTitleInspectorHtml(state,escapeHtml,template){
   const desktop=String(state.heroImage||'').trim(),mobile=String(state.mobileHeroImage||'').trim();
   const media=(path,label,src)=>mediaFieldHtml({label,src,extraClass:'hero-media-field',upload:'data-hero-image="'+path+'"',remove:'data-hero-image-remove="'+path+'"'});
-  const editor=editorContractFor(state.templateId);
+  const editor=editorContractFor(template || state.templateId);
   const isTravel=editor.heroTitleMode==='travel';
   const threeLine=editor.heroTitleMode==='three-line';
   const title=isTravel?'主标题与主图':(threeLine?'标题与主图':'主标题、图片与裁切');

@@ -10,7 +10,7 @@ export function createSimpleInspectors({
 }) {
   function hero() {
     const state = getState();
-    const view = heroTitleInspectorHtml(state, esc);
+    const view = heroTitleInspectorHtml(state, esc, getTemplate());
     setInspector('主视觉', view.title, view.html);
     inspector.querySelectorAll('[data-sync-path]').forEach((input) => bindInspectorStateInput(input, input.dataset.syncPath, {clean: input.type !== 'color'}));
     inspector.querySelectorAll('[data-hero-image]').forEach((btn) => btn.addEventListener('click', () => {
