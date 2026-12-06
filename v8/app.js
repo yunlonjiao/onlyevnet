@@ -48,10 +48,6 @@ import {GUIDE_PRESETS,PARTICIPATION_PRESETS,CUSTOM_PAGE_PRESETS} from '/v8/edito
 import {PAGE_CONTENT_CONFIG,COLLECTION_PAGE,INLINE_HOME_COLLECTIONS} from '/v8/editor/studio-page-content.js';
 import {collectionStudioPageFor} from '/v8/editor/studio-collection-page.js';
 import {customPagePreset} from '/v8/editor/studio-custom-page.js';
-import {customPageRowsHtml} from '/v8/editor/studio-custom-page-rows.js';
-import {customPageItemInspectorHtml} from '/v8/editor/studio-custom-page-item-html.js';
-import {customPageSettingsHtml} from '/v8/editor/studio-custom-page-settings-html.js';
-import {customPageItemsPanelHtml} from '/v8/editor/studio-custom-page-items-html.js';
 import {customPageNavHtml} from '/v8/editor/studio-custom-page-nav-html.js';
 import {productInspectorHtml} from '/v8/editor/studio-product-inspector-html.js';
 import {collectionMeta} from '/v8/editor/studio-collection-meta.js';
@@ -66,7 +62,6 @@ import {lifecycleInspectorHtml} from '/v8/editor/studio-lifecycle-inspector-html
 import {heroTitleInspectorHtml} from '/v8/editor/studio-hero-title-inspector-html.js';
 import {taglineEditorHtml,fieldEditorHtml} from '/v8/editor/studio-field-inspector-html.js';
 import {createRecapDialog} from '/v8/editor/studio-recap-dialog.js';
-import {createCustomPages} from '/v8/editor/studio-custom-pages.js';
 import {cleanupDeletedReferencesIn} from '/v8/editor/studio-reference-cleanup.js';
 import {initDeviceControls} from '/v8/editor/studio-device.js';
 import {createBannerInspector,createTrafficInspector} from '/v8/editor/studio-page-inspectors.js';
@@ -118,13 +113,13 @@ const $=s=>document.querySelector(s);
 const shellTemplate=$('#studioShellTemplate');
 if(shellTemplate&&!$('.studio-shell')){document.body.insertBefore(shellTemplate.content.cloneNode(true),shellTemplate);shellTemplate.remove()}
 let customPagesUi;
-function renderCustomPageRows(){return customPagesUi.renderCustomPageRows()}
-function openCustomPageCreator(){return customPagesUi.openCustomPageCreator()}
+function renderCustomPageRows(){return ensureCustomPages().then(x=>x.renderCustomPageRows())}
+function openCustomPageCreator(){return ensureCustomPages().then(x=>x.openCustomPageCreator())}
 function moveCustomPage(pageId,dir){return customPagesUi.moveCustomPage(pageId,dir)}
 function createCustomPage(presetKey){return customPagesUi.createCustomPage(presetKey)}
-function openCustomPageSettings(pageId){return customPagesUi.openCustomPageSettings(pageId)}
-function openCustomPageItemsManager(pageId,selectedIndex=-1){return customPagesUi.openCustomPageItemsManager(pageId,selectedIndex)}
-function openCustomPageItemInspector(pageId,index){return customPagesUi.openCustomPageItemInspector(pageId,index)}
+function openCustomPageSettings(pageId){return ensureCustomPages().then(x=>x.openCustomPageSettings(pageId))}
+function openCustomPageItemsManager(pageId,selectedIndex=-1){return ensureCustomPages().then(x=>x.openCustomPageItemsManager(pageId,selectedIndex))}
+function openCustomPageItemInspector(pageId,index){return ensureCustomPages().then(x=>x.openCustomPageItemInspector(pageId,index))}
 function mutateCustomPageItem(pageId,index,op){return customPagesUi.mutateCustomPageItem(pageId,index,op)}
 function customPageFieldLabels(page){return customPagePreset(page)}
 const canvas=$('#canvas'),inspector=$('#inspector'),saveState=$('#saveState'),toastEl=$('#toast');
@@ -491,11 +486,15 @@ function ensurePageInspectors(){
 const optionalPageUi=createOptionalPageInspector({$,getState:()=>state,setInspector,inspector,esc,bindInspectorStateInput,checkpoint,setDeep,send});
 const bannerInspectorUi=createBannerInspector({$,getState:()=>state,setInspector,inspector,esc,checkpoint,setDeep,save,send});
 const trafficInspectorUi=createTrafficInspector({$,getState:()=>state,setInspector,inspector,esc,checkpoint,save,send});
-customPagesUi=createCustomPages({
-  $, inspector, getState:()=>state, getCurrentPage:()=>currentPage, customPageKey, customPageIndex, customPageFieldLabels, CUSTOM_PAGE_PRESETS, CUSTOM_PAGE_LAYOUTS, uid, checkpoint, save, send, setStudioPage, syncStudioPageUI, syncContentCounts, toast, showInspectorEmpty, bindInspectorStateInput, setInspector, esc, customPageRowsHtml, customPageSettingsHtml, customPageItemsPanelHtml, customPageItemInspectorHtml, escapeHtml:esc
-});
+let customPagesPromise=null;
+function ensureCustomPages(){
+ if(customPagesUi)return Promise.resolve(customPagesUi);
+ // @ts-ignore -- custom pages lazy bundle
+ if(!customPagesPromise)customPagesPromise=import('/v8/dist/custom-pages.js').catch(()=>import('/v8/editor/studio-custom-pages-entry.js')).then(mod=>{customPagesUi=mod.createCustomPagesComplete({$,inspector,getState:()=>state,getCurrentPage:()=>currentPage,customPageKey,customPageIndex,customPageFieldLabels,CUSTOM_PAGE_PRESETS,CUSTOM_PAGE_LAYOUTS,uid,checkpoint,save,send,setStudioPage,syncStudioPageUI,syncContentCounts,toast,showInspectorEmpty,bindInspectorStateInput,setInspector,esc,escapeHtml:esc});return customPagesUi});
+ return customPagesPromise;
+}
 const syncModuleControls=createModuleControls({getState:()=>state,getTemplate:()=>activeTemplate,guideLabelText,checkpoint,save,send});
-syncStudioIdentity();syncPublishButton();renderCustomPageRows();syncModuleControls();syncContentCounts();setWorkspace('pages');bindModuleControls();bindStageRows();bindRecapDialog();$('#recapClose').onclick=()=>recapDialog.close();const mountPreview=()=>previewFrame.mount();
+syncStudioIdentity();syncPublishButton();ensureCustomPages().then(()=>renderCustomPageRows());syncModuleControls();syncContentCounts();setWorkspace('pages');bindModuleControls();bindStageRows();bindRecapDialog();$('#recapClose').onclick=()=>recapDialog.close();const mountPreview=()=>previewFrame.mount();
 if("requestIdleCallback" in window)requestIdleCallback(mountPreview,{timeout:1200});else setTimeout(mountPreview,120);
 syncHistory();setStudioPage('home');if(removedCustomPages)save();
 

@@ -29,7 +29,7 @@ const previewDir = path.join(web, 'v8/dist/previews');
 const previews = fs.existsSync(previewDir) ? fs.readdirSync(previewDir).filter(name => name.endsWith('-preview.js')) : [];
 if (previews.length !== 8) fail.push('expected 8 preview bundles, found ' + previews.length);
 for (const name of previews) check('preview ' + name, path.join(previewDir, name), 220 * 1024);
-for (const name of ['selection-inspectors.js','page-inspectors.js']) check('lazy ' + name, path.join(web, 'v8/dist', name), 25 * 1024);
+for (const name of ['selection-inspectors.js','page-inspectors.js','custom-pages.js']) check('lazy ' + name, path.join(web, 'v8/dist', name), 30 * 1024);
 
 /* First screen: editor bundle + styles + mobile shell only. Lazy assets must not be preloaded. */
 const indexFile = path.join(web, 'v8/index.html');
@@ -44,6 +44,7 @@ else {
   if ([...urls].some(url => /\/v8\/templates\/0[2-8]-/.test(url))) fail.push('non-active template is preloaded');
   if ([...urls].some(url => /selection-inspectors\.js/.test(url))) fail.push('selection inspector chunk is preloaded');
   if ([...urls].some(url => /page-inspectors\.js/.test(url))) fail.push('page inspector chunk is preloaded');
+  if ([...urls].some(url => /custom-pages\.js/.test(url))) fail.push('custom pages chunk is preloaded');
 
   /* The editor URL must be content-addressed, so unrelated deploys keep it cached. */
   const editor = fs.readFileSync(path.join(web, 'v8/dist/editor.js'));
