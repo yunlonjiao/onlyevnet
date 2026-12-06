@@ -23,7 +23,7 @@ for(const id of ['01-ip-only','02-scrapbook','03-creator-market']){
   test(id+' keeps a single venue map unchanged',async({page})=>{
     const frame=await open(page,id,'one-map',{venueMap:{image:png('#3366cc'),links:[]}});
     await expect(frame.locator('#venueMap > .map-image-view img')).toHaveCount(1);
-    if(id!=='02-scrapbook')await expect(frame.locator('#venueMap > .map-image-view img')).toHaveCSS('aspect-ratio','16 / 9');
+    await expect(frame.locator('#venueMap')).toHaveCSS('aspect-ratio','16 / 9');
     await expect(frame.locator('[data-map-carousel]')).toHaveCount(0);
   });
 
