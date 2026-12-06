@@ -34,9 +34,10 @@ import {validateRendererContext} from '/v8/renderer/context.js';
 import {mapCarouselStyle} from '/v8/renderer/map-carousel.js';
 // @ts-ignore -- browser cache-busted absolute ESM URL
 import {catalogueBookStyle} from '/v8/renderer/catalogue-book.js';
+// @ts-ignore -- browser cache-busted absolute ESM URL
+import {mobileFixesStyle} from '/v8/renderer/runtime-style/mobile-fixes.js';
 
 try{history.scrollRestoration='manual'}catch(error){console.warn('[OnlyEvent]',error)}
-const OE_MOBILE_CSS="@media(max-width:720px){#booths .booth-directory-grid,#booths .booth-grid,#booths .lineup-grid,#booths .product-directory-grid,.booth-directory-grid,.product-directory-grid,.lineup-grid,.sponsor-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}}@media(max-width:820px){.tp-site .nav{height:auto!important;padding:14px 0 0!important;background:#fffdf8!important;border-bottom:3px solid var(--tp-brown)!important}.tp-site .nav .wrap{display:flex!important;flex-wrap:wrap!important;align-items:center!important;justify-content:center!important;gap:8px 18px!important;height:auto!important}.tp-site .nav .brand{margin:0 auto!important;flex:0 0 auto!important;max-width:72%!important;overflow:hidden!important;text-overflow:ellipsis!important;white-space:nowrap!important}.tp-site .nav .links{position:static!important;left:auto!important;transform:none!important;order:3!important;flex:1 1 100%!important;width:100%!important;display:flex!important;justify-content:center!important;gap:0!important;margin:0!important;white-space:normal!important;overflow:auto!important;border-top:1px solid var(--tp-line)!important;border-radius:0!important;padding:0!important}.tp-site .nav .links a{padding:12px 16px!important;font-size:12px!important}}";
 
 
 const ORIGIN=location.origin;
@@ -126,7 +127,7 @@ function mountTemplate(templateId=DEFAULT_TEMPLATE_ID){
   document.documentElement.dataset.oeGuideLabel=next.id.indexOf('03')===0||next.id.indexOf('04')===0?'创作展指南':next.id.indexOf('05')===0||next.id.indexOf('06')===0?'观演秩序':next.id.indexOf('07')===0||next.id.indexOf('08')===0?'活动须知':'观展指南';
   document.body.dataset.oeTemplate=next.id;
   watchImages();
-  runtimeStyle.textContent=currentPreview.style+runtimeExtraStyle+activityLayoutFixStyle+mapCarouselStyle+catalogueBookStyle+OE_MOBILE_CSS+setlistLayoutStyle+metaPillStyle+readableTypeStyle;
+  runtimeStyle.textContent=currentPreview.style+runtimeExtraStyle+activityLayoutFixStyle+mapCarouselStyle+catalogueBookStyle+mobileFixesStyle+setlistLayoutStyle+metaPillStyle+readableTypeStyle;
   document.body.innerHTML=currentPreview.body.replace('这不是后台功能，而是一种前台视觉表达。主办方只需要配置哪些企划需要展示，网站负责把它做得像活动场刊。','');
   optimizeImages();
   if(next.id==='07-tea-party')document.querySelectorAll('.tp-site').forEach(site=>site.classList.remove('tp-nav-final','tp-nav-clean','tp-inner-clean','tp-breathe','tp-nav-last','tp-nav-last2','tp-nav-wide','tp-nav-tall','tp-tight-nav'));
