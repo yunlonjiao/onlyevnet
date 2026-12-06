@@ -10,6 +10,8 @@ import {getTemplatePreview,loadTemplatePreview} from '/v8/templates/preview-regi
 import {qs as $,qsa as qa,escapeHtml as esc,getByPath,setByPath} from '/v8/renderer/utils.js';
 // @ts-ignore -- browser cache-busted absolute ESM URL
 import {runtimePrefixStyle,runtimeSuffixStyle,templateRuntimeStyle} from '/v8/renderer/runtime-style.js';
+// @ts-ignore -- lazy adapter facade
+import {loadComponentAdapters} from '/v8/renderer/ip-only-component-adapters-lazy.js';
 // @ts-ignore -- browser cache-busted absolute ESM URL
 import {customPaletteCss} from '/v8/renderer/custom-palette.js';
 // @ts-ignore -- browser cache-busted absolute ESM URL
@@ -27,7 +29,6 @@ import {createRuntime} from '/v8/renderer/runtime.js';
 // @ts-ignore -- browser cache-busted absolute ESM URL
 import {bindEditorEvents} from '/v8/renderer/editor-events.js';
 // @ts-ignore -- browser cache-busted absolute ESM URL
-import {createStandaloneExporter} from '/v8/renderer/export.js';
 // @ts-ignore -- browser cache-busted absolute ESM URL
 import {validateRendererContext} from '/v8/renderer/context.js';
 // @ts-ignore -- browser cache-busted absolute ESM URL
@@ -128,6 +129,7 @@ async function mountTemplate(templateId=DEFAULT_TEMPLATE_ID){
   document.body.dataset.oeTemplate=next.id;
   watchImages();
   const templateCss=await templateRuntimeStyle(next.id);
+  if(next.id!=='01-ip-only')await loadComponentAdapters();
   // @ts-ignore -- mobile-only lazy css module
   const mobileTemplateCss=next.id==='07-tea-party'?(await import('/v8/renderer/runtime-style/mobile-fixes-tea.js')).teaPartyMobileFixes:'';
   runtimeStyle.textContent=currentPreview.style+runtimePrefixStyle+templateCss+runtimeSuffixStyle+activityLayoutFixStyle+mapCarouselStyle+catalogueBookStyle+mobileFixesStyle+mobileTemplateCss+setlistLayoutStyle+metaPillStyle+readableTypeStyle;
@@ -179,7 +181,10 @@ function scheduleReadableType(){
   clearTimeout(readableTypeTimer);
   readableTypeTimer=setTimeout(applyReadableType,120);
 }
-const buildStandaloneHtml=async()=>{applyReadableType();const core=await loadCoreCss();const templateCss=await templateRuntimeStyle(currentTemplateId);return createStandaloneExporter({getState:()=>state,previewStyle:core+currentPreview.style,runtimeExtraStyle:runtimePrefixStyle+templateCss+runtimeSuffixStyle+activityLayoutFixStyle+mapCarouselStyle+catalogueBookStyle+setlistLayoutStyle+metaPillStyle+readableTypeStyle+customPaletteCss(state.paletteColor,currentTemplateId),escapeHtml:esc})()};
+const buildStandaloneHtml=async()=>{applyReadableType();const core=await loadCoreCss();const templateCss=await templateRuntimeStyle(currentTemplateId);if(currentTemplateId!=='01-ip-only')await loadComponentAdapters();
+  // @ts-ignore -- export-only lazy module
+  const {createStandaloneExporter}=await import('/v8/renderer/export.js');
+  return createStandaloneExporter({getState:()=>state,previewStyle:core+currentPreview.style,runtimeExtraStyle:runtimePrefixStyle+templateCss+runtimeSuffixStyle+activityLayoutFixStyle+mapCarouselStyle+catalogueBookStyle+setlistLayoutStyle+metaPillStyle+readableTypeStyle+customPaletteCss(state.paletteColor,currentTemplateId),escapeHtml:esc})()};
 try{new MutationObserver(scheduleReadableType).observe(document.body,{childList:true,subtree:true,characterData:true})}catch(error){console.warn('[OnlyEvent]',error)}
 window.addEventListener('resize',scheduleReadableType,{passive:true});
 scheduleReadableType();
