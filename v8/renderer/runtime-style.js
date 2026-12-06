@@ -6,9 +6,20 @@ import {activitiesChunk} from './runtime-style/activities.js';
 import {lateChunk} from './runtime-style/late.js';
 import {responsiveChunk} from './runtime-style/responsive.js';
 
-
 import {__fixMobile,__hClip,__scrollbars,__hiddenRule,__lightboxStyle,__socialShared} from './runtime-style/shared.js';
-import {__fix05h,__fix05g,__fix05e,__fix05d,__fix05c,__fix05b,__fix05} from './runtime-style/fixes05.js';
-import {__fix06j,__fix06i,__kv45,__fix06h,__fix06g,__fix06f,__fix06e,__fix06d,__fix06,__pane06} from './runtime-style/fixes06.js';
 
-export const runtimeExtraStyle=baseChunk+guideChunk+guestsChunk+boothsChunk+activitiesChunk+lateChunk+responsiveChunk + __fixMobile + __hClip + __scrollbars + __fix05 + __fix05b + __fix05c + __fix05d + __fix05e + __fix05g + __fix05h + __fix06 + __fix06d + __fix06e + __fix06f + __fix06g + __fix06h + __kv45 + __fix06i + __fix06j + "" + __pane06 + __hiddenRule + __lightboxStyle + __socialShared;
+/* Shared renderer CSS is loaded up front. Template-only CSS is imported only for the template that needs it. */
+export const runtimePrefixStyle=baseChunk+guideChunk+guestsChunk+boothsChunk+activitiesChunk+lateChunk+responsiveChunk+__fixMobile+__hClip+__scrollbars;
+export const runtimeSuffixStyle=__hiddenRule+__lightboxStyle+__socialShared;
+
+export async function templateRuntimeStyle(templateId){
+  if(templateId==='05-live-poster'){
+    const m=await import('./runtime-style/fixes05.js');
+    return m.__fix05+m.__fix05b+m.__fix05c+m.__fix05d+m.__fix05e+m.__fix05g+m.__fix05h;
+  }
+  if(templateId==='06-band-live'){
+    const [m,f]=await Promise.all([import('./runtime-style/fixes06.js'),import('./runtime-style/fixes05.js')]);
+    return f.__fix05+f.__fix05b+f.__fix05c+f.__fix05d+f.__fix05e+f.__fix05g+f.__fix05h+m.__fix06+m.__fix06d+m.__fix06e+m.__fix06f+m.__fix06g+m.__fix06h+m.__kv45+m.__fix06i+m.__fix06j+m.__pane06;
+  }
+  return '';
+}

@@ -9,7 +9,7 @@ import {getTemplatePreview,loadTemplatePreview} from '/v8/templates/preview-regi
 // @ts-ignore -- browser cache-busted absolute ESM URL
 import {qs as $,qsa as qa,escapeHtml as esc,getByPath,setByPath} from '/v8/renderer/utils.js';
 // @ts-ignore -- browser cache-busted absolute ESM URL
-import {runtimeExtraStyle} from '/v8/renderer/runtime-style.js';
+import {runtimePrefixStyle,runtimeSuffixStyle,templateRuntimeStyle} from '/v8/renderer/runtime-style.js';
 // @ts-ignore -- browser cache-busted absolute ESM URL
 import {customPaletteCss} from '/v8/renderer/custom-palette.js';
 // @ts-ignore -- browser cache-busted absolute ESM URL
@@ -35,7 +35,7 @@ import {mapCarouselStyle} from '/v8/renderer/map-carousel.js';
 // @ts-ignore -- browser cache-busted absolute ESM URL
 import {catalogueBookStyle} from '/v8/renderer/catalogue-book.js';
 // @ts-ignore -- browser cache-busted absolute ESM URL
-import {mobileFixesStyle} from '/v8/renderer/runtime-style/mobile-fixes.js';
+import {mobileFixesStyle,templateMobileFixes} from '/v8/renderer/runtime-style/mobile-fixes.js';
 
 try{history.scrollRestoration='manual'}catch(error){console.warn('[OnlyEvent]',error)}
 
@@ -119,7 +119,7 @@ function watchImages(){
   });
   imageObserver.observe(document.body,{childList:true,subtree:true});
 }
-function mountTemplate(templateId=DEFAULT_TEMPLATE_ID){
+async function mountTemplate(templateId=DEFAULT_TEMPLATE_ID){
   const next=getTemplatePreview(templateId);
   if(currentTemplateId===next.id&&document.body.children.length)return;
   currentTemplateId=next.id;currentPreview=next;syncCoreCss();
@@ -127,7 +127,8 @@ function mountTemplate(templateId=DEFAULT_TEMPLATE_ID){
   document.documentElement.dataset.oeGuideLabel=next.id.indexOf('03')===0||next.id.indexOf('04')===0?'创作展指南':next.id.indexOf('05')===0||next.id.indexOf('06')===0?'观演秩序':next.id.indexOf('07')===0||next.id.indexOf('08')===0?'活动须知':'观展指南';
   document.body.dataset.oeTemplate=next.id;
   watchImages();
-  runtimeStyle.textContent=currentPreview.style+runtimeExtraStyle+activityLayoutFixStyle+mapCarouselStyle+catalogueBookStyle+mobileFixesStyle+setlistLayoutStyle+metaPillStyle+readableTypeStyle;
+  const templateCss=await templateRuntimeStyle(next.id);
+  runtimeStyle.textContent=currentPreview.style+runtimePrefixStyle+templateCss+runtimeSuffixStyle+activityLayoutFixStyle+mapCarouselStyle+catalogueBookStyle+mobileFixesStyle+(templateMobileFixes[next.id]||'')+setlistLayoutStyle+metaPillStyle+readableTypeStyle;
   document.body.innerHTML=currentPreview.body.replace('这不是后台功能，而是一种前台视觉表达。主办方只需要配置哪些企划需要展示，网站负责把它做得像活动场刊。','');
   optimizeImages();
   if(next.id==='07-tea-party')document.querySelectorAll('.tp-site').forEach(site=>site.classList.remove('tp-nav-final','tp-nav-clean','tp-inner-clean','tp-breathe','tp-nav-last','tp-nav-last2','tp-nav-wide','tp-nav-tall','tp-tight-nav'));
@@ -176,7 +177,7 @@ function scheduleReadableType(){
   clearTimeout(readableTypeTimer);
   readableTypeTimer=setTimeout(applyReadableType,120);
 }
-const buildStandaloneHtml=async()=>{applyReadableType();const core=await loadCoreCss();return createStandaloneExporter({getState:()=>state,previewStyle:core+currentPreview.style,runtimeExtraStyle:runtimeExtraStyle+activityLayoutFixStyle+mapCarouselStyle+catalogueBookStyle+setlistLayoutStyle+metaPillStyle+readableTypeStyle+customPaletteCss(state.paletteColor,currentTemplateId),escapeHtml:esc})()};
+const buildStandaloneHtml=async()=>{applyReadableType();const core=await loadCoreCss();const templateCss=await templateRuntimeStyle(currentTemplateId);return createStandaloneExporter({getState:()=>state,previewStyle:core+currentPreview.style,runtimeExtraStyle:runtimePrefixStyle+templateCss+runtimeSuffixStyle+activityLayoutFixStyle+mapCarouselStyle+catalogueBookStyle+setlistLayoutStyle+metaPillStyle+readableTypeStyle+customPaletteCss(state.paletteColor,currentTemplateId),escapeHtml:esc})()};
 try{new MutationObserver(scheduleReadableType).observe(document.body,{childList:true,subtree:true,characterData:true})}catch(error){console.warn('[OnlyEvent]',error)}
 window.addEventListener('resize',scheduleReadableType,{passive:true});
 scheduleReadableType();
@@ -345,7 +346,7 @@ window.addEventListener('message',e=>{
 async function handleMessage(m){
   if(m.type==='OE_INIT_STATE'||m.type==='OE_REPLACE_STATE')await loadTemplatePreview(m.state?.templateId||DEFAULT_TEMPLATE_ID);
   if(m.type==='OE_INIT_STATE'){
-    mountTemplate(m.state?.templateId||DEFAULT_TEMPLATE_ID);
+    await mountTemplate(m.state?.templateId||DEFAULT_TEMPLATE_ID);
     router.setCurrentPage(m.page||'home');
     applyState(m.state||{});
     fields.setMode(m.mode||'edit');collections.renderBooths();
@@ -356,7 +357,7 @@ async function handleMessage(m){
   }
   if(m.type==='OE_PATCH_FIELD'){setDeep(m.path,m.value);fields.applyField(m.path,m.value);
      if(__setlistLive)__setlistLive(m.path,m.value);if(m.path!=='heroImage'&&m.path!=='mobileHeroImage')applyEntryState();else{collections.renderProductSpotlight?.();collections.renderCatalogueBook?.()}if(['eventStatus','eventStatusMode','eventStartDateTime','eventEndDateTime'].includes(m.path))applyLifecycleState()}
-  if(m.type==='OE_REPLACE_STATE'){mountTemplate(m.state?.templateId||DEFAULT_TEMPLATE_ID);state=m.state||{};applyState(state);runtime.initRuntime();requestAnimationFrame(setupHomeMotion)}
+  if(m.type==='OE_REPLACE_STATE'){await mountTemplate(m.state?.templateId||DEFAULT_TEMPLATE_ID);state=m.state||{};applyState(state);runtime.initRuntime();requestAnimationFrame(setupHomeMotion)}
   if(m.type==='OE_SET_MODE'){
     fields.setMode(m.mode);collections.renderBooths();collections.syncCatalogueEditing?.();
     if(m.mode==='preview'&&state.entryAnimation?.enabled!==false)previewEntry({play:false});
