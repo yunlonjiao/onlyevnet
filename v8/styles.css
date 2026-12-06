@@ -2083,3 +2083,7 @@ body.m-native-open{overflow:hidden!important;overflow-y:hidden!important}
 #mNativeApp .mn-fields textarea,#mNativeApp .inspector-body textarea{min-height:0!important}
 
 #mNativeApp .inspector-body textarea.chip-source.chip-source{display:none}
+
+.mobile-canvas-placeholder{position:absolute;inset:12px;z-index:2;display:grid;place-content:center;gap:6px;border:1px dashed #d7d2e8;border-radius:16px;background:#fff;color:#5d5868;font:600 14px/1.5 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;text-align:center;cursor:pointer}
+.mobile-canvas-placeholder b{font-size:16px;color:#2a2533}
+.mobile-canvas-placeholder span{font-weight:500;color:#918a99;font-size:12px}

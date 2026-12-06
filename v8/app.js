@@ -480,8 +480,11 @@ customPagesUi=createCustomPages({
   $, inspector, getState:()=>state, getCurrentPage:()=>currentPage, customPageKey, customPageIndex, customPageFieldLabels, CUSTOM_PAGE_PRESETS, CUSTOM_PAGE_LAYOUTS, uid, checkpoint, save, send, setStudioPage, syncStudioPageUI, syncContentCounts, toast, showInspectorEmpty, bindInspectorStateInput, setInspector, esc, customPageRowsHtml, customPageSettingsHtml, customPageItemsPanelHtml, customPageItemInspectorHtml, escapeHtml:esc
 });
 const syncModuleControls=createModuleControls({getState:()=>state,getTemplate:()=>activeTemplate,guideLabelText,checkpoint,save,send});
-syncStudioIdentity();syncPublishButton();renderCustomPageRows();syncModuleControls();syncContentCounts();setWorkspace('pages');bindModuleControls();bindStageRows();bindRecapDialog();$('#recapClose').onclick=()=>recapDialog.close();const mountPreview=()=>previewFrame.mount();
-if("requestIdleCallback" in window)requestIdleCallback(mountPreview,{timeout:innerWidth<=820?2600:1200});else setTimeout(mountPreview,innerWidth<=820?600:120);
+syncStudioIdentity();syncPublishButton();renderCustomPageRows();syncModuleControls();syncContentCounts();setWorkspace('pages');bindModuleControls();bindStageRows();bindRecapDialog();$('#recapClose').onclick=()=>recapDialog.close();const mountPreview=()=>{document.querySelector('.mobile-canvas-placeholder')?.remove();return previewFrame.mount()};
+const mountWindow=/** @type {Window & {__oeMountPreview?:()=>void}} */(window);
+mountWindow.__oeMountPreview=mountPreview;
+if(innerWidth<=820){const ph=document.createElement('button');ph.type='button';ph.className='mobile-canvas-placeholder';ph.innerHTML='<b>预览画布</b><span>点这里加载页面预览</span>';ph.addEventListener('click',mountPreview);canvas.replaceChildren(ph)}
+else if("requestIdleCallback" in window)requestIdleCallback(mountPreview,{timeout:1200});else setTimeout(mountPreview,120);
 syncHistory();setStudioPage('home');if(removedCustomPages)save();
 
 /* Shared mobile drawers, identical across every template. */
