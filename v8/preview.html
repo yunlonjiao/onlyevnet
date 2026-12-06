@@ -101,6 +101,8 @@ body.embed .pv-bar{display:none}
       acked = true;
       clearTimeout(retryTimer);
       clearTimeout(timer);
+      hideLoading();
+      fail.style.display = 'none';
       return;
     }
     if (m.type !== 'OE_READY') return;
