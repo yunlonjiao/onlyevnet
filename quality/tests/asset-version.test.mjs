@@ -14,6 +14,7 @@ test('source entries carry no hardcoded asset cache version', () => {
 
 test('the build injects the content hash into every versioned asset', () => {
   const script = readFileSync(new URL('cloud/scripts/sync-web.mjs', root), 'utf8');
-  assert.match(script, /params\.set\('v',\s*BUILD_VERSION\)/);
+  assert.match(script, /params\.set\('v',[^)]*EDITOR_VERSION[^)]*BUILD_VERSION[^)]*\)/);
   assert.match(script, /const BUILD_VERSION=/);
+  assert.match(script, /const EDITOR_VERSION=/);
 });
