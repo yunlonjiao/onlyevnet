@@ -31,8 +31,7 @@ await build({
   target:'esnext',
   outdir:path.join(out,'v8/dist'),
   entryNames:'editor',
-  chunkNames:'chunks/[name]-[hash]',
-  splitting:true,
+  splitting:false,
   logLevel:'warning',
   plugins:[{name:'v8',setup(b){b.onResolve({filter:/^\/v8\//},args=>({path:path.join(repo,args.path)}))}}]
 });
