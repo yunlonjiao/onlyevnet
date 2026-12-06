@@ -75,9 +75,7 @@ import {createSimpleInspectors} from '/v8/editor/studio-simple-inspectors.js';
 import {createFieldInspector} from '/v8/editor/studio-field-inspector.js';
 import {createPageTool} from '/v8/editor/studio-page-tool.js';
 import {createCollectionPanel} from '/v8/editor/studio-collection-panel.js';
-import {createItemInspector} from '/v8/editor/studio-item-inspector.js';
 import {createItemMutations} from '/v8/editor/studio-item-mutations.js';
-import {createProductInspector} from '/v8/editor/studio-product-inspector.js';
 import {createStreetManager} from '/v8/editor/studio-street-manager.js';
 import {createEntryAnimationInspector} from '/v8/editor/studio-entry-animation.js';
 import {createImageInspector} from '/v8/editor/studio-image-inspector.js';
@@ -279,9 +277,9 @@ async function storeCroppedImage(blob){return storeCroppedImageImpl(blob)}
 // Signed in, cropped images go to R2 instead of filling browser storage with data URLs.
 const studioHistory=createStudioHistory({limit:80,onChange:()=>syncHistory()});
  let lastCollection='',lastItemIndex=-1;
-function openItemInspector(collection,index){itemInspectorUi.open(collection,index)}
-function openProductInspector(boothIndex,productIndex,opts){productUi.product(boothIndex,productIndex,opts)}
-function openBoothProductManager(boothIndex){productUi.booth(boothIndex)}
+function openItemInspector(collection,index){return ensureSelectionInspectors().then(x=>x.itemInspectorUi.open(collection,index))}
+function openProductInspector(boothIndex,productIndex,opts){return ensureSelectionInspectors().then(x=>x.productUi.product(boothIndex,productIndex,opts))}
+function openBoothProductManager(boothIndex){return ensureSelectionInspectors().then(x=>x.productUi.booth(boothIndex))}
 
 function openCollectionManager(collection,selectedIndex=-1){panelUi.openCollectionManager(collection,selectedIndex)}
 function addPresetItem(collection,key){panelUi.addPresetItem(collection,key)}
@@ -466,10 +464,18 @@ function presetEntriesFor(collection){return presetEntriesForState(collection,st
 const imageInspectorUi=createImageInspector({$,getState:()=>state,getDeep,setInspector,inspector,esc,moreMapsMarkup,bindMoreMaps,openCollectionManager,setPageContentActive,mutateItem,checkpoint,setDeep,save,send,toast});
 const entryAnimationUi=createEntryAnimationInspector({$,getState:()=>state,setInspector,inspector,esc,checkpoint,save,send});
 const streetUi=createStreetManager({$,getState:()=>state,setInspector,inspector,esc,checkpoint,save,send});
-const productUi=createProductInspector({$,getState:()=>state,setInspector,inspector,esc,fitTextarea,checkpoint,save,send,cleanValue,openBoothProductManager,openImageCropper,openItemInspector,moveBoothProduct,addBoothProduct});
 const itemMutations=createItemMutations({getState:()=>state,collectionArray,checkpoint,cleanupDeletedReferences,commit:projectStore.commit,save,send,syncContentCounts,openCollectionManager,openItemInspector,showInspectorEmpty,uid,syncModuleControls:()=>syncModuleControls(),toast});
 const visibleCollectionMeta=(state.templateId==='01-ip-only'||state.templateId==='02-scrapbook')?{...collectionMeta,booths:{...collectionMeta.booths,fields:collectionMeta.booths.fields.filter(([key])=>key!=='street')}}:collectionMeta;
-const itemInspectorUi=createItemInspector({$,getState:()=>state,setLast:(c,i)=>{lastCollection=c;lastItemIndex=i},collectionMeta:visibleCollectionMeta,collectionArray,isItemLongField,participationInspectorFields,itemMediaPanels,contentManagerMeta,itemActionsHtml,setInspector,esc,itemInspectorHeadHtml,itemFieldsHtml,extraInspector,fitTextarea,inspector,send,checkpoint,save,collectionPath,cleanValue,setDeep,openCollectionManager,setPageContentActive,mutateItem,addBoothProduct,openBoothProductManager,uid,guestPlatformName});
+let itemInspectorUi=null,productUi=null,selectionInspectorsPromise=null;
+function ensureSelectionInspectors(){
+ if(selectionInspectorsPromise)return selectionInspectorsPromise;
+ selectionInspectorsPromise=import('/v8/dist/selection-inspectors.js').catch(()=>import('/v8/editor/studio-selection-inspectors.js')).then(mod=>{
+  productUi=mod.createProductInspector({$,getState:()=>state,setInspector,inspector,esc,fitTextarea,checkpoint,save,send,cleanValue,openBoothProductManager,openImageCropper,openItemInspector,moveBoothProduct,addBoothProduct});
+  itemInspectorUi=mod.createItemInspector({$,getState:()=>state,setLast:(c,i)=>{lastCollection=c;lastItemIndex=i},collectionMeta:visibleCollectionMeta,collectionArray,isItemLongField,participationInspectorFields,itemMediaPanels,contentManagerMeta,itemActionsHtml,setInspector,esc,itemInspectorHeadHtml,itemFieldsHtml,extraInspector,fitTextarea,inspector,send,checkpoint,save,collectionPath,cleanValue,setDeep,openCollectionManager,setPageContentActive,mutateItem,addBoothProduct,openBoothProductManager,uid,guestPlatformName});
+  return {itemInspectorUi,productUi};
+ });
+ return selectionInspectorsPromise;
+}
 const panelUi=createCollectionPanel({$,state,contentManagerMeta,collectionArray,setInspector,setPageContentActive,renderStudioCollectionRows,esc,presetEntriesFor,contentThumb,openItemInspector,checkpoint,uid,save,send,GUIDE_PRESETS,PARTICIPATION_PRESETS,setLast:(c,i)=>{lastCollection=c;if(i>=0)lastItemIndex=i},syncContentCounts,syncModuleControls:()=>syncModuleControls(),mutateItem});
 const fieldInspectorUi=createFieldInspector({$,getState:()=>state,setInspector,inspector,esc,setWorkspace,syncStudioPageUI,renderPageContentNav,openCollectionManager,setPageContentActive,openItemInspector,openTicketSettingsInspector,openAddressInspector,openLifecycleInspector,openSeoInspector,openHeroTitleInspector,setDeep,send,getDeep,fitTextarea,cleanValue,save,checkpoint});
 const simpleInspectorUi=createSimpleInspectors({$,getState:()=>state,getTemplate:()=>activeTemplate,setInspector,inspector,esc,bindInspectorStateInput,checkpoint,setDeep,save,send,toast});

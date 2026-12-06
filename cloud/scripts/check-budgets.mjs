@@ -41,6 +41,7 @@ else {
   if (urls.size > 8) fail.push('editor first screen uses ' + urls.size + ' module requests > 8');
   if ([...urls].some(url => url.includes('/v8/vendor/'))) fail.push('lazy vendor asset is preloaded');
   if ([...urls].some(url => /\/v8\/templates\/0[2-8]-/.test(url))) fail.push('non-active template is preloaded');
+  if ([...urls].some(url => /selection-inspectors\.js/.test(url))) fail.push('selection inspector chunk is preloaded');
 
   /* The editor URL must be content-addressed, so unrelated deploys keep it cached. */
   const editor = fs.readFileSync(path.join(web, 'v8/dist/editor.js'));

@@ -34,7 +34,18 @@ await build({
   splitting:false,
   external:['/v8/vendor/*'],
   logLevel:'warning',
-  plugins:[{name:'v8',setup(b){b.onResolve({filter:/^\/v8\//},args=>(args.path.startsWith('/v8/vendor/')||/^\/v8\/templates\/0[2-8]-/.test(args.path))?{path:args.path,external:true}:{path:path.join(repo,args.path)})}}]
+  plugins:[{name:'v8',setup(b){b.onResolve({filter:/^\/v8\//},args=>((args.path==='/v8/dist/selection-inspectors.js'||args.path==='/v8/editor/studio-selection-inspectors.js')||args.path.startsWith('/v8/vendor/')||/^\/v8\/templates\/0[2-8]-/.test(args.path))?{path:args.path,external:true}:{path:path.join(repo,args.path)})}}]
+});
+await build({
+  entryPoints:[path.join(repo,'v8/editor/studio-selection-inspectors.js')],
+  bundle:true,
+  minify:true,
+  format:'esm',
+  platform:'browser',
+  target:'esnext',
+  outfile:path.join(out,'v8/dist/selection-inspectors.js'),
+  logLevel:'warning',
+  plugins:[{name:'v8',setup(b){b.onResolve({filter:/^\/v8\//},args=>({path:path.join(repo,args.path)}))}}]
 });
 {
   const file=path.join(out,'v8/index.html');
@@ -80,7 +91,7 @@ function addPreloadHints(htmlPath){
   const file=path.join(out,htmlPath);let html=readFileSync(file,'utf8');
   const entries=[...html.matchAll(/<script[^>]*type="module"[^>]*src="(\/[^"]+)"/g)].map(m=>m[1]);
   for(const m of html.matchAll(/import\((['"])(\/[^'"]+)\1\)/g))entries.push(m[2]);
-  const urls=moduleGraph(entries).filter(u=>!/\/v8\/vendor\//.test(u)&&!/\/v8\/templates\/0[2-8]-/.test(u));
+  const urls=moduleGraph(entries).filter(u=>!/\/v8\/vendor\//.test(u)&&!/\/v8\/templates\/0[2-8]-/.test(u)&&!/\/v8\/dist\/selection-inspectors\.js/.test(u)&&!/\/v8\/editor\/studio-selection-inspectors\.js/.test(u));
   if(!urls.length||!html.includes('</head>'))return 0;
   const hints=urls.slice(0,24);
   html=html.replace('</head>',hints.map(u=>'<link rel="modulepreload" href="'+u+'">').join('')+'</head>');
