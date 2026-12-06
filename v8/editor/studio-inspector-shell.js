@@ -2,8 +2,15 @@ import {stripMediaActions} from './media-action-cleanup.js';
 export function createInspectorShell({inspector, escapeHtml, fitMobileInspectorTextareas, renderInspector}) {
 
   function setInspector(kicker, title, html) {
+    const previousTitle=inspector?.dataset.oeInspectorTitle||'';
+    const previousScroll=inspector?.scrollTop||0;
+    const previousBodyScroll=inspector?.querySelector('.inspector-body')?.scrollTop||0;
     renderInspector(inspector, escapeHtml, kicker, title, html);
-    if (inspector) inspector.scrollTop = 0;
+    if (inspector) {
+      inspector.dataset.oeInspectorTitle=title;
+      inspector.scrollTop=previousTitle===title?previousScroll:0;
+      const body=inspector.querySelector('.inspector-body');if(body)body.scrollTop=previousTitle===title?previousBodyScroll:0;
+    }
     if (inspector && document.querySelector('#canvas')?.classList.contains('mobile')) {
       const rename = [
         ['item-media', 'mn-media'], ['item-media-row', 'mn-media-row'], ['item-media-empty', 'mn-media-empty'],
