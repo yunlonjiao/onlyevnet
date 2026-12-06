@@ -35,7 +35,7 @@ import {mapCarouselStyle} from '/v8/renderer/map-carousel.js';
 // @ts-ignore -- browser cache-busted absolute ESM URL
 import {catalogueBookStyle} from '/v8/renderer/catalogue-book.js';
 // @ts-ignore -- browser cache-busted absolute ESM URL
-import {mobileFixesStyle,templateMobileFixes} from '/v8/renderer/runtime-style/mobile-fixes.js';
+import {mobileFixesStyle} from '/v8/renderer/runtime-style/mobile-fixes.js';
 
 try{history.scrollRestoration='manual'}catch(error){console.warn('[OnlyEvent]',error)}
 
@@ -128,7 +128,9 @@ async function mountTemplate(templateId=DEFAULT_TEMPLATE_ID){
   document.body.dataset.oeTemplate=next.id;
   watchImages();
   const templateCss=await templateRuntimeStyle(next.id);
-  runtimeStyle.textContent=currentPreview.style+runtimePrefixStyle+templateCss+runtimeSuffixStyle+activityLayoutFixStyle+mapCarouselStyle+catalogueBookStyle+mobileFixesStyle+(templateMobileFixes[next.id]||'')+setlistLayoutStyle+metaPillStyle+readableTypeStyle;
+  // @ts-ignore -- mobile-only lazy css module
+  const mobileTemplateCss=next.id==='07-tea-party'?(await import('/v8/renderer/runtime-style/mobile-fixes-tea.js')).teaPartyMobileFixes:'';
+  runtimeStyle.textContent=currentPreview.style+runtimePrefixStyle+templateCss+runtimeSuffixStyle+activityLayoutFixStyle+mapCarouselStyle+catalogueBookStyle+mobileFixesStyle+mobileTemplateCss+setlistLayoutStyle+metaPillStyle+readableTypeStyle;
   document.body.innerHTML=currentPreview.body.replace('这不是后台功能，而是一种前台视觉表达。主办方只需要配置哪些企划需要展示，网站负责把它做得像活动场刊。','');
   optimizeImages();
   if(next.id==='07-tea-party')document.querySelectorAll('.tp-site').forEach(site=>site.classList.remove('tp-nav-final','tp-nav-clean','tp-inner-clean','tp-breathe','tp-nav-last','tp-nav-last2','tp-nav-wide','tp-nav-tall','tp-tight-nav'));

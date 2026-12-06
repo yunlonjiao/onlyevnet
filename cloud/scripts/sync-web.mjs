@@ -113,7 +113,7 @@ function addPreloadHints(htmlPath){
   const file=path.join(out,htmlPath);let html=readFileSync(file,'utf8');
   const entries=[...html.matchAll(/<script[^>]*type="module"[^>]*src="(\/[^"]+)"/g)].map(m=>m[1]);
   for(const m of html.matchAll(/import\((['"])(\/[^'"]+)\1\)/g))entries.push(m[2]);
-  const urls=moduleGraph(entries).filter(u=>!/\/v8\/vendor\//.test(u)&&!/\/v8\/templates\/0[2-8]-/.test(u)&&!/\/v8\/dist\/selection-inspectors\.js/.test(u)&&!/\/v8\/editor\/studio-selection-inspectors\.js/.test(u)&&!/\/v8\/dist\/page-inspectors\.js/.test(u)&&!/\/v8\/editor\/studio-simple-inspectors\.js/.test(u)&&!/\/v8\/dist\/custom-pages\.js/.test(u)&&!/\/v8\/editor\/studio-custom-pages-entry\.js/.test(u)&&!/\/v8\/renderer\/runtime-style\/fixes0[5-6]\.js/.test(u));
+  const urls=moduleGraph(entries).filter(u=>!/\/v8\/vendor\//.test(u)&&!/\/v8\/templates\/0[2-8]-/.test(u)&&!/\/v8\/dist\/selection-inspectors\.js/.test(u)&&!/\/v8\/editor\/studio-selection-inspectors\.js/.test(u)&&!/\/v8\/dist\/page-inspectors\.js/.test(u)&&!/\/v8\/editor\/studio-simple-inspectors\.js/.test(u)&&!/\/v8\/dist\/custom-pages\.js/.test(u)&&!/\/v8\/editor\/studio-custom-pages-entry\.js/.test(u)&&!/\/v8\/renderer\/runtime-style\/fixes0[5-6]\.js/.test(u)&&!/\/v8\/renderer\/runtime-style\/mobile-fixes-tea\.js/.test(u));
   if(!urls.length||!html.includes('</head>'))return 0;
   const hints=urls.slice(0,24);
   html=html.replace('</head>',hints.map(u=>'<link rel="modulepreload" href="'+u+'">').join('')+'</head>');
