@@ -37,3 +37,18 @@ test('existing one-sided images backfill the other side', () => {
   assert.equal(state.entryAnimation.kvDesktop,'ticket');
   assert.equal(migrateDeviceImageTwins(state),false);
 });
+
+test('guest desktop and mobile images stay independent', () => {
+  assert.equal(imageTwinPath('guests.0.image'),'');
+  assert.equal(imageTwinPath('guests.0.mobileImage'),'');
+  const state={guests:[{image:'desktop',mobileImage:'mobile'}]};
+  assert.equal(mirrorImageIfEmpty(state,'guests.0.image','replacement'),'');
+  assert.equal(state.guests[0].image,'desktop');
+  assert.equal(state.guests[0].mobileImage,'mobile');
+  assert.equal(clearImageTwin(state,'guests.0.image','desktop'),'');
+  assert.equal(state.guests[0].mobileImage,'mobile');
+  state.guests[0].image='new-desktop';
+  assert.equal(state.guests[0].mobileImage,'mobile');
+  migrateDeviceImageTwins(state);
+  assert.equal(state.guests[0].mobileImage,'mobile');
+});

@@ -70,6 +70,7 @@ All IP ONLY templates must support the same organizer-owned content and visitor 
 - Profile / members
 - Works / introduction
 - Desktop guest image / mobile guest image / lightbox
+- Independent desktop/mobile guest uploads; a later upload replaces only that side
 - Attendance note
 - Social links
 - Related activities and schedule links
