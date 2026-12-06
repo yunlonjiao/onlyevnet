@@ -256,6 +256,35 @@ export const homeStyle = `
   background:var(--panel);
   padding:18px;
   min-height:190px;
+  display:flex;
+  flex-direction:column;
+  align-items:flex-start;
+}
+.community article .social-image.empty{
+  display:flex!important;
+  width:100%;
+  height:auto;
+  min-height:0;
+  margin-top:auto;
+  padding:12px 0;
+  justify-content:center;
+  align-items:center;
+  border:0;
+  background:transparent;
+  color:#8a8187;
+  font-size:12px;
+  font-weight:800;
+}
+.community article .social-action{
+  display:flex!important;
+  width:100%;
+  margin-top:10px;
+  padding:0;
+  justify-content:center;
+  align-items:center;
+  color:#8a8187;
+  font-size:12px;
+  font-weight:800;
 }
 .qr{
   width:94px;
