@@ -208,12 +208,17 @@
             if (kind && book._oeCatalogueGoKind(kind)) el = book;
           }
           if (!el) {
-            if (/^hero|^sticker|^tagline$|^date$|^location$|^edition$/.test(p)) el = doc.querySelector('.hero');
+            if (/^(basic|lifecycle|hero|sticker|tagline|date|location|edition)$/.test(p)) el = doc.querySelector('.hero');
+            else if (/^intro/.test(p)) el = doc.querySelector('#intro,.intro,.trip-intro,#about');
             else if (/^ribbon/.test(p)) el = doc.querySelector('.ribbon,#ribbon,.ribbon-track');
             else if (/^ticket/.test(p)) el = doc.querySelector('#tickets,#ticket');
             else if (/^venueMap|^map/.test(p)) el = doc.querySelector('#map-home,#map');
             else if (/^booths|^streets/.test(p)) el = doc.querySelector('#booths');
             else if (/^featuredActivities|^participation/.test(p)) el = doc.querySelector('#participation,#home-participation');
+            else if (/^schedule|^activities/.test(p)) el = doc.querySelector('#activities,#schedule-home');
+            else if (/^traffic/.test(p)) el = doc.querySelector('#guide,#home-guide');
+            else if (/^banner|^cover/.test(p)) el = doc.querySelector('.hero,.cover,.trip-hero');
+            else if (/^custom/.test(p)) el = doc.querySelector('.oe-page-view:not([hidden]),.custom-page-view,main');
             else if (/^guests/.test(p)) el = doc.querySelector('#guests,#home-guests');
             else if (/^guide/.test(p)) el = doc.querySelector('#guide,#home-guide');
             else if (/^socialLinks|^community/.test(p)) el = doc.querySelector('#community');
@@ -273,7 +278,7 @@
     });
     screens.contents.addEventListener('click', (event) => {
       const customNav = event.target.closest('[data-custom-page-nav]');
-      if (customNav) { const next = customNav.dataset.customPageNav === 'settings' ? 'fields' : 'items'; fromManager = next === 'items'; setTimeout(() => show(next), 80); }
+      if (customNav) { lastSection='custom-pages'; const next = customNav.dataset.customPageNav === 'settings' ? 'fields' : 'items'; fromManager = next === 'items'; setTimeout(() => show(next), 80); }
       const hit = event.target.closest('[data-page-tool],[data-page-content-manager]');
       if (hit) lastSection = hit.dataset.pageTool || hit.dataset.pageContentManager || '';
       const manager = event.target.closest('[data-page-content-manager]');
