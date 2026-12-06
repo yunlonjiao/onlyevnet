@@ -1,4 +1,4 @@
-import {test,expect} from '@playwright/test';
+import {test,expect} from './fixtures.mjs';
 
 const TEMPLATES=(process.env.OE_VISUAL_TEMPLATES||'01-ip-only,02-scrapbook,03-creator-market,04-creator-catalogue,05-live-poster,06-band-live,07-tea-party,08-birthday').split(',').filter(Boolean);
 const WIDTHS=(process.env.OE_VISUAL_WIDTHS||'390,1440').split(',').map(Number).filter(Boolean);

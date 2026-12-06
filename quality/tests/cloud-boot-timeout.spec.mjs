@@ -1,4 +1,4 @@
-import {test, expect} from '@playwright/test';
+import {test, expect} from './fixtures.mjs';
 
 test('editor boots when cloud project lookup stalls', async ({page}) => {
   await page.setViewportSize({width: 1440, height: 900});

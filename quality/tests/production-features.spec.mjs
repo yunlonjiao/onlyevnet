@@ -1,4 +1,4 @@
-import {test,expect} from '@playwright/test';
+import {test,expect} from './fixtures.mjs';
 import {useCloudPublisher,signInCloud,visitSite} from './cloud-publisher.mjs';
 import {openPreview} from './preview-utils.mjs';
 

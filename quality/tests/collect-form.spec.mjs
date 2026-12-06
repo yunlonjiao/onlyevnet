@@ -1,6 +1,6 @@
 import {createRequire} from 'node:module';
 const require=createRequire(import.meta.url);
-import {test,expect} from '@playwright/test';
+import {test,expect} from './fixtures.mjs';
 import worker from '../../cloud/src/worker.js';
 import {useCloudPublisher,signInCloud} from './cloud-publisher.mjs';
 

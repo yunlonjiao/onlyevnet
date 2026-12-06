@@ -1,4 +1,4 @@
-import {test,expect} from '@playwright/test';
+import {test,expect} from './fixtures.mjs';
 
 /* The first screen is only a fraction of a template. This guard looks at how the sections further down
    are laid out (where the heading sits, how wide the content is, how tickets and the guest list are

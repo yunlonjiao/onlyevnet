@@ -1,4 +1,4 @@
-import {test,expect} from '@playwright/test';
+import {test,expect} from './fixtures.mjs';
 import {useCloudPublisher} from './cloud-publisher.mjs';
 
 async function clearAuth(page){

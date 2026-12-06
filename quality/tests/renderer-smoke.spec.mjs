@@ -1,4 +1,4 @@
-import {test,expect} from '@playwright/test';
+import {test,expect} from './fixtures.mjs';
 
 test('editor renderer initializes and keeps standalone pages out of home',async({page})=>{
   const runtimeErrors=[];

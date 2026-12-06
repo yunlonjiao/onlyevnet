@@ -1,4 +1,4 @@
-import {test,expect} from '@playwright/test';
+import {test,expect} from './fixtures.mjs';
 import {readFile} from 'node:fs/promises';
 import {useCloudPublisher,signInCloud} from './cloud-publisher.mjs';
 test.describe.configure({timeout:60000});

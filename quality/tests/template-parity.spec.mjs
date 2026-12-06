@@ -1,4 +1,4 @@
-import {test,expect} from '@playwright/test';
+import {test,expect} from './fixtures.mjs';
 test('Template 02 retains IP ONLY publishing data and home activity modules',async({page})=>{
  await page.goto('/v8/?template=02-scrapbook&project=parity-current');
  const frame=page.frameLocator('#liveFrame');

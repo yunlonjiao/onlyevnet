@@ -1,4 +1,4 @@
-import {test,expect} from '@playwright/test';
+import {test,expect} from './fixtures.mjs';
 
 const STORAGE='onlyevent-studio-v8:01-ip-only:iframe';
 

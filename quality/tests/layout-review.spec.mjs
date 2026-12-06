@@ -1,4 +1,4 @@
-import {test,expect} from '@playwright/test';
+import {test,expect} from './fixtures.mjs';
 
 /* Automatic layout review for the visitor sites of templates 03-08, on a desktop and a phone.
    It looks for what the eye catches first: content pushed past the screen edge, text drawn on top of

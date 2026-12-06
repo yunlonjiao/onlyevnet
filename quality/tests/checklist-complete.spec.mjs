@@ -1,4 +1,4 @@
-import {test,expect} from '@playwright/test';
+import {test,expect} from './fixtures.mjs';
 import {readFileSync,readdirSync,statSync} from 'node:fs';
 import {openPreview} from './preview-utils.mjs';
 import {resolve} from 'node:path';

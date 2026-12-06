@@ -1,4 +1,4 @@
-import {test,expect} from '@playwright/test';
+import {test,expect} from './fixtures.mjs';
 import {openPreview} from './preview-utils.mjs';
 
 test.use({viewport:{width:2000,height:1000}});

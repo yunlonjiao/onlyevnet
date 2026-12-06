@@ -1,4 +1,4 @@
-import {test,expect} from '@playwright/test';
+import {test,expect} from './fixtures.mjs';
 import {resolve} from 'node:path';
 import {useCloudPublisher,signInCloud} from './cloud-publisher.mjs';
 

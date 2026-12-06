@@ -1,4 +1,4 @@
-﻿import {test,expect} from '@playwright/test';
+﻿import {test,expect} from './fixtures.mjs';
 // Current production template lineup: 01/02 IP ONLY, 03/04 creator-fair.
 // Retired visual experiments are covered in Git history rather than active release QA.
 const templates=[

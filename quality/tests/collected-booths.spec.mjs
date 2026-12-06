@@ -1,4 +1,4 @@
-import {test,expect} from '@playwright/test';
+import {test,expect} from './fixtures.mjs';
 import {readFileSync} from 'node:fs';
 
 // The registry is the list of templates organizers can pick; read its imports so a new template is covered automatically.

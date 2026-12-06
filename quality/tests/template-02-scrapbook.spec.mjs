@@ -1,4 +1,4 @@
-import {test,expect} from '@playwright/test';
+import {test,expect} from './fixtures.mjs';
 async function navigate02(page,frame,destination){
   const pageId=destination==='guests'?'home':destination;
   const target=destination==='guests'?'#home-guests':destination==='home'?'#home':'#'+destination;

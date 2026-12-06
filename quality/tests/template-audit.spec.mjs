@@ -1,4 +1,4 @@
-import {test,expect} from '@playwright/test';
+import {test,expect} from './fixtures.mjs';
 
 const templates=['01-ip-only','02-scrapbook','03-creator-market','04-creator-catalogue','05-live-poster','06-band-live','07-tea-party','08-birthday'];
 const cases=templates.flatMap(template=>[{template,width:390,height:844,name:template+' mobile'},{template,width:1440,height:900,name:template+' desktop'}]);

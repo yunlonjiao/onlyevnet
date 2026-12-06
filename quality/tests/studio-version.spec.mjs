@@ -1,4 +1,4 @@
-import {test,expect} from '@playwright/test';
+import {test,expect} from './fixtures.mjs';
 
 test('the editor shows the version from v8/version.js outside the production domain',async({page})=>{
   await page.goto('/v8/?template=01-ip-only&project=version-check');
