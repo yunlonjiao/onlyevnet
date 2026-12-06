@@ -248,6 +248,7 @@ export const homeStyle = `
 .community{
   display:grid;
   grid-template-columns:repeat(4,1fr);
+  grid-auto-rows:1fr;
   gap:12px;
 }
 .community article{
