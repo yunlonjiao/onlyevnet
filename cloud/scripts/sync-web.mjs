@@ -79,10 +79,10 @@ function moduleGraph(entries){
 function addPreloadHints(htmlPath){
   const file=path.join(out,htmlPath);let html=readFileSync(file,'utf8');
   const entries=[...html.matchAll(/<script[^>]*type="module"[^>]*src="(\/[^"]+)"/g)].map(m=>m[1]);
-  for(const m of html.matchAll(/import\('(\/[^']+)'\)/g))entries.push(m[1]);
+  for(const m of html.matchAll(/import\((['"])(\/[^'"]+)\1\)/g))entries.push(m[2]);
   const urls=moduleGraph(entries);
   if(!urls.length||!html.includes('</head>'))return 0;
-  const hints=urls.slice(0,24);
+  const hints=urls.slice(0,80);
   html=html.replace('</head>',hints.map(u=>'<link rel="modulepreload" href="'+u+'">').join('')+'</head>');
   writeFileSync(file,html);return hints.length;
 }
