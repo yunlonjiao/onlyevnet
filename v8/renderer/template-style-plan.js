@@ -4,14 +4,14 @@ const SHARED_LOADERS = {
   base: () => import('./runtime-style/base.js'),
   guide: () => import('./runtime-style/guide.js'),
   booths: () => import('./runtime-style/booths.js'),
-  baseStripped: () => import('./runtime-style/base-stripped.js'),
-  guideStripped: () => import('./runtime-style/guide-stripped.js'),
-  boothsStripped: () => import('./runtime-style/booths-stripped.js'),
+  baseStripped: () => import('./runtime-style/generated/base-stripped.js'),
+  guideStripped: () => import('./runtime-style/generated/guide-stripped.js'),
+  boothsStripped: () => import('./runtime-style/generated/booths-stripped.js'),
 };
 
 const ACTIVITY_LOADERS = {
   activities: () => import('./runtime-style/activities.js'),
-  activitiesStripped: () => import('./runtime-style/activities-stripped.js'),
+  activitiesStripped: () => import('./runtime-style/generated/activities-stripped.js'),
 };
 
 const SHARED_EXPORTS = {
