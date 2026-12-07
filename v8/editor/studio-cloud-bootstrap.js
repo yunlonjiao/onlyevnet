@@ -24,7 +24,7 @@ export async function resolveCloudProject({
   if (!embedPreview && readCloudSession()) {
     const localDirty = hasLocalDirty();
     try {
-      const projects = await withTimeout(listCloudProjects(), 1500, 'cloud projects timeout');
+      const projects = await withTimeout(listCloudProjects(), 1000, 'cloud projects timeout');
       const wanted = String(nextProjectId || '');
       let hit = projects.find(project => project.id === wanted || project.localProjectId === wanted || project.cloudProjectId === wanted);
       if (!hit && wanted === 'default') {
@@ -40,7 +40,7 @@ export async function resolveCloudProject({
         resolved = true;
         nextProjectId = hit.id;
         if (!localDirty || !hasLocalContent) {
-          const remote = await withTimeout(loadCloudConfig(hit.id), 2000, 'cloud config timeout');
+          const remote = await withTimeout(loadCloudConfig(hit.id), 1500, 'cloud config timeout');
           if (remote && remote.config && typeof remote.config === 'object') {
             const remoteHasContent = contentKeys.some(key => Array.isArray(remote.config[key]) && remote.config[key].length > 0);
             if (remoteHasContent || !hasLocalContent) {

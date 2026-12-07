@@ -40,7 +40,7 @@ export function writeText(key, value) {
 export async function loadStudioProjectAsync(options){
  const local=loadStudioProject(options);
  if(local.raw||options.embedPreview)return local;
- const value=await Promise.race([idbRead(options.storageKey),new Promise(res=>setTimeout(()=>res(undefined),800))]);
+ const value=await Promise.race([idbRead(options.storageKey),new Promise(res=>setTimeout(()=>res(undefined),250))]);
  if(value==null)return local;
  return {raw:JSON.stringify(value),source:'indexeddb'};
 }
