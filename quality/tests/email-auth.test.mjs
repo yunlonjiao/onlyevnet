@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {validEmail, normalizeEmail, newEmailToken, hashEmailToken, emailActionUrl, welcomeEmailContent} from '../../cloud/src/auth/email.js';
+import {validEmail, normalizeEmail, newEmailToken, hashEmailToken, emailActionUrl, verificationEmailContent} from '../../cloud/src/auth/email.js';
 
 test('email validation normalizes and rejects malformed addresses', () => {
   assert.equal(normalizeEmail('  Name@Example.COM '), 'name@example.com');
@@ -25,10 +25,13 @@ test('email action urls point at the admin reset/verify flow', () => {
   assert.equal(emailActionUrl(env, 'abc', 'verify'), 'https://onlyevent.cn/admin/?verify=abc');
 });
 
-test('welcome email includes the recovery code and optional verify link', () => {
-  const content = welcomeEmailContent({username: '星尘主办方', code: 'ABCD-EFGH', link: 'https://onlyevent.cn/admin/?verify=x'});
-  assert.match(content.subject, /欢迎/);
-  assert.match(content.text, /ABCD-EFGH/);
-  assert.match(content.html, /ABCD-EFGH/);
+test('verification email has a branded button, expiry and ignore notice', () => {
+  const content = verificationEmailContent({username: '星尘主办方', link: 'https://onlyevent.cn/admin/?verify=x'});
+  assert.match(content.subject, /验证/);
+  assert.match(content.text, /24 小时/);
+  assert.match(content.text, /忽略/);
+  assert.match(content.html, /验证邮箱/);
   assert.match(content.html, /verify=x/);
+  assert.match(content.html, /OnlyEvent/);
+  assert.doesNotMatch(content.html, /找回码/);
 });

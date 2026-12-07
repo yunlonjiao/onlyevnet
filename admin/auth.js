@@ -161,9 +161,9 @@ export function createAuth({
           setMessage('authEmailMessage', '开发模式：验证链接已生成。', 'ok');
           showDemoMail(result.devLink, '验证邮箱');
         } else if (result.emailSent) {
-          setMessage('authEmailMessage', '注册成功，欢迎邮件已发送，内含找回码。', 'ok');
+          setMessage('authEmailMessage', '注册成功，验证邮件已发送；不验证也可使用。', 'ok');
         } else {
-          setMessage('authEmailMessage', '注册成功，但欢迎邮件未发送；请现在保存找回码。', 'error');
+          setMessage('authEmailMessage', '注册成功，但验证邮件未发送；请现在保存找回码。', 'error');
         }
         if (result.recoveryCode) {
           $('#authRecoveryCodeValue').textContent = result.recoveryCode;

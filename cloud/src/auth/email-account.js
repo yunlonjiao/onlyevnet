@@ -5,7 +5,7 @@ import {hashPassword, newSalt} from './password.js';
 import {newRecoveryCode, formatRecoveryCode} from './recovery.js';
 import {rateLimit, clientIp} from './rate-limit.js';
 import {issueSession} from './session.js';
-import {consumeEmailToken, normalizeEmail, sendPasswordResetEmail, sendWelcomeEmail, validEmail} from './email.js';
+import {consumeEmailToken, normalizeEmail, sendPasswordResetEmail, sendVerificationEmail, validEmail} from './email.js';
 
 function publicEmailResult(result) {
   if (result.dev) return {emailSent: false, devLink: result.link};
@@ -40,7 +40,7 @@ export async function registerEmail(req, env) {
   ]);
   let emailResult = {delivered: false, error: true};
   try {
-    emailResult = await sendWelcomeEmail(env, {id: userId, email}, {code: formatRecoveryCode(recoveryCode), username});
+    emailResult = await sendVerificationEmail(env, {id: userId, email, username});
   } catch (error) {
     console.warn('[OnlyEvent email] verification skipped', error?.message || error);
   }
@@ -65,7 +65,7 @@ export async function resendVerification(req, env) {
   const email = normalizeEmail(body.email);
   await rateLimit(env, 'verify-email-ip:' + clientIp(req), 10, 3600);
   if (!validEmail(email)) return json({ok: true});
-  const user = await env.DB.prepare('SELECT id,email FROM users WHERE email=? COLLATE NOCASE AND email_verified_at IS NULL').bind(email).first();
+  const user = await env.DB.prepare('SELECT id,email,username FROM users WHERE email=? COLLATE NOCASE AND email_verified_at IS NULL').bind(email).first();
   if (!user) return json({ok: true});
   try {
     const result = await sendVerificationEmail(env, user);

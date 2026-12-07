@@ -80,38 +80,47 @@ export async function sendEmail(env, {to, subject, html, text}) {
   return {delivered: true};
 }
 
-export function welcomeEmailContent({username, code, link}) {
-  const safeName = String(username || '').replace(/[&<>"']/g, (char) => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[char]));
-  const safeCode = String(code || '').replace(/[&<>"']/g, '');
-  const safeLink = String(link || '');
-  return {
-    subject: '欢迎加入 OnlyEvent · 你的找回码',
-    text: '你好，' + username + '。\n\n你的 OnlyEvent 主办方账号已创建。\n找回码：' + code + '\n\n忘记密码时，用主办方名称 + 找回码重设密码。\n请妥善保存，不要转发这封邮件。\n\n可选：验证邮箱 ' + safeLink,
-    html: '<p>你好，' + safeName + '。</p>' +
-      '<p>你的 OnlyEvent 主办方账号已创建。</p>' +
-      '<p style="font-size:18px"><b>找回码：' + safeCode + '</b></p>' +
-      '<p>忘记密码时，用主办方名称 + 找回码重设密码。请妥善保存，不要转发这封邮件。</p>' +
-      '<p><a href="' + safeLink + '">可选：验证邮箱</a>（验证后也可用邮箱找回）</p>',
-  };
-}
+const escapeHtml = (value) => String(value || '').replace(/[&<>"']/g, (char) => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[char]));
 
-export async function sendWelcomeEmail(env, user, {code, username}) {
-  const token = await createEmailToken(env, user.id, 'verify', 24 * 60);
-  const link = emailActionUrl(env, token, 'verify');
-  const content = welcomeEmailContent({username, code, link});
-  const result = await sendEmail(env, {to: user.email, ...content});
-  return {...result, link, code};
+export function verificationEmailContent({username, link}) {
+  const safeName = escapeHtml(username || '主办方');
+  const safeLink = escapeHtml(link);
+  return {
+    subject: '验证你的 OnlyEvent 主办方邮箱',
+    text: '你好，' + username + '：\n\n' +
+      '请确认这是你的邮箱，完成 OnlyEvent 主办方账号验证。\n' +
+      '验证链接（24 小时内有效）：' + link + '\n\n' +
+      '如果这不是你本人操作，可以忽略此邮件，无需做任何事。\n\n' +
+      'OnlyEvent 主办方平台\nhttps://onlyevent.cn',
+    html: '<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>验证你的 OnlyEvent 主办方邮箱</title></head>' +
+      '<body style="margin:0;padding:0;background:#f4f1f5;font-family:-apple-system,BlinkMacSystemFont,\'Segoe UI\',Roboto,\'Helvetica Neue\',Arial,\'PingFang SC\',\'Microsoft YaHei\',sans-serif;color:#17151b;">' +
+      '<div style="display:none;max-height:0;overflow:hidden;opacity:0;">24 小时内完成 OnlyEvent 主办方邮箱验证。</div>' +
+      '<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#f4f1f5;padding:32px 16px;"><tr><td align="center">' +
+      '<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:560px;background:#ffffff;border:1px solid #e7dfe5;border-radius:18px;overflow:hidden;">' +
+      '<tr><td style="background:#17151b;padding:22px 28px;color:#ffffff;">' +
+      '<span style="display:inline-block;width:10px;height:10px;border-radius:3px;background:#ff5f91;margin-right:8px;vertical-align:middle;"></span>' +
+      '<b style="font-size:17px;letter-spacing:.02em;vertical-align:middle;">OnlyEvent</b>' +
+      '<span style="font-size:11px;color:#bdb6bd;margin-left:8px;vertical-align:middle;">主办方平台</span></td></tr>' +
+      '<tr><td style="padding:32px 28px 12px;">' +
+      '<h1 style="margin:0 0 16px;font-size:24px;line-height:1.25;letter-spacing:-.02em;">验证你的邮箱</h1>' +
+      '<p style="margin:0 0 12px;font-size:15px;line-height:1.7;color:#4f484e;">你好，' + safeName + '：</p>' +
+      '<p style="margin:0 0 22px;font-size:15px;line-height:1.7;color:#4f484e;">请确认这是你的邮箱，完成 OnlyEvent 主办方账号验证。验证后可以用邮箱找回密码。</p>' +
+      '<p style="margin:0 0 24px;"><a href="' + safeLink + '" style="display:inline-block;background:#ff5f91;color:#ffffff;text-decoration:none;font-size:15px;font-weight:700;padding:13px 24px;border-radius:999px;">验证邮箱</a></p>' +
+      '<p style="margin:0 0 10px;font-size:12px;line-height:1.6;color:#80777d;">按钮打不开时，复制下面的链接到浏览器：</p>' +
+      '<p style="margin:0 0 22px;font-size:12px;line-height:1.6;word-break:break-all;"><a href="' + safeLink + '" style="color:#b04a72;">' + safeLink + '</a></p>' +
+      '<p style="margin:0 0 20px;font-size:12px;line-height:1.6;color:#80777d;">链接 24 小时内有效，且只能使用一次。</p>' +
+      '<div style="border-top:1px solid #eee6eb;padding-top:16px;font-size:12px;line-height:1.7;color:#8a8187;">如果这不是你本人操作，可以忽略此邮件，无需做任何事。</div>' +
+      '</td></tr>' +
+      '<tr><td style="padding:18px 28px 24px;background:#faf7f9;font-size:11px;line-height:1.7;color:#9a9197;">OnlyEvent 主办方平台 · onlyevent.cn<br>此邮件由系统发送，请勿直接回复。</td></tr>' +
+      '</table></td></tr></table></body></html>',
+  };
 }
 
 export async function sendVerificationEmail(env, user) {
   const token = await createEmailToken(env, user.id, 'verify', 24 * 60);
   const link = emailActionUrl(env, token, 'verify');
-  const result = await sendEmail(env, {
-    to: user.email,
-    subject: '验证你的 OnlyEvent 主办方邮箱',
-    text: '24 小时内打开此链接完成邮箱验证：' + link,
-    html: '<p>24 小时内打开下面的链接完成邮箱验证：</p><p><a href="' + link + '">验证邮箱</a></p>',
-  });
+  const content = verificationEmailContent({username: user.username, link});
+  const result = await sendEmail(env, {to: user.email, ...content});
   return {...result, link};
 }
 
