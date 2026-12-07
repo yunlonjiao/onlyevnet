@@ -2,7 +2,7 @@
    Source of truth is runtime-style/*.js; everything here is build input only. */
 import fs from 'node:fs';
 import path from 'node:path';
-import {fileURLToPath} from 'node:url';
+import {fileURLToPath,pathToFileURL} from 'node:url';
 
 const here = path.dirname(fileURLToPath(import.meta.url));
 const sourceDir = path.resolve(here, '../../v8/renderer/runtime-style');
@@ -26,4 +26,10 @@ const activityNames = activityImports.map(([, file]) => file.replace(/-([a-z])/g
 const activityAggregate = header + activityImports.map(([name, file], index) => `import {${name} as ${activityNames[index]}} from './${file}-stripped.js';`).join('\n') + '\n' + `export const activitiesStrippedChunk=${activityNames.join('+')};\n`;
 fs.writeFileSync(path.join(outDir, 'activities-stripped.js'), activityAggregate);
 
+const templatesDir=path.join(outDir,'templates');
+fs.mkdirSync(templatesDir,{recursive:true});
+const {activitiesChunk}=await import(pathToFileURL(path.join(sourceDir,'activities.js')).href);
+for(const id of ['05-live-poster','06-band-live','08-birthday']){
+  fs.writeFileSync(path.join(templatesDir,id+'-activities.js'),header+'export const activitiesChunk='+JSON.stringify(activitiesChunk)+';\n');
+}
 console.log('stripped runtime css regenerated into generated/');

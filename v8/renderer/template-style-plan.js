@@ -10,8 +10,10 @@ const SHARED_LOADERS = {
 };
 
 const ACTIVITY_LOADERS = {
-  activities: () => import('./runtime-style/activities.js'),
   activitiesStripped: () => import('./runtime-style/generated/activities-stripped.js'),
+  activities05: () => import('./runtime-style/generated/templates/05-live-poster-activities.js'),
+  activities06: () => import('./runtime-style/generated/templates/06-band-live-activities.js'),
+  activities08: () => import('./runtime-style/generated/templates/08-birthday-activities.js'),
 };
 
 const SHARED_EXPORTS = {
@@ -24,8 +26,10 @@ const SHARED_EXPORTS = {
 };
 
 const ACTIVITY_EXPORTS = {
-  activities: 'activitiesChunk',
   activitiesStripped: 'activitiesStrippedChunk',
+  activities05: 'activitiesChunk',
+  activities06: 'activitiesChunk',
+  activities08: 'activitiesChunk',
 };
 
 /* Single ownership table: which shared style sources each template loads.
@@ -39,10 +43,23 @@ export const STYLE_OWNERSHIP = {
       shared: ['baseStripped', 'guideStripped', 'boothsStripped'],
       activity: 'activitiesStripped',
     },
+    '05-live-poster': {
+      shared: ['base', 'guide', 'booths'],
+      activity: 'activities05',
+    },
+    '06-band-live': {
+      shared: ['base', 'guide', 'booths'],
+      activity: 'activities06',
+    },
+    '08-birthday': {
+      shared: ['base', 'guide', 'booths'],
+      activity: 'activities08',
+    },
+
   },
   fallback: {
     shared: ['base', 'guide', 'booths'],
-    activity: 'activities',
+    activity: 'activitiesStripped',
   },
 };
 
