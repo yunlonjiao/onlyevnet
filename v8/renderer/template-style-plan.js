@@ -16,6 +16,11 @@ const ACTIVITY_LOADERS = {
   activities08: () => import('./runtime-style/generated/templates/08-birthday-activities.js'),
 };
 
+const RUNTIME_FIX_LOADERS = {
+  fixes05: () => import('./runtime-style/fixes05.js'),
+  fixes06: () => import('./runtime-style/fixes06.js'),
+};
+
 const SHARED_EXPORTS = {
   base: 'baseChunk',
   guide: 'guideChunk',
@@ -32,8 +37,7 @@ const ACTIVITY_EXPORTS = {
   activities08: 'activitiesChunk',
 };
 
-/* Single ownership table: which shared style sources each template loads.
-   Keep 01 on generated stripped copies; every other template keeps legacy sources. */
+/* Single ownership table: what each template loads. No template ids in runtime-style.js. */
 export const STYLE_OWNERSHIP = {
   shared: ['guests', 'late'],
   device: ['responsive', 'mobile-fixes'],
@@ -46,16 +50,17 @@ export const STYLE_OWNERSHIP = {
     '05-live-poster': {
       shared: ['base', 'guide', 'booths'],
       activity: 'activities05',
+      runtimeFixes: ['fixes05'],
     },
     '06-band-live': {
       shared: ['base', 'guide', 'booths'],
       activity: 'activities06',
+      runtimeFixes: ['fixes05', 'fixes06'],
     },
     '08-birthday': {
       shared: ['base', 'guide', 'booths'],
       activity: 'activities08',
     },
-
   },
   fallback: {
     shared: ['base', 'guide', 'booths'],
@@ -77,4 +82,10 @@ export async function loadActivityStyle(templateId) {
   const key = stylePlanFor(templateId).activity;
   const module = await retry(ACTIVITY_LOADERS[key]);
   return module[ACTIVITY_EXPORTS[key]];
+}
+
+export async function loadRuntimeFixes(templateId) {
+  const fixes = stylePlanFor(templateId).runtimeFixes || [];
+  const modules = await Promise.all(fixes.map((key) => retry(RUNTIME_FIX_LOADERS[key])));
+  return modules.map((module) => Object.values(module).join('')).join('');
 }
