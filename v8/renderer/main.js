@@ -10,6 +10,8 @@ import {getTemplatePreview,loadTemplatePreview} from '/v8/templates/preview-regi
 import {qs as $,qsa as qa,escapeHtml as esc,getByPath,setByPath} from '/v8/renderer/utils.js';
 // @ts-ignore -- browser cache-busted absolute ESM URL
 import {runtimeGuestStyle,runtimeTailStyle,runtimeSuffixStyle,templateRuntimeStyle,templateActivityStyle,templateSharedStyle} from '/v8/renderer/runtime-style.js';
+// @ts-ignore -- browser cache-busted absolute ESM URL
+import {needsCatalogueBook,needsComponentAdapters,needsMobileTemplateCss} from '/v8/renderer/template-style-plan.js';
 // @ts-ignore -- lazy adapter facade
 import {loadComponentAdapters} from '/v8/renderer/ip-only-component-adapters-lazy.js';
 // @ts-ignore -- lazy catalogue module
@@ -132,15 +134,15 @@ async function mountTemplate(templateId=DEFAULT_TEMPLATE_ID){
   const templateCss=await templateRuntimeStyle(next.id);
   const sharedCss=await templateSharedStyle(next.id);
   const activityCss=await templateActivityStyle(next.id);
-  if(next.id!=='01-ip-only')await loadComponentAdapters();
-  const catalogue=next.id==='04-creator-catalogue'?await loadCatalogueBook():null;
+  if(needsComponentAdapters(next.id))await loadComponentAdapters();
+  const catalogue=needsCatalogueBook(next.id)?await loadCatalogueBook():null;
   const catalogueCss=catalogue?.catalogueBookStyle||'';
   // @ts-ignore -- mobile-only lazy css module
-  const mobileTemplateCss=next.id==='07-tea-party'?(await import('/v8/renderer/runtime-style/mobile-fixes-tea.js')).teaPartyMobileFixes:'';
+  const mobileTemplateCss=needsMobileTemplateCss(next.id)?(await import('/v8/renderer/runtime-style/mobile-fixes-tea.js')).teaPartyMobileFixes:'';
   runtimeStyle.textContent=currentPreview.style+sharedCss+runtimeGuestStyle+activityCss+runtimeTailStyle+templateCss+runtimeSuffixStyle+activityLayoutFixStyle+mapCarouselStyle+catalogueCss+mobileFixesStyle+mobileTemplateCss+setlistLayoutStyle+metaPillStyle+readableTypeStyle;
   document.body.innerHTML=currentPreview.body.replace('这不是后台功能，而是一种前台视觉表达。主办方只需要配置哪些企划需要展示，网站负责把它做得像活动场刊。','');
   optimizeImages();
-  if(next.id==='07-tea-party')document.querySelectorAll('.tp-site').forEach(site=>site.classList.remove('tp-nav-final','tp-nav-clean','tp-inner-clean','tp-breathe','tp-nav-last','tp-nav-last2','tp-nav-wide','tp-nav-tall','tp-tight-nav'));
+  if(needsMobileTemplateCss(next.id))document.querySelectorAll('.tp-site').forEach(site=>site.classList.remove('tp-nav-final','tp-nav-clean','tp-inner-clean','tp-breathe','tp-nav-last','tp-nav-last2','tp-nav-wide','tp-nav-tall','tp-tight-nav'));
   const sponsorSection=$('.sponsors')?.closest('section');if(sponsorSection)sponsorSection.id='sponsors';
 }
 // Wait for OE_INIT_STATE before mounting any template. Rendering the default here
@@ -186,7 +188,7 @@ function scheduleReadableType(){
   clearTimeout(readableTypeTimer);
   readableTypeTimer=setTimeout(applyReadableType,120);
 }
-const buildStandaloneHtml=async()=>{applyReadableType();const core=await loadCoreCss();const templateCss=await templateRuntimeStyle(currentTemplateId);const catalogueCss=currentTemplateId==='04-creator-catalogue'?(await loadCatalogueBook())?.catalogueBookStyle||'':'';if(currentTemplateId!=='01-ip-only')await loadComponentAdapters();
+const buildStandaloneHtml=async()=>{applyReadableType();const core=await loadCoreCss();const templateCss=await templateRuntimeStyle(currentTemplateId);const catalogueCss=needsCatalogueBook(currentTemplateId)?(await loadCatalogueBook())?.catalogueBookStyle||'':'';if(currentTemplateId!=='01-ip-only')await loadComponentAdapters();
   // @ts-ignore -- export-only lazy module
   const {createStandaloneExporter}=await import('/v8/renderer/export.js');
   return createStandaloneExporter({getState:()=>state,previewStyle:core+currentPreview.style,runtimeExtraStyle:(await templateSharedStyle(currentTemplateId))+runtimeGuestStyle+(await templateActivityStyle(currentTemplateId))+runtimeTailStyle+templateCss+runtimeSuffixStyle+activityLayoutFixStyle+mapCarouselStyle+catalogueCss+setlistLayoutStyle+metaPillStyle+readableTypeStyle+customPaletteCss(state.paletteColor,currentTemplateId),escapeHtml:esc})()};
@@ -282,7 +284,7 @@ function applyEntryState(){
 }
 function previewEntry({play=false}={}){
   applyEntryState();
-  if(play&&state.templateId==='04-creator-catalogue'&&typeof window.__oeCatalogueReplay==='function'){window.__oeCatalogueReplay();return}
+  if(play&&needsCatalogueBook(state.templateId)&&typeof window.__oeCatalogueReplay==='function'){window.__oeCatalogueReplay();return}
   const loader=$('#loader');if(!loader)return;
   if(!play&&loader.classList.contains('entry-playing'))return;
   document.documentElement.classList.add('oe-entry-preview');

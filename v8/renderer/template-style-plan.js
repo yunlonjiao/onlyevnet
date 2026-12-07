@@ -46,6 +46,17 @@ export const STYLE_OWNERSHIP = {
     '01-ip-only': {
       shared: ['baseStripped', 'guideStripped', 'boothsStripped'],
       activity: 'activitiesStripped',
+      componentAdapters: false,
+    },
+    '04-creator-catalogue': {
+      shared: ['base', 'guide', 'booths'],
+      activity: 'activitiesStripped',
+      catalogue: true,
+    },
+    '07-tea-party': {
+      shared: ['base', 'guide', 'booths'],
+      activity: 'activitiesStripped',
+      mobileTemplate: true,
     },
     '05-live-poster': {
       shared: ['base', 'guide', 'booths'],
@@ -67,6 +78,18 @@ export const STYLE_OWNERSHIP = {
     activity: 'activitiesStripped',
   },
 };
+
+export function needsComponentAdapters(templateId) {
+  return stylePlanFor(templateId).componentAdapters !== false;
+}
+
+export function needsCatalogueBook(templateId) {
+  return Boolean(stylePlanFor(templateId).catalogue);
+}
+
+export function needsMobileTemplateCss(templateId) {
+  return Boolean(stylePlanFor(templateId).mobileTemplate);
+}
 
 export function stylePlanFor(templateId) {
   return STYLE_OWNERSHIP.templates[templateId] || STYLE_OWNERSHIP.fallback;
