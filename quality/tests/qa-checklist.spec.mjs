@@ -69,13 +69,15 @@ test('an expired cloud session returns the organizer to the login gate',async({p
   expect(await page.evaluate(()=>localStorage.getItem('onlyevent-cloud-session-v1'))).toBeNull();
 });
 
-test('email sign-up is not offered until the Worker supports email',async({page})=>{
+test('email sign-up and email recovery are offered',async({page})=>{
   await clearAuth(page);
   await page.locator('[data-auth-page="register"]').click();
-  await expect(page.locator('[data-register-mode="email"]')).toBeHidden();
+  await page.locator('[data-register-mode="email"]').click();
+  await expect(page.locator('#authEmailRegisterForm')).toBeVisible();
   await page.locator('[data-auth-page="login"]').click();
   await page.locator('#authForgotBtn').click();
-  await expect(page.locator('[data-recovery-mode="email"]')).toBeHidden();
+  await page.locator('[data-recovery-mode="email"]').click();
+  await expect(page.locator('#authEmailRecoveryForm')).toBeVisible();
 });
 
 test('visitor pages contain no internal design explanation copy and renderer has no console-breaking errors',async({page})=>{
