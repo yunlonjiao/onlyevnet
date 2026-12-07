@@ -11,7 +11,7 @@ import {qs as $,qsa as qa,escapeHtml as esc,getByPath,setByPath} from '/v8/rende
 // @ts-ignore -- browser cache-busted absolute ESM URL
 import {runtimeGuestStyle,runtimeTailStyle,runtimeSuffixStyle,templateRuntimeStyle,templateActivityStyle,templateSharedStyle} from '/v8/renderer/runtime-style.js';
 // @ts-ignore -- browser cache-busted absolute ESM URL
-import {needsCatalogueBook,needsComponentAdapters,needsMobileTemplateCss} from '/v8/renderer/template-style-plan.js';
+import {entryDefaultsFor,needsCatalogueBook,needsComponentAdapters,needsMobileTemplateCss} from '/v8/renderer/template-style-plan.js';
 // @ts-ignore -- lazy adapter facade
 import {loadComponentAdapters} from '/v8/renderer/ip-only-component-adapters-lazy.js';
 // @ts-ignore -- lazy catalogue module
@@ -265,16 +265,17 @@ function applyEntryState(){
     photo.style.backgroundImage=splashSrc?'url("'+splashSrc.replace(/"/g,'%22')+'")':'';
     photo.classList.toggle('empty',!src);
   }
-  set('.entry-ticket-label',state.templateId==='02-scrapbook'?'A NEW JOURNEY BEGINS':String(a.labelText||'MEMORIAL TICKET'));
+  const entryDefaults=entryDefaultsFor(state.templateId);
+  set('.entry-ticket-label',String(entryDefaults.label||a.labelText||'MEMORIAL TICKET'));
   set('.entry-ticket-title',title);
-  set('.entry-ticket-subtitle',String(a.subtitleText||(state.templateId==='02-scrapbook'?'一起出发，去见想见的人。':'')));
+  set('.entry-ticket-subtitle',String(a.subtitleText||entryDefaults.subtitle||''));
   set('.entry-ticket-date',date);
   set('.entry-ticket-time',time);
   set('.entry-ticket-location',location);
   set('.entry-serial',String(a.ticketPrefix||'NO.')+' '+ticketNo);
   show('.entry-ticket-label',a.showLabel!==false);
   show('.entry-ticket-title',a.showTitle!==false&&!!title);
-  show('.entry-ticket-subtitle',state.templateId==='02-scrapbook'||(a.showSubtitle===true&&!!String(a.subtitleText||'').trim()));
+  show('.entry-ticket-subtitle',!!entryDefaults.subtitle||(a.showSubtitle===true&&!!String(a.subtitleText||'').trim()));
   show('.entry-ticket-date-wrap',a.showDate!==false&&!!date);
   show('.entry-ticket-time-wrap',a.showTime===true&&!!time);
   show('.entry-ticket-location-wrap',a.showLocation!==false&&!!location);
@@ -293,7 +294,7 @@ function previewEntry({play=false}={}){
   if(play){
     void loader.offsetWidth;
     loader.classList.add('entry-playing');
-    const delay=state.templateId==='02-scrapbook'?4100:Math.max(900,Math.min(3200,Number(state.entryAnimation?.duration)||1800));
+    const delay=entryDefaultsFor(state.templateId).delay||Math.max(900,Math.min(3200,Number(state.entryAnimation?.duration)||1800));
     entryPreviewTimer=setTimeout(()=>{
       loader.classList.remove('entry-playing');
       loader.classList.add('hide');
@@ -309,7 +310,7 @@ function bindEntryTicket(){
   if(!loader||!gate||gate.dataset.oeEntryBound==='1')return;
   gate.dataset.oeEntryBound='1';
   const finish=()=>{clearTimeout(entryPreviewTimer);loader.classList.remove('entry-playing');loader.classList.add('hide')};
-  const play=()=>{if(loader.classList.contains('entry-playing')){if(state.templateId==='02-scrapbook')finish();return}if(mode==='preview'||document.documentElement.classList.contains('oe-entry-preview'))previewEntry({play:true})};
+  const play=()=>{if(loader.classList.contains('entry-playing')){if(entryDefaultsFor(state.templateId).finishOnSecondClick)finish();return}if(mode==='preview'||document.documentElement.classList.contains('oe-entry-preview'))previewEntry({play:true})};
   gate.addEventListener('click',play);
   gate.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();play()}});
   skip?.addEventListener('click',e=>{e.stopPropagation();finish()});

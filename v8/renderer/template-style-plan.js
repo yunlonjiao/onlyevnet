@@ -48,6 +48,16 @@ export const STYLE_OWNERSHIP = {
       activity: 'activitiesStripped',
       componentAdapters: false,
     },
+    '02-scrapbook': {
+      shared: ['base', 'guide', 'booths'],
+      activity: 'activitiesStripped',
+      entryTicket: {
+        label: 'A NEW JOURNEY BEGINS',
+        subtitle: '一起出发，去见想见的人。',
+        delay: 4100,
+        finishOnSecondClick: true,
+      },
+    },
     '04-creator-catalogue': {
       shared: ['base', 'guide', 'booths'],
       activity: 'activitiesStripped',
@@ -78,6 +88,10 @@ export const STYLE_OWNERSHIP = {
     activity: 'activitiesStripped',
   },
 };
+
+export function entryDefaultsFor(templateId) {
+  return stylePlanFor(templateId).entryTicket || {};
+}
 
 export function needsComponentAdapters(templateId) {
   return stylePlanFor(templateId).componentAdapters !== false;
