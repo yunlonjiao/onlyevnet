@@ -14,7 +14,7 @@ import {mountCost,copyCost,removeCost} from '/admin/cost.js';
 import {mountDeadlines} from '/admin/deadlines.js';
 import {loadAsk} from '/admin/ask.js';
 import {loadSignups} from '/admin/signups.js';
-import {deleteSite,readCloudSession,loginAccount,registerAccount,recoverAccount,fetchAccount,logoutAccount,listCloudProjects,listCloudTrash,listProjectMembers,addProjectMember,removeProjectMember,loadCloudConfig,deleteCloudProject,restoreCloudProject,purgeCloudProject,getCloudProjectId,setCloudProjectId,getCloudSite,ensureCloudProjectFor,saveCloudConfig,changeAccountPassword,rotateRecoveryCode,deleteAccount,getOverview,sendFeedback,listFeedback,channelLabel,uploadCloudImage,getProjectStats,getCollect,manageCollect,setCollectEntryStatus,deleteCollectEntry,collectLink,cloudMediaUrl} from '/v8/publisher.js';
+import {deleteSite,readCloudSession,loginAccount,registerAccount,registerEmailAccount,requestEmailReset,resetEmailPassword,verifyEmail,recoverAccount,fetchAccount,logoutAccount,listCloudProjects,listCloudTrash,listProjectMembers,addProjectMember,removeProjectMember,loadCloudConfig,deleteCloudProject,restoreCloudProject,purgeCloudProject,getCloudProjectId,setCloudProjectId,getCloudSite,ensureCloudProjectFor,saveCloudConfig,changeAccountPassword,rotateRecoveryCode,deleteAccount,getOverview,sendFeedback,listFeedback,channelLabel,uploadCloudImage,getProjectStats,getCollect,manageCollect,setCollectEntryStatus,deleteCollectEntry,collectLink,cloudMediaUrl} from '/v8/publisher.js';
 
 const $=s=>document.querySelector(s),qa=s=>[...document.querySelectorAll(s)];
 const PROJECTS_KEY='onlyevent-admin-projects-v1';
@@ -166,7 +166,7 @@ const actions=createProjectActions({
  uid,defaultTemplateId:DEFAULT_TEMPLATE_ID
 })
 const auth=createAuth({
- readSession:readCloudSession,login:loginAccount,register:registerAccount,recover:recoverAccount,
+ readSession:readCloudSession,login:loginAccount,register:registerAccount,registerEmail:registerEmailAccount,requestEmailReset,resetEmailPassword,verifyEmail,recover:recoverAccount,
  logout:logoutAccount,fetchAccount,restoreCloudProjects:()=>restoreCloudProjects(),syncCloudTrash:()=>syncCloudTrash()
 })
 const overview=createOverview({

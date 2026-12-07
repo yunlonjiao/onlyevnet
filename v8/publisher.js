@@ -58,6 +58,19 @@ export async function registerAccount({username,password}){
   const data=await api('/api/account/register',{method:'POST',body:{username,password},auth:false});
   return {session:writeCloudSession(data),recoveryCode:data.recoveryCode||''};
 }
+export async function registerEmailAccount({username,email,password}){
+  const data=await api('/api/account/register-email',{method:'POST',body:{username,email,password},auth:false});
+  return {session:writeCloudSession(data),recoveryCode:data.recoveryCode||'',emailSent:!!data.emailSent,devLink:data.devLink||''};
+}
+export async function requestEmailReset({email}){
+  return api('/api/account/request-reset',{method:'POST',body:{email},auth:false});
+}
+export async function resetEmailPassword({token,newPassword}){
+  return api('/api/account/reset-password',{method:'POST',body:{token,newPassword},auth:false});
+}
+export async function verifyEmail({token}){
+  return api('/api/account/verify-email',{method:'POST',body:{token},auth:false});
+}
 export async function loginAccount({username,password}){
   return writeCloudSession(await api('/api/account/login',{method:'POST',body:{username,password},auth:false}));
 }

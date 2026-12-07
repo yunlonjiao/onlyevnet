@@ -3,6 +3,10 @@ export function createAuth({
   readSession,
   login,
   register,
+  registerEmail,
+  requestEmailReset,
+  resetEmailPassword,
+  verifyEmail,
   recover,
   logout,
   fetchAccount,
@@ -72,6 +76,28 @@ export function createAuth({
     $('#authEmailResetForm').hidden = true;
   }
 
+  let resetToken = '';
+
+  function showDemoMail(link, label) {
+    const box = $('#authDemoMail');
+    if (!box) return;
+    box.hidden = false;
+    const button = $('#authOpenDemoReset');
+    if (button) {
+      button.textContent = label + '链接 →';
+      button.onclick = () => window.open(link, '_blank', 'noopener');
+    }
+  }
+
+  function showEmailReset(token) {
+    resetToken = String(token || '');
+    showPage('recovery');
+    setRecoveryMode('email');
+    $('#authEmailRecoveryForm').hidden = true;
+    $('#authEmailResetForm').hidden = false;
+    $('#authResetEmailLabel').textContent = '邮箱账号';
+  }
+
   async function afterLogin(session) {
     showAdmin(session);
     restoreCloudProjects();
@@ -120,9 +146,31 @@ export function createAuth({
       }
     });
 
-    $('#authEmailRegisterForm')?.addEventListener('submit', event => {
+    $('#authEmailRegisterForm')?.addEventListener('submit', async event => {
       event.preventDefault();
-      setMessage('authEmailMessage', '邮箱注册暂未开放，请使用主办方名称注册。', 'error');
+      setMessage('authEmailMessage', '');
+      const button = event.submitter;
+      button.disabled = true;
+      try {
+        const password = $('#authEmailPassword').value;
+        const confirm = $('#authEmailPassword2').value;
+        if (password.length < 6) throw Object.assign(new Error('密码至少 6 位。'), {status: 400});
+        if (password !== confirm) throw Object.assign(new Error('两次输入的密码不一致。'), {status: 400});
+        const result = await registerEmail({username: normalizeName($('#authEmailName').value), email: $('#authEmailAddress').value.trim(), password});
+        if (result.devLink) {
+          setMessage('authEmailMessage', '开发模式：验证链接已生成。', 'ok');
+          showDemoMail(result.devLink, '验证邮箱');
+        } else if (result.emailSent) {
+          setMessage('authEmailMessage', '注册成功，验证邮件已发送；可稍后验证。', 'ok');
+        } else {
+          setMessage('authEmailMessage', '注册成功，但验证邮件未发送；可稍后重发。', 'error');
+        }
+        setTimeout(() => afterLogin(result.session), 900);
+      } catch (err) {
+        setMessage('authEmailMessage', networkMessage(err), 'error');
+      } finally {
+        button.disabled = false;
+      }
     });
 
     $('#authCopyRecoveryCode')?.addEventListener('click', async () => {
@@ -162,10 +210,54 @@ export function createAuth({
       }
     });
 
-    $('#authEmailRecoveryForm')?.addEventListener('submit', event => {
+    $('#authEmailRecoveryForm')?.addEventListener('submit', async event => {
       event.preventDefault();
-      setMessage('authRecoveryEmailMessage', '邮箱找回暂未开放，请使用找回码。', 'error');
+      setMessage('authRecoveryEmailMessage', '');
+      const button = event.submitter;
+      button.disabled = true;
+      try {
+        const result = await requestEmailReset({email: $('#authRecoveryEmail').value.trim()});
+        setMessage('authRecoveryEmailMessage', '如果该邮箱已注册并通过验证，重置邮件会发送。', 'ok');
+        if (result.devLink) showDemoMail(result.devLink, '重置密码');
+      } catch (err) {
+        setMessage('authRecoveryEmailMessage', networkMessage(err), 'error');
+      } finally {
+        button.disabled = false;
+      }
     });
+
+    $('#authEmailResetForm')?.addEventListener('submit', async event => {
+      event.preventDefault();
+      setMessage('authEmailResetMessage', '');
+      const button = event.submitter;
+      button.disabled = true;
+      try {
+        const password = $('#authEmailResetPassword').value;
+        const confirm = $('#authEmailResetPassword2').value;
+        if (password.length < 6) throw Object.assign(new Error('新密码至少 6 位。'), {status: 400});
+        if (password !== confirm) throw Object.assign(new Error('两次输入的新密码不一致。'), {status: 400});
+        await resetEmailPassword({token: resetToken, newPassword: password});
+        setMessage('authEmailResetMessage', '密码已重设，请使用新密码登录。', 'ok');
+        history.replaceState({}, '', location.pathname);
+        setTimeout(() => showPage('login'), 900);
+      } catch (err) {
+        setMessage('authEmailResetMessage', networkMessage(err), 'error');
+      } finally {
+        button.disabled = false;
+      }
+    });
+
+    const params = new URLSearchParams(location.search);
+    const reset = params.get('reset');
+    const verify = params.get('verify');
+    if (reset) showEmailReset(reset);
+    if (verify) {
+      verifyEmail({token: verify}).then(() => {
+        showPage('login');
+        setMessage('authLoginMessage', '邮箱已验证，请登录。', 'ok');
+      }).catch(err => setMessage('authLoginMessage', networkMessage(err), 'error'));
+      history.replaceState({}, '', location.pathname);
+    }
 
     $('#authLogoutBtn')?.addEventListener('click', async () => {
       await logout().catch(() => {});
