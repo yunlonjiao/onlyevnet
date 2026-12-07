@@ -1,27 +1,30 @@
-import {baseChunk as baseStripped} from './runtime-style/base-stripped.js';
-import {guideChunk as guideStripped} from './runtime-style/guide-stripped.js';
-import {boothsChunk as boothsStripped} from './runtime-style/booths-stripped.js';
 import {guestsChunk} from './runtime-style/guests.js';
 import {boothsChunk} from './runtime-style/booths.js';
-import {activitiesStrippedChunk} from './runtime-style/activities-stripped.js';
 import {lateChunk} from './runtime-style/late.js';
 import {responsiveChunk} from './runtime-style/responsive.js';
 
 import {__fixMobile,__hClip,__scrollbars,__hiddenRule,__lightboxStyle,__socialShared} from './runtime-style/shared.js';
 
 /* Shared renderer CSS is loaded up front. Template-only CSS is imported only for the template that needs it. */
-export const runtimePrefixStyle=guestsChunk+activitiesStrippedChunk+lateChunk+responsiveChunk+__fixMobile+__hClip+__scrollbars;
+export const runtimeGuestStyle=guestsChunk;
+export const runtimeTailStyle=lateChunk+responsiveChunk+__fixMobile+__hClip+__scrollbars;
 const retry=fn=>fn().catch(()=>fn());
 export const runtimeSuffixStyle=__hiddenRule+__lightboxStyle+__socialShared;
 
 export async function templateSharedStyle(templateId){
-  if(templateId==='01-ip-only')return baseStripped+guideStripped+boothsStripped;
+  if(templateId==='01-ip-only'){
+    const [b,g,bo]=await Promise.all([retry(()=>import('./runtime-style/base-stripped.js')),retry(()=>import('./runtime-style/guide-stripped.js')),retry(()=>import('./runtime-style/booths-stripped.js'))]);
+    return b.baseChunk+g.guideChunk+bo.boothsChunk;
+  }
   const [b,g,bo]=await Promise.all([retry(()=>import('./runtime-style/base.js')),retry(()=>import('./runtime-style/guide.js')),retry(()=>import('./runtime-style/booths.js'))]);
   return b.baseChunk+g.guideChunk+bo.boothsChunk;
 }
 
 export async function templateActivityStyle(templateId){
-  if(templateId==='01-ip-only')return '';
+  if(templateId==='01-ip-only'){
+    const m=await retry(()=>import('./runtime-style/activities-stripped.js'));
+    return m.activitiesStrippedChunk;
+  }
   const m=await retry(()=>import('./runtime-style/activities.js'));
   return m.activitiesChunk;
 }

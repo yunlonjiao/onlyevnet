@@ -16,13 +16,13 @@ test('stripped activity css stays generated from the legacy source', () => {
 });
 
 test('template 01 shared css stays under its importance budget', async () => {
-  const [{runtimePrefixStyle,runtimeSuffixStyle},{baseChunk},{guideChunk},{boothsChunk}] = await Promise.all([
+  const [{runtimeGuestStyle,runtimeTailStyle,runtimeSuffixStyle},{baseChunk},{guideChunk},{boothsChunk}] = await Promise.all([
     import('../../v8/renderer/runtime-style.js'),
     import('../../v8/renderer/runtime-style/base-stripped.js'),
     import('../../v8/renderer/runtime-style/guide-stripped.js'),
     import('../../v8/renderer/runtime-style/booths-stripped.js'),
   ]);
-  const css = baseChunk + guideChunk + boothsChunk + runtimePrefixStyle + runtimeSuffixStyle;
+  const css = baseChunk + guideChunk + boothsChunk + runtimeGuestStyle + runtimeTailStyle + runtimeSuffixStyle;
   const count = (css.match(/!important/g) || []).length;
   assert.ok(count <= 70, 'template 01 shared css has ' + count + ' !important rules');
 });
