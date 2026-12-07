@@ -404,6 +404,9 @@ test('on a phone template 02 hides empty streets and keeps booths in one column'
   await page.goto('/v8/?template=02-scrapbook&project=phone-02-booths');
   await page.locator('#mNativeApp [data-page="booths"]').click();
   await expect(page.locator('#pageContentNav')).not.toContainText('街道');
+  const frame=page.frameLocator('#liveFrame');
+  await expect(frame.locator('#booths .booth-directory-grid')).toBeVisible({timeout:10000});
+  await expect(frame.locator('#booths .scrap-booth').first()).toBeVisible({timeout:10000});
   const layout=await page.evaluate(()=>{
     const doc=document.querySelector('#liveFrame')?.contentDocument;
     const grid=doc?.querySelector('#booths .booth-directory-grid');

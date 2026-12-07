@@ -7,7 +7,7 @@ import {fileURLToPath} from 'node:url';
 const root = process.env.OE_ROOT || fileURLToPath(new URL('..', import.meta.url));
 const baselinePath = join(root, 'tools', 'important-baseline.json');
 const SCAN = ['v8', 'admin'];
-const SKIP = new Set(['vendor', 'node_modules', 'dist', 'build', '.cache', 'coverage']);
+const SKIP = new Set(['vendor', 'node_modules', 'dist', 'build', '.cache', 'coverage', 'generated']);
 const IMPORTANT = /!\s*important/gi;
 
 function* walk(dir) {
