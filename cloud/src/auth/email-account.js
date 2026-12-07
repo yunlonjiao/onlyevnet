@@ -62,7 +62,7 @@ export async function requestEmailReset(req, env) {
   await rateLimit(env, 'reset-email:' + email, 5, 3600);
   await rateLimit(env, 'reset-email-day:' + email, 5, 86400);
   if (!validEmail(email)) return json({ok: true});
-  const user = await env.DB.prepare('SELECT id,email FROM users WHERE email=? COLLATE NOCASE').bind(email).first();
+  const user = await env.DB.prepare('SELECT id,email,username FROM users WHERE email=? COLLATE NOCASE').bind(email).first();
   if (!user) return json({ok: true});
   try {
     const result = await sendPasswordResetEmail(env, user);

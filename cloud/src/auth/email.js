@@ -82,14 +82,44 @@ export async function sendEmail(env, {to, subject, html, text}) {
 
 const escapeHtml = (value) => String(value || '').replace(/[&<>"']/g, (char) => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[char]));
 
+export function passwordResetEmailContent({username, link}) {
+  const safeName = escapeHtml(username || '主办方');
+  const safeLink = escapeHtml(link);
+  return {
+    subject: '重置你的 OnlyEvent 密码',
+    text: '你好，' + username + '：\n\n' +
+      '我们收到了重置 OnlyEvent 密码的请求。\n' +
+      '重置链接（30 分钟内有效，只能使用一次）：' + link + '\n\n' +
+      '如果不是你本人操作，可以忽略此邮件，密码不会改变。\n\n' +
+      'OnlyEvent 主办方平台\nhttps://onlyevent.cn',
+    html: '<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>重置你的 OnlyEvent 密码</title></head>' +
+      '<body style="margin:0;padding:0;background:#f4f1f5;font-family:-apple-system,BlinkMacSystemFont,\'Segoe UI\',Roboto,\'Helvetica Neue\',Arial,\'PingFang SC\',\'Microsoft YaHei\',sans-serif;color:#17151b;">' +
+      '<div style="display:none;max-height:0;overflow:hidden;opacity:0;">30 分钟内完成 OnlyEvent 密码重置。</div>' +
+      '<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#f4f1f5;padding:32px 16px;"><tr><td align="center">' +
+      '<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:560px;background:#ffffff;border:1px solid #e7dfe5;border-radius:18px;overflow:hidden;">' +
+      '<tr><td style="background:#17151b;padding:22px 28px;color:#ffffff;">' +
+      '<span style="display:inline-block;width:10px;height:10px;border-radius:3px;background:#ff5f91;margin-right:8px;vertical-align:middle;"></span>' +
+      '<b style="font-size:17px;letter-spacing:.02em;vertical-align:middle;">OnlyEvent</b>' +
+      '<span style="font-size:11px;color:#bdb6bd;margin-left:8px;vertical-align:middle;">主办方平台</span></td></tr>' +
+      '<tr><td style="padding:32px 28px 12px;">' +
+      '<h1 style="margin:0 0 16px;font-size:24px;line-height:1.25;letter-spacing:-.02em;">重置密码</h1>' +
+      '<p style="margin:0 0 12px;font-size:15px;line-height:1.7;color:#4f484e;">你好，' + safeName + '：</p>' +
+      '<p style="margin:0 0 22px;font-size:15px;line-height:1.7;color:#4f484e;">我们收到了重置 OnlyEvent 密码的请求。点击下面的按钮设置新密码。</p>' +
+      '<p style="margin:0 0 24px;"><a href="' + safeLink + '" style="display:inline-block;background:#ff5f91;color:#ffffff;text-decoration:none;font-size:15px;font-weight:700;padding:13px 24px;border-radius:999px;">重置密码</a></p>' +
+      '<p style="margin:0 0 10px;font-size:12px;line-height:1.6;color:#80777d;">按钮打不开时，复制下面的链接到浏览器：</p>' +
+      '<p style="margin:0 0 22px;font-size:12px;line-height:1.6;word-break:break-all;"><a href="' + safeLink + '" style="color:#b04a72;">' + safeLink + '</a></p>' +
+      '<p style="margin:0 0 20px;font-size:12px;line-height:1.6;color:#80777d;">链接 30 分钟内有效，且只能使用一次。重置后其他设备需要重新登录。</p>' +
+      '<div style="border-top:1px solid #eee6eb;padding-top:16px;font-size:12px;line-height:1.7;color:#8a8187;">如果不是你本人操作，可以忽略此邮件，密码不会改变。如果多次收到，请检查邮箱安全。</div>' +
+      '</td></tr>' +
+      '<tr><td style="padding:18px 28px 24px;background:#faf7f9;font-size:11px;line-height:1.7;color:#9a9197;">OnlyEvent 主办方平台 · onlyevent.cn<br>此邮件由系统发送，请勿直接回复。</td></tr>' +
+      '</table></td></tr></table></body></html>',
+  };
+}
+
 export async function sendPasswordResetEmail(env, user) {
   const token = await createEmailToken(env, user.id, 'reset', 30);
   const link = emailActionUrl(env, token, 'reset');
-  const result = await sendEmail(env, {
-    to: user.email,
-    subject: '重置你的 OnlyEvent 密码',
-    text: '30 分钟内打开此链接重置密码：' + link,
-    html: '<p>30 分钟内打开下面的链接重置密码：</p><p><a href="' + link + '">重置密码</a></p>',
-  });
+  const content = passwordResetEmailContent({username: user.username, link});
+  const result = await sendEmail(env, {to: user.email, ...content});
   return {...result, link};
 }
