@@ -2,7 +2,9 @@ import {streetListHtml, streetDetailHtml, streetSummaries} from './studio-street
 
 const isPhoneUi = () => window.innerWidth <= 820;
 
-export function createStreetManager({$, getState, setInspector, inspector, esc, checkpoint, save, send}) {
+export function createStreetManager({$, getState, setInspector, inspector, esc, checkpoint, projectStore}) {
+  const commit = (mutator) => projectStore.update(mutator, {structural: false});
+
   function addStreet() {
     const state = getState();
     const existing = new Set((state.streets || []).map((s) => String(s.name || '').trim()));
@@ -10,13 +12,16 @@ export function createStreetManager({$, getState, setInspector, inspector, esc, 
     let name = '新街道', n = 2;
     while (existing.has(name)) name = '新街道 ' + n++;
     checkpoint();
-    state.streets = Array.isArray(state.streets) ? state.streets : [];
-    state.streets.push({name, image: ''});
-    state.streetOrder = Array.isArray(state.streetOrder) ? state.streetOrder : [];
-    if (!state.streetOrder.includes(name)) state.streetOrder.push(name);
-    save(); send({type: 'OE_REPLACE_STATE', state}); open(name);
+    commit((next) => {
+      next.streets = Array.isArray(next.streets) ? next.streets : [];
+      next.streets.push({name, image: ''});
+      next.streetOrder = Array.isArray(next.streetOrder) ? next.streetOrder : [];
+      if (!next.streetOrder.includes(name)) next.streetOrder.push(name);
+    });
+    open(name);
     if (isPhoneUi()) document.dispatchEvent(new CustomEvent('oe-mobile-open-fields'));
   }
+
   function renderList(selected = '') {
     const panel = document.querySelector('#contentListPanel');
     if (!panel) return;
@@ -35,6 +40,7 @@ export function createStreetManager({$, getState, setInspector, inspector, esc, 
     panel.querySelectorAll('[data-street-open]').forEach((btn) => btn instanceof HTMLElement && btn.addEventListener('click', () => open(btn.dataset.streetOpen)));
     panel.querySelector('[data-street-add]')?.addEventListener('click', addStreet);
   }
+
   function open(name = '') {
     const state = getState();
     const selected = String(name || '').trim();
@@ -47,46 +53,52 @@ export function createStreetManager({$, getState, setInspector, inspector, esc, 
       const from = input.dataset.streetRename, to = String(input.value || '').trim();
       if (!to || to === from) return;
       checkpoint();
-      state.booths = (state.booths || []).map((b) => String(b.street || '') === from ? {...b, street: to} : b);
-      state.streets = (state.streets || []).map((s) => String(s.name || '') === from ? {...s, name: to} : s);
-      save(); send({type: 'OE_REPLACE_STATE', state}); open(to);
+      commit((next) => {
+        next.booths = (next.booths || []).map((b) => String(b.street || '') === from ? {...b, street: to} : b);
+        next.streets = (next.streets || []).map((s) => String(s.name || '') === from ? {...s, name: to} : s);
+      });
+      open(to);
     }));
     inspector.querySelectorAll('[data-street-delete]').forEach((btn) => btn.addEventListener('click', () => {
       const target = btn.dataset.streetDelete;
       checkpoint();
-      state.booths = (state.booths || []).map((b) => String(b.street || '') === target ? {...b, street: ''} : b);
-      state.streets = (state.streets || []).filter((s) => String(s.name || '') !== target);
-      save(); send({type: 'OE_REPLACE_STATE', state}); open();
+      commit((next) => {
+        next.booths = (next.booths || []).map((b) => String(b.street || '') === target ? {...b, street: ''} : b);
+        next.streets = (next.streets || []).filter((s) => String(s.name || '') !== target);
+      });
+      open();
     }));
     inspector.querySelector('[data-street-add-booth]')?.addEventListener('change', (e) => {
       const id = String(e.target.value || '');
       if (!id) return;
-      const booth = (state.booths || []).find((b) => String(b.id || '') === id);
-      if (!booth) return;
       checkpoint();
-      booth.street = selected;
-      save(); send({type: 'OE_REPLACE_STATE', state}); open(selected);
+      commit((next) => {
+        const booth = (next.booths || []).find((b) => String(b.id || '') === id);
+        if (booth) booth.street = selected;
+      });
+      open(selected);
     });
     inspector.querySelectorAll('[data-street-image]').forEach((btn) => btn.addEventListener('click', () => {
       const target = btn.dataset.streetImage;
-      state.streets = Array.isArray(state.streets) ? state.streets : [];
-      let idx = state.streets.findIndex((s) => String(s.name || '') === target);
-      if (idx < 0) {
-        state.streets.push({name: target, image: ''});
-        idx = state.streets.length - 1;
-        save(); send({type: 'OE_REPLACE_STATE', state});
-      }
+      commit((next) => {
+        next.streets = Array.isArray(next.streets) ? next.streets : [];
+        if (!next.streets.some((s) => String(s.name || '') === target)) next.streets.push({name: target, image: ''});
+      });
+      const streets = getState().streets || [];
+      const idx = streets.findIndex((s) => String(s.name || '') === target);
       const input = $('#imageInput');
       input.dataset.path = 'streets.' + idx + '.image';
       input.click();
     }));
     inspector.querySelectorAll('[data-street-image-remove]').forEach((btn) => btn.addEventListener('click', () => {
       const target = btn.dataset.streetImageRemove;
-      const street = (state.streets || []).find((s) => String(s.name || '') === target);
-      if (!street) return;
+      if (!(getState().streets || []).some((s) => String(s.name || '') === target)) return;
       checkpoint();
-      street.image = '';
-      save(); send({type: 'OE_REPLACE_STATE', state}); open(selected);
+      commit((next) => {
+        const street = (next.streets || []).find((s) => String(s.name || '') === target);
+        if (street) street.image = '';
+      });
+      open(selected);
     }));
     $('#addStreetBtn')?.addEventListener('click', addStreet);
   }
