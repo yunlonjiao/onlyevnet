@@ -5,6 +5,7 @@ const SHARED_LOADERS = {
   guide: () => import('./runtime-style/guide.js'),
   booths: () => import('./runtime-style/booths.js'),
   baseStripped: () => import('./runtime-style/generated/base-stripped.js'),
+  baseStrippedDeduped: () => import('./runtime-style/generated/base-stripped-deduped.js'),
   guideStripped: () => import('./runtime-style/generated/guide-stripped.js'),
   boothsStripped: () => import('./runtime-style/generated/booths-stripped.js'),
 };
@@ -26,6 +27,7 @@ const SHARED_EXPORTS = {
   guide: 'guideChunk',
   booths: 'boothsChunk',
   baseStripped: 'baseChunk',
+  baseStrippedDeduped: 'baseChunk',
   guideStripped: 'guideChunk',
   boothsStripped: 'boothsChunk',
 };
@@ -44,7 +46,7 @@ export const STYLE_OWNERSHIP = {
   runtime: ['shared'],
   templates: {
     '01-ip-only': {
-      shared: ['baseStripped', 'guideStripped', 'boothsStripped'],
+      shared: ['baseStrippedDeduped', 'guideStripped', 'boothsStripped'],
       activity: 'activitiesStripped',
       componentAdapters: false,
     },

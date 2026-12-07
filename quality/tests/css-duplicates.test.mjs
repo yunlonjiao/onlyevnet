@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 
 const chunks = await Promise.all([
-  import('../../v8/renderer/runtime-style/generated/base-stripped.js'),
+  import('../../v8/renderer/runtime-style/generated/base-stripped-deduped.js'),
   import('../../v8/renderer/runtime-style/generated/guide-stripped.js'),
   import('../../v8/renderer/runtime-style/generated/booths-stripped.js'),
   import('../../v8/renderer/runtime-style/guests.js'),
@@ -72,12 +72,5 @@ test('template 01 has no new duplicate css rules', () => {
       else seen.set(key, part);
     }
   }
-  assert.ok(duplicates.length <= 4, 'template 01 gained duplicate css rules: ' + JSON.stringify(duplicates));
-  const selectors = new Set(duplicates.map((row) => row[2]));
-  assert.deepEqual([...selectors].sort(), [
-    '#activities .activity-program-detail:not(.has-image)',
-    '#activities .timetable-main:before',
-    '#activities .timetable-main>p',
-    '.timetable-row',
-  ]);
+  assert.deepEqual(duplicates, []);
 });
