@@ -359,6 +359,7 @@ window.addEventListener('message',e=>{
 async function handleMessage(m){
   if(m.type==='OE_INIT_STATE'||m.type==='OE_REPLACE_STATE')await loadTemplatePreview(m.state?.templateId||DEFAULT_TEMPLATE_ID);
   if(m.type==='OE_INIT_STATE'){
+    readyAck=true;clearInterval(readyPing);
     await mountTemplate(m.state?.templateId||DEFAULT_TEMPLATE_ID);
     router.setCurrentPage(m.page||'home');
     applyState(m.state||{});
@@ -407,10 +408,11 @@ window.addEventListener('popstate',()=>{
 });
 // The iframe can start before the parent has installed its message listener.
 // Re-send readiness until the parent acknowledges by sending OE_INIT_STATE.
-const sendReady=()=>send({type:'OE_READY'});
+let readyAck=false;
+const sendReady=()=>{if(!readyAck)send({type:'OE_READY'})};
+const readyPing=setInterval(sendReady,250);
+setTimeout(()=>clearInterval(readyPing),30000);
 sendReady();
-setTimeout(sendReady,180);
-setTimeout(sendReady,900);
 
 
 
