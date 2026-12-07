@@ -18,6 +18,14 @@ export function createPreviewFrame({canvas, fitCanvasFrame, origin}) {
       if (node !== next) node.remove();
     });
     frame = next;
+    let loading = canvas.querySelector('.preview-loading');
+    if (!loading) {
+      loading = document.createElement('div');
+      loading.className = 'preview-loading';
+      loading.textContent = 'Loading preview…';
+      canvas.appendChild(loading);
+    }
+    loading.hidden = ready;
     frame.addEventListener('load', fitCanvasFrame);
     requestAnimationFrame(fitCanvasFrame);
     const guardWindow = /** @type {any} */ (window);
@@ -36,6 +44,8 @@ export function createPreviewFrame({canvas, fitCanvasFrame, origin}) {
 
   function markReady() {
     ready = true;
+    const loading = canvas.querySelector('.preview-loading');
+    if (loading) loading.hidden = true;
   }
 
   function send(message) {
