@@ -60,7 +60,10 @@ export async function registerAccount({username,password}){
 }
 export async function registerEmailAccount({username,email,password}){
   const data=await api('/api/account/register-email',{method:'POST',body:{username,email,password},auth:false});
-  return {session:writeCloudSession(data),recoveryCode:data.recoveryCode||'',emailSent:!!data.emailSent,devLink:data.devLink||''};
+  return {session:writeCloudSession(data),recoveryCode:data.recoveryCode||''};
+}
+export async function updateAccountEmail({email,password}){
+  return api('/api/account/email',{method:'POST',body:{email,password}});
 }
 export async function requestEmailReset({email}){
   return api('/api/account/request-reset',{method:'POST',body:{email},auth:false});

@@ -157,14 +157,7 @@ export function createAuth({
         if (password.length < 6) throw Object.assign(new Error('密码至少 6 位。'), {status: 400});
         if (password !== confirm) throw Object.assign(new Error('两次输入的密码不一致。'), {status: 400});
         const result = await registerEmail({username: normalizeName($('#authEmailName').value), email: $('#authEmailAddress').value.trim(), password});
-        if (result.devLink) {
-          setMessage('authEmailMessage', '开发模式：验证链接已生成。', 'ok');
-          showDemoMail(result.devLink, '验证邮箱');
-        } else if (result.emailSent) {
-          setMessage('authEmailMessage', '注册成功，验证邮件已发送；不验证也可使用。', 'ok');
-        } else {
-          setMessage('authEmailMessage', '注册成功，但验证邮件未发送；请现在保存找回码。', 'error');
-        }
+        setMessage('authEmailMessage', '注册成功。邮箱仅用于找回密码，可随时在账号设置中修改。', 'ok');
         if (result.recoveryCode) {
           $('#authRecoveryCodeValue').textContent = result.recoveryCode;
           document.querySelectorAll('[data-auth-panel]').forEach(panel => { panel.hidden = true; });

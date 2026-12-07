@@ -14,7 +14,7 @@ import {mountCost,copyCost,removeCost} from '/admin/cost.js';
 import {mountDeadlines} from '/admin/deadlines.js';
 import {loadAsk} from '/admin/ask.js';
 import {loadSignups} from '/admin/signups.js';
-import {deleteSite,readCloudSession,loginAccount,registerAccount,registerEmailAccount,requestEmailReset,resetEmailPassword,verifyEmail,recoverAccount,fetchAccount,logoutAccount,listCloudProjects,listCloudTrash,listProjectMembers,addProjectMember,removeProjectMember,loadCloudConfig,deleteCloudProject,restoreCloudProject,purgeCloudProject,getCloudProjectId,setCloudProjectId,getCloudSite,ensureCloudProjectFor,saveCloudConfig,changeAccountPassword,rotateRecoveryCode,deleteAccount,getOverview,sendFeedback,listFeedback,channelLabel,uploadCloudImage,getProjectStats,getCollect,manageCollect,setCollectEntryStatus,deleteCollectEntry,collectLink,cloudMediaUrl} from '/v8/publisher.js';
+import {deleteSite,readCloudSession,loginAccount,registerAccount,registerEmailAccount,requestEmailReset,resetEmailPassword,verifyEmail,updateAccountEmail,recoverAccount,fetchAccount,logoutAccount,listCloudProjects,listCloudTrash,listProjectMembers,addProjectMember,removeProjectMember,loadCloudConfig,deleteCloudProject,restoreCloudProject,purgeCloudProject,getCloudProjectId,setCloudProjectId,getCloudSite,ensureCloudProjectFor,saveCloudConfig,changeAccountPassword,rotateRecoveryCode,deleteAccount,getOverview,sendFeedback,listFeedback,channelLabel,uploadCloudImage,getProjectStats,getCollect,manageCollect,setCollectEntryStatus,deleteCollectEntry,collectLink,cloudMediaUrl} from '/v8/publisher.js';
 
 const $=s=>document.querySelector(s),qa=s=>[...document.querySelectorAll(s)];
 const PROJECTS_KEY='onlyevent-admin-projects-v1';
@@ -200,7 +200,7 @@ function renderStatsProjects(){stats.renderProjects()}
 function renderCollectProjects(){collection.renderProjects()}
 async function loadCollect(){return collection.load()}
 
-function renderSettings(){const session=readCloudSession();$('#settingsUsername').textContent=session?.username||'';$('#newRecoveryBox').hidden=true;authSetMessage('changePasswordMessage','');authSetMessage('rotateRecoveryMessage','')}
+function renderSettings(){const session=readCloudSession();$('#settingsUsername').textContent=session?.username||'';$('#newRecoveryBox').hidden=true;authSetMessage('changePasswordMessage','');authSetMessage('rotateRecoveryMessage','');authSetMessage('settingsEmailMessage','');fetchAccount().then(account=>{$('#settingsEmail').value=account.email||''}).catch(()=>{})}
 /* Projects saved in the cloud on another device appear here after signing in. */
 async function syncCloudTrash(){await projectSync.pullTrash()}
 function remapSelection(previous=[]){
@@ -524,6 +524,18 @@ $('#changePasswordForm').addEventListener('submit',async e=>{
     await changeAccountPassword({oldPassword:$('#oldPassword').value,newPassword:next});
     e.target.reset();authSetMessage('changePasswordMessage','密码已修改。','ok');
   }catch(err){authSetMessage('changePasswordMessage',authNetworkMessage(err),'error')}
+  finally{btn.disabled=false}
+});
+
+$('#recoveryEmailForm').addEventListener('submit',async e=>{
+  e.preventDefault();authSetMessage('settingsEmailMessage','');
+  const btn=e.submitter;btn.disabled=true;
+  try{
+    const result=await updateAccountEmail({email:$('#settingsEmail').value.trim(),password:$('#settingsEmailPassword').value});
+    $('#settingsEmail').value=result.email||$('#settingsEmail').value;
+    $('#settingsEmailPassword').value='';
+    authSetMessage('settingsEmailMessage','找回邮箱已更新。','ok');
+  }catch(err){authSetMessage('settingsEmailMessage',authNetworkMessage(err),'error')}
   finally{btn.disabled=false}
 });
 $('#rotateRecoveryBtn').onclick=async()=>{

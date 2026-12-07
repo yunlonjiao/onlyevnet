@@ -2,7 +2,7 @@ import { json, baseDomain } from '../core/http.js';
 import { APP_VERSION } from '../core/version.js';
 import { requireUser, logout } from '../auth/session.js';
 import { register, login, recoverAccount, rotateRecoveryCode, changePassword, deleteAccount } from '../auth/account.js';
-import { registerEmail, verifyEmail, resendVerification, requestEmailReset, resetEmailPassword } from '../auth/email-account.js';
+import { registerEmail, verifyEmail, requestEmailReset, resetEmailPassword, updateAccountEmail } from '../auth/email-account.js';
 import { accountStatus, sessionInfo } from '../auth/status.js';
 import { listProjects } from '../projects/list.js';
 import { createProject, duplicateProject, openProject, deleteProject, restoreProject } from '../projects/lifecycle.js';
@@ -27,7 +27,7 @@ export async function handleApi(req,env,path){
   if((path==='/api/account/register'||path==='/api/auth/register')&&req.method==='POST')return register(req,env);
   if(path==='/api/account/register-email'&&req.method==='POST')return registerEmail(req,env);
   if(path==='/api/account/verify-email'&&req.method==='POST')return verifyEmail(req,env);
-  if(path==='/api/account/resend-verification'&&req.method==='POST')return resendVerification(req,env);
+  if(path==='/api/account/email'&&req.method==='POST')return updateAccountEmail(req,env);
   if(path==='/api/account/request-reset'&&req.method==='POST')return requestEmailReset(req,env);
   if(path==='/api/account/reset-password'&&req.method==='POST')return resetEmailPassword(req,env);
   if((path==='/api/account/login'||path==='/api/auth/login')&&req.method==='POST')return login(req,env);
@@ -36,7 +36,7 @@ export async function handleApi(req,env,path){
   if(path==='/api/account/password'&&req.method==='POST')return changePassword(req,env);
   if(path==='/api/account/delete'&&req.method==='POST')return deleteAccount(req,env);
   if((path==='/api/logout'||path==='/api/auth/logout')&&req.method==='POST')return logout(req,env);
-  if(path==='/api/me'&&req.method==='GET'){const u=await requireUser(req,env);return json({ok:true,user:{id:u.id,username:u.username}})}
+  if(path==='/api/me'&&req.method==='GET'){const u=await requireUser(req,env);return json({ok:true,user:{id:u.id,username:u.username,email:u.email||''}})}
   if(path==='/api/session'&&req.method==='GET')return sessionInfo(req,env);
   if(path==='/api/projects'&&req.method==='GET')return listProjects(req,env);
   if(path==='/api/projects'&&req.method==='POST')return createProject(req,env);

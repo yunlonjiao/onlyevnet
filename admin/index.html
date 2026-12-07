@@ -358,6 +358,16 @@
             </form>
           </section>
           <section class="settings-card">
+            <h2>找回邮箱</h2>
+            <p>仅用于忘记密码时接收重置邮件，不会发送验证邮件。填错可随时在这里修改。</p>
+            <form id="recoveryEmailForm" class="auth-form">
+              <label><span>邮箱</span><input id="settingsEmail" type="email" autocomplete="email" placeholder="name@example.com"></label>
+              <label><span>当前密码</span><input id="settingsEmailPassword" type="password" autocomplete="current-password" required></label>
+              <button class="primary" type="submit">保存邮箱</button>
+              <p class="auth-message" id="settingsEmailMessage"></p>
+            </form>
+          </section>
+          <section class="settings-card">
             <h2>找回码</h2>
             <p>忘记密码时，用找回码重设密码。重新生成后，旧找回码作废。</p>
             <button class="quiet" id="rotateRecoveryBtn" type="button">重新生成找回码</button>
