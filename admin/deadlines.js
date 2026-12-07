@@ -29,10 +29,18 @@ export function mountDeadlines(root,{getProjects,readState,today=()=>new Date(Da
     const projects=getProjects();
     if(!projects.length){root.hidden=true;return}
     root.hidden=false;
+    const previousForm=root.querySelector('.deadline-form');
+    const keepOpen=!!previousForm&&!previousForm.hidden;
+    const draft=keepOpen?new FormData(previousForm):null;
     const list=buildDeadlines({projects,readState,custom:readCustom(),today:today()});
     root.innerHTML='<div class="deadline-head"><b>近期日期</b><button type="button" class="quiet" data-deadline-add>＋ 添加截止日期</button></div>'+
       '<form class="deadline-form" hidden><select name="project">'+projects.map(p=>'<option value="'+esc(p.id)+'">'+esc(p.name||'未命名活动')+'</option>').join('')+'</select><input name="label" placeholder="例如：社团招募截止" maxlength="30" required><input name="date" type="date" required><button class="primary" type="submit">保存</button></form>'+
       (list.length?'<ul class="deadline-list">'+list.map(d=>'<li class="'+(d.days<0?'past':d.days<=7?'soon':'')+'"><time>'+esc(d.date.slice(5).replace('-','/'))+'</time><span>'+esc(d.label)+'<small>'+esc(d.projectName)+'</small></span><em>'+when(d)+'</em>'+(d.custom?'<button type="button" class="quiet" data-deadline-del="'+d.index+'" aria-label="删除">×</button>':'')+'</li>').join('')+'</ul>':'<p class="deadline-empty">最近没有要到的日期。填了活动开始时间，或加一个截止日期，这里就会提醒你。</p>');
+    if(keepOpen&&draft){
+      const form=root.querySelector('.deadline-form');
+      form.hidden=false;
+      for(const [name,value] of draft.entries()){const field=form.elements.namedItem(name);if(field)field.value=String(value)}
+    }
   };
   root.onclick=e=>{
     const b=e.target.closest('button');if(!b)return;
