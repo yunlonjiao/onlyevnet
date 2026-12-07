@@ -80,6 +80,7 @@ import {createSaveController} from '/v8/editor/studio-save.js';
 import {migrateProjectState} from '/v8/editor/studio-state-migration.js';
 
 import {imageSlotConfigBaseFor} from '/v8/editor/studio-image-slot-config.js';
+import {markBoot} from '/v8/editor/boot-state.js';
 
 // @ts-ignore -- injected only in the production shell
 const lazyChunk=(dist,source)=>window.__OE_PROD_ASSETS__?import(dist).catch(()=>import(source)):import(source);
@@ -176,6 +177,7 @@ state=normalizeTemplateState(state,{activeTemplate,projectId,hasSavedProject,ini
 if(migrateDeviceImageTwins(state)){markLocalDirty();if(!writeJson(STORAGE,state))console.warn('[OnlyEvent]','project state not saved')}
 publishRecord=loadPublishRecord(PUBLISH_STORAGE);
 state=migrateProjectState({state,template:activeTemplate,storageKey:STORAGE,writeJson,uid,customPageLayouts:CUSTOM_PAGE_LAYOUTS,guideOldPlaceholderText:GUIDE_OLD_PLACEHOLDER_TEXT});
+markBoot('state-ready');
 (state.guests||[]).forEach(guest=>{delete guest.attendanceNote});
 const removedCustomPages=Number(state.customPagesReset||0)<1;
 if(removedCustomPages){state.customPages=[];state.customPagesReset=1}
@@ -346,7 +348,7 @@ bindRendererMessages({
  origin:ORIGIN,
  getFrame:()=>previewFrame.frame,
  isReady:()=>previewFrame.ready,
- markReady:()=>previewFrame.markReady(),
+ markReady:()=>{previewFrame.markReady();markBoot('renderer-ready')},
  getState:()=>state,
  send,
  getPreview:()=>preview,
@@ -499,7 +501,7 @@ function ensureCustomPages(){
 const syncModuleControls=createModuleControls({getState:()=>state,getTemplate:()=>activeTemplate,guideLabelText,checkpoint,save,send});
 syncStudioIdentity();syncPublishButton();ensureCustomPages().then(()=>renderCustomPageRows());syncModuleControls();syncContentCounts();setWorkspace('pages');bindModuleControls();bindStageRows();bindRecapDialog();$('#recapClose').onclick=()=>recapDialog.close();const mountPreview=()=>previewFrame.mount();
 if("requestIdleCallback" in window)requestIdleCallback(mountPreview,{timeout:1200});else setTimeout(mountPreview,120);
-syncHistory();setStudioPage('home');if(removedCustomPages)save();
+syncHistory();setStudioPage('home');if(removedCustomPages)save();markBoot('editor-ready');
 
 /* Shared mobile drawers, identical across every template. */
 restorePublishFromCloud();
