@@ -4,6 +4,23 @@ import {test as base, expect} from '@playwright/test';
    console errors/warnings are printed and attached so they cannot disappear silently. */
 export const test = base.extend({
   page: async ({page}, use, testInfo) => {
+    const waitForEditor = async () => {
+      const pathname = new URL(page.url()).pathname;
+      if (pathname !== '/v8/' && pathname !== '/v8/index.html') return;
+      await page.waitForFunction(() => /editor-ready|renderer-ready/.test(document.documentElement.dataset.oeBoot || ''), {timeout: 10000});
+    };
+    const goto = page.goto.bind(page);
+    page.goto = async (...args) => {
+      const result = await goto(...args);
+      await waitForEditor();
+      return result;
+    };
+    const reload = page.reload.bind(page);
+    page.reload = async (...args) => {
+      const result = await reload(...args);
+      await waitForEditor();
+      return result;
+    };
     const issues = [];
     page.on('pageerror', (error) => {
       const stack = error.stack || '';

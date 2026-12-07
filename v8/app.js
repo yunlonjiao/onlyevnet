@@ -155,9 +155,10 @@ if(storedProject.raw){try{let parsed=JSON.parse(storedProject.raw);if(activeTemp
 // Cross-device sync: local storage is device-local. A clean local project follows the cloud;
 // a dirty local project is kept and uploaded instead of being overwritten.
 const localHasContent=['booths','participation','guests','tickets','updates'].some(k=>Array.isArray(state[k])&&state[k].length>0);
+const localBootReady=Boolean(storedProject.raw);
 const cloudBoot=await resolveCloudProject({
  state,activeTemplate,projectId,embedPreview,initialProjectName,hasSavedProject,hasLocalContent:localHasContent,
- hasLocalDirty,markLocalDirty,markCloudClean,readCloudSession,listCloudProjects,loadCloudConfig
+ hasLocalDirty,markLocalDirty,markCloudClean,readCloudSession,listCloudProjects,loadCloudConfig,quiet:localBootReady
 });
 state=cloudBoot.state;projectId=cloudBoot.projectId;hasSavedProject=cloudBoot.hasSavedProject;
 if(projectId!==initialProjectId){
