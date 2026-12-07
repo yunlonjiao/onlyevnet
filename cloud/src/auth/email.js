@@ -80,6 +80,29 @@ export async function sendEmail(env, {to, subject, html, text}) {
   return {delivered: true};
 }
 
+export function welcomeEmailContent({username, code, link}) {
+  const safeName = String(username || '').replace(/[&<>"']/g, (char) => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[char]));
+  const safeCode = String(code || '').replace(/[&<>"']/g, '');
+  const safeLink = String(link || '');
+  return {
+    subject: '欢迎加入 OnlyEvent · 你的找回码',
+    text: '你好，' + username + '。\n\n你的 OnlyEvent 主办方账号已创建。\n找回码：' + code + '\n\n忘记密码时，用主办方名称 + 找回码重设密码。\n请妥善保存，不要转发这封邮件。\n\n可选：验证邮箱 ' + safeLink,
+    html: '<p>你好，' + safeName + '。</p>' +
+      '<p>你的 OnlyEvent 主办方账号已创建。</p>' +
+      '<p style="font-size:18px"><b>找回码：' + safeCode + '</b></p>' +
+      '<p>忘记密码时，用主办方名称 + 找回码重设密码。请妥善保存，不要转发这封邮件。</p>' +
+      '<p><a href="' + safeLink + '">可选：验证邮箱</a>（验证后也可用邮箱找回）</p>',
+  };
+}
+
+export async function sendWelcomeEmail(env, user, {code, username}) {
+  const token = await createEmailToken(env, user.id, 'verify', 24 * 60);
+  const link = emailActionUrl(env, token, 'verify');
+  const content = welcomeEmailContent({username, code, link});
+  const result = await sendEmail(env, {to: user.email, ...content});
+  return {...result, link, code};
+}
+
 export async function sendVerificationEmail(env, user) {
   const token = await createEmailToken(env, user.id, 'verify', 24 * 60);
   const link = emailActionUrl(env, token, 'verify');

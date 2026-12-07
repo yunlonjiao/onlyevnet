@@ -161,11 +161,17 @@ export function createAuth({
           setMessage('authEmailMessage', '开发模式：验证链接已生成。', 'ok');
           showDemoMail(result.devLink, '验证邮箱');
         } else if (result.emailSent) {
-          setMessage('authEmailMessage', '注册成功，验证邮件已发送；可稍后验证。', 'ok');
+          setMessage('authEmailMessage', '注册成功，欢迎邮件已发送，内含找回码。', 'ok');
         } else {
-          setMessage('authEmailMessage', '注册成功，但验证邮件未发送；可稍后重发。', 'error');
+          setMessage('authEmailMessage', '注册成功，但欢迎邮件未发送；请现在保存找回码。', 'error');
         }
-        setTimeout(() => afterLogin(result.session), 900);
+        if (result.recoveryCode) {
+          $('#authRecoveryCodeValue').textContent = result.recoveryCode;
+          document.querySelectorAll('[data-auth-panel]').forEach(panel => { panel.hidden = true; });
+          $('#authRecoveryCodeResult').hidden = false;
+        } else {
+          afterLogin(result.session);
+        }
       } catch (err) {
         setMessage('authEmailMessage', networkMessage(err), 'error');
       } finally {
