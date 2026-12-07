@@ -51,10 +51,16 @@ test('04 tickets show their uploaded art inside the book',async({page})=>{
   await frame.locator('.cb-book').evaluate(book=>book._oeCatalogueGoKind('tickets'));
   const art=frame.locator('.cb-ticket-stub .cb-ticket-art img');
   await expect(art).toHaveCount(1);
+  await expect(art).toBeVisible();
+  await expect.poll(()=>art.evaluate(img=>img.complete&&img.naturalWidth>0),{timeout:5000}).toBe(true);
+  await expect.poll(async()=>{
+    const artBox=await art.boundingBox();
+    const stubBox=await frame.locator('.cb-ticket-stub').first().boundingBox();
+    if(!artBox||!stubBox)return 999;
+    return Math.abs((artBox.y+artBox.height/2)-(stubBox.y+stubBox.height/2));
+  },{timeout:5000}).toBeLessThan(2);
   const box=await art.boundingBox();
   expect(Math.round(box.width)).toBe(Math.round(box.height));
-  const stub=await frame.locator('.cb-ticket-stub').first().boundingBox();
-  expect(Math.abs((box.y+box.height/2)-(stub.y+stub.height/2))).toBeLessThan(2);
 });
 
 test('04 catalogue turns pages, jumps from the contents and has circle cuts',async({page})=>{
