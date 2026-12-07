@@ -81,6 +81,7 @@ test('broken images become graceful placeholders and content images are lazy-loa
     s.booths=[{id:'b1',no:'A01',name:'坏图社团',logo:'data:image/png;base64,broken',type:'测试',intro:'',products:[{id:'p1',name:'坏图制品',tag:'测试',price:'¥10',note:'',image:'data:image/png;base64,broken'}]}];
   });
   await page.locator('.page-nav [data-page="guests"]').click();
+  await frame.locator('#guests .guest-image').first().scrollIntoViewIfNeeded();
   await expect.poll(()=>frame.locator('#guests .guest-image').first().evaluate(el=>el.classList.contains('image-failed'))).toBe(true);
   const guestImg=frame.locator('#guests .guest-image img').first();
   await expect(guestImg).toHaveAttribute('loading','lazy');

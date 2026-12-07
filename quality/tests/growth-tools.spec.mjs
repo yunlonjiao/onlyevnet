@@ -90,6 +90,7 @@ test('the start page lists the event date and custom deadlines, soonest first',a
   await expect(page.locator('#deadlinePanel li')).toHaveCount(1);
   await expect(page.locator('#deadlinePanel li').first()).toContainText('活动举办');
   await page.locator('[data-deadline-add]').click();
+  await expect(page.locator('.deadline-form')).toBeVisible();
   await page.locator('.deadline-form input[name=label]').fill('社团招募截止');
   await page.locator('.deadline-form input[name=date]').fill(soon);
   await page.locator('.deadline-form button[type=submit]').click();

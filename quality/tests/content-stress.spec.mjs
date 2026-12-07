@@ -13,6 +13,7 @@ async function loadWith(page,mutator){
     localStorage.setItem(storage,JSON.stringify(state));
   },{storage:STORAGE,mutatorSource:mutator.toString()});
   await page.reload();
+  await expect(page.locator('html')).toHaveAttribute('data-oe-boot', /editor-ready|renderer-ready/, {timeout:10000});
   await expect(page.frameLocator('#liveFrame').locator('.hero')).toBeVisible();
   return page.frameLocator('#liveFrame');
 }
