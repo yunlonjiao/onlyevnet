@@ -189,15 +189,19 @@ test('desktop inspector keeps field, media and action spacing consistent',async(
   await page.locator('.page-nav [data-page="home"]').click();
   await page.locator('[data-page-content-manager="socialLinks"]').click();
   await page.locator('#contentListPanel [data-open-item]').first().click();
-  const spacing=await page.locator('#inspector .inspector-body').evaluate(body=>{
-    const style=sel=>getComputedStyle(body.querySelector(sel));
+  const readSpacing=()=>page.locator('#inspector .inspector-body').evaluate(body=>{
+    const nodes={fields:body.querySelector('.item-fields'),media:body.querySelector('.item-media'),actions:body.querySelector('.item-actions')};
+    if(!nodes.fields||!nodes.media||!nodes.actions)return null;
+    const style=key=>getComputedStyle(nodes[key]);
     return {
-      fields:parseFloat(style('.item-fields').marginTop),
-      media:parseFloat(style('.item-media').marginTop),
-      actions:parseFloat(style('.item-actions').marginTop),
+      fields:parseFloat(style('fields').marginTop),
+      media:parseFloat(style('media').marginTop),
+      actions:parseFloat(style('actions').marginTop),
       placeholder:body.querySelector('input[data-key="url"]')?.placeholder||''
     };
   });
+  await expect.poll(readSpacing).not.toBeNull();
+  const spacing=await readSpacing();
   expect(spacing.fields).toBeGreaterThanOrEqual(10);
   expect(spacing.media).toBeGreaterThanOrEqual(10);
   expect(spacing.actions).toBeGreaterThanOrEqual(12);
