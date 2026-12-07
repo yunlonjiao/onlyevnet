@@ -15,7 +15,7 @@ export default defineConfig({
     headless:true
   },
   webServer:{
-    command:'python -m http.server 4173 --directory ..',
+    command:'node ./scripts/static-server.mjs',
     url:'http://127.0.0.1:4173/v8/',
     reuseExistingServer:false,
     timeout:15000

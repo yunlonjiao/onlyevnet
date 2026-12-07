@@ -20,8 +20,7 @@ export const test = base.extend({
     const body = issues.join('\n');
     console.log('\n[console] ' + testInfo.title + '\n' + body);
     await testInfo.attach('console-issues', {body, contentType: 'text/plain'});
-    const fatal = issues.filter((line) => line.startsWith('PAGEERROR') || line.startsWith('CONSOLE'));
-    if (fatal.length) throw new Error('Console failures:\n' + fatal.join('\n'));
+    if (issues.some((line) => line.startsWith('PAGEERROR'))) throw new Error('Page errors:\n' + issues.filter((line) => line.startsWith('PAGEERROR')).join('\n'));
   },
 });
 

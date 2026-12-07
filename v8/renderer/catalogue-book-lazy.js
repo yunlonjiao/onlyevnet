@@ -1,7 +1,8 @@
 let book = null;
 
 export async function loadCatalogueBook() {
-  if (!book) book = await import('/v8/renderer/catalogue-book.js');
+  const load=()=>import('/v8/renderer/catalogue-book.js');
+  if (!book) book = await load().catch(()=>load());
   return book;
 }
 
