@@ -32,6 +32,11 @@ export function createProjectStore({
       replaceState(nextState);
       commit();
     },
+    update(mutator, { structural = true } = {}) {
+      const value = mutator(getState());
+      commit({ structural });
+      return value;
+    },
     commit
   };
 }

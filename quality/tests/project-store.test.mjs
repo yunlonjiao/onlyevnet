@@ -36,3 +36,16 @@ test('replace goes through the same commit path', () => {
   assert.equal(state().eventName, 'NEW');
   assert.deepEqual(calls.map(([name]) => name), ['replaceState', 'save', 'send', 'syncContentCounts']);
 });
+
+test('update is the single-entry mutation path', () => {
+  const { store, calls, state } = harness();
+  store.update((next) => {
+    next.eventName = 'UPDATED';
+    next.tickets[0].name = 'C';
+  }, {structural: false});
+  assert.equal(state().eventName, 'UPDATED');
+  assert.equal(state().tickets[0].name, 'C');
+  assert.deepEqual(calls.map(([name]) => name), ['save', 'send']);
+  assert.equal(calls[1][1].type, 'OE_REPLACE_STATE');
+});
+

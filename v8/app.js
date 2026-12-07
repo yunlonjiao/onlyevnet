@@ -194,7 +194,7 @@ const restorePublishFromCloud=publishRecordController.restore;
 let renamingSite=false;
 // Sharing starts from defaults (event name, intro, key visual); the organizer only decides whether to change them.
 $('#publishShareEdit').onclick=()=>openShareDialog();
-$('#publishShareReset').onclick=()=>{checkpoint();state.seo??={};state.seo.ogTitle='';state.seo.ogDescription='';state.seo.ogImage='';projectStore.commit({structural:false});renderPublishShare(state)};
+$('#publishShareReset').onclick=()=>{checkpoint();projectStore.update(s=>{s.seo??={};s.seo.ogTitle='';s.seo.ogDescription='';s.seo.ogImage=''},{structural:false});renderPublishShare(state)};
 $('#shareDialog').addEventListener('close',()=>renderPublishShare(state));
 $('#shareDialog').addEventListener('input',e=>{if(e.target.closest?.('[data-seo-field]'))renderPublishShare(state)});
 $('#publishRecap').onclick=()=>{publishDialog.close();openRecapDialog()};
