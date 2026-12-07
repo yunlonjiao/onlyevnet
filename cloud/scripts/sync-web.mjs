@@ -72,7 +72,7 @@ await build({
 });
 {
   const file=path.join(out,'v8/index.html');
-  const html=readFileSync(file,'utf8').replace('/v8/editor/studio-entry.js','/v8/dist/editor.js');
+  const html=readFileSync(file,'utf8').replace('<script type="module"','<script>window.__OE_PROD_ASSETS__=true</script><script type="module"').replace('/v8/editor/studio-entry.js','/v8/dist/editor.js');
   writeFileSync(file,html);
 }
 

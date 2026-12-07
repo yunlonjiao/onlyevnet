@@ -80,6 +80,9 @@ import {createSaveController} from '/v8/editor/studio-save.js';
 import {migrateProjectState} from '/v8/editor/studio-state-migration.js';
 
 import {imageSlotConfigBaseFor} from '/v8/editor/studio-image-slot-config.js';
+
+// @ts-ignore -- injected only in the production shell
+const lazyChunk=(dist,source)=>window.__OE_PROD_ASSETS__?import(dist).catch(()=>import(source)):import(source);
 import {resolveImageSlotConfig} from '/v8/editor/studio-image-slot-resolve.js';
 import {boothProductsHtml} from '/v8/editor/studio-booth-products-html.js';
 import {canvasToBlob,downloadSvg} from '/v8/editor/studio-canvas-download.js';
@@ -464,7 +467,7 @@ let itemInspectorUi=null,productUi=null,selectionInspectorsPromise=null;
 function ensureSelectionInspectors(){
  if(selectionInspectorsPromise)return selectionInspectorsPromise;
   // @ts-ignore -- selection lazy bundle
- selectionInspectorsPromise=import('/v8/dist/selection-inspectors.js').catch(()=>import('/v8/editor/studio-selection-inspectors.js')).then(mod=>{
+ selectionInspectorsPromise=lazyChunk('/v8/dist/selection-inspectors.js','/v8/editor/studio-selection-inspectors.js').then(mod=>{
   productUi=mod.createProductInspector({$,getState:()=>state,setInspector,inspector,esc,fitTextarea,checkpoint,save,send,cleanValue,openBoothProductManager,openImageCropper,openItemInspector,moveBoothProduct,addBoothProduct});
   itemInspectorUi=mod.createItemInspector({$,getState:()=>state,setLast:(c,i)=>{lastCollection=c;lastItemIndex=i},collectionMeta:visibleCollectionMeta,collectionArray,isItemLongField,participationInspectorFields,itemMediaPanels,contentManagerMeta,itemActionsHtml,setInspector,esc,itemInspectorHeadHtml,itemFieldsHtml,extraInspector,fitTextarea,inspector,send,checkpoint,save,collectionPath,cleanValue,setDeep,openCollectionManager,setPageContentActive,mutateItem,addBoothProduct,openBoothProductManager,uid,guestPlatformName});
   return {itemInspectorUi,productUi};
@@ -477,7 +480,7 @@ let simpleInspectorUi=null,pageInspectorsPromise=null;
 function ensurePageInspectors(){
  if(pageInspectorsPromise)return pageInspectorsPromise;
  // @ts-ignore -- production-only lazy bundle has a source fallback
- pageInspectorsPromise=import('/v8/dist/page-inspectors.js').catch(()=>import('/v8/editor/studio-simple-inspectors.js')).then(mod=>{
+ pageInspectorsPromise=lazyChunk('/v8/dist/page-inspectors.js','/v8/editor/studio-simple-inspectors.js').then(mod=>{
   simpleInspectorUi=mod.createSimpleInspectors({$,getState:()=>state,getTemplate:()=>activeTemplate,setInspector,inspector,esc,bindInspectorStateInput,checkpoint,setDeep,save,send,toast});
   return simpleInspectorUi;
  });
@@ -490,7 +493,7 @@ let customPagesPromise=null;
 function ensureCustomPages(){
  if(customPagesUi)return Promise.resolve(customPagesUi);
  // @ts-ignore -- custom pages lazy bundle
- if(!customPagesPromise)customPagesPromise=import('/v8/dist/custom-pages.js').catch(()=>import('/v8/editor/studio-custom-pages-entry.js')).then(mod=>{customPagesUi=mod.createCustomPagesComplete({$,inspector,getState:()=>state,getCurrentPage:()=>currentPage,customPageKey,customPageIndex,customPageFieldLabels,CUSTOM_PAGE_PRESETS,CUSTOM_PAGE_LAYOUTS,uid,checkpoint,save,send,setStudioPage,syncStudioPageUI,syncContentCounts,toast,showInspectorEmpty,bindInspectorStateInput,setInspector,esc,escapeHtml:esc});return customPagesUi});
+ if(!customPagesPromise)customPagesPromise=lazyChunk('/v8/dist/custom-pages.js','/v8/editor/studio-custom-pages-entry.js').then(mod=>{customPagesUi=mod.createCustomPagesComplete({$,inspector,getState:()=>state,getCurrentPage:()=>currentPage,customPageKey,customPageIndex,customPageFieldLabels,CUSTOM_PAGE_PRESETS,CUSTOM_PAGE_LAYOUTS,uid,checkpoint,save,send,setStudioPage,syncStudioPageUI,syncContentCounts,toast,showInspectorEmpty,bindInspectorStateInput,setInspector,esc,escapeHtml:esc});return customPagesUi});
  return customPagesPromise;
 }
 const syncModuleControls=createModuleControls({getState:()=>state,getTemplate:()=>activeTemplate,guideLabelText,checkpoint,save,send});

@@ -340,6 +340,7 @@ function applyState(next){
   fields.markEditable();
   router.applyModules();
   router.showPage(router.getCurrentPage(),false);
+  document.body.dataset.oeReady='1';
 }
 
 bindEditorEvents({

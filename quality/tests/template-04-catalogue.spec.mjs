@@ -19,6 +19,9 @@ async function openStudio(page,project,seed){
   await page.goto('/v8/?template=04-creator-catalogue&project='+project);
   const frame=page.frameLocator('#liveFrame');
   await expect(frame.locator('.cc-site .cb-book')).toBeAttached();
+  await expect(frame.locator('body[data-oe-ready="1"]')).toBeAttached();
+  await expect.poll(()=>frame.locator('body').evaluate(()=>typeof window.__oeCatalogueReplay)).toBe('function');
+  await page.waitForTimeout(500);
   return {frame,errors};
 }
 
@@ -69,13 +72,16 @@ test('04 catalogue turns pages, jumps from the contents and has circle cuts',asy
 
 test('04 circle cuts and works open their editors',async({page})=>{
   const {frame}=await openStudio(page,'cat-edit');
+  await expect(frame.locator('.cb-cover-badge')).toBeVisible();
   await frame.locator('.cb-cover-badge').evaluate(el=>el.click());
   await frame.locator('.cb-contents button').filter({hasText:'新刊与制品'}).click();
   await frame.locator('.cb-work').first().click();
   await expect(page.locator('#inspector')).toContainText('编辑制品');
+  await page.waitForTimeout(800);
   await frame.locator('.cb-jump').fill('1');
   await frame.locator('.cb-jump').press('Enter');
   await page.waitForTimeout(800);
+  await expect(frame.locator('.cb-cover-badge')).toBeVisible();
   await frame.locator('.cb-cover-badge').evaluate(el=>el.click());
   await page.waitForTimeout(800);
   await frame.locator('.cb-contents button').filter({hasText:'参展社团'}).click();

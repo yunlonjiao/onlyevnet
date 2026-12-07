@@ -15,6 +15,8 @@ async function seed(page,names){
   },names);
   await page.reload();
   await expect(page.locator('#projectGrid .project-card')).toHaveCount(names.length);
+  await page.waitForLoadState('networkidle');
+  await page.waitForTimeout(300);
   return cloud;
 }
 

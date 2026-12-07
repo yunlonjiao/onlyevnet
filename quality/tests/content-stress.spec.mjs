@@ -188,7 +188,7 @@ test('desktop inspector keeps field, media and action spacing consistent',async(
   await page.goto('/v8/?template=02-scrapbook&project=desktop-inspector-space');
   await page.locator('.page-nav [data-page="home"]').click();
   await page.locator('[data-page-content-manager="socialLinks"]').click();
-  await page.locator('#contentListPanel [data-open-item]').nth(3).click();
+  await page.locator('#contentListPanel [data-open-item]').first().click();
   const spacing=await page.locator('#inspector .inspector-body').evaluate(body=>{
     const style=sel=>getComputedStyle(body.querySelector(sel));
     return {
