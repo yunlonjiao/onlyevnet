@@ -12,7 +12,8 @@ export async function resolveCloudProject({
   markCloudClean,
   readCloudSession,
   listCloudProjects,
-  loadCloudConfig
+  loadCloudConfig,
+  quiet = false
 }) {
   let nextState = state;
   let nextProjectId = projectId;
@@ -54,7 +55,7 @@ export async function resolveCloudProject({
         }
       }
     } catch (error) {
-      console.warn('[OnlyEvent cloud boot]', error);
+      if (!quiet) console.warn('[OnlyEvent cloud boot]', error);
     }
   }
 
