@@ -329,14 +329,7 @@
       const next = dx < 0 ? Math.min(order.length - 1, idx + 1) : Math.max(0, idx - 1);
       if (next !== idx) show(order[next]);
     }, { passive: true });
-    function startSplitEditor(){ if (!app.hidden) return; show('pages'); }
-    const waitForCanvas=()=>{
-      const frame=document.querySelector('.canvas iframe,.canvas-stage iframe,#canvas iframe');
-      if(frame){ setTimeout(startSplitEditor, 400); return; }
-      if ((waitForCanvas.tries = (waitForCanvas.tries || 0) + 1) < 12) setTimeout(waitForCanvas, 250);
-      else startSplitEditor();
-    };
-    setTimeout(waitForCanvas, 600);
+    show('pages');
 
     document.addEventListener('click', (event) => {
       if (!isPhone()) return;
