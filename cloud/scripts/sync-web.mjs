@@ -37,9 +37,10 @@ await build({
   logLevel:'warning',
   plugins:[{name:'v8',setup(b){b.onResolve({filter:/^\/v8\//},args=>((args.path==='/v8/dist/selection-inspectors.js'||args.path==='/v8/editor/studio-selection-inspectors.js'||args.path==='/v8/dist/page-inspectors.js'||args.path==='/v8/editor/studio-simple-inspectors.js'||args.path==='/v8/dist/custom-pages.js'||args.path==='/v8/editor/studio-custom-pages-entry.js')||args.path.startsWith('/v8/vendor/')||/^\/v8\/templates\/0[2-8]-/.test(args.path))?{path:args.path,external:true}:{path:path.join(repo,args.path)})}}]
 });
-await build({
+const selectionBuild=await build({
   entryPoints:[path.join(repo,'v8/editor/studio-selection-inspectors.js')],
   bundle:true,
+  metafile:true,
   minify:true,
   format:'esm',
   platform:'browser',
@@ -48,9 +49,10 @@ await build({
   logLevel:'warning',
   plugins:[{name:'v8',setup(b){b.onResolve({filter:/^\/v8\//},args=>({path:path.join(repo,args.path)}))}}]
 });
-await build({
+const customBuild=await build({
   entryPoints:[path.join(repo,'v8/editor/studio-custom-pages-entry.js')],
   bundle:true,
+  metafile:true,
   minify:true,
   format:'esm',
   platform:'browser',
@@ -59,9 +61,10 @@ await build({
   logLevel:'warning',
   plugins:[{name:'v8',setup(b){b.onResolve({filter:/^\/v8\//},args=>({path:path.join(repo,args.path)}))}}]
 });
-await build({
+const pageBuild=await build({
   entryPoints:[path.join(repo,'v8/editor/studio-simple-inspectors.js')],
   bundle:true,
+  metafile:true,
   minify:true,
   format:'esm',
   platform:'browser',
