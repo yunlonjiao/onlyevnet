@@ -4,17 +4,26 @@ import {openPreview} from './preview-utils.mjs';
 
 const STORAGE='onlyevent-studio-v8:01-ip-only:iframe';
 
+async function loadTemplateDefaults(context){
+  const helper=await context.newPage();
+  try{
+    await helper.goto('/v8/render.html');
+    return await helper.evaluate(async()=>{
+      const mod=await import('/v8/templates/01-ip-only.js?v=qa-defaults');
+      return structuredClone(mod.template01.defaults);
+    });
+  }finally{
+    await helper.close();
+  }
+}
+
 async function setState(page,mutator){
+  const state=await loadTemplateDefaults(page.context());
+  mutator(state);
+  await page.addInitScript(({storage,next})=>{
+    localStorage.setItem(storage,JSON.stringify(next));
+  },{storage:STORAGE,next:state});
   await page.goto('/v8/');
-  await expect(page.frameLocator('#liveFrame').locator('.hero')).toBeVisible();
-  await page.evaluate(async({storage,source})=>{
-    const mod=await import('/v8/templates/01-ip-only.js?v=8.35.0');
-    const state=structuredClone(mod.template01.defaults);
-    (0,eval)('('+source+')')(state);
-    localStorage.setItem(storage,JSON.stringify(state));
-  },{storage:STORAGE,source:mutator.toString()});
-  await page.reload();
-  await expect(page.locator('html')).toHaveAttribute('data-oe-boot', /editor-ready|renderer-ready/, {timeout:10000});
   await expect(page.frameLocator('#liveFrame').locator('.hero')).toBeVisible();
   return page.frameLocator('#liveFrame');
 }

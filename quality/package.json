@@ -7,7 +7,7 @@
     "unit": "node --test ./tests/*.test.mjs",
     "smoke": "playwright test",
     "smoke:shards": "node ./scripts/run-smoke-shards.mjs",
-    "check": "npm run architecture && npm run css:ratchet && npm run dup:check && npm run typecheck && npm run typecheck:editor && npm run contract && npm run unit && npm run smoke",
+    "check": "npm run architecture && npm run css:ratchet && npm run dup:check && npm run typecheck && npm run typecheck:editor && npm run contract && npm run unit && npm run smoke:shards",
     "typecheck": "tsc -p ./tsconfig.json",
     "typecheck:editor": "tsc -p ./tsconfig.editor.json",
     "css:audit": "node ../tools/audit-css-important.mjs",
