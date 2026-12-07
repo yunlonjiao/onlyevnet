@@ -6,7 +6,7 @@ import {PALETTE_DEFAULTS} from './studio-palettes.js';
 
 export function createSimpleInspectors({
   $, getState, getTemplate, setInspector, inspector, esc,
-  bindInspectorStateInput, checkpoint, setDeep, save, send, toast
+  bindInspectorStateInput, checkpoint, setDeep, save, send, toast, projectStore
 }) {
   function hero() {
     const state = getState();
@@ -31,17 +31,15 @@ export function createSimpleInspectors({
     setInspector('活动状态', '生命周期', lifecycleInspectorHtml(state, esc));
     inspector.querySelector('[data-event-status-mode="auto"]')?.addEventListener('click', () => {
       checkpoint();
-      state.eventStatusMode = 'auto';
-      save();
-      send({type: 'OE_REPLACE_STATE', state});
+      projectStore.update((next) => { next.eventStatusMode = 'auto'; }, {structural: false});
       lifecycle();
     });
     inspector.querySelectorAll('[data-event-status]').forEach((btn) => btn.addEventListener('click', () => {
       checkpoint();
-      state.eventStatusMode = 'manual';
-      state.eventStatus = btn.dataset.eventStatus;
-      save();
-      send({type: 'OE_REPLACE_STATE', state});
+      projectStore.update((next) => {
+        next.eventStatusMode = 'manual';
+        next.eventStatus = btn.dataset.eventStatus;
+      }, {structural: false});
       lifecycle();
     }));
   }
@@ -68,18 +66,14 @@ export function createSimpleInspectors({
       const reset = inspector.querySelector('[data-palette-reset]');
       input?.addEventListener('change', () => {
         checkpoint();
-        state.paletteColor = input.value;
+        projectStore.update((next) => { next.paletteColor = input.value; }, {structural: false});
         value.textContent = input.value;
-        save();
-        send({type: 'OE_REPLACE_STATE', state});
       });
       reset?.addEventListener('click', () => {
         checkpoint();
-        delete state.paletteColor;
+        projectStore.update((next) => { delete next.paletteColor; }, {structural: false});
         if (input) input.value = fallback;
         value.textContent = '原色';
-        save();
-        send({type: 'OE_REPLACE_STATE', state});
       });
     }
     for (const path of ['eventStartDateTime', 'eventEndDateTime', 'date', 'location', 'edition', 'navigationUrl']) {

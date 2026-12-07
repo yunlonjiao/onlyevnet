@@ -2,7 +2,7 @@ import {clearImageTwin} from './studio-image-variants.js';
 import {entryAnimationHtml, coverKvHtml} from './studio-entry-animation-html.js';
 import {editorContractFor} from './studio-template-editor.js';
 
-export function createEntryAnimationInspector({$, getState, setInspector, inspector, esc, checkpoint, save, send}) {
+export function createEntryAnimationInspector({$, getState, setInspector, inspector, esc, checkpoint, save, send, setDeep}) {
   function open() {
     const state = getState();
     if (editorContractFor(state.templateId).entryAnimationMode === 'book') {
@@ -13,8 +13,7 @@ export function createEntryAnimationInspector({$, getState, setInspector, inspec
         input.click();
       });
       inspector.querySelector('[data-cover-kv-remove]')?.addEventListener('click', () => {
-        checkpoint(); state.heroImage = ''; save();
-        send({type: 'OE_PATCH_FIELD', path: 'heroImage', value: ''}); open();
+        checkpoint(); setDeep('heroImage', ''); open();
       });
       return;
     }
