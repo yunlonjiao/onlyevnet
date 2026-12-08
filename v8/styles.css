@@ -2083,3 +2083,12 @@ body.m-native-open{overflow:hidden!important;overflow-y:hidden!important}
 #mNativeApp .mn-fields textarea,#mNativeApp .inspector-body textarea{min-height:0!important}
 
 #mNativeApp .inspector-body textarea.chip-source.chip-source{display:none}
+
+
+/* Mobile item inspector: every field card and control shares one left edge. */
+#mNativeApp .inspector-body .item-fields > label,
+#mNativeApp .inspector-body .item-fields > label:has(textarea){padding:12px 14px}
+#mNativeApp .inspector-body .item-fields > label > span,
+#mNativeApp .inspector-body .item-fields > label > input,
+#mNativeApp .inspector-body .item-fields > label > textarea,
+#mNativeApp .inspector-body .item-fields > label > select{margin-left:0;padding-left:0;text-indent:0;text-align:left}
