@@ -53,7 +53,7 @@ export function createSimpleInspectors({
       const fallback = PALETTE_DEFAULTS[num] || '#ff5f91';
       const current = state.paletteColor || fallback;
       const box = document.createElement('label');
-      box.className = 'palette-field';
+      box.className = 'oe-inspector-row palette-field';
       box.innerHTML = '<span>配色方案</span><div class="palette-picker">' +
         '<input type="color" data-palette-color value="' + current + '" aria-label="选择配色颜色">' +
         '<b data-palette-value>' + (state.paletteColor || '原色') + '</b>' +
