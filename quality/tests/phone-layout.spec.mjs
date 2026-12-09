@@ -550,7 +550,8 @@ test('on a phone grouped inspector fields flatten into white cards',async({page}
   expect(style.border).toBe('0px');
   expect(parseFloat(style.radius)).toBeGreaterThanOrEqual(12);
   const headings=await page.locator('#mNativeApp .inspector-body .mn-reference-panel > b').evaluateAll(nodes=>nodes.filter(n=>getComputedStyle(n).display!=='none').length);
-  expect(headings).toBe(0);
+  expect(headings).toBeGreaterThan(0);
+  await expect(page.locator('#mNativeApp .inspector-body .mn-reference-panel > b').first()).toHaveCSS('color', 'rgb(154, 154, 164)');
 });
 
 test('on a phone media fields keep one hero and one full-width upload',async({page})=>{

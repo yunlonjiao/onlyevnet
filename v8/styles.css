@@ -1996,7 +1996,7 @@ body.m-native-open{overflow:hidden!important;overflow-y:hidden!important}
 #mNativeApp .mn-fields{display:flex;flex-direction:column;gap:12px;width:100%;margin:0}
 #mNativeApp .mn-fields>label,#mNativeApp .inspector-body>label.oe-inspector-row{display:grid!important;grid-template-columns:minmax(0,1fr)!important;gap:6px;width:100%;min-height:80px;margin:0;padding:12px 14px;background:#fff!important;border:0!important;border-radius:14px!important;box-shadow:0 1px 4px #1a1a2e10!important}
 #mNativeApp .mn-reference-panel{width:100%;margin:0;padding:12px 14px;background:#fff!important;border:0!important;border-radius:14px!important;box-shadow:0 1px 4px #1a1a2e10!important}
-#mNativeApp .mn-reference-panel>b{display:none!important}
+#mNativeApp .mn-reference-panel>b{display:block!important;margin:0 0 8px}
 #mNativeApp .mn-reference-list{display:grid;gap:8px}
 #mNativeApp .mn-field-actions{display:grid;grid-template-columns:1fr 1fr;gap:8px;width:100%;margin-top:12px;padding-top:0;border-top:0}
 #mNativeApp .mn-inspector-head{display:flex;align-items:center;width:100%;padding:0 0 8px;margin:0;box-sizing:border-box}
