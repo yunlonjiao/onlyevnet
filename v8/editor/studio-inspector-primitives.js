@@ -2,8 +2,8 @@
 // editors don't reinvent labels, field cards or item heads.
 
 export function fieldRow(label, control, className = '') {
-  const cls = className ? ` class="${className}"` : '';
-  return `<label${cls}><span>${label}</span>${control}</label>`;
+  const cls = ['oe-inspector-row', className].filter(Boolean).join(' ');
+  return `<label class="${cls}"><span>${label}</span>${control}</label>`;
 }
 
 export function fieldsBlock(rows, className = 'item-fields') {
