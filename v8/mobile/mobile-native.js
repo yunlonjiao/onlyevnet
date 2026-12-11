@@ -86,21 +86,6 @@
         if (next !== old) btn.textContent = next;
       });
     }
-    function groupExploreUnderMap() {
-      const nav = screens.contents.querySelector('#pageContentNav');
-      const map = nav?.querySelector('[data-page-tool="map"]');
-      const explore = nav?.querySelector('[data-page-content-manager="explore"]');
-      if (!nav || !map || !explore) return;
-      const exploreBadge = explore.querySelector('[data-content-count]');
-      let mapBadge = map.querySelector('[data-content-count]');
-      if (exploreBadge) {
-        if (!mapBadge) { mapBadge = exploreBadge.cloneNode(true); map.appendChild(mapBadge); }
-        else mapBadge.textContent = exploreBadge.textContent;
-      }
-      if (explore.dataset.mnChild === 'map' && map.nextElementSibling === explore) return;
-      explore.dataset.mnChild = 'map';
-      map.after(explore);
-    }
     function decorateContentGrid() {
       const textIcon=(ch)=>ch+'\uFE0E';
     const icons = {basic:textIcon('✎'),lifecycle:textIcon('◷'),hero:textIcon('▣'),cover:textIcon('▣'),banner:textIcon('▤'),memo:textIcon('✎'),intro:textIcon('¶'),seo:textIcon('⌕'),recap:textIcon('◉'),entryAnimation:textIcon('▶'),updates:textIcon('✉'),tickets:textIcon('◫'),map:textIcon('⌖'),streets:textIcon('⌁'),traffic:textIcon('➜'),guide:textIcon('ⓘ'),booths:textIcon('☷'),socialLinks:textIcon('◎'),sponsors:textIcon('◆'),community:textIcon('◎')};
@@ -111,7 +96,6 @@
         btn.dataset.mnIcon = icon;
         btn.dataset.mnKey = key;
       });
-      groupExploreUnderMap();
       const tpl = document.documentElement.dataset.oeTemplate || new URLSearchParams(location.search).get('template') || '';
       if(tpl.startsWith('01')) screens.contents.querySelectorAll('[data-page-tool="streets"],[data-page-tool="traffic"]').forEach(b=>b.remove());
     }

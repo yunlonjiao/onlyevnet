@@ -2200,8 +2200,3 @@ body.m-native-open{overflow:hidden!important;overflow-y:hidden!important}
   .studio-desktop .inspector .map-links-editor-preview #addMapLink{width:100%;min-height:42px;display:flex;align-items:center;justify-content:center;border:0;border-radius:10px;background:#eef3f8;color:#3f5f7a;font-size:13px;font-weight:700}
 }
 
-
-/* Mobile page content: explore is a child row of the venue map. */
-#mNativeApp .page-content-nav [data-mn-child="map"]{grid-column:1/-1;width:calc(100% - 26px);margin:0 0 4px 26px;min-height:40px;display:flex;flex-direction:row;align-items:center;justify-content:flex-start;gap:8px;padding:0 12px;border:0;border-radius:10px;background:transparent;color:#6f6f79;font-size:13px;font-weight:600;text-align:left}
-#mNativeApp .page-content-nav [data-mn-child="map"]:before{content:'↳';font-size:14px;line-height:1;color:#9a9aa4}
-#mNativeApp .page-content-nav [data-mn-child="map"] b{display:none}
