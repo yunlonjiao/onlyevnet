@@ -21,7 +21,7 @@ export function extraInspectorHtml(collection,index,item,state,{esc,guideLabelTe
      '<div class="guest-social-editor-list">'+(socialLinks.length?socialLinks.map((link,j)=>'<div class="guest-social-editor-row"><span class="guest-platform-detected">'+esc(guestPlatformName(link.url))+'</span><input data-guest-social-url="'+j+'" value="'+esc(link.url||'')+'" placeholder="粘贴个人主页地址"><button type="button" class="ghost" data-guest-social-remove="'+j+'">×</button></div>').join(''):'')+'</div></div>';
    return mediaFieldHtml({label:'嘉宾宣传图',src:item.image,upload:'data-media-path="guests.'+index+'.image"',remove:'data-remove-media="guests.'+index+'.image"'})+
      socialPanel+
-     '<div class="reference-panel guest-link-panel"><div class="reference-list"><span class="reference-section-title">活动企划</span>'+(plans.length?plans.map(a=>'<label class="check-row"><input type="checkbox" data-guest-plan-ref="'+esc(a.id)+'" '+((a.guestIds||[]).includes(item.id)?'checked':'')+'><span>'+esc(a.title||'活动')+'</span></label>').join(''):'<span class="muted">暂无活动企划</span>')+'</div><div class="reference-list"><span class="reference-section-title">当天日程</span>'+(schedule.length?schedule.map(a=>'<label class="check-row"><input type="checkbox" data-guest-schedule-ref="'+esc(a.id)+'" '+((a.guestIds||[]).includes(item.id)?'checked':'')+'><span>'+esc((a.time?a.time+' ':'')+(a.title||'日程'))+'</span></label>').join(''):'<span class="muted">暂无当天日程</span>')+'</div></div>';
+     (plans.length||schedule.length?'<div class="reference-panel guest-link-panel">'+('<div class="reference-list"><span class="reference-section-title">活动企划</span>'+(plans.length?plans.map(a=>'<label class="check-row"><input type="checkbox" data-guest-plan-ref="'+esc(a.id)+'" '+((a.guestIds||[]).includes(item.id)?'checked':'')+'><span>'+esc(a.title||'活动')+'</span></label>').join(''):'')+'</div>')+('<div class="reference-list"><span class="reference-section-title">当天日程</span>'+(schedule.length?schedule.map(a=>'<label class="check-row"><input type="checkbox" data-guest-schedule-ref="'+esc(a.id)+'" '+((a.guestIds||[]).includes(item.id)?'checked':'')+'><span>'+esc((a.time?a.time+' ':'')+(a.title||'日程'))+'</span></label>').join(''):'')+'</div>')+'</div>':'');
  }
  if(collection==='booths'){
    const products=item.products||[];
@@ -48,7 +48,7 @@ export function extraInspectorHtml(collection,index,item,state,{esc,guideLabelTe
      :'';
    const guestPanel=guests.length?'<div class="reference-panel"><b>关联嘉宾</b><div class="reference-list">'+guests.map(g=>'<label class="check-row"><input type="checkbox" data-guest-ref="'+esc(g.id)+'" '+((item.guestIds||[]).includes(g.id)?'checked':'')+'><span>'+esc(g.name)+'</span></label>').join('')+'</div></div>':'';
    const needsSchedule=!['stamp','cosplay','itasha','support'].includes(preset);
-   const schedulePanel=needsSchedule?'<div class="reference-panel"><b>关联日程</b><div class="linked-summary">'+(linked.length?linked.map(x=>'<span>'+esc((x.time?x.time+' ':'')+(x.title||'日程'))+'</span>').join(''):'<span>暂未关联日程</span>')+'</div></div>':'';
+   const schedulePanel=needsSchedule&&linked.length?'<div class="reference-panel"><b>关联日程</b><div class="linked-summary">'+linked.map(x=>'<span>'+esc((x.time?x.time+' ':'')+(x.title||'日程'))+'</span>').join('')+'</div></div>':'';
    return typePicker+specialized+guestPanel+schedulePanel;
  }
  if(collection==='updates'){
