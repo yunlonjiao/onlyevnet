@@ -5,7 +5,7 @@ export function uid(prefix) {
 export function fitTextarea(el) {
   if (!el) return;
   el.style.height = 'auto';
-  el.style.height = Math.max(36, el.scrollHeight) + 'px';
+  el.style.height = Math.max(22, el.scrollHeight) + 'px';
 }
 
 export function fitMobileInspectorTextareas() {
