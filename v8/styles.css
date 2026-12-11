@@ -2176,3 +2176,8 @@ body.m-native-open{overflow:hidden!important;overflow-y:hidden!important}
   #mNativeApp .inspector-body .reference-panel .reference-section-title{font-size:12px;font-weight:500;color:#9a9aa4;line-height:1.3}
 }
 
+
+
+/* Guest names must render exactly like field values, even if an older selector wins. */
+.inspector-body .check-row span{color:#25252b!important;-webkit-text-fill-color:#25252b!important;font-weight:600!important}
+#mNativeApp .check-row span{color:#25252b!important;-webkit-text-fill-color:#25252b!important;font-weight:600!important}
