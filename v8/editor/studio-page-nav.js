@@ -10,6 +10,10 @@ export function pageContentItems({page,state,template,config}){
     const extra=editor.appendHomeContent?items.filter(x=>!exclude.has(x.collection||x.tool)&&!baseKeys.has(x.collection||x.tool)):[];
     items=[...editor.homeContent,...extra];
   }
+  if(page==='home'&&editor.desktopExplore&&window.matchMedia('(min-width:821px)').matches){
+    const mapIndex=items.findIndex(x=>x.tool==='map');
+    if(mapIndex>=0&&!items.some(x=>x.collection==='explore'))items.splice(mapIndex+1,0,{collection:'explore',label:'继续探索'});
+  }
   const hidden=new Set(template.studioPages?.hiddenContent||[]);
   return items.filter(item=>{
     const key=item.collection||item.tool;
