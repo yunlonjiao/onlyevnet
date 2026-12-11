@@ -2179,5 +2179,5 @@ body.m-native-open{overflow:hidden!important;overflow-y:hidden!important}
 
 
 /* Guest names must render exactly like field values, even if an older selector wins. */
-.inspector-body .check-row span{color:#25252b!important;-webkit-text-fill-color:#25252b!important;font-weight:600!important}
-#mNativeApp .check-row span{color:#25252b!important;-webkit-text-fill-color:#25252b!important;font-weight:600!important}
+.inspector-body .check-row span{color:#17151b!important;-webkit-text-fill-color:#17151b!important;font-weight:700!important;letter-spacing:normal!important}
+#mNativeApp .check-row span{color:#17151b!important;-webkit-text-fill-color:#17151b!important;font-weight:700!important;letter-spacing:normal!important}
