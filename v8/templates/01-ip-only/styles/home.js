@@ -317,14 +317,20 @@ export const homeStyle = `
 }
 .community article .social-image.empty{
 
-  width:100%;
-  height:auto;
+  --oe-social-image-size:94px;
+  flex:0 0 94px;
+  width:94px;
+  height:94px;
   min-height:0;
-  margin-top:auto;
+  margin-top:12px;
   text-align:center;
-  padding:12px 0;
+  padding:8px;
   justify-content:center;
   align-items:center;
+  border:1px dashed #ddd4db;
+  border-radius:10px;
+  font-size:9px;
+  line-height:1.4;
   border:0;
   background:transparent;
   color:#8a8187;
