@@ -11,7 +11,7 @@ export function extraInspectorHtml(collection,index,item,state,{esc,guideLabelTe
  if(collection==='schedule'){
    const guests=state.guests||[],plans=state.participation||[];
    return '<div class="item-fields"><label><span>关联活动企划</span><select data-schedule-plan><option value="">不关联</option>'+plans.map(p=>'<option value="'+esc(p.id)+'" '+(item.participationId===p.id?'selected':'')+'>'+esc(p.title||'活动')+'</option>').join('')+'</select></label></div>'+ 
-     '<div class="reference-panel"><b>关联嘉宾</b><div class="reference-list"><span>选择出席这条日程的嘉宾</span>'+guests.map(g=>'<label class="check-row"><input type="checkbox" data-guest-ref="'+esc(g.id)+'" '+((item.guestIds||[]).includes(g.id)?'checked':'')+'><span>'+esc(g.name)+'</span></label>').join('')+'</div></div>';
+     '<div class="reference-panel"><b>关联嘉宾</b><div class="reference-list">'+guests.map(g=>'<label class="check-row"><input type="checkbox" data-guest-ref="'+esc(g.id)+'" '+((item.guestIds||[]).includes(g.id)?'checked':'')+'><span>'+esc(g.name)+'</span></label>').join('')+'</div></div>';
  }
  if(collection==='guests'){
    const plans=state.participation||[];
