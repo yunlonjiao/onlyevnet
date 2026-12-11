@@ -2107,7 +2107,8 @@ body.m-native-open{overflow:hidden!important;overflow-y:hidden!important}
 
 /* Desktop media card uses the same vertical rhythm as mobile. */
 @media(min-width:821px){
-  .studio-desktop .inspector .item-media{display:grid;gap:8px}
+  .studio-desktop .inspector .item-fields label.item-media,
+.studio-desktop .inspector .item-media{display:grid;gap:8px;background:#fff;border:1px solid #e7e7ec;border-radius:13px;box-shadow:none}
 }
 
 
