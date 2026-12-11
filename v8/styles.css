@@ -2112,7 +2112,7 @@ body.m-native-open{overflow:hidden!important;overflow-y:hidden!important}
 
 
 /* mediaFieldHtml can emit the desktop card inside the mobile shell; keep one rhythm there too. */
-#mNativeApp .inspector-body .item-media{display:grid;gap:8px;padding:12px 14px;border:0;border-radius:14px;box-shadow:0 1px 4px #1a1a2e10}
+#mNativeApp .inspector-body .item-media{display:grid;gap:8px;padding:12px 14px;border:0;border-radius:14px;background:#fff;box-shadow:0 1px 4px #1a1a2e10}
 #mNativeApp .inspector-body .item-media .item-media-row{gap:10px}
 
 
