@@ -475,7 +475,7 @@ background:#f4f2f7;border:0;border-left:0}
 .studio-desktop .inspector textarea{min-height:36px;field-sizing:content;overflow:hidden;resize:none}.studio-desktop .inspector textarea[rows="1"]{height:auto;min-height:22px}#mNativeApp .inspector-body textarea[rows="1"]:not(label textarea){height:auto!important;min-height:22px!important}
 .item-fields textarea:not(#mNativeApp .inspector-body label textarea){min-height:36px;height:auto;overflow:hidden;resize:none}
 .item-fields label{padding:9px 10px}
-.item-fields input,.item-fields textarea:not(#mNativeApp .inspector-body label textarea){padding:8px 9px}
+.item-fields input,.item-fields textarea{padding:8px 9px}
 .item-media{margin-top:10px;padding:11px;border:1px solid #e7e7ec;border-radius:13px;background:#fff}
 .item-media>span{display:block;margin-bottom:8px;font-size:9px;font-weight:800;color:#7b7b85}
 .item-media-row{display:grid;grid-template-columns:72px 1fr;gap:10px;align-items:center}
