@@ -103,7 +103,7 @@ async function loadCoreCss(){
 }
 const setlistLayoutStyle='.timetable-main .bl-setlist{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}.timetable-main .bl-setlist span{font-size:13px;font-weight:700;line-height:1.5}.custom-page-image.empty{aspect-ratio:auto!important;height:160px!important;min-height:160px!important}';
 const metaPillStyle='.meta .pill,.meta .pill.venue-nav{display:inline-flex!important;align-items:center!important;justify-content:center!important;line-height:1.2!important}.meta .event-status-badge{margin-bottom:0!important}';
-const readableTypeStyle='@media(min-width:821px){.oe-readable-type{font-size:clamp(14px,1.15vw,16px)!important}}';
+const readableTypeStyle='@media(min-width:821px){.oe-readable-type{font-size:clamp(14px,1.15vw,16px)!important}}'+'.oe-readable-floor{font-size:clamp(10px,0.8vw,12px)!important}';
 let imageObserver=null,imageRaf=0;
 function optimizeImages(root=document.body){
   root.querySelectorAll('img:not([data-oe-optimized])').forEach(node=>{
@@ -166,21 +166,24 @@ const router=createRouter({...rendererContext,renderParticipation:participation.
 const fields=createFields({...rendererContext,setModeState:next=>{mode=next},setDeep,renderTickets:collections.renderTickets});
 const runtime=createRuntime(rendererContext);
 function applyReadableType(){
-  document.querySelectorAll('.oe-readable-type').forEach(el=>{const node=/** @type {HTMLElement} */(el);node.classList.remove('oe-readable-type');node.style.removeProperty('font-size')});
-  if(!window.matchMedia('(min-width:821px)').matches)return;
-  const walker=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT),parents=new Set();
+  document.querySelectorAll('.oe-readable-type,.oe-readable-floor').forEach(el=>{const node=/** @type {HTMLElement} */(el);node.classList.remove('oe-readable-type','oe-readable-floor');node.style.removeProperty('font-size')});
+  const walker=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT),parents=new Set(),floorParents=new Set();
   let node;
   while((node=walker.nextNode())){
     const text=node.nodeValue||'';
     if(!text.trim()||!/[A-Za-z0-9\u3400-\u9fff]/.test(text))continue;
     const el=node.parentElement;
     if(!el||el.classList.contains('oe-readable-type'))continue;
-    if(el.closest('script,style,svg,textarea,input,select,option,[hidden],[data-directory-saved],[data-wishlist-count],h1,h2,h3,h4,h5,h6,.guide-access-heading'))continue;
+    if(el.closest('script,style,svg,textarea,input,select,option,[hidden],[data-directory-saved],[data-wishlist-count],.guide-access-heading'))continue;
+    const inHeading=!!el.closest('h1,h2,h3,h4,h5,h6');
     const style=getComputedStyle(el);
     if(style.display==='none'||style.visibility==='hidden')continue;
     const size=parseFloat(style.fontSize);
-    if(size>0&&size<12)parents.add(el);
+    if(size>0&&size<10)floorParents.add(el);
+    if(size>0&&size<12&&!inHeading)parents.add(el);
   }
+  floorParents.forEach(el=>{const node=/** @type {HTMLElement} */(el);node.classList.add('oe-readable-floor');node.style.setProperty('font-size','clamp(10px,0.8vw,12px)','important')});
+  if(!window.matchMedia('(min-width:821px)').matches)return;
   parents.forEach(el=>{const node=/** @type {HTMLElement} */(el);node.classList.add('oe-readable-type');node.style.setProperty('font-size','clamp(14px,1.15vw,16px)','important')});
 }
 let readableTypeTimer=0;
