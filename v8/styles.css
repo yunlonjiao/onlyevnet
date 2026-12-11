@@ -2181,3 +2181,13 @@ body.m-native-open{overflow:hidden!important;overflow-y:hidden!important}
 /* Guest names must render exactly like field values, even if an older selector wins. */
 .inspector-body .check-row span{color:#17151b!important;-webkit-text-fill-color:#17151b!important;font-weight:700!important;letter-spacing:normal!important}
 #mNativeApp .check-row span{color:#17151b!important;-webkit-text-fill-color:#17151b!important;font-weight:700!important;letter-spacing:normal!important}
+
+
+/* Mobile presets: one compact swipe row instead of a multi-row chip wall. */
+@media(max-width:820px){
+  #mNativeApp .preset-add{padding:10px 12px}
+  #mNativeApp .preset-add>span{margin-bottom:6px}
+  #mNativeApp .preset-add>div{display:flex;flex-wrap:nowrap;gap:6px;overflow-x:auto;overscroll-behavior-x:contain;scrollbar-width:none}
+  #mNativeApp .preset-add>div::-webkit-scrollbar{display:none}
+  #mNativeApp .preset-add button{flex:0 0 auto;width:auto;height:30px;min-height:30px;padding:0 10px;font-size:11px;border-radius:999px;white-space:nowrap}
+}
