@@ -174,7 +174,7 @@ function applyReadableType(){
     if(!text.trim()||!/[A-Za-z0-9\u3400-\u9fff]/.test(text))continue;
     const el=node.parentElement;
     if(!el||el.classList.contains('oe-readable-type'))continue;
-    if(el.closest('script,style,svg,textarea,input,select,option,[hidden],[data-directory-saved],[data-wishlist-count],.guide-access-heading'))continue;
+    if(el.closest('script,style,svg,textarea,input,select,option,[hidden],[data-directory-saved],[data-wishlist-count],.guide-access-heading,.trip-intro>aside'))continue;
     const inHeading=!!el.closest('h1,h2,h3,h4,h5,h6');
     const style=getComputedStyle(el);
     if(style.display==='none'||style.visibility==='hidden')continue;
