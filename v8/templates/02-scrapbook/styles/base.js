@@ -17,4 +17,7 @@ body[data-oe-template="02-scrapbook"] .trip-site #community>header h2,
 body[data-oe-template="02-scrapbook"] .trip-site #sponsors>header h2{display:block!important;margin:0!important;font-family:"Microsoft YaHei","PingFang SC",sans-serif!important;font-weight:850!important;font-size:clamp(37px,3.3vw,58px)!important;line-height:1.13!important;letter-spacing:0!important}
 body[data-oe-template="02-scrapbook"] .trip-site #community>header h2 small,
 body[data-oe-template="02-scrapbook"] .trip-site #sponsors>header h2 small{display:block!important;margin-top:13px!important;font-family:Arial,"Microsoft YaHei",sans-serif!important;font-weight:850!important;font-size:clamp(17px,1.4vw,24px)!important;line-height:1.25!important;letter-spacing:0!important}
+
+body[data-oe-template="02-scrapbook"] #tickets#tickets .scrap-pass aside{border:0!important}
+body[data-oe-template="02-scrapbook"] #tickets#tickets .scrap-pass aside::before{display:none!important;content:none!important}
 `;
