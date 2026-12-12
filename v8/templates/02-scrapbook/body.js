@@ -63,7 +63,7 @@ export const previewBody = `
     </section>
 
     <section class="trip-intro oe-home-only oe-editorial-section" id="event-introduction">
-      <aside class="oe-editorial-rail"><span>活动简介</span><small>INTRODUCTION</small></aside>
+      <aside class="oe-editorial-rail"><span>活动简介</span></aside>
       <div class="trip-intro-copy">
         <h2>关于本次活动<small>ABOUT THE EVENT</small></h2>
         <p data-oe-field="tagline">一次相遇，一段值得珍藏的旅程。</p>
