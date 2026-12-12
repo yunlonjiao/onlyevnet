@@ -47,7 +47,7 @@ export const motionStyle = `/* Low-cost homepage motion: compositor-only transfo
 }/* Single deterministic entry motion; renderer marks elements when visible.
    Unlike CSS view-timelines,works in the editable iframe and preview mode. */
 @media(prefers-reduced-motion:no-preference){
-.trip-site .oe-motion-target{animation:none!important;transition:opacity .72s cubic-bezier(.2,.7,.2,1),translate .72s cubic-bezier(.2,.7,.2,1)!important;opacity:0;translate:0 48px}
+.trip-site .oe-motion-target{animation:none!important;transition:translate .72s cubic-bezier(.2,.7,.2,1)!important;opacity:1;translate:0 48px}
 .trip-site .oe-motion-target.oe-motion-visible{opacity:1;translate:0 0}
 }@media(prefers-reduced-motion:reduce){.trip-site .oe-motion-target{animation:none!important;transition:none!important;opacity:1;translate:none}
 }/* Complete the original no-extra-assets animation plan. All use GPU-friendly

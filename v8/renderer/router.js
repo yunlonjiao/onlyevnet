@@ -38,6 +38,7 @@ export function createRouter({qs:$,qsa:qa,getState,getMode,renderParticipation,o
     if(String(key).startsWith('custom-'))return customPageIds().includes(key);
     if(fixedModules.has(key))return true;
     if(key==='sponsors'&&moduleHasContent('sponsors'))return true;
+    if(key==='ribbon'&&getState().presentationProfile?.ribbon===false)return false;
     const enabled=getState().modules?.[key]!==false;
     if(!enabled)return false;
     return getMode?.()==='edit'||moduleHasContent(key);
