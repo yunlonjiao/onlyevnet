@@ -3,7 +3,7 @@ export function createPageTool({
   openLifecycleInspector, openHeroTitleInspector, openBannerInspector,
   openImageInspector, openTrafficInspector, openFieldInspector,
   openSeoInspector, openRecapDialog, openStreetManager, openOptionalPageInspector,
-  showInspectorEmpty
+  openTicketSettingsInspector, showInspectorEmpty
 }) {
   return function openPageTool(tool) {
     setPageContentActive({tool});
@@ -20,6 +20,7 @@ export function createPageTool({
     if (tool === 'seo') { openSeoInspector(); return; }
     if (tool === 'recap') { openRecapDialog(); return; }
     if (tool === 'map') { openImageInspector('venueMap.image'); return; }
+    if (tool === 'ticketSettings') { openTicketSettingsInspector(); return; }
     if (tool === 'streets') { openStreetManager(); return; }
     if (tool === 'freewalk' || tool === 'itasha') { openOptionalPageInspector(tool); return; }
     showInspectorEmpty();
