@@ -161,7 +161,7 @@ const rendererContext=validateRendererContext({
 
 const collections=createCollections({...rendererContext,send});
 const participation=createParticipation({...rendererContext,send});
-const router=createRouter({...rendererContext,renderParticipation:participation.renderParticipation,onPageNavigate:page=>send({type:'OE_PAGE_NAVIGATED',page})});
+const router=createRouter({...rendererContext,renderParticipation:participation.renderParticipation,onPageNavigate:page=>{scheduleReadableType();send({type:'OE_PAGE_NAVIGATED',page})}});
   try{window.__oeRouter=router}catch(error){console.warn('[OnlyEvent]',error)}
 const fields=createFields({...rendererContext,setModeState:next=>{mode=next},setDeep,renderTickets:collections.renderTickets});
 const runtime=createRuntime(rendererContext);
@@ -174,7 +174,7 @@ function applyReadableType(){
     if(!text.trim()||!/[A-Za-z0-9\u3400-\u9fff]/.test(text))continue;
     const el=node.parentElement;
     if(!el||el.classList.contains('oe-readable-type'))continue;
-    if(el.closest('script,style,svg,textarea,input,select,option,[hidden],[data-directory-saved],[data-wishlist-count],.guide-access-heading,.trip-intro>aside'))continue;
+    if(el.closest('script,style,svg,textarea,input,select,option,[data-directory-saved],[data-wishlist-count],.guide-access-heading,.trip-intro>aside'))continue;
     const inHeading=!!el.closest('h1,h2,h3,h4,h5,h6');
     const style=getComputedStyle(el);
     if(style.display==='none'||style.visibility==='hidden')continue;
