@@ -3,7 +3,7 @@ export function participationInspectorFields(item){
  const common={
   title:['title','活动名称'],text:['text','一句话简介'],detail:['detail','活动内容'],
   mode:['participationMode','参与方式'],requirements:['requirements','参加要求'],
-  rules:['rules','活动规则'],url:['url','报名链接'],setlist:['setlist','节目']
+  rules:['rules','活动规则'],url:['url','报名链接'],setlist:['setlist','节目'],location:['activityLocation','场地 / 区域'],availability:['availabilityNote','开放说明'],signingRules:['signingRules','签售规则']
  };
  const map={
   stage:[common.title,common.text,common.detail,common.mode,common.rules,common.url,common.setlist],
@@ -18,5 +18,6 @@ export function participationInspectorFields(item){
   itasha:[common.title,common.text,common.detail,common.rules],
   support:[common.title,common.text,common.detail,common.mode,common.rules]
  };
- return map[preset]||[common.title,common.text,common.detail,common.mode,common.requirements,common.rules,common.url,common.setlist];
+ const fields=map[preset]||[common.title,common.text,common.detail,common.mode,common.requirements,common.rules,common.url,common.setlist];
+ return [...fields,common.location,common.availability,common.signingRules];
 }
