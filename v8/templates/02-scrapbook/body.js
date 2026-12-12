@@ -137,8 +137,8 @@ export const previewBody = `
       <div class="guide-detail-grid" data-oe-mount="guide-detail"></div>
     </section>
 
-    <section class="trip-community" id="community"><div class="trip-social-wallpaper" aria-hidden="true"><div class="trip-wallpaper-top trip-wallpaper-marquee"><b>COMMUNITY&nbsp; ✦ &nbsp;COMMUNITY&nbsp; ✦ &nbsp;COMMUNITY&nbsp; ✦ &nbsp;</b><b aria-hidden="true">COMMUNITY&nbsp; ✦ &nbsp;COMMUNITY&nbsp; ✦ &nbsp;COMMUNITY&nbsp; ✦ &nbsp;</b></div><div class="trip-wallpaper-bottom trip-wallpaper-marquee"><b>COMMUNITY&nbsp; ✦ &nbsp;COMMUNITY&nbsp; ✦ &nbsp;COMMUNITY&nbsp; ✦ &nbsp;</b><b aria-hidden="true">COMMUNITY&nbsp; ✦ &nbsp;COMMUNITY&nbsp; ✦ &nbsp;COMMUNITY&nbsp; ✦ &nbsp;</b></div></div><header><span>STAY CONNECTED</span></header><div data-oe-mount="community" class="community"></div></section>
-    <section class="trip-sponsors" id="sponsors"><header><span>TRAVEL PARTNERS</span><h2>PARTNERS</h2></header><div data-oe-mount="sponsors" class="sponsors"></div></section>
+    <section class="trip-community" id="community"><div class="trip-social-wallpaper" aria-hidden="true"><div class="trip-wallpaper-top trip-wallpaper-marquee"><b>COMMUNITY&nbsp; ✦ &nbsp;COMMUNITY&nbsp; ✦ &nbsp;COMMUNITY&nbsp; ✦ &nbsp;</b><b aria-hidden="true">COMMUNITY&nbsp; ✦ &nbsp;COMMUNITY&nbsp; ✦ &nbsp;COMMUNITY&nbsp; ✦ &nbsp;</b></div><div class="trip-wallpaper-bottom trip-wallpaper-marquee"><b>COMMUNITY&nbsp; ✦ &nbsp;COMMUNITY&nbsp; ✦ &nbsp;COMMUNITY&nbsp; ✦ &nbsp;</b><b aria-hidden="true">COMMUNITY&nbsp; ✦ &nbsp;COMMUNITY&nbsp; ✦ &nbsp;COMMUNITY&nbsp; ✦ &nbsp;</b></div></div><header><h2>社群<small>STAY CONNECTED</small></h2></header><div data-oe-mount="community" class="community"></div></section>
+    <section class="trip-sponsors" id="sponsors"><header><h2>赞助<small>TRAVEL PARTNERS</small></h2></header><div data-oe-mount="sponsors" class="sponsors"></div></section>
   </main>
 
 </div>
