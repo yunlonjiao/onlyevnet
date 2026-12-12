@@ -11,4 +11,11 @@ export const homepageStyle = `/* Template 02 homepage final composition pass —
 }/* Navigation visibility always wins against theme display declarations. */
 .trip-site .oe-page-hidden,.trip-site [hidden]{display:none!important}
 
+
+@media(max-width:760px){
+  body[data-oe-template="02-scrapbook"] .trip-site .trip-intro{display:block!important;min-height:0!important;height:auto!important;padding:28px 18px 30px!important}
+  body[data-oe-template="02-scrapbook"] .trip-site #event-introduction>.oe-editorial-rail{padding:0!important;margin:0 0 16px!important}
+  body[data-oe-template="02-scrapbook"] .trip-site #event-introduction .trip-intro-copy{padding:0!important}
+  body[data-oe-template="02-scrapbook"] .trip-site .trip-intro-copy p{margin-top:0!important}
+}
 `;
