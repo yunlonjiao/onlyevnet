@@ -12,4 +12,6 @@ export const baseStyle = `:root{--trip-bg:#eee7db;--trip-paper:#fffaf0;--trip-in
   html[data-oe-template="02-scrapbook"] .scrap-guide>span{font-size:10px!important;line-height:1.35}
   html[data-oe-template="02-scrapbook"] .scrap-itinerary small span{font-size:inherit!important}
 }
+
+.trip-intro-copy>p:first-child{margin-top:0}
 `;
