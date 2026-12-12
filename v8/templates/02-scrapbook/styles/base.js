@@ -7,4 +7,9 @@ body[data-oe-template="02-scrapbook"] .trip-site .trip-feature>header>span,
 body[data-oe-template="02-scrapbook"] .trip-site #map-home#map-home .trip-map-copy>span,
 body[data-oe-template="02-scrapbook"] .trip-site #home-guests#home-guests>.oe-editorial-rail>span,
 body[data-oe-template="02-scrapbook"] .trip-site .trip-ticket-cover.oe-editorial-rail>small{font-family:"Courier New",monospace!important;font-size:14px!important;font-weight:800!important;letter-spacing:.12em!important;line-height:1.4!important}
+
+body[data-oe-template="02-scrapbook"] .trip-site .trip-feature>header>span,
+body[data-oe-template="02-scrapbook"] .trip-site #map-home#map-home .trip-map-copy>span,
+body[data-oe-template="02-scrapbook"] .trip-site #home-guests#home-guests>.oe-editorial-rail>span,
+body[data-oe-template="02-scrapbook"] .trip-site .trip-ticket-cover.oe-editorial-rail>small{display:none!important}
 `;
