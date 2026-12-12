@@ -239,15 +239,4 @@ body[data-oe-template="02-scrapbook"] .trip-site #guide .guide-detail-grid,body[
 }/* v8.40.86: preserve organizer-authored line breaks in visitor guide text. */
 body[data-oe-template="02-scrapbook"] .trip-site #guide .scrap-guide p[data-oe-field],body[data-oe-template="02-scrapbook"] .trip-site #guide .scrap-guide p{white-space:pre-wrap;overflow-wrap:anywhere;word-break:normal;
 }
-
-/* Media follows the uploaded image's natural ratio instead of letterboxing or cropping it. */
-body[data-oe-template="02-scrapbook"] .trip-site #guide .scrap-guide>.guide-access-media,
-body[data-oe-template="02-scrapbook"] #activities .scrap-activity-photo,
-body[data-oe-template="02-scrapbook"] #activities .activity-feature-media{aspect-ratio:auto!important;height:auto!important;min-height:0!important;max-height:none!important}
-body[data-oe-template="02-scrapbook"] .trip-site #guide .scrap-guide>.guide-access-media img,
-body[data-oe-template="02-scrapbook"] #activities .scrap-activity-photo img,
-body[data-oe-template="02-scrapbook"] #activities .activity-feature-media img{position:relative!important;inset:auto!important;display:block!important;width:100%!important;height:auto!important;min-height:0!important;max-height:none!important;object-fit:contain!important;object-position:center!important}
-body[data-oe-template="02-scrapbook"] .trip-site #guide .scrap-guide>.guide-access-media:not(:has(img)),
-body[data-oe-template="02-scrapbook"] #activities .scrap-activity-photo:not(:has(img)),
-body[data-oe-template="02-scrapbook"] #activities .activity-feature-media:not(:has(img)){display:grid!important;place-items:center!important;aspect-ratio:16/9!important;min-height:220px!important;height:auto!important}
 `;
