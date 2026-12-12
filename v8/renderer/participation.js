@@ -45,7 +45,7 @@ export function createParticipation({qs:$,escapeHtml:esc,getState,getMode,send})
       const hasImage=!!String(x.image||'').trim();
       const image=hasImage
         ?'<button class="activity-feature-media" type="button" data-activity-select="'+i+'" data-oe-image="participation.'+i+'.image"><img src="'+esc(x.image)+'" alt="'+esc(x.title||'活动')+'"></button>'
-        :(getMode()==='edit'?'<button class="activity-feature-media activity-feature-media-empty" type="button" data-activity-select="'+i+'" data-oe-image="participation.'+i+'.image"><span>ACTIVITY VISUAL</span><small>活动宣传图</small></button>':'');
+        :'';
       const scheduleInfo=linkedSchedule.length?'<div class="activity-feature-meta">'+linkedSchedule.map(({row})=>{
         const time=[row.time,row.endTime].filter(Boolean).join('–');
         return '<div class="activity-meta-item"><span>'+esc(row.day||'DAY 1')+'</span><b>'+esc(time||'时间待定')+'</b><small>'+esc(row.stage||'地点待定')+'</small></div>';
@@ -53,10 +53,10 @@ export function createParticipation({qs:$,escapeHtml:esc,getState,getMode,send})
       const venueInfo=type==='venue'?'<div class="activity-feature-meta"><div class="activity-meta-item"><span>VENUE</span><b>'+esc(x.activityLocation||'地点待定')+'</b><small>'+esc(x.availabilityNote||'全天开放')+'</small></div></div>':'';
       const typeLabel={guest:'GUEST EVENT',live:'LIVE / BAND',signing:'SIGNING',venue:'VENUE EVENT',interactive:'INTERACTIVE',general:'ACTIVITY'}[type]||'ACTIVITY';
       const guestLabel=type==='live'?'出演嘉宾':type==='guest'||type==='signing'?'出演嘉宾':'参与嘉宾';
-      const guestHtml=guests.length?'<div class="activity-feature-guests"><span>'+guestLabel+'</span><div>'+guests.map(g=>'<a href="#guests" data-target-mode="page" data-page-link="guests" data-guest-id="'+esc(g.id)+'">'+esc(g.name)+'</a>').join('')+'</div></div>':'';
+      const guestHtml=guests.length?'<div class="activity-feature-guests"><span>GUESTS / '+guestLabel+'</span><div>'+guests.map(g=>'<a href="#guests" data-target-mode="page" data-page-link="guests" data-guest-id="'+esc(g.id)+'">'+esc(g.name)+'</a>').join('')+'</div></div>':'';
       const modules=[];
       if(String(x.detail||'').trim())modules.push('<section class="activity-module activity-module-wide"><span>ABOUT / 活动内容</span>'+field('participation.'+i+'.detail',x.detail,'p')+'</section>');
-      if(String(x.participationMode||'').trim())modules.push('<section class="activity-module"><span>HOW TO JOIN / 参与方式</span>'+field('participation.'+i+'.participationMode',x.participationMode||'自由参加','b')+'</section>');
+      if(String(x.participationMode||'').trim())modules.push('<section class="activity-module"><span>HOW TO JOIN / 参与方式</span>'+field('participation.'+i+'.participationMode',x.participationMode||'自由参加','p')+'</section>');
       if(String(x.requirements||'').trim())modules.push('<section class="activity-module activity-module-accent"><span>REQUIREMENTS / 参加要求</span>'+field('participation.'+i+'.requirements',x.requirements,'p')+'</section>');
       if(String(x.rules||'').trim())modules.push('<section class="activity-module"><span>RULES / 活动规则</span>'+field('participation.'+i+'.rules',x.rules,'p')+'</section>');
       const tracks=String(x.setlist||'').split(/\n+/).map(s=>s.trim()).filter(Boolean);
