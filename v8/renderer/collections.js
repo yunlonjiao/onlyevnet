@@ -1,4 +1,4 @@
-import {socialPlatformHost, socialPlatformMeta, socialPlatformName as guestPlatformName} from '/v8/shared/social-platform.js';
+import {socialPlatformHost as guestPlatformHost, socialPlatformMeta as guestPlatformMeta, socialPlatformName as guestPlatformName} from '/v8/shared/social-platform.js';
 import {CUSTOM_PAGE_LAYOUTS} from '/v8/shared/custom-page-layouts.js';
 import {boothStreetName} from '/v8/shared/booth-street.js';
 import {spotlightItems,mountProductSpotlight} from '/v8/renderer/product-spotlight.js';
