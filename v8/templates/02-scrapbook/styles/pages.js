@@ -475,4 +475,11 @@ body[data-oe-template="02-scrapbook"] .trip-site #guide .scrap-guide p[data-oe-f
  overflow-wrap:anywhere!important;
  word-break:normal!important;
 }
+
+@media(min-width:821px){
+  body[data-oe-template="02-scrapbook"] #activities .scrap-activity-photo,
+  body[data-oe-template="02-scrapbook"] #activities .activity-feature-media{aspect-ratio:auto!important;height:auto!important;min-height:0!important;max-height:none!important;display:block!important;position:relative!important}
+  body[data-oe-template="02-scrapbook"] #activities .scrap-activity-photo img,
+  body[data-oe-template="02-scrapbook"] #activities .activity-feature-media img{position:static!important;inset:auto!important;display:block!important;width:100%!important;height:auto!important;max-height:none!important;object-fit:cover!important;object-position:center!important}
+}
 `;
