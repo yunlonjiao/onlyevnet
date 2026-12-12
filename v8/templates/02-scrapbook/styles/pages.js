@@ -482,4 +482,23 @@ body[data-oe-template="02-scrapbook"] .trip-site #guide .scrap-guide p[data-oe-f
   body[data-oe-template="02-scrapbook"] #activities .scrap-activity-photo img,
   body[data-oe-template="02-scrapbook"] #activities .activity-feature-media img{position:static!important;inset:auto!important;display:block!important;width:100%!important;height:auto!important;max-height:none!important;object-fit:cover!important;object-position:center!important}
 }
+
+/* C: guest identity band + detail, mobile only. */
+body[data-oe-template="02-scrapbook"] .trip-site #home-guests#home-guests .scrap-guest-identity>small{display:block;font:800 10px/1.2 "Courier New",monospace;letter-spacing:.16em;color:var(--trip-pink);margin-bottom:8px}
+body[data-oe-template="02-scrapbook"] .trip-site #home-guests#home-guests .scrap-guest-identity>.guest-poster-name{display:block;margin:8px 0 16px;font-family:Arial,"Noto Sans SC",sans-serif;font-weight:900;font-size:clamp(26px,2.8vw,50px);line-height:1.08;letter-spacing:-.06em}
+@media(min-width:901px){
+  body[data-oe-template="02-scrapbook"] .trip-site #home-guests#home-guests .scrap-guest-identity,
+  body[data-oe-template="02-scrapbook"] .trip-site #home-guests#home-guests .scrap-guest-detail{display:contents!important}
+}
+@media(max-width:900px){
+  body[data-oe-template="02-scrapbook"] .trip-site #home-guests#home-guests .scrap-guest{display:grid!important;grid-template-columns:minmax(150px,44%) minmax(0,1fr)!important;grid-template-areas:"photo identity" "detail detail"!important;flex:0 0 100%!important;width:100%!important;max-width:none!important;margin:0!important;padding:0!important;gap:0!important;background:#f9f7ff!important;overflow:hidden!important}
+  body[data-oe-template="02-scrapbook"] .trip-site #home-guests#home-guests .scrap-polaroid{grid-area:photo!important;width:100%!important;max-width:none!important;height:100%!important;min-height:0!important;padding:16px 14px 34px!important;border:0!important;border-right:1px solid #c8bde5!important;background:#e3dcf8!important;display:flex!important;flex-direction:column!important;justify-content:flex-start!important;align-items:center!important;transform:none!important;box-shadow:none!important}
+  body[data-oe-template="02-scrapbook"] .trip-site #home-guests#home-guests .scrap-polaroid .guest-image{width:100%!important;max-width:none!important;aspect-ratio:3/4!important;border:7px solid #fff!important;border-radius:2px!important;background:#fff!important;box-shadow:0 12px 24px #372a5e2b!important;overflow:hidden!important}
+  body[data-oe-template="02-scrapbook"] .trip-site #home-guests#home-guests .scrap-polaroid .guest-image img{width:100%!important;height:100%!important;object-fit:cover!important}
+  body[data-oe-template="02-scrapbook"] .trip-site #home-guests#home-guests .scrap-polaroid>span{position:static!important;margin-top:10px!important;font:800 9px/1.2 "Courier New",monospace!important;letter-spacing:.16em!important;color:#514973!important}
+  body[data-oe-template="02-scrapbook"] .trip-site #home-guests#home-guests .scrap-guest-note{display:contents!important}
+  body[data-oe-template="02-scrapbook"] .trip-site #home-guests#home-guests .scrap-guest-identity{grid-area:identity!important;display:flex!important;flex-direction:column!important;justify-content:center!important;padding:20px 16px!important;background:#e3dcf8!important;min-width:0!important}
+  body[data-oe-template="02-scrapbook"] .trip-site #home-guests#home-guests .scrap-guest-identity>.guest-poster-name{font-size:32px!important;margin:6px 0 10px!important}
+  body[data-oe-template="02-scrapbook"] .trip-site #home-guests#home-guests .scrap-guest-detail{grid-area:detail!important;padding:20px 18px 24px!important;background:#f9f7ff!important;border-top:1px solid #e2dcf1!important;min-width:0!important}
+}
 `;
