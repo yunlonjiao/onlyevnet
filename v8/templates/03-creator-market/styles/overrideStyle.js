@@ -210,4 +210,6 @@ export const overrideStyle=`
 
 /* Keep the map lightbox label clear of the rounded image edge. */
 .cm-site .map-image-view>span{bottom:18px!important;line-height:1.2;padding:6px 11px!important}
+
+.cm-site .map-image-view>span{display:none!important}
 `;
