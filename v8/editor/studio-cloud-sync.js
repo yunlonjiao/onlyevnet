@@ -28,7 +28,17 @@ export function createCloudSync({
         const current = await loadCloudConfig(cloudProjectId);
         baseVersion = current?.version || current?.project?.version || current?.project?.updatedAt || '';
       }
-      await saveCloudConfig({projectId: cloudProjectId, config: {...state, templateId: template.id}, baseVersion});
+      const config={...state, templateId: template.id};
+      try{
+        await saveCloudConfig({projectId: cloudProjectId, config, baseVersion});
+      }catch(saveError){
+        if(!(saveError?.status===409&&(saveError?.data?.code==='CONFIG_CONFLICT'||saveError?.data?.code==='VERSION_REQUIRED')))throw saveError;
+        // A save can land on the server even when its response is lost; retry once against the current cloud version.
+        const current=await loadCloudConfig(cloudProjectId);
+        const latest=current?.version||current?.project?.version||current?.project?.updatedAt||'';
+        if(!latest)throw saveError;
+        await saveCloudConfig({projectId: cloudProjectId, config, baseVersion: latest});
+      }
       syncAdminProject({cloudProjectId});
       onSynced();
       if (getRevision() !== revision) {
