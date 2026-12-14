@@ -8,7 +8,7 @@ export function venueMapList(map){
 }
 
 export function mapCarouselMarkup(maps,esc){
-  const slides=maps.map((m,i)=>'<figure class="map-slide" data-map-slide="'+i+'"><button class="map-image-view" type="button" data-product-lightbox="'+esc(m.image)+'" aria-label="查看场地图大图"><img src="'+esc(m.image)+'" alt="'+esc(m.title||'场地图 '+(i+1))+'"></button>'+(m.title?'<figcaption>'+esc(m.title)+'</figcaption>':'')+'</figure>').join('');
+  const slides=maps.map((m,i)=>'<figure class="map-slide" data-map-slide="'+i+'"><button class="map-image-view" type="button" data-product-lightbox="'+esc(m.image)+'" aria-label="查看场地图大图"><img src="'+esc(m.image)+'" alt="'+esc(m.title||'场地图 '+(i+1))+'"><span>查看大图 ↗</span></button>'+(m.title?'<figcaption>'+esc(m.title)+'</figcaption>':'')+'</figure>').join('');
   return '<div class="map-carousel" data-map-carousel><div class="map-track" data-map-track>'+slides+'</div>'+
     '<div class="map-carousel-controls"><button type="button" data-map-step="-1" aria-label="上一张场地图">‹</button><span data-map-count>1 / '+maps.length+'</span><button type="button" data-map-step="1" aria-label="下一张场地图">›</button></div></div>';
 }

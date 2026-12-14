@@ -185,7 +185,7 @@ export function createCollections({qs:$,qsa:qa,escapeHtml:esc,getState,getMode,s
     const maps=venueMapList(map),first=maps[0]?.image||'';
     box.dataset.oeImage='venueMap.image';box.classList.toggle('has-map',!!first);box.classList.toggle('has-map-carousel',maps.length>1);
     // One map keeps the original single-image markup; several maps become a swipeable carousel.
-    box.innerHTML=maps.length>1?mapCarouselMarkup(maps,esc):first?'<button class="map-image-view" type="button" data-product-lightbox="'+esc(first)+'" aria-label="查看场地图大图"><img src="'+esc(first)+'" alt="活动场地图"></button>':'<div class="map-static-placeholder"><b>场地图</b><span>主办方暂未上传场地图</span></div>';
+    box.innerHTML=maps.length>1?mapCarouselMarkup(maps,esc):first?'<button class="map-image-view" type="button" data-product-lightbox="'+esc(first)+'" aria-label="查看场地图大图"><img src="'+esc(first)+'" alt="活动场地图"><span>查看大图 ↗</span></button>':'<div class="map-static-placeholder"><b>场地图</b><span>主办方暂未上传场地图</span></div>';
     if(maps.length>1)bindMapCarousels(box);
     const firstLevelPages=new Set(['booths','activities','guests','guide',...(state.customPages||[]).map(p=>'custom-'+p.id)]);
     const links=(map.links||[]).map((item,index)=>({item,index})).filter(({item})=>{
@@ -245,7 +245,7 @@ export function createCollections({qs:$,qsa:qa,escapeHtml:esc,getState,getMode,s
     }).join('');
     const productCards=(state.booths||[]).flatMap((b,i)=>(b.products||[]).map((p,j)=>{
       const wished=savedProducts.has(p.id),search=normalizeDirectorySearch([p.name,p.tag].filter(Boolean).join(' '));
-      const img=p.image?'<button class="directory-product-image" data-product-lightbox="'+esc(p.image)+'" data-oe-image="booths.'+i+'.products.'+j+'.image" type="button" aria-label="查看制品大图"><img src="'+esc(p.image)+'" alt="'+esc(p.name||'制品')+'"></button>':(getMode()==='edit'?'<button class="directory-product-image empty" data-oe-image="booths.'+i+'.products.'+j+'.image" type="button">＋ 制品图片</button>':'<div class="directory-product-image empty" aria-hidden="true"></div>');
+      const img=p.image?'<button class="directory-product-image" data-product-lightbox="'+esc(p.image)+'" data-oe-image="booths.'+i+'.products.'+j+'.image" type="button" aria-label="查看制品大图"><img src="'+esc(p.image)+'" alt="'+esc(p.name||'制品')+'"><span class="product-image-zoom" data-product-zoom="'+esc(p.image)+'" role="button" tabindex="0" aria-label="放大查看制品图片">↗</span></button>':(getMode()==='edit'?'<button class="directory-product-image empty" data-oe-image="booths.'+i+'.products.'+j+'.image" type="button">＋ 制品图片</button>':'<div class="directory-product-image empty" aria-hidden="true"></div>');
       const adapted=productMarkup({state,b,p,i,j,field,esc,img,wished,search});
       if(adapted)return adapted;
       return '<article class="directory-product-card" data-directory-card data-kind="product" data-product-id="'+esc(p.id)+'" data-booth-id="'+esc(b.id)+'" data-product-edit-booth="'+i+'" data-product-edit-index="'+j+'" data-search="'+esc(search)+'">'+img+'<div class="directory-product-copy">'+field('booths.'+i+'.products.'+j+'.name',p.name||'','b')+field('booths.'+i+'.products.'+j+'.tag',p.tag||'','em','product-tag')+field('booths.'+i+'.products.'+j+'.price',p.price||'','span')+'<small>'+esc((b.no?b.no+' · ':'')+(b.name||''))+'</small></div><button class="wishlist-product'+(wished?' active':'')+'" type="button" data-wishlist-product="'+esc(p.id)+'" data-booth-id="'+esc(b.id)+'" aria-pressed="'+wished+'">'+(wished?'★ 已加入':'☆ 心愿')+'</button></article>';

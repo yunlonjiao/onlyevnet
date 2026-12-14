@@ -195,6 +195,15 @@ export function createStandaloneExporter({getState,previewStyle,runtimeExtraStyl
         }
         const guestJump=e.target.closest('a[data-guest-id]');
         if(guestJump){e.preventDefault();show("guests");requestAnimationFrame(()=>$("#guest-"+CSS.escape(guestJump.dataset.guestId))?.scrollIntoView({behavior:"smooth",block:"start"}));return}
+        const rich=e.target.closest("[data-product-lightbox]");
+        if(rich){
+          e.preventDefault();
+          const srcOf=node=>node.querySelector("img")?.currentSrc||node.querySelector("img")?.src||node.dataset.productLightbox;
+          const srcs=[...document.querySelectorAll("[data-product-lightbox]")].filter(n=>n.getClientRects().length>0).map(srcOf).filter(Boolean);
+          const richSrc=srcOf(rich);
+          imageLightbox.open(richSrc,srcs);
+          return;
+        }
         const pin=e.target.closest(".pin");
         if(pin){paintMapPop($("#mapPop"),pin);return}
 
