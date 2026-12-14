@@ -418,7 +418,7 @@ function __openPreviewTab(){
  const projectId=state.projectId||'default';
  const templateId=state.templateId||'08-birthday';
  writeJson('oe-preview-state:'+templateId+':'+projectId,state)
- const url='/v8/preview.html?template='+encodeURIComponent(templateId)+'&project='+encodeURIComponent(projectId)+'&v='+Date.now();
+ const url='/preview?template='+encodeURIComponent(templateId)+'&project='+encodeURIComponent(projectId)+'&v='+Date.now();
  const win=window.open(url,'oe-preview-'+projectId);
  if(!win)toast('浏览器拦截了新标签，请允许弹窗后再点预览');else toast('预览已在新标签打开');
 }

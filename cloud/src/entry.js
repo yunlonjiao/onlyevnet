@@ -38,9 +38,18 @@ export default {
       if(path==='/'&&(url.searchParams.has('template')||url.searchParams.has('project'))){
         const editorUrl=new URL('/v8/',url);editorUrl.search='';
         const editorResponse=await env.ASSETS.fetch(new Request(editorUrl.toString(),req));
-        const headers=new Headers(editorResponse.headers);
+        const headers=new Headers(editorResponse.headers);headers.delete('location');
         headers.set('x-content-type-options','nosniff');headers.set('referrer-policy','strict-origin-when-cross-origin');headers.set('x-frame-options','SAMEORIGIN');headers.set('content-security-policy',CONTENT_SECURITY_POLICY);headers.set('cache-control','no-cache, must-revalidate');
         return new Response(editorResponse.body,{status:editorResponse.status,statusText:editorResponse.statusText,headers});
+      }
+      if(path==='/v8/'||path==='/v8/index.html')return redirect('/'+(url.search||''));
+      if(path==='/v8/preview.html')return redirect('/preview'+(url.search||''));
+      if(path==='/preview'||path==='/preview/'){
+        const editorUrl=new URL('/v8/preview',url);editorUrl.search=url.search;
+        const previewResponse=await env.ASSETS.fetch(new Request(editorUrl.toString(),req));
+        const headers=new Headers(previewResponse.headers);headers.delete('location');
+        headers.set('x-content-type-options','nosniff');headers.set('referrer-policy','strict-origin-when-cross-origin');headers.set('x-frame-options','SAMEORIGIN');headers.set('content-security-policy',CONTENT_SECURITY_POLICY);headers.set('cache-control','no-cache, must-revalidate');
+        return new Response(previewResponse.body,{status:previewResponse.status,statusText:previewResponse.statusText,headers});
       }
       if(path==='/')return redirect('/admin/');
       if(path==='/admin')return redirect('/admin/');

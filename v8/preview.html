@@ -60,7 +60,7 @@ body.embed .pv-bar{display:none}
     try { window.close(); } catch (e) {}
     setTimeout(() => {
       if (!window.closed) {
-        location.href = '/v8/?template=' + encodeURIComponent(template) + '&project=' + encodeURIComponent(project);
+        location.href = '/?template=' + encodeURIComponent(template) + '&project=' + encodeURIComponent(project);
       }
     }, 180);
   });
