@@ -103,6 +103,15 @@ export function mountCatalogueBook(root,data,{storageKey='oe-catalogue-page'}={}
     at=spreadOf(at);
     book.classList.toggle('is-single',single());book.classList.toggle('is-cover',at===0);book.classList.toggle('is-closed',!single()&&at===0);book.classList.toggle('is-end',!single()&&at>=total);root.classList.toggle('oe-book-closed',!single()&&at===0);
     book.innerHTML=withZones(single()?page(at,'solo'):page(at-1,'left')+page(at,'right'));
+    const closed=!single()&&at===0,stage=book.closest('.cb-stage');
+    if(closed){
+      book.style.gridTemplateColumns='1fr';book.style.width='var(--cc-page-w)';book.style.maxWidth='var(--cc-page-w)';book.style.margin='0 auto';book.style.transform='none';
+      book.querySelector('.cb-page.left')?.style.setProperty('display','none');
+      if(stage){stage.style.width='var(--cc-page-w)';stage.style.maxWidth='var(--cc-page-w)';stage.style.marginLeft='auto';stage.style.marginRight='auto'}
+    }else if(stage){
+      book.style.gridTemplateColumns='';book.style.width='';book.style.maxWidth='';book.style.margin='';book.style.transform='';
+      stage.style.width='';stage.style.maxWidth='';stage.style.marginLeft='';stage.style.marginRight='';
+    }
     requestAnimationFrame(()=>{book.querySelectorAll('.cb-page').forEach(p=>p.classList.toggle('has-scroll',p.scrollHeight>p.clientHeight+4))});
     count.textContent=single()?(at+1)+' / '+total:(at===0?'封面':at>=total?'封底':at+'-'+(at+1))+' / '+total;
     try{sessionStorage.setItem(storageKey,String(at))}catch(error){console.warn('[OnlyEvent]',error)}
