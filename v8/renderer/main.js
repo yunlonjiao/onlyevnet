@@ -259,10 +259,10 @@ function applyEntryState(){
   const photo=$('.entry-photo');
   if(photo){
     const custom=String(a.image||'').trim();
-    const linked=String(state.heroImage||'').trim();
+    const linked=state.templateId==='03-creator-market'?'':String(state.heroImage||'').trim();
     const kvDesktop=String(a.kvDesktop||'').trim();
     const kvMobile=String(a.kvMobile||'').trim();
-    const src=kvDesktop||kvMobile||((a.imageMode==='custom'&&custom)?custom:(a.imageMode==='linked'?linked:custom));
+    const src=state.templateId==='03-creator-market'?(kvDesktop||kvMobile):(kvDesktop||kvMobile||((a.imageMode==='custom'&&custom)?custom:(a.imageMode==='linked'?linked:custom)));
     const mobileSrc=kvMobile||src;
     const splashSrc=(mobileSrc&&typeof matchMedia==='function'&&matchMedia('(max-width:560px)').matches)?mobileSrc:src;
     photo.style.backgroundImage=splashSrc?'url("'+splashSrc.replace(/"/g,'%22')+'")':'';

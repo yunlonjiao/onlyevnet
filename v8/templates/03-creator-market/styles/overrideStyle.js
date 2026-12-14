@@ -187,4 +187,12 @@ export const overrideStyle=`
  .cm-site .cm-headline .meta .venue-nav{height:40px!important;min-height:40px!important;max-height:40px!important;padding:0 11px!important;max-width:44vw!important;overflow:hidden!important}
  .cm-site .cm-headline .meta .venue-nav svg{width:14px!important;height:14px!important}
 }
+
+/* 03 opening: image only, no sweep bars, overlays or entrance animation. */
+.cm-site .loader .cm-splash-bars,
+.cm-site .loader .cm-entry-info,
+.cm-site .loader .cm-entry-hint{display:none!important}
+.cm-site .loader .cm-entry-gate,
+.cm-site .loader .cm-entry-card,
+.cm-site .loader .entry-photo{animation:none!important;transform:none!important;opacity:1!important}
 `;
