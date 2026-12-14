@@ -9,6 +9,7 @@ export function createModuleControls({getState,getTemplate,guideLabelText,checkp
  if(guestPageRow)guestPageRow.style.display=editor.hideGuestToggle?'none':'';
  // Templates without some first-level pages (03 has no 活动 / 嘉宾) or without custom pages.
  const hiddenPages=getTemplate().studioPages?.hidden||[];
+ const lockedPages=getTemplate().studioPages?.locked||[];
  document.documentElement.dataset.oeHiddenGuide=hiddenPages.includes('guide')?'1':'0';
  hiddenPages.forEach(page=>{const row=el('[data-page-row="'+page+'"]');if(row)row.style.display='none';all('#mNativeApp [data-page="'+page+'"]').forEach(btn=>btn.closest('.page-tree-row')?.remove())});
  /* removeUnusedRows：单页模板不再保留这些页面入口 */
@@ -23,6 +24,7 @@ export function createModuleControls({getState,getTemplate,guideLabelText,checkp
  const customPageRows=el('#customPageRows');
  if(customPageRows)customPageRows.hidden=!customEnabled;
  all('[data-module]').forEach(input=>{/** @type {HTMLInputElement} */ (input).checked=getState().modules?.[input.dataset.module]!==false});
- all('[data-page-row]').forEach(row=>row.classList.toggle('is-disabled',getState().modules?.[row.dataset.pageRow]===false));
+ lockedPages.forEach(page=>{const input=el('[data-page-row="'+page+'"] [data-module]');if(!input)return;(/** @type {HTMLInputElement} */ (input)).checked=true;input.closest('.page-inline-switch')?.remove();});
+ all('[data-page-row]').forEach(row=>row.classList.toggle('is-disabled',getState().modules?.[row.dataset.pageRow]===false&&!lockedPages.includes(row.dataset.pageRow)));
 };
 }
