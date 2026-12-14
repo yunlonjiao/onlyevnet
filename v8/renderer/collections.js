@@ -655,14 +655,8 @@ export function createCollections({qs:$,qsa:qa,escapeHtml:esc,getState,getMode,s
     applyStreetFilter(street||'');
     const link=document.querySelector('a[data-page-link="booths"]');
     if(link)link.click(); else if(window.__oeRouter)window.__oeRouter.showPage('booths');
-    const jumpToTarget=()=>{
-      const target=boothId?document.getElementById('booth-'+boothId):document.querySelector('#booths .booth-directory-rich');
-      if(!target)return;
-      target.scrollIntoView({block:'start',behavior:'auto'});
-      try{window.scrollTo(0,Math.max(0,target.getBoundingClientRect().top+window.scrollY-8))}catch{}
-      target.classList.add('cm-jump-hit');setTimeout(()=>target.classList.remove('cm-jump-hit'),1600);
-    };
-    requestAnimationFrame(jumpToTarget);setTimeout(jumpToTarget,350);setTimeout(jumpToTarget,800);
+    requestAnimationFrame(()=>{try{window.scrollTo(0,0)}catch{}});
+
   }
   function syncCatalogueEditing(){
     const box=mount('catalogue-book');
