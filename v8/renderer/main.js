@@ -331,6 +331,14 @@ function __setlistLive(path,value){
     box.innerHTML=songs.map(t=>'<span>'+t.replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]))+'</span>').join('');
    }catch(err){console.warn('[OnlyEvent]',err)}
  }
+function paintTransitImage(){
+  const el=document.querySelector('#transitMap');
+  if(!el)return;
+  const src=String(state.venueMap?.transitImage||'').trim();
+  el.dataset.oeImage='venueMap.transitImage';
+  el.classList.toggle('empty',!src);
+  el.style.backgroundImage=src?'url("'+src.replace(/"/g,'%22')+'")':'';
+}
 function applyState(next){
    if(next&&Array.isArray(next.socialLinks)&&/^0[5678]/.test(String(next.templateId||""))){next={...next,socialLinks:next.socialLinks.filter(x=>!/摊主|COS|报名/.test(String(x&&x.label||"")))}}
   state={...state,...next};
@@ -340,6 +348,7 @@ function applyState(next){
   applyEntryState();
   applyLifecycleState();
   collections.renderCollections();
+  paintTransitImage();
   participation.renderParticipation();
   renderRecap(state);
   bindEntryTicket();
