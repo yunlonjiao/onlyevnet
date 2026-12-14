@@ -502,5 +502,19 @@ body[data-oe-template="02-scrapbook"] .trip-site #home-guests#home-guests .scrap
   body[data-oe-template="02-scrapbook"] .trip-site #home-guests#home-guests .scrap-guest-identity>.guest-poster-name{font-size:32px!important;margin:6px 0 10px!important}
   body[data-oe-template="02-scrapbook"] .trip-site #home-guests#home-guests .scrap-guest-detail{grid-area:detail!important;padding:20px 18px 24px!important;background:#f9f7ff!important;border-top:1px solid #e2dcf1!important;min-width:0!important}
 }
-}
+
+/* Guest card type scale: labels 12, body 14, platform 14, related 13. */
+body[data-oe-template="02-scrapbook"] .trip-site #home-guests#home-guests .scrap-guest .guest-info-block>b,
+body[data-oe-template="02-scrapbook"] .trip-site #home-guests#home-guests .scrap-guest .guest-platforms>b,
+body[data-oe-template="02-scrapbook"] .trip-site #home-guests#home-guests .scrap-guest .guest-related-note>b{font-size:12px!important;font-weight:800!important;line-height:1.35!important;letter-spacing:.02em!important;color:#293946!important;margin:0 0 6px!important}
+body[data-oe-template="02-scrapbook"] .trip-site #home-guests#home-guests .scrap-guest .guest-info-block .oe-secondary-copy,
+body[data-oe-template="02-scrapbook"] .trip-site #home-guests#home-guests .scrap-guest .guest-info-block p,
+body[data-oe-template="02-scrapbook"] .trip-site #home-guests#home-guests .scrap-guest .guest-info-block span{font-size:14px!important;line-height:1.7!important;font-weight:400!important;color:#5b5364!important}
+body[data-oe-template="02-scrapbook"] .trip-site #home-guests#home-guests .scrap-guest .guest-platform-list a span{font-size:14px!important;font-weight:600!important}
+body[data-oe-template="02-scrapbook"] .trip-site #home-guests#home-guests .scrap-guest .guest-related-links a{font-size:13px!important;font-weight:700!important}
+body[data-oe-template="02-scrapbook"] .trip-site #home-guests#home-guests .scrap-guest .scrap-guest-identity>small{font-size:11px!important;letter-spacing:.14em!important}
+
+body[data-oe-template="02-scrapbook"] .scrap-guest .guest-info-block b,
+body[data-oe-template="02-scrapbook"] .scrap-guest .guest-platforms b,
+body[data-oe-template="02-scrapbook"] .scrap-guest .guest-related-note b{font-size:12px!important;font-weight:800!important;line-height:1.35!important;letter-spacing:.02em!important;color:#293946!important}
 `;
