@@ -85,4 +85,7 @@ export const referenceStyle=`
 .cm-site .kv .cm-hero-slide:before,
 .cm-site .kv .cm-hero-slide:after{content:none!important;display:none!important}
 .cm-site .kv .cm-hero-slide>*{display:none!important}
+
+/* 03 banner has one uploaded image; no slide label overlay. */
+.cm-site .kv .cm-hero-label{display:none!important}
 `;
