@@ -54,7 +54,7 @@ export const catalogueStyle=`
 .cc-site .cb-folio{color:#2b1f4799}
 .cc-site .cb-cover{background-color:#3a2b78;background-image:radial-gradient(circle at 50% 36%,#ffffff40 0 16%,transparent 17%),repeating-conic-gradient(from 0deg at 50% 36%,#ffffff12 0 3deg,transparent 3deg 12deg),linear-gradient(165deg,#b9895a,#d9a066 62%,#ffd27f);color:#fff}
 .cc-site .cb-cover.has-art{background-size:cover}
-.cc-site .cb-cover.has-art:after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 45%,#1b1240cc);pointer-events:none}
+.cc-site .cb-cover.has-art:before{content:"";position:absolute;inset:0;background:linear-gradient(transparent 45%,#1b1240cc);pointer-events:none}
 .cc-site .cb-cover>*{position:relative;z-index:1}
 .cc-site .cb-cover h1{-webkit-text-stroke:2px var(--cc-ink);paint-order:stroke fill;text-shadow:4px 4px 0 var(--cc-pink)}
 .cc-site .cb-cover-badge{position:absolute;top:18px;left:18px;padding:6px 10px;background:#fff;color:var(--cc-ink);border-radius:8px;font-size:11px;font-weight:1000;letter-spacing:.15em;box-shadow:3px 3px 0 var(--cc-ink)}
