@@ -82,9 +82,8 @@ export function createCollectionMediaActions({
     return '<div class="item-media more-maps-editor"><span>更多场地地图（多张时游客可左右滑动）</span>' +
       more.map((map, index) => '<div class="more-map-row" data-more-map="' + index + '">' +
         (map.image ? '<img src="' + escapeHtml(map.image) + '" alt="">' : '') +
-        '<div class="more-map-body"><input data-more-map-title="' + index + '" value="' + escapeHtml(map.title || '') + '" placeholder="名称，例如 二层 / B 馆" aria-label="场地地图名称">' +
         '<div class="more-map-actions">' + (map.image ? '' : '<button type="button" class="more-map-upload" data-more-map-replace="' + index + '">+ 上传</button>') +
-        '<button type="button" class="ghost danger" data-more-map-remove="' + index + '">移除</button></div></div></div>').join('') +
+        '<button type="button" class="ghost danger" data-more-map-remove="' + index + '">移除</button></div></div>').join('') +
       '<button type="button" class="ghost" id="addMoreMap">+ 添加一张场地地图</button></div>';
   }
 
