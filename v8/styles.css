@@ -2210,3 +2210,7 @@ body.m-native-open{overflow:hidden!important;overflow-y:hidden!important}
 /* 03 keeps guide content on home: never expose a separate guide page entry. */
 html[data-oe-hidden-guide="1"] #mNativeApp [data-page="guide"],
 html[data-oe-hidden-guide="1"] .page-nav [data-page-row="guide"]{display:none!important}
+
+
+/* Editor canvas must not show a pure-white slab below short pages (preview keeps site background). */
+body:not(.previewing) .canvas,body:not(.previewing) .live-frame{background:#f4f2f7}
