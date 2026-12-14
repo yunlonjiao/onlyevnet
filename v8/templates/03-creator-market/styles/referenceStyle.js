@@ -75,4 +75,14 @@ export const referenceStyle=`
 .cm-site .cm-ticket:before,.cm-site .cm-ticket:after{display:none!important}
 
 .cm-site .kv{box-shadow:0 3px 14px #0c1a2e40}
+
+/* 03 banner is a single uploaded image: never show old carousel counters or slide overlays. */
+.cm-site .kv .cm-hero-nav,
+.cm-site .kv [data-hero-count],
+.cm-site .kv [class*="hero-index"],
+.cm-site .kv [class*="slide-index"],
+.cm-site .kv [class*="hero-count"]{display:none!important}
+.cm-site .kv .cm-hero-slide:before,
+.cm-site .kv .cm-hero-slide:after{content:none!important;display:none!important}
+.cm-site .kv .cm-hero-slide>*{display:none!important}
 `;
