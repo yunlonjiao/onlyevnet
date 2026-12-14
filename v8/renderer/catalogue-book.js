@@ -122,7 +122,11 @@ export function mountCatalogueBook(root,data,{storageKey='oe-catalogue-page'}={}
     if(busy||next===at||next<0||next>=total+1)return;
     const forward=next>at,reduce=typeof matchMedia==='function'&&matchMedia('(prefers-reduced-motion: reduce)').matches;
     if(reduce){at=next;render();return}
-    busy=true;if(!single())book.classList.remove('is-closed','is-end');
+    busy=true;if(!single()){
+      book.classList.remove('is-closed','is-end');
+      book.style.gridTemplateColumns='';book.style.width='';book.style.maxWidth='';book.style.margin='';book.style.transform='';
+      const stage=book.closest('.cb-stage');if(stage){stage.style.width='';stage.style.maxWidth='';stage.style.marginLeft='';stage.style.marginRight=''}
+    }
     const leaf=document.createElement('div');
     leaf.className='cb-leaf '+(single()?'solo':forward?'right':'left')+(forward?' forward':' back');
     const frontIndex=single()?at:(forward?at:at-1),backIndex=single()?next:(forward?at+1:at-2);
