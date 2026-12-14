@@ -105,9 +105,9 @@ export function mountCatalogueBook(root,data,{storageKey='oe-catalogue-page'}={}
     book.innerHTML=withZones(single()?page(at,'solo'):page(at-1,'left')+page(at,'right'));
     const closed=!single()&&at===0,stage=book.closest('.cb-stage');
     if(closed){
-      book.style.gridTemplateColumns='1fr';book.style.width='100%';book.style.maxWidth='100%';book.style.margin='0 auto';book.style.transform='none';
+      book.style.gridTemplateColumns='1fr';book.style.width='var(--cc-page-w)';book.style.maxWidth='var(--cc-page-w)';book.style.margin='0 auto';book.style.transform='none';
       book.querySelector('.cb-page.left')?.style.setProperty('display','none');
-      if(stage){stage.style.width='100%';stage.style.maxWidth='100%';stage.style.marginLeft='auto';stage.style.marginRight='auto'}
+      if(stage){stage.style.width='var(--cc-page-w)';stage.style.maxWidth='var(--cc-page-w)';stage.style.marginLeft='auto';stage.style.marginRight='auto'}
     }else if(stage){
       book.style.gridTemplateColumns='';book.style.width='';book.style.maxWidth='';book.style.margin='';book.style.transform='';
       stage.style.width='';stage.style.maxWidth='';stage.style.marginLeft='';stage.style.marginRight='';
