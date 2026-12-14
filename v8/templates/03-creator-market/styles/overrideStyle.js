@@ -200,4 +200,7 @@ export const overrideStyle=`
 /* Traffic: image optional; without it the copy takes the full row. */
 .cm-site .cm-transit-map.empty{display:none!important}
 .cm-site .cm-transit:has(.cm-transit-map.empty){grid-template-columns:1fr!important}
+
+/* Empty community images: no placeholder at all. */
+.cm-site .social-image.empty{display:none!important}
 `;
