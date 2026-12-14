@@ -10,10 +10,10 @@ export function createBannerInspector({$, getState, setInspector, inspector, esc
     }));
     inspector.querySelectorAll('[data-banner-remove]').forEach((btn) => btn.addEventListener('click', () => {
       checkpoint();
-      const key = btn.dataset.bannerRemove;
-      setDeep(key, '');
+      setDeep('heroImage', '');
+      setDeep('mobileHeroImage', '');
       save();
-      send({type: 'OE_PATCH_FIELD', path: key, value: ''});
+      send({type: 'OE_REPLACE_STATE', state: getState()});
       open();
     }));
   }

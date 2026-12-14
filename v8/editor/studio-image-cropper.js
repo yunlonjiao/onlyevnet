@@ -186,7 +186,7 @@ $('#imageInput').addEventListener('change',async e=>{
  const contract=editorContractFor(getState().templateId);
  if(contract.bannerNoCrop&&/^(?:heroImage|mobileHeroImage)$/.test(path)){
   const data=await new Promise((resolve,reject)=>{const reader=new FileReader();reader.onload=()=>resolve(String(reader.result||''));reader.onerror=()=>reject(reader.error);reader.readAsDataURL(file)});
-  checkpoint();setDeep(path,data);save();send({type:'OE_REPLACE_STATE',state:getState()});toast('横幅已更新');return;
+  checkpoint();setDeep('heroImage',data);setDeep('mobileHeroImage',data);save();send({type:'OE_REPLACE_STATE',state:getState()});toast('横幅已更新');return;
  }
  const cfg=imageSlotConfig(path);
  try{

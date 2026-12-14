@@ -1,16 +1,7 @@
 /* 03 creator market: an auto-rotating banner built only from images the organizer already supplied. */
 export function heroCarouselItems(state){
-  const out=[];
-  const seen=new Set();
-  const add=(image,label,kind)=>{const src=String(image||'').trim();if(!src||seen.has(src))return;seen.add(src);out.push({src,label:String(label||'').trim(),kind})};
-  add(state?.heroImage||state?.mobileHeroImage,state?.eventName||'活动主视觉','主视觉');
-  (state?.streets||[]).forEach(s=>add(s?.image,s?.name||'街道','街道'));
-  (state?.booths||[]).forEach(b=>{
-    add(b?.logo,b?.name||b?.no||'社团','社团');
-    (b?.products||[]).forEach(p=>add(p?.image,p?.name?p.name+(b?.name?' · '+b.name:''):'制品','制品'));
-  });
-  (state?.participation||[]).forEach(p=>add(p?.image,p?.title||'活动','活动'));
-  return out.slice(0,8);
+  const src=String(state?.heroImage||state?.mobileHeroImage||'').trim();
+  return src?[{src,label:String(state?.eventName||'活动主视觉').trim(),kind:'主视觉'}]:[];
 }
 export function mountHeroCarousel(root,state,{autoplay=false,esc=v=>String(v??''),items=null}={}){
   if(!root)return;
