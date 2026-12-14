@@ -17,7 +17,7 @@ export function createImageInspector({
     if (path === 'heroImage' && editorContractFor(state.templateId).bookHeroCrop) {
       setInspector('封面', '封面图', mediaFieldHtml({label:'封面图',src:current,extraClass:'hero-media-field',upload:'id="replaceImage"',remove:'id="removeImage"'}));
       bindReplace(path);
-       $('#removeImage')?.addEventListener('click', () => { checkpoint(); const old=getDeep(path); setDeep(path, ''); clearImageTwin(state, path, old); save(); send({type: 'OE_REPLACE_STATE', state}); open(path); });
+       $('#removeImage')?.addEventListener('click', () => { checkpoint(); const old=getDeep(path); setDeep(path, ''); clearImageTwin(state, path, old); setDeep('mobileHeroImage', ''); save(); send({type: 'OE_REPLACE_STATE', state}); open(path); });
       return;
     }
     if (path === 'venueMap.image' || /^guide\.items\.\d+\.image$/.test(path)) {
