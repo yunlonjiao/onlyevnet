@@ -2213,3 +2213,7 @@ html[data-oe-hidden-guide="1"] .page-nav [data-page-row="guide"]{display:none!im
 
 
 
+
+/* Main venue-map remove matches the more-maps remove action. */
+.venue-map-media .item-media-row>div:last-child{display:flex!important;justify-content:center!important;background:transparent!important}
+.venue-map-media .item-media-row .media-action-remove{width:auto!important;min-width:0!important;height:32px!important;min-height:32px!important;padding:0 8px!important;border:0!important;border-radius:0!important;background:transparent!important;flex:0 0 auto!important}
