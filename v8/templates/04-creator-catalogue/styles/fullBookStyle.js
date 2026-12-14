@@ -77,4 +77,5 @@ html{background:#e3d4b8}
 
 /* Cover page must not darken the uploaded artwork with a spine inset shadow. */
 .cc-site .cb-page.cb-kind-cover.right{box-shadow:0 12px 28px #2b1f4726!important}
+
 `;
