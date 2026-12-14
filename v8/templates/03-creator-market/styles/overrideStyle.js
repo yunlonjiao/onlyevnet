@@ -207,4 +207,7 @@ export const overrideStyle=`
 
 /* Desktop street banners: half of the old two-column size. */
 @media(min-width:721px){.cm-site .cm-street-banners{grid-template-columns:repeat(4,minmax(0,1fr))!important}}
+
+/* Keep the map lightbox label clear of the rounded image edge. */
+.cm-site .map-image-view>span{bottom:18px!important;line-height:1.2;padding:6px 11px!important}
 `;
