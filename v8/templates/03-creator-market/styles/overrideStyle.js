@@ -175,7 +175,7 @@ export const overrideStyle=`
 }
 
 @media(max-width:720px){
-.cm-site .cm-street-banners{grid-template-columns:repeat(4,minmax(0,1fr))}
+.cm-site .cm-street-banners{grid-template-columns:repeat(2,minmax(0,1fr))}
 .cm-site .cm-market-right{grid-template-columns:repeat(2,minmax(0,1fr))}
 .cm-site .cm-market-right .cm-tile:nth-child(n+4){display:flex!important}
 }
@@ -203,4 +203,8 @@ export const overrideStyle=`
 
 /* Empty community images: no placeholder at all. */
 .cm-site .social-image.empty{display:none!important}
+
+
+/* Desktop street banners: half of the old two-column size. */
+@media(min-width:721px){.cm-site .cm-street-banners{grid-template-columns:repeat(4,minmax(0,1fr))!important}}
 `;
