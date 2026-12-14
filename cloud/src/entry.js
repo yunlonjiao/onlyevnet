@@ -35,6 +35,13 @@ export default {
       if(hostSlug&&path==='/favicon.ico')return new Response(null,{status:204,headers:{'cache-control':'public,max-age=86400'}});
       if(hostSlug)return await serveSlug(req,env,hostSlug,ctx);
       const sp=path.match(/^\/s\/([a-zA-Z0-9_-]+)\/?$/);if(sp&&req.method==='GET')return await serveSlug(req,env,sp[1],ctx);
+      if(path==='/'&&(url.searchParams.has('template')||url.searchParams.has('project'))){
+        const editorUrl=new URL('/v8/',url);editorUrl.search='';
+        const editorResponse=await env.ASSETS.fetch(new Request(editorUrl.toString(),req));
+        const headers=new Headers(editorResponse.headers);
+        headers.set('x-content-type-options','nosniff');headers.set('referrer-policy','strict-origin-when-cross-origin');headers.set('x-frame-options','SAMEORIGIN');headers.set('content-security-policy',CONTENT_SECURITY_POLICY);headers.set('cache-control','no-cache, must-revalidate');
+        return new Response(editorResponse.body,{status:editorResponse.status,statusText:editorResponse.statusText,headers});
+      }
       if(path==='/')return redirect('/admin/');
       if(path==='/admin')return redirect('/admin/');
       const assetResponse=await env.ASSETS.fetch(req);
