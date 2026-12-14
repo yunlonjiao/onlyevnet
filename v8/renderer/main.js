@@ -103,7 +103,7 @@ async function loadCoreCss(){
 }
 const setlistLayoutStyle='.timetable-main .bl-setlist{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}.timetable-main .bl-setlist span{font-size:13px;font-weight:700;line-height:1.5}.custom-page-image.empty{aspect-ratio:auto!important;height:160px!important;min-height:160px!important}';
 const metaPillStyle='.meta .pill,.meta .pill.venue-nav{display:inline-flex!important;align-items:center!important;justify-content:center!important;line-height:1.2!important}.meta .event-status-badge{margin-bottom:0!important}';
-const readableTypeStyle='@media(min-width:821px){.oe-readable-type{font-size:clamp(14px,1.15vw,16px)!important}}'+'.oe-readable-floor{font-size:clamp(10px,0.8vw,12px)!important}';
+const readableTypeStyle='@media(min-width:821px){.oe-readable-type{font-size:clamp(14px,1.15vw,16px)!important}}'+'.oe-readable-floor{font-size:clamp(12px,1vw,14px)!important}';
 let imageObserver=null,imageRaf=0;
 function optimizeImages(root=document.body){
   root.querySelectorAll('img:not([data-oe-optimized])').forEach(node=>{
@@ -179,10 +179,10 @@ function applyReadableType(){
     const style=getComputedStyle(el);
     if(style.display==='none'||style.visibility==='hidden')continue;
     const size=parseFloat(style.fontSize);
-    if(size>0&&size<10)floorParents.add(el);
+    if(size>0&&size<12)floorParents.add(el);
     if(size>0&&size<12&&!inHeading)parents.add(el);
   }
-  floorParents.forEach(el=>{const node=/** @type {HTMLElement} */(el);node.classList.add('oe-readable-floor');node.style.setProperty('font-size','clamp(10px,0.8vw,12px)','important')});
+  floorParents.forEach(el=>{const node=/** @type {HTMLElement} */(el);node.classList.add('oe-readable-floor');node.style.setProperty('font-size','clamp(12px,1vw,14px)','important')});
   if(!window.matchMedia('(min-width:821px)').matches)return;
   parents.forEach(el=>{const node=/** @type {HTMLElement} */(el);node.classList.add('oe-readable-type');node.style.setProperty('font-size','clamp(14px,1.15vw,16px)','important')});
 }
