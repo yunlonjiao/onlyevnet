@@ -196,4 +196,8 @@ export const overrideStyle=`
 .cm-site .loader .cm-entry-gate,
 .cm-site .loader .cm-entry-card,
 .cm-site .loader .entry-photo{animation:none!important;transform:none!important;opacity:1!important}
+
+/* Traffic: image optional; without it the copy takes the full row. */
+.cm-site .cm-transit-map.empty{display:none!important}
+.cm-site .cm-transit:has(.cm-transit-map.empty){grid-template-columns:1fr!important}
 `;
