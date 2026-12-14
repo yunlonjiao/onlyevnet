@@ -285,10 +285,10 @@ function applyEntryState(){
   show('.stub-barcode',a.showBarcode!==false);
   show('.stub-code',a.showTicketNumber!==false);
   const skip=$('#skip');if(skip)skip.hidden=a.showSkip===false;
-  if(state.templateId==='03-creator-market'){
+  if(state.templateId==='03-creator-market'&&!document.documentElement.classList.contains('oe-edit')){
     clearTimeout(window.__oe03EntryTimer);
     const delay=Number(a.autoSkipMs)||2000;
-    window.__oe03EntryTimer=setTimeout(()=>{document.querySelector('#loader')?.classList.add('hide')},delay);
+    window.__oe03EntryTimer=setTimeout(()=>{if(document.documentElement.classList.contains('oe-edit'))return;document.querySelector('#loader')?.classList.add('hide')},delay);
   }
 }
 function previewEntry({play=false}={}){
@@ -309,7 +309,7 @@ function previewEntry({play=false}={}){
     },delay+500);
   }else{
     const autoSkip=Number(state.entryAnimation?.autoSkipMs)||0;
-    if(autoSkip>0)entryPreviewTimer=setTimeout(()=>{loader.classList.remove('entry-playing');loader.classList.add('hide')},autoSkip);
+    if(autoSkip>0)entryPreviewTimer=setTimeout(()=>{if(document.documentElement.classList.contains('oe-edit'))return;loader.classList.remove('entry-playing');loader.classList.add('hide')},autoSkip);
   }
 }
 function hideEntryPreview(){
