@@ -170,9 +170,10 @@ export function createCollections({qs:$,qsa:qa,escapeHtml:esc,getState,getMode,s
     const home=$('#guide-home .guide-home-grid');if(home)home.innerHTML=items.slice(0,homeCount).map((x,i)=>card(x,i,'home')).join('');
     const trafficBox=mount('guide-traffic'),rulesBox=mount('guide-rules');
     if(trafficBox||rulesBox){
-      const traffic=items.filter(x=>x.preset==='traffic'),rules=items.filter(x=>x.preset!=='traffic');
-      if(trafficBox)trafficBox.innerHTML='<div class="guide-detail-content">'+traffic.map((x,i)=>card(x,i,'detail-traffic')).join('')+'</div>';
-      if(rulesBox)rulesBox.innerHTML='<div class="guide-detail-content">'+rules.map((x,i)=>card(x,i,'detail-rules')).join('')+'</div>';
+      const indexed=items.map((x,i)=>({x,i}));
+      const traffic=indexed.filter(o=>o.x.preset==='traffic'),rules=indexed.filter(o=>o.x.preset!=='traffic');
+      if(trafficBox)trafficBox.innerHTML='<div class="guide-detail-content">'+traffic.map(o=>card(o.x,o.i,'detail-traffic')).join('')+'</div>';
+      if(rulesBox)rulesBox.innerHTML='<div class="guide-detail-content">'+rules.map(o=>card(o.x,o.i,'detail-rules')).join('')+'</div>';
     }
     // 05/06 keep the guide inline: prefer the home section over any leftover hidden page, because
     // document order alone used to let the hidden #guide page take the cards.
