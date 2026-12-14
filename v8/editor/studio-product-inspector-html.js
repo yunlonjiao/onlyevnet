@@ -10,8 +10,8 @@ export function productInspectorHtml(booth,product,escapeHtml){
     fieldRow('说明','<textarea data-direct-product-key="note" rows="1">'+escapeHtml(product.note||'')+'</textarea>')
   ],'item-fields product-direct-fields');
   return head+
-    mediaFieldHtml({label:'制品图片',src:product.image,extraClass:'product-direct-media',upload:'data-direct-product-image',remove:'data-direct-product-remove-image'})+
     fields+
+    mediaFieldHtml({label:'制品图片',src:product.image,extraClass:'product-direct-media',upload:'data-direct-product-image',remove:'data-direct-product-remove-image'})+
     '<p class="inspector-note">制品搜索只匹配“名称 + Tag”。</p>'+
     '<div class="item-actions"><button type="button" data-direct-product-delete class="danger">删除制品</button></div>';
 }
