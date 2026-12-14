@@ -9,7 +9,7 @@ export const referenceStyle=`
 .cm-site .hero{padding:16px 0 0}
 .cm-site .hero-grid{display:block;position:relative}
 .cm-site .hero-art{width:100%;min-height:0;height:auto;aspect-ratio:7/1;max-height:190px}
-.cm-site .kv{border-radius:12px;background-position:var(--oe-hero-focal-desktop),center}
+.cm-site .kv{border-radius:0;background-position:var(--oe-hero-focal-desktop),center}
 .cm-kv-fallback{font-size:clamp(28px,4vw,56px);transform:none;text-shadow:3px 3px #806db0;letter-spacing:-.04em}
 .cm-site .kv.empty .cm-kv-fallback{display:none}
 .cm-site .hero-copy{position:absolute;inset:0 24px;border-radius:12px!important;background:linear-gradient(90deg,#0c1a2ecc,#0c1a2e40 60%,transparent);border:0;border-radius:0;padding:0 24px;color:#fff;flex-direction:row;align-items:center;justify-content:space-between;gap:10px 28px}

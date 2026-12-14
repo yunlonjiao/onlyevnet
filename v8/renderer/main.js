@@ -377,7 +377,7 @@ async function handleMessage(m){
   }
   if(m.type==='OE_PATCH_FIELD'){setDeep(m.path,m.value);fields.applyField(m.path,m.value);
      if(__setlistLive)__setlistLive(m.path,m.value);if(m.path!=='heroImage'&&m.path!=='mobileHeroImage')applyEntryState();else{collections.renderProductSpotlight?.();collections.renderCatalogueBook?.()}if(['eventStatus','eventStatusMode','eventStartDateTime','eventEndDateTime'].includes(m.path))applyLifecycleState()}
-  if(m.type==='OE_REPLACE_STATE'){await mountTemplate(m.state?.templateId||DEFAULT_TEMPLATE_ID);state=m.state||{};applyState(state);collections.renderGuide();runtime.initRuntime();requestAnimationFrame(setupHomeMotion)}
+  if(m.type==='OE_REPLACE_STATE'){await mountTemplate(m.state?.templateId||DEFAULT_TEMPLATE_ID);state=m.state||{};applyState(state);collections.renderCollections();collections.renderGuide();runtime.initRuntime();requestAnimationFrame(setupHomeMotion)}
   if(m.type==='OE_SET_MODE'){
     fields.setMode(m.mode);collections.renderBooths();collections.syncCatalogueEditing?.();
     if(m.mode==='preview'&&state.entryAnimation?.enabled!==false)previewEntry({play:false});
