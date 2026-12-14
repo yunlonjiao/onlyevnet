@@ -285,6 +285,11 @@ function applyEntryState(){
   show('.stub-barcode',a.showBarcode!==false);
   show('.stub-code',a.showTicketNumber!==false);
   const skip=$('#skip');if(skip)skip.hidden=a.showSkip===false;
+  if(state.templateId==='03-creator-market'){
+    clearTimeout(window.__oe03EntryTimer);
+    const delay=Number(a.autoSkipMs)||2000;
+    window.__oe03EntryTimer=setTimeout(()=>{document.querySelector('#loader')?.classList.add('hide')},delay);
+  }
 }
 function previewEntry({play=false}={}){
   applyEntryState();
@@ -302,6 +307,9 @@ function previewEntry({play=false}={}){
       loader.classList.remove('entry-playing');
       loader.classList.add('hide');
     },delay+500);
+  }else{
+    const autoSkip=Number(state.entryAnimation?.autoSkipMs)||0;
+    if(autoSkip>0)entryPreviewTimer=setTimeout(()=>{loader.classList.remove('entry-playing');loader.classList.add('hide')},autoSkip);
   }
 }
 function hideEntryPreview(){

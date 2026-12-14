@@ -13,7 +13,7 @@ export const template03=makeIpOnlyTemplate({
 });
 const d=template03.defaults;
 d.tagline='以创作者和同人作品为主角的交流活动。';
-d.entryAnimation={...d.entryAnimation,style:'bilibili-splash',subtitle:'同人创作展 / DOUJIN ONLY',duration:1900};
+d.entryAnimation={...d.entryAnimation,style:'bilibili-splash',subtitle:'同人创作展 / DOUJIN ONLY',duration:1900,autoSkipMs:2000};
 d.modules={...d.modules,activities:false,guests:false,ribbon:false,sponsors:true};
 d.tickets=[
  {id:'t1',name:'一日票',price:'¥40',gift:'当天入场资格\n入场手环一枚',note:'购买与退票规则以主办方指定售票平台为准',image:''},
