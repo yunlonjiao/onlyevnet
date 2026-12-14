@@ -2214,3 +2214,6 @@ html[data-oe-hidden-guide="1"] .page-nav [data-page-row="guide"]{display:none!im
 
 
 
+
+/* Keep the more-map remove action vertically centered with its image. */
+.more-maps-editor .more-map-row:has(img){align-items:center}
