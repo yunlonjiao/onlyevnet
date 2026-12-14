@@ -78,4 +78,10 @@ html{background:#e3d4b8}
 /* Cover page must not darken the uploaded artwork with a spine inset shadow. */
 .cc-site .cb-page.cb-kind-cover.right{box-shadow:0 12px 28px #2b1f4726!important}
 
+
+/* Keep every catalogue page inside the fixed book height, even with portrait map images. */
+.cc-site .cb-book{grid-template-rows:minmax(0,1fr)}
+.cc-site .cb-page{min-height:0;height:100%;overflow:hidden}
+.cc-site .cb-map{min-height:0;overflow:hidden}
+.cc-site .cb-map img{min-height:0;max-height:100%}
 `;
