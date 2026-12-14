@@ -20,4 +20,6 @@ body[data-oe-template="02-scrapbook"] .trip-site #sponsors>header h2 small{displ
 
 body[data-oe-template="02-scrapbook"] #tickets#tickets .scrap-pass aside{border:0!important}
 body[data-oe-template="02-scrapbook"] #tickets#tickets .scrap-pass aside::before{display:none!important;content:none!important}
+
+@media(max-width:900px){body[data-oe-template="02-scrapbook"] #tickets#tickets .scrap-pass{min-height:270px!important}}
 `;
