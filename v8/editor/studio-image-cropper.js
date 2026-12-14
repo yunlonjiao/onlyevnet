@@ -156,7 +156,9 @@ async function apply(){
        setDeep(twinPath,await storeCroppedImage(twinBlob));
      }catch(err){console.warn('[OnlyEvent twin crop]',err);setDeep(twinPath,data)}
    }
-   if(!/^(?:heroImage|mobileHeroImage)$/.test(cropContext.path)&&!/^tickets\.\d+\.image$/.test(cropContext.path))send({type:'OE_REPLACE_STATE',state:getState()});
+   const croppedHero=/^(?:heroImage|mobileHeroImage)$/.test(cropContext.path);
+ if(croppedHero&&editorContractFor(getState().templateId).bannerOnly)send({type:'OE_REPLACE_STATE',state:getState()});
+ if(!croppedHero&&!/^tickets\.\d+\.image$/.test(cropContext.path))send({type:'OE_REPLACE_STATE',state:getState()});
    toast('图片已应用');
    const c=cropContext.returnCollection,i=Number(cropContext.returnIndex),croppedPath=cropContext.path;close();
    const entryImage=/^entryAnimation\./.test(croppedPath)||(editorContractFor(getState().templateId).bookHeroCrop&&croppedPath==='heroImage');

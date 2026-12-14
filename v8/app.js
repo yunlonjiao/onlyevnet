@@ -409,7 +409,7 @@ function openFieldInspector(path){fieldInspectorUi.open(path)}
 const imageSlotController=createImageSlotController({getState:()=>state,getTemplate:()=>activeTemplate,getFrame:()=>previewFrame.frame,presets:CUSTOM_PAGE_PRESETS,resolveImageSlotConfig,imageSlotConfigBaseFor});
 const imageSlotConfig=imageSlotController.config;
 const imageSlotConfigForTwin=imageSlotController.base;
-const cropperController=createCropperController({$,getState:()=>state,send,setDeep,checkpoint,save,toast,storeCroppedImage,imageSlotConfig,imageSlotConfigForTwin,createStudioCropper,loadStudioCropper,openImageInspector,refreshHero:openHeroTitleInspector,renderRecapDialog,openEntryAnimationInspector,openCustomPageItemInspector,openProductInspector,openItemInspector});
+const cropperController=createCropperController({$,getState:()=>state,send,setDeep,checkpoint,save,toast,storeCroppedImage,imageSlotConfig,imageSlotConfigForTwin,createStudioCropper,loadStudioCropper,openImageInspector,refreshHero:()=>activeTemplate.editor?.bannerOnly?openBannerInspector():openHeroTitleInspector(),renderRecapDialog,openEntryAnimationInspector,openCustomPageItemInspector,openProductInspector,openItemInspector});
 const openImageCropper=cropperController.open;
 const closeImageCropper=cropperController.close;
 cropperController.warm();
