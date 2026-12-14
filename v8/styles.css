@@ -2211,3 +2211,6 @@ body.m-native-open{overflow:hidden!important;overflow-y:hidden!important}
 html[data-oe-hidden-guide="1"] #mNativeApp [data-page="guide"],
 html[data-oe-hidden-guide="1"] .page-nav [data-page-row="guide"]{display:none!important}
 
+
+/* Venue maps: keep the remove action at the row end. */
+.venue-map-media .item-media-row:has(img)>div:last-child{justify-content:flex-end!important}

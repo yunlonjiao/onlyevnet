@@ -30,7 +30,7 @@ export function createImageInspector({
         '<div class="item-media"><span>地图关联入口</span><div class="map-links-editor-preview">' +
         (state.venueMap?.links || []).map((x, i) => '<button type="button" class="ghost map-link-edit" data-map-link-index="' + i + '"><span>' + esc(x.label || '链接 ' + (i + 1)) + '</span></button>').join('') +
         '<button type="button" class="ghost" id="addMapLink">＋ 添加关联入口</button></div></div>' :
-        mediaFieldHtml({label:title,src:current,upload:'id="replaceImage"',remove:'id="removeImage"'});
+        mediaFieldHtml({label:title,src:current,extraClass:'venue-map-media',upload:'id="replaceImage"',remove:'id="removeImage"'});
       setInspector(title, isHomeMap ? '图片与关联链接' : title, markup + (path === 'venueMap.image' ? moreMapsMarkup() : ''));
       if (path === 'venueMap.image') bindMoreMaps();
       if (isHomeMap) {
