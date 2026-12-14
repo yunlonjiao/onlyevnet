@@ -1,6 +1,6 @@
 /* 03 carouselStyle styles. Keep source order when editing. */
 export const carouselStyle=`
-.cm-site .kv .cm-hero-slides{position:absolute;inset:0;overflow:hidden;border-radius:inherit}
+.cm-site .kv .cm-hero-slides{position:absolute;inset:0;overflow:hidden;border-radius:0}
 .cm-site .cm-hero-slide{position:absolute;inset:0;background-size:cover;background-position:center;opacity:0;transform:scale(1.03);transition:opacity .8s ease,transform 1.2s ease}
 .cm-site .cm-hero-slide.active{opacity:1;transform:scale(1)}
 .cm-site .cm-hero-label{position:absolute;left:18px;bottom:16px;z-index:2;max-width:min(70%,520px);padding:7px 12px;border-radius:8px;background:#0b0a1ccc;color:#fff;font-size:12px;font-weight:800;line-height:1.35;backdrop-filter:blur(6px)}

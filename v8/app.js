@@ -313,6 +313,7 @@ function openTicketSettingsInspector(){return ensurePageInspectors().then(x=>x.t
 function syncCanvasSelection(path){
  if(/^(?:eventName|date|location|edition|navigationUrl)$/.test(path)){syncStudioPageUI('home',{openContent:false});setPageContentActive({tool:'basic'});return}
  if(/^(?:eventStatus|eventStartDateTime|eventEndDateTime)$/.test(path)){syncStudioPageUI('home',{openContent:false});setPageContentActive({tool:'lifecycle'});return}
+ if(/^(?:heroImage|mobileHeroImage)$/.test(path)&&activeTemplate.editor?.bannerOnly){syncStudioPageUI('home',{openContent:false});setPageContentActive({tool:'banner'});return}
  if(/^heroTitle|^(?:heroImage|mobileHeroImage)$|^tagline$|^sticker\d+$/.test(path)){syncStudioPageUI('home',{openContent:false});setPageContentActive({tool:'hero'});return}
  if(/^ribbonItems\./.test(path)){syncStudioPageUI('home',{openContent:false});setPageContentActive({collection:'ribbonItems'});return}
  if(/^guide\..+\.image$/.test(path))return {label:'指南配图',ratio:16/9,ratioLabel:'指南配图 · 比例 16:9',width:1600,height:900,fixed:true};
@@ -408,7 +409,7 @@ function openFieldInspector(path){fieldInspectorUi.open(path)}
 const imageSlotController=createImageSlotController({getState:()=>state,getTemplate:()=>activeTemplate,getFrame:()=>previewFrame.frame,presets:CUSTOM_PAGE_PRESETS,resolveImageSlotConfig,imageSlotConfigBaseFor});
 const imageSlotConfig=imageSlotController.config;
 const imageSlotConfigForTwin=imageSlotController.base;
-const cropperController=createCropperController({$,getState:()=>state,send,setDeep,checkpoint,toast,storeCroppedImage,imageSlotConfig,imageSlotConfigForTwin,createStudioCropper,loadStudioCropper,openImageInspector,refreshHero:openHeroTitleInspector,renderRecapDialog,openEntryAnimationInspector,openCustomPageItemInspector,openProductInspector,openItemInspector});
+const cropperController=createCropperController({$,getState:()=>state,send,setDeep,checkpoint,save,toast,storeCroppedImage,imageSlotConfig,imageSlotConfigForTwin,createStudioCropper,loadStudioCropper,openImageInspector,refreshHero:openHeroTitleInspector,renderRecapDialog,openEntryAnimationInspector,openCustomPageItemInspector,openProductInspector,openItemInspector});
 const openImageCropper=cropperController.open;
 const closeImageCropper=cropperController.close;
 cropperController.warm();
@@ -478,7 +479,7 @@ function ensureSelectionInspectors(){
  return selectionInspectorsPromise;
 }
 const panelUi=createCollectionPanel({$,state,contentManagerMeta,collectionArray,setInspector,setPageContentActive,renderStudioCollectionRows,esc,presetEntriesFor,contentThumb,openItemInspector,checkpoint,uid,save,send,GUIDE_PRESETS,PARTICIPATION_PRESETS,setLast:(c,i)=>{lastCollection=c;if(i>=0)lastItemIndex=i},syncContentCounts,syncModuleControls:()=>syncModuleControls(),mutateItem});
-const fieldInspectorUi=createFieldInspector({$,getState:()=>state,setInspector,inspector,esc,setWorkspace,syncStudioPageUI,renderPageContentNav,openCollectionManager,setPageContentActive,openItemInspector,openTicketSettingsInspector,openAddressInspector,openLifecycleInspector,openSeoInspector,openHeroTitleInspector,setDeep,send,getDeep,fitTextarea,cleanValue,save,checkpoint});
+const fieldInspectorUi=createFieldInspector({$,getState:()=>state,setInspector,inspector,esc,setWorkspace,syncStudioPageUI,renderPageContentNav,openCollectionManager,setPageContentActive,openItemInspector,openTicketSettingsInspector,openAddressInspector,openLifecycleInspector,openSeoInspector,openHeroTitleInspector,openBannerInspector,setDeep,send,getDeep,fitTextarea,cleanValue,save,checkpoint});
 let simpleInspectorUi=null,pageInspectorsPromise=null;
 function ensurePageInspectors(){
  if(pageInspectorsPromise)return pageInspectorsPromise;

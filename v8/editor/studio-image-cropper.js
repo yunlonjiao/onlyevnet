@@ -2,7 +2,7 @@ import {readStatePath,imageTwinPath} from './studio-image-variants.js';
 import {editorContractFor} from './studio-template-editor.js';
 import {canvasToBlob} from './studio-canvas-download.js';
 
-export function createImageCropper({ $, getState, send, setDeep, checkpoint, toast, storeCroppedImage, imageSlotConfig, imageSlotConfigForTwin, createStudioCropper, loadStudioCropper, openImageInspector, refreshHero, renderRecapDialog, openEntryAnimationInspector, openCustomPageItemInspector, openProductInspector, openItemInspector }){
+export function createImageCropper({ $, getState, send, setDeep, checkpoint, save, toast, storeCroppedImage, imageSlotConfig, imageSlotConfigForTwin, createStudioCropper, loadStudioCropper, openImageInspector, refreshHero, renderRecapDialog, openEntryAnimationInspector, openCustomPageItemInspector, openProductInspector, openItemInspector }){
 let activeCropper=null,cropContext=null,cropStageObserver=null;
 const getCropperModule=loadStudioCropper;
 async function prepareCropFile(file,cfg){
@@ -183,6 +183,11 @@ $('#imageInput').addEventListener('change',async e=>{
  const returnCollection=e.target.dataset.returnCollection||'',returnIndex=e.target.dataset.returnIndex||'';
  e.target.value='';delete e.target.dataset.returnCollection;delete e.target.dataset.returnIndex;
  if(!file||!path)return;
+ const contract=editorContractFor(getState().templateId);
+ if(contract.bannerNoCrop&&/^(?:heroImage|mobileHeroImage)$/.test(path)){
+  const data=await new Promise((resolve,reject)=>{const reader=new FileReader();reader.onload=()=>resolve(String(reader.result||''));reader.onerror=()=>reject(reader.error);reader.readAsDataURL(file)});
+  checkpoint();setDeep(path,data);save();send({type:'OE_REPLACE_STATE',state:getState()});toast('横幅已更新');return;
+ }
  const cfg=imageSlotConfig(path);
  try{
    if(file.size>10*1024*1024)toast('正在准备超大图片…');

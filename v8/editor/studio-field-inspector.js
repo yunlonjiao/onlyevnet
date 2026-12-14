@@ -5,11 +5,12 @@ export function createFieldInspector({
   $, getState, setInspector, inspector, esc, setWorkspace, syncStudioPageUI,
   renderPageContentNav, openCollectionManager, setPageContentActive, openItemInspector,
   openTicketSettingsInspector, openAddressInspector, openLifecycleInspector, openSeoInspector,
-  openHeroTitleInspector, setDeep, send, getDeep, fitTextarea, cleanValue, save, checkpoint
+  openHeroTitleInspector, openBannerInspector, setDeep, send, getDeep, fitTextarea, cleanValue, save, checkpoint
 }) {
   return {
     open(path) {
       const state = getState();
+      const contract = editorContractFor(state.templateId);
       if (path.startsWith('ribbonItems.')) {
         const i = Number(path.split('.')[1]) || 0;
         setWorkspace('pages');
@@ -38,6 +39,7 @@ export function createFieldInspector({
         input.addEventListener('blur', () => save());
         return;
       }
+      if (contract.bannerOnly && ['heroImage', 'mobileHeroImage'].includes(path)) { openBannerInspector(); return; }
       if (path.startsWith('heroTitle') || ['heroImage', 'mobileHeroImage'].includes(path)) { openHeroTitleInspector(); return; }
       const value = getDeep(path);
       setInspector('内容', '编辑文字', fieldEditorHtml(path, value, esc));

@@ -1,3 +1,4 @@
+import {mountHeroCarousel} from '/v8/renderer/hero-carousel.js';
 export function createFields({qs:$,qsa:qa,getMode,setModeState,setDeep,renderTickets,getState}){
   const liveField=path=>document.querySelector('.trip-site [data-oe-field="'+path+'"]')||document.querySelector('[data-oe-field="'+path+'"]');
   const fieldMap={

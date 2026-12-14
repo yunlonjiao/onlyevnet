@@ -14,7 +14,7 @@ export const marketStyle=`
 .cm-site .hero:before,.cm-site .hero:after{display:none}
 .cm-site .hero-grid{display:grid;grid-template-columns:62% minmax(0,1fr);gap:15px;align-items:stretch;min-height:0}
 .cm-site .hero-art{position:relative;order:0;min-height:min(36vw,485px);height:auto}
-.cm-site .kv{position:absolute;inset:0;border:0;border-radius:14px;box-shadow:none;background-color:#ded4f4;background-image:var(--oe-hero-image-desktop),linear-gradient(130deg,var(--secondary) 0%,#ded4f4 45%,#fbc6df 100%);background-size:cover;background-position:var(--oe-hero-focal-desktop),center;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.cm-site .kv{position:absolute;inset:0;border:0;border-radius:0;box-shadow:none;background-color:#ded4f4;background-image:var(--oe-hero-image-desktop),linear-gradient(130deg,var(--secondary) 0%,#ded4f4 45%,#fbc6df 100%);background-size:cover;background-position:var(--oe-hero-focal-desktop),center;display:flex;align-items:center;justify-content:center;overflow:hidden}
 .cm-site .kv:after{display:none}
 .cm-site .kv:before{display:none}
 .cm-site .kv.empty{background-image:linear-gradient(130deg,var(--secondary) 0%,#ded4f4 45%,#fbc6df 100%)!important}
