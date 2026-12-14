@@ -74,4 +74,7 @@ html{background:#e3d4b8}
 
 /* The closed catalogue stage should match the single-page book width. */
 .cc-site .cb-stage:has(.cb-book.is-closed){width:var(--cc-page-w)!important;max-width:var(--cc-page-w)!important;margin-left:auto!important;margin-right:auto!important}
+
+/* Catalogue area: plain white, no beige desk texture around the book. */
+.cc-site #catalogue{background:#fff!important;background-image:none!important}
 `;
