@@ -242,7 +242,7 @@ function syncAdminProject(extra={}){
 }
 const collectionMedia=createCollectionMediaActions({
  getState:()=>state,checkpoint,commit:(...args)=>projectStore.commit(...args),uid,getItemMutations:()=>itemMutations,
- openProduct:openProductInspector,openBoothProducts:openBoothProductManager,getImageInspectorUi:()=>imageInspectorUi,openHeroTitleInspector,isTitleInspectorPath:path=>path==='heroImage'&&activeTemplate.id!=='04-creator-catalogue',
+ openProduct:openProductInspector,openBoothProducts:openBoothProductManager,getImageInspectorUi:()=>imageInspectorUi,openHeroTitleInspector,isTitleInspectorPath:path=>path==='heroImage'&&activeTemplate.id!=='04-creator-catalogue'&&!activeTemplate.editor?.bannerOnly,
  inspector,$,setDeep,cleanupDeletedReferencesIn,escapeHtml:esc,guideLabelText,customPageKey,guestPlatformName,collectionArrayFor,collectionPathFor,extraInspectorHtml
 });
 const collectionArray=collectionMedia.collectionArray;
@@ -370,7 +370,7 @@ bindRendererMessages({
   const f=$('#fieldInput');if(f&&f.dataset.path===path)f.value=value;
   const linked=inspector.querySelector('[data-sync-path="'+CSS.escape(path)+'"]');if(linked)linked.value=value;
  },
- onSelectImage(path){document.querySelectorAll('[data-content-manager]').forEach(x=>x.classList.remove('active'));syncCanvasSelection(path);openImageInspector(path)},
+ onSelectImage(path){document.querySelectorAll('[data-content-manager]').forEach(x=>x.classList.remove('active'));syncCanvasSelection(path);if(activeTemplate.editor?.bannerOnly&&/^(?:heroImage|mobileHeroImage)$/.test(path))openBannerInspector();else openImageInspector(path)},
  onCustomPage(id){const key=customPageKey(id);setWorkspace('pages');syncStudioPageUI(key,{openContent:false});renderPageContentNav(key,{openDefault:false});openCustomPageSettings(id)},
  onCustomItem(id,index){const key=customPageKey(id);setWorkspace('pages');syncStudioPageUI(key,{openContent:false});renderPageContentNav(key,{openDefault:false});$('#pageContentNav')?.querySelector('[data-custom-page-nav="items"]')?.classList.add('active');openCustomPageItemsManager(id,index);openCustomPageItemInspector(id,index)},
  onCollection(collection){const page=collectionStudioPage(collection);setWorkspace('pages');syncStudioPageUI(page,{openContent:false});renderPageContentNav(page,{openDefault:false});openCollectionManager(collection);setPageContentActive({collection});showInspectorEmpty()},
