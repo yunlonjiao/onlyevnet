@@ -20,7 +20,7 @@ export function createCollections({qs:$,qsa:qa,escapeHtml:esc,getState,getMode,s
       if(img.dataset.oeImageGuard==='1')return;
       img.dataset.oeImageGuard='1';
       // 所有内容图片都能点开放大（和 01/02 一样）
-      if(!img.closest('[data-product-lightbox]')&&!img.closest('#loader')&&!img.closest('.inspector')&&!img.closest('.sidebar')){
+      if(!img.closest('[data-product-lightbox]')&&!img.closest('.spotlight-feature-art')&&!img.closest('.spotlight-tile-art')&&!img.closest('.cm-tile-art')&&!img.closest('#loader')&&!img.closest('.inspector')&&!img.closest('.sidebar')){
         img.dataset.productLightbox=img.currentSrc||img.getAttribute('src')||'';
         img.style.cursor='zoom-in';
       }
@@ -648,16 +648,30 @@ export function createCollections({qs:$,qsa:qa,escapeHtml:esc,getState,getMode,s
         const jump=e.target.closest?.('[data-street-jump]');
         if(jump){e.preventDefault();goBooths(jump.dataset.streetJump||'');return}
         const tile=e.target.closest?.('[data-spotlight-booth]');
-        if(tile&&!e.target.closest?.('[data-spotlight-step]')){e.preventDefault();goBooths('',tile.dataset.spotlightBooth||'');}
+        if(tile&&!e.target.closest?.('[data-spotlight-step]')){e.preventDefault();goBooths('',tile.dataset.spotlightBooth||'',tile.dataset.spotlightProduct||'',tile.dataset.spotlightProductName||'');}
       });
     }
   }
-  function goBooths(street,boothId){
+  function goBooths(street,boothId,productId,productName){
     applyStreetFilter(street||'');
     const link=document.querySelector('a[data-page-link="booths"]');
     if(link)link.click(); else if(window.__oeRouter)window.__oeRouter.showPage('booths');
-    requestAnimationFrame(()=>{try{window.scrollTo(0,0)}catch{}});
-
+    const focus=()=>{
+      if(productId){
+        const tab=document.querySelector('[data-directory-view-btn="products"]');
+        if(tab&&tab.getAttribute('aria-selected')!=='true')tab.click();
+        const find=()=>document.querySelector('[data-directory-card][data-kind="product"][data-product-id="'+String(productId).replace(/"/g,'')+'"]');
+        let card=find();
+        if(!card&&productName){
+          const input=document.querySelector('[data-directory-search]');
+          if(input){input.value=productName;input.dispatchEvent(new Event('input',{bubbles:true}))}
+          card=find();
+        }
+        if(card){card.scrollIntoView({block:'center',behavior:'auto'});card.classList.add('cm-jump-hit');setTimeout(()=>card.classList.remove('cm-jump-hit'),1600);return}
+      }
+      try{window.scrollTo(0,0)}catch{}
+    };
+    requestAnimationFrame(focus);setTimeout(focus,220);
   }
   function syncCatalogueEditing(){
     const box=mount('catalogue-book');

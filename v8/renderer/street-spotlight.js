@@ -89,7 +89,7 @@ export function mountProductTiles(root,items,{count=6,esc=v=>String(v??''),stora
     }catch(error){console.warn('[OnlyEvent]',error)}
   }
   const art=p=>p.image?'<img src="'+esc(p.image)+'" alt="'+esc(p.name)+'" loading="lazy" decoding="async">':'<span class="cm-tile-ph" aria-hidden="true">'+(p.tag?esc(p.tag):'')+'</span>';
-  root.innerHTML=order.slice(0,count).map(p=>'<a class="cm-tile" href="#booths" data-target-mode="page" data-page-link="booths" data-spotlight-booth="'+esc(p.boothId)+'" data-product-edit-booth="'+p.boothIndex+'" data-product-edit-index="'+p.productIndex+'">'
+  root.innerHTML=order.slice(0,count).map(p=>'<a class="cm-tile" href="#booths" data-target-mode="page" data-page-link="booths" data-spotlight-booth="'+esc(p.boothId)+'" data-spotlight-product="'+esc(p.id)+'" data-spotlight-product-name="'+esc(p.name)+'" data-product-edit-booth="'+p.boothIndex+'" data-product-edit-index="'+p.productIndex+'">'
     +'<span class="cm-tile-art">'+art(p)+'</span>'
     +'<b>'+esc(p.name||'')+'</b></a>').join('');
 }
