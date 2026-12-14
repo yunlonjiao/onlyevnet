@@ -74,4 +74,7 @@ html{background:#e3d4b8}
 
 /* The closed catalogue stage should match the single-page book width. */
 .cc-site .cb-stage:has(.cb-book.is-closed){width:var(--cc-page-w)!important;max-width:var(--cc-page-w)!important;margin-left:auto!important;margin-right:auto!important}
+
+/* Cover page must not darken the uploaded artwork with a spine inset shadow. */
+.cc-site .cb-page.cb-kind-cover.right{box-shadow:0 12px 28px #2b1f4726!important}
 `;
