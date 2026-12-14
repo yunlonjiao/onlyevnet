@@ -158,7 +158,8 @@ async function apply(){
    }
    const croppedHero=/^(?:heroImage|mobileHeroImage)$/.test(cropContext.path);
  if(croppedHero&&editorContractFor(getState().templateId).bannerOnly)send({type:'OE_REPLACE_STATE',state:getState()});
- if(!croppedHero&&!/^tickets\.\d+\.image$/.test(cropContext.path))send({type:'OE_REPLACE_STATE',state:getState()});
+ const isTicketImage=/^tickets\.\d+\.image$/.test(cropContext.path);
+ if(!croppedHero&&(!isTicketImage||editorContractFor(getState().templateId).entryAnimationMode==='book'))send({type:'OE_REPLACE_STATE',state:getState()});
    toast('图片已应用');
    const c=cropContext.returnCollection,i=Number(cropContext.returnIndex),croppedPath=cropContext.path;close();
    const entryImage=/^entryAnimation\./.test(croppedPath)||(editorContractFor(getState().templateId).bookHeroCrop&&croppedPath==='heroImage');
