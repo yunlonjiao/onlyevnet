@@ -81,19 +81,7 @@ export function bindEditorEvents({getMode,getState,setDeep,send,router,openGiftL
       }
       router.showPage(page);
       if(page==='activities'&&kind==='participation')resetActivityFilters();
-      if(kind==='street')requestAnimationFrame(()=>{
-        const name=id||String(explore.querySelector('span')?.textContent||'').trim();
-        const pick=[...document.querySelectorAll('[data-street-pick]')].find(b=>String(b.dataset.streetPick||'')===name||String(b.textContent||'').trim().startsWith(name));
-        if(pick)pick.click();
-        setTimeout(()=>{
-          const cards=[...document.querySelectorAll('#booths [data-directory-card][data-kind="booth"]')].filter(c=>!c.hidden);
-          const target=cards[0]||document.querySelector('#booths .booth-directory-rich');
-          if(!target)return;
-          target.scrollIntoView({block:'start',behavior:'smooth'});
-          target.classList.add('cm-jump-hit');setTimeout(()=>target.classList.remove('cm-jump-hit'),1600);
-        },160);
-      });
-      if(kind!=='page'&&kind!=='street'&&id)requestAnimationFrame(()=>{
+      if(kind!=='page'&&id)requestAnimationFrame(()=>{
         const selector=kind==='booth'?'#booth-'+CSS.escape(id):kind==='participation'?'#participation-'+CSS.escape(id):kind==='guest'?'#guest-'+CSS.escape(id):kind==='guide'?'#guide-'+CSS.escape(id):kind==='customitem'?'#customitem-'+CSS.escape(id):'';
         if(selector)document.querySelector(selector)?.scrollIntoView({behavior:'smooth',block:'start'});
       });

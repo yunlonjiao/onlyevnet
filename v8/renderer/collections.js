@@ -667,21 +667,11 @@ export function createCollections({qs:$,qsa:qa,escapeHtml:esc,getState,getMode,s
           if(input){input.value=productName;input.dispatchEvent(new Event('input',{bubbles:true}))}
           card=find();
         }
-        if(card){card.scrollIntoView({block:'center',behavior:'auto'});card.classList.add('cm-jump-hit');setTimeout(()=>card.classList.remove('cm-jump-hit'),1600);return}
+        if(card){card.scrollIntoView({block:'center',behavior:'auto'});return}
       }
       try{window.scrollTo(0,0)}catch{}
     };
     requestAnimationFrame(focus);setTimeout(focus,220);
-    if(street){
-      const focusStreet=()=>{
-        const cards=[...document.querySelectorAll('#booths [data-directory-card][data-kind="booth"]')].filter(c=>!c.hidden);
-        const target=cards[0]||document.querySelector('#booths .booth-directory-rich');
-        if(!target)return;
-        target.scrollIntoView({block:'start',behavior:'auto'});
-        target.classList.add('cm-jump-hit');setTimeout(()=>target.classList.remove('cm-jump-hit'),1600);
-      };
-      setTimeout(focusStreet,320);setTimeout(focusStreet,760);
-    }
   }
   function syncCatalogueEditing(){
     const box=mount('catalogue-book');
