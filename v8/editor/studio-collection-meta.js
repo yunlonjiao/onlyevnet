@@ -8,5 +8,5 @@ export const collectionMeta={
  guide:{title:'指南内容',fields:[['title','标题'],['label','英文小标题'],['text','说明']]},
  guests:{title:'嘉宾',fields:[['name','姓名 / 团体名称'],['role','身份标签'],['works','代表作 / 主要内容'],['intro','介绍'],['publishAt','定时公开（可选）']]},
  booths:{title:'摊位',fields:[['no','摊位号'],['street','街道'],['name','社团名'],['type','分类'],['intro','简介']]},
- updates:{title:'重要更新',fields:[['date','日期'],['title','更新内容'],['publishAt','定时公开（可选）']]},socialLinks:{title:'社群入口',fields:[['label','名称'],['note','说明'],['url','链接']]},sponsors:{title:'赞助支持',fields:[['name','名称'],['level','级别'],['url','链接']]}
+ updates:{title:'重要更新',fields:[['date','日期'],['title','更新内容'],['publishAt','定时公开（可选）']]},socialLinks:{title:'社群入口',fields:[['label','名称'],['note','说明'],['url','链接']]},sponsors:{title:'赞助支持',fields:[['name','名称'],['level','级别']]}
 };
