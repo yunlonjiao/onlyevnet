@@ -2,7 +2,7 @@
 let cropperPromise;
 export function loadStudioCropper(){
  // @ts-expect-error CDN ESM fallback has no local type declarations
- if(!cropperPromise)cropperPromise=import('/v8/vendor/cropperjs.js').catch(()=>import('https://cdn.jsdelivr.net/npm/cropperjs@2.2.0/+esm')).catch(error=>{cropperPromise=null;throw error});
+ if(!cropperPromise)cropperPromise=import('/v8/vendor/cropperjs.js').catch(()=>import('/v8/vendor/cropperjs.js?v=retry1')).catch(error=>{cropperPromise=null;throw error});
  return cropperPromise;
 }
 /** @param {{$toCanvas?:Function, width?:number, height?:number}} selection @param {{width?:number,height?:number,ratio?:number,maxSize?:number,quality?:number}} [options] */
