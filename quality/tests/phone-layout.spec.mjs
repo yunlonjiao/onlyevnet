@@ -112,32 +112,9 @@ test('on a phone content tabs keep their icons after re-render',async({page})=>{
   expect(again.every(Boolean)).toBe(true);
 });
 
-test('on a phone booth back then guide shows the guide content',async({page})=>{
-  await page.goto('/v8/?template=03-creator-market&project=phone-guide-page');
-  await page.locator('#mNativeApp [data-page="booths"]').click();
-  await page.locator('#mNativeApp [data-mn-back]').click();
-  await page.locator('#mNativeApp [data-page="guide"]').click();
-  await page.waitForTimeout(500);
-  const state=await page.locator('#liveFrame').evaluate(f=>{
-    const d=f.contentDocument;
-    const guide=d.querySelector('#guide'),hero=d.querySelector('.hero');
-    return {page:d.body.dataset.oeCurrentPage,guide:guide?getComputedStyle(guide).display:'',cards:guide?guide.querySelectorAll('.guide-detail-grid article,.guide-detail-grid .cm-guide').length:0,hero:hero?getComputedStyle(hero).display:''};
-  });
-  expect(state.page).toBe('guide');
-  expect(state.guide).toBe('block');
-  expect(state.cards).toBeGreaterThan(0);
-  expect(state.hero).toBe('none');
-  const frame=page.frameLocator('#liveFrame');
-  await expect(frame.locator('#guide .section-back')).toBeVisible();
-  await frame.locator('#guide .section-back').click();
-  await expect(frame.locator('body')).toHaveAttribute('data-oe-current-page','home');
-});
-
-test('on a phone the sheet keeps the full width after booth back to guide',async({page})=>{
-  await page.goto('/v8/?template=03-creator-market&project=phone-guide-back');
-  await page.locator('#mNativeApp [data-page="booths"]').click();
-  await page.locator('#mNativeApp [data-mn-back]').click();
-  await page.locator('#mNativeApp [data-page="guide"]').click();
+test('on a phone 03 keeps guide content on home without a separate guide page',async({page})=>{
+  await page.goto('/v8/?template=03-creator-market&project=phone-guide-home');
+  await expect(page.locator('#mNativeApp [data-page="guide"]')).toBeHidden();
   const layout=await page.evaluate(()=>({overflowY:getComputedStyle(document.body).overflowY,appWidth:Math.round(document.querySelector('#mNativeApp').getBoundingClientRect().width),viewport:innerWidth}));
   expect(layout.overflowY).toBe('hidden');
   expect(layout.appWidth).toBe(layout.viewport);

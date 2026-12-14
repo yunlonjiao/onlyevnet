@@ -8,7 +8,9 @@ export function createModuleControls({getState,getTemplate,guideLabelText,checkp
  const editor=getTemplate().editor||{};
  if(guestPageRow)guestPageRow.style.display=editor.hideGuestToggle?'none':'';
  // Templates without some first-level pages (03 has no 活动 / 嘉宾) or without custom pages.
- (getTemplate().studioPages?.hidden||[]).forEach(page=>{const row=el('[data-page-row="'+page+'"]');if(row)row.style.display='none'});
+ const hiddenPages=getTemplate().studioPages?.hidden||[];
+ document.documentElement.dataset.oeHiddenGuide=hiddenPages.includes('guide')?'1':'0';
+ hiddenPages.forEach(page=>{const row=el('[data-page-row="'+page+'"]');if(row)row.style.display='none';all('#mNativeApp [data-page="'+page+'"]').forEach(btn=>btn.closest('.page-tree-row')?.remove())});
  /* removeUnusedRows：单页模板不再保留这些页面入口 */
  (editor.removePageRows||[]).forEach(k=>{all('[data-page-row="'+k+'"]').forEach(r=>r.remove())});
  const guideRow=el('[data-page-row="guide"]');if(guideRow){const span=guideRow.querySelector('span:last-child');if(span)span.textContent=guideLabelText()} /* 按活动类型命名指南页 */
