@@ -655,12 +655,13 @@ export function createCollections({qs:$,qsa:qa,escapeHtml:esc,getState,getMode,s
     applyStreetFilter(street||'');
     const link=document.querySelector('a[data-page-link="booths"]');
     if(link)link.click(); else if(window.__oeRouter)window.__oeRouter.showPage('booths');
-    requestAnimationFrame(()=>{
+    const jumpToTarget=()=>{
       const target=boothId?document.getElementById('booth-'+boothId):document.querySelector('#booths .booth-directory-rich');
       if(!target)return;
-      target.scrollIntoView({block:'start',behavior:'smooth'});
+      target.scrollIntoView({block:'start',behavior:'auto'});
       target.classList.add('cm-jump-hit');setTimeout(()=>target.classList.remove('cm-jump-hit'),1600);
-    });
+    };
+    requestAnimationFrame(jumpToTarget);setTimeout(jumpToTarget,350);setTimeout(jumpToTarget,800);
   }
   function syncCatalogueEditing(){
     const box=mount('catalogue-book');
