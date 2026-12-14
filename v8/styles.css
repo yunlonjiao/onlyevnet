@@ -2214,3 +2214,6 @@ html[data-oe-hidden-guide="1"] .page-nav [data-page-row="guide"]{display:none!im
 
 /* Venue maps: keep the remove action at the row end. */
 .venue-map-media .item-media-row:has(img)>div:last-child{justify-content:flex-end!important}
+
+/* Image media actions always sit at the row end. */
+.inspector-body .item-media-row:has(img)>div:last-child{justify-content:flex-end!important}
