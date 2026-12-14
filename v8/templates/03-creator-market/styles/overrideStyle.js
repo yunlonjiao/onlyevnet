@@ -12,6 +12,7 @@ export const overrideStyle=`
 .cm-site .hero .cm-kv-fallback{display:none!important}
 .cm-site .nav .wrap>.btn{display:inline-flex!important}
 .cm-site .nav .wrap>.btn[href="#"]{display:none!important}
+.cm-site #tickets .ticket-gift-image{border:0!important;box-shadow:none!important;border-radius:14px!important;overflow:hidden!important}
 .cm-site #tickets .ticket-gift-image img{width:100%!important;height:100%!important;max-width:none!important;max-height:none!important;object-fit:cover!important;border-radius:10px}
 .cm-site #tickets .gift,.cm-site #tickets .gift span{white-space:pre-line}
 .cm-site .cm-tile-art{aspect-ratio:1/1;min-height:0;flex:0 0 auto}
