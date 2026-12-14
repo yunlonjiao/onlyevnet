@@ -185,7 +185,7 @@ export function createCollections({qs:$,qsa:qa,escapeHtml:esc,getState,getMode,s
     const maps=venueMapList(map),first=maps[0]?.image||'';
     box.dataset.oeImage='venueMap.image';box.classList.toggle('has-map',!!first);box.classList.toggle('has-map-carousel',maps.length>1);
     // One map keeps the original single-image markup; several maps become a swipeable carousel.
-    box.innerHTML=maps.length>1?mapCarouselMarkup(maps,esc):first?'<button class="map-image-view" type="button" data-product-lightbox="'+esc(first)+'" aria-label="查看场地图大图"><img src="'+esc(first)+'" alt="活动场地图"><span>查看大图 ↗</span></button>':'<div class="map-static-placeholder"><b>场地图</b><span>主办方暂未上传场地图</span></div>';
+    box.innerHTML=maps.length>1?mapCarouselMarkup(maps,esc):first?'<button class="map-image-view" type="button" data-product-lightbox="'+esc(first)+'" aria-label="查看场地图大图"><img src="'+esc(first)+'" alt="活动场地图"></button>':'<div class="map-static-placeholder"><b>场地图</b><span>主办方暂未上传场地图</span></div>';
     if(maps.length>1)bindMapCarousels(box);
     const firstLevelPages=new Set(['booths','activities','guests','guide',...(state.customPages||[]).map(p=>'custom-'+p.id)]);
     const links=(map.links||[]).map((item,index)=>({item,index})).filter(({item})=>{
