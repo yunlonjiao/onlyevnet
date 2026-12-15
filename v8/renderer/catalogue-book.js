@@ -303,4 +303,9 @@ export const catalogueBookStyle=`
 .cb-rules{display:grid;gap:10px}.cb-rules p{margin:4px 0 0;font-size:12px;line-height:1.6;white-space:pre-line}
 @media(max-width:760px){.cb-socials{grid-template-columns:1fr 1fr}.cb-cuts{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:repeat(3,minmax(0,1fr))}.cb-works{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:repeat(4,minmax(0,1fr))}}
 @media(prefers-reduced-motion:reduce){.cb-leaf{transition:none}}
+
+/* Page turns use a flat fade so text is not perspective-scaled during the flip. */
+.cb-leaf{transition:opacity .24s ease!important;transform:none!important;transform-style:flat!important}
+.cb-leaf.right.turning,.cb-leaf.left.turning,.cb-leaf.solo.forward.turning,.cb-leaf.solo.back.turning{transform:none!important;opacity:0!important}
+.cb-leaf-face.back{display:none!important}
 `;
