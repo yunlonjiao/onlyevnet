@@ -10,13 +10,13 @@ export const referenceStyle=`
 
 .tp-site .hero-grid{max-width:900px;gap:0;justify-items:center}
 .tp-site .oe-page-view,.tp-site #activities,.tp-site #guests,.tp-site #guide{padding-top:28px!important}.tp-site .oe-page-view .wrap>.head:first-child{margin-top:0!important}.tp-site .tp-brand-mark{font-size:22px;color:var(--tp-pink)}
-.tp-title{background:none!important;border:0!important;box-shadow:none;padding:0!important;text-align:center;width:100%}
+.tp-title{background:none!important;border:0!important;box-shadow:none!important;border-radius:0!important;padding:0!important;text-align:center;width:100%}
 .tp-title:before{display:none!important}
 .tp-site .hero h1{font-size:clamp(34px,6.4vw,80px);letter-spacing:.02em;margin:6px 0 20px}
 .tp-site .hero-art{order:0;width:min(640px,100%);max-width:640px;margin:0 auto 22px;aspect-ratio:16/10;position:relative;z-index:1}
 .tp-site .hero-art:before,.tp-site .hero-art:after{display:none}
 .tp-site .kv{border-radius:10px;box-shadow:0 0 0 8px #fff,0 0 0 11px var(--tp-brown)}
-.tp-detail{order:1;background:none!important;border:0!important;box-shadow:none;padding:0!important;text-align:center;width:100%;max-width:640px}
+.tp-detail{order:1;background:none!important;border:0!important;box-shadow:none!important;border-radius:0!important;padding:0!important;text-align:center;width:100%;max-width:640px}
 .tp-detail:before{display:none!important}
 .tp-rows{display:block!important;margin:0 0 20px;border:2px solid var(--tp-brown);border-radius:10px;overflow:hidden;background:#fff}
 .tp-row{display:grid;grid-template-columns:92px minmax(0,1fr);text-align:left;border-top:1px solid var(--tp-line)}.tp-row:first-child{border-top:0}
