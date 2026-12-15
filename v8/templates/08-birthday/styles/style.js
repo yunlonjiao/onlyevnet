@@ -270,4 +270,9 @@ html[data-oe-template="08-birthday"] #guide .guide-access-media img{position:sta
  .bd-site .bd-step{grid-template-columns:40px minmax(0,1fr);gap:4px 12px}.bd-site .bd-step-time{grid-column:2}.bd-site .bd-step-body{grid-column:2}
  .bd-site .timeline-row{grid-template-columns:72px minmax(0,1fr);gap:4px 12px}.bd-site .timeline-row:before{left:80px}.bd-site .timeline-row time{font-size:14px;padding:5px 9px}
  .bd-site .bd-guest{grid-template-columns:84px minmax(0,1fr)}.bd-site .head .section-back{position:static;margin-top:6px}
-}`;
+}
+/* 08 featured activities: same clean treatment as 07, no media gradient, white copy or text shadow. */
+.bd-site #participation .featured-activity-card .featured-activity-media::after{display:none!important;content:none!important;background:none!important}
+.bd-site #participation .featured-activity-card .featured-activity-copy,
+.bd-site #participation .featured-activity-card .featured-activity-copy *{color:#000!important;text-shadow:none!important;filter:none!important;-webkit-text-fill-color:#000!important}
+`;
