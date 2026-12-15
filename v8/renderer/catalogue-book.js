@@ -116,17 +116,20 @@ export function mountCatalogueBook(root,data,{storageKey='oe-catalogue-page'}={}
     busy=true;if(!single())book.classList.remove('is-closed','is-end');
     const leaf=document.createElement('div');
     leaf.className='cb-leaf '+(single()?'solo':forward?'right':'left')+(forward?' forward':' back');
-    const frontIndex=single()?at:(forward?at:at-1),backIndex=single()?next:(forward?at+1:at-2);
     leaf.innerHTML='<div class="cb-leaf-face front"></div><div class="cb-leaf-face back"></div>';
-    // Underneath, the pages that the turning leaf reveals.
+    // Replace only the page the turning leaf reveals; the other page changes at the end.
+    if(single())book.innerHTML=withZones(page(next,'solo'));
+    else if(forward){const right=book.querySelector('.cb-page.right');if(right)right.outerHTML=page(next,'right')}
+    else{const left=book.querySelector('.cb-page.left');if(left)left.outerHTML=page(next-1,'left')}
     book.appendChild(leaf);
     requestAnimationFrame(()=>requestAnimationFrame(()=>leaf.classList.add('turning')));
     setTimeout(()=>{
       if(at<0||next<=0||next>=total){at=next;busy=false;render();return}
       leaf.remove();
       at=next;busy=false;
-      if(single())book.innerHTML=withZones(page(at,'solo'));
-      else{const left=book.querySelector('.cb-page.left'),right=book.querySelector('.cb-page.right');if(left)left.outerHTML=page(at-1,'left');if(right)right.outerHTML=page(at,'right')}
+      if(single()){}
+      else if(forward){const left=book.querySelector('.cb-page.left');if(left)left.outerHTML=page(at-1,'left')}
+      else{const right=book.querySelector('.cb-page.right');if(right)right.outerHTML=page(at,'right')}
       book.classList.toggle('is-cover',at===0);book.classList.toggle('is-end',at>=total);root.classList.toggle('oe-book-closed',at===0);
       count.textContent=(at===0?'封面':at>=total?'封底':at+'-'+(at+1))+' / '+total;
       try{sessionStorage.setItem(storageKey,String(at))}catch(error){console.warn('[OnlyEvent]',error)}
@@ -318,10 +321,6 @@ export const catalogueBookStyle=`
 
 
 
-/* Blank sheet flips in 3D; text stays on the static spread until the turn completes. */
-.cb-leaf{transition:transform .6s cubic-bezier(.3,.7,.2,1),opacity 0s linear .3s!important}
-.cb-leaf.turning{opacity:0!important}
-.cb-leaf .cb-page>*{visibility:hidden!important}
 
 .cb-leaf-face{background:var(--cc-cream);border-radius:14px;box-shadow:0 12px 28px #2b1f4726}
 `;
