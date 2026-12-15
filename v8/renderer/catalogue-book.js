@@ -308,7 +308,4 @@ export const catalogueBookStyle=`
 .cb-leaf{transition:opacity .24s ease!important;transform:none!important;transform-style:flat!important}
 .cb-leaf.right.turning,.cb-leaf.left.turning,.cb-leaf.solo.forward.turning,.cb-leaf.solo.back.turning{transform:none!important;opacity:0!important}
 .cb-leaf-face.back{display:none!important}
-
-/* Turning leaf is a blank paper sheet; text and artwork never animate. */
-.cb-leaf .cb-page>*{visibility:hidden!important}
 `;
