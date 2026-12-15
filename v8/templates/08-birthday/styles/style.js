@@ -301,4 +301,8 @@ html[data-oe-template="08-birthday"] #activities .bd-step .bd-step-time{justify-
 
 /* final08 keeps the number absolutely pinned; make it a normal centered grid item instead. */
 html[data-oe-template="08-birthday"] #activities .bd-step .bd-step-no{position:static!important;left:auto!important;top:auto!important;justify-self:center!important;align-self:center!important;grid-column:1!important}
+
+/* 08 sponsor card: center the name, level and action underneath the image. */
+.bd-site .bd-sponsor{text-align:center!important}
+.bd-site .bd-sponsor>*{justify-self:center!important;text-align:center!important}
 `;
