@@ -6,4 +6,9 @@ export const featuredShape=`
 .tp-site #participation .featured-activity-card .featured-activity-media,.tp-site #participation .featured-activity-card .featured-activity-media.is-empty{width:104px!important;height:104px!important;min-height:0!important;aspect-ratio:1!important;border-radius:50%;overflow:hidden;border:3px solid var(--tp-brown)!important}
 .tp-site #participation .featured-activity-card .featured-activity-media.is-empty span{display:none}
 .tp-site #participation .featured-activity-copy{padding:0!important}
+
+
+/* Once an activity image is uploaded, do not show the fallback gradient or a gradient card. */
+.tp-site #participation .featured-activity-card:has(.featured-activity-media img){background:var(--tp-paper)!important;background-image:none!important}
+.tp-site #participation .featured-activity-media:has(img){background:none!important}
 `;
