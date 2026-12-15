@@ -306,4 +306,12 @@ export const catalogueBookStyle=`
 
 
 
+
+/* 2D page slide: text keeps its size during the turn. */
+.cb-leaf{transition:transform .42s cubic-bezier(.3,.7,.2,1)!important;transform-style:flat!important}
+.cb-leaf.right.turning{transform:translateX(-100%)!important}
+.cb-leaf.left.turning{transform:translateX(100%)!important}
+.cb-leaf.solo.forward.turning{transform:translateX(-100%)!important}
+.cb-leaf.solo.back.turning{transform:translateX(100%)!important}
+.cb-leaf-face.back{display:none!important}
 `;
