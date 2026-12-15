@@ -45,7 +45,7 @@ d.participation=[
  {id:'pa3',preset:'stage',activityType:'live',time:'20:30',setlist:'主题曲《Stardust》/ 新歌《Signal Flare》/ 安可《Night Bus》',title:'乐队演出',meta:'主舞台 · 晚间',text:'乐队现场演出，含主题曲与新歌。',detail:'乐队带来主题曲和三首新歌，压轴时段有全员合唱。',participationMode:'凭票入场',requirements:'演出中请勿使用闪光灯。',rules:'请勿站上座椅，注意保管随身物品。',target:'',url:'',guestIds:['g1']}
 ];
 d.featuredActivities=[{id:'fa1',participationId:'pa1',image:''},{id:'fa2',participationId:'pa2',image:''},{id:'fa3',participationId:'pa3',image:''}];
-d.updates=[{id:'u1',date:'10/01',title:'出演阵容公开',target:''},{id:'u2',date:'09/28',title:'节目表已更新',target:''}];
+d.updates=[{id:'u1',date:'10/01',title:'出演阵容公开',target:'top'},{id:'u2',date:'09/28',title:'节目表已更新',target:'top'}];
 d.venueMap={image:'',links:[]};
 d.booths=[];
 d.guide.items=d.guide.items.filter(x=>x.id!=='gd4');

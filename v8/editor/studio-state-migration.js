@@ -140,7 +140,7 @@ for(const k of ['booths','activities','guide','freewalk','itasha','ribbon','gues
 if(!state.venueMap)state.venueMap=structuredClone(template.defaults.venueMap);
 if(!Array.isArray(state.updates))state.updates=structuredClone(template.defaults.updates);
 state.updates=(state.updates||[]).map(item=>({...item,target:({passport:'activities','guide-home':'guide'}[item.target]||item.target||'top')}));
-if(state.templateId==='05-live-poster')state.updates=state.updates.map(item=>({...item,target:''}));
+
 if(!Array.isArray(state.socialLinks))state.socialLinks=structuredClone(template.defaults.socialLinks);
 if(!Array.isArray(state.sponsors))state.sponsors=structuredClone(template.defaults.sponsors);
 if(state.sponsors.length===1){

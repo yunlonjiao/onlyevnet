@@ -222,7 +222,7 @@ export function createStandaloneExporter({getState,previewStyle,runtimeExtraStyl
         }
 
         const target=a.dataset.pageLink||a.getAttribute("href").slice(1)||"home";
-        if((document.documentElement.dataset.oeTemplate||"")==="06-band-live"){
+        if(["05-live-poster","06-band-live"].includes(document.documentElement.dataset.oeTemplate||"")){
           if(target==="top"){const sheet=document.querySelector(".bl-sheet");if(sheet&&sheet.scrollHeight>sheet.clientHeight+1)sheet.scrollTo({top:0,behavior:"smooth"});else window.scrollTo({top:0,behavior:"smooth"});return;}
           if(["home-guests","activities","home-guide"].includes(target)){document.getElementById(target)?.scrollIntoView({behavior:"smooth",block:"start"});return;}
         }
