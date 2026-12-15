@@ -220,6 +220,11 @@ export const marketStyle=`
 .pd-detail-note{white-space:pre-line}
 .pd-detail-close{position:absolute;top:10px;right:12px;z-index:2;width:32px;height:32px;border:0;border-radius:50%;background:#fff;color:var(--cm-ink,#1e1b2e);font-size:22px;line-height:1;cursor:pointer;box-shadow:0 2px 8px #0002}
 @media(max-width:760px){.pd-detail-card{grid-template-columns:1fr}.pd-detail-media{min-height:180px;max-height:36vh}.pd-detail-body{padding:20px}}
+/* 03 product detail uses a vertical product-card composition. */
+.pd-detail-card{display:flex;flex-direction:column;width:min(520px,92vw)}
+.pd-detail-media{aspect-ratio:16/9;min-height:0;max-height:none}
+.pd-detail-body{padding:22px 24px 26px}
+@media(max-width:760px){.pd-detail-card{display:flex}.pd-detail-media{max-height:none;min-height:0}}
 `;
 
 /* bilibili home page: white header with a pink action button, a slim banner strip, channel chips, a carousel beside a grid of random works with a refresh button */
