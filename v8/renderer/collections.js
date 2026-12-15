@@ -448,7 +448,9 @@ export function createCollections({qs:$,qsa:qa,escapeHtml:esc,getState,getMode,s
       const adapted=sponsorMarkup({state,x,i,field,esc,logo,action});
       return adapted||'<article class="sponsor-card" data-oe-item="sponsors" data-oe-index="'+i+'">'+logo+'<div class="sponsor-copy">'+name+level+'</div>'+action+'</article>';
     }).join('');
-    $('#sponsors')?.classList.toggle('oe-page-hidden',items.length===0);
+    const sponsorsSection=$('#sponsors');
+    sponsorsSection?.classList.toggle('oe-page-hidden',items.length===0);
+    if(sponsorsSection)sponsorsSection.hidden=items.length===0;
   }
 
   function customPageLayout(page){
