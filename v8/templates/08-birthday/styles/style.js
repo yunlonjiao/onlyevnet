@@ -294,4 +294,8 @@ html[data-oe-template="08-birthday"] #guide .guide-access-media img{position:sta
 /* 08 guests: two wide cards on desktop and fill the rounded photo frame with the image. */
 @media(min-width:821px){.bd-site .guest-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}}
 .bd-site .bd-guest-photo .guest-image img,.bd-site .bd-guest-photo img{border-radius:0!important}
+
+/* 08 schedule left rail: center each number and time within its column and row. */
+html[data-oe-template="08-birthday"] #activities .bd-step .bd-step-no{justify-self:center!important;align-self:center!important}
+html[data-oe-template="08-birthday"] #activities .bd-step .bd-step-time{justify-self:center!important;align-self:center!important;text-align:center!important}
 `;
