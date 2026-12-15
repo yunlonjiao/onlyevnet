@@ -83,9 +83,9 @@ export function sponsorMarkup({state,x,i,field,esc,logo,action}){
   const name=field('sponsors.'+i+'.name',x.name||'','b'),level=field('sponsors.'+i+'.level',x.level||'','small');
   const common=' data-oe-item="sponsors" data-oe-index="'+i+'"';
   if(id==='05-live-poster')return '<article class="sponsor-card ls-sponsor"'+common+'>'+logo+name+action+'</article>';
-  if(id===BL)return '<article class="sponsor-card bl-sponsor"'+common+'>'+name+level+logo+action+'</article>';
-  if(id===TP)return '<article class="sponsor-card tp-sponsor"'+common+'><span class="tp-sponsor-mark">♡</span>'+logo+'<div>'+name+level+'</div>'+action+'</article>';
-  if(id===BD)return '<article class="sponsor-card bd-sponsor"'+common+'><div class="bd-sponsor-tag">'+level+'</div>'+logo+name+action+'</article>';
+  if(id===BL)return '<article class="sponsor-card bl-sponsor"'+common+'>'+logo+name+level+action+'</article>';
+  if(id===TP)return '<article class="sponsor-card tp-sponsor"'+common+'>'+logo+'<div>'+name+level+'</div>'+action+'<span class="tp-sponsor-mark">♡</span></article>';
+  if(id===BD)return '<article class="sponsor-card bd-sponsor"'+common+'>'+logo+name+'<div class="bd-sponsor-tag">'+level+'</div>'+action+'</article>';
   if(id===CM)return '<article class="sponsor-card cm-sponsor"'+common+'>'+logo+'<div>'+name+level+'</div>'+action+'</article>';
   if(id==='04-museum-editorial')return '<article class="sponsor-card museum-sponsor"'+common+'><span>'+level+'</span>'+logo+'<div>'+name+action+'</div></article>';
   if(id==='06-expo-catalogue')return '<article class="sponsor-card expo-sponsor"'+common+'><span>S-'+num(i)+'</span>'+logo+'<div>'+name+level+'</div>'+action+'</article>';
