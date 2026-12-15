@@ -79,4 +79,7 @@ html{background:#e3d4b8}
 .cc-site .cb-page{min-height:0;height:100%;overflow:hidden}
 .cc-site .cb-map{min-height:0;overflow:hidden}
 .cc-site .cb-map img{min-height:0;max-height:100%}
+
+/* Turning pages animate; the book itself must not slide during a turn. */
+.cc-site .cb-book{transition:none!important}
 `;
