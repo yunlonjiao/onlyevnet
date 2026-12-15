@@ -27,4 +27,8 @@ export const menuStyle=`
 .tp-site .tp-menu{background:var(--tp-paper)!important;border:3px solid var(--tp-brown)!important;border-radius:30px!important;box-shadow:none!important}
 @media(max-width:820px){.tp-site .tp-menu{border-radius:22px!important}}
 
+
+/* Give the thank-you sponsors room above the inner dashed frame. */
+.tp-site #sponsors{padding-bottom:54px!important}
+@media(max-width:820px){.tp-site #sponsors{padding-bottom:38px!important}}
 `;
