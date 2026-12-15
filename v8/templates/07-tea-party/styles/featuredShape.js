@@ -13,4 +13,8 @@ export const featuredShape=`
 .tp-site #participation .featured-activity-media:has(img){background:none!important}
 
 .tp-site #participation .featured-activity-card .featured-activity-media::after{display:none!important;content:none!important;background:none!important}
+
+/* Featured activity copy: plain black text, no white text, shadow or filters. */
+.tp-site #participation .featured-activity-card .featured-activity-copy,
+.tp-site #participation .featured-activity-card .featured-activity-copy *{color:#000!important;text-shadow:none!important;filter:none!important;-webkit-text-fill-color:#000!important}
 `;
