@@ -387,7 +387,7 @@ async function handleMessage(m){
     await mountTemplate(m.state?.templateId||DEFAULT_TEMPLATE_ID);
     router.setCurrentPage(m.page||'home');
     applyState(m.state||{});
-    fields.setMode(m.mode||'edit');collections.renderBooths();
+    fields.setMode(m.mode||'edit');collections.renderBooths();collections.syncCatalogueEditing?.();collections.renderCatalogueBook?.();
     if(m.mode==='preview'&&state.entryAnimation?.enabled!==false)previewEntry({play:false});
     runtime.initRuntime();
     router.showPage(router.getCurrentPage(),false);
@@ -397,7 +397,7 @@ async function handleMessage(m){
      if(__setlistLive)__setlistLive(m.path,m.value);if(m.path!=='heroImage'&&m.path!=='mobileHeroImage')applyEntryState();else{collections.renderProductSpotlight?.();collections.renderCatalogueBook?.()}if(['eventStatus','eventStatusMode','eventStartDateTime','eventEndDateTime'].includes(m.path))applyLifecycleState()}
   if(m.type==='OE_REPLACE_STATE'){await mountTemplate(m.state?.templateId||DEFAULT_TEMPLATE_ID);state=m.state||{};applyState(state);collections.renderCollections();collections.renderGuide();runtime.initRuntime();requestAnimationFrame(setupHomeMotion)}
   if(m.type==='OE_SET_MODE'){
-    fields.setMode(m.mode);collections.renderBooths();collections.syncCatalogueEditing?.();
+    fields.setMode(m.mode);collections.renderBooths();collections.syncCatalogueEditing?.();collections.renderCatalogueBook?.();
     if(m.mode==='preview'&&state.entryAnimation?.enabled!==false)previewEntry({play:false});
     else if(m.mode!=='preview')hideEntryPreview();
     applyLifecycleState();

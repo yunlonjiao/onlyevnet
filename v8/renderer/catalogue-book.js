@@ -24,7 +24,7 @@ export function catalogueBookData(state){
     ticketLabel:String(state?.ticketLinkLabel||'').trim()||'前往官方售票平台',
     social:(state?.socialLinks||[]).map((x,i)=>({i,label:String(x?.label||''),note:String(x?.note||''),image:String(x?.image||''),url:/^https?:\/\//i.test(String(x?.url||'').trim())?String(x.url).trim():''})).filter(x=>x.label.trim()||x.note.trim()||x.image||x.url),
     sponsors:(state?.sponsors||[]).map((x,i)=>({i,name:String(x?.name||''),level:String(x?.level||''),logo:String(x?.logo||''),url:/^https?:\/\//i.test(String(x?.url||'').trim())?String(x.url).trim():''})).filter(x=>x.name.trim()||x.logo||x.url),
-    works:booths.flatMap(b=>(b.products||[]).map((p,productIndex)=>({name:String(p.name||''),price:String(p.price||''),image:String(p.image||''),no:String(b.no||''),circle:String(b.name||''),boothIndex:b.boothIndex,productIndex}))).filter(w=>w.name)
+    works:booths.flatMap(b=>(b.products||[]).map((p,productIndex)=>({name:String(p.name||''),price:String(p.price||''),image:String(p.image||''),tag:String(p.tag||''),note:String(p.note||''),no:String(b.no||''),circle:String(b.name||''),boothIndex:b.boothIndex,productIndex}))).filter(w=>w.name)
   };
 }
 
@@ -58,7 +58,7 @@ export function mountCatalogueBook(root,data,{storageKey='oe-catalogue-page'}={}
   if(data.maps.length)data.maps.forEach((m,i)=>pages.push({kind:'map',html:head('VENUE MAP','会场配置图'+(data.maps.length>1?' '+(i+1)+' / '+data.maps.length:''))+'<button type="button" class="cb-map" data-product-lightbox="'+esc(m.image)+'"><img src="'+esc(m.image)+'" alt="'+esc(m.title||'会场配置图')+'"></button>'+(m.title?'<p class="cb-map-title">'+esc(m.title)+'</p>':'')}));
   else pages.push({kind:'map',html:head('VENUE MAP','会场配置图')+'<div class="cb-map cb-map-empty"><b>场地图</b><span>主办方暂未上传场地图</span></div>'});
     if(data.circles.length){starts.circles=pages.length;chunk(data.circles,9).forEach(group=>pages.push({kind:'circles',html:head('CIRCLE LIST','参展社团')+'<div class="cb-cuts">'+group.map(c=>'<div class="cb-cut" data-catalogue-booth="'+c.boothIndex+'"><span class="cb-space">'+esc(c.no||'—')+'</span><span class="cb-cut-art">'+(c.cut?'<img src="'+esc(c.cut)+'" alt="'+esc(c.name)+'" loading="lazy">':'<em>'+esc((c.name||'?').slice(0,2))+'</em>')+'</span><b>'+esc(c.name)+'</b><small>'+esc(c.type)+'</small></div>').join('')+'</div>'}))}
-  if(data.works.length){starts.works=pages.length;chunk(data.works,16).forEach(group=>pages.push({kind:'works',html:head('NEW WORKS','新刊与制品')+'<div class="cb-works">'+group.map(w=>'<div class="cb-work" data-catalogue-product="'+w.boothIndex+':'+w.productIndex+'"><span class="cb-work-art">'+(w.image?'<img src="'+esc(w.image)+'" alt="'+esc(w.name)+'" loading="lazy">':'<em>NEW</em>')+'</span><b>'+esc(w.name)+'</b><small>'+esc([w.no,w.price].filter(Boolean).join(' · '))+'</small></div>').join('')+'</div>'}))}
+  if(data.works.length){starts.works=pages.length;chunk(data.works,16).forEach(group=>pages.push({kind:'works',html:head('NEW WORKS','新刊与制品')+'<div class="cb-works">'+group.map(w=>'<div class="cb-work" data-catalogue-product="'+w.boothIndex+':'+w.productIndex+'"><span class="cb-work-art">'+(w.image?'<img src="'+esc(w.image)+'" alt="'+esc(w.name)+'" loading="lazy">':'<em>NEW</em>')+'</span><b>'+esc(w.name)+'</b><small>'+esc([w.no,w.price].filter(Boolean).join(' · '))+'</small>'+(w.note?'<button type="button" class="cb-work-detail" data-catalogue-product-detail="'+w.boothIndex+':'+w.productIndex+'" aria-label="查看制品详情">说明</button>':'')+'</div>').join('')+'</div>'}))}
   if(data.traffic){starts.traffic=pages.length;pages.push({kind:'traffic',html:head('ACCESS','交通到达')+(data.transitImage?'<button type="button" class="cb-map cb-transit" data-product-lightbox="'+esc(data.transitImage)+'"><img src="'+esc(data.transitImage)+'" alt="交通路线图"></button>':'<div class="cb-transit-empty"><b>交通路线图</b><span>主办方暂未上传路线图</span></div>')+'<p class="cb-traffic-copy">'+esc(data.traffic.text)+'</p>'+(data.navUrl?'<a class="cb-buy cb-nav" href="'+esc(data.navUrl)+'" target="_blank" rel="noopener">导航到场馆 ↗</a>':'')})}
   if(data.rules.length){starts.rules=pages.length;chunk(data.rules,2).forEach((group,gi)=>pages.push({kind:'rules',html:head('RULES','入场与须知')+'<div class="cb-rules cb-rules-full">'+group.map((r,i)=>'<article><b>'+String(gi*2+i+1).padStart(2,'0')+' '+esc(r.title)+'</b><p>'+esc(r.text)+'</p></article>').join('')+'</div>'}))}
   if(data.social.length){starts.community=pages.length;chunk(data.social,4).forEach(group=>pages.push({kind:'community',html:head('COMMUNITY','社群')+'<div class="cb-socials">'+group.map(x=>'<article class="cb-social"'+attr('socialLinks',x.i)+'><span class="cb-social-art">'+(x.image?'<img src="'+esc(x.image)+'" alt="'+esc(x.label)+'" loading="lazy">':'<em>'+esc((x.label||'群').slice(0,2))+'</em>')+'</span>'+fld('socialLinks.'+x.i+'.label',x.label,'b')+(x.note||data.editable?fld('socialLinks.'+x.i+'.note',x.note,'p'):'')+(x.url?'<a href="'+esc(x.url)+'" target="_blank" rel="noopener">进入 ↗</a>':'')+'</article>').join('')+'</div>'}))}
@@ -89,6 +89,7 @@ export function mountCatalogueBook(root,data,{storageKey='oe-catalogue-page'}={}
   const page=(i,side)=>i<0||i>=total?'<div class="cb-page cb-blank '+side+'"></div>':'<div class="cb-page cb-kind-'+pages[i].kind+' '+side+'" data-catalogue-page="'+i+'">'+pages[i].html+(i>0&&pages[i].kind!=='backcover'?'<span class="cb-folio">'+String(i+1).padStart(2,'0')+'</span>':'')+'</div>';
   root.classList.toggle('is-editing',!!data.editable);
   root.innerHTML='<div class="cb-infobar">'+[data.status,data.date,data.location,data.venue].filter(Boolean).map(v=>'<span>'+esc(v)+'</span>').join('<i>·</i>')+'</div><div class="cb-stage"><div class="cb-book" data-catalogue-book></div><span class="cb-ribbon" aria-hidden="true"></span></div><div class="cb-controls"><button type="button" data-catalogue-step="-1" aria-label="上一页">‹</button><span data-catalogue-count></span><button type="button" data-catalogue-step="1" aria-label="下一页">›</button><input class="cb-jump" type="number" min="1" inputmode="numeric" aria-label="输入页码跳转" placeholder="页码"></div>';
+  root.insertAdjacentHTML('beforeend','<div class="cb-detail" hidden><div class="cb-detail-card" role="dialog" aria-modal="true" aria-labelledby="cb-detail-title"><button type="button" class="cb-detail-close" data-cb-detail-close aria-label="关闭">×</button><div class="cb-detail-media" data-cb-detail-media></div><div class="cb-detail-body"><small class="cb-detail-kicker">PRODUCT DETAIL</small><h3 id="cb-detail-title" data-cb-detail-title></h3><p class="cb-detail-meta" data-cb-detail-meta></p><p class="cb-detail-tag" data-cb-detail-tag></p><p class="cb-detail-note" data-cb-detail-note></p></div></div></div>');
   const book=root.querySelector('[data-catalogue-book]'),count=root.querySelector('[data-catalogue-count]');
   const applyBookReadable=()=>{try{window.__oeApplyReadableType?.()}catch(error){console.warn('[OnlyEvent]',error)}};
   const zones='<div class="cb-turn-zone left" data-catalogue-side="-1" aria-hidden="true"></div><div class="cb-turn-zone right" data-catalogue-side="1" aria-hidden="true"></div>';
@@ -160,6 +161,7 @@ export function mountCatalogueBook(root,data,{storageKey='oe-catalogue-page'}={}
     if(Date.now()-tapLock<350)return false;
     if(at===0||book.classList.contains('is-closed'))return false;
     if(data.editable&&target.closest?.('[data-oe-item]'))return false;
+    if(target.closest?.('[data-catalogue-product],[data-catalogue-product-detail]'))return false;
     if(target.closest?.('.cb-cover,[data-oe-field],[data-oe-image],a,button,input,select,textarea,label,[contenteditable="true"],[data-catalogue-goto]'))return false;
     let side=0;
     if(single()){const r=book.getBoundingClientRect();if(!r.width)return false;side=clientX<r.left+r.width/2?-1:1}
@@ -196,6 +198,13 @@ export function mountCatalogueBook(root,data,{storageKey='oe-catalogue-page'}={}
     else{const pg=e.target.closest?.('.cb-page');if(!pg||pg.classList.contains('cb-blank'))return;side=pg.classList.contains('left')?-1:1}
     if(side)go(at+side*(single()?1:2));
   });
+  const detail=root.querySelector('.cb-detail');
+  const findWork=(key)=>{const [b,p]=String(key||'').split(':').map(Number);return {b,p,work:data.works.find(w=>w.boothIndex===b&&w.productIndex===p)}};
+  const openDetail=(key)=>{const {work}=findWork(key);if(!work||!detail)return;detail.querySelector('[data-cb-detail-media]').innerHTML=work.image?'<img src="'+esc(work.image)+'" alt="'+esc(work.name)+'">':'<em>NEW</em>';detail.querySelector('[data-cb-detail-title]').textContent=work.name||'未命名制品';detail.querySelector('[data-cb-detail-meta]').textContent=[work.no,work.price,work.circle].filter(Boolean).join(' · ');const tag=detail.querySelector('[data-cb-detail-tag]');tag.textContent=work.tag||'';tag.hidden=!work.tag;detail.querySelector('[data-cb-detail-note]').textContent=work.note||'暂无说明';detail.hidden=false};
+  const closeDetail=()=>{if(detail)detail.hidden=true};
+  book.addEventListener('click',e=>{const trigger=e.target.closest?.('[data-catalogue-product-detail]');if(trigger){e.preventDefault();e.stopImmediatePropagation();openDetail(trigger.dataset.catalogueProductDetail);return}if(root.classList.contains('is-editing'))return;const work=e.target.closest?.('[data-catalogue-product]');if(!work)return;e.preventDefault();e.stopImmediatePropagation();openDetail(work.dataset.catalogueProduct)},true);
+  detail?.addEventListener('click',e=>{if(e.target===detail||e.target.closest?.('[data-cb-detail-close]')){e.preventDefault();closeDetail()}});
+  root.addEventListener('keydown',e=>{if(e.key==='Escape'&&detail&&!detail.hidden){e.preventDefault();e.stopPropagation();closeDetail()}});
   root.tabIndex=0;
   root.addEventListener('keydown',e=>{if(e.key==='ArrowRight'){e.preventDefault();go(at+(single()?1:2))}if(e.key==='ArrowLeft'){e.preventDefault();go(at-(single()?1:2))}});
   book._oeCatalogueGoKind=(kind)=>{
@@ -308,4 +317,23 @@ export const catalogueBookStyle=`
 
 
 
+
+/* Product detail modal for 04 catalogue works. */
+.cb-work{position:relative;cursor:pointer}
+.cb-work-detail{position:absolute;top:4px;right:4px;z-index:2;border:1px solid #2b1f4766;border-radius:999px;background:#fffdf8e6;color:var(--cc-ink);font-size:10px;font-weight:900;padding:3px 7px;cursor:pointer}
+.cb-detail{position:fixed;inset:0;z-index:120;display:grid;place-items:center;padding:20px;background:#1b1240cc}
+.cb-detail[hidden]{display:none}
+.cb-detail-card{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);width:min(760px,92vw);max-height:84vh;overflow:auto;background:var(--cc-cream);color:var(--cc-ink);border:3px solid var(--cc-ink);border-radius:18px;box-shadow:0 24px 70px #0008}
+.cb-detail-media{background:#efe4cd;min-height:220px;display:grid;place-items:center;overflow:hidden}
+.cb-detail-media img{width:100%;height:100%;object-fit:cover}
+.cb-detail-media em{font-style:normal;font-size:40px;font-weight:1000;color:var(--cc-pink);transform:rotate(-8deg)}
+.cb-detail-body{padding:28px;display:flex;flex-direction:column;gap:8px;align-content:start}
+.cb-detail-kicker{font-size:10px;letter-spacing:.2em;font-weight:900;color:var(--cc-pink)}
+.cb-detail-body h3{margin:0;font-size:clamp(22px,2.4vw,30px);line-height:1.15}
+.cb-detail-meta,.cb-detail-tag,.cb-detail-note{margin:0;font-size:13px;line-height:1.7}
+.cb-detail-meta{font-weight:900;color:#2f5d62}
+.cb-detail-tag{font-weight:800;color:#8a5a3a}
+.cb-detail-note{white-space:pre-line}
+.cb-detail-close{position:absolute;top:10px;right:12px;z-index:2;width:32px;height:32px;border:0;border-radius:50%;background:#fff;color:var(--cc-ink);font-size:22px;line-height:1;cursor:pointer;box-shadow:0 2px 8px #0002}
+@media(max-width:760px){.cb-detail-card{grid-template-columns:1fr}.cb-detail-media{min-height:180px;max-height:36vh}.cb-detail-body{padding:20px}}
 `;
