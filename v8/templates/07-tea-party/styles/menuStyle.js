@@ -40,4 +40,10 @@ export const menuStyle=`
   html[data-oe-template="07-tea-party"] .tp-site .nav{border-bottom:0!important}
   .tp-site .nav .links a,.tp-site .nav .links button{box-shadow:none!important}
 }
+
+/* Venue map image should touch the outer rounded border, not sit inside a white padding. */
+.tp-site .tp-map-frame{padding:0!important;overflow:hidden!important}
+.tp-site .tp-map-box{border-radius:0!important}
+.tp-site .tp-map-box .map-image-view{width:100%!important;height:100%!important}
+.tp-site .tp-map-box .map-image-view img{display:block;width:100%!important;height:100%!important;object-fit:cover!important}
 `;
