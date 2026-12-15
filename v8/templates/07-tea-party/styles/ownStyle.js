@@ -33,4 +33,9 @@ export const ownStyle=`
 .tp-rule{padding:16px 22px;border:0;border-left:6px solid var(--tp-pink);background:var(--tp-paper);border-radius:0 18px 18px 0;margin-bottom:12px}
 .tp-menu-link{display:flex;justify-content:space-between;padding:10px 4px;border-bottom:3px dotted var(--tp-line);color:var(--tp-brown);text-decoration:none}
 @media(max-width:700px){.tp-routes{padding:4px 16px 10px}}
+
+/* Social avatar image fills the round face; no top gap from grid centering. */
+.tp-site .tp-seat-face{position:relative!important}
+.tp-site .tp-seat-face .social-image{position:absolute!important;inset:0!important;width:100%!important;height:100%!important;margin:0!important}
+.tp-site .tp-seat-face .social-image img{width:100%!important;height:100%!important;object-fit:cover!important}
 `;
