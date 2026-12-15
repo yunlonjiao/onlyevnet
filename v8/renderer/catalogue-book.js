@@ -117,7 +117,7 @@ export function mountCatalogueBook(root,data,{storageKey='oe-catalogue-page'}={}
     const leaf=document.createElement('div');
     leaf.className='cb-leaf '+(single()?'solo':forward?'right':'left')+(forward?' forward':' back');
     const frontIndex=single()?at:(forward?at:at-1),backIndex=single()?next:(forward?at+1:at-2);
-    leaf.innerHTML='<div class="cb-leaf-face front">'+page(frontIndex,'face')+'</div><div class="cb-leaf-face back">'+page(backIndex,'face')+'</div>';
+    leaf.innerHTML='<div class="cb-leaf-face front"></div><div class="cb-leaf-face back"></div>';
     // Underneath, the pages that the turning leaf reveals.
     book.appendChild(leaf);
     requestAnimationFrame(()=>requestAnimationFrame(()=>leaf.classList.add('turning')));
@@ -322,4 +322,6 @@ export const catalogueBookStyle=`
 .cb-leaf{transition:transform .6s cubic-bezier(.3,.7,.2,1),opacity 0s linear .3s!important}
 .cb-leaf.turning{opacity:0!important}
 .cb-leaf .cb-page>*{visibility:hidden!important}
+
+.cb-leaf-face{background:var(--cc-cream);border-radius:14px;box-shadow:0 12px 28px #2b1f4726}
 `;
