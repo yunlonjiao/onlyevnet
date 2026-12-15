@@ -11,4 +11,17 @@ export const featuredShape=`
 .bl-site #participation .featured-activity-copy h3,.bl-site #participation .featured-activity-copy b{font-size:clamp(22px,2.6vw,34px)}
 .bl-site #updates .updates-list{display:block}
 .bl-site #updates .updates-list>a{display:grid!important;grid-template-columns:96px minmax(0,1fr) auto;align-items:center;gap:14px;width:100%;padding:10px 0;border:0;border-bottom:2px solid #111;text-align:left}
+
+/* When a featured activity has an uploaded image, show it above the copy; preserve text rows for empty cards. */
+.bl-site #participation .featured-activity-card:has(.featured-activity-media:not(.is-empty)){
+  display:flex!important;
+  flex-direction:column!important;
+  align-items:stretch!important;
+}
+.bl-site #participation .featured-activity-card:has(.featured-activity-media:not(.is-empty)):before{display:none!important}
+.bl-site #participation .featured-activity-card:has(.featured-activity-media:not(.is-empty)) .featured-activity-media{
+  display:block!important;
+  width:100%!important;
+  aspect-ratio:16/9!important;
+}
 `;
