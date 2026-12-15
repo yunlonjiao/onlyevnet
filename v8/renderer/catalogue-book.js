@@ -93,6 +93,7 @@ export function mountCatalogueBook(root,data,{storageKey='oe-catalogue-page'}={}
   root.classList.toggle('is-editing',!!data.editable);
   root.innerHTML='<div class="cb-infobar">'+[data.status,data.date,data.location,data.venue].filter(Boolean).map(v=>'<span>'+esc(v)+'</span>').join('<i>·</i>')+'</div><div class="cb-stage"><div class="cb-book" data-catalogue-book></div><span class="cb-ribbon" aria-hidden="true"></span></div><div class="cb-controls"><button type="button" data-catalogue-step="-1" aria-label="上一页">‹</button><span data-catalogue-count></span><button type="button" data-catalogue-step="1" aria-label="下一页">›</button><input class="cb-jump" type="number" min="1" inputmode="numeric" aria-label="输入页码跳转" placeholder="页码"></div>';
   const book=root.querySelector('[data-catalogue-book]'),count=root.querySelector('[data-catalogue-count]');
+  const applyBookReadable=()=>{try{window.__oeApplyReadableType?.()}catch(error){console.warn('[OnlyEvent]',error)}};
   const zones='<div class="cb-turn-zone left" data-catalogue-side="-1" aria-hidden="true"></div><div class="cb-turn-zone right" data-catalogue-side="1" aria-hidden="true"></div>';
   const withZones=html=>html+zones;
   const single=()=>root.clientWidth<760;
@@ -103,6 +104,7 @@ export function mountCatalogueBook(root,data,{storageKey='oe-catalogue-page'}={}
     at=spreadOf(at);
     book.classList.toggle('is-single',single());book.classList.toggle('is-cover',at===0);book.classList.toggle('is-closed',!single()&&at===0);book.classList.toggle('is-end',!single()&&at>=total);root.classList.toggle('oe-book-closed',!single()&&at===0);
     book.innerHTML=withZones(single()?page(at,'solo'):page(at-1,'left')+page(at,'right'));
+    applyBookReadable();
     requestAnimationFrame(()=>{book.querySelectorAll('.cb-page').forEach(p=>p.classList.toggle('has-scroll',p.scrollHeight>p.clientHeight+4))});
     count.textContent=single()?(at+1)+' / '+total:(at===0?'封面':at>=total?'封底':at+'-'+(at+1))+' / '+total;
     try{sessionStorage.setItem(storageKey,String(at))}catch(error){console.warn('[OnlyEvent]',error)}
@@ -120,6 +122,7 @@ export function mountCatalogueBook(root,data,{storageKey='oe-catalogue-page'}={}
     leaf.innerHTML='<div class="cb-leaf-face front">'+page(frontIndex,'face')+'</div><div class="cb-leaf-face back">'+page(backIndex,'face')+'</div>';
     // Keep the old spread until the slide finishes; no new page under the leaf.
     book.appendChild(leaf);
+    applyBookReadable();
     requestAnimationFrame(()=>requestAnimationFrame(()=>leaf.classList.add('turning')));
     setTimeout(()=>{
       if(at<0||next<=0||next>=total){at=next;busy=false;render();return}
@@ -127,6 +130,7 @@ export function mountCatalogueBook(root,data,{storageKey='oe-catalogue-page'}={}
       at=next;busy=false;
       if(single())book.innerHTML=withZones(page(at,'solo'));
       else{const left=book.querySelector('.cb-page.left'),right=book.querySelector('.cb-page.right');if(left)left.outerHTML=page(at-1,'left');if(right)right.outerHTML=page(at,'right')}
+      applyBookReadable();
       book.classList.toggle('is-cover',at===0);book.classList.toggle('is-end',at>=total);root.classList.toggle('oe-book-closed',at===0);
       count.textContent=(at===0?'封面':at>=total?'封底':at+'-'+(at+1))+' / '+total;
       try{sessionStorage.setItem(storageKey,String(at))}catch(error){console.warn('[OnlyEvent]',error)}

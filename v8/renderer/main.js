@@ -186,6 +186,7 @@ function applyReadableType(){
   if(!window.matchMedia('(min-width:821px)').matches)return;
   parents.forEach(el=>{const node=/** @type {HTMLElement} */(el);node.classList.add('oe-readable-type');node.style.setProperty('font-size','clamp(14px,1.15vw,16px)','important')});
 }
+window.__oeApplyReadableType=applyReadableType;
 let readableTypeTimer=0;
 function scheduleReadableType(){
   clearTimeout(readableTypeTimer);
