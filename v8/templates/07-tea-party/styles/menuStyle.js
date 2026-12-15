@@ -27,7 +27,4 @@ export const menuStyle=`
 .tp-site .tp-menu{background:var(--tp-paper)!important;border:0!important;border-radius:0!important;box-shadow:none!important}
 .tp-site .tp-menu:before{display:none!important}
 
-/* Restore the original white page background. */
-.tp-site{background:#fff!important;background-image:none!important}
-.tp-site .tp-menu{background:#fff!important}
 `;
