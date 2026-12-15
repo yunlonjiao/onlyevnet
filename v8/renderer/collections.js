@@ -20,7 +20,7 @@ export function createCollections({qs:$,qsa:qa,escapeHtml:esc,getState,getMode,s
       if(img.dataset.oeImageGuard==='1')return;
       img.dataset.oeImageGuard='1';
       // 所有内容图片都能点开放大（和 01/02 一样）
-      if(!img.closest('[data-product-lightbox]')&&!img.closest('.spotlight-feature-art')&&!img.closest('.spotlight-tile-art')&&!img.closest('.cm-tile-art')&&!img.closest('#loader')&&!img.closest('.inspector')&&!img.closest('.sidebar')){
+      if(!img.closest('[data-product-lightbox]')&&!img.closest('.spotlight-feature-art')&&!img.closest('.spotlight-tile-art')&&!img.closest('.cm-tile-art')&&!img.closest('#loader')&&!img.closest('.inspector')&&!img.closest('.sidebar')&&!(getState()?.templateId==='03-creator-market'&&img.closest('[data-directory-card][data-kind="product"]'))){
         img.dataset.productLightbox=img.currentSrc||img.getAttribute('src')||'';
         img.style.cursor='zoom-in';
       }
