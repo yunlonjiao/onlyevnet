@@ -298,4 +298,7 @@ html[data-oe-template="08-birthday"] #guide .guide-access-media img{position:sta
 /* 08 schedule left rail: center each number and time within its column and row. */
 html[data-oe-template="08-birthday"] #activities .bd-step .bd-step-no{justify-self:center!important;align-self:center!important}
 html[data-oe-template="08-birthday"] #activities .bd-step .bd-step-time{justify-self:center!important;align-self:center!important;text-align:center!important}
+
+/* final08 keeps the number absolutely pinned; make it a normal centered grid item instead. */
+html[data-oe-template="08-birthday"] #activities .bd-step .bd-step-no{position:static!important;left:auto!important;top:auto!important;justify-self:center!important;align-self:center!important;grid-column:1!important}
 `;
