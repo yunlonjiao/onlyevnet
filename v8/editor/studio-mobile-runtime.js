@@ -8,7 +8,7 @@ export function createMobileRuntime({
 }) {
   function bindHomeEntryClick() {
     const handler = event => {
-      if (event.target.closest?.('#mNativeApp,.page-content-nav,#pageContentNav,.inspector')) return;
+      if (event.target.closest?.('#mNativeApp,.page-content-nav,#pageContentNav,#contentListPanel,.sidebar-content-list,.inspector')) return;
       let el = event.target;
       while (el && el !== document.body) {
         const text = (el.textContent || '').trim();
