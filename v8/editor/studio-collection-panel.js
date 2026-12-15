@@ -39,12 +39,15 @@ function openCollectionManager(collection,selectedIndex=-1){
  const meta=contentManagerMeta[collection],arr=collectionArray(collection),panel=$('#contentListPanel');if(!meta||!Array.isArray(arr)||!panel)return;
  /** @type {NodeListOf<HTMLElement>} */ (document.querySelectorAll('[data-content-manager]')).forEach(x=>x.classList.toggle('active',x.dataset.contentManager===collection));
  setPageContentActive({collection});
+ const hideTraffic=collection==='guide'&&state.templateId==='04-creator-catalogue';
  const rows=renderStudioCollectionRows(arr,{escape:esc,selected:selectedIndex,item:meta.item,thumbnail:item=>contentThumb(collection,item)});
- const guidePresets=collection==='guide'?'<div class="preset-add"><span>常用预设</span><div>'+presetEntriesFor('guide').map(([key,x])=>'<button type="button" data-add-preset="'+key+'">'+esc(x.title)+'</button>').join('')+'</div></div>':'';
+ const guideEntries=presetEntriesFor('guide').filter(([key])=>!(hideTraffic&&key==='traffic'));
+ const guidePresets=collection==='guide'?'<div class="preset-add"><span>常用预设</span><div>'+guideEntries.map(([key,x])=>'<button type="button" data-add-preset="'+key+'">'+esc(x.title)+'</button>').join('')+'</div></div>':'';
  const activityPresets=collection==='participation'?'<div class="preset-add"><span>常用活动</span><div>'+presetEntriesFor('participation').map(([key,x])=>'<button type="button" data-add-preset="'+key+'">'+esc(x.title)+'</button>').join('')+'</div></div>':'';
  const addLabel=collection==='guide'?'＋ 添加自定义指南':collection==='participation'?'＋ 添加自定义活动':'＋ 添加'+meta.title;
  const addButton=(editor.hideAddCollections||[]).includes(collection)?'':'<button type="button" class="sidebar-content-add" data-sidebar-content-add>'+addLabel+'</button>';
- panel.innerHTML='<div class="sidebar-content-head"><div><b>'+esc(meta.title)+'</b><span>'+arr.length+' 项</span></div>'+(arr.length>6?sidebarSearchHtml(collection==='booths'?'搜索社团，或制品名称 / Tag':'搜索'+meta.title,esc):'')+'</div>'+guidePresets+activityPresets+'<div class="sidebar-content-rows">'+(rows||'<div class="sidebar-content-empty">'+esc(meta.empty)+'</div>')+'</div>'+addButton;
+ panel.innerHTML='<div class="sidebar-content-head"><div><b>'+esc(meta.title)+'</b><span>'+(hideTraffic?arr.filter(x=>x.preset!=='traffic').length:arr.length)+' 项</span></div>'+(arr.length>6?sidebarSearchHtml(collection==='booths'?'搜索社团，或制品名称 / Tag':'搜索'+meta.title,esc):'')+'</div>'+guidePresets+activityPresets+'<div class="sidebar-content-rows">'+(rows||'<div class="sidebar-content-empty">'+esc(meta.empty)+'</div>')+'</div>'+addButton;
+ if(hideTraffic)panel.querySelectorAll('[data-open-item]').forEach(btn=>{const i=Number(btn.dataset.openItem);if(arr[i]?.preset==='traffic')btn.remove()});
  panel.querySelectorAll('[data-open-item]').forEach(btn=>btn.onclick=()=>{const i=Number(btn.dataset.openItem);panel.querySelectorAll('[data-open-item]').forEach(x=>x.classList.toggle('active',x===btn));openItemInspector(collection,i)});
  panel.querySelectorAll('[data-add-preset]').forEach(btn=>btn.onclick=()=>addPresetItem(collection,btn.dataset.addPreset));
  panel.querySelector('[data-sidebar-content-add]')?.addEventListener('click',()=>mutateItem(collection,arr.length-1,'add'));

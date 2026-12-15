@@ -8,7 +8,8 @@ export function createContentCounts({collectionArray,getState}){
         el.textContent=String(streetGroups(getState()||{}).length);
         return;
       }
-      const arr=collectionArray(key);
+      let arr=collectionArray(key);
+      if(key==='guide'&&getState()?.templateId==='04-creator-catalogue'&&Array.isArray(arr))arr=arr.filter(x=>x.preset!=='traffic');
       el.textContent=String(Array.isArray(arr)?arr.length:0);
     });
   };
