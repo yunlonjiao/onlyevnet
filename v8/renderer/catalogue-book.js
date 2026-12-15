@@ -161,7 +161,7 @@ export function mountCatalogueBook(root,data,{storageKey='oe-catalogue-page'}={}
     if(Date.now()-tapLock<350)return false;
     if(at===0||book.classList.contains('is-closed'))return false;
     if(data.editable&&target.closest?.('[data-oe-item]'))return false;
-    if(target.closest?.('[data-catalogue-product],[data-catalogue-product-detail]'))return false;
+    if(target.closest?.('[data-catalogue-product],[data-catalogue-product-detail],[data-product-lightbox]'))return false;
     if(target.closest?.('.cb-cover,[data-oe-field],[data-oe-image],a,button,input,select,textarea,label,[contenteditable="true"],[data-catalogue-goto]'))return false;
     let side=0;
     if(single()){const r=book.getBoundingClientRect();if(!r.width)return false;side=clientX<r.left+r.width/2?-1:1}
