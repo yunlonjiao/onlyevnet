@@ -118,18 +118,15 @@ export function mountCatalogueBook(root,data,{storageKey='oe-catalogue-page'}={}
     leaf.className='cb-leaf '+(single()?'solo':forward?'right':'left')+(forward?' forward':' back');
     const frontIndex=single()?at:(forward?at:at-1),backIndex=single()?next:(forward?at+1:at-2);
     leaf.innerHTML='<div class="cb-leaf-face front">'+page(frontIndex,'face')+'</div><div class="cb-leaf-face back">'+page(backIndex,'face')+'</div>';
-    // Underlying spread: new pages can be revealed as the old page slides away.
-    if(!single()){const keep=forward?page(at-1,'left'):page(at,'right'),reveal=forward?page(next,'right'):page(next-1,'left');book.innerHTML=withZones(forward?keep+reveal:reveal+keep)}
-    else book.innerHTML=withZones(page(next,'solo'));
+    // Keep the old spread until the slide finishes; no new page under the leaf.
     book.appendChild(leaf);
     requestAnimationFrame(()=>requestAnimationFrame(()=>leaf.classList.add('turning')));
     setTimeout(()=>{
       if(at<0||next<=0||next>=total){at=next;busy=false;render();return}
       leaf.remove();
       at=next;busy=false;
-      if(single()){}
-      else if(forward){const left=book.querySelector('.cb-page.left');if(left)left.outerHTML=page(at-1,'left')}
-      else{const right=book.querySelector('.cb-page.right');if(right)right.outerHTML=page(at,'right')}
+      if(single())book.innerHTML=withZones(page(at,'solo'));
+      else{const left=book.querySelector('.cb-page.left'),right=book.querySelector('.cb-page.right');if(left)left.outerHTML=page(at-1,'left');if(right)right.outerHTML=page(at,'right')}
       book.classList.toggle('is-cover',at===0);book.classList.toggle('is-end',at>=total);root.classList.toggle('oe-book-closed',at===0);
       count.textContent=(at===0?'封面':at>=total?'封底':at+'-'+(at+1))+' / '+total;
       try{sessionStorage.setItem(storageKey,String(at))}catch(error){console.warn('[OnlyEvent]',error)}
