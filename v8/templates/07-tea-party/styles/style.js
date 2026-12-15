@@ -153,4 +153,7 @@ export const style=`
  .tp-site .head .section-back{position:static;margin-top:6px}
 }
 .tp-site .tp-guest-photo .guest-image img,.tp-site .tp-guest-photo img{border-radius:0!important}
+
+/* Desktop members: two wide cards per row; mobile keeps auto/single column. */
+@media(min-width:821px){.tp-site .guest-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}}
 `;
