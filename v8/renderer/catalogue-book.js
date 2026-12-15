@@ -16,8 +16,6 @@ export function catalogueBookData(state){
     memo:String(state?.bookMemo||''),
     status:({upcoming:'活动未开始',live:'活动进行中',ended:'活动已结束'})[state?.eventStatus||'']||'',
     navUrl:/^https?:\/\//i.test(String(state?.navigationUrl||'').trim())?String(state.navigationUrl).trim():'',
-    streetPage:state?.bookStreetPage!==false,
-    streets:(()=>{const map=new Map();booths.forEach(b=>{const raw=String(b.street||'').trim();const letter=(String(b.no||'').trim().match(/^[A-Za-z]/)||[])[0];const name=raw||(letter?letter.toUpperCase()+' 区':'未分街道');const row=map.get(name)||{name,count:0,nos:[]};row.count++;if(b.no)row.nos.push(String(b.no));map.set(name,row)});return [...map.values()].map(r=>{const sorted=r.nos.slice().sort((a,b)=>a.localeCompare(b,'zh-CN',{numeric:true}));return {name:r.name,count:r.count,range:sorted.length?(sorted.length>1?sorted[0]+'–'+sorted[sorted.length-1]:sorted[0]):''}})})(),
     maps,
     circles:booths.map(b=>({no:String(b.no||''),name:String(b.name||''),type:String(b.type||''),cut:String(b.logo||b.products?.find(p=>p.image)?.image||''),boothIndex:b.boothIndex})),
     news:(state?.updates||[]).map((u,i)=>({i,title:String(u?.title||''),date:String(u?.date||''),target:String(u?.target||'')})).filter(u=>u.title.trim()),
@@ -39,9 +37,9 @@ export function mountCatalogueBook(root,data,{storageKey='oe-catalogue-page'}={}
   const head=(jp,zh)=>'<header class="cb-page-head"><small>'+jp+'</small><b>'+zh+'</b></header>';
   const pages=[];
   pages.push({kind:'cover',html:'<div class="cb-cover'+(data.cover?' has-art':'')+'"'+(data.editable?' data-oe-image="heroImage"':'')+(data.cover?' style="background-image:url(&quot;'+esc(data.cover)+'&quot;)"':'')+'><span class="cb-cover-badge">WEB CATALOGUE</span><span class="cb-cover-vol">电子场刊 VOL.01</span>'+fld('eventName',data.eventName||'STARDUST ONLY','h1')+'<p>'+esc([data.date,data.location].filter(Boolean).join(' · '))+'</p><i class="cb-cover-star">✦</i></div>'});
-  const sections=[...(data.news.length?[['news','NEWS','最新公告']]:[]),...(data.tickets.length?[['tickets','ADMISSION','入场票']]:[]),['venue','VENUE MAP','场地图'],...(data.streetPage&&data.streets.length?[['streets','STREET GUIDE','街道导览']]:[]),...(data.circles.length?[['circles','CIRCLE LIST','参展社团']]:[]),...(data.works.length?[['works','NEW WORKS','新刊与制品']]:[]),...(data.traffic?[['traffic','ACCESS','交通到达']]:[]),...(data.rules.length?[['rules','RULES','入场与须知']]:[]),...(data.social.length?[['community','COMMUNITY','社群']]:[]),...(data.sponsors.length?[['sponsors','SPONSORS','合作伙伴']]:[])];
+  const sections=[...(data.news.length?[['news','NEWS','最新公告']]:[]),...(data.tickets.length?[['tickets','ADMISSION','入场票']]:[]),['venue','VENUE MAP','场地图'],...(data.circles.length?[['circles','CIRCLE LIST','参展社团']]:[]),...(data.works.length?[['works','NEW WORKS','新刊与制品']]:[]),...(data.traffic?[['traffic','ACCESS','交通到达']]:[]),...(data.rules.length?[['rules','RULES','入场与须知']]:[]),...(data.social.length?[['community','COMMUNITY','社群']]:[]),...(data.sponsors.length?[['sponsors','SPONSORS','合作伙伴']]:[])];
   const contentsProbe=root.clientWidth||1024;
-  const contentsSectionCount=sections.filter(([k])=>k==='venue'||(k==='streets'&&data.streetPage&&data.streets.length)||(k==='news'&&data.news.length)||(k==='tickets'&&data.tickets.length)||(k==='circles'&&data.circles.length)||(k==='works'&&data.works.length)||(k==='traffic'&&data.traffic)||(k==='rules'&&data.rules.length)||(k==='community'&&data.social.length)||(k==='sponsors'&&data.sponsors.length)).length;
+  const contentsSectionCount=sections.filter(([k])=>k==='venue'||(k==='news'&&data.news.length)||(k==='tickets'&&data.tickets.length)||(k==='circles'&&data.circles.length)||(k==='works'&&data.works.length)||(k==='traffic'&&data.traffic)||(k==='rules'&&data.rules.length)||(k==='community'&&data.social.length)||(k==='sponsors'&&data.sponsors.length)).length;
   const contentsPerPage=99;
   const contentsPageCount=Math.max(1,Math.ceil(contentsSectionCount/contentsPerPage));
   const contentsAt=pages.length;
@@ -59,8 +57,7 @@ export function mountCatalogueBook(root,data,{storageKey='oe-catalogue-page'}={}
   starts.venue=pages.length;
   if(data.maps.length)data.maps.forEach((m,i)=>pages.push({kind:'map',html:head('VENUE MAP','会场配置图'+(data.maps.length>1?' '+(i+1)+' / '+data.maps.length:''))+'<button type="button" class="cb-map" data-product-lightbox="'+esc(m.image)+'"><img src="'+esc(m.image)+'" alt="'+esc(m.title||'会场配置图')+'"></button>'+(m.title?'<p class="cb-map-title">'+esc(m.title)+'</p>':'')}));
   else pages.push({kind:'map',html:head('VENUE MAP','会场配置图')+'<div class="cb-map cb-map-empty"><b>场地图</b><span>主办方暂未上传场地图</span></div>'});
-  if(data.streetPage&&data.streets.length){starts.streets=pages.length;chunk(data.streets,14).forEach(group=>pages.push({kind:'streets',html:head('STREET GUIDE','街道导览')+'<div class="cb-street-list">'+group.map(x=>'<div class="cb-street-row"><b>'+esc(x.name)+'</b><span>'+esc([x.range,x.count+' 个社团'].filter(Boolean).join(' · '))+'</span></div>').join('')+'</div>'}))}
-  if(data.circles.length){starts.circles=pages.length;chunk(data.circles,9).forEach(group=>pages.push({kind:'circles',html:head('CIRCLE LIST','参展社团')+'<div class="cb-cuts">'+group.map(c=>'<div class="cb-cut" data-catalogue-booth="'+c.boothIndex+'"><span class="cb-space">'+esc(c.no||'—')+'</span><span class="cb-cut-art">'+(c.cut?'<img src="'+esc(c.cut)+'" alt="'+esc(c.name)+'" loading="lazy">':'<em>'+esc((c.name||'?').slice(0,2))+'</em>')+'</span><b>'+esc(c.name)+'</b><small>'+esc(c.type)+'</small></div>').join('')+'</div>'}))}
+    if(data.circles.length){starts.circles=pages.length;chunk(data.circles,9).forEach(group=>pages.push({kind:'circles',html:head('CIRCLE LIST','参展社团')+'<div class="cb-cuts">'+group.map(c=>'<div class="cb-cut" data-catalogue-booth="'+c.boothIndex+'"><span class="cb-space">'+esc(c.no||'—')+'</span><span class="cb-cut-art">'+(c.cut?'<img src="'+esc(c.cut)+'" alt="'+esc(c.name)+'" loading="lazy">':'<em>'+esc((c.name||'?').slice(0,2))+'</em>')+'</span><b>'+esc(c.name)+'</b><small>'+esc(c.type)+'</small></div>').join('')+'</div>'}))}
   if(data.works.length){starts.works=pages.length;chunk(data.works,16).forEach(group=>pages.push({kind:'works',html:head('NEW WORKS','新刊与制品')+'<div class="cb-works">'+group.map(w=>'<div class="cb-work" data-catalogue-product="'+w.boothIndex+':'+w.productIndex+'"><span class="cb-work-art">'+(w.image?'<img src="'+esc(w.image)+'" alt="'+esc(w.name)+'" loading="lazy">':'<em>NEW</em>')+'</span><b>'+esc(w.name)+'</b><small>'+esc([w.no,w.price].filter(Boolean).join(' · '))+'</small></div>').join('')+'</div>'}))}
   if(data.traffic){starts.traffic=pages.length;pages.push({kind:'traffic',html:head('ACCESS','交通到达')+(data.transitImage?'<button type="button" class="cb-map cb-transit" data-product-lightbox="'+esc(data.transitImage)+'"><img src="'+esc(data.transitImage)+'" alt="交通路线图"></button>':'<div class="cb-transit-empty"><b>交通路线图</b><span>主办方暂未上传路线图</span></div>')+'<p class="cb-traffic-copy">'+esc(data.traffic.text)+'</p>'+(data.navUrl?'<a class="cb-buy cb-nav" href="'+esc(data.navUrl)+'" target="_blank" rel="noopener">导航到场馆 ↗</a>':'')})}
   if(data.rules.length){starts.rules=pages.length;chunk(data.rules,2).forEach((group,gi)=>pages.push({kind:'rules',html:head('RULES','入场与须知')+'<div class="cb-rules cb-rules-full">'+group.map((r,i)=>'<article><b>'+String(gi*2+i+1).padStart(2,'0')+' '+esc(r.title)+'</b><p>'+esc(r.text)+'</p></article>').join('')+'</div>'}))}
@@ -79,7 +76,7 @@ export function mountCatalogueBook(root,data,{storageKey='oe-catalogue-page'}={}
     else{pg.h=h;packed.push(pg)}
   });
   pages.length=0;packed.forEach(pg=>pages.push(pg));
-  const secOf={streets:'streets',news:'news',tickets:'tickets',map:'venue',circles:'circles',works:'works',traffic:'traffic',rules:'rules',community:'community',sponsors:'sponsors',};
+  const secOf={news:'news',tickets:'tickets',map:'venue',circles:'circles',works:'works',traffic:'traffic',rules:'rules',community:'community',sponsors:'sponsors',};
   Object.keys(starts).forEach(k=>delete starts[k]);
   pages.forEach((pg,i)=>pg.kinds.forEach(k=>{if(secOf[k]&&starts[secOf[k]]===undefined)starts[secOf[k]]=i}));
   if(root.clientWidth>=760&&pages.length%2)pages.splice(pages.length-1,0,{kind:'blank',html:'<div class="cb-blank-note">此页留白 ✦</div>'});
@@ -226,10 +223,6 @@ export const catalogueBookStyle=`
 .cb-jump::-webkit-outer-spin-button,.cb-jump::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
 .cb-buy-empty{display:inline-block;padding:8px 14px;font-size:12px;font-weight:800;border:1px dashed currentColor;border-radius:8px;opacity:.6}
 .cb-traffic-copy{margin:0;font-size:13px;line-height:1.8;white-space:pre-line}
-.cb-street-list{display:grid;gap:10px;flex:1;align-content:start}
-.cb-street-row{display:flex;align-items:baseline;justify-content:space-between;gap:12px;padding:10px 12px;border:1px solid #2b1f4733;border-radius:8px}
-.cb-street-row b{font-size:15px}
-.cb-street-row span{font-size:12px;opacity:.75}
 .cb-backcover{position:absolute;inset:0;border-radius:inherit;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:32px;text-align:center;background:linear-gradient(160deg,#9a3a28,#6e2418);color:#fbf6ea}
 .cb-backcover-mark{font-size:26px;opacity:.85}
 .cb-backcover b{font-size:clamp(22px,2.4vw,30px);letter-spacing:.02em}
