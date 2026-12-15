@@ -82,6 +82,6 @@ html{background:#e3d4b8}
 
 
 
-/* Re-render page text at its final position with geometric precision. */
-.cc-site .cb-page{text-rendering:geometricPrecision}
+/* Keep font rasterization consistent between static and composited/animated pages. */
+.cc-site .cb-page{text-rendering:auto;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;will-change:transform}
 `;
