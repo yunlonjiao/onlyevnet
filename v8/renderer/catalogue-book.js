@@ -307,4 +307,9 @@ export const catalogueBookStyle=`
 
 
 
+
+/* Flat-text page turn: the blank sheet flips and leaves before its back face covers the page. */
+.cb-leaf{transition:transform .6s cubic-bezier(.3,.7,.2,1),opacity 0s linear .3s!important}
+.cb-leaf.turning{opacity:0!important}
+.cb-leaf .cb-page>*{visibility:hidden!important}
 `;
