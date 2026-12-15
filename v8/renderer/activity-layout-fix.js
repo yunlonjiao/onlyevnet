@@ -28,14 +28,14 @@ export const activityLayoutFixStyle=`
     border-top:1px solid #d8d0d6!important;
     overflow:visible!important;
   }
-  #activities .activity-feature-media{
+  html:not([data-oe-template="07-tea-party"]) #activities .activity-feature-media{
     align-self:start!important;
     height:300px!important;
     min-height:300px!important;
     max-height:300px!important;
   }
-  #activities .activity-feature-media img,
-  #activities .activity-feature-media-empty{
+  html:not([data-oe-template="07-tea-party"]) #activities .activity-feature-media img,
+  html:not([data-oe-template="07-tea-party"]) #activities .activity-feature-media-empty{
     height:300px!important;
     min-height:300px!important;
     max-height:300px!important;

@@ -89,7 +89,7 @@ export const style=`
 .tp-site .activity-view-tabs button.active,.tp-site .activity-day-tabs button.active{background:var(--tp-pink)!important;border-color:var(--tp-pink)!important;color:#fff}
 .tp-site .activity-page-subhead{display:flex;align-items:baseline;justify-content:center;gap:12px;margin:0 0 18px}.tp-site .activity-page-subhead span{color:var(--tp-pink);font-weight:800;letter-spacing:.24em;font-size:12px}.tp-site .activity-page-subhead b{font-family:"Noto Serif SC",serif;font-size:20px}
 .tp-site .tp-activity{display:grid;grid-template-columns:240px minmax(0,1fr);gap:22px;padding:18px;margin-bottom:20px;background:var(--tp-paper);border:2px solid var(--tp-line);border-radius:24px;box-shadow:0 12px 26px #5a3d3a14}
-.tp-site .tp-activity-visual{position:relative;align-self:start!important;width:100%;max-width:240px;height:auto!important;aspect-ratio:1;margin:0 auto;border-radius:50%;overflow:hidden}
+.tp-site .tp-activity-visual{position:relative;align-self:start!important;width:240px!important;max-width:100%!important;height:240px!important;aspect-ratio:1!important;margin:0 auto;border-radius:50%;overflow:hidden}
 .tp-site .tp-activity-visual img{position:absolute;inset:0;display:block;width:100%!important;height:240px!important;aspect-ratio:1!important;object-fit:cover!important;border-radius:50%!important}
 .tp-site .tp-activity-visual:empty{display:none}.tp-site .tp-activity:has(.tp-activity-visual:empty){grid-template-columns:1fr}
 .tp-site .tp-activity-tag{display:inline-block;padding:3px 12px;border-radius:999px;background:var(--tp-mint);color:#2f5f4d;font-size:12px;font-weight:800}
@@ -156,4 +156,12 @@ export const style=`
 
 /* Desktop members: two wide cards per row; mobile keeps auto/single column. */
 @media(min-width:821px){.tp-site .guest-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}}
+
+/* 07 activity detail: make the inner media button and the image itself share the circular square. */
+.tp-site .tp-activity-visual .activity-feature-media{position:absolute!important;inset:0!important;display:block!important;width:240px!important;height:240px!important;aspect-ratio:1!important;border-radius:50%!important;overflow:hidden!important;clip-path:circle(50% at 50% 50%)!important}
+.tp-site .tp-activity-visual .activity-feature-media img{position:absolute!important;inset:0!important;display:block!important;width:100%!important;height:100%!important;max-width:none!important;max-height:none!important;aspect-ratio:1!important;object-fit:cover!important;border-radius:50%!important;clip-path:circle(50% at 50% 50%)!important}
+
+/* The activity media button itself must be a 240px square, not a 300px-tall ellipse. */
+.tp-site .activity-feature-media{position:relative!important;display:block!important;width:240px!important;height:240px!important;max-width:100%!important;aspect-ratio:1!important;border-radius:50%!important;overflow:hidden!important;clip-path:circle(50% at 50% 50%)!important}
+.tp-site .activity-feature-media img{position:absolute!important;inset:0!important;display:block!important;width:100%!important;height:100%!important;max-width:none!important;max-height:none!important;object-fit:cover!important;border-radius:50%!important;clip-path:circle(50% at 50% 50%)!important}
 `;
