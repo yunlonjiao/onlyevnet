@@ -2,9 +2,9 @@ import {coreRibbon,coreSection,head,ownMapSection,ownCommunitySection,ownSponsor
 import {visualBody as localBody} from './styles/visual-body.js';
 /* 06 body helpers and markup. */
 const more=(page,text)=>'<div class="bl-more-row"><a class="bl-more" href="#'+page+'" data-target-mode="page" data-page-link="'+page+'">'+text+' →</a></div>';
-const setSection=coreSection(localBody,'activities',{ey:'SET TIMES',title:'出场顺序'})
+const setSection=coreSection(localBody,'activities',{ey:'PROGRAMME',title:'现场企划'})
   .replace('>日程<','>出场顺序<').replace('<b>当天日程</b>','<b>当晚出场顺序</b>').replace('<span>SCHEDULE</span>','<span>RUNNING ORDER</span>')
-  .replace('>活动详情<','>物贩与交流<').replace('<b>活动详情</b>','<b>物贩与交流</b>');
+  .replace('>活动详情<','>现场企划<').replace('<b>活动详情</b>','<b>现场企划</b>');
 
 /* hero composition: what the first screen is built from differs from every other template */
 export const previewBody=`<div class="bl-site">
@@ -15,8 +15,7 @@ ${coreSection(localBody,'updates').replace('class="updates-strip"','class="updat
 ${coreSection(localBody,'tickets',{ey:'TICKET',title:'门票'})}
 ${ownMapSection('bl',{ey:'ACCESS',title:'场地'})}
 ${coreSection(localBody,'guests',{ey:'BANDS',title:'出演乐队'}).replace('class="section oe-page-view" id="guests"','class="section" id="home-guests"').replace('id="guests"','id="home-guests"').replace('<div class="guest-grid"></div>','<div class="guest-grid" data-oe-mount="guests"></div>')}
-${setSection}
-${coreSection(localBody,'participation',{ey:'PROGRAMME',title:'现场企划'})}
+${setSection}
 ${coreSection(localBody,'guide',{ey:'RULES',title:'入场须知'}).replace('class="section oe-page-view" id="guide"','class="section" id="home-guide"').replace('<div class="guide-grid guide-detail-grid"></div>','<div class="guide-grid guide-detail-grid" data-oe-mount="guide-detail"></div>')}
 ${ownCommunitySection('bl',{ey:'COMMUNITY',title:'社群'})}
 ${ownSponsorsSection('bl',{ey:'THANKS',title:'合作支持'})}
