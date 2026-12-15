@@ -81,4 +81,7 @@ html{background:#e3d4b8}
 .cc-site .cb-map img{min-height:0;max-height:100%}
 
 
+
+/* Re-render page text at its final position with geometric precision. */
+.cc-site .cb-page{text-rendering:geometricPrecision}
 `;
