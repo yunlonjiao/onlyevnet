@@ -98,12 +98,6 @@ export function mountProductTiles(root,items,{count=6,esc=v=>String(v??''),stora
   window.__oeOpenProductDetail=openPd;
   pdDetail?.addEventListener('click',e=>{if(e.target===pdDetail||e.target.closest?.('[data-pd-close]')){e.preventDefault();pdDetail.hidden=true}});
   document.addEventListener('keydown',e=>{if(e.key==='Escape'&&pdDetail&&!pdDetail.hidden)pdDetail.hidden=true});
-  root.addEventListener('click',e=>{
-    if(document.documentElement.classList.contains('oe-edit'))return;
-    const a=e.target.closest?.('a[data-spotlight-product]');if(!a)return;
-    const item=items.find(p=>String(p.id)===String(a.dataset.spotlightProduct)&&String(p.boothId)===String(a.dataset.spotlightBooth));
-    if(!item)return;e.preventDefault();e.stopPropagation();openPd(item);
-  });
 }
 
 export function mountStreetBanners(root,state,{esc=v=>String(v??'')}={}){
