@@ -19,4 +19,8 @@ html[data-oe-template="06-band-live"] #home-guide .guide-detail-content{display:
 html[data-oe-template="06-band-live"] #home-guide .guide-card{align-items:stretch!important}
 html[data-oe-template="06-band-live"] #home-guide .guide-card .bl-note-no{align-self:center!important;width:100%!important;text-align:center!important}
 html[data-oe-template="06-band-live"] #home-guide .guide-card .bl-note-body{width:100%!important;min-width:0!important;align-self:stretch!important}
+
+
+/* Keep the 4:5 hero inside the first screen without changing its crop ratio. */
+html[data-oe-template="06-band-live"] .bl-bill .hero-art{width:min(100%,max(240px,calc(80vh - 352px)))!important;max-height:calc(100vh - 440px)!important;height:auto!important;margin-left:auto!important;margin-right:auto!important}
 `;
