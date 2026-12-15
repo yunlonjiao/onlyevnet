@@ -275,4 +275,11 @@ html[data-oe-template="08-birthday"] #guide .guide-access-media img{position:sta
 .bd-site #participation .featured-activity-card .featured-activity-media::after{display:none!important;content:none!important;background:none!important}
 .bd-site #participation .featured-activity-card .featured-activity-copy,
 .bd-site #participation .featured-activity-card .featured-activity-copy *{color:#000!important;text-shadow:none!important;filter:none!important;-webkit-text-fill-color:#000!important}
+
+/* 08 gift card: keep copy on the left and place the gift image in the right column. */
+.bd-site .bd-gift{display:grid!important;grid-template-columns:minmax(0,1fr) 150px!important;grid-template-rows:auto auto!important;column-gap:18px!important;align-items:start!important;align-content:start!important}
+.bd-site .bd-gift .bd-gift-main{grid-column:1!important;grid-row:1!important}
+.bd-site .bd-gift .bd-gift-price{grid-column:1!important;grid-row:2!important;align-self:start!important;margin-top:4px!important;justify-self:start!important}
+.bd-site .bd-gift>.ticket-gift-image{grid-column:2!important;grid-row:1 / span 2!important;align-self:center!important;justify-self:end!important;width:150px!important;height:150px!important;margin:0!important}
+@media(max-width:560px){.bd-site .bd-gift{grid-template-columns:minmax(0,1fr) 110px!important;column-gap:12px!important}.bd-site .bd-gift>.ticket-gift-image{width:110px!important;height:110px!important}}
 `;
