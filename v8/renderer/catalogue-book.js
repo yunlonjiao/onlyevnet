@@ -151,33 +151,17 @@ export function mountCatalogueBook(root,data,{storageKey='oe-catalogue-page'}={}
     if(e.target.closest?.('[data-oe-image]')&&e.target.closest?.('.cb-cover')?.querySelector?.('[data-oe-field]')&&!e.target.closest?.('.cb-cover-badge'))return;
     if(openOnClick()){e.preventDefault();e.stopPropagation()}
   });
-  let swipeLock=0,tapLock=0;
+  let swipeLock=0;
   const swipeTo=dx=>{
     if(Date.now()-swipeLock<350)return;
     swipeLock=Date.now();book._oeSwiped=true;
     go(at+(dx<0?1:-1)*(single()?1:2));
-  };
-  const tapTurnAt=(target,clientX)=>{
-    if(Date.now()-tapLock<350)return false;
-    if(at===0||book.classList.contains('is-closed'))return false;
-    if(data.editable&&target.closest?.('[data-oe-item]'))return false;
-    if(target.closest?.('[data-catalogue-product],[data-catalogue-product-detail],[data-product-lightbox]'))return false;
-    if(target.closest?.('.cb-cover,[data-oe-field],[data-oe-image],a,button,input,select,textarea,label,[contenteditable="true"],[data-catalogue-goto]'))return false;
-    let side=0;
-    if(single()){const r=book.getBoundingClientRect();if(!r.width)return false;side=clientX<r.left+r.width/2?-1:1}
-    else{const pg=target.closest?.('.cb-page');if(!pg||pg.classList.contains('cb-blank'))return false;side=pg.classList.contains('left')?-1:1}
-    if(!side)return false;
-    tapLock=Date.now();book._oeSwiped=true;
-    setTimeout(()=>{book._oeSwiped=false},400);
-    go(at+side*(single()?1:2));
-    return true;
   };
   book.addEventListener('pointerdown',e=>{startX=e.clientX;startY=e.clientY;startT=Date.now()});
   book.addEventListener('pointerup',e=>{
     if(startX===null)return;
     const dx=e.clientX-startX,dy=e.clientY-startY,dt=Date.now()-startT;startX=null;startY=null;
     if(Math.abs(dx)>=55&&Math.abs(dx)>=Math.abs(dy)*1.2&&dt<=900){swipeTo(dx);return}
-    if(Math.abs(dx)<12&&Math.abs(dy)<12&&dt<=500)tapTurnAt(e.target,e.clientX);
   });
   let touchX=null,touchY=0,touchT=0;
   book.addEventListener('touchstart',e=>{if(e.touches.length!==1)return;touchX=e.touches[0].clientX;touchY=e.touches[0].clientY;touchT=Date.now()},{passive:true});
@@ -186,18 +170,10 @@ export function mountCatalogueBook(root,data,{storageKey='oe-catalogue-page'}={}
     const t=e.changedTouches[0],dx=t.clientX-touchX,dy=t.clientY-touchY,dt=Date.now()-touchT;
     touchX=null;
     if(Math.abs(dx)>=55&&Math.abs(dx)>=Math.abs(dy)*1.2&&dt<=900){swipeTo(dx);return}
-    if(Math.abs(dx)<12&&Math.abs(dy)<12&&!tapTurnAt(e.target,t.clientX))openOnClick();
+    if(Math.abs(dx)<12&&Math.abs(dy)<12)openOnClick();
   },{passive:true});
   book.addEventListener('click',e=>{if(book._oeSwiped){e.preventDefault();e.stopPropagation();book._oeSwiped=false}},true);
-  book.addEventListener('click',e=>{
-    if(book._oeSwiped||at===0||book.classList.contains('is-closed'))return;
-    if(e.target.closest?.('.cb-cover,a,button,input,select,textarea,label,[contenteditable="true"],[data-oe-field],[data-oe-image],[data-product-lightbox],[data-catalogue-goto]'))return;
-    if(data.editable&&e.target.closest?.('[data-oe-item]'))return;
-    let side=0;
-    if(single()){const r=book.getBoundingClientRect();if(!r.width)return;side=e.clientX<r.left+r.width/2?-1:1}
-    else{const pg=e.target.closest?.('.cb-page');if(!pg||pg.classList.contains('cb-blank'))return;side=pg.classList.contains('left')?-1:1}
-    if(side)go(at+side*(single()?1:2));
-  });
+
   const detail=root.querySelector('.cb-detail');
   const findWork=(key)=>{const [b,p]=String(key||'').split(':').map(Number);return {b,p,work:data.works.find(w=>w.boothIndex===b&&w.productIndex===p)}};
   const openDetail=(key)=>{const {work}=findWork(key);if(!work||!detail)return;detail.querySelector('[data-cb-detail-media]').innerHTML=work.image?'<img src="'+esc(work.image)+'" alt="'+esc(work.name)+'">':'<em>NEW</em>';detail.querySelector('[data-cb-detail-title]').textContent=work.name||'未命名制品';detail.querySelector('[data-cb-detail-meta]').textContent=[work.no,work.price,work.circle].filter(Boolean).join(' · ');const tag=detail.querySelector('[data-cb-detail-tag]');tag.textContent=work.tag||'';tag.hidden=!work.tag;detail.querySelector('[data-cb-detail-note]').textContent=work.note||'暂无说明';detail.hidden=false};
