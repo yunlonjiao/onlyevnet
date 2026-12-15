@@ -19,7 +19,7 @@ export function ticketMarkup({state,x,i,field,esc,image}){
   const gift=field('tickets.'+i+'.gift',x.gift||'','span','oe-ticket-gift');
   const note=field('tickets.'+i+'.note',x.note||'','small','oe-ticket-note');
   const common=' data-oe-item="tickets" data-oe-index="'+i+'"';
-  if(id===CM)return '<article class="ticket cm-ticket"'+common+'><span class="cm-ticket-badge">入场</span><div class="cm-ticket-body">'+name+gift+note+'</div><div class="cm-ticket-price">'+price+'</div>'+(image||'')+'</article>';
+  if(id===CM)return '<article class="ticket cm-ticket"'+common+'><span class="cm-ticket-badge">入场</span><div class="cm-ticket-body">'+name+gift+note+'</div>'+(image||'')+'</article>';
   if(id===BL)return '<article class="ticket bl-ticket"'+common+'><div class="bl-ticket-tag">TICKET '+num(i)+'</div><div class="bl-ticket-main">'+name+gift+note+'</div><div class="bl-ticket-price">'+price+'</div>'+(image||'')+'</article>';
   if(id===BD)return '<article class="ticket bd-gift"'+common+'><div class="bd-gift-ribbon">GIFT '+num(i)+'</div><div class="bd-gift-main">'+name+gift+note+'</div><div class="bd-gift-price">'+price+'</div>'+(image||'')+'</article>';
   if(id===TP)return '<article class="ticket tp-ticket'+(image?' has-art':'')+'"'+common+'><div class="tp-ticket-main"><small>参加方式 '+num(i)+'</small>'+name+gift+note+'</div><div class="tp-ticket-price">'+price+'</div>'+(image||'')+'</article>';
@@ -112,7 +112,7 @@ export function productMarkup({state,b,p,i,j,field,esc,img,wished,search}){
   const common=' data-directory-card data-kind="product" data-product-id="'+esc(p.id)+'" data-booth-id="'+esc(b.id)+'" data-product-edit-booth="'+i+'" data-product-edit-index="'+j+'" data-search="'+esc(search)+'"';
   const name=field('booths.'+i+'.products.'+j+'.name',p.name||'','b'),tag=field('booths.'+i+'.products.'+j+'.tag',p.tag||'','em','product-tag'),price=field('booths.'+i+'.products.'+j+'.price',p.price||'','span');
   const wish='<button class="wishlist-product'+(wished?' active':'')+'" type="button" data-wishlist-product="'+esc(p.id)+'" data-booth-id="'+esc(b.id)+'" aria-pressed="'+wished+'">'+(wished?'★ 已加入':'☆ 心愿')+'</button>';
-  if(id===CM)return '<article class="cm-product"'+common+'><div class="cm-product-thumb">'+img+'<span class="cm-product-price">'+price+'</span></div><div class="cm-product-meta">'+name+'<small>'+esc(b.no||'')+' · '+esc(b.name||'')+'</small><footer>'+tag+wish+'</footer></div></article>';
+  if(id===CM)return '<article class="cm-product"'+common+'><div class="cm-product-thumb">'+img+'</div><div class="cm-product-meta">'+name+'<small>'+esc(b.no||'')+' · '+esc(b.name||'')+'</small><footer>'+tag+wish+'</footer></div></article>';
   if(id===CC)return '<article class="cc-product"'+common+'><div class="cc-product-art">'+img+'<span class="cc-new">NEW!</span></div><div class="cc-product-info">'+name+'<small>'+esc(b.no||'')+' / '+esc(b.name||'')+'</small>'+tag+'</div><footer>'+price+wish+'</footer></article>';
   if(id==='02-scrapbook')return '<article class="scrap-product"'+common+'>'+img+'<div>'+tag+name+'<small>'+esc(b.no||'')+' / '+esc(b.name||'')+'</small><footer>'+price+wish+'</footer></div></article>';
   if(id==='03-school-festival')return '<article class="school-product"'+common+'><span class="school-product-label">GOODS</span>'+img+'<div>'+name+tag+'<small>'+esc(b.no||'')+' · '+esc(b.name||'')+'</small></div><footer>'+price+wish+'</footer></article>';

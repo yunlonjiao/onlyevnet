@@ -12,7 +12,7 @@ export function mountProductSpotlight(root,items,{autoplay=true,storageKey='oe-s
   if(!root)return;
   const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   const art=p=>p.image?'<img src="'+esc(p.image)+'" alt="'+esc(p.name)+'" loading="lazy" decoding="async">':'<span class="spotlight-placeholder">'+esc(p.name)+'</span>';
-  const meta=p=>[p.boothNo,p.boothName,p.price].filter(Boolean).map(esc).join(' · ');
+  const meta=p=>[p.boothNo,p.boothName].filter(Boolean).map(esc).join(' · ');
   const shuffle=list=>{const a=[...list];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
   let order=shuffle(items);
   // Avoid repeating the previous visit's order when another order is possible.
@@ -31,13 +31,13 @@ export function mountProductSpotlight(root,items,{autoplay=true,storageKey='oe-s
    tiles();
   root.insertAdjacentHTML('beforeend','<div class="pd-detail" hidden><div class="pd-detail-card" role="dialog" aria-modal="true" aria-labelledby="pd-detail-title"><button type="button" class="pd-detail-close" data-pd-close aria-label="关闭">×</button><div class="pd-detail-media" data-pd-media></div><div class="pd-detail-body"><small class="pd-detail-kicker">PRODUCT DETAIL</small><h3 id="pd-detail-title" data-pd-title></h3><p class="pd-detail-meta" data-pd-meta></p><p class="pd-detail-tag" data-pd-tag></p><p class="pd-detail-note" data-pd-note></p></div></div></div>');
   const pdDetail=root.querySelector('.pd-detail');
-  const openPd=(p)=>{if(!pdDetail||!p)return;pdDetail.querySelector('[data-pd-media]').innerHTML=p.image?'<img src="'+esc(p.image)+'" alt="'+esc(p.name||'')+'">':'<em>NEW</em>';pdDetail.querySelector('[data-pd-title]').textContent=p.name||'未命名制品';pdDetail.querySelector('[data-pd-meta]').textContent=[p.boothNo,p.boothName,p.price].filter(Boolean).join(' · ');const tag=pdDetail.querySelector('[data-pd-tag]');tag.textContent=p.tag||'';tag.hidden=!p.tag;pdDetail.querySelector('[data-pd-note]').textContent=p.note||'暂无说明';pdDetail.hidden=false};
+  const openPd=(p)=>{if(!pdDetail||!p)return;pdDetail.querySelector('[data-pd-media]').innerHTML=p.image?'<img src="'+esc(p.image)+'" alt="'+esc(p.name||'')+'">':'<em>NEW</em>';pdDetail.querySelector('[data-pd-title]').textContent=p.name||'未命名制品';pdDetail.querySelector('[data-pd-meta]').textContent=[p.boothNo,p.boothName].filter(Boolean).join(' · ');const tag=pdDetail.querySelector('[data-pd-tag]');tag.textContent=p.tag||'';tag.hidden=!p.tag;pdDetail.querySelector('[data-pd-note]').textContent=p.note||'暂无说明';pdDetail.hidden=false};
   window.__oeOpenProductDetail=openPd;
   pdDetail?.addEventListener('click',e=>{if(e.target===pdDetail||e.target.closest?.('[data-pd-close]')){e.preventDefault();pdDetail.hidden=true}});
   const closeOnEsc=e=>{if(e.key==='Escape'&&pdDetail&&!pdDetail.hidden){pdDetail.hidden=true}};document.addEventListener('keydown',closeOnEsc);
   let index=0;
   const feature=root.querySelector('.spotlight-feature-art');
-  const draw=()=>{const p=order[index];feature.innerHTML=art(p);feature.dataset.spotlightBooth=p.boothId;feature.dataset.spotlightProduct=p.id;feature.dataset.spotlightProductName=p.name;feature.dataset.productEditBooth=p.boothIndex;feature.dataset.productEditIndex=p.productIndex;root.querySelector('.spotlight-title').textContent=p.name;root.querySelector('.spotlight-meta').textContent=[p.boothNo,p.boothName,p.price].filter(Boolean).join(' · ');root.querySelector('.spotlight-count').textContent=(index+1)+' / '+order.length};
+  const draw=()=>{const p=order[index];feature.innerHTML=art(p);feature.dataset.spotlightBooth=p.boothId;feature.dataset.spotlightProduct=p.id;feature.dataset.spotlightProductName=p.name;feature.dataset.productEditBooth=p.boothIndex;feature.dataset.productEditIndex=p.productIndex;root.querySelector('.spotlight-title').textContent=p.name;root.querySelector('.spotlight-meta').textContent=[p.boothNo,p.boothName].filter(Boolean).join(' · ');root.querySelector('.spotlight-count').textContent=(index+1)+' / '+order.length};
   const step=d=>{index=(index+d+order.length)%order.length;draw()};
   root.querySelectorAll('[data-spotlight-step]').forEach(b=>b.addEventListener('click',e=>{e.preventDefault();e.stopPropagation();step(Number(b.dataset.spotlightStep))}));
   let startX=null;
