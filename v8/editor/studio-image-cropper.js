@@ -99,6 +99,7 @@ async function open(src,path,returnCollection='',returnIndex='',ownedUrl=''){
  const dlg=$('#imageCropDialog'),stage=$('#cropStage'),img=$('#cropImage'),cfg=imageSlotConfig(path);
  cropContext={path,returnCollection,returnIndex,cfg,src,ownedUrl};
  $('#cropSlotLabel').textContent=cfg.label;
+ dlg.dataset.cropShape=cfg.shape==='circle'?'circle':'rect';
  $('#cropRatioLabel').textContent=cfg.ratioLabel;
  img.src=src;
  dlg.showModal();

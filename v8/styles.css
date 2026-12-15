@@ -2220,3 +2220,13 @@ body.m-native-open{overflow:hidden!important;overflow-y:hidden!important}
 .more-maps-editor .more-map-row:not(:has(img)) .more-map-actions{display:block}
 .more-maps-editor .more-map-row:not(:has(img)) .more-map-upload{display:flex;width:100%!important;height:44px!important;min-height:44px!important;align-items:center;justify-content:center;white-space:nowrap;margin:0}
 .more-maps-editor .more-map-row:not(:has(img)) [data-more-map-remove]{display:none!important}
+
+/* Crop shape follows the final image slot: circular slots use a circular crop box and preview. */
+.image-crop-dialog[data-crop-shape="circle"] .crop-stage cropper-selection{border-radius:50%!important;outline-color:#fff!important}
+.image-crop-dialog[data-crop-shape="circle"] .crop-stage cropper-selection cropper-grid{border-radius:50%!important;overflow:hidden!important}
+.image-crop-dialog[data-crop-shape="circle"] .crop-stage cropper-selection cropper-crosshair{display:none!important}
+.image-crop-dialog[data-crop-shape="circle"] .crop-stage cropper-selection cropper-handle[action="ne-resize"],
+.image-crop-dialog[data-crop-shape="circle"] .crop-stage cropper-selection cropper-handle[action="nw-resize"],
+.image-crop-dialog[data-crop-shape="circle"] .crop-stage cropper-selection cropper-handle[action="se-resize"],
+.image-crop-dialog[data-crop-shape="circle"] .crop-stage cropper-selection cropper-handle[action="sw-resize"]{display:none!important}
+.image-crop-dialog[data-crop-shape="circle"] .crop-preview-shell canvas{border-radius:50%!important;background:#fff!important}
