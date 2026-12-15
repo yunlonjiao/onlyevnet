@@ -282,4 +282,12 @@ html[data-oe-template="08-birthday"] #guide .guide-access-media img{position:sta
 .bd-site .bd-gift .bd-gift-price{grid-column:1!important;grid-row:2!important;align-self:start!important;margin-top:4px!important;justify-self:start!important}
 .bd-site .bd-gift>.ticket-gift-image{grid-column:2!important;grid-row:1 / span 2!important;align-self:center!important;justify-self:end!important;width:150px!important;height:150px!important;margin:0!important}
 @media(max-width:560px){.bd-site .bd-gift{grid-template-columns:minmax(0,1fr) 110px!important;column-gap:12px!important}.bd-site .bd-gift>.ticket-gift-image{width:110px!important;height:110px!important}}
+
+/* 08 activity detail (desktop): copy on the left, artwork on the right. */
+@media(min-width:821px){
+  .bd-site .bd-activity{grid-template-columns:minmax(0,1fr) 240px!important}
+  .bd-site .bd-activity:has(.bd-activity-visual:empty){grid-template-columns:1fr!important}
+  .bd-site .bd-activity .bd-activity-copy{order:1;grid-column:1}
+  .bd-site .bd-activity .bd-activity-visual{order:2;grid-column:2;align-self:start}
+}
 `;
