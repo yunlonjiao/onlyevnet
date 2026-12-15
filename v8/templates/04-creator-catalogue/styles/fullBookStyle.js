@@ -68,12 +68,7 @@ html{background:#e3d4b8}
 .cc-site .cb-kind-cover .cb-cover::after{content:'点击翻开 · CLICK TO OPEN';position:absolute;top:58px;left:32px;font-size:11px;font-weight:800;letter-spacing:.22em;opacity:.72;white-space:nowrap}
 .cc-site .loader.cc-entry{display:none!important}
 
-/* Closed book is a single cover page; do not keep the hidden left page in layout. */
-.cc-site .cb-book.is-closed{grid-template-columns:1fr!important;width:var(--cc-page-w)!important;max-width:var(--cc-page-w)!important;margin:0 auto!important;transform:none!important;aspect-ratio:.72!important}
-.cc-site .cb-book.is-closed .cb-page.left{display:none!important}
 
-/* The closed catalogue stage should match the single-page book width. */
-.cc-site .cb-stage:has(.cb-book.is-closed){width:var(--cc-page-w)!important;max-width:var(--cc-page-w)!important;margin-left:auto!important;margin-right:auto!important}
 
 /* Cover page must not darken the uploaded artwork with a spine inset shadow. */
 .cc-site .cb-page.cb-kind-cover.right{box-shadow:0 12px 28px #2b1f4726!important}
