@@ -830,6 +830,7 @@ html[data-oe-template="02-scrapbook"] .scrap-entry .entry-ticket-meta>div{backgr
 `
 };;
 
+
 export function createVariantPreview(id){
   return {id,style:baseStyle+(variants[id]||'')+(structural[id]||'')+(independent[id]||'')+(entrySystems[id]||'')+componentAdapterCss+nativeFooterMobile+secondRoundCss+(finalTemplateCss[id]||''),body:variantBodies[id]||''};
 }
