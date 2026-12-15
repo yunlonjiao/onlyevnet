@@ -569,6 +569,7 @@ export function createCollections({qs:$,qsa:qa,escapeHtml:esc,getState,getMode,s
     // In the editor, circle cuts and works open their booth / product, like the booth directory.
     box.addEventListener('click',e=>{
       if(getMode()!=='edit')return;
+      if(e.target.closest?.('[data-catalogue-product-detail]'))return;
       const circle=e.target.closest?.('[data-catalogue-booth]'),work=e.target.closest?.('[data-catalogue-product]');
       if(!circle&&!work)return;
       e.preventDefault();e.stopPropagation();
