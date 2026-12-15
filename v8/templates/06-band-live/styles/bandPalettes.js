@@ -13,4 +13,10 @@ html[data-oe-template="06-band-live"] #home-guests .section-back{display:none!im
    not used here, so let the numbered rows span the full section width. */
 html[data-oe-template="06-band-live"] #home-guide .guide-detail-grid{display:block!important}
 html[data-oe-template="06-band-live"] #home-guide .guide-detail-content{display:block!important}
+
+
+/* Guide cards: flex-column cards must stretch copy to the card width; short items must not center. */
+html[data-oe-template="06-band-live"] #home-guide .guide-card{align-items:stretch!important}
+html[data-oe-template="06-band-live"] #home-guide .guide-card .bl-note-no{align-self:center!important;width:100%!important;text-align:center!important}
+html[data-oe-template="06-band-live"] #home-guide .guide-card .bl-note-body{width:100%!important;min-width:0!important;align-self:stretch!important}
 `;
