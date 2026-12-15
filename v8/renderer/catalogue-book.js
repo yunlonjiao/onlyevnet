@@ -119,8 +119,8 @@ export function mountCatalogueBook(root,data,{storageKey='oe-catalogue-page'}={}
     const frontIndex=single()?at:(forward?at:at-1),backIndex=single()?next:(forward?at+1:at-2);
     leaf.innerHTML='<div class="cb-leaf-face front">'+page(frontIndex,'face')+'</div><div class="cb-leaf-face back">'+page(backIndex,'face')+'</div>';
     // Underneath, the pages that the turning leaf reveals.
-    if(!single()){const keep=forward?page(at-1,'left'):page(at,'right'),reveal=forward?page(next,'right'):page(next-1,'left');book.innerHTML=withZones(forward?keep+reveal:reveal+keep)}
-    else book.innerHTML=withZones(page(next,'solo'));
+    if(!single())book.innerHTML=withZones(page(at-1,'left')+page(at,'right'));
+    else book.innerHTML=withZones(page(at,'solo'));
     book.appendChild(leaf);
     requestAnimationFrame(()=>requestAnimationFrame(()=>leaf.classList.add('turning')));
     setTimeout(()=>{at=next;busy=false;render()},620);
@@ -308,4 +308,9 @@ export const catalogueBookStyle=`
 
 
 
+
+/* Blank sheet flips in 3D; text stays on the static spread until the turn completes. */
+.cb-leaf{transition:transform .6s cubic-bezier(.3,.7,.2,1),opacity 0s linear .3s!important}
+.cb-leaf.turning{opacity:0!important}
+.cb-leaf .cb-page>*{visibility:hidden!important}
 `;
