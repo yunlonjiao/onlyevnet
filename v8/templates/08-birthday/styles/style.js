@@ -290,4 +290,8 @@ html[data-oe-template="08-birthday"] #guide .guide-access-media img{position:sta
   .bd-site .bd-activity .bd-activity-copy{order:1;grid-column:1}
   .bd-site .bd-activity .bd-activity-visual{order:2;grid-column:2;align-self:start}
 }
+
+/* 08 guests: two wide cards on desktop and fill the rounded photo frame with the image. */
+@media(min-width:821px){.bd-site .guest-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}}
+.bd-site .bd-guest-photo .guest-image img,.bd-site .bd-guest-photo img{border-radius:0!important}
 `;
