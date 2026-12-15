@@ -15,7 +15,7 @@ export const referenceStyle=`
 .bl-site .hero h1{color:#111;text-shadow:none;font-size:clamp(40px,6.4vw,100px);margin:0 0 14px}
 .bl-site .hero p{color:#333;margin:0 0 16px}
 .bl-site .hero-kicker{background:#111;color:#fff;transform:none}
-.bl-site .event-status-badge{background:#111;color:#fff}
+.bl-site .event-status-badge{background:#111;color:#fff;box-shadow:none!important;border:0!important}
 .bl-site .pill{border-color:#111;color:#111;background:none}
 .bl-site .bl-btn{color:#111;border-color:#111}.bl-site .bl-btn.yellow{background:#111;color:#fff;transform:none}
 .bl-site .hero-art{order:0;aspect-ratio:3/4;max-height:560px;width:100%;transform:rotate(1.6deg);align-self:center}

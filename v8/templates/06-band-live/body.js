@@ -4,7 +4,9 @@ import {visualBody as localBody} from './styles/visual-body.js';
 const more=(page,text)=>'<div class="bl-more-row"><a class="bl-more" href="#'+page+'" data-target-mode="page" data-page-link="'+page+'">'+text+' →</a></div>';
 const setSection=coreSection(localBody,'activities',{ey:'PROGRAMME',title:'现场企划'})
   .replace('>日程<','>出场顺序<').replace('<b>当天日程</b>','<b>当晚出场顺序</b>').replace('<span>SCHEDULE</span>','<span>RUNNING ORDER</span>')
-  .replace('>活动详情<','>现场企划<').replace('<b>活动详情</b>','<b>现场企划</b>');
+  
+  .replace('>活动详情<','>现场企划<').replace('<b>活动详情</b>','<b>现场企划</b>')
+  .replace(/<div class="activity-page-subhead">[\s\S]*?<\/div>/g,'');
 
 /* hero composition: what the first screen is built from differs from every other template */
 export const previewBody=`<div class="bl-site">
