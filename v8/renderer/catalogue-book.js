@@ -123,7 +123,18 @@ export function mountCatalogueBook(root,data,{storageKey='oe-catalogue-page'}={}
     else book.innerHTML=withZones(page(next,'solo'));
     book.appendChild(leaf);
     requestAnimationFrame(()=>requestAnimationFrame(()=>leaf.classList.add('turning')));
-    setTimeout(()=>{at=next;busy=false;render()},620);
+    setTimeout(()=>{
+      if(at<0||next<=0||next>=total){at=next;busy=false;render();return}
+      leaf.remove();
+      at=next;busy=false;
+      if(single()){}
+      else if(forward){const left=book.querySelector('.cb-page.left');if(left)left.outerHTML=page(at-1,'left')}
+      else{const right=book.querySelector('.cb-page.right');if(right)right.outerHTML=page(at,'right')}
+      book.classList.toggle('is-cover',at===0);book.classList.toggle('is-end',at>=total);root.classList.toggle('oe-book-closed',at===0);
+      count.textContent=(at===0?'封面':at>=total?'封底':at+'-'+(at+1))+' / '+total;
+      try{sessionStorage.setItem(storageKey,String(at))}catch(error){console.warn('[OnlyEvent]',error)}
+      requestAnimationFrame(()=>{book.querySelectorAll('.cb-page').forEach(p=>p.classList.toggle('has-scroll',p.scrollHeight>p.clientHeight+4))});
+    },620);
   };
   root.querySelectorAll('[data-catalogue-step]').forEach(b=>b.addEventListener('click',e=>{e.preventDefault();e.stopPropagation();go(at+Number(b.dataset.catalogueStep)*(single()?1:2))}));
   const jump=root.querySelector('.cb-jump');if(jump)jump.max=String(total);
