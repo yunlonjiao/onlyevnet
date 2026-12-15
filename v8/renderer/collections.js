@@ -355,6 +355,11 @@ export function createCollections({qs:$,qsa:qa,escapeHtml:esc,getState,getMode,s
       send?.({type:'OE_SELECT_PRODUCT',boothIndex:Number(card.dataset.productEditBooth),productIndex:Number(card.dataset.productEditIndex),focusImage:!!e.target.closest?.('[data-oe-image]')});
     }));
     box.addEventListener('click',e=>{
+      const productCard=e.target.closest?.('[data-directory-card][data-kind="product"]');
+      if(productCard&&getMode()!=='edit'&&!e.target.closest?.('button,a,[data-product-lightbox],[data-oe-field],[data-wishlist-product]')&&typeof window.__oeOpenProductDetail==='function'){
+        const booth=state.booths?.[Number(productCard.dataset.productEditBooth)],product=booth?.products?.[Number(productCard.dataset.productEditIndex)];
+        if(product){e.preventDefault();e.stopImmediatePropagation();window.__oeOpenProductDetail({id:String(product.id||''),name:String(product.name||''),price:String(product.price||''),image:String(product.image||''),tag:String(product.tag||''),note:String(product.note||''),boothId:String(booth.id||''),boothName:String(booth.name||''),boothNo:String(booth.no||'')});return}
+      }
       const interactive=e.target.closest?.('[data-directory-view-btn],[data-directory-search],[data-directory-search-clear],button[data-directory-saved],[data-view-booth-products],[data-clear-booth-filter],[data-directory-reset],[data-directory-page],[data-product-lightbox],[data-oe-image],[data-wishlist-product],[data-favorite-booth],[data-oe-item],[data-product-edit-booth],[data-directory-card] [data-oe-field]');
       if(!interactive){e.preventDefault();e.stopImmediatePropagation()}
     },true);

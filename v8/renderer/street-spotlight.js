@@ -92,6 +92,18 @@ export function mountProductTiles(root,items,{count=6,esc=v=>String(v??''),stora
   root.innerHTML=order.slice(0,count).map(p=>'<a class="cm-tile" href="#booths" data-target-mode="page" data-page-link="booths" data-spotlight-booth="'+esc(p.boothId)+'" data-spotlight-product="'+esc(p.id)+'" data-spotlight-product-name="'+esc(p.name)+'" data-product-edit-booth="'+p.boothIndex+'" data-product-edit-index="'+p.productIndex+'">'
     +'<span class="cm-tile-art">'+art(p)+'</span>'
     +'<b>'+esc(p.name||'')+'</b></a>').join('');
+  root.insertAdjacentHTML('beforeend','<div class="pd-detail" hidden><div class="pd-detail-card" role="dialog" aria-modal="true" aria-labelledby="pd-detail-title"><button type="button" class="pd-detail-close" data-pd-close aria-label="关闭">×</button><div class="pd-detail-media" data-pd-media></div><div class="pd-detail-body"><small class="pd-detail-kicker">PRODUCT DETAIL</small><h3 id="pd-detail-title" data-pd-title></h3><p class="pd-detail-meta" data-pd-meta></p><p class="pd-detail-tag" data-pd-tag></p><p class="pd-detail-note" data-pd-note></p></div></div></div>');
+  const pdDetail=root.querySelector('.pd-detail');
+  const openPd=(p)=>{if(!pdDetail||!p)return;pdDetail.querySelector('[data-pd-media]').innerHTML=p.image?'<img src="'+esc(p.image)+'" alt="'+esc(p.name||'')+'">':'<em>NEW</em>';pdDetail.querySelector('[data-pd-title]').textContent=p.name||'未命名制品';pdDetail.querySelector('[data-pd-meta]').textContent=[p.boothNo,p.boothName,p.price].filter(Boolean).join(' · ');const tag=pdDetail.querySelector('[data-pd-tag]');tag.textContent=p.tag||'';tag.hidden=!p.tag;pdDetail.querySelector('[data-pd-note]').textContent=p.note||'暂无说明';pdDetail.hidden=false};
+  window.__oeOpenProductDetail=openPd;
+  pdDetail?.addEventListener('click',e=>{if(e.target===pdDetail||e.target.closest?.('[data-pd-close]')){e.preventDefault();pdDetail.hidden=true}});
+  document.addEventListener('keydown',e=>{if(e.key==='Escape'&&pdDetail&&!pdDetail.hidden)pdDetail.hidden=true});
+  root.addEventListener('click',e=>{
+    if(document.documentElement.classList.contains('oe-edit'))return;
+    const a=e.target.closest?.('a[data-spotlight-product]');if(!a)return;
+    const item=items.find(p=>String(p.id)===String(a.dataset.spotlightProduct)&&String(p.boothId)===String(a.dataset.spotlightBooth));
+    if(!item)return;e.preventDefault();e.stopPropagation();openPd(item);
+  });
 }
 
 export function mountStreetBanners(root,state,{esc=v=>String(v??'')}={}){

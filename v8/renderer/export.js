@@ -159,6 +159,11 @@ export function createStandaloneExporter({getState,previewStyle,runtimeExtraStyl
         dlg.querySelector(".oe-booth-detail-body").innerHTML=head;dlg.showModal();
       };
       document.addEventListener("click",e=>{
+      const productCard=e.target.closest("[data-directory-card][data-kind='product']");
+      if(productCard&&!e.target.closest("button,a,[data-product-lightbox],[data-oe-field],[data-wishlist-product]")&&typeof window.__oeOpenProductDetail==="function"){
+        const booth=(S.booths||[])[Number(productCard.dataset.productEditBooth)],product=booth&&(booth.products||[])[Number(productCard.dataset.productEditIndex)];
+        if(product){e.preventDefault();window.__oeOpenProductDetail({id:String(product.id||''),name:String(product.name||''),price:String(product.price||''),image:String(product.image||''),tag:String(product.tag||''),note:String(product.note||''),boothId:String(booth.id||''),boothName:String(booth.name||''),boothNo:String(booth.no||'')});return}
+      }
         const boothCard=e.target.closest("[data-directory-card][data-kind='booth']");
         if(boothCard&&!e.target.closest("button,a,[data-product-lightbox],[data-oe-field]")){e.preventDefault();openBoothDetail(boothCard);return}
         const activityView=e.target.closest("[data-activity-view]");if(activityView){e.preventDefault();setActivityView(activityView.dataset.activityView);return}
