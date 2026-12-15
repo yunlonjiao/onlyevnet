@@ -24,6 +24,6 @@ export const menuStyle=`
 @media(max-width:820px){.tp-menu #community{padding-bottom:34px}.tp-menu .hero-art{width:calc(100% - 36px);max-width:calc(100% - 36px);margin-left:auto;margin-right:auto}.tp-menu{width:calc(100% - 16px);margin-top:34px;border-radius:22px}.tp-menu:before{inset:8px;border-radius:15px}.tp-menu .hero{padding:30px 20px 20px}.tp-menu .section,.tp-menu .updates-strip{padding:30px 20px 6px}.tp-menu #tickets .ticket-grid{padding:4px 14px}}
 
 /* Remove the outer rounded menu frame and its shadow; content stays in place. */
-.tp-site .tp-menu{background:transparent!important;border:0!important;border-radius:0!important;box-shadow:none!important}
+.tp-site .tp-menu{background:var(--tp-paper)!important;border:0!important;border-radius:0!important;box-shadow:none!important}
 .tp-site .tp-menu:before{display:none!important}
 `;
