@@ -306,6 +306,4 @@ export const catalogueBookStyle=`
 
 
 
-/* Keep the 3D page sheet, but text/artwork on the turning sheet does not animate. */
-.cb-leaf .cb-page>*{visibility:hidden!important}
 `;
