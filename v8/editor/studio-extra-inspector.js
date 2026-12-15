@@ -52,7 +52,7 @@ export function extraInspectorHtml(collection,index,item,state,{esc,guideLabelTe
    return typePicker+specialized+guestPanel+schedulePanel;
  }
  if(collection==='updates'){
-   const targets=[['top','首页顶部'],['tickets','票务'],['activities','活动'],['map-home','场地图'],['schedule-home','当天日程'],['guests','嘉宾'],['guide',guideLabelText()],['community','社群']];
+   const allTargets=[['top','首页顶部'],['tickets','票务'],['booths','摊位'],['activities','活动'],['map-home','场地图'],['schedule-home','当天日程'],['guests','嘉宾'],['guide',guideLabelText()],['community','社群']];const allowed=({'03-creator-market':['top','tickets','booths','map-home','community'],'04-creator-catalogue':['top','tickets','booths','map-home','guide','community'],'05-live-poster':['top','tickets','activities','map-home','schedule-home','guests','guide','community'],'06-band-live':['top','tickets','activities','map-home','schedule-home','guests','guide','community'],'07-tea-party':['top','tickets','activities','map-home','schedule-home','guests','guide','community'],'08-birthday':['top','tickets','activities','map-home','schedule-home','guests','guide','community']}[state.templateId]||allTargets.map(x=>x[0]));const targets=allTargets.filter(x=>allowed.includes(x[0]));
    return '<div class="item-fields"><label><span>跳转位置</span><select data-ref="target">'+targets.map(x=>'<option value="'+x[0]+'" '+(item.target===x[0]?'selected':'')+'>'+x[1]+'</option>').join('')+'</select></label></div>';
  }
  return '';

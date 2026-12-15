@@ -44,13 +44,13 @@ export function mountCatalogueBook(root,data,{storageKey='oe-catalogue-page'}={}
   const contentsPageCount=Math.max(1,Math.ceil(contentsSectionCount/contentsPerPage));
   const contentsAt=pages.length;
   for(let i=0;i<contentsPageCount;i++)pages.push({kind:'contents',html:''});
-  const starts={};
+  const starts={cover:0};
 
   const attr=(kind,i)=>' data-oe-item="'+kind+'" data-oe-index="'+i+'"';
     if(data.news.length){starts.news=pages.length;chunk(data.news,5).forEach((group,gi)=>pages.push({kind:'news',html:head('NEWS','最新公告')+'<ol class="cb-news">'+group.map((u,k)=>{
     const t=({passport:'activities','guide-home':'guide','schedule-home':'activities'}[u.target]||u.target||'');
     const inner='<span class="cb-news-no">'+String(gi*5+k+1).padStart(2,'0')+'</span><time>'+esc(u.date)+'</time>'+fld('updates.'+u.i+'.title',u.title,'b')+'<i aria-hidden="true">›</i>';
-        const open=t==='tickets'?'tickets':t==='booths'?'circles':'';const link=open?'<a class="cb-news-item" href="#'+open+'" data-catalogue-open="'+open+'"'+attr('updates',u.i)+'>':'<div class="cb-news-item"'+attr('updates',u.i)+'>';
+        const openMap={tickets:'tickets',booths:'circles','map-home':'venue',guide:'rules',community:'community',top:'cover'};const open=openMap[t]||'';const link=open?'<a class="cb-news-item" href="#'+open+'" data-catalogue-open="'+open+'"'+attr('updates',u.i)+'>':'<div class="cb-news-item"'+attr('updates',u.i)+'>';
     return '<li>'+link+inner+(link.startsWith('<a')?'</a>':'</div>')+'</li>';
   }).join('')+'</ol>'}))}
   if(data.tickets.length){starts.tickets=pages.length;const groups=chunk(data.tickets,4);groups.forEach((group,gi)=>pages.push({kind:'tickets',html:head('ADMISSION','入场票')+'<div class="cb-tickets">'+group.map((t,k)=>'<article class="cb-ticket"'+attr('tickets',t.i)+'><div class="cb-ticket-main"><small>ADMISSION TICKET · 入场券</small>'+fld('tickets.'+t.i+'.name',t.name,'b')+(t.gift||data.editable?fld('tickets.'+t.i+'.gift',t.gift,'p'):'')+(t.note||data.editable?fld('tickets.'+t.i+'.note',t.note,'em'):'')+'</div><div class="cb-ticket-stub'+(t.image?' has-art':'')+'">'+(t.image?'<div class="cb-ticket-art" data-oe-image="tickets.'+t.i+'.image" data-product-lightbox="'+esc(t.image)+'"><img src="'+esc(t.image)+'" alt="'+esc(t.name||'票务图片')+'" loading="lazy"></div>':'')+'<span>No.'+String(gi*4+k+1).padStart(2,'0')+'</span>'+fld('tickets.'+t.i+'.price',t.price,'strong')+'</div></article>').join('')+'</div>'+(gi===groups.length-1?(data.status==='活动已结束'?'':data.ticketHref?'<a class="cb-buy ticket-purchase-link" href="'+esc(data.ticketHref)+'" target="_blank" rel="noopener">'+esc(data.ticketLabel)+' ↗</a>':(data.editable?'<button type="button" class="cb-buy cb-buy-empty" data-ticket-settings>设置购票链接 ↗</button>':'')):'')}))}
@@ -67,7 +67,7 @@ export function mountCatalogueBook(root,data,{storageKey='oe-catalogue-page'}={}
   // Short sections share a page, so one announcement or two tickets do not leave a page mostly empty.
   const tally=(pg,re)=>(pg.html.match(re)||[]).length;
   const est=pg=>pg.kind==='news'?70+tally(pg,/class="cb-news-item/g)*66:pg.kind==='tickets'?70+tally(pg,/class="cb-ticket"/g)*139+(pg.html.includes('cb-buy')?50:0):pg.kind==='community'?70+Math.ceil(tally(pg,/class="cb-social"/g)/2)*282:pg.kind==='sponsors'?70+Math.ceil(tally(pg,/class="cb-sponsor"/g)/3)*52:0;
-  const joinable=['news','tickets','community','sponsors'];
+  const joinable=['news','community','sponsors'];
   const packed=[];
   pages.forEach(pg=>{
     const prev=packed[packed.length-1];pg.kinds=[pg.kind];
@@ -134,8 +134,8 @@ export function mountCatalogueBook(root,data,{storageKey='oe-catalogue-page'}={}
   if(document.__oeBookOpen)document.removeEventListener('click',document.__oeBookOpen,true);
   document.__oeBookOpen=e=>{
     const o=e.target.closest&&e.target.closest('[data-catalogue-open]');if(!o)return;
-    const at2=starts[o.dataset.catalogueOpen];if(at2===undefined)return;
-    e.preventDefault();go(at2);root.scrollIntoView({behavior:'smooth',block:'start'});
+    const at2=o.dataset.catalogueOpen==='cover'?0:starts[o.dataset.catalogueOpen];if(at2===undefined)return;
+    e.preventDefault();e.stopPropagation();go(at2);root.scrollIntoView({behavior:'smooth',block:'start'});
   };
   document.addEventListener('click',document.__oeBookOpen,true);
   root.addEventListener('click',e=>{const g=e.target.closest('[data-catalogue-goto]');if(g){e.preventDefault();e.stopPropagation();go(Number(g.dataset.catalogueGoto))}});
