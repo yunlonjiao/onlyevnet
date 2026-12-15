@@ -13,15 +13,23 @@ export const featuredShape=`
 .bl-site #updates .updates-list>a{display:grid!important;grid-template-columns:96px minmax(0,1fr) auto;align-items:center;gap:14px;width:100%;padding:10px 0;border:0;border-bottom:2px solid #111;text-align:left}
 
 /* When a featured activity has an uploaded image, show it above the copy; preserve text rows for empty cards. */
-.bl-site #participation .featured-activity-card:has(.featured-activity-media:not(.is-empty)){
+ .bl-site #participation .featured-activity-card:has(.featured-activity-media:not(.is-empty)){
   display:flex!important;
   flex-direction:column!important;
   align-items:stretch!important;
+  background:var(--bl-bg,#fffdf5)!important;
+  box-shadow:none!important;
 }
 .bl-site #participation .featured-activity-card:has(.featured-activity-media:not(.is-empty)):before{display:none!important}
 .bl-site #participation .featured-activity-card:has(.featured-activity-media:not(.is-empty)) .featured-activity-media{
   display:block!important;
-  width:100%!important;
+  width:60%!important;
+  margin:0 auto!important;
   aspect-ratio:16/9!important;
+  box-shadow:none!important;
+}
+.bl-site #participation .featured-activity-card:has(.featured-activity-media:not(.is-empty)) .featured-activity-copy{
+  background:var(--bl-bg,#fffdf5)!important;
+  box-shadow:none!important;
 }
 `;
