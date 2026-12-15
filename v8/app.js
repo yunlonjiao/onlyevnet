@@ -172,7 +172,7 @@ if(!embedPreview&&projectId!=='default'){
  const next=new URL(location.href);
  if(next.searchParams.get('project')!==projectId){next.searchParams.set('project',projectId);history.replaceState(null,'',next.href)}
 }
-const streetsEnabled=activeTemplate.id!=='01-ip-only'&&activeTemplate.id!=='02-scrapbook';
+const streetsEnabled=activeTemplate.id!=='01-ip-only'&&activeTemplate.id!=='02-scrapbook'&&activeTemplate.id!=='04-creator-catalogue';
 const heroWide=activeTemplate.id==='02-scrapbook';
 state=normalizeTemplateState(state,{activeTemplate,projectId,hasSavedProject,initialProjectName,migrateDemoEventName,streetsEnabled,heroWide});
 if(migrateDeviceImageTwins(state)){markLocalDirty();if(!writeJson(STORAGE,state))console.warn('[OnlyEvent]','project state not saved')}

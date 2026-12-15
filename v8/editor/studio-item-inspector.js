@@ -5,7 +5,8 @@ function open(collection,index){
  const meta=collectionMeta[collection],arr=collectionArray(collection),item=arr?.[index];if(!meta||!item)return;
  const count=arr.length;
  const isLong=isItemLongField;
- const inspectorFields=collection==='participation'?participationInspectorFields(item):meta.fields;
+ let inspectorFields=collection==='participation'?participationInspectorFields(item):meta.fields;
+ if(collection==='booths'&&state.templateId==='04-creator-catalogue')inspectorFields=inspectorFields.filter(([key])=>key!=='street');
  const {media,guideMedia}=itemMediaPanels(collection,index,item,esc);
  const itemTitle=contentManagerMeta[collection]?.item?.(item,index)?.[0]||meta.title;
  const itemActions=itemActionsHtml(collection);
