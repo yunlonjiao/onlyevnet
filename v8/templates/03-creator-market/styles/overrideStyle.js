@@ -189,27 +189,15 @@ export const overrideStyle=`
  .cm-site .cm-headline .meta .venue-nav svg{width:14px!important;height:14px!important}
 }
 
-/* 03 opening: image only, no sweep bars, overlays or entrance animation. */
-.cm-site .loader .cm-splash-bars,
-.cm-site .loader .cm-entry-info,
-.cm-site .loader .cm-entry-hint{display:none!important}
-.cm-site .loader .cm-entry-gate,
-.cm-site .loader .cm-entry-card,
-.cm-site .loader .entry-photo{animation:none!important;transform:none!important;opacity:1!important}
 
 /* Traffic: image optional; without it the copy takes the full row. */
 .cm-site .cm-transit-map.empty{display:none!important}
 .cm-site .cm-transit:has(.cm-transit-map.empty){grid-template-columns:1fr!important}
 
-/* Empty community images: no placeholder at all. */
-.cm-site .social-image.empty{display:none!important}
 
 
 /* Desktop street banners: half of the old two-column size. */
 @media(min-width:721px){.cm-site .cm-street-banners{grid-template-columns:repeat(4,minmax(0,1fr))!important}}
 
-/* Keep the map lightbox label clear of the rounded image edge. */
-.cm-site .map-image-view>span{bottom:18px!important;line-height:1.2;padding:6px 11px!important}
 
-.cm-site .map-image-view>span{display:none!important}
 `;

@@ -2207,9 +2207,6 @@ body.m-native-open{overflow:hidden!important;overflow-y:hidden!important}
 #mNativeApp #testTicketUrl{width:100%!important;max-width:none!important;height:56px!important;min-height:56px!important;padding:0 16px!important;border:0!important;border-radius:12px!important;background:#fff!important;color:#17151b!important;font-size:14px!important;font-weight:800!important;box-shadow:0 1px 4px #1a1a2e10!important;display:inline-flex!important;align-items:center!important;justify-content:center!important}
 
 
-/* 03 keeps guide content on home: never expose a separate guide page entry. */
-html[data-oe-hidden-guide="1"] #mNativeApp [data-page="guide"],
-html[data-oe-hidden-guide="1"] .page-nav [data-page-row="guide"]{display:none!important}
 
 
 

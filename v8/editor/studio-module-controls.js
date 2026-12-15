@@ -10,7 +10,6 @@ export function createModuleControls({getState,getTemplate,guideLabelText,checkp
  // Templates without some first-level pages (03 has no 活动 / 嘉宾) or without custom pages.
  const hiddenPages=getTemplate().studioPages?.hidden||[];
  const lockedPages=getTemplate().studioPages?.locked||[];
- document.documentElement.dataset.oeHiddenGuide=hiddenPages.includes('guide')?'1':'0';
  hiddenPages.forEach(page=>{const row=el('[data-page-row="'+page+'"]');if(row)row.style.display='none';all('#mNativeApp [data-page="'+page+'"]').forEach(btn=>btn.closest('.page-tree-row')?.remove())});
  /* removeUnusedRows：单页模板不再保留这些页面入口 */
  (editor.removePageRows||[]).forEach(k=>{all('[data-page-row="'+k+'"]').forEach(r=>r.remove())});

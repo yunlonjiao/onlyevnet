@@ -81,6 +81,4 @@ html{background:#e3d4b8}
 .cc-site .cb-map img{min-height:0;max-height:100%}
 
 
-/* Do not slide the whole book while turning pages. */
-.cc-site .cb-book{transition:none!important}
 `;
