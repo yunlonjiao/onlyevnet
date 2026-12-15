@@ -16,3 +16,4 @@ const d=template04.defaults,base=structuredClone(template03.defaults);
 for(const key of ['tagline','modules','tickets','booths','venueMap','updates','socialLinks','featuredActivities'])d[key]=base[key];
 d.tagline='翻开电子场刊，找到你想去的每一个社团。';
 d.modules={...(d.modules||{}),explore:false};
+d.bookStreetPage=true;

@@ -16,7 +16,7 @@ export function catalogueBookData(state){
     memo:String(state?.bookMemo||''),
     status:({upcoming:'活动未开始',live:'活动进行中',ended:'活动已结束'})[state?.eventStatus||'']||'',
     navUrl:/^https?:\/\//i.test(String(state?.navigationUrl||'').trim())?String(state.navigationUrl).trim():'',
-    streetPage:state?.bookStreetPage===true,
+    streetPage:state?.bookStreetPage!==false,
     streets:(()=>{const map=new Map();booths.forEach(b=>{const raw=String(b.street||'').trim();const letter=(String(b.no||'').trim().match(/^[A-Za-z]/)||[])[0];const name=raw||(letter?letter.toUpperCase()+' 区':'未分街道');const row=map.get(name)||{name,count:0,nos:[]};row.count++;if(b.no)row.nos.push(String(b.no));map.set(name,row)});return [...map.values()].map(r=>{const sorted=r.nos.slice().sort((a,b)=>a.localeCompare(b,'zh-CN',{numeric:true}));return {name:r.name,count:r.count,range:sorted.length?(sorted.length>1?sorted[0]+'–'+sorted[sorted.length-1]:sorted[0]):''}})})(),
     maps,
     circles:booths.map(b=>({no:String(b.no||''),name:String(b.name||''),type:String(b.type||''),cut:String(b.logo||b.products?.find(p=>p.image)?.image||''),boothIndex:b.boothIndex})),
