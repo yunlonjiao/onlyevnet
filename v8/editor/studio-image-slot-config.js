@@ -3,7 +3,7 @@ export function imageSlotConfigBaseFor(path,{templateId,template,state,viewportW
  const slot=(template&&template.editor&&template.editor.imageSlots&&template.editor.imageSlots[path])||(editorContractFor(templateId).imageSlots||{})[path];
  if(slot)return typeof slot==='function'?slot({viewportWidth,state}):{...slot};
 
- if(/^guests\.\d+\.image$/.test(path))return {label:'嘉宾形象图',ratio:3/4,ratioLabel:'嘉宾形象图 · 比例 3:4',width:900,height:1200,fixed:true};
+ if(/^guests\.\d+\.image$/.test(path)){if(templateId==='07-tea-party')return {label:'嘉宾形象图',ratio:1,ratioLabel:'裁剪框可移动 · 比例 1:1',width:1000,height:1000,fixed:true};return {label:'嘉宾形象图',ratio:3/4,ratioLabel:'嘉宾形象图 · 比例 3:4',width:900,height:1200,fixed:true}}
  if(path==='heroImage')return {label:'主视觉',ratio:1,ratioLabel:'裁剪框可移动 · 比例 1:1',width:1400,height:1400,fixed:true};
  if(path==='mobileHeroImage')return {label:'主视觉',ratio:4/5,ratioLabel:'主视觉 · 比例 4:5',width:1080,height:1350,fixed:true};
  if(path==='entryAnimation.kvDesktop')return {label:'开屏主图',ratio:16/9,ratioLabel:'开屏主图 · 比例 16:9',width:1920,height:1080,fixed:true};

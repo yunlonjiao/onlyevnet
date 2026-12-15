@@ -151,4 +151,6 @@ export const style=`
  .tp-site .tp-guest{grid-template-columns:88px minmax(0,1fr)}
  .tp-site .tp-ticket{grid-template-columns:minmax(0,1fr)}.tp-site .tp-ticket:before{display:none}.tp-site .tp-ticket-price{width:auto;text-align:left}
  .tp-site .head .section-back{position:static;margin-top:6px}
-}`;
+}
+.tp-site .tp-guest-photo .guest-image img,.tp-site .tp-guest-photo img{border-radius:0!important}
+`;
