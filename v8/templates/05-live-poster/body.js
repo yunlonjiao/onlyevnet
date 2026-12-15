@@ -15,7 +15,7 @@ const guestsSection=`<section class="section" id="home-guests"><div class="wrap"
 const programmeSection=`<section class="section" id="participation"><div class="wrap"><div class="head"><div><span class="ey">PROGRAMME</span><h2>现场活动</h2></div></div><div class="ls-programme-list" data-oe-mount="activity-projects"></div></div></section>`;
 export const previewBody=`<div class="ls-site">
 <main id="top">
-<section class="hero"><div class="wrap hero-grid"><div class="hero-art"><div class="kv"></div></div></div></section>
+<section class="hero"><div class="wrap hero-grid"><div class="hero-art"><div class="kv"></div></div><div class="hero-copy"><h1 data-oe-field="eventName">BILIBILI ONLY</h1><p data-oe-field="tagline"></p><div class="meta ls-info"><span class="pill" data-oe-field="date"></span><span class="pill" data-oe-field="location"></span><a class="pill venue-nav" href="#map-home" data-oe-field="edition"></a></div><div class="ls-cta"></div></div></div></section>
 ${newsSection}
 ${ticketsSection}
 ${ownMapSection('ls',{ey:'ACCESS',title:'场地图'})}
