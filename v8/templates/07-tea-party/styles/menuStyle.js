@@ -31,4 +31,13 @@ export const menuStyle=`
 /* Give the thank-you sponsors room above the inner dashed frame. */
 .tp-site #sponsors{padding-bottom:54px!important}
 @media(max-width:820px){.tp-site #sponsors{padding-bottom:38px!important}}
+
+/* Mobile dock: no black outline, shadow or vertical separators; keep the soft dotted top edge. */
+.tp-site .mobile-dock{border:0!important;border-top:2px dotted var(--tp-line)!important;box-shadow:none!important}
+.tp-site .mobile-dock a{border-right:0!important}
+
+@media(max-width:820px){
+  html[data-oe-template="07-tea-party"] .tp-site .nav{border-bottom:0!important}
+  .tp-site .nav .links a,.tp-site .nav .links button{box-shadow:none!important}
+}
 `;
