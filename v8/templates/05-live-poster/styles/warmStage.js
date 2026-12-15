@@ -40,4 +40,8 @@ html[data-oe-template="05-live-poster"] #home-guests .section-back{display:none!
 .ls-site .ls-routes{display:none!important}
 
 /* 05 配色方案：暖阳（默认）/ 雾蓝 / 森绿 / 沙紫 */
+/* 05 hero: image-only, no copy or editable text. */
+html[data-oe-template="05-live-poster"] .ls-site .hero-grid{display:block;padding:20px 0}
+html[data-oe-template="05-live-poster"] .ls-site .hero-art{width:min(100%,620px);max-height:760px;margin:0 auto;aspect-ratio:3/5}
+html[data-oe-template="05-live-poster"] .ls-site .hero-copy{display:none!important}
 `;
