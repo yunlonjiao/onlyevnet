@@ -17,7 +17,6 @@ export const referenceStyle=`
 .bd-site .hero p{margin:0 auto;max-width:520px}
 .bd-site .hero-art{position:relative;inset:auto;order:0;width:250px;max-width:250px;aspect-ratio:1/1!important;height:auto!important;margin:22px auto 0;transform:none}
 .bd-site .kv{inset:0;clip-path:none;border-radius:50%;border:8px solid #fff;box-shadow:0 14px 30px #4a335833;background-size:cover}
-.bd-kv-fallback{padding:12%;font-size:clamp(20px,3vw,34px)}
 .bd-detail{max-width:640px;text-align:center;padding:26px 0 0!important}
 .bd-site .meta,.bd-site .bd-cta{justify-content:center}
 .bd-site .pill{background:#fff;border:2px dotted var(--bd-accent);color:var(--bd-ink)}

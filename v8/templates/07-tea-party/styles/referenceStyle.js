@@ -16,7 +16,6 @@ export const referenceStyle=`
 .tp-site .hero-art{order:0;width:min(640px,100%);max-width:640px;margin:0 auto 22px;aspect-ratio:16/10;position:relative;z-index:1}
 .tp-site .hero-art:before,.tp-site .hero-art:after{display:none}
 .tp-site .kv{border-radius:10px;box-shadow:0 0 0 8px #fff,0 0 0 11px var(--tp-brown)}
-.tp-kv-fallback{padding:8%;font-size:clamp(30px,5vw,60px)}
 .tp-detail{order:1;background:none!important;border:0!important;box-shadow:none;padding:0!important;text-align:center;width:100%;max-width:640px}
 .tp-detail:before{display:none!important}
 .tp-rows{display:block!important;margin:0 0 20px;border:2px solid var(--tp-brown);border-radius:10px;overflow:hidden;background:#fff}

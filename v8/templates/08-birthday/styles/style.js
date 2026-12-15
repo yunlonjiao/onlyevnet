@@ -133,8 +133,6 @@ html[data-oe-template="08-birthday"] #guide .guide-access-media img{position:sta
 .bd-site .kv{position:absolute;inset:0;border:0;border-radius:6px;background:#fff;padding:0;box-shadow:0 18px 40px #4a335830,0 0 0 14px #fff,0 0 0 16px var(--bd-line);background-image:var(--oe-hero-image-desktop),linear-gradient(160deg,color-mix(in srgb,var(--bd-accent) 50%,#fff),#cfe9ff 60%,#fff2c4);background-size:cover;background-position:center}
 .bd-site .kv:before,.bd-site .kv:after{display:none}
 .bd-site .kv.empty{background-image:radial-gradient(circle at 30% 25%,#ffffffbb 0 12%,transparent 13%),radial-gradient(circle at 72% 70%,#ffffff99 0 9%,transparent 10%),linear-gradient(160deg,color-mix(in srgb,var(--bd-accent) 50%,#fff),#cfe9ff 60%,#fff2c4)!important}
-.bd-kv-fallback{display:none;position:absolute;inset:0;align-items:center;justify-content:center;padding:14%;text-align:center;font-family:"Noto Serif SC",serif;font-size:clamp(26px,5vw,46px);font-weight:900;line-height:1.2;color:var(--bd-ink);overflow-wrap:anywhere}
-.bd-site .kv.empty .bd-kv-fallback{display:flex}
 .bd-site .hero-art:before{content:"";position:absolute;left:50%;top:-26px;width:110px;height:34px;background:var(--bd-yellow)cc;transform:translateX(-50%) rotate(-3deg);z-index:2}
 .bd-site .hero-art:after{content:"★";position:absolute;right:-28px;bottom:-14px;font-size:46px;color:var(--bd-yellow);text-shadow:2px 2px 0 #e0b23a;z-index:2}
 .bd-balloon:after{content:"";position:absolute;left:50%;top:100%;width:2px;height:70px;background:#4a335855}
