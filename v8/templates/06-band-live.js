@@ -44,7 +44,7 @@ d.participation=[
  {id:'pa3',preset:'stage',activityType:'live',time:'20:00',title:'夜光シグナル 压轴',meta:'LIVE HOUSE · 第 4 组',text:'压轴乐队，含安可。',setlist:'《夜行バス》《灯台》《始発》+ 安可',participationMode:'凭票入场',rules:'安可时请勿站上座椅。',guestIds:['g1']}
 ];
 d.featuredActivities=[{id:'fa1',participationId:'pa1',image:''},{id:'fa2',participationId:'pa2',image:''},{id:'fa3',participationId:'',image:''}];
-d.updates=[{id:'u1',date:'10/01',title:'出演乐队与出场顺序公开',target:''},{id:'u2',date:'09/28',title:'预售票开售',target:''}];
+d.updates=[{id:'u1',date:'10/01',title:'出演乐队与出场顺序公开',target:'activities'},{id:'u2',date:'09/28',title:'预售票开售',target:'tickets'}];
 d.venueMap={image:'',links:[]};
 d.booths=[];
 d.guide.items=[

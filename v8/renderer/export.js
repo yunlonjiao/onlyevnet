@@ -222,6 +222,10 @@ export function createStandaloneExporter({getState,previewStyle,runtimeExtraStyl
         }
 
         const target=a.dataset.pageLink||a.getAttribute("href").slice(1)||"home";
+        if((document.documentElement.dataset.oeTemplate||"")==="06-band-live"){
+          if(target==="top"){const sheet=document.querySelector(".bl-sheet");if(sheet&&sheet.scrollHeight>sheet.clientHeight+1)sheet.scrollTo({top:0,behavior:"smooth"});else window.scrollTo({top:0,behavior:"smooth"});return;}
+          if(["home-guests","activities","home-guide"].includes(target)){document.getElementById(target)?.scrollIntoView({behavior:"smooth",block:"start"});return;}
+        }
         if(homeSections.some(([id])=>id===target))goHomeSection(target);
         else if(standalone.includes(target))show(target);
         else show("home");

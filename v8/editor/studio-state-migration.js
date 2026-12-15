@@ -141,6 +141,7 @@ if(!state.venueMap)state.venueMap=structuredClone(template.defaults.venueMap);
 if(!Array.isArray(state.updates))state.updates=structuredClone(template.defaults.updates);
 state.updates=(state.updates||[]).map(item=>({...item,target:({passport:'activities','guide-home':'guide'}[item.target]||item.target||'top')}));
 if(state.templateId==='05-live-poster')state.updates=state.updates.map(item=>({...item,target:''}));
+if(state.templateId==='06-band-live'){const defaults=template.defaults.updates||[];state.updates=state.updates.map((item,index)=>{const current=item.target,def=defaults[index]?.target;return {...item,target:(!current||current==='top')&&def?def:current};});}
 if(!Array.isArray(state.socialLinks))state.socialLinks=structuredClone(template.defaults.socialLinks);
 if(!Array.isArray(state.sponsors))state.sponsors=structuredClone(template.defaults.sponsors);
 if(state.sponsors.length===1){

@@ -134,7 +134,14 @@ export function bindEditorEvents({getMode,getState,setDeep,send,router,openGiftL
     if(getMode()==='edit'&&e.target.closest?.('[data-oe-field]')){e.preventDefault();return}
     const a=e.target.closest?.('a[href^="#"]');if(a){
       const target=(a.dataset.pageLink||a.getAttribute('href').slice(1)||'home');
-      if(target==='top')return;
+      if(target==='top'){
+        if(document.documentElement.dataset.oeTemplate==='06-band-live'){
+          e.preventDefault();
+          const sheet=document.querySelector('.bl-sheet');
+          if(sheet&&sheet.scrollHeight>sheet.clientHeight+1)sheet.scrollTo({top:0,behavior:'smooth'});else window.scrollTo({top:0,behavior:'smooth'});
+        }
+        return;
+      }
       e.preventDefault();
       if(a.dataset.activityIndex!==undefined){router.showActivityDetail(a.dataset.activityIndex);return}
       if(a.dataset.targetMode==='home'||router.isHomeModule(target))router.scrollHomeSection(target);
