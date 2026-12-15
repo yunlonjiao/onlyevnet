@@ -11,4 +11,6 @@ export const featuredShape=`
 /* Once an activity image is uploaded, do not show the fallback gradient or a gradient card. */
 .tp-site #participation .featured-activity-card:has(.featured-activity-media img){background:var(--tp-paper)!important;background-image:none!important}
 .tp-site #participation .featured-activity-media:has(img){background:none!important}
+
+.tp-site #participation .featured-activity-card .featured-activity-media::after{display:none!important;content:none!important;background:none!important}
 `;
