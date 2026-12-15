@@ -119,17 +119,14 @@ export function mountCatalogueBook(root,data,{storageKey='oe-catalogue-page'}={}
     const frontIndex=single()?at:(forward?at:at-1),backIndex=single()?next:(forward?at+1:at-2);
     leaf.innerHTML='<div class="cb-leaf-face front">'+page(frontIndex,'face')+'</div><div class="cb-leaf-face back">'+page(backIndex,'face')+'</div>';
     // Underneath, the pages that the turning leaf reveals.
-    if(!single())book.innerHTML=withZones(page(at-1,'left')+page(at,'right'));
-    else book.innerHTML=withZones(page(at,'solo'));
     book.appendChild(leaf);
     requestAnimationFrame(()=>requestAnimationFrame(()=>leaf.classList.add('turning')));
     setTimeout(()=>{
       if(at<0||next<=0||next>=total){at=next;busy=false;render();return}
       leaf.remove();
-      const left=book.querySelector('.cb-page.left'),right=book.querySelector('.cb-page.right');
-      if(forward&&left)left.outerHTML=page(next-1,'left');
-      else if(!forward&&right)right.outerHTML=page(next,'right');
       at=next;busy=false;
+      if(single())book.innerHTML=withZones(page(at,'solo'));
+      else{const left=book.querySelector('.cb-page.left'),right=book.querySelector('.cb-page.right');if(left)left.outerHTML=page(at-1,'left');if(right)right.outerHTML=page(at,'right')}
       book.classList.toggle('is-cover',at===0);book.classList.toggle('is-end',at>=total);root.classList.toggle('oe-book-closed',at===0);
       count.textContent=(at===0?'封面':at>=total?'封底':at+'-'+(at+1))+' / '+total;
       try{sessionStorage.setItem(storageKey,String(at))}catch(error){console.warn('[OnlyEvent]',error)}
