@@ -200,3 +200,16 @@
 - 验证：`cloud npm test` 通过，API/迁移测试 57 → 60 项；cloud 构建与配置检查通过。
 - 仍未做（需要规则或更大改造）：C04 注销账号仍按原规则立即删除文件（现有 API 测试要求立即 404，
   是否改为 7 天延迟需产品决定）；C05 引用关系索引化；C06 历史版本图片清单。
+## 7. 后续补充：启动状态解析迁出 app.js
+
+- 新增 `studio/editor/studio-boot.js`，导出 `loadStudioBoot()`：URL 参数/书签、本地草稿
+  （localStorage + IndexedDB）、云端草稿解析与模板切换、dirty 标记与待同步版本、
+  启动规范化与状态迁移都在这里完成；返回初始 state、模板、项目、存储键、发布记录、
+  云端启动结果及共享的 `largePending` 访问器。
+- `studio/app.js` 只保留 `const boot=await loadStudioBoot()` 与控制器装配；原文件里不再有
+  boot 变量和迁移调用。`app.js` 550 → 462 行，import 105 → 100；守卫基线相应下调为 462 / 100。
+- 回归：`boot-state`、`cloud-boot-timeout`、`cloud-sync`、`first-run`、`mobile-boot`、
+  `project-backup`、`startup-budget`、`studio-save`、`template-switch`、`visitor-offline`
+  共 50 项浏览器用例通过；editor tsc、architecture 通过。
+- 注意：`studio/app.js` 仍有 462 行、100 条 import 及发布/预览等事件协调，仍是渐进收口；
+  未达到字面意义上的“只做装配”。

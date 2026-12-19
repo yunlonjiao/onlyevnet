@@ -1,5 +1,4 @@
 import {bindTemplateSwitch} from '/studio/editor/template-switch.js';
-import {studioKeys,activeTemplateKey,sharedStateKey} from '/studio/editor/project-keys.js';
 import {socialPlatformName as guestPlatformName} from '/studio/shared/social-platform.js';
 import {setStudioDevice,setStudioPreviewChrome} from '/studio/editor/studio-controls.js';
 import {renderStudioCollectionRows} from '/studio/editor/studio-collections.js';
@@ -21,18 +20,17 @@ import {createPageNavigation} from '/studio/editor/studio-page-navigation.js';
 import {createMobileRuntime} from '/studio/editor/studio-mobile-runtime.js';
 import {bindRendererMessages} from '/studio/editor/studio-renderer-messages.js';
 import {bindStudioField} from '/studio/editor/studio-field.js';
-import {renderInspector,syncStudioIdentity as renderStudioIdentity,migrateDemoEventName} from '/studio/editor/studio-chrome.js';
+import {renderInspector,syncStudioIdentity as renderStudioIdentity} from '/studio/editor/studio-chrome.js';
 import {streetGroups} from '/studio/renderer/street-spotlight.js';
-import {DEFAULT_TEMPLATE_ID,getTemplate,ensureTemplate} from '/studio/templates/lazy-registry.js';
+import {getTemplate} from '/studio/templates/lazy-registry.js';
 import {cleanSlug,suggestSlug,isValidSlug,readCloudSession,ensureCloudProjectFor,loadCloudConfig,saveCloudConfig,getCloudConfigVersion,uploadCloudImage,PROMO_CHANNELS,listCloudProjects,getCloudSite} from '/studio/publisher.js';
-import {openTemplateDraft} from '/studio/templates/open-draft.js';
-import {GUIDE_OLD_PLACEHOLDER_TEXT,CUSTOM_PAGE_LAYOUTS} from '/studio/editor/studio-constants.js';
+import {CUSTOM_PAGE_LAYOUTS} from '/studio/editor/studio-constants.js';
 import {esc} from '/studio/editor/studio-format.js';
-import {clearPendingDraft,pendingDraft,writeProjectState,readJson,writeJson,removeKey,loadStudioProjectAsync,readText,writeText} from '/studio/editor/studio-storage.js';
-import {bookmarkedDraft,upsertAdminProject} from '/studio/editor/studio-admin-cache.js';
+import {writeProjectState,writeJson,readText,writeText} from '/studio/editor/studio-storage.js';
+import {upsertAdminProject} from '/studio/editor/studio-admin-cache.js';
 import {createToast} from '/studio/editor/studio-toast.js';
 import {createStageExport} from '/studio/editor/studio-stage-export.js';
-import {loadPublishRecord,persistPublishRecord,clearPublishRecord} from '/studio/editor/studio-publish-record.js';
+import {persistPublishRecord,clearPublishRecord} from '/studio/editor/studio-publish-record.js';
 import {guideLabelFor} from '/studio/editor/studio-guide-label.js';
 import {stageRowsHtml} from '/studio/editor/studio-stage-html.js';
 import {contentThumb} from '/studio/editor/studio-content-thumb.js';
@@ -43,8 +41,6 @@ import {createPublishFlow} from '/studio/editor/studio-publish-flow.js';
 import {createHistoryUi} from '/studio/editor/studio-history-ui.js';
 import {createDraftResolver} from '/studio/editor/draft-resolver.js';
 import {createCloudSync} from '/studio/editor/studio-cloud-sync.js';
-import {resolveCloudProject,loadSwitchedDraft} from '/studio/editor/studio-cloud-bootstrap.js';
-import {normalizeTemplateState} from '/studio/editor/studio-startup-state.js';
 import {createCroppedImageStore} from '/studio/editor/studio-cropped-image.js';
 import {createContentManagerMeta} from '/studio/editor/studio-content-manager.js';
 import {GUIDE_PRESETS,PARTICIPATION_PRESETS,CUSTOM_PAGE_PRESETS} from '/studio/editor/studio-presets.js';
@@ -76,14 +72,13 @@ import {createItemMutations} from '/studio/editor/studio-item-mutations.js';
 import {createStreetManager} from '/studio/editor/studio-street-manager.js';
 import {createEntryAnimationInspector} from '/studio/editor/studio-entry-animation.js';
 import {createImageInspector} from '/studio/editor/studio-image-inspector.js';
-import {migrateDeviceImageTwins} from '/studio/editor/studio-image-variants.js';
 import {bindStudioScale} from '/studio/editor/studio-scale.js';
+import {loadStudioBoot} from '/studio/editor/studio-boot.js';
 import {bindLegacyPanelCleanup} from '/studio/editor/studio-legacy-panels.js';
 import {createCanvasSelection} from '/studio/editor/studio-canvas-selection.js';
 
 import {blobToDataUrl} from '/studio/editor/studio-blob.js';
 import {createSaveController} from '/studio/editor/studio-save.js';
-import {migrateProjectState} from '/studio/editor/studio-state-migration.js';
 
 import {imageSlotConfigBaseFor} from '/studio/editor/studio-image-slot-config.js';
 import {markBoot} from '/studio/editor/boot-state.js';
@@ -122,94 +117,11 @@ function customPageFieldLabels(page){return customPagePreset(page)}
 const canvas=$('#canvas'),inspector=$('#inspector'),saveState=$('#saveState'),toastEl=$('#toast');
 const canvasFrame=createCanvasFrame(canvas),fitCanvasFrame=canvasFrame.fit;
 const previewFrame=createPreviewFrame({canvas,fitCanvasFrame,origin:location.origin});
-const query=new URLSearchParams(location.search);
-const requestedTemplateId=query.get('template')||DEFAULT_TEMPLATE_ID;
-let projectId=query.get('project')||'default';
-// ?embed=preview shows the template with its sample content as a visitor would see it (used by the template gallery).
-const embedPreview=query.get('embed')==='preview';
-const bookmark=embedPreview?null:await bookmarkedDraft(projectId,requestedTemplateId);
-const initialTemplateId=bookmark?.templateId||requestedTemplateId;
-await ensureTemplate(initialTemplateId);
-let activeTemplate=getTemplate(initialTemplateId);
-if(embedPreview)document.documentElement.classList.add('embed-preview');
-const initialProjectName=String(query.get('name')||'').trim();
-const dirtyStorageKey=()=>STORAGE+':dirty';
-const draftVersionKey=()=>STORAGE+':baseVersion';
-let largePending=null;
-function hasLocalDirty(){return !!largePending || readText(dirtyStorageKey())==='1'}
-function markLocalDirty(){if(!writeText(dirtyStorageKey(),'1'))console.warn('[OnlyEvent]','local dirty flag not saved')}
-function markCloudClean(){largePending=null;clearPendingDraft(STORAGE)}
-const initialProjectId=projectId;
-let {state:STORAGE,publish:PUBLISH_STORAGE}=studioKeys(activeTemplate.id,projectId,embedPreview);
-if(bookmark?.storageKey)STORAGE=bookmark.storageKey;
-const LEGACY_STORAGE='onlyevent-studio-v8:01:iframe',ORIGIN=location.origin;
-let state=structuredClone(activeTemplate.defaults),preview=embedPreview,saveTimer=null,focusCheckpointTaken=false,currentPage='home',publishIntent='site',publishRecord={};
-let hasSavedProject=false;
-// Storage migration and loading live in studio-storage; boot only consumes the result.
-const storedProject=bookmark?.snapshot??await loadStudioProjectAsync({storageKey:STORAGE,legacyDefaultKey:'onlyevent-studio-v8:'+activeTemplate.id+':default:iframe',legacyStorageKey:LEGACY_STORAGE,projectId,templateId:activeTemplate.id,defaultTemplateId:DEFAULT_TEMPLATE_ID,embedPreview});
-let storagePending=storedProject.source==='pending';
-if(storedProject.source==='indexeddb')largePending=await pendingDraft(STORAGE);
-if(storedProject.raw && readText('onlyevent-studio-dirty')==='1'){
- markLocalDirty();
- removeKey('onlyevent-studio-dirty');
-}
-if(storedProject.raw){
- try{
-   state=openTemplateDraft(activeTemplate,JSON.parse(storedProject.raw));
-   hasSavedProject=true;
- }catch(error){console.warn('[OnlyEvent]',error)}
-}
-// Cross-device sync: local storage is device-local. A clean local project follows the cloud;
-// a dirty local project is kept and uploaded instead of being overwritten.
-const localHasContent=['booths','participation','guests','tickets','updates'].some(k=>Array.isArray(state[k])&&state[k].length>0);
-const localBootReady=Boolean(storedProject.raw);
-const cloudBoot=await resolveCloudProject({
- state,activeTemplate,projectId,embedPreview,initialProjectName,hasSavedProject,hasLocalContent:localHasContent,
- hasLocalDirty,markLocalDirty,markCloudClean,readCloudSession,listCloudProjects:()=>listCloudProjects({summary:true}),loadCloudConfig,quiet:localBootReady
-});
-state=cloudBoot.state;projectId=cloudBoot.projectId;hasSavedProject=cloudBoot.hasSavedProject;
-const remoteTemplateId=cloudBoot.baseline?.templateId;
-const remoteTemplate=remoteTemplateId && remoteTemplateId!==activeTemplate.id ? await ensureTemplate(remoteTemplateId) : null;
-if(remoteTemplate && remoteTemplate.id===remoteTemplateId){
- activeTemplate=remoteTemplate;
- ({state:STORAGE,publish:PUBLISH_STORAGE}=studioKeys(activeTemplate.id,projectId,false));
- const draft=await loadSwitchedDraft(STORAGE,activeTemplate,cloudBoot);
- if(STORAGE===sharedStateKey(projectId))writeText(activeTemplateKey(projectId),activeTemplate.id);
- state=draft.state;
- largePending=draft.largePending;
- cloudBoot.version=draft.version;
- cloudBoot.baseline=draft.baseline;
- storagePending=false;
-}else if(projectId!==initialProjectId){
- const dirty=hasLocalDirty();
- const savedBase=largePending?.version || readText(draftVersionKey()) || cloudBoot.version;
- const {state:nextStorage,publish:nextPublish}=studioKeys(activeTemplate.id,projectId,embedPreview);
- const pending=dirty?{version:savedBase || ''}:null;
- try {
-   const target=await writeProjectState(nextStorage,state,undefined,pending);
-   largePending=target==='indexeddb'?pending:null;
- } catch(error) {console.warn('[OnlyEvent]','project state not saved',error)}
- STORAGE=nextStorage;
- if(dirty && !largePending){
-   markLocalDirty();
-   if(savedBase)writeText(draftVersionKey(),savedBase);
- }
- PUBLISH_STORAGE=nextPublish;
-}
-if(!embedPreview&&projectId!=='default'){
- const next=new URL(location.href);
- next.searchParams.set('project',projectId);
- if(bookmark||remoteTemplateId===activeTemplate.id)next.searchParams.set('template',activeTemplate.id);
- if(next.href!==location.href)history.replaceState(null,'',next.href);
-}
-state=normalizeTemplateState(state,{activeTemplate,projectId,hasSavedProject,initialProjectName,migrateDemoEventName});
-if(migrateDeviceImageTwins(state)&&!storagePending){if(!cloudBoot.error)markLocalDirty();if(!writeJson(STORAGE,state))console.warn('[OnlyEvent]','project state not saved')}
-publishRecord=loadPublishRecord(PUBLISH_STORAGE);
-state=migrateProjectState({state,template:activeTemplate,storageKey:STORAGE,writeJson:storagePending?()=>false:writeJson,uid,customPageLayouts:CUSTOM_PAGE_LAYOUTS,guideOldPlaceholderText:GUIDE_OLD_PLACEHOLDER_TEXT});
-markBoot('state-ready');
-(state.guests||[]).forEach(guest=>{delete guest.attendanceNote});
-// Older editors use this marker to identify migrated projects.
-if(Number(state.customPagesReset || 0)<1)state.customPagesReset=1;
+const boot=await loadStudioBoot();
+const {activeTemplate,projectId,embedPreview,STORAGE,PUBLISH_STORAGE,ORIGIN,hasSavedProject,storagePending,cloudBoot,hasLocalDirty,markLocalDirty,markCloudClean,draftVersionKey}=boot;
+let state=boot.state;
+let publishRecord=boot.publishRecord;
+let preview=embedPreview,saveTimer=null,focusCheckpointTaken=false,currentPage='home',publishIntent='site';
 const toast=createToast(toastEl);
 const publishDialog=$('#publishDialog'),publishSlug=$('#publishSlug'),publishPrimary=$('#publishPrimary'),publishStatus=$('#publishStatus'),publishResult=$('#publishResult'),publishUrl=$('#publishUrl');
 const publishRecordController=createPublishRecordController({
@@ -296,7 +208,7 @@ const draftResolver=createDraftResolver({
 if(cloudBoot.baseline)draftResolver.remember(cloudBoot.version,cloudBoot.baseline);
 const cloudSync=createCloudSync({
   ...draftResolver,
-  initialVersion:cloudBoot.version || largePending?.version || readText(draftVersionKey()) || getCloudConfigVersion(projectId),
+  initialVersion:cloudBoot.version || boot.largePending?.version || readText(draftVersionKey()) || getCloudConfigVersion(projectId),
   onVersion:version=>writeText(draftVersionKey(),version),
   getState:()=>state, getTemplate:()=>activeTemplate, getProjectId:()=>projectId, readCloudSession,
   ensureCloudProjectFor, loadCloudConfig, saveCloudConfig, getCloudConfigVersion,
@@ -308,8 +220,8 @@ let saveImpl;
 function save(){saveImpl()}
 saveImpl=createSaveController({getVersion:cloudSync.version,getState:()=>state,saveStateEl:saveState,storageKey:STORAGE,syncContentCounts,syncStudioIdentity,syncAdminProject,scheduleCloudSync,onSaved:storage=>{
   const version=cloudSync.version();
-  largePending=storage==='indexeddb'?{version}:null;
-  if(largePending)return;
+  boot.largePending=storage==='indexeddb'?{version}:null;
+  if(boot.largePending)return;
   markLocalDirty();
   if(version)writeText(draftVersionKey(),version);
 },onError:error=>toast(error?.message==='LOCAL_STORAGE_TOO_LARGE'?'项目过大：请压缩图片或连接云端保存':'保存失败：浏览器存储不足')});
