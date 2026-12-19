@@ -245,6 +245,49 @@ test('exported visitor page opens booth detail with the shared markup',async({pa
   expect(errors).toEqual([]);
 });
 
+test('exported visitor page opens the shared image lightbox and works with map pins',async({page,browser})=>{
+  const image='data:image/svg+xml,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="400" height="300"><rect width="400" height="300" fill="#5637ff"/></svg>');
+  await page.goto('/studio/render.html');
+  await page.evaluate(([key,patch])=>localStorage.setItem(key,JSON.stringify(patch)),['onlyevent-studio-v8:01-ip-only:export-lightbox:iframe',{
+    eventName:'导出场验证',
+    booths:[{id:'b-export',no:'A01',name:'光点工房',type:'同人本',intro:'导出的摊位',logo:'',
+      products:[{id:'p-export',name:'画集',price:'45',tag:'原创',image,note:''}]}]
+  }]);
+  await page.goto('/studio/?template=01-ip-only&project=export-lightbox');
+  const frame=page.frameLocator('#liveFrame');
+  await expect(frame.locator('[data-oe-field="eventName"]').first()).toBeAttached();
+  const html=await page.evaluate(()=>new Promise(resolve=>{
+    addEventListener('message',e=>{if(e.data?.type==='OE_EXPORT_HTML_RESULT')resolve(e.data.html)});
+    document.querySelector('#liveFrame').contentWindow.postMessage({type:'OE_EXPORT_HTML'},location.origin);
+  }));
+  const visitor=await browser.newPage({viewport:{width:1440,height:900}});
+  const errors=[];visitor.on('pageerror',e=>errors.push(e.message));
+  try{
+    await visitor.route('**/exported-lightbox.html',route=>route.fulfill({status:200,contentType:'text/html; charset=utf-8',body:html}));
+    await visitor.goto(new URL('/exported-lightbox.html',page.url()).href);
+    await visitor.evaluate(()=>document.querySelector('#skip')?.click());
+    await visitor.locator('.quick [data-page-link="booths"]').first().click();
+    await visitor.locator('#booths [data-directory-view-btn="products"]').evaluate(el=>el.click());
+    const target=visitor.locator('#booths [data-product-lightbox]').first();
+    await expect(target).toBeAttached();
+    await target.click();
+    const lightbox=visitor.locator('dialog#oeImagePreview');
+    await expect(lightbox).toBeVisible();
+    await expect(lightbox.locator('.gift-lightbox-count')).toHaveText('1 / 1');
+    await lightbox.locator('.gift-lightbox-close').click();
+    await expect(lightbox).not.toBeVisible();
+    await visitor.evaluate(()=>{
+      const pop=document.createElement('div');pop.id='mapPop';document.body.appendChild(pop);
+      const pin=document.createElement('button');pin.type='button';pin.className='pin';
+      pin.dataset.name='主会场';pin.dataset.info='一层展区';pin.textContent='pin';document.body.appendChild(pin);
+    });
+    await visitor.locator('.pin').last().click();
+    await expect(visitor.locator('#mapPop')).toContainText('主会场');
+    await expect(visitor.locator('#mapPop')).toContainText('一层展区');
+  } finally { await visitor.close(); }
+  expect(errors).toEqual([]);
+});
+
 test('entry animation stays static until play and exits after playback',async({page})=>{
   const frame=page.frameLocator('#liveFrame');
   await page.goto('/studio/');

@@ -3,11 +3,11 @@
  * Keeping the dialog shell, styling, list stepping and scroll restoration here prevents
  * the two entry points from drifting apart again.
  */
-const CLOSE_STYLE='position:absolute;top:-8px;right:-8px;z-index:3;width:34px;height:34px;border:0;border-radius:50%;background:#fff;color:#1b1240;font-size:18px;line-height:1;cursor:pointer';
-const NAV_STYLE='position:absolute;top:50%;transform:translateY(-50%);z-index:3;width:46px;height:46px;border:0;border-radius:50%;background:#ffffffd9;color:#1b1240;font-size:26px;line-height:1;cursor:pointer;display:grid;place-items:center;box-shadow:0 6px 18px #0005';
-const COUNT_STYLE='position:absolute;bottom:-34px;left:50%;transform:translateX(-50%);color:#fff;font:800 12px/1 system-ui;letter-spacing:.12em;opacity:.85';
-
 export function createImageLightbox({id='giftLightbox'}={}){
+  // Kept inside the factory so export.js can serialize this function (Function#toString).
+  const CLOSE_STYLE='position:absolute;top:-8px;right:-8px;z-index:3;width:34px;height:34px;border:0;border-radius:50%;background:#fff;color:#1b1240;font-size:18px;line-height:1;cursor:pointer';
+  const NAV_STYLE='position:absolute;top:50%;transform:translateY(-50%);z-index:3;width:46px;height:46px;border:0;border-radius:50%;background:#ffffffd9;color:#1b1240;font-size:26px;line-height:1;cursor:pointer;display:grid;place-items:center;box-shadow:0 6px 18px #0005';
+  const COUNT_STYLE='position:absolute;bottom:-34px;left:50%;transform:translateX(-50%);color:#fff;font:800 12px/1 system-ui;letter-spacing:.12em;opacity:.85';
   let dialog=null;
   let list=[];
   let at=0;

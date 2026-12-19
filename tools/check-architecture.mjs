@@ -104,8 +104,11 @@ if (templateTotal < templateBaseline.total) warnings.push(`template-id literals 
 const exportSource = read(join(ROOT, 'studio/renderer/export.js'));
 const runtimeStart = exportSource.indexOf('    const runtime=`');
 const runtimeEnd = runtimeStart >= 0 ? exportSource.indexOf('})();`;', runtimeStart) : -1;
-const exportRuntimeLength = runtimeEnd > runtimeStart ? runtimeEnd - runtimeStart : 0;
-const EXPORT_RUNTIME_BASELINE = 22322;
+const runtimeSlice = runtimeEnd > runtimeStart ? exportSource.slice(runtimeStart, runtimeEnd) : '';
+// Shared helpers injected with visitorSource() are the desired direction and are
+// not counted; only the remaining hand-written interaction code is ratcheted.
+const exportRuntimeLength = runtimeSlice.split('\n').filter((line) => !line.includes('${visitorSource(')).join('\n').length;
+const EXPORT_RUNTIME_BASELINE = 20008;
 if (!exportRuntimeLength) errors.push('export.js runtime literal marker not found; update check-architecture.mjs markers');
 else if (exportRuntimeLength > EXPORT_RUNTIME_BASELINE) errors.push(`export.js hand-written visitor runtime grew: ${exportRuntimeLength} > ${EXPORT_RUNTIME_BASELINE}`);
 else if (exportRuntimeLength < EXPORT_RUNTIME_BASELINE) warnings.push(`export.js hand-written visitor runtime reduced: ${exportRuntimeLength} < ${EXPORT_RUNTIME_BASELINE}; lower its baseline`);

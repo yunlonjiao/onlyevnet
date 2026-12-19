@@ -292,3 +292,16 @@
 - `tools/check-architecture.mjs` 新增“导出 runtime 手写代码长度上限”：当前 `export.js` runtime 字面量
   22,322 字符（216 行）为基线，只允许下降不允许增长，提示后续把剩余交互迁到共享模块。
 - 仍未完成：导出 runtime 的页面切换/地图定位/入场动画等逻辑，`app.js` 的发布/事件协调，C04/C05/C06。
+## 14. 后续补充：修复导出页缺失的共享运行时引用
+
+- 发现并修复导出的游客 HTML 中两个未定义的引用（未在预览中暴露，因为预览走的是模块作用域）：
+  - `imageLightbox`：`export.js` 运行时调用了它但内联脚本里没有定义。把 `createImageLightbox` 的三段样式常量移入工厂函数，
+    使该函数自包含；导出运行时用 `visitorSource(createImageLightbox)` 注入并创建本地实例，删除 export.js 模块级旧实例。
+  - `paintMapPop`：导出的地图 pin 点击会抛 ReferenceError；改为从 `runtime.js` 导入并通过 `visitorSource` 注入。
+- 新增浏览器用例「exported visitor page opens the shared image lightbox and works with map pins」：
+  在真实 http 源加载导出 HTML，点击制品图打开 `dialog#oeImagePreview`、核对计数并关闭；再注入 `.pin` 与 `#mapPop`
+  验证点击 pin 后共享的 `paintMapPop` 正常填充内容，`pageerror` 为空。
+- 架构守卫的 runtime 上限改为**只计算不含 `visitorSource()` 注入行的手写代码**，当前 20,008 字符为基线。
+  本次向 runtime 注入两段共享函数后仍通过（raw 22,467 但手写部分为基线）。
+- 验证：`booth-navigation.spec.mjs` 12 项全部通过；architecture 通过；cloud `npm test` 通过（60 项 API/迁移 + 构建）。
+- 仍未完成：导出 runtime 中 `show()` 页面开关、焦点/地图滚动、入场计时等非共享交互；`app.js` 事件协调；C04/C05/C06。
