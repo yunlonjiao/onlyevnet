@@ -175,7 +175,7 @@ export function createStandaloneExporter({getState,previewStyle,runtimeExtraStyl
         let dlg=$("#oeBoothDetail");
         if(!dlg){dlg=document.createElement("dialog");dlg.id="oeBoothDetail";dlg.className="oe-booth-detail";dlg.innerHTML='<button type="button" class="oe-booth-detail-close" aria-label="关闭">×</button><div class="oe-booth-detail-body"></div>';document.body.appendChild(dlg);dlg.querySelector(".oe-booth-detail-close").onclick=()=>dlg.close();dlg.addEventListener("click",ev=>{if(ev.target===dlg)dlg.close()});}
         const products=(booth.products||[]).filter(p=>p&&(p.name||p.image));
-        const head=boothDetailHtml(booth,S,escV);
+        const head=boothDetailHtml(booth,S,escV,S.templateId==='03-creator-market');
         dlg.querySelector(".oe-booth-detail-body").innerHTML=head;dlg.showModal();
       };
       document.addEventListener("click",e=>{

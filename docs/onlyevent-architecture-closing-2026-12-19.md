@@ -224,3 +224,17 @@
   共 64 项浏览器用例通过；cloud `npm test` 通过（60 项 API/迁移测试）。
 - 本轮之后 `studio/app.js` 为 462 行 / 100 条 import（守卫基线已同步下调）；启动状态解析已在
   `studio-boot.js`。`export.js` 仍有页面路由、地图定位、入场等手写 runtime 未统一。
+
+## 9. 后续补充：预览页签与检查器输入绑定迁出
+
+- 新增 `studio/editor/studio-preview-tab.js`（`openStudioPreviewTab`）：新标签预览的写入快照与打开逻辑；
+  默认模板 ID 由调用方传入，模块本身不再含模板字面量。
+- 新增 `studio/editor/studio-inspector-input.js`（`createInspectorStateInput`）：检查器输入框 →
+  `bindStudioField` → `setDeep`/`OE_PATCH_FIELD` 的绑定；`app.js` 只注入 `checkpoint/setDeep/send`。
+- 清理 `app.js` 中已不再使用的 `bindStudioField`、`streetGroups` 导入；`app.js` 462 → 440 行，
+  import 100；守卫基线下调为 440 / 100（模板 ID 字面量仍是 166）。
+- visitor-state 的 booth 详情函数增加 `hidePrice` 参数，`03-creator-market` 判断保留在调用方，
+  共享 helper 不含模板字面量。
+- 验证：quality 单元 128 项通过；cloud `npm test` 通过（60 项 API/迁移 + 构建配置检查）；
+  editor tsc、architecture 通过。预览相关浏览器用例 `booth-navigation`、`content-stress`、
+  `mobile-boot`、`production-features` 通过，`checklist-complete` 从 quality 目录重跑 10 项通过。

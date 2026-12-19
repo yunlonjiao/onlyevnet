@@ -30,11 +30,11 @@ test('visitor directory search and pagination is one calculation for preview and
 test('booth detail markup escapes content and keeps template-specific product text',()=>{
   const esc=value=>String(value??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   const booth={name:'<b>工房</b>',no:'A1',type:'画集',logo:'/x.png',intro:'简介',products:[{name:'画集',price:'45',tag:'原创',image:'/p.png'}]};
-  const normal=visitorBoothDetailHtml(booth,{templateId:'01-ip-only'},esc);
+  const normal=visitorBoothDetailHtml(booth,{templateId:'01-ip-only'},esc,false);
   assert.match(normal,/&lt;b&gt;工房&lt;\/b&gt;/);
   assert.match(normal,/45 · 原创/);
   assert.doesNotMatch(normal,/<b>工房<\/b>/);
-  const market=visitorBoothDetailHtml(booth,{templateId:'03-creator-market'},esc);
+  const market=visitorBoothDetailHtml(booth,{templateId:'03-creator-market'},esc,true);
   assert.match(market,/原创/);
   assert.doesNotMatch(market,/45 · 原创/);
 });

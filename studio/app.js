@@ -19,9 +19,7 @@ import {createCollectionMediaActions} from '/studio/editor/studio-collection-med
 import {createPageNavigation} from '/studio/editor/studio-page-navigation.js';
 import {createMobileRuntime} from '/studio/editor/studio-mobile-runtime.js';
 import {bindRendererMessages} from '/studio/editor/studio-renderer-messages.js';
-import {bindStudioField} from '/studio/editor/studio-field.js';
 import {renderInspector,syncStudioIdentity as renderStudioIdentity} from '/studio/editor/studio-chrome.js';
-import {streetGroups} from '/studio/renderer/street-spotlight.js';
 import {getTemplate} from '/studio/templates/lazy-registry.js';
 import {cleanSlug,suggestSlug,isValidSlug,readCloudSession,ensureCloudProjectFor,loadCloudConfig,saveCloudConfig,getCloudConfigVersion,uploadCloudImage,PROMO_CHANNELS,listCloudProjects,getCloudSite} from '/studio/publisher.js';
 import {CUSTOM_PAGE_LAYOUTS} from '/studio/editor/studio-constants.js';
@@ -74,6 +72,8 @@ import {createEntryAnimationInspector} from '/studio/editor/studio-entry-animati
 import {createImageInspector} from '/studio/editor/studio-image-inspector.js';
 import {bindStudioScale} from '/studio/editor/studio-scale.js';
 import {loadStudioBoot} from '/studio/editor/studio-boot.js';
+import {openStudioPreviewTab} from '/studio/editor/studio-preview-tab.js';
+import {createInspectorStateInput} from '/studio/editor/studio-inspector-input.js';
 import {bindLegacyPanelCleanup} from '/studio/editor/studio-legacy-panels.js';
 import {createCanvasSelection} from '/studio/editor/studio-canvas-selection.js';
 
@@ -330,14 +330,7 @@ function downloadPublishedHtml(html){
  toast('已生成游客站');
 }
 
-function bindInspectorStateInput(input,path,{clean=false,number=false}={}){
- return bindStudioField(input,{
-  path,checkpoint,
-  parseValue:number?Number:undefined,
-  cleanValue:clean?cleanValue:undefined,
-  update:(field,value)=>{setDeep(field,value);send({type:'OE_PATCH_FIELD',path:field,value})},
- });
-}
+const bindInspectorStateInput=createInspectorStateInput({checkpoint,setDeep,send});
 
 /* ---- live updates and recap ---- */
 const recapDialog=$('#recapDialog'),shareDialog=$('#shareDialog');
@@ -361,23 +354,8 @@ const openImageCropper=cropperController.open;
 const closeImageCropper=cropperController.close;
 cropperController.warm();
 initDeviceControls({$,canvas,setStudioDevice});
-async function __openPreviewTab(){
- const projectId=state.projectId||'default';
- const templateId=state.templateId||'08-birthday';
- const url='/preview?template='+encodeURIComponent(templateId)+'&project='+encodeURIComponent(projectId)+'&v='+Date.now();
- const win=window.open('','oe-preview-'+projectId);
- if(!win)return toast('浏览器拦截了新标签，请允许弹窗后再点预览');
- try{
-   await writeProjectState('oe-preview-state:'+templateId+':'+projectId,state);
-   win.location.replace(url);
-   toast('预览已在新标签打开');
- }catch(error){
-   console.warn('[OnlyEvent] preview',error);
-   toast('预览生成失败，请重新打开预览');
- }
-}
 function setPreview(next){
- if(next){__openPreviewTab();return}
+ if(next){openStudioPreviewTab({window,getState:()=>state,writeProjectState,toast,fallbackTemplateId:'08-birthday'});return}
  toast('预览已在新标签打开；关闭预览标签页即可回到编辑');
 }
 $('#previewBtn').onclick=()=>setPreview(!preview);

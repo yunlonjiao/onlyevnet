@@ -48,7 +48,7 @@ export function visibleDirectoryPage(items,view,query,savedOnly,boothFilter,wish
 }
 
 /* Markup of the booth-detail dialog body, shared by preview and export. */
-export function visitorBoothDetailHtml(booth,state,esc){
+export function visitorBoothDetailHtml(booth,state,esc,hidePrice){
   const products=(booth.products||[]).filter(p=>p&&(p.name||p.image));
   return '<div class="oe-booth-detail-kicker">BOOTH DETAIL</div><div class="oe-booth-detail-head">'+
     (booth.logo?'<img src="'+esc(booth.logo)+'" alt="'+esc(booth.name||'')+'">':'<span class="oe-booth-detail-logo">'+esc(booth.no||'摊')+'</span>')+
@@ -56,6 +56,6 @@ export function visitorBoothDetailHtml(booth,state,esc){
     (booth.intro?'<p class="oe-booth-detail-intro">'+esc(booth.intro)+'</p>':'')+
     '<ol class="oe-booth-detail-products">'+(products.length?products.map(p=>'<li>'+
       (p.image?'<img src="'+esc(p.image)+'" alt="'+esc(p.name||'')+'">':'<span class="oe-booth-detail-noimg">NEW</span>')+
-      '<div><b>'+esc(p.name||'未命名制品')+'</b><small>'+esc((state.templateId==='03-creator-market'?[p.tag]:[p.price,p.tag]).filter(Boolean).join(' · '))+'</small></div></li>').join(''):
+      '<div><b>'+esc(p.name||'未命名制品')+'</b><small>'+esc((hidePrice?[p.tag]:[p.price,p.tag]).filter(Boolean).join(' · '))+'</small></div></li>').join(''):
       '<li><div><b>暂未上传制品</b><small>可以联系摊主了解详情</small></div></li>')+'</ol>';
 }
