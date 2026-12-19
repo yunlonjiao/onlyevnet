@@ -1,6 +1,6 @@
 {
   "admin/styles.css": 1,
-  "studio/renderer/main.js": 1,
+  "studio/renderer/runtime-style-cascade.js": 1,
   "studio/renderer/runtime-style/shared.js": 1,
   "studio/templates/shared/image-failed.js": 8,
   "studio/templates/shared/reduced-motion.js": 2

@@ -329,3 +329,15 @@
   模板字面量 166；手写 runtime 20,008 字符）、typecheck editor/renderer/cloud/shared/admin/public。
 - 仍保持未关闭的架构事项：导出 runtime 剩余手写交互、`app.js` 事件协调、C04/C05/C06；
   未执行视觉快照 visual-baseline、远程 CI、生产部署或真实设备验证。
+## 17. round 11：静态门禁全量复核
+
+- 逐个运行 quality 的非浏览器门禁（architecture、css:ratchet、dup:check、typecheck、typecheck:editor、
+  typecheck:cloud、typecheck:shared、typecheck:admin、typecheck:public、contract、unit）：
+  发现 `css:ratchet` 报 `runtime-style-cascade.js` 新增 1 处 `!important`。
+  该规则是第 11 节从 `renderer/main.js` 移出的 readability floor，总量未变；
+  将 `tools/important-baseline.json` 的对应计数从 `studio/renderer/main.js` 移到
+  `studio/renderer/runtime-style-cascade.js` 后通过（未新增覆盖）。
+- 删除 `cloud/src/sites/history.js` 中已无调用者的 `recordDraftVersion`（回滚守卫重构后的遗留死代码）。
+- 复核后所有非浏览器门禁返回值均为 0；cloud `npm test` 通过（60 项 API/迁移 + 构建）；
+  architecture 输出仍为 app.js 440/100、模板字面量 166、手写 runtime 20,008；dup 556 functions / 0 duplicates。
+- round 10 的全量浏览器回归为 384 项通过（102/110/90/82）；本轮只删除死代码与移动 important 基线计数，未改运行行为。

@@ -2,11 +2,6 @@ import { id } from '../core/ids.js';
 import { releasePages } from './resources.js';
 import { ACTIVE_PROJECT_SQL, ensureProjectState } from '../projects/state.js';
 
-export function recordDraftVersion(env, projectId, version) {
-  return env.DB.prepare('INSERT INTO project_publications(project_id,draft_version) VALUES(?,?) ON CONFLICT(project_id) DO UPDATE SET draft_version=excluded.draft_version')
-    .bind(projectId,version);
-}
-
 export async function publicationStatements(env, project, siteId, urlParts, publishedAt, replacePage) {
   await ensureProjectState(env, project.id, project.user_id);
   // Read the slug after the site mutation, in the same batch as both snapshots.
