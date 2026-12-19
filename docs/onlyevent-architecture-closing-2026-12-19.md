@@ -341,3 +341,29 @@
 - 复核后所有非浏览器门禁返回值均为 0；cloud `npm test` 通过（60 项 API/迁移 + 构建）；
   architecture 输出仍为 app.js 440/100、模板字面量 166、手写 runtime 20,008；dup 556 functions / 0 duplicates。
 - round 10 的全量浏览器回归为 384 项通过（102/110/90/82）；本轮只删除死代码与移动 important 基线计数，未改运行行为。
+## 18. 12/12 最终状态（2026-12-19）
+
+本轮之后工作区干净；相对基线 `59c484aa` 共 17 个提交（含文档）。**目标没有全部完成，未标记 complete。**
+
+### 已关闭并有证据
+- 基线：659 个文件整理提交；全量浏览器 379 项基线通过。
+- 数据一致性：发布与回收站竞态、回滚竞态、上传失败释放、回收站关闭公开问答、站点下线素材重算、
+  图片清理领取/恢复、放弃征集的暂存上传清理；对应迁移 0007 与故障注入测试（云端测试 50 → 60）。
+- 版本化契约：报名表单永久字段 ID、revision、提交字段快照、过期提交 409；CSV 按字段 ID 导出；
+  候补标记、单条 UPDATE、公开表单错误区分；`studio/shared/contracts.js` 类型；
+  cloud、shared、admin、public 四个 checkJs 工程加入门禁。
+- 模板与游客运行时：单一 `template-manifest.js`；模板 ID 字面量 166 基线；
+  `visitor-state.js` 共享心愿单、目录筛选分页、搜索归一化、摊位详情；
+  `runtime-style-cascade.js` 级联顺序与单测；修复导出页缺失的 `imageLightbox`、`paintMapPop`、
+  `resolveLifecycleStatus`、`heroCarouselItems` 引用并增加“无未定义名”contract 测试；
+  手写 runtime 设为 20,008 字符只降不升的上限。
+- `studio/app.js`：577 → 440 行、102 → 100 条 import；抽出 scale、legacy panels、canvas selection、
+  stage export、boot、preview tab、inspector input。守卫上限 440/100。
+- 终态验证（最后一次运行）：全量浏览器 384 项（102/110/90/82）；quality 单元 129 项；
+  cloud API/迁移 60 项且 `npm test` 通过；六个 typecheck、architecture、css ratchet、dup、contract 全部通过。
+
+### 未完成 / 未验证
+- 导出 runtime 仍有 `show()` 页面开关、地图滚动、入场计时、目录事件绑定等手写交互（尚未做到“一份运行时”）。
+- `studio/app.js` 仍有发布流程、渲染器消息与事件协调，不是真正的纯装配入口；守卫只防增长。
+- C04 注销账号素材规则需产品决定；C05 引用关系索引化、C06 历史版本图片清单未做。
+- 未运行 visual-baseline 视觉快照；未做远程 CI、生产部署/迁移、真实设备与线上压测验证。
