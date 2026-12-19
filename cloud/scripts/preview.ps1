@@ -14,8 +14,8 @@ Set-Location $repo
 . (Join-Path $PSScriptRoot 'node-env.ps1')
 
 Write-Host "== OnlyEvent 本地预览 ==" -ForegroundColor Cyan
-Write-Host "编辑器:      http://127.0.0.1:$Port/v8/?template=03-creator-market" -ForegroundColor Green
-Write-Host "其他模板:    http://127.0.0.1:$Port/v8/?template=01-ip-only （02-scrapbook 到 08-birthday）"
+Write-Host "编辑器:      http://127.0.0.1:$Port/studio/?template=03-creator-market" -ForegroundColor Green
+Write-Host "其他模板:    http://127.0.0.1:$Port/studio/?template=01-ip-only （02-scrapbook 到 08-birthday）"
 Write-Host "主办方后台:  http://127.0.0.1:$Port/admin/"
 Write-Host "改完文件直接刷新页面即可（服务端 no-store，不吃缓存）。Ctrl+C 结束。`n"
 

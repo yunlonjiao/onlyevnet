@@ -4,7 +4,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import {fileURLToPath} from 'node:url';
 
-const editorDir = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../../v8/editor');
+const editorDir = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../../studio/editor');
 const bootstrapOnly = new Set(['studio-state-migration.js', 'studio-startup-state.js', 'studio-chrome.js']);
 
 test('runtime editor modules never assign state directly', () => {

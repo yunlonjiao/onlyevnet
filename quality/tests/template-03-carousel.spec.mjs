@@ -3,7 +3,7 @@ import {test,expect} from './fixtures.mjs';
 const image=(color)=>'data:image/svg+xml;charset=utf-8,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="500"><rect width="1200" height="500" fill="'+color+'"/></svg>');
 
 test('03 builds a banner carousel from existing event images and can advance it',async({page})=>{
-  await page.goto('/v8/?template=03-creator-market&project=carousel-03');
+  await page.goto('/studio/?template=03-creator-market&project=carousel-03');
   const frame=page.frameLocator('#liveFrame');
   await expect(frame.locator('.cm-site')).toBeVisible();
   await page.locator('#liveFrame').evaluate((iframe,{a,b,c})=>{
@@ -24,7 +24,7 @@ test('03 builds a banner carousel from existing event images and can advance it'
 });
 
 test('03 carousel advances on its own in the exported visitor page',async({page,browser})=>{
-  await page.goto('/v8/?template=03-creator-market&project=carousel-auto');
+  await page.goto('/studio/?template=03-creator-market&project=carousel-auto');
   const frame=page.frameLocator('#liveFrame');
   await expect(frame.locator('.cm-site')).toBeVisible();
   await page.locator('#liveFrame').evaluate((iframe,{a,b})=>{

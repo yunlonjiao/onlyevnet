@@ -14,21 +14,21 @@ async function navigate02(page,frame,destination){
 
 test.describe('Template 02 scrapbook — Shared Core acceptance',()=>{
   test('iframe boot does not render Template 01 before Studio initialization',async({page})=>{
-    await page.goto('/v8/render.html?v=8.40.19');
+    await page.goto('/studio/render.html?v=8.40.19');
     await expect(page.locator('#oeBoot')).toContainText('Loading preview');
     await expect(page.locator('.brand')).toHaveCount(0);
     await expect(page.locator('.trip-site')).toHaveCount(0);
     await expect(page.locator('html')).not.toHaveAttribute('data-oe-template','01-ip-only');
   });
   test('Studio first mounted frame is the selected Template 02',async({page})=>{
-    await page.goto('/v8/?template=02-scrapbook&project=template02-no-flash');
+    await page.goto('/studio/?template=02-scrapbook&project=template02-no-flash');
     const frame=page.frameLocator('#liveFrame');
     await expect(frame.locator('.trip-site')).toBeVisible();
     await expect(frame.locator('html')).toHaveAttribute('data-oe-template','02-scrapbook');
     await expect(frame.locator('.brand')).toHaveCount(0);
   });
   test('home KV fills viewport, event name sits on one line and NEWS grows with entries',async({page})=>{
-    await page.goto('/v8/?template=02-scrapbook&project=template02-fullscreen-qa');
+    await page.goto('/studio/?template=02-scrapbook&project=template02-fullscreen-qa');
     const frame=page.frameLocator('#liveFrame');
     await expect(frame.locator('.trip-hero')).toBeVisible();
     const layout=await frame.locator('.trip-site').evaluate(el=>{
@@ -45,7 +45,7 @@ test.describe('Template 02 scrapbook — Shared Core acceptance',()=>{
   });
   test('KV strategy A+C: full-screen cover and mobile image fallback',async({page})=>{
     await page.setViewportSize({width:1440,height:900});
-    await page.goto('/v8/?template=02-scrapbook&project=template02-hero-ac');
+    await page.goto('/studio/?template=02-scrapbook&project=template02-hero-ac');
     const frame=page.frameLocator('#liveFrame');
     await expect(frame.locator('.trip-hero-visual .kv')).toBeVisible();
     const desktop=await frame.locator('.trip-hero').evaluate(el=>{
@@ -65,7 +65,7 @@ test.describe('Template 02 scrapbook — Shared Core acceptance',()=>{
     expect(mobile.position).toBeTruthy();
   });
   test('keeps reference-led chrome instead of Template 01 chrome',async({page})=>{
-    await page.goto('/v8/?template=02-scrapbook&project=template02-reference');
+    await page.goto('/studio/?template=02-scrapbook&project=template02-reference');
     const frame=page.frameLocator('#liveFrame');
 
     await expect(frame.locator('.trip-header')).toBeAttached();
@@ -81,7 +81,7 @@ test.describe('Template 02 scrapbook — Shared Core acceptance',()=>{
     page.on('pageerror',e=>errors.push(e.message));
     page.on('console',m=>{if(m.type()==='error')errors.push(m.text())});
 
-    await page.goto('/v8/?template=02-scrapbook&project=template02-core');
+    await page.goto('/studio/?template=02-scrapbook&project=template02-core');
     const frame=page.frameLocator('#liveFrame');
 
     await expect(frame.locator('.trip-logo [data-oe-field="eventName"]')).toHaveAttribute('contenteditable','true');
@@ -97,7 +97,7 @@ test.describe('Template 02 scrapbook — Shared Core acceptance',()=>{
   });
 
   test('keeps booth search, favorites and product wishlist',async({page})=>{
-    await page.goto('/v8/?template=02-scrapbook&project=template02-directory');
+    await page.goto('/studio/?template=02-scrapbook&project=template02-directory');
     const frame=page.frameLocator('#liveFrame');
     // Preview mode is posted to the iframe; wait until the renderer is listening.
     await expect(frame.locator('.trip-logo [data-oe-field="eventName"]')).toHaveAttribute('contenteditable','true');
@@ -128,7 +128,7 @@ test.describe('Template 02 scrapbook — Shared Core acceptance',()=>{
   });
 
   test('keeps activity schedule, activity detail, guest and guide linkage',async({page})=>{
-    await page.goto('/v8/?template=02-scrapbook&project=template02-relations');
+    await page.goto('/studio/?template=02-scrapbook&project=template02-relations');
     const frame=page.frameLocator('#liveFrame');
 
     await navigate02(page,frame,'activities');
@@ -145,7 +145,7 @@ test.describe('Template 02 scrapbook — Shared Core acceptance',()=>{
   });
 
   test('uses scrapbook entry animation and not Template 01 memorial-ticket styling',async({page})=>{
-    await page.goto('/v8/?template=02-scrapbook&project=template02-entry');
+    await page.goto('/studio/?template=02-scrapbook&project=template02-entry');
     const frame=page.frameLocator('#liveFrame');
 
     await expect(frame.locator('[data-oe-field="eventName"]').first()).toContainText('BILIBILI ONLY');
@@ -168,7 +168,7 @@ test.describe('Template 02 scrapbook — Shared Core acceptance',()=>{
     await popup.close();
   });
   test('mirrors event identity across hero, navigation and entry ticket',async({page})=>{
-    await page.goto('/v8/?template=02-scrapbook&project=template02-mirrors');
+    await page.goto('/studio/?template=02-scrapbook&project=template02-mirrors');
     const frame=page.frameLocator('#liveFrame');
     await expect(frame.locator('.trip-logo [data-oe-field="eventName"]')).toBeAttached();
     await expect(frame.locator('.trip-weather-strip')).toHaveCount(0);
@@ -188,7 +188,7 @@ test.describe('Template 02 scrapbook — Shared Core acceptance',()=>{
   });
 
   test('introduction precedes NEWS and duplicate hero summary is absent',async({page})=>{
-    await page.goto('/v8/?template=02-scrapbook&project=template02-intro-structure');
+    await page.goto('/studio/?template=02-scrapbook&project=template02-intro-structure');
     const frame=page.frameLocator('#liveFrame');
     await expect(frame.locator('#event-introduction')).toBeVisible();
     await expect(frame.locator('#event-introduction [data-oe-field="tagline"]')).toBeVisible();
@@ -202,7 +202,7 @@ test.describe('Template 02 scrapbook — Shared Core acceptance',()=>{
   });
 
   test('Template 02 honors hidden purchase links regardless of layout CSS',async({page})=>{
-    await page.goto('/v8/?template=02-scrapbook&project=template02-hidden');
+    await page.goto('/studio/?template=02-scrapbook&project=template02-hidden');
     const frame=page.frameLocator('#liveFrame');
     await frame.locator('.trip-ticket-list .ticket-grid').evaluate(el=>el.setAttribute('hidden',''));
     await expect(frame.locator('.trip-ticket-list .ticket-grid')).toBeHidden();
@@ -210,14 +210,14 @@ test.describe('Template 02 scrapbook — Shared Core acceptance',()=>{
   });
 
   test('lime announcement strip is mounted from editable CMS ribbons',async({page})=>{
-    await page.goto('/v8/?template=02-scrapbook&project=template02-ribbon-qa');
+    await page.goto('/studio/?template=02-scrapbook&project=template02-ribbon-qa');
     const frame=page.frameLocator('#liveFrame');
     await expect(frame.locator('.trip-route-ticker.ribbon .ribbon-track')).toBeAttached();
     await expect(frame.locator('.trip-route-ticker .ribbon-sequence').first()).toBeAttached();
     await expect(frame.locator('.trip-route-ticker .ribbon-edit').first()).toHaveAttribute('data-oe-field',/^ribbonItems[.][0-9]+[.]text$/);
   });
   test('guest directory scrolls horizontally with snap alignment',async({page})=>{
-    await page.goto('/v8/?template=02-scrapbook&project=template02-guests-qa');
+    await page.goto('/studio/?template=02-scrapbook&project=template02-guests-qa');
     const frame=page.frameLocator('#liveFrame');
     await navigate02(page,frame,'guests');
     const layout=await frame.locator('#home-guests .guest-grid').evaluate(el=>{
@@ -230,7 +230,7 @@ test.describe('Template 02 scrapbook — Shared Core acceptance',()=>{
   });
 
   test('Chinese inner page titles and guide maps do not overlap header or collapse',async({page})=>{
-    await page.goto('/v8/?template=02-scrapbook&project=template02-zh-layout');
+    await page.goto('/studio/?template=02-scrapbook&project=template02-zh-layout');
     const frame=page.frameLocator('#liveFrame');
     await navigate02(page,frame,'guide');
     await expect(frame.locator('#guide')).toBeVisible();
@@ -244,7 +244,7 @@ test.describe('Template 02 scrapbook — Shared Core acceptance',()=>{
   });
 
   test('fourth fact reflects lifecycle status and tickets display JOURNEY clover stamp',async({page})=>{
-    await page.goto('/v8/?template=02-scrapbook&project=template02-status-stamp');
+    await page.goto('/studio/?template=02-scrapbook&project=template02-status-stamp');
     const frame=page.frameLocator('#liveFrame');
     await expect(frame.locator('.trip-event-facts .trip-event-fact')).toHaveCount(4);
     await expect(frame.locator('[data-oe-status="event"]')).toContainText('活动');
@@ -259,7 +259,7 @@ test.describe('Template 02 scrapbook — Shared Core acceptance',()=>{
   });
 
   test('localized NEWS, intro size and four home facts match CMS state',async({page})=>{
-    await page.goto('/v8/?template=02-scrapbook&project=template02-facts-check');
+    await page.goto('/studio/?template=02-scrapbook&project=template02-facts-check');
     const frame=page.frameLocator('#liveFrame');
     await expect(frame.locator('.trip-news header b')).toHaveText('最新公告');
     await expect(frame.locator('.trip-event-fact')).toHaveCount(4);
@@ -271,7 +271,7 @@ test.describe('Template 02 scrapbook — Shared Core acceptance',()=>{
   });
 
   test('CMS event facts update all four displayed values without stale copies',async({page})=>{
-    await page.goto('/v8/?template=02-scrapbook&project=template02-facts-sync');
+    await page.goto('/studio/?template=02-scrapbook&project=template02-facts-sync');
     const frame=page.frameLocator('#liveFrame');
     await expect(frame.locator('.trip-event-facts')).toBeVisible();
     await page.locator('#liveFrame').evaluate(iframe=>{
@@ -283,7 +283,7 @@ test.describe('Template 02 scrapbook — Shared Core acceptance',()=>{
   });
 
   test('KV patch updates artwork without rebuilding existing page modules',async({page})=>{
-    await page.goto('/v8/?template=02-scrapbook&project=template02-fast-kv');
+    await page.goto('/studio/?template=02-scrapbook&project=template02-fast-kv');
     const frame=page.frameLocator('#liveFrame');
     await expect(frame.locator('.trip-site')).toBeVisible();
     const result=await page.locator('#liveFrame').evaluate(async iframe=>{
@@ -301,7 +301,7 @@ test.describe('Template 02 scrapbook — Shared Core acceptance',()=>{
   });
 
   test('status fact selects lifecycle editor and basic fields select information editor',async({page})=>{
-    await page.goto('/v8/?template=02-scrapbook&project=template02-facts-click');
+    await page.goto('/studio/?template=02-scrapbook&project=template02-facts-click');
     const frame=page.frameLocator('#liveFrame');
     await frame.locator('[data-oe-status="event"]').click();
     await expect(page.locator('.inspector-header')).toContainText('生命周期');
@@ -313,7 +313,7 @@ test.describe('Template 02 scrapbook — Shared Core acceptance',()=>{
 
   test('home editorial rails have identical measured boundaries at desktop and studio widths',async({page})=>{
     await page.setViewportSize({width:1600,height:950});
-    await page.goto('/v8/?template=02-scrapbook&project=template02-rail-measurement');
+    await page.goto('/studio/?template=02-scrapbook&project=template02-rail-measurement');
     const frame=page.frameLocator('#liveFrame');
     await expect(frame.locator('.trip-feature')).toBeVisible();
     const selectors=['#event-introduction','.trip-news','.trip-index','.trip-feature','.trip-ticket-section','.trip-map'];
@@ -338,7 +338,7 @@ test.describe('Template 02 scrapbook — Shared Core acceptance',()=>{
 
   test('homepage scroll reveal is initiated and becomes visible after scroll',async({page})=>{
     await page.setViewportSize({width:1440,height:900});
-    await page.goto('/v8/?template=02-scrapbook&project=template02-motion-qa');
+    await page.goto('/studio/?template=02-scrapbook&project=template02-motion-qa');
     const frame=page.frameLocator('#liveFrame');
     await expect(frame.locator('.trip-site')).toBeVisible();
     const target=frame.locator('.trip-map-copy');
@@ -351,7 +351,7 @@ test.describe('Template 02 scrapbook — Shared Core acceptance',()=>{
   });
 
   test('distinct motion treatments are mounted without external assets',async({page})=>{
-    await page.goto('/v8/?template=02-scrapbook&project=template02-distinct-motion');
+    await page.goto('/studio/?template=02-scrapbook&project=template02-distinct-motion');
     const frame=page.frameLocator('#liveFrame');
     await expect(frame.locator('.trip-site')).toBeVisible();
     const state=await frame.locator('.trip-site').evaluate(root=>{
@@ -370,7 +370,7 @@ test.describe('Template 02 scrapbook — Shared Core acceptance',()=>{
   });
 
   test('event facts stay visible after page round trips',async({page})=>{
-    await page.goto('/v8/?template=02-scrapbook&project=facts-roundtrip');
+    await page.goto('/studio/?template=02-scrapbook&project=facts-roundtrip');
     const frame=page.frameLocator('#liveFrame');
     for(const target of ['booths','activities','guide']){
       await page.locator('#liveFrame').evaluate((iframe,pg)=>iframe.contentWindow.postMessage({type:'OE_SHOW_PAGE',page:pg},location.origin),target);
@@ -383,7 +383,7 @@ test.describe('Template 02 scrapbook — Shared Core acceptance',()=>{
   });
 
   test('custom pages stay inside the 02 page shell',async({page})=>{
-    await page.goto('/v8/?template=02-scrapbook&project=phone-custom-02');
+    await page.goto('/studio/?template=02-scrapbook&project=phone-custom-02');
     await page.locator('#createCustomPageBtn').click();
     await page.locator('[data-custom-page-preset="custom"]').click();
     await expect(page.locator('.custom-page-row')).toHaveCount(1);
@@ -402,7 +402,7 @@ test.describe('Template 02 scrapbook — Shared Core acceptance',()=>{
 
   test('phone nav is hidden while editing and evenly split in preview',async({page})=>{
     await page.setViewportSize({width:390,height:844});
-    await page.goto('/v8/?template=02-scrapbook&project=phone-nav-02');
+    await page.goto('/studio/?template=02-scrapbook&project=phone-nav-02');
     const frame=page.frameLocator('#liveFrame');
     await expect(frame.locator('.trip-mobile-nav')).toBeHidden();
     await expect(page.locator('#mNativeApp')).toBeVisible();

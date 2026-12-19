@@ -1,31 +1,12 @@
 /* Behavioural test of the publisher Worker: real SQL (node:sqlite standing in for D1),
-   an in-memory R2 bucket, and the exact request shapes /v8/publisher.js sends. */
+   an in-memory R2 bucket, and the exact request shapes /studio/publisher.js sends. */
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
+import {cleanupInactiveSites} from '../src/cleanup.js';
 import worker from '../src/worker.js';
 import {createEnv} from './fake-env.mjs';
 
-const API='https://convention-publisher.onlyevents.workers.dev';
-const PAGES='https://onlyevent-preview.pages.dev';
-async function call(env,path,{method='GET',body,token,project,origin=PAGES,host}={}){
-  const headers={origin};
-  if(body!==undefined)headers['content-type']='application/json';
-  if(token)headers.authorization='Bearer '+token;
-  if(project)headers['x-onlyevent-project']=project;
-  const res=await worker.fetch(new Request((host?'https://'+host:API)+path,{method,headers,body:body===undefined?undefined:JSON.stringify(body)}),env);
-  const text=await res.text();let data;try{data=JSON.parse(text)}catch{data=text}
-  return {status:res.status,headers:res.headers,data};
-}
-async function signUp(env,username='星尘ONLY执行委员会',password='secret-123'){
-  const r=await call(env,'/api/account/register',{method:'POST',body:{username,password}});
-  assert.equal(r.status,201,JSON.stringify(r.data));
-  return r.data;
-}
-async function newProject(env,token,name='STARDUST ONLY'){
-  const r=await call(env,'/api/projects',{method:'POST',token,body:{name,template:'blank'}});
-  assert.equal(r.status,201);
-  return r.data.project.id;
-}
+import {API,PAGES,call,signUp,newProject} from './worker-fixture.mjs';
 
 test('CORS preflight allows the Pages CMS and rejects unknown origins',async()=>{
   const env=createEnv();
@@ -155,6 +136,10 @@ test('deleted projects are inaccessible until restored',async()=>{
   const restored=await call(env,'/api/config',{token:owner.token,project:projectId});
   assert.equal(restored.status,200,JSON.stringify(restored.data));
   const memberRestored=await call(env,'/api/config',{token:other.token,project:projectId});
+  assert.equal(memberRestored.data.project.shared,true);
+  const alias=await call(env,'/api/public/config',{token:other.token,project:projectId});
+  assert.deepEqual(alias.data,memberRestored.data);
+  assert.equal((await call(env,'/api/config',{token:owner.token,project:projectId})).data.project.shared,false);
   assert.equal(memberRestored.status,200,JSON.stringify(memberRestored.data));
   const collaboratorActive=await call(env,'/api/projects',{token:other.token});
   assert.ok(collaboratorActive.data.projects.some(p=>p.id===projectId),'collaborator must still see the restored shared project');
@@ -203,7 +188,7 @@ test('project sync keeps config, reuses an active local id and survives trash re
   assert.equal(restored.data.config.eventName,'SYNC PROJECT');
 });
 
-test('purging a trashed project removes its site, media and project rows',async()=>{
+test('purge removes the project and site and delays media reclamation',async()=>{
   const env=createEnv();
   const owner=await signUp(env,'purge-owner');
   const projectId=await newProject(env,owner.token,'PURGE');
@@ -219,6 +204,9 @@ test('purging a trashed project removes its site, media and project rows',async(
 
   assert.equal((await call(env,'/api/config',{token:owner.token,project:projectId})).status,404);
   assert.equal((await call(env,'/',{host:'purge-site.onlyevent.cn'})).status,404);
+  assert.equal((await worker.fetch(new Request(API+mediaUrl),env)).status,200);
+  await env.DB.prepare("UPDATE media_release SET unreferenced_at='2000-01-01'").run();
+  await cleanupInactiveSites(env);
   assert.equal((await worker.fetch(new Request(API+mediaUrl),env)).status,404);
   const trash=await call(env,'/api/projects/trash',{token:owner.token});
   assert.ok(!trash.data.projects.some(p=>p.id===projectId),'purged project still in trash');
@@ -360,7 +348,21 @@ test('visitor sites get robots.txt, no favicon noise and safe headers; the apex 
   assert.equal(admin.headers.get('x-frame-options'),'SAMEORIGIN');
   assert.match(admin.headers.get('content-security-policy')||'',/default-src 'self'/);
   assert.match(admin.headers.get('cache-control'),/no-cache/);
-  const editor=await call(env,'/v8/',{host:'onlyevent.cn'});
+  const legacy=await call(env,'/v8/?project=demo',{host:'onlyevent.cn'});
+  for(const [path,location] of [
+    ['/studio/?project=demo','/?project=demo'],
+    ['/v8/index.html?template=02-scrapbook&project=a','/?template=02-scrapbook&project=a'],
+    ['/v8/preview.html?project=a','/preview?project=a'],
+    ['/v8/render.html?project=a','/studio/render.html?project=a']
+  ]){
+    const response=await call(env,path,{host:'onlyevent.cn'});
+    assert.equal(response.status,302);
+    assert.equal(response.headers.get('location'),location);
+  }
+  assert.equal(legacy.status,302);
+  assert.equal(legacy.headers.get('location'),'/?project=demo');
+  const editor=await call(env,legacy.headers.get('location'),{host:'onlyevent.cn'});
+  assert.equal(editor.status,200);
   assert.equal(editor.headers.get('x-frame-options'),'SAMEORIGIN');
   assert.match(editor.headers.get('content-security-policy')||'',/default-src 'self'/);
 });
@@ -424,6 +426,24 @@ test('circle collection: public form, image upload, review queue and isolation',
   assert.equal(list.data.entries.length,1);
   const e=list.data.entries[0];
   assert.equal(e.data.logo,logo);assert.equal(e.data.products.length,1);assert.equal(e.data.products[0].image,'');
+  const draft=async()=> (await call(env,'/api/config',{token,project:pid})).data;
+  const initial=await draft();
+  const config={...initial.config,booths:[{id:'collect-'+e.id,no:'A1'}]};
+  const approve=baseVersion=>call(env,'/api/projects/'+pid+'/collect/entries/'+e.id,
+    {method:'POST',token,body:{status:'approved',config,baseVersion}});
+  assert.equal((await approve('stale')).status,409);
+  const status=async()=> (await call(env,'/api/projects/'+pid+'/collect',{token})).data.entries[0].status;
+  assert.equal(await status(),'pending');
+  const originalBatch=env.DB.batch;
+  env.DB.batch=list=>originalBatch([...list,env.DB.prepare('SELECT * FROM simulated_missing_table')]);
+  try { assert.equal((await approve(initial.version)).status,500); }
+  finally { env.DB.batch=originalBatch; }
+  assert.equal(await status(),'pending');
+  assert.equal((await draft()).version,initial.version);
+  const approved=await approve(initial.version);
+  assert.equal(approved.status,200);
+  assert.deepEqual((await draft()).config.booths,config.booths);
+  assert.equal((await approve(initial.version)).status,409);
   assert.equal((await call(env,'/api/projects/'+pid+'/collect/entries/'+e.id,{method:'POST',token,body:{status:'approved'}})).status,200);
   assert.equal((await call(env,'/api/projects/'+pid+'/collect',{token})).data.entries[0].status,'approved');
   await call(env,'/api/projects/'+pid+'/collect',{method:'POST',token,body:{action:'close'}});
@@ -473,6 +493,44 @@ test('visits are counted per day, bots are ignored, and only the owner sees the 
   assert.equal(s.data.clicks.booth.find(c=>c.key==='c1')?.views,2);
   assert.equal(s.data.clicks.product.find(c=>c.key==='c1:p1')?.views,1);
   assert.equal(s.data.clicks.ticket[0]?.views,1);
+  const siteId=created.data.site.id;
+  const day=s.data.days.at(-1).day;
+  const insertClick=env.DB.prepare('INSERT INTO site_click_stats(site_id,day,target,key,label,views) VALUES(?,?,?,?,?,?)');
+  await env.DB.batch([
+    ...Array.from({length:61},(_,i)=>{
+      const key='hot-'+String(i).padStart(2,'0');
+      return insertClick.bind(siteId,day,'booth',key,key,30);
+    }),
+    insertClick.bind(siteId,s.data.days[0].day,'product','c1:p1','旧画集名',4),
+    insertClick.bind(siteId,day,'product','c2:p2','星空画集',3),
+    insertClick.bind(siteId,'2000-01-01','product','c1:p1','统计期外',1000)
+  ]);
+  const ranked=await call(env,'/api/projects/'+pid+'/stats',{token});
+  assert.deepEqual(ranked.data.clicks.ticket,s.data.clicks.ticket);
+  assert.deepEqual(ranked.data.clicks.booth.map(row=>row.key),Array.from({length:10},(_,i)=>'hot-0'+i));
+  assert.deepEqual(ranked.data.clicks.product,[
+    {key:'c1:p1',label:'星空画集',views:5},
+    {key:'c2:p2',label:'星空画集',views:3}
+  ]);
+  const projectPath='/api/projects/'+pid;
+  const removed=await call(env,projectPath,{method:'DELETE',token});
+  assert.equal(removed.status,200);
+  assert.ok(Date.parse(removed.data.deletedAt));
+  assert.ok(Date.parse(removed.data.serverTime));
+  assert.equal(Date.parse(removed.data.expiresAt)-Date.parse(removed.data.deletedAt),30*86400000);
+  const bin=await call(env,'/api/projects?trash=1',{token});
+  const entry=bin.data.projects.find(p=>p.id===pid);
+  assert.equal(entry.expiresAt,removed.data.expiresAt);
+  assert.ok(Date.parse(entry.serverTime)>=Date.parse(removed.data.serverTime));
+  const retried=await call(env,projectPath,{method:'DELETE',token});
+  assert.equal(retried.data.deletedAt,removed.data.deletedAt);
+  assert.equal(retried.data.expiresAt,removed.data.expiresAt);
+  assert.equal((await call(env,projectPath+'/restore',{method:'POST',token})).status,200);
+  const restored=await call(env,projectPath+'/stats',{token});
+  assert.equal(restored.status,200);
+  assert.equal(restored.data.published,false);
+  assert.equal(restored.data.total,5);
+  assert.deepEqual((await call(env,'/api/sites',{token,project:pid})).data.sites,[]);
   const other=await signUp(env,'stats-other');
   assert.equal((await call(env,'/api/projects/'+pid+'/stats',{token:other.token})).status,404);
 });
@@ -615,4 +673,412 @@ test('sign-up forms: organizer builds a form, visitors submit without an account
   assert.equal((await call(env,'/api/projects/'+pid+'/signups',{token:other.token})).status,404);
   assert.equal((await call(env,'/api/projects/'+pid+'/signups/'+form.id,{method:'DELETE',token})).status,200);
   assert.equal((await call(env,'/api/signup/'+form.token,{})).status,404);
+});
+
+test('publish commits a version and its timeline together, restores both and trims old files',async()=>{
+  const env=createEnv(), {token}=await signUp(env,'timeline-owner');
+  const project=await newProject(env,token,'时间表');
+  const request=(path,method,body)=>call(env,path,{token,project,method,body});
+  const read=()=>call(env,'/',{host:'timeline-demo.onlyevent.cn'}).then(r=>r.data);
+  const config=await request('/api/config','GET');
+  const version=config.data.version;
+  const at='2020-01-01T00:00:00Z';
+  const create=await request('/api/sites','POST',{slug:'timeline-demo',html:'base A',version,stages:[{at,html:'stage A'}]});
+  assert.equal(create.status,201);
+  const site='/api/sites/'+create.data.site.id;
+  assert.match(await read(),/stage A/);
+  const changed=await request('/api/config','PUT',{config:{eventName:'新草稿'},baseVersion:version});
+  assert.equal(changed.status,200);
+  assert.equal((await request(site,'PUT',{version,html:'stale',stages:[]})).status,409);
+  assert.equal((await request(site,'PUT',{html:'bad',stages:[{at:'invalid',html:'bad'}]})).status,400);
+  assert.match(await read(),/stage A/);
+  assert.equal((await request(site,'PUT',{html:'base B',stages:[]})).status,200);
+  assert.match(await read(),/base B/);
+  const history=()=>request(site+'/versions','GET').then(r=>r.data.versions);
+  const [first]=await history();
+  const result=await request(site+'/rollback/'+first.id,'POST',{});
+  assert.equal(result.status,200);
+  assert.match(await read(),/stage A/);
+  const draft=(await request('/api/config','GET')).data;
+  assert.equal(draft.config.eventName,'新草稿');
+  assert.equal(draft.version,changed.data.version);
+  assert.equal(draft.project.hasUnpublishedChanges,true);
+  assert.equal((await request('/api/projects','GET')).data.projects[0].publishState,'changes');
+  const [second]=await history();
+  assert.equal((await request(site+'/rollback/'+second.id,'POST',{})).status,200);
+  assert.match(await read(),/base B/);
+  for(let n=0;n<6;n++)assert.equal((await request(site,'PUT',{html:'edition '+n,stages:[]})).status,200);
+  assert.equal((await history()).length,5);
+  assert.equal(env.SITES.objects.size,6);
+  assert.match(await read(),/edition 5/);
+  assert.equal((await request(site,'DELETE')).status,200);
+  assert.equal(env.SITES.objects.size,0);
+});
+
+test('a failed publication batch leaves the previously served page and history intact',async()=>{
+  const env=createEnv(), {token}=await signUp(env,'publish-batch');
+  const project=await newProject(env,token,'批次');
+  const created=await call(env,'/api/sites',{token,project,method:'POST',body:{slug:'batch-demo',html:'before'}});
+  const site='/api/sites/'+created.data.site.id;
+  const batch=env.DB.batch;
+  env.DB.batch=list=>batch([...list,env.DB.prepare('SELECT * FROM simulated_missing_table')]);
+  const failed=await call(env,site,{token,project,method:'PUT',body:{html:'after',stages:[]}});
+  env.DB.batch=batch;
+  assert.equal(failed.status,500);
+  assert.match((await call(env,'/',{host:'batch-demo.onlyevent.cn'})).data,/before/);
+  assert.deepEqual((await call(env,site+'/versions',{token,project})).data.versions,[]);
+});
+
+test('concurrent imports share one project per local id and organizer',async()=>{
+  const env=createEnv(), {token}=await signUp(env,'local-import');
+  const create=()=>call(env,'/api/projects',{method:'POST',token,body:{name:'Import',localProjectId:'same'}});
+  const results=await Promise.all([create(),create()]);
+  assert.deepEqual(results.map(r=>r.status).sort(),[200,201]);
+  assert.equal(results[0].data.project.id,results[1].data.project.id);
+  assert.equal((await call(env,'/api/projects',{token})).data.projects.length,1);
+  assert.notEqual(await newProject(env,token),await newProject(env,token));
+});
+
+test('cleanup skips a site visited after candidate selection',async()=>{
+  const env=createEnv(), {token}=await signUp(env,'cleanup-race');
+  const project=await newProject(env,token);
+  const site=await call(env,'/api/sites',{token,project,method:'POST',body:{slug:'cleanup-demo',html:'keep me'}});
+  assert.equal(site.status,201);
+  const prepare=env.DB.prepare.bind(env.DB);
+  const age=()=>prepare("UPDATE sites SET last_viewed_at='2001-01-01'").run();
+  await age();
+  env.DB.prepare=sql=>{
+    const statement=prepare(sql);
+    if(!sql.startsWith("UPDATE sites SET status='inactive'"))return statement;
+    return {bind(...args){return {async first(){
+      await prepare('UPDATE sites SET last_viewed_at=?').bind(new Date().toISOString()).run();
+      return statement.bind(...args).first();
+    }}}};
+  };
+  assert.equal(await cleanupInactiveSites(env),0);
+  env.DB.prepare=prepare;
+  assert.match((await call(env,'/',{host:'cleanup-demo.onlyevent.cn'})).data,/keep me/);
+  await age();
+  assert.equal(await cleanupInactiveSites(env),1);
+  assert.equal(env.SITES.objects.size,0);
+});
+
+test('draft saves retain the current publication URL across rename and unpublish',async()=>{
+  const env=createEnv(), {token}=await signUp(env,'address-draft');
+  const project=await newProject(env,token);
+  const request=(path,method='GET',body)=>call(env,path,{method,token,project,body});
+  const draft=(await request('/api/config')).data;
+  const created=await request('/api/sites','POST',{slug:'before-address',html:'published'});
+  const site='/api/sites/'+created.data.site.id;
+  assert.equal((await request(site,'PUT',{slug:'after-address'})).status,200);
+  const edited=await request('/api/config','PUT',{
+    config:{...draft.config,eventDate:'2030-05-01',visitorSiteUrl:created.data.site.url},
+    baseVersion:draft.version
+  });
+  assert.equal(edited.status,200);
+  assert.match(edited.data.config.visitorSiteUrl,/after-address/);
+  assert.equal((await request(site,'DELETE')).status,200);
+  const after=await request('/api/config','PUT',{config:edited.data.config,baseVersion:edited.data.version});
+  assert.equal(after.status,200);
+  const current=(await request('/api/config')).data.config;
+  assert.equal(current.eventDate,'2030-05-01');
+  assert.equal(current.visitorSiteUrl,'');
+});
+
+test('two submissions compete for one remaining signup slot',async()=>{
+  const env=createEnv();
+  const {token}=await signUp(env,'capacity-owner'),pid=await newProject(env,token,'Capacity');
+  const made=await call(env,'/api/projects/'+pid+'/signups',{method:'POST',token,
+    body:{kind:'cos',config:{title:'Capacity',fields:[{label:'ID',required:true}]}}});
+  const form=made.data.form;
+  await env.DB.prepare(`INSERT INTO signup_entries(id,form_id,data_json,created_at)
+    WITH RECURSIVE rows(n) AS (SELECT 1 UNION ALL SELECT n+1 FROM rows WHERE n<499)
+    SELECT 'existing-'||n,?,'{}','2026-01-01' FROM rows`).bind(form.id).run();
+  const submit=()=>call(env,'/api/signup/'+form.token,{method:'POST',body:{values:{f1:'last'}}});
+  const results=await Promise.all([submit(),submit()]);
+  assert.deepEqual(results.map(r=>r.status).sort(),[201,429]);
+  const path='/api/projects/'+pid+'/signups';
+  const summary=async()=> (await call(env,path,{token})).data.forms[0];
+  assert.equal((await summary()).capacity,500);
+  assert.equal((await summary()).total,500);
+  const manage=(suffix,method,body)=>call(env,path+'/'+form.id+suffix,{token,method,body});
+  const entry='/entries/existing-1';
+  assert.equal((await manage(entry,'POST',{status:'rejected'})).status,200);
+  assert.equal((await summary()).pending,499);
+  assert.equal((await submit()).status,429);
+  await manage('','POST',{open:false});
+  assert.equal((await submit()).status,403);
+  await manage('','POST',{open:true});
+  assert.equal((await submit()).status,429);
+  assert.equal((await manage(entry,'DELETE')).status,200);
+  assert.equal((await summary()).total,499);
+  assert.equal((await submit()).status,201);
+  assert.equal((await summary()).total,500);
+});
+
+test('visitor widgets stream across every byte boundary, including UTF-8 and incomplete tags',async()=>{
+  const {insertWidgets}=await import('../src/sites/page.js');
+  for(const html of ['活动🎈</body>后</body>', '正文</bod', '', '<<</body>', '<p>正文</p>']){
+    const bytes=new TextEncoder().encode(html);
+    const expected=html.includes('</body>')?html.replace('</body>','组件</body>'):html+'组件';
+    for(let split=0;split<=bytes.length;split++){
+      const source=new ReadableStream({start(c){
+        c.enqueue(bytes.slice(0,split));c.enqueue(bytes.slice(split));c.close();
+      }});
+      assert.equal(await new Response(insertWidgets(source,'组件')).text(),expected);
+    }
+  }
+});
+
+test('visitor page sends the first bytes before EOF and forwards cancellation to storage',async()=>{
+  let cancelled;
+  const {insertWidgets}=await import('../src/sites/page.js');
+  const source=new ReadableStream({
+    start(c){c.enqueue(new TextEncoder().encode('首页</bo'));},
+    cancel(reason){cancelled=reason;}
+  });
+  const reader=insertWidgets(source,'组件').getReader();
+  assert.equal(new TextDecoder().decode((await reader.read()).value),'首页');
+  await reader.cancel('left');
+  assert.equal(cancelled,'left');
+});
+
+test('submission writes apply each existing limit independently by project',async()=>{
+  const {insertCollection,insertQuestion,insertSignupForm}=await import('../src/forms/submissions.js');
+  const env=createEnv(), {token}=await signUp(env,'project-capacity');
+  const a=await newProject(env,token,'One'), b=await newProject(env,token,'Two');
+  for(const insert of [
+    pid=>insertCollection(env.DB,pid,{},1),
+    pid=>insertQuestion(env.DB,pid,'question',1),
+    pid=>insertSignupForm(env.DB,pid,'cos',{},1)
+  ]){
+    assert.ok((await insert(a)).id);
+    assert.equal(await insert(a),null);
+    assert.ok((await insert(b)).id);
+  }
+});
+
+for (const purge of [false,true]) {
+  test((purge?'purge':'unpublish')+' releases files only after the database commit',async()=>{
+    const env=createEnv(), {token}=await signUp(env,'files-owner');
+    const project=await newProject(env,token,'Assets');
+    const request=(path,method,body)=>call(env,path,{token,project,method,body});
+    const at='2020-01-01T00:00:00Z';
+    const created=await request('/api/sites','POST',{slug:'files-demo',html:'A',stages:[{at,html:'old'}]});
+    const site='/api/sites/'+created.data.site.id;
+    assert.equal((await request(site,'PUT',{html:'B',stages:[{at,html:'live-stage'}]})).status,200);
+    const media='uploads/'+project+'/logo.png';
+    await env.SITES.put(media,'image');
+    await env.DB.prepare('INSERT INTO project_media(project_id,object_key,created_at) VALUES(?,?,?)')
+      .bind(project,media,at).run();
+    const path='/api/projects/'+project;
+    if(purge) assert.equal((await request(path,'DELETE')).status,200);
+    const remove=()=>request(purge?path+'/purge':site,'DELETE');
+    const before=[...env.SITES.objects.keys()].sort();
+    assert.equal(before.length,5);
+    const batch=env.DB.batch;
+    env.DB.batch=list=>batch([...list,env.DB.prepare('SELECT * FROM simulated_missing_table')]);
+    try {assert.equal((await remove()).status,500);}
+    finally {env.DB.batch=batch;}
+    assert.deepEqual([...env.SITES.objects.keys()].sort(),before);
+    const visitor=await call(env,'/',{host:'files-demo.onlyevent.cn'});
+    if(purge)assert.equal(visitor.status,404);
+    else assert.match(visitor.data,/live-stage/);
+    assert.equal((await remove()).status,200);
+    assert.deepEqual([...env.SITES.objects.keys()],[media]);
+  });
+}
+
+test('an intervening publish archives the matching base page and stage from the same transaction', async()=>{
+  const env=createEnv(), {token}=await signUp(env,'archive-owner');
+  const project=await newProject(env,token,'History');
+  const request=(path,method,body)=>call(env,path,{token,project,method,body});
+  const page=name=>({html:'base '+name,stages:[{at:'2020-01-01T00:00:00Z',html:'stage '+name}]});
+  const created=await request('/api/sites','POST',{slug:'archive-demo',...page('A')});
+  const site='/api/sites/'+created.data.site.id;
+  const batch=env.DB.batch;
+  env.DB.batch=async list=>{
+    env.DB.batch=batch;
+    assert.equal((await request(site,'PUT',page('B'))).status,200);
+    return batch(list);
+  };
+  assert.equal((await request(site,'PUT',page('C'))).status,200);
+  const {results}=await env.DB.prepare(`SELECT v.id,v.object_key AS page,s.object_key AS stage
+    FROM site_versions v JOIN site_version_stages s ON s.version_id=v.id ORDER BY v.rowid`).all();
+  assert.equal(results.length,2);
+  const history=await request(site+'/versions','GET');
+  assert.equal(history.data.versions[0].id,results[1].id);
+  for(const [i,name] of ['A','B'].entries()){
+    assert.equal(await (await env.SITES.get(results[i].page)).text(),'base '+name);
+    assert.equal(await (await env.SITES.get(results[i].stage)).text(),'stage '+name);
+  }
+});
+
+test('a title-only edit cannot restore an earlier page during a concurrent publication',async()=>{
+  const env=createEnv(), {token}=await signUp(env,'metadata-owner');
+  const project=await newProject(env,token,'Metadata');
+  const request=(path,method,body)=>call(env,path,{token,project,method,body});
+  const created=await request('/api/sites','POST',{slug:'metadata-demo',html:'old'});
+  const site='/api/sites/'+created.data.site.id;
+  const batch=env.DB.batch;
+  env.DB.batch=async list=>{
+    env.DB.batch=batch;
+    assert.equal((await request(site,'PUT',{html:'new published content'})).status,200);
+    return batch(list);
+  };
+  const edit=await request(site,'PUT',{title:'Updated'});
+  assert.equal(edit.status,200);
+  assert.equal(edit.data.site.size_bytes,'new published content'.length);
+  assert.match((await call(env,'/',{host:'metadata-demo.onlyevent.cn'})).data,/new published content/);
+});
+
+test('purging an unpublished project preserves media used by a second project',async()=>{
+  const env=createEnv(), {token}=await signUp(env,'media-owner');
+  const a=await newProject(env,token,'A'), b=await newProject(env,token,'B');
+  const key='uploads/'+a+'/shared.png';
+  await env.SITES.put(key,'shared');
+  await env.DB.prepare('INSERT INTO project_media(project_id,object_key,created_at) VALUES(?,?,?)').bind(a,key,'2026-01-01').run();
+  await env.DB.prepare('UPDATE projects SET config_json=? WHERE id=?').bind(JSON.stringify({logo:'/media/'+key}),b).run();
+  for (const project of [a,b]) {
+    const path='/api/projects/'+project;
+    assert.equal((await call(env,path,{method:'DELETE',token})).status,200);
+    assert.equal((await call(env,path+'/purge',{method:'DELETE',token})).status,200);
+    assert.equal(env.SITES.objects.has(key),true);
+    const row=await env.DB.prepare('SELECT unreferenced_at FROM media_release WHERE object_key=?').bind(key).first();
+    assert.equal(!!row.unreferenced_at,project===b);
+  }
+  await cleanupInactiveSites(env);
+  assert.ok(env.SITES.objects.has(key));
+  await env.DB.prepare("UPDATE media_release SET unreferenced_at='2000-01-01'").run();
+  await cleanupInactiveSites(env);
+  assert.equal(env.SITES.objects.has(key),false);
+});
+
+test('publish and rename preserve committed addresses, titles, aliases and snapshot URLs',async()=>{
+  const env=createEnv(), {token}=await signUp(env,'rename-owner');
+  const project=await newProject(env,token,'Addresses');
+  const request=(path,method,body)=>call(env,path,{token,project,method,body});
+  const created=await request('/api/sites','POST',{slug:'address-a',title:'A',html:'first'});
+  const site='/api/sites/'+created.data.site.id;
+  const update=body=>request(site,'PUT',body);
+  const interleave=body=>{
+    const batch=env.DB.batch;
+    env.DB.batch=async list=>{
+      env.DB.batch=batch;
+      assert.equal((await update(body)).status,200);
+      return batch(list);
+    };
+  };
+  interleave({slug:'address-b',title:'B'});
+  const published=await update({html:'second',slug:'address-a',title:'A'});
+  assert.equal(published.data.site.slug,'address-b');
+  assert.equal(published.data.site.title,'B');
+  assert.equal(published.data.site.url,'https://address-b.onlyevent.cn');
+  const draft=await request('/api/config','GET');
+  assert.equal(draft.data.config.visitorSiteUrl,published.data.site.url);
+  const snapshot=await env.DB.prepare('SELECT published_config_json FROM project_state WHERE project_id=?').bind(project).first();
+  assert.equal(JSON.parse(snapshot.published_config_json).visitorSiteUrl,published.data.site.url);
+  interleave({slug:'address-c'});
+  assert.equal((await update({slug:'address-d'})).data.site.slug,'address-d');
+  for(const previous of ['address-a','address-b','address-c']){
+    const redirect=await worker.fetch(new Request('https://'+previous+'.onlyevent.cn/'),env);
+    assert.equal(redirect.status,301);
+    assert.equal(redirect.headers.get('location').replace(/\/$/,''),'https://address-d.onlyevent.cn');
+  }
+  assert.match((await call(env,'/',{host:'address-d.onlyevent.cn'})).data,/second/);
+});
+
+test('repeating a committed draft after a lost response returns its version without a second write',async()=>{
+  const env=createEnv(), {token}=await signUp(env,'lost-response');
+  const project=await newProject(env,token,'Retry');
+  const read=async()=> (await call(env,'/api/config',{token,project})).data;
+  const baseVersion=(await read()).version;
+  const submit=(name,version=baseVersion)=>call(env,'/api/config',{token,project,method:'PUT',
+    body:{baseVersion:version,config:{eventName:name,templateId:'01-ip-only',visitorSiteUrl:'old'}}});
+  const initial=await submit('Imported');
+  const repeated=await submit('Imported');
+  assert.equal(repeated.status,200);
+  assert.deepEqual(repeated.data,initial.data);
+  assert.equal((await read()).version,initial.data.version);
+  assert.equal((await submit('Newer',initial.data.version)).status,200);
+  assert.equal((await submit('Imported')).status,409);
+  assert.equal((await read()).config.eventName,'Newer');
+});
+
+test('admission slots are independent of submission capacity',async()=>{
+  const env=createEnv(),{token}=await signUp(env,'admission-owner');
+  const path='/api/projects/'+await newProject(env,token,'Admissions')+'/signups';
+  const post=(url,body)=>call(env,url,{token,method:'POST',body});
+  const config={fields:[{label:'Name'}],admissionLimit:1};
+  const form=(await post(path,{config})).data.form;
+  const manage=path+'/'+form.id,publicUrl='/api/signup/'+form.token;
+  const submit=()=>call(env,publicUrl,{method:'POST',body:{values:{f1:'A'}}});
+  const entries=async()=> (await call(env,manage+'/entries',{token})).data.entries;
+  const change=(id,status)=>post(manage+'/entries/'+id,{status});
+  assert.equal((await post(manage,{config:{admissionLimit:0}})).status,400);
+  await submit();
+  await submit();
+  const results=await Promise.all((await entries()).map(e=>change(e.id,'approved')));
+  assert.deepEqual(results.map(r=>r.status).sort(),[200,409]);
+  const winner=(await entries()).find(e=>e.status==='approved');
+  assert.equal((await change(winner.id,'approved')).status,200);
+  assert.equal((await call(env,publicUrl)).data.admissionFull,true);
+  assert.equal((await submit()).status,409);
+  await post(manage,{config:{allowWaitlist:true}});
+  assert.equal((await submit()).data.waitlisted,true);
+  assert.equal((await entries()).filter(e=>e.status==='pending').length,2);
+  await change(winner.id,'cancelled');
+  assert.equal((await submit()).data.waitlisted,false);
+  const summary=(await call(env,path,{token})).data.forms[0];
+  assert.deepEqual([summary.total,summary.pending,summary.approved],[4,3,0]);
+  await post(manage,{config:{admissionLimit:null}});
+  for(const e of await entries())await change(e.id,'approved');
+  assert.equal((await post(manage,{config:{admissionLimit:2}})).status,409);
+});
+
+test('restoring a live project keeps its site offline until explicit publication',async()=>{
+  const env=createEnv(),{token}=await signUp(env,'restore-site-owner');
+  const project=await newProject(env,token,'Restore');
+  const request=(path,method='GET',body)=>call(env,path,{method,token,project,body});
+  const publish=()=>request('/api/sites','POST',{slug:'restore-live',title:'Restore',html:'<h1>online</h1>'});
+  const visit=()=>call(env,'/',{host:'restore-live.onlyevent.cn'});
+  await publish();
+  assert.equal((await visit()).status,200);
+  const draft=(await request('/api/config')).data;
+  const save=await request('/api/config','PUT',{baseVersion:draft.version,config:{...draft.config,eventName:'draft-only',templateId:'02-scrapbook'}});
+  assert.equal(save.status,200);
+  const live=await visit();
+  assert.match(live.data,/online/);
+  assert.doesNotMatch(live.data,/draft-only/);
+  assert.equal((await request('/api/config')).data.project.hasUnpublishedChanges,true);
+  await request('/api/projects/'+project,'DELETE');
+  assert.equal((await visit()).status,404);
+  await request('/api/projects/'+project+'/restore','POST');
+  assert.equal((await visit()).status,404);
+  assert.deepEqual((await request('/api/sites')).data.sites,[]);
+  assert.equal((await request('/api/config')).data.project.publishedAt,null);
+  await publish();
+  assert.equal((await visit()).status,200);
+});
+
+test('draft image reuse restarts the release period and trash expires after 30 days',async()=>{
+  const env=createEnv(),{token}=await signUp(env,'reference-owner');
+  const project=await newProject(env,token,'Images');
+  const key='uploads/'+project+'/a.png';
+  await env.SITES.put(key,'image');
+  await env.DB.prepare('INSERT INTO project_media VALUES(?,?,?)').bind(project,key,'2026-01-01').run();
+  const update=logo=>env.DB.prepare('UPDATE projects SET config_json=? WHERE id=?').bind(JSON.stringify({logo}),project).run();
+  await update('/media/'+key);
+  await update('');
+  await cleanupInactiveSites(env);
+  await env.DB.prepare("UPDATE media_release SET unreferenced_at='2000-01-01'").run();
+  await update('/media/'+key);
+  await update('');
+  await cleanupInactiveSites(env);
+  assert.ok(env.SITES.objects.has(key));
+  assert.ok((await env.DB.prepare('SELECT unreferenced_at FROM media_release WHERE object_key=?').bind(key).first()).unreferenced_at);
+  const path='/api/projects/'+project;
+  await call(env,path,{token,method:'DELETE'});
+  await env.DB.prepare("UPDATE project_state SET deleted_at='2000-01-01' WHERE project_id=?").bind(project).run();
+  assert.equal((await call(env,path+'/restore',{token,method:'POST'})).status,404);
 });

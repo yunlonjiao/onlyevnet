@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {previewBody} from '../../v8/templates/02-scrapbook/body.js';
-import {previewStyle} from '../../v8/templates/02-scrapbook/styles.js';
+import {previewBody} from '../../studio/templates/02-scrapbook/body.js';
+import {previewStyle} from '../../studio/templates/02-scrapbook/styles.js';
 
 test('02 template keeps its static shell and style layers connected', () => {
   assert.ok(previewBody.length > 5000);

@@ -2,14 +2,14 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 
 const chunks = await Promise.all([
-  import('../../v8/renderer/runtime-style/generated/base-stripped-deduped.js'),
-  import('../../v8/renderer/runtime-style/generated/guide-stripped.js'),
-  import('../../v8/renderer/runtime-style/generated/booths-stripped.js'),
-  import('../../v8/renderer/runtime-style/guests.js'),
-  import('../../v8/renderer/runtime-style/generated/activities-stripped.js'),
-  import('../../v8/renderer/runtime-style/late.js'),
-  import('../../v8/renderer/runtime-style/responsive.js'),
-  import('../../v8/renderer/runtime-style/shared.js'),
+  import('../../studio/renderer/runtime-style/generated/base-deduped.js'),
+  import('../../studio/renderer/runtime-style/guide.js'),
+  import('../../studio/renderer/runtime-style/booths.js'),
+  import('../../studio/renderer/runtime-style/guests.js'),
+  import('../../studio/renderer/runtime-style/generated/activities-deduped.js'),
+  import('../../studio/renderer/runtime-style/late.js'),
+  import('../../studio/renderer/runtime-style/responsive.js'),
+  import('../../studio/renderer/runtime-style/shared.js'),
 ]);
 
 const parts = [
@@ -17,7 +17,7 @@ const parts = [
   ['guide', chunks[1].guideChunk],
   ['booths', chunks[2].boothsChunk],
   ['guests', chunks[3].guestsChunk],
-  ['activities', chunks[4].activitiesStrippedChunk],
+  ['activities', chunks[4].activitiesDedupedChunk],
   ['late', chunks[5].lateChunk],
   ['responsive', chunks[6].responsiveChunk],
   ['shared', chunks[7].__fixMobile + chunks[7].__hClip + chunks[7].__scrollbars + chunks[7].__hiddenRule + chunks[7].__lightboxStyle + chunks[7].__socialShared],

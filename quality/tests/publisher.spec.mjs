@@ -7,7 +7,7 @@ test('01 publishes and updates the visitor site through the Worker account API',
   const cloud=await useCloudPublisher(page);
   await signInCloud(page,cloud);
 
-  await page.goto('/v8/?template=01-ip-only&project=publish-01');
+  await page.goto('/studio/?template=01-ip-only&project=publish-01');
   await expect(page.frameLocator('#liveFrame').locator('.hero')).toBeVisible();
   await expect(page.locator('#publishBtnLabel')).toHaveText('发布网站');
 
@@ -44,7 +44,7 @@ test('01 publishes and updates the visitor site through the Worker account API',
 test('03 publishes standalone HTML that the Worker serves on its subdomain',async({page})=>{
   const cloud=await useCloudPublisher(page);
   await signInCloud(page,cloud);
-  await page.goto('/v8/?template=03-creator-market&project=publish-03');
+  await page.goto('/studio/?template=03-creator-market&project=publish-03');
   await page.frameLocator('#liveFrame').locator('.cm-site').waitFor();
   await page.locator('#publishBtn').click();
   await page.locator('#publishSlug').fill('creator-market-qa');
@@ -54,12 +54,12 @@ test('03 publishes standalone HTML that the Worker serves on its subdomain',asyn
   const visit=await visitSite(cloud,'creator-market-qa');
   expect(visit.status).toBe(200);
   expect(visit.html).toContain('data-oe-mount="product-spotlight"');
-  expect(visit.html).not.toContain('/v8/');
+  expect(visit.html).not.toContain('/studio/');
 });
 
 test('publishing while signed out explains that an organizer login is required',async({page})=>{
   const cloud=await useCloudPublisher(page);
-  await page.goto('/v8/?template=01-ip-only&project=publish-signed-out');
+  await page.goto('/studio/?template=01-ip-only&project=publish-signed-out');
   await expect(page.frameLocator('#liveFrame').locator('.hero')).toBeVisible();
   await page.locator('#publishBtn').click();
   await page.locator('#publishSlug').fill('signed-out-site');
@@ -71,7 +71,7 @@ test('publishing while signed out explains that an organizer login is required',
 test('a published site can change its address and the old address still reaches it',async({page})=>{
   const cloud=await useCloudPublisher(page);
   await signInCloud(page,cloud,'rename-organizer');
-  await page.goto('/v8/?template=01-ip-only&project=rename-01');
+  await page.goto('/studio/?template=01-ip-only&project=rename-01');
   await expect(page.frameLocator('#liveFrame').locator('.hero')).toBeVisible();
   await page.locator('#publishBtn').click();
   await expect(page.locator('#publishRename')).toBeHidden();

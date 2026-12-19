@@ -3,8 +3,22 @@ import {openPreview} from './preview-utils.mjs';
 
 test.use({viewport:{width:2000,height:1000}});
 
+// The studio zoom and iframe transform both affect the on-screen click point.
+async function clickCanvasField(page, field) {
+  await field.scrollIntoViewIfNeeded();
+  const point = await field.evaluate(el => {
+    const frame = window.frameElement.getBoundingClientRect();
+    const box = el.getBoundingClientRect();
+    return {
+      x: frame.left + (box.left + box.width / 2) * frame.width / innerWidth,
+      y: frame.top + (box.top + box.height / 2) * frame.height / innerHeight
+    };
+  });
+  await page.mouse.click(point.x, point.y);
+}
+
 test.beforeEach(async({page})=>{
-  await page.goto('/v8/');
+  await page.goto('/studio/');
   await expect(page.frameLocator('#liveFrame').locator('.hero')).toBeVisible();
 });
 
@@ -83,9 +97,9 @@ test('booth supports inline yellow-box text editing and full inspector by clicki
   for(const key of ['no','name','type','intro']){
     const field=card.locator('[data-oe-field="booths.0.'+key+'"]');
     await expect(field).toHaveAttribute('contenteditable','true');
-    await field.evaluate(el=>el.click());
-    await field.focus();
+    await clickCanvasField(page, field);
     await expect(field).toBeFocused();
+    await expect(field).toHaveCSS('background-color','rgb(255, 247, 179)');
     await expect(page.locator('#inspector [data-key="no"]')).toHaveCount(0);
   }
   await card.evaluate(el=>el.click());
@@ -103,9 +117,9 @@ test('guest supports inline editing as well as full inspector on image and blank
   for(const key of ['name','role','intro']){
     const field=card.locator('[data-oe-field="guests.0.'+key+'"]');
     await expect(field).toHaveAttribute('contenteditable','true');
-    await field.evaluate(el=>el.click());
-    await field.focus();
+    await clickCanvasField(page, field);
     await expect(field).toBeFocused();
+    await expect(field).toHaveCSS('background-color','rgb(255, 247, 179)');
     await expect(page.locator('#inspector [data-guest-type]')).toHaveCount(0);
   }
   await card.evaluate(el=>el.click());
@@ -124,9 +138,9 @@ test('product card supports inline yellow-box editing and separate full editor',
   for(const key of ['name','tag','price']){
     const field=card.locator('[data-oe-field="booths.0.products.0.'+key+'"]');
     await expect(field).toHaveAttribute('contenteditable','true');
-    await field.evaluate(el=>el.click());
-    await field.focus();
+    await clickCanvasField(page, field);
     await expect(field).toBeFocused();
+    await expect(field).toHaveCSS('background-color','rgb(255, 247, 179)');
     await expect(page.locator('#inspector [data-direct-product-key="name"]')).toHaveCount(0);
   }
   const name=card.locator('[data-oe-field="booths.0.products.0.name"]');
@@ -141,7 +155,7 @@ test('product card supports inline yellow-box editing and separate full editor',
 test('studio shows the current build version in the toolbar',async({page})=>{
   const badge=page.locator('#studioVersion');
   await expect(badge).toBeVisible();
-  await expect(badge).toHaveText(/v8\.\d+\.\d+/);
+  await expect(badge).toHaveText(/^v\d+\.\d+\.\d+/);
 });
 
 test('favorite booth and product wishlist work in preview mode',async({page})=>{
@@ -174,7 +188,7 @@ test('favorite booth and product wishlist work in preview mode',async({page})=>{
 
 test('entry animation stays static until play and exits after playback',async({page})=>{
   const frame=page.frameLocator('#liveFrame');
-  await page.goto('/v8/');
+  await page.goto('/studio/');
   await expect(frame.locator('.hero')).toBeVisible();
   await page.locator('.page-nav [data-page="animation"]').click();
   await expect(page.locator('.canvas-title b')).toHaveText('动画页面');

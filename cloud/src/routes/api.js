@@ -20,79 +20,79 @@ import { askPublic, askSubmit, askOverview, askManage, askQuestionUpdate } from 
 import { projectStats, trackClick } from '../stats.js';
 import { listFeedback, sendFeedback, accountOverview } from '../overview.js';
 
-export async function handleApi(req,env,path){
-  if(path==='/api/track'&&req.method==='POST')return trackClick(req,env);
-  if(path==='/api/health'&&req.method==='GET')return json({ok:true,version:APP_VERSION,app:'onlyevent',baseDomain:baseDomain(env)});
-  if(path==='/api/account/status'&&req.method==='GET')return accountStatus(req,env);
-  if((path==='/api/account/register'||path==='/api/auth/register')&&req.method==='POST')return register(req,env);
-  if(path==='/api/account/register-email'&&req.method==='POST')return registerEmail(req,env);
-  if(path==='/api/account/verify-email'&&req.method==='POST')return verifyEmail(req,env);
-  if(path==='/api/account/email'&&req.method==='POST')return updateAccountEmail(req,env);
-  if(path==='/api/account/request-reset'&&req.method==='POST')return requestEmailReset(req,env);
-  if(path==='/api/account/reset-password'&&req.method==='POST')return resetEmailPassword(req,env);
-  if((path==='/api/account/login'||path==='/api/auth/login')&&req.method==='POST')return login(req,env);
-  if(path==='/api/account/recover'&&req.method==='POST')return recoverAccount(req,env);
-  if(path==='/api/account/recovery-code'&&req.method==='POST')return rotateRecoveryCode(req,env);
-  if(path==='/api/account/password'&&req.method==='POST')return changePassword(req,env);
-  if(path==='/api/account/delete'&&req.method==='POST')return deleteAccount(req,env);
-  if((path==='/api/logout'||path==='/api/auth/logout')&&req.method==='POST')return logout(req,env);
-  if(path==='/api/me'&&req.method==='GET'){const u=await requireUser(req,env);return json({ok:true,user:{id:u.id,username:u.username,email:u.email||''}})}
-  if(path==='/api/session'&&req.method==='GET')return sessionInfo(req,env);
-  if(path==='/api/projects'&&req.method==='GET')return listProjects(req,env);
-  if(path==='/api/projects'&&req.method==='POST')return createProject(req,env);
-  if(path==='/api/projects/trash'&&req.method==='GET')return listProjects(req,env,true);
-  if(path==='/api/overview'&&req.method==='GET')return accountOverview(req,env);
-  if(path==='/api/feedback'&&req.method==='POST')return sendFeedback(req,env);
-  if(path==='/api/feedback'&&req.method==='GET')return listFeedback(req,env);
-  let m=path.match(/^\/api\/projects\/([^/]+)\/stats$/);
-  if(m&&req.method==='GET')return projectStats(req,env,decodeURIComponent(m[1]));
-  m=path.match(/^\/api\/signup\/([a-f0-9]+)$/);
-  if(m&&req.method==='GET')return signupInfo(req,env,m[1]);
-  if(m&&req.method==='POST')return signupSubmit(req,env,m[1]);
-  m=path.match(/^\/api\/projects\/([^/]+)\/signups$/);
-  if(m&&req.method==='GET')return signupList(req,env,decodeURIComponent(m[1]));
-  if(m&&req.method==='POST')return signupCreate(req,env,decodeURIComponent(m[1]));
-  m=path.match(/^\/api\/projects\/([^/]+)\/signups\/([^/]+)$/);
-  if(m&&(req.method==='POST'||req.method==='DELETE'))return signupUpdate(req,env,decodeURIComponent(m[1]),decodeURIComponent(m[2]));
-  m=path.match(/^\/api\/projects\/([^/]+)\/signups\/([^/]+)\/entries$/);
-  if(m&&req.method==='GET')return signupEntries(req,env,decodeURIComponent(m[1]),decodeURIComponent(m[2]));
-  m=path.match(/^\/api\/projects\/([^/]+)\/signups\/([^/]+)\/entries\/([^/]+)$/);
-  if(m&&(req.method==='POST'||req.method==='DELETE'))return signupEntryUpdate(req,env,decodeURIComponent(m[1]),decodeURIComponent(m[2]),decodeURIComponent(m[3]));
-  m=path.match(/^\/api\/ask\/([a-zA-Z0-9_-]+)$/);
-  if(m&&req.method==='GET')return askPublic(req,env,m[1]);
-  if(m&&req.method==='POST')return askSubmit(req,env,m[1]);
-  m=path.match(/^\/api\/projects\/([^/]+)\/questions$/);
-  if(m&&req.method==='GET')return askOverview(req,env,decodeURIComponent(m[1]));
-  if(m&&req.method==='POST')return askManage(req,env,decodeURIComponent(m[1]));
-  m=path.match(/^\/api\/projects\/([^/]+)\/questions\/([^/]+)$/);
-  if(m&&(req.method==='POST'||req.method==='DELETE'))return askQuestionUpdate(req,env,decodeURIComponent(m[1]),decodeURIComponent(m[2]));
-  m=path.match(/^\/api\/collect\/([a-f0-9]+)(\/image)?$/);
-  if(m&&m[2]&&req.method==='POST')return collectImage(req,env,m[1]);
-  if(m&&!m[2]&&req.method==='GET')return collectInfo(req,env,m[1]);
-  if(m&&!m[2]&&req.method==='POST')return collectSubmit(req,env,m[1]);
-  m=path.match(/^\/api\/projects\/([^/]+)\/collect$/);
-  if(m&&req.method==='GET')return collectOverview(req,env,decodeURIComponent(m[1]));
-  if(m&&req.method==='POST')return collectManage(req,env,decodeURIComponent(m[1]));
-  m=path.match(/^\/api\/projects\/([^/]+)\/collect\/entries\/([^/]+)$/);
-  if(m&&(req.method==='POST'||req.method==='DELETE'))return collectEntryUpdate(req,env,decodeURIComponent(m[1]),decodeURIComponent(m[2]));
-  m=path.match(/^\/api\/projects\/([^/]+)\/open$/);if(m&&req.method==='POST')return openProject(req,env,decodeURIComponent(m[1]));
-  m=path.match(/^\/api\/projects\/([^/]+)\/duplicate$/);if(m&&req.method==='POST')return duplicateProject(req,env,decodeURIComponent(m[1]));
-  m=path.match(/^\/api\/projects\/([^/]+)\/restore$/);if(m&&req.method==='POST')return restoreProject(req,env,decodeURIComponent(m[1]));
-  m=path.match(/^\/api\/projects\/([^/]+)\/purge$/);if(m&&req.method==='DELETE')return purgeProject(req,env,decodeURIComponent(m[1]));
-  m=path.match(/^\/api\/projects\/([^/]+)\/members$/);if(m&&req.method==='GET')return listProjectMembers(req,env,decodeURIComponent(m[1]));if(m&&req.method==='POST')return addProjectMember(req,env,decodeURIComponent(m[1]));
- m=path.match(/^\/api\/projects\/([^/]+)\/members\/([^/]+)$/);if(m&&req.method==='DELETE')return removeProjectMember(req,env,decodeURIComponent(m[1]),decodeURIComponent(m[2]));
- m=path.match(/^\/api\/projects\/([^/]+)$/);if(m&&req.method==='DELETE')return deleteProject(req,env,decodeURIComponent(m[1]));
-  if(path==='/api/config'&&req.method==='GET')return getConfig(req,env);
-  if(path==='/api/config'&&req.method==='PUT')return putConfig(req,env);
-  if(path==='/api/public/config'&&req.method==='GET')return getConfig(req,env,true);
-  if(path==='/api/reset'&&req.method==='POST')return resetConfig(req,env);
-  if(path==='/api/upload'&&req.method==='POST')return uploadImage(req,env);
-  if(path==='/api/system/links'&&req.method==='GET')return systemLinks(req,env);
-  if(path==='/api/sites'&&req.method==='GET')return listSites(req,env);
-  if(path==='/api/sites'&&req.method==='POST')return createSite(req,env);
-  m=path.match(/^\/api\/sites\/([^/]+)\/stages$/);if(m&&req.method==='PUT')return putSiteStages(req,env,decodeURIComponent(m[1]));
-  m=path.match(/^\/api\/sites\/([^/]+)\/versions$/);if(m&&req.method==='GET')return listSiteVersions(req,env,decodeURIComponent(m[1]));
-  m=path.match(/^\/api\/sites\/([^/]+)\/rollback\/([^/]+)$/);if(m&&req.method==='POST')return rollbackSite(req,env,decodeURIComponent(m[1]),decodeURIComponent(m[2]));
-  m=path.match(/^\/api\/sites\/([^/]+)$/);if(m&&req.method==='PUT')return updateSite(req,env,decodeURIComponent(m[1]));if(m&&req.method==='DELETE')return deleteSite(req,env,decodeURIComponent(m[1]));
-  return json({ok:false,code:'NOT_FOUND',message:'API 不存在',error:'API 不存在'},404);
+async function currentUser(req, env) {
+  const {id, username, email} = await requireUser(req, env);
+  return json({ok:true, user:{id, username, email:email || ''}});
+}
+
+const endpoints = new Map(Object.entries({
+  '/api/health': {GET: (_, env) => json({ok:true, version:APP_VERSION, app:'onlyevent', baseDomain:baseDomain(env)})},
+  '/api/track': {POST:trackClick},
+  '/api/account/status': {GET:accountStatus},
+  '/api/account/register': {POST:register},
+  '/api/auth/register': {POST:register},
+  '/api/account/register-email': {POST:registerEmail},
+  '/api/account/verify-email': {POST:verifyEmail},
+  '/api/account/email': {POST:updateAccountEmail},
+  '/api/account/request-reset': {POST:requestEmailReset},
+  '/api/account/reset-password': {POST:resetEmailPassword},
+  '/api/account/login': {POST:login},
+  '/api/auth/login': {POST:login},
+  '/api/account/recover': {POST:recoverAccount},
+  '/api/account/recovery-code': {POST:rotateRecoveryCode},
+  '/api/account/password': {POST:changePassword},
+  '/api/account/delete': {POST:deleteAccount},
+  '/api/logout': {POST:logout},
+  '/api/auth/logout': {POST:logout},
+  '/api/me': {GET:currentUser},
+  '/api/session': {GET:sessionInfo},
+  '/api/projects': {GET:listProjects, POST:createProject},
+  '/api/projects/trash': {GET:(req, env) => listProjects(req, env, true)},
+  '/api/overview': {GET:accountOverview},
+  '/api/feedback': {GET:listFeedback, POST:sendFeedback},
+  '/api/config': {GET:getConfig, PUT:putConfig},
+  // Legacy alias. Same signed-in project and session as /api/config.
+  '/api/public/config': {GET:getConfig},
+  '/api/reset': {POST:resetConfig},
+  '/api/upload': {POST:uploadImage},
+  '/api/system/links': {GET:systemLinks},
+  '/api/sites': {GET:listSites, POST:createSite}
+}));
+
+const resourceRoutes = [
+  [/^\/api\/signup\/([a-f0-9]+)$/, {GET:signupInfo, POST:signupSubmit}],
+  [/^\/api\/ask\/([a-zA-Z0-9_-]+)$/, {GET:askPublic, POST:askSubmit}],
+  [/^\/api\/collect\/([a-f0-9]+)$/, {GET:collectInfo, POST:collectSubmit}],
+  [/^\/api\/collect\/([a-f0-9]+)\/image$/, {POST:collectImage}],
+  [/^\/api\/projects\/([^/]+)\/stats$/, {GET:projectStats}],
+  [/^\/api\/projects\/([^/]+)\/signups$/, {GET:signupList, POST:signupCreate}],
+  [/^\/api\/projects\/([^/]+)\/signups\/([^/]+)$/, {POST:signupUpdate, DELETE:signupUpdate}],
+  [/^\/api\/projects\/([^/]+)\/signups\/([^/]+)\/entries$/, {GET:signupEntries}],
+  [/^\/api\/projects\/([^/]+)\/signups\/([^/]+)\/entries\/([^/]+)$/, {POST:signupEntryUpdate, DELETE:signupEntryUpdate}],
+  [/^\/api\/projects\/([^/]+)\/questions$/, {GET:askOverview, POST:askManage}],
+  [/^\/api\/projects\/([^/]+)\/questions\/([^/]+)$/, {POST:askQuestionUpdate, DELETE:askQuestionUpdate}],
+  [/^\/api\/projects\/([^/]+)\/collect$/, {GET:collectOverview, POST:collectManage}],
+  [/^\/api\/projects\/([^/]+)\/collect\/entries\/([^/]+)$/, {POST:collectEntryUpdate, DELETE:collectEntryUpdate}],
+  [/^\/api\/projects\/([^/]+)\/open$/, {POST:openProject}],
+  [/^\/api\/projects\/([^/]+)\/duplicate$/, {POST:duplicateProject}],
+  [/^\/api\/projects\/([^/]+)\/restore$/, {POST:restoreProject}],
+  [/^\/api\/projects\/([^/]+)\/purge$/, {DELETE:purgeProject}],
+  [/^\/api\/projects\/([^/]+)\/members$/, {GET:listProjectMembers, POST:addProjectMember}],
+  [/^\/api\/projects\/([^/]+)\/members\/([^/]+)$/, {DELETE:removeProjectMember}],
+  [/^\/api\/projects\/([^/]+)$/, {DELETE:deleteProject}],
+  [/^\/api\/sites\/([^/]+)\/stages$/, {PUT:putSiteStages}],
+  [/^\/api\/sites\/([^/]+)\/versions$/, {GET:listSiteVersions}],
+  [/^\/api\/sites\/([^/]+)\/rollback\/([^/]+)$/, {POST:rollbackSite}],
+  [/^\/api\/sites\/([^/]+)$/, {PUT:updateSite, DELETE:deleteSite}]
+];
+
+export async function handleApi(req, env, path) {
+  const direct = endpoints.get(path)?.[req.method];
+  if (direct) return direct(req, env);
+  for (const [pattern, methods] of resourceRoutes) {
+    const handler = methods[req.method];
+    const match = handler && pattern.exec(path);
+    if (match) return handler(req, env, ...match.slice(1).map(decodeURIComponent));
+  }
+  return json({ok:false, code:'NOT_FOUND', message:'API 不存在', error:'API 不存在'}, 404);
 }

@@ -77,4 +77,13 @@ export function cookieHeaders(...items) {
   return h;
 }
 
-export function publicUrl(env,slug,req){const u=new URL(req.url),base=baseDomain(env);if(base&&!base.includes('example.com'))return `https://${slug}.${base}`;return `${u.origin}/s/${slug}`}
+export function publicUrlParts(env,req) {
+  const base = baseDomain(env);
+  return base && !base.includes('example.com')
+    ? ['https://', '.' + base]
+    : [new URL(req.url).origin + '/s/', ''];
+}
+export function publicUrl(env,slug,req) {
+  const [prefix,suffix] = publicUrlParts(env,req);
+  return prefix + slug + suffix;
+}

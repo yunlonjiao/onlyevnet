@@ -14,7 +14,7 @@ for(const width of widths){
   const ctx=await browser.newContext({viewport:{width,height:844},isMobile:true,hasTouch:true,deviceScaleFactor:2});
   const page=await ctx.newPage();page.setDefaultTimeout(20000);
   try{
-    await page.goto('https://onlyevent.cn/v8/?template=08-birthday&project=ui-'+width,{waitUntil:'domcontentloaded'});
+    await page.goto('https://onlyevent.cn/studio/?template=08-birthday&project=ui-'+width,{waitUntil:'domcontentloaded'});
     await page.waitForTimeout(4200);
     await page.evaluate(()=>document.querySelector('#mobileEditorDock [data-dock="inspector"]')?.click());
     await page.waitForTimeout(700);

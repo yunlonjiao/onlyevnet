@@ -5,7 +5,7 @@ test('editor renderer initializes and keeps standalone pages out of home',async(
   page.on('pageerror',err=>runtimeErrors.push(err.message));
   page.on('console',msg=>{if(msg.type()==='error')runtimeErrors.push(msg.text())});
 
-  await page.goto('/v8/');
+  await page.goto('/studio/');
   const frame=page.frameLocator('#liveFrame');
 
   await expect(frame.locator('.hero')).toBeVisible();
@@ -35,7 +35,7 @@ test('custom preset pages start with templates and can be removed by undo or del
   page.on('pageerror',err=>runtimeErrors.push(err.message));
   page.on('console',msg=>{if(msg.type()==='error')runtimeErrors.push(msg.text())});
 
-  await page.goto('/v8/');
+  await page.goto('/studio/');
   const frame=page.frameLocator('#liveFrame');
   await expect(frame.locator('.hero h1')).toBeVisible();
 
@@ -71,7 +71,7 @@ test('custom page presets automatically use content-aware layout families',async
   page.on('pageerror',err=>runtimeErrors.push(err.message));
   page.on('console',msg=>{if(msg.type()==='error')runtimeErrors.push(msg.text())});
 
-  await page.goto('/v8/');
+  await page.goto('/studio/');
   const frame=page.frameLocator('#liveFrame');
   await expect(frame.locator('.hero h1')).toBeVisible();
 
@@ -106,7 +106,7 @@ test('guide keeps traffic visual and other guide sections text only',async({page
   page.on('pageerror',err=>runtimeErrors.push(err.message));
   page.on('console',msg=>{if(msg.type()==='error')runtimeErrors.push(msg.text())});
 
-  await page.goto('/v8/');
+  await page.goto('/studio/');
   const frame=page.frameLocator('#liveFrame');
   await expect(frame.locator('.hero h1')).toBeVisible();
 

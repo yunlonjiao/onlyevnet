@@ -3,9 +3,10 @@
    visual copies are intentional, so they are excluded explicitly. */
 import fs from 'node:fs';
 import {join, relative} from 'node:path';
+import {fileURLToPath} from 'node:url';
 
-const repo = 'C:/Users/32224/Documents/GitHub/onlyevnet';
-const roots = ['v8', 'admin', 'cloud/src'];
+const repo = fileURLToPath(new URL('../', import.meta.url));
+const roots = ['studio', 'admin', 'cloud/src'];
 const exclude = [
   /visual-(?:core|body)\.js$/,
   /renderer[\\/](?:product-spotlight|street-spotlight|export)\.js$/,

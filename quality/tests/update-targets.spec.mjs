@@ -2,7 +2,7 @@ import {test} from './fixtures.mjs';
 const allowed={
  '01-ip-only':['top','tickets','booths','activities','map-home','schedule-home','guests','guide','community'],
  '02-scrapbook':['top','tickets','booths','activities','map-home','schedule-home','guests','guide','community'],
- '03-creator-market':['top','tickets','booths','map-home','community'],
+ '03-creator-market':['top','tickets','booths','map-home','guide','community'],
  '05-live-poster':['top','tickets','activities','map-home','schedule-home','guests','guide','community'],
  '06-band-live':['top','tickets','activities','map-home','schedule-home','guests','guide','community'],
  '07-tea-party':['top','tickets','activities','map-home','schedule-home','guests','guide','community'],
@@ -23,15 +23,15 @@ test('update target matrix 01-08', async ({page})=>{
   const results=[];
   for(const [id,targets] of Object.entries(allowed)){
     for(const target of targets){
-      await page.goto('/v8/');
+      await page.goto('/studio/');
       await page.evaluate(async({id,target})=>{
-        const {getTemplate}=await import('/v8/templates/registry.js');
+        const {getTemplate}=await import('/studio/templates/registry.js');
         const d=structuredClone(getTemplate(id).defaults);
         d.updates=[{id:'u1',date:'10/01',title:'跳转测试',target}];
         d.entryAnimation={...(d.entryAnimation||{}),enabled:false};
         localStorage.setItem('oe-preview-state:'+id+':target-matrix',JSON.stringify(d));
       },{id,target});
-      await page.goto('/v8/preview.html?template='+id+'&project=target-matrix');
+      await page.goto('/studio/preview.html?template='+id+'&project=target-matrix');
       await page.waitForTimeout(300);
       const f=page.frameLocator('#previewFrame');
       await f.locator('body[data-oe-ready]').waitFor({timeout:8000});

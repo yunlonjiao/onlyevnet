@@ -1,3 +1,5 @@
+import {pendingDraft,writeProjectState} from '../studio/editor/studio-storage.js';
+import {saveImportedProject} from './project-upload.js';
 /*
  * Project mutations that touch local state, cloud state and published sites.
  * The page supplies storage/state access; this module owns the mutations.
@@ -13,6 +15,7 @@ export function createProjectActions({
   renderBin,
   currentSearch,
   daysLeft,
+  recordTrashTime,
   cloudIdOf,
   getPublishRecord,
   publishStorageKey,
@@ -22,8 +25,11 @@ export function createProjectActions({
   purgeCloudProject,
   purgeLocalData,
   projectStorageKey,
+  readLocalState,
+  writeLargeState,
   copyCost,
   ensureProject,
+  loadConfig,
   saveConfig,
   hasSession,
   uid,
@@ -52,42 +58,66 @@ export function createProjectActions({
     const moved = [];
     const skipped = [];
     for (const project of list) {
-      if (project.siteUrl && !(await takeSiteOffline(project))) {
+      const cloudId = cloudIdOf(project);
+      if (project.siteUrl && !cloudId && !(await takeSiteOffline(project))) {
         skipped.push(project.name || '未命名活动');
         continue;
       }
-      moved.push(project);
+      if (cloudId && !hasSession()) { skipped.push(project.name); continue; }
+      let deletedAt;
+      if (cloudId) {
+        try {
+          const result = await deleteCloudProject(cloudId);
+          deletedAt = result.deletedAt;
+          recordTrashTime(cloudId,result);
+          localStorage.removeItem(publishStorageKey(project));
+        }
+        catch { skipped.push(project.name || '未命名活动'); continue; }
+      }
+      moved.push({...project, deletedAt: deletedAt || new Date().toISOString()});
     }
     if (moved.length) {
       const ids = new Set(moved.map(project => project.id));
-      const when = new Date().toISOString();
       commitTrash([
         ...moved.map(project => ({
           ...project,
           siteUrl: '',
           status: 'draft',
-          deletedAt: when,
           cloudProjectId: cloudIdOf(project) || undefined
         })),
         ...getTrash()
       ]);
       commitProjects(getProjects().filter(project => !ids.has(project.id)));
-      // Without this the project would come back from the cloud on the next sign-in.
-      if (hasSession()) {
-        for (const project of moved) {
-          const cloudId = cloudIdOf(project);
-          if (cloudId) deleteCloudProject(cloudId).catch(() => {});
-        }
-      }
     }
     selected.clear();
     renderProjects(currentSearch());
     if (skipped.length) {
-      alert('下面的活动没能删除，网站下线失败：\n' + skipped.join('、') + '\n请稍后再试。');
+      alert('下面的活动没能删除，请核对网站和云端状态：\n' + skipped.join('、') + '\n请稍后再试。');
     }
   }
 
+  async function applyTrashAction(list, action, notify = true) {
+    const pending = [];
+    const completed = [];
+    for (const project of list) {
+      try {
+        const cloudId = cloudIdOf(project);
+        if (cloudId && !hasSession()) {
+          pending.push(project.name || '未命名活动');
+          continue;
+        }
+        if (cloudId) await action(cloudId);
+        completed.push(project);
+      } catch (error) {
+        alert('「' + project.name + '」未同步到云端。' + error.message);
+      }
+    }
+    if (notify && pending.length) alert('请登录后再处理以下云端活动：' + pending.join('、'));
+    return completed;
+  }
+
   async function restoreFromTrash(list) {
+    list = await applyTrashAction(list,restoreCloudProject);
     if (!list.length) return;
     const ids = new Set(list.map(project => project.id));
     const now = new Date().toISOString();
@@ -96,40 +126,34 @@ export function createProjectActions({
       ...list.map(({deletedAt, ...project}) => ({...project, status: 'draft', siteUrl: '', updatedAt: now}))
     ]);
     commitTrash(getTrash().filter(project => !ids.has(project.id)));
-    if (hasSession()) {
-      for (const project of list) {
-        if (project.cloudProjectId) restoreCloudProject(project.cloudProjectId).catch(() => {});
-      }
-    }
-    binSelected.clear();
+    for (const id of ids) binSelected.delete(id);
     renderBin();
     renderProjects(currentSearch());
   }
 
-  function purgeFromTrash(list, {ask = true} = {}) {
+  async function purgeFromTrash(list, {ask = true} = {}) {
     if (!list.length) return;
     if (ask && !confirm('永久删除 ' + list.length + ' 个活动？图片也会一起删掉，无法恢复。')) return;
+    list = await applyTrashAction(list,purgeCloudProject,ask);
+    if (!list.length) return;
     const ids = new Set(list.map(project => project.id));
-    for (const project of list) {
-      purgeLocalData(project);
-      if (project.cloudProjectId && hasSession()) purgeCloudProject(project.cloudProjectId).catch(() => {});
-    }
+    for (const project of list) purgeLocalData(project);
     commitTrash(getTrash().filter(project => !ids.has(project.id)));
-    binSelected.clear();
+    for (const id of ids) binSelected.delete(id);
     renderBin();
   }
 
-  function purgeExpiredTrash() {
-    purgeFromTrash(getTrash().filter(project => project.deletedAt && daysLeft(project) <= 0), {ask: false});
+  function purgeExpiredTrash(existing) {
+    return purgeFromTrash(getTrash().filter(project => (!existing || existing.has(project.id)) && project.deletedAt && daysLeft(project) === 0), {ask: false});
   }
 
   async function duplicateProjects(list) {
     const made = [];
+    const used = new Set([...getProjects(), ...getTrash()].map(item => String(item.name || '')));
     for (const project of list) {
       const templateId = project.templateId || defaultTemplateId;
       const id = uid();
-      const baseName = String(project.name || '未命名活动').replace(/(\s*副本(\s*\d+)?)+$/, '').trim() || '未命名活动';
-      const used = new Set([...getProjects(), ...getTrash()].map(item => String(item.name || '')));
+      const baseName = (String(project.name || '未命名活动').replace(/(\s*副本(\s*\d+)?)+$/, '').trim() || '未命名活动').slice(0,70);
       let name = baseName + ' 副本';
       let index = 2;
       while (used.has(name)) {
@@ -137,19 +161,26 @@ export function createProjectActions({
         index++;
       }
       name = name.slice(0, 80);
+      used.add(name);
 
-      let state = null;
+      const sourceKey = projectStorageKey(project);
+      const cloudId = cloudIdOf(project);
+      let state;
       try {
-        state = JSON.parse(localStorage.getItem(projectStorageKey(project)) || 'null');
-      } catch {}
-      if (state && typeof state === 'object') {
-        state = {...state, projectId: id, templateId, eventName: name};
-        try {
-          localStorage.setItem('onlyevent-studio-v8:' + templateId + ':' + id + ':iframe', JSON.stringify(state));
-        } catch {
-          alert('浏览器存储空间不足，没能复制「' + (project.name || '未命名活动') + '」。');
-          continue;
+        if (cloudId && hasSession() && !project.pendingUpload && !await pendingDraft(sourceKey)) {
+          state = (await loadConfig(cloudId)).config;
+        } else {
+          state = await readLocalState(project);
         }
+        if (state) {
+          state = {...state, projectId:id, templateId, eventName:name};
+          delete state.visitorSiteUrl;
+          const key = projectStorageKey({templateId,id});
+          await writeProjectState(key,state,writeLargeState);
+        }
+      } catch {
+        alert('无法读取或保存「' + project.name + '」的副本。');
+        continue;
       }
       copyCost(project.id, id);
       made.push({
@@ -165,12 +196,17 @@ export function createProjectActions({
     if (hasSession()) {
       for (const {project, state} of made) {
         if (state) {
-          ensureProject({templateId: project.templateId, projectId: project.id, name: project.name})
-            .then(cloudId => saveConfig({projectId: cloudId, config: state}))
-            .catch(() => {});
+          try {
+            const projectId = await ensureProject({templateId:project.templateId, projectId:project.id, name:project.name});
+            await saveImportedProject(project,projectId,state,loadConfig,saveConfig);
+            project.cloudProjectId = projectId;
+          } catch {
+            project.pendingUpload = true;
+          }
         }
       }
     }
+    commitProjects([...getProjects()]);
     return made.length;
   }
 

@@ -7,9 +7,9 @@ const STORAGE='onlyevent-studio-v8:01-ip-only:iframe';
 async function loadTemplateDefaults(context){
   const helper=await context.newPage();
   try{
-    await helper.goto('/v8/render.html');
+    await helper.goto('/studio/render.html');
     return await helper.evaluate(async()=>{
-      const mod=await import('/v8/templates/01-ip-only.js?v=qa-defaults');
+      const mod=await import('/studio/templates/01-ip-only.js?v=qa-defaults');
       return structuredClone(mod.template01.defaults);
     });
   }finally{
@@ -23,14 +23,14 @@ async function setState(page,mutator){
   await page.addInitScript(({storage,next})=>{
     localStorage.setItem(storage,JSON.stringify(next));
   },{storage:STORAGE,next:state});
-  await page.goto('/v8/');
+  await page.goto('/studio/');
   await expect(page.frameLocator('#liveFrame').locator('.hero')).toBeVisible();
   return page.frameLocator('#liveFrame');
 }
 
 test('mobile Studio exposes pages, content and fields as drawers',async({page})=>{
   await page.setViewportSize({width:430,height:900});
-  await page.goto('/v8/');
+  await page.goto('/studio/');
   await expect(page.frameLocator('#liveFrame').locator('.hero')).toBeVisible();
   await expect(page.locator('#mNativeApp')).toBeVisible();
   await expect(page.locator('#studioSidebar')).toBeHidden();
@@ -142,7 +142,7 @@ test('SEO and lifecycle are written into exported visitor HTML',async({page})=>{
 });
 
 test('new production feature inspectors are present and editable',async({page})=>{
-  await page.goto('/v8/');
+  await page.goto('/studio/');
   await expect(page.frameLocator('#liveFrame').locator('.hero')).toBeVisible();
 
   await page.locator('[data-page-tool="lifecycle"]').click();

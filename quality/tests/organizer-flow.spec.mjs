@@ -24,7 +24,7 @@ for(const id of templates){
     await expect(page.locator('#createDialog')).toBeVisible();
     await page.locator('#createProjectName').fill('主办方闭环 '+id);
     await page.locator('#createForm button[type="submit"]').click();
-    await page.waitForURL(/\/v8\/\?/);
+    await page.waitForURL(/\/studio\/\?/);
 
     const projectId=new URL(page.url()).searchParams.get('project');
     expect(projectId).toBeTruthy();

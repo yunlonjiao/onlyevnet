@@ -1,4 +1,8 @@
-import {makeProjectBackup,restoreProjectBackup} from '/admin/project-backup.js';
+import {createTrashClock} from './trash-clock.js';
+import {createProjectStorage} from './project-storage.js';
+import {projectStateKey,projectPublishKey,activeTemplateKey} from '../studio/editor/project-keys.js';
+import {idbRead,idbWrite,idbRemove} from '/studio/editor/studio-storage.js';
+import {exportProjectBackup,restoreProjectBackup} from '/admin/project-backup.js';
 import {createProjectSync} from '/admin/project-sync.js';
 import {renderProjectList} from '/admin/project-list.js';
 import {renderRecycleBin,updateRecycleBar} from '/admin/recycle-bin.js';
@@ -9,12 +13,12 @@ import {createTemplateGallery} from '/admin/templates.js';
 import {createProjectActions} from '/admin/project-actions.js';
 import {createAuth} from '/admin/auth.js';
 import {createOverview} from '/admin/overview.js';
-import {listTemplates,TEMPLATE_GROUPS,DEFAULT_TEMPLATE_ID,getTemplate} from '/v8/templates/registry.js';
+import {listTemplates,TEMPLATE_GROUPS,DEFAULT_TEMPLATE_ID,getTemplate,historicalTemplateIds} from '/studio/templates/registry.js';
 import {mountCost,copyCost,removeCost} from '/admin/cost.js';
 import {mountDeadlines} from '/admin/deadlines.js';
-import {loadAsk} from '/admin/ask.js';
-import {loadSignups} from '/admin/signups.js';
-import {deleteSite,readCloudSession,loginAccount,registerAccount,registerEmailAccount,requestEmailReset,resetEmailPassword,verifyEmail,updateAccountEmail,recoverAccount,fetchAccount,logoutAccount,listCloudProjects,listCloudTrash,listProjectMembers,addProjectMember,removeProjectMember,loadCloudConfig,deleteCloudProject,restoreCloudProject,purgeCloudProject,getCloudProjectId,setCloudProjectId,getCloudSite,ensureCloudProjectFor,saveCloudConfig,changeAccountPassword,rotateRecoveryCode,deleteAccount,getOverview,sendFeedback,listFeedback,channelLabel,uploadCloudImage,getProjectStats,getCollect,manageCollect,setCollectEntryStatus,deleteCollectEntry,collectLink,cloudMediaUrl} from '/v8/publisher.js';
+import {createCollaborators} from './collaborators.js';
+import {createFormPages} from './form-pages.js';
+import {deleteSite,readCloudSession,loginAccount,registerAccount,registerEmailAccount,requestEmailReset,resetEmailPassword,verifyEmail,updateAccountEmail,recoverAccount,fetchAccount,logoutAccount,listCloudProjects,listCloudTrash,loadCloudConfig,deleteCloudProject,restoreCloudProject,purgeCloudProject,getCloudProjectId,setCloudProjectId,getCloudSite,ensureCloudProjectFor,saveCloudConfig,changeAccountPassword,rotateRecoveryCode,deleteAccount,getOverview,sendFeedback,listFeedback,channelLabel,uploadCloudImage,getProjectStats,getCollect,manageCollect,setCollectEntryStatus,deleteCollectEntry,collectLink,cloudMediaUrl} from '/studio/publisher.js';
 
 const $=s=>document.querySelector(s),qa=s=>[...document.querySelectorAll(s)];
 const PROJECTS_KEY='onlyevent-admin-projects-v1';
@@ -43,31 +47,12 @@ function projectOptionLabel(p){
 function studioUrl(project){
   const q=new URLSearchParams({template:project.templateId||DEFAULT_TEMPLATE_ID,project:project.id});
   if(project.name)q.set('name',project.name);
-  return '/v8/?'+q.toString();
+  return '/studio/?'+q.toString();
 }
-function publishStorageKey(project){
-  return 'onlyevent-studio-publish:'+(project.templateId||DEFAULT_TEMPLATE_ID)+':'+project.id+':iframe';
-}
-function projectStorageKey(project){
-  return 'onlyevent-studio-v8:'+(project.templateId||DEFAULT_TEMPLATE_ID)+':'+project.id+':iframe';
-}
-function readLocalProjectState(project){
-  const direct=localStorage.getItem(projectStorageKey(project));
-  if(direct){try{const parsed=JSON.parse(direct);if(parsed&&typeof parsed==='object')return parsed}catch{}}
-  if(!project.id)return null;
-  const needle=':'+project.id+':iframe';
-  for(let i=0;i<localStorage.length;i++){
-    const key=localStorage.key(i)||'';
-    if(!key.startsWith('onlyevent-studio-v8:')||!key.endsWith(needle))continue;
-    try{const parsed=JSON.parse(localStorage.getItem(key)||'null');if(parsed&&typeof parsed==='object')return parsed}catch{}
-  }
-  return null;
-}
-function getPublishRecord(project){
-  try{return JSON.parse(localStorage.getItem(publishStorageKey(project))||'{}')||{}}catch{return {}}
-}
+const {projectStorageKey,publishStorageKey,getPublishRecord,readLocalProjectState}=createProjectStorage(DEFAULT_TEMPLATE_ID);
 function clearProjectLocalData(project){
   localStorage.removeItem(projectStorageKey(project));
+  localStorage.removeItem(activeTemplateKey(project.id));
   localStorage.removeItem(publishStorageKey(project));
   removeCost(project.id);
 }
@@ -90,20 +75,26 @@ async function unpublishProject(project){
   }
 }
 /* ---- recycle bin, duplicate and batch actions ---- */
-const TRASH_KEY='onlyevent-admin-trash-v1',TRASH_DAYS=30,DAY_MS=86400000;
+const TRASH_KEY='onlyevent-admin-trash-v1';
 function readTrash(){try{return JSON.parse(localStorage.getItem(TRASH_KEY)||'[]')||[]}catch{return []}}
 let trash=readTrash();
 function writeTrash(next){trash=next;localStorage.setItem(TRASH_KEY,JSON.stringify(trash));renderBinBadge()}
 const cloudIdOf=project=>project.cloudProjectId||getCloudProjectId(project.templateId||DEFAULT_TEMPLATE_ID,project.id)||'';
+const {record:recordTrashTime,daysLeft}=createTrashClock(cloudIdOf);
+async function listTimedTrash(){
+  const rows=await listCloudTrash();
+  for(const row of rows)recordTrashTime(row.id,row);
+  return rows;
+}
 const projectSync=createProjectSync({
   session:()=>!!readCloudSession(),
   getProjects:()=>projects,
   commitProjects:writeProjects,
   getTrash:()=>trash,
   commitTrash:writeTrash,
-  listTrash:listCloudTrash,
-  listProjects:listCloudProjects,
-  getTemplateIds:()=>listTemplates().map(t=>t.id),
+  listTrash:listTimedTrash,
+  listProjects:()=>listCloudProjects({summary:true}),
+  getTemplateIds:()=>[...listTemplates().map(t=>t.id),...historicalTemplateIds],
   publishKeyFor:(item,local)=>publishStorageKey(local||{templateId:item.templateId||DEFAULT_TEMPLATE_ID,id:item.id}),
   getSite:getCloudSite,
   loadConfig:loadCloudConfig,
@@ -129,6 +120,7 @@ const stats=createStats({
 })
 const feedback=createFeedback({listFeedback,formatTime});
 const collection=createCollection({
+ readLocalState:readLocalProjectState,
  getProjects:()=>projects,
  projectOptionLabel,
  hasSession:()=>!!readCloudSession(),
@@ -142,7 +134,6 @@ const collection=createCollection({
  cloudMediaUrl,
  projectStorageKey,
  loadConfig:loadCloudConfig,
- saveConfig:saveCloudConfig,
  uid,
  formatTime,
  networkMessage:authNetworkMessage,
@@ -150,7 +141,6 @@ const collection=createCollection({
  defaultTemplateId:DEFAULT_TEMPLATE_ID
 })
 const gallery=createTemplateGallery({listTemplates,groups:TEMPLATE_GROUPS,getTemplate,templateTag});
-function daysLeft(project){return Math.max(0,TRASH_DAYS-Math.floor((Date.now()-(Date.parse(project.deletedAt)||Date.now()))/DAY_MS))}
 function renderBinBadge(){const badge=$('#binCount');if(!badge)return;badge.hidden=!trash.length;badge.textContent=String(trash.length)}
 let selectMode=false,visibleIds=[];
 const selected=new Set(),binSelected=new Set();
@@ -159,10 +149,11 @@ const actions=createProjectActions({
  getProjects:()=>projects,commitProjects:writeProjects,
  getTrash:()=>trash,commitTrash:writeTrash,
  selected,binSelected,renderProjects,renderBin,currentSearch,
- daysLeft,cloudIdOf,getPublishRecord,publishStorageKey,deleteSite,
+ daysLeft,recordTrashTime,cloudIdOf,getPublishRecord,publishStorageKey,deleteSite,
  deleteCloudProject,restoreCloudProject,purgeCloudProject,
+ readLocalState:readLocalProjectState,writeLargeState:idbWrite,
  purgeLocalData,projectStorageKey,copyCost,ensureProject:ensureCloudProjectFor,uploadImage:uploadCloudImage,
- saveConfig:saveCloudConfig,hasSession:()=>!!readCloudSession(),
+ loadConfig:loadCloudConfig,saveConfig:saveCloudConfig,hasSession:()=>!!readCloudSession(),
  uid,defaultTemplateId:DEFAULT_TEMPLATE_ID
 })
 const auth=createAuth({
@@ -188,7 +179,11 @@ function updateSelectBar(){
 async function moveToTrash(list){return actions.moveToTrash(list)}
 async function restoreFromTrash(list){return actions.restoreFromTrash(list)}
 function purgeFromTrash(list,options){return actions.purgeFromTrash(list,options)}
-function purgeExpiredTrash(){return actions.purgeExpiredTrash()}
+async function purgeExpiredTrash(){
+  const existing=new Set(trash.map(project=>project.id));
+  if(readCloudSession() && trash.some(cloudIdOf))await listTimedTrash().catch(()=>null);
+  return actions.purgeExpiredTrash(existing);
+}
 async function duplicateProjects(list){return actions.duplicateProjects(list)}
 function purgeLocalData(project){clearProjectLocalData(project);setCloudProjectId(project.templateId||DEFAULT_TEMPLATE_ID,project.id,'')}
 function renderBin(){renderRecycleBin({trash,selected:binSelected,getTemplate,formatTime,daysLeft,restoreFromTrash,purgeFromTrash,updateBar:updateBinBar})}
@@ -202,7 +197,7 @@ async function loadCollect(){return collection.load()}
 
 function renderSettings(){const session=readCloudSession();$('#settingsUsername').textContent=session?.username||'';$('#newRecoveryBox').hidden=true;authSetMessage('changePasswordMessage','');authSetMessage('rotateRecoveryMessage','');authSetMessage('settingsEmailMessage','');fetchAccount().then(account=>{$('#settingsEmail').value=account.email||''}).catch(()=>{})}
 /* Projects saved in the cloud on another device appear here after signing in. */
-async function syncCloudTrash(){await projectSync.pullTrash()}
+async function syncCloudTrash(){await projectSync.pullTrash();renderBin()}
 function remapSelection(previous=[]){
  const before=new Set(selected);
  const oldById=new Map(previous.map(project=>[String(project.id),project]));
@@ -228,9 +223,9 @@ async function runCloudImport(){
  if(!projects.length&&ep){ep.hidden=false;if(eb)eb.textContent='正在同步账号里的活动…';if(epP)epP.textContent='稍等，正在从云端拉取活动。'}
  try{
   const previous=projects.map(project=>({id:project.id,name:project.name,templateId:project.templateId}));
-  const {added}=await projectSync.pullProjects();
+  const {added,switched,publications}=await projectSync.pullProjects();
   const remapped=remapSelection(previous);
-  if(added||remapped){renderProjects($('#projectSearch').value);try{const active=document.querySelector('[data-admin-page].active')?.dataset.adminPage;if(active&&active!=='projects')showPage(active)}catch(e){}}
+  if(added||remapped||switched||publications){renderProjects($('#projectSearch').value);try{const active=document.querySelector('[data-admin-page].active')?.dataset.adminPage;if(active&&active!=='projects')showPage(active)}catch(e){}}
  }catch(err){console.warn('[admin] cloud pull failed',err)}
  cloudImporting=false;cloudImportDone=true;
  document.body.dataset.cloudImport='done';
@@ -278,9 +273,9 @@ function migrateLegacyProject(){
   if(!state)return;
   const id='legacy-ip-only',templateId=state.templateId||DEFAULT_TEMPLATE_ID;
   const migrated={id,name:state.eventName||'STARDUST ONLY',templateId,status:'draft',updatedAt:new Date().toISOString(),legacy:true};
-  localStorage.setItem('onlyevent-studio-v8:'+templateId+':'+id+':iframe',JSON.stringify({...state,projectId:id,templateId}));
-  const oldPublish=localStorage.getItem('onlyevent-studio-publish:'+templateId+':iframe');
-  if(oldPublish)localStorage.setItem('onlyevent-studio-publish:'+templateId+':'+id+':iframe',oldPublish);
+  localStorage.setItem(projectStateKey(templateId,id),JSON.stringify({...state,projectId:id,templateId}));
+  const oldPublish=localStorage.getItem(projectPublishKey(templateId,undefined));
+  if(oldPublish)localStorage.setItem(projectPublishKey(templateId,id),oldPublish);
   writeProjects([migrated]);
 }
 migrateLegacyProject();projects=readProjects();
@@ -297,74 +292,10 @@ const hasUnpublishedChanges=project=>{
 };
 function renderOverview(){overview.render()}
 async function loadOverview(){return overview.load()}
-let collabProject=null;
-async function manageCollaborators(project){
- if(!readCloudSession()){alert('请先登录主办方账号。');return}
- let cid=project.cloudProjectId||getCloudProjectId(project.templateId||DEFAULT_TEMPLATE_ID,project.id)||'';
- if(!/^prj_/.test(String(cid))){
-  try{
-   cid=await ensureCloudProjectFor({templateId:project.templateId||DEFAULT_TEMPLATE_ID,projectId:project.id,name:project.name});
-   const arr=readProjects(),i=arr.findIndex(p=>p.id===project.id);
-   if(i>=0){arr[i]={...arr[i],cloudProjectId:cid};writeProjects(arr)}
-   project.cloudProjectId=cid;
-  }catch(err){alert('这个活动还没有同步到云端，请先打开编辑器保存一次再试。');return}
- }
- // Make sure a project that has never been opened still carries its template and current content before sharing.
- try{
-  const cfg=await loadCloudConfig(cid);
-  if(cfg&&!cfg.templateId){
-   let st=null;try{st=JSON.parse(localStorage.getItem(projectStorageKey(project))||'null')}catch{}
-   const tpl=project.templateId||DEFAULT_TEMPLATE_ID;
-   const config=st&&typeof st==='object'?{...st,templateId:tpl}:{templateId:tpl,eventName:project.name||''};
-   await saveCloudConfig({projectId:cid,config});
-  }
- }catch(e){}
- collabProject={project,cid};
- const dlg=$('#collabDialog');if(!dlg)return;
- if(!dlg.dataset.bound){
-  dlg.dataset.bound='1';
-  $('#collabClose').onclick=()=>dlg.close();
-  $('#collabDone').onclick=()=>dlg.close();
-  $('#collabAdd').onclick=()=>addCollabMember();
-  $('#collabName').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();addCollabMember()}});
- }
- $('#collabTitle').textContent=(project.name||'未命名活动')+' · 协作者';
- $('#collabMessage').textContent='';
- $('#collabName').value='';
- await refreshCollabDialog();
- if(!dlg.open)dlg.showModal();
-}
-async function refreshCollabDialog(){
- const ctx=collabProject;if(!ctx)return;
- const box=$('#collabMembers');
- let data=null;try{data=await listProjectMembers(ctx.cid)}catch(err){$('#collabOwner').textContent='加载失败：'+(err&&err.message||'请稍后再试');box.innerHTML='';return}
- $('#collabOwner').textContent=data.owner?('创建者：'+data.owner.username):'创建者：—';
- box.innerHTML='';
- const ownerRow=document.createElement('div');ownerRow.className='collab-row';
- const ob=document.createElement('b');ob.textContent=data.owner?data.owner.username:'—';
- const orole=document.createElement('span');orole.className='collab-role';orole.textContent='创建者';
- ownerRow.appendChild(ob);ownerRow.appendChild(orole);box.appendChild(ownerRow);
- for(const m of data.members||[]){
-  const row=document.createElement('div');row.className='collab-row';
-  const mb=document.createElement('b');mb.textContent=m.username;
-  const role=document.createElement('span');role.className='collab-role';role.textContent='协作者';
-  row.appendChild(mb);row.appendChild(role);
-  if(data.isOwner){
-   const rm=document.createElement('button');rm.type='button';rm.className='quiet danger-link';rm.textContent='移除';
-   rm.onclick=async()=>{rm.disabled=true;try{await removeProjectMember(ctx.cid,m.id);$('#collabMessage').textContent='已移除：'+m.username;await refreshCollabDialog()}catch(err){$('#collabMessage').textContent=err&&err.message||'移除失败';rm.disabled=false}};
-   row.appendChild(rm);
-  }
-  box.appendChild(row);
- }
- const addRow=$('#collabName')?.closest('label');if(addRow)addRow.hidden=!data.isOwner;
-}
-async function addCollabMember(){
- const ctx=collabProject;if(!ctx)return;
- const name=String($('#collabName').value||'').trim(),msg=$('#collabMessage');
- if(!name){msg.textContent='请输入对方的主办方名称。';return}
- try{await addProjectMember(ctx.cid,name);msg.textContent='已添加：'+name;$('#collabName').value='';await refreshCollabDialog()}
- catch(err){msg.textContent=err&&err.message||'添加失败'}
-}
+const manageCollaborators=createCollaborators({
+  $,cloudIdOf,defaultTemplateId:DEFAULT_TEMPLATE_ID,readProjects,writeProjects,readLocalProjectState
+});
+
 function renderProjects(filter=''){
  const result=renderProjectList({
   projects,filter,selected,selectMode,
@@ -382,39 +313,12 @@ function showPage(name){
   if(name==='settings')renderSettings();
   if(name==='feedback')renderFeedbackPage();
   if(name==='cost')loadCost();
-  if(name==='ask'){renderAskProjects();loadAskPage()}
-  if(name==='signup'){renderSignupProjects();loadSignupPage()}
+  if(name==='ask'||name==='signup')formPages[name]();
 }
-function renderAskProjects(){
-  const select=$('#askProject'),keep=select.value;
-  select.innerHTML=projects.map(p=>'<option value="'+p.id+'"></option>').join('');
-  [...select.options].forEach((o,i)=>{o.textContent=projectOptionLabel(projects[i])});
-  if(keep&&projects.some(p=>p.id===keep))select.value=keep;
-}
-function loadAskPage(){
-  if(!readCloudSession()){authSetMessage('askMessage','请先登录主办方账号。');return}
-  return loadAsk({$,getProject:()=>projects.find(p=>p.id===$('#askProject').value)||null,
-    cloudIdFor:project=>ensureCloudProjectFor({templateId:project.templateId||DEFAULT_TEMPLATE_ID,projectId:project.id,name:project.name}),
-    message:(t,k)=>authSetMessage('askMessage',t,k||''),
-    onCount:n=>{const b=$('#askCount');b.hidden=!n;b.textContent=String(n)}});
-}
-$('#askProject').onchange=loadAskPage;$('#askRefresh').onclick=loadAskPage;
-function renderSignupProjects(){
-  const select=$('#signupProject'),keep=select.value;
-  select.innerHTML=projects.map(p=>'<option value="'+p.id+'"></option>').join('');
-  [...select.options].forEach((o,i)=>{o.textContent=projectOptionLabel(projects[i])});
-  if(keep&&projects.some(p=>p.id===keep))select.value=keep;
-}
-function loadSignupPage(){
-  if(!readCloudSession()){authSetMessage('signupMessage','请先登录主办方账号。');return}
-  return loadSignups({$,getProject:()=>projects.find(p=>p.id===$('#signupProject').value)||null,
-    cloudIdFor:project=>ensureCloudProjectFor({templateId:project.templateId||DEFAULT_TEMPLATE_ID,projectId:project.id,name:project.name}),
-    message:(t,k)=>authSetMessage('signupMessage',t,k||''),
-    onCount:n=>{const b=$('#signupCount');b.hidden=!n;b.textContent=String(n)},
-    copy:text=>navigator.clipboard?.writeText(text),
-    download:(text,name)=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([text],{type:'text/csv;charset=utf-8'}));a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000)}});
-}
-$('#signupProject').onchange=loadSignupPage;$('#signupRefresh').onclick=loadSignupPage;
+const formPages=createFormPages({
+  $,getProjects:()=>projects,label:projectOptionLabel,hasSession:readCloudSession,setMessage:authSetMessage,
+  cloudIdFor:project=>ensureCloudProjectFor({templateId:project.templateId||DEFAULT_TEMPLATE_ID,projectId:project.id,name:project.name})
+});
 function loadCost(){
   const select=$('#costProject'),keep=select.value;
   select.innerHTML=projects.map(p=>'<option value="'+p.id+'"></option>').join('');
@@ -458,12 +362,18 @@ $('#createForm').addEventListener('submit',e=>{e.preventDefault();createProject(
 let projectSearchTimer=0;
 $('#projectSearch').addEventListener('input',e=>{const value=e.target.value;clearTimeout(projectSearchTimer);projectSearchTimer=setTimeout(()=>renderProjects(value),120)});
 
-$('#exportProjectBackupBtn').addEventListener('click',()=>{
+$('#exportProjectBackupBtn').addEventListener('click',async()=>{
  if(!projects.length){alert(cloudImporting?'正在从账号同步活动，请稍后再试。':'目前还没有活动项目可备份。');return}
  const includePublisherCredentials=$('#includePublisherCredentials').checked;
  if(includePublisherCredentials&&!confirm('备份文件将包含已发布网站的管理记录。导入后仍需登录同一主办方账号才能更新或下线网站。确认导出？'))return;
  try{
-  const data=makeProjectBackup(projects,localStorage,{includePublisherCredentials});
+  const data=await exportProjectBackup(projects.slice(),localStorage,{
+    includePublisherCredentials,
+    loadRemote:project=>{
+      const id=cloudIdOf(project);
+      return id && readCloudSession() ? loadCloudConfig(id) : null;
+    }
+  });
   const blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json;charset=utf-8'});
   const url=URL.createObjectURL(blob),link=document.createElement('a');
   link.href=url;link.download='onlyevent-projects-'+new Date().toISOString().slice(0,10)+'.json';
@@ -484,9 +394,10 @@ $('#importProjectBackupFile').addEventListener('change',async e=>{
    ?'此备份包含已发布网站的管理记录；登录发布该网站的主办方账号后即可继续更新。'
    :'不包含发布记录的项目将作为草稿导入，不会自动连接或替换线上网站。';
   if(!confirm('从备份导入 '+count+' 个活动项目到当前浏览器？\n不会覆盖已有项目；重复 ID 将自动重命名。\n'+detail))return;
-  const result=restoreProjectBackup(data,localStorage,{
+  const result=await restoreProjectBackup(data,localStorage,{
+   largeStore:{read:idbRead,write:idbWrite,remove:idbRemove},
    existingProjects:projects,
-   allowedTemplateIds:listTemplates().map(template=>template.id),
+   allowedTemplateIds:[...listTemplates().map(template=>template.id),...historicalTemplateIds],
    makeId:uid
   });
   projects=result.projects;
@@ -584,8 +495,9 @@ $('#feedbackForm').onsubmit=async e=>{
 $('#helpBtn').onclick=()=>$('#helpDialog').showModal();
 $('#helpClose').onclick=()=>$('#helpDialog').close();
 
-const __syncBinOnOpen=e=>{if(!e.target.closest?.('[data-admin-page="bin"]'))return;setTimeout(()=>{try{syncCloudTrash()}catch(err){}},60)};
-try{document.addEventListener('click',__syncBinOnOpen,true)}catch(e){}
+document.addEventListener('click',event=>{
+ if(event.target.closest?.('[data-admin-page="bin"]'))syncCloudTrash();
+});
 
 async function renderFeedbackPage(){return feedback.render()}
 $('#feedbackRefresh')?.addEventListener('click',()=>renderFeedbackPage());

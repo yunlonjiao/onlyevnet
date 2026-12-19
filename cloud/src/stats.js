@@ -16,10 +16,19 @@ async function recordView(env,req,siteId,channel=''){
   // Browser prefetch/prerender and link previews are not people opening the site.
   const purpose=(req.headers.get('purpose')||req.headers.get('sec-purpose')||req.headers.get('x-purpose')||req.headers.get('x-moz')||'').toLowerCase();
   if(/prefetch|prerender|preview/.test(purpose))return;
-  await env.DB.prepare('INSERT INTO site_stats(site_id,day,views) VALUES(?,?,1) ON CONFLICT(site_id,day) DO UPDATE SET views=views+1').bind(siteId,chinaDay()).run();
-  const from=String(channel||'').toLowerCase();
-  if(/^[a-z0-9_-]{1,20}$/.test(from))await env.DB.prepare('INSERT INTO site_channel_stats(site_id,channel,day,views) VALUES(?,?,?,1) ON CONFLICT(site_id,channel,day) DO UPDATE SET views=views+1').bind(siteId,from,chinaDay()).run();
-  await env.DB.prepare('INSERT INTO site_device_stats(site_id,device,day,views) VALUES(?,?,?,1) ON CONFLICT(site_id,device,day) DO UPDATE SET views=views+1').bind(siteId,deviceOf(ua),chinaDay()).run();
+  const day = chinaDay();
+  const from = String(channel || '').toLowerCase();
+  const counters = [
+    env.DB.prepare('INSERT INTO site_stats(site_id,day,views) VALUES(?,?,1) ' +
+      'ON CONFLICT(site_id,day) DO UPDATE SET views=views+1').bind(siteId,day),
+    env.DB.prepare('INSERT INTO site_device_stats(site_id,device,day,views) VALUES(?,?,?,1) ' +
+      'ON CONFLICT(site_id,device,day) DO UPDATE SET views=views+1').bind(siteId,deviceOf(ua),day)
+  ];
+  if (/^[a-z0-9_-]{1,20}$/.test(from)) {
+    counters.push(env.DB.prepare('INSERT INTO site_channel_stats(site_id,channel,day,views) VALUES(?,?,?,1) ' +
+      'ON CONFLICT(site_id,channel,day) DO UPDATE SET views=views+1').bind(siteId,from,day));
+  }
+  await env.DB.batch(counters);
 }
 export async function countView(env,req,siteId){
   if(req.method!=='GET')return;
@@ -43,11 +52,11 @@ export async function trackClick(req,env){
 }
 export function siteTracker(slug){
   const S=JSON.stringify(String(slug||''));
-  return `<script>(function(){var S=${S};function send(t,k,l){try{navigator.sendBeacon('/api/track',new Blob([JSON.stringify({slug:S,target:t,key:String(k||''),label:String(l||'').slice(0,80)})],{type:'application/json'}))}catch(e){}}function view(){try{if(document.visibilityState==='prerender')return;var c='';try{c=new URLSearchParams(location.search).get('from')||''}catch(e){}send('view','view',c)}catch(e){}}if(document.readyState==='complete')view();else addEventListener('load',view,{once:true});document.addEventListener('click',function(e){var el=e.target;if(!el||!el.closest)return;var ticket=el.closest('.ticket-purchase-link,.cb-buy');if(ticket){send('ticket','ticket',(ticket.textContent||'').trim());return}var prod=el.closest('[data-catalogue-product],.directory-product-card');if(prod&&!el.closest('[data-wishlist-product],[data-favorite-booth]')){var pk=prod.getAttribute('data-catalogue-product')||prod.getAttribute('data-product-id')||'';var pl=(prod.querySelector('.directory-product-copy b')||prod.querySelector('b')||prod).textContent||'';send('product',pk,pl.trim());return}var booth=el.closest('[data-catalogue-booth],[data-directory-card][data-kind="booth"]');if(booth&&!el.closest('button,a')){var bk=booth.getAttribute('data-catalogue-booth')||booth.getAttribute('data-booth-id')||'';var bl=(booth.querySelector('h3,b')||booth).textContent||'';send('booth',bk,bl.trim())}},true)})();</script>`;
+  return `<script>(function(){var S=${S};function send(t,k,l){try{navigator.sendBeacon('/api/track',new Blob([JSON.stringify({slug:S,target:t,key:String(k||''),label:String(l||'').slice(0,80)})],{type:'application/json'}))}catch(e){}}function view(){try{if(document.visibilityState==='prerender')return;var c='';try{c=new URLSearchParams(location.search).get('from')||''}catch(e){}send('view','view',c)}catch(e){}}if(document.readyState==='complete')view();else addEventListener('load',view,{once:true});document.addEventListener('click',function(e){var el=e.target;if(!el||!el.closest)return;var ticket=el.closest('.ticket-purchase-link');if(ticket){send('ticket','ticket',(ticket.textContent||'').trim());return}var prod=el.closest('[data-catalogue-product],.directory-product-card');if(prod&&!el.closest('[data-wishlist-product],[data-favorite-booth]')){var pk=prod.getAttribute('data-catalogue-product')||prod.getAttribute('data-product-id')||'';var pl=(prod.querySelector('.directory-product-copy b')||prod.querySelector('b')||prod).textContent||'';send('product',pk,pl.trim());return}var booth=el.closest('[data-catalogue-booth],[data-directory-card][data-kind="booth"]');if(booth&&!el.closest('button,a')){var bk=booth.getAttribute('data-catalogue-booth')||booth.getAttribute('data-booth-id')||'';var bl=(booth.querySelector('h3,b')||booth).textContent||'';send('booth',bk,bl.trim())}},true)})();</script>`;
 }
 export async function projectStats(req,env,pid){
   const p=await ownedProject(req,env,pid);
-  const link=await env.DB.prepare('SELECT s.id,s.slug FROM project_sites ps JOIN sites s ON s.id=ps.site_id WHERE ps.project_id=?').bind(pid).first();
+  const link=await env.DB.prepare('SELECT s.id,s.slug,s.status FROM project_sites ps JOIN sites s ON s.id=ps.site_id WHERE ps.project_id=?').bind(pid).first();
   const days=[];for(let i=29;i>=0;i--)days.push({day:chinaDay(Date.now()-i*86400000),views:0});
   if(!link)return json({ok:true,published:false,name:p.name,days,today:0,last7:0,last30:0,total:0,channels:[],devices:['mobile','tablet','desktop'].map(device=>({device,views:0})),clicks:{booth:[],product:[],ticket:[]}});
   const {results=[]}=await env.DB.prepare('SELECT day,views FROM site_stats WHERE site_id=? AND day>=?').bind(link.id,days[0].day).all();
@@ -59,8 +68,25 @@ export async function projectStats(req,env,pid){
   const dv=await env.DB.prepare('SELECT device,SUM(views) AS views FROM site_device_stats WHERE site_id=? AND day>=? GROUP BY device').bind(link.id,days[0].day).all();
   const byDevice=new Map((dv.results||[]).map(r=>[r.device,Number(r.views)||0]));
   const devices=['mobile','tablet','desktop'].map(device=>({device,views:byDevice.get(device)||0}));
-  const ck=await env.DB.prepare('SELECT target,key,label,SUM(views) AS views FROM site_click_stats WHERE site_id=? AND day>=? GROUP BY target,key,label ORDER BY views DESC LIMIT 60').bind(link.id,days[0].day).all();
+  const ck=await env.DB.prepare(`
+    WITH totals AS (
+      SELECT site_id,target,key,MAX(day) AS latest,SUM(views) AS views
+      FROM site_click_stats
+      WHERE site_id=? AND day BETWEEN ? AND ?
+      GROUP BY site_id,target,key
+    ), ranked AS (
+      SELECT *,ROW_NUMBER() OVER (PARTITION BY target ORDER BY views DESC,key) AS position
+      FROM totals
+    )
+    SELECT r.target,r.key,c.label,r.views
+    FROM ranked r JOIN site_click_stats c
+      ON c.site_id=r.site_id AND c.day=r.latest AND c.target=r.target AND c.key=r.key
+    WHERE r.position<=10
+    ORDER BY r.target,r.position
+  `).bind(link.id,days[0].day,days[days.length-1].day).all();
   const clicks={booth:[],product:[],ticket:[]};
-  for(const r of ck.results||[]){const list=clicks[r.target];if(list&&list.length<10)list.push({key:r.key,label:r.label||r.key,views:Number(r.views)||0})}
-  return json({ok:true,published:true,name:p.name,slug:link.slug,days,today:days[days.length-1].views,last7:sum(days.slice(-7)),last30:sum(days),total:Number(total?.n)||0,channels,devices,clicks});
+  for(const {target,key,label,views} of ck.results||[]){
+    clicks[target]?.push({key,label:label||key,views:Number(views)||0});
+  }
+  return json({ok:true,published:link.status!=='paused',name:p.name,slug:link.slug,days,today:days[days.length-1].views,last7:sum(days.slice(-7)),last30:sum(days),total:Number(total?.n)||0,channels,devices,clicks});
 }

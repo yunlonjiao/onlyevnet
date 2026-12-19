@@ -5,7 +5,7 @@ on:
       - refactor/03-shared-studio-core
   pull_request:
     paths:
-      - 'v8/**'
+      - 'studio/**'
       - 'tests/studio-shared.spec.mjs'
   workflow_dispatch:
 jobs:
@@ -23,15 +23,15 @@ jobs:
           npx playwright install --with-deps chromium
       - name: Check JavaScript module syntax
         run: |
-          node --check v8/app.js
-          node --check v8/editor/studio-entry.js
-          node --check v8/editor/studio-crop.js
-          node --check v8/editor/studio-history.js
-          node --check v8/editor/studio-controls.js
+          node --check studio/app.js
+          node --check studio/editor/studio-entry.js
+          node --check studio/editor/studio-crop.js
+          node --check studio/editor/studio-history.js
+          node --check studio/editor/studio-controls.js
       - name: Start static preview server
         run: |
           python3 -m http.server 8124 --bind 127.0.0.1 >/tmp/onlyevent-http.log 2>&1 &
           sleep 2
-          curl --fail http://127.0.0.1:8124/v8/index.html -o /dev/null
+          curl --fail http://127.0.0.1:8124/studio/index.html -o /dev/null
       - name: Run browser regression
         run: node --test tests/studio-shared.spec.mjs

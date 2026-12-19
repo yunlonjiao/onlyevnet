@@ -1,0 +1,8 @@
+<!doctype html><html lang="zh-CN"><head>
+<link rel="icon" href="data:,"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>OnlyEvent IP ONLY Renderer</title></head><body><div id="oeBoot" style="display:none;position:fixed;inset:0;place-items:center;background:#fff;font:600 13px/1.5 system-ui;color:#666">Loading preview…</div><script>
+(()=>{const origin=location.origin,box=document.getElementById('oeBoot'),host=location.hostname;
+const isPreviewHost=host.startsWith('preview.')||(host.endsWith('.vercel.app')&&host!=='onlyevnet.vercel.app');
+const report=(err,stage)=>{const message=String(err&&err.message||err||'Unknown renderer error');console.error('[OnlyEvent renderer]',stage,err);try{parent.postMessage({type:'OE_RENDER_ERROR',stage,message},origin)}catch(e){};if(box){box.style.display='grid';box.textContent=isPreviewHost?'Renderer failed: '+message:(stage==='fallback'?'Preview recovery failed: '+message:'Preview loading failed. Restoring safe renderer…')}};
+import("/studio/renderer/main.js").catch(err=>{report(err,'modular')});
+})();
+</script></body></html>

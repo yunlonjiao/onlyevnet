@@ -5,7 +5,7 @@ const b=await chromium.launch({headless:true,executablePath:exe});
 const res={};
 for(const tpl of ['05-live-poster','06-band-live']){
  const p=await b.newPage({viewport:{width:1400,height:1000}});
- await p.goto('http://127.0.0.1:4321/v8/?template='+tpl+'&project=probe',{waitUntil:'domcontentloaded'});
+ await p.goto('http://127.0.0.1:4321/studio/?template='+tpl+'&project=probe',{waitUntil:'domcontentloaded'});
  await p.waitForTimeout(2600);
  const f=p.frames().find(x=>x.url().includes('render.html'));
  res[tpl]=await f.evaluate(()=>{

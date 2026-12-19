@@ -1,0 +1,4 @@
+@layer reset,base,template,overrides;
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media(max-width:720px){html[data-oe-template] [data-oe-item="socialLinks"] .social-image.empty{min-width:44px;min-height:44px;display:inline-flex;align-items:center;justify-content:center}}

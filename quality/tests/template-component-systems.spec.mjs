@@ -8,7 +8,7 @@ const templates=[
 ];
 for(const [id,selector] of templates){
  test(id+' renders its own functional visual component',async({page})=>{
-   await page.goto('/v8/?template='+id+'&project=component-current-'+id);
+   await page.goto('/studio/?template='+id+'&project=component-current-'+id);
    const frame=page.frameLocator('#liveFrame');
    await expect(frame.locator(selector).first()).toBeAttached();
    await expect(page.locator('#inspector')).toBeVisible();
@@ -17,7 +17,7 @@ for(const [id,selector] of templates){
 test('Market layouts remain distinct rather than sharing one skin',async({page})=>{
  const markers=[];
  for(const id of ['03-creator-market','04-creator-catalogue']){
-   await page.goto('/v8/?template='+id+'&project=market-distinct-'+id);
+   await page.goto('/studio/?template='+id+'&project=market-distinct-'+id);
    const frame=page.frameLocator('#liveFrame');
    await frame.locator(id.startsWith('03')?'.cm-tile':'.cb-book').first().waitFor({state:'attached'});
    const marker=await frame.locator('body').evaluate(el=>({

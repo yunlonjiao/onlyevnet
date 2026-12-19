@@ -11,7 +11,7 @@ for(const item of cases){
     page.on('pageerror',err=>errors.push(err.message));
     page.on('response',res=>{if(res.status()>=400&&!res.url().includes('favicon.ico'))failed.push(res.status()+' '+res.url())});
     await page.route('**/favicon.ico',route=>route.fulfill({status:204,body:''}));
-    await page.goto('/v8/preview.html?template='+item.template+'&project=audit-'+item.width+'&embed=1',{waitUntil:'networkidle'});
+    await page.goto('/studio/preview.html?template='+item.template+'&project=audit-'+item.width+'&embed=1',{waitUntil:'networkidle'});
     await page.waitForTimeout(900);
     const frame=page.frames().find(f=>f!==page.mainFrame());
     expect(frame).toBeTruthy();

@@ -8,7 +8,7 @@ test.use({viewport:{width:1280,height:900}});
 const ids=['01-ip-only','02-scrapbook','03-creator-market','04-creator-catalogue','05-live-poster','06-band-live','07-tea-party','08-birthday'];
 
 async function skeleton(page,id){
-  await page.goto('/v8/?template='+id+'&embed=preview');
+  await page.goto('/studio/?template='+id+'&embed=preview');
   await page.frameLocator('#liveFrame').locator('.hero,.cc-catalogue').first().waitFor({state:'attached'});
   await page.evaluate(()=>document.querySelector('#liveFrame').contentDocument.querySelector('#loader')?.remove());
   await page.waitForTimeout(900);
@@ -66,7 +66,7 @@ test('sections below the first screen are laid out differently in every template
 test('templates 03-08 do not use Template 01 markup for the map rail, community cards or sponsor cards',async({page})=>{
   test.setTimeout(120000);
   for(const id of ids.slice(2)){
-    await page.goto('/v8/?template='+id+'&embed=preview');
+    await page.goto('/studio/?template='+id+'&embed=preview');
     await page.frameLocator('#liveFrame').locator('.hero,.cc-catalogue').first().waitFor({state:'attached'});
     await page.waitForTimeout(700);
     const frame=page.frames().find(f=>f.url().includes('render.html'));

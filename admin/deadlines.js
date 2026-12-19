@@ -8,6 +8,10 @@ const toNumber=day=>Date.UTC(+day.slice(0,4),+day.slice(5,7)-1,+day.slice(8,10))
 export function readCustom(){try{const v=JSON.parse(localStorage.getItem(KEY)||'[]');return Array.isArray(v)?v:[]}catch{return[]}}
 export function writeCustom(list){try{localStorage.setItem(KEY,JSON.stringify(list))}catch{}}
 
+function currentProjectId(projects, id) {
+  return projects.find(p=>p.id===id)?.id || projects.find(p=>p.localProjectId===id)?.id;
+}
+
 // today is a YYYY-MM-DD string so tests do not depend on the clock
 export function buildDeadlines({projects,readState,custom,today}){
   const out=[],now=toNumber(today),names=new Map(projects.map(p=>[p.id,p.name||'未命名活动']));
@@ -17,7 +21,11 @@ export function buildDeadlines({projects,readState,custom,today}){
     if(start)out.push({projectId:p.id,projectName:name,label:'活动举办',date:start});
     for(const st of (s.reveal?.stages||[])){const d=dayOf(st.at);if(d)out.push({projectId:p.id,projectName:name,label:'公开：'+(st.label||'下一批内容'),date:d})}
   }
-  custom.forEach((c,index)=>{const d=dayOf(c.date);if(d&&names.has(c.projectId))out.push({projectId:c.projectId,projectName:names.get(c.projectId),label:String(c.label||'截止日期'),date:d,custom:true,index})});
+  custom.forEach((c,index)=>{
+    const date=dayOf(c.date);
+    const projectId=currentProjectId(projects,c.projectId);
+    if(date && projectId)out.push({projectId,projectName:names.get(projectId),label:String(c.label||'截止日期'),date,custom:true,index});
+  });
   return out.map(i=>({...i,days:toNumber(i.date)-now})).filter(i=>i.days>=-3&&i.days<=120).sort((a,b)=>a.days-b.days);
 }
 
@@ -39,7 +47,7 @@ export function mountDeadlines(root,{getProjects,readState,today=()=>new Date(Da
     if(keepOpen&&draft){
       const form=root.querySelector('.deadline-form');
       form.hidden=false;
-      for(const [name,value] of draft.entries()){const field=form.elements.namedItem(name);if(field)field.value=String(value)}
+      for(const [name,value] of draft.entries()){const field=form.elements.namedItem(name);if(field)field.value=name==='project'?(currentProjectId(projects,String(value))||''):String(value)}
     }
   };
   root.onclick=e=>{
@@ -49,7 +57,7 @@ export function mountDeadlines(root,{getProjects,readState,today=()=>new Date(Da
   };
   root.onsubmit=e=>{
     e.preventDefault();const f=new FormData(e.target),c=readCustom();
-    c.push({projectId:String(f.get('project')),label:String(f.get('label')).trim(),date:String(f.get('date'))});writeCustom(c);draw();
+    c.push({projectId:String(f.get('project')),label:String(f.get('label')).trim(),date:String(f.get('date'))});writeCustom(c);e.target.hidden=true;draw();
   };
   draw();
   return draw;

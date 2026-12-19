@@ -1,6 +1,6 @@
 import {test,expect} from './fixtures.mjs';
 test('Template 02 retains IP ONLY publishing data and home activity modules',async({page})=>{
- await page.goto('/v8/?template=02-scrapbook&project=parity-current');
+ await page.goto('/studio/?template=02-scrapbook&project=parity-current');
  const frame=page.frameLocator('#liveFrame');
  await expect(frame.locator('.hero')).toBeVisible();
  await expect(frame.locator('[data-oe-mount="quick"]')).toBeAttached();
@@ -9,7 +9,7 @@ test('Template 02 retains IP ONLY publishing data and home activity modules',asy
 });
 for(const id of ['03-creator-market','04-creator-catalogue']){
  test(id+' keeps the shared creator-fair pages on the IP ONLY core',async({page})=>{
-  await page.goto('/v8/?template='+id+'&project=parity-current-'+id);
+  await page.goto('/studio/?template='+id+'&project=parity-current-'+id);
   const frame=page.frameLocator('#liveFrame');
   if(id==='04-creator-catalogue'){
    await expect(frame.locator('#catalogue .cb-book')).toBeAttached();

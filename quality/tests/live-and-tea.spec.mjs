@@ -15,7 +15,7 @@ for(const c of cases){
     const errors=[];page.on('pageerror',e=>errors.push(e.message));
     const cloud=await useCloudPublisher(page);
     await signInCloud(page,cloud,'tpl-'+c.id);
-    await page.goto('/v8/?template='+c.id+'&project=case-'+c.id+'');
+    await page.goto('/studio/?template='+c.id+'&project=case-'+c.id+'');
     const frame=page.frameLocator('#liveFrame');
     await expect(frame.locator(c.site+' .hero')).toBeAttached();
     await expect(frame.locator(c.lineupSelector)).toHaveCount(c.lineup);
@@ -32,13 +32,34 @@ for(const c of cases){
     expect(visit.html).toContain('timeline-row');
     const publishedMarkup=visit.html.replace(/<script[\s\S]*?<\/script>/gi,'').replace(/<style[\s\S]*?<\/style>/gi,'');
     expect(publishedMarkup).not.toMatch(/contenteditable=/);
+    if(['05-live-poster','06-band-live'].includes(c.id)){
+      await expect(frame.locator(c.rowSelector).first()).toBeVisible();
+      await page.route('https://visitor.test/event',route=>route.fulfill({contentType:'text/html',body:visit.html}));
+      await page.goto('https://visitor.test/event');
+      await expect(page.locator(c.rowSelector)).toHaveCount(c.rows);
+      await expect(page.locator(c.rowSelector).first()).toBeVisible();
+    }
     expect(errors).toEqual([]);
   });
 }
 
+test('05 mobile programme keeps descriptions in the time column',async({page})=>{
+  await page.goto('/studio/preview.html?template=05-live-poster&project=programme-layout');
+  const rows=page.frameLocator('#previewFrame').locator('body[data-oe-ready] .live-running-order');
+  await expect(rows).toHaveCount(6);
+  for(const width of [360,390,820]){
+    await page.setViewportSize({width,height:844});
+    await expect.poll(()=>rows.evaluateAll(items=>items.every(row=>{
+      const time=row.querySelector('time').getBoundingClientRect();
+      const copy=row.querySelector('time + div').getBoundingClientRect();
+      return copy.width>row.clientWidth/2&&copy.left===time.left&&copy.top>=time.bottom&&row.scrollWidth<=row.clientWidth;
+    }))).toBe(true);
+  }
+});
+
 test('05 mobile ticket price sits at the right edge of the card',async({page})=>{
   await page.setViewportSize({width:390,height:844});
-  await page.goto('/v8/?template=05-live-poster&project=mobile-ticket-price');
+  await page.goto('/studio/?template=05-live-poster&project=mobile-ticket-price');
   const frame=page.frameLocator('#liveFrame');
   await expect(frame.locator('.live-pass').first()).toBeAttached();
   const layout=await frame.locator('.live-pass').first().evaluate(card=>{
@@ -51,7 +72,7 @@ test('05 mobile ticket price sits at the right edge of the card',async({page})=>
 
 test('06 mobile community image keeps a right inset',async({page})=>{
   await page.setViewportSize({width:390,height:844});
-  await page.goto('/v8/?template=06-band-live&project=mobile-06-community');
+  await page.goto('/studio/?template=06-band-live&project=mobile-06-community');
   const frame=page.frameLocator('#liveFrame');
   const card=frame.locator('.bl-follow').first();
   await expect(card).toBeAttached();
@@ -63,7 +84,7 @@ test('06 mobile community image keeps a right inset',async({page})=>{
 });
 
 test('07 header centers the brand and leaves room below the nav',async({page})=>{
-  await page.goto('/v8/?template=07-tea-party&project=header-07-center');
+  await page.goto('/studio/?template=07-tea-party&project=header-07-center');
   const frame=page.frameLocator('#liveFrame');
   await expect(frame.locator('.tp-site .nav .brand')).toBeAttached();
   const layout=await frame.locator('.tp-site .nav .wrap').evaluate(wrap=>{
@@ -83,7 +104,7 @@ test('07 header centers the brand and leaves room below the nav',async({page})=>
 test('07 mobile ticket keeps the price below the image row',async({page})=>{
   await page.setViewportSize({width:390,height:844});
   const project='mobile-07-ticket';
-  await page.goto('/v8/?template=07-tea-party&project='+project);
+  await page.goto('/studio/?template=07-tea-party&project='+project);
   await page.waitForTimeout(900);
   await page.evaluate((key)=>{
     const state=JSON.parse(localStorage.getItem(key)||'{}');
@@ -108,7 +129,7 @@ test('07 mobile ticket keeps the price below the image row',async({page})=>{
 
 test('08 mobile dock hides only while editing',async({page})=>{
   await page.setViewportSize({width:390,height:844});
-  await page.goto('/v8/?template=08-birthday&project=mobile-08-dock');
+  await page.goto('/studio/?template=08-birthday&project=mobile-08-dock');
   const frame=page.frameLocator('#liveFrame');
   const dock=frame.locator('.bd-site .mobile-dock');
   await expect(dock).toBeHidden();
@@ -120,7 +141,7 @@ test('08 mobile dock hides only while editing',async({page})=>{
 test('08 guide headline stays on one line on phone and desktop',async({page})=>{
   for(const width of [390,1440]){
     await page.setViewportSize({width,height:900});
-    await page.goto('/v8/?template=08-birthday&project=guide-headline-'+width);
+    await page.goto('/studio/?template=08-birthday&project=guide-headline-'+width);
     if(width<760)await page.locator('#mNativeApp [data-page="guide"]').click();
     else await page.locator('.page-nav [data-page="guide"]').click();
     const heading=page.frameLocator('#liveFrame').locator('.bd-guide-stack .head h2');
@@ -134,7 +155,7 @@ test('08 guide headline stays on one line on phone and desktop',async({page})=>{
 });
 
 test('02 desktop quick index has four cards and the community rail hides its scrollbar',async({page})=>{
-  await page.goto('/v8/?template=02-scrapbook&project=desktop-02-community');
+  await page.goto('/studio/?template=02-scrapbook&project=desktop-02-community');
   const frame=page.frameLocator('#liveFrame');
   const rail=frame.locator('.trip-community .community').first();
   const quick=frame.locator('.trip-index .quick-grid').first();
@@ -168,7 +189,7 @@ test('02 desktop quick index has four cards and the community rail hides its scr
 });
 
 test('07 keeps the desktop brand centered on legacy saved pages',async({page})=>{
-  await page.goto('/v8/?template=07-tea-party&project=legacy-07-nav');
+  await page.goto('/studio/?template=07-tea-party&project=legacy-07-nav');
   await expect(page.locator('#liveFrame')).toBeAttached();
   const frame=page.frameLocator('#liveFrame');
   await expect(frame.locator('.tp-site .brand')).toBeAttached();
@@ -184,7 +205,7 @@ test('07 keeps the desktop brand centered on legacy saved pages',async({page})=>
 
 test('07 hero status and kicker sit clear of the menu border',async({page})=>{
   await page.setViewportSize({width:390,height:844});
-  await page.goto('/v8/?template=07-tea-party&project=mobile-07-kicker');
+  await page.goto('/studio/?template=07-tea-party&project=mobile-07-kicker');
   const frame=page.frameLocator('#liveFrame');
   const badge=frame.locator('.tp-menu .event-status-badge').first();
   await expect(badge).toBeAttached();
@@ -202,7 +223,7 @@ test('07 hero status and kicker sit clear of the menu border',async({page})=>{
 
 test('07 mobile hero art leaves the same side margin as the dates table',async({page})=>{
   await page.setViewportSize({width:390,height:844});
-  await page.goto('/v8/?template=07-tea-party&project=mobile-07-hero-art');
+  await page.goto('/studio/?template=07-tea-party&project=mobile-07-hero-art');
   const frame=page.frameLocator('#liveFrame');
   const art=frame.locator('.tp-menu .hero-art').first();
   const rows=frame.locator('.tp-menu .tp-rows').first();
@@ -218,7 +239,7 @@ test('07 mobile hero art leaves the same side margin as the dates table',async({
 
 test('07 community keeps its last link clear of the card edge',async({page})=>{
   await page.setViewportSize({width:390,height:844});
-  await page.goto('/v8/?template=07-tea-party&project=mobile-07-community');
+  await page.goto('/studio/?template=07-tea-party&project=mobile-07-community');
   const frame=page.frameLocator('#liveFrame');
   const section=frame.locator('#community').first();
   await expect(section).toBeAttached();
@@ -233,7 +254,7 @@ test('07 community keeps its last link clear of the card edge',async({page})=>{
 
 test('07 has no duplicate mobile navigation dock',async({page})=>{
   await page.setViewportSize({width:430,height:900});
-  await page.goto('/v8/?template=07-tea-party&project=mobile-07-dock');
+  await page.goto('/studio/?template=07-tea-party&project=mobile-07-dock');
   const frame=page.frameLocator('#liveFrame');
   await expect(frame.locator('.tp-site .nav .links')).toBeAttached();
   await expect(frame.locator('.tp-site .mobile-dock')).toHaveCount(0);
@@ -241,7 +262,7 @@ test('07 has no duplicate mobile navigation dock',async({page})=>{
 
 test('07 mobile header centers the brand with breathing room',async({page})=>{
   await page.setViewportSize({width:390,height:844});
-  await page.goto('/v8/?template=07-tea-party&project=mobile-07-header');
+  await page.goto('/studio/?template=07-tea-party&project=mobile-07-header');
   const frame=page.frameLocator('#liveFrame');
   await expect(frame.locator('.tp-site .nav .brand')).toBeAttached();
   const layout=await frame.locator('.tp-site .nav .wrap').evaluate(wrap=>{
@@ -256,7 +277,7 @@ test('07 mobile header centers the brand with breathing room',async({page})=>{
 
 test('06 mobile ticket keeps its title horizontal beside the price',async({page})=>{
   await page.setViewportSize({width:390,height:844});
-  await page.goto('/v8/?template=06-band-live&project=mobile-06-ticket');
+  await page.goto('/studio/?template=06-band-live&project=mobile-06-ticket');
   const frame=page.frameLocator('#liveFrame');
   await expect(frame.locator('#tickets .bl-ticket').first()).toBeAttached();
   const layout=await frame.locator('#tickets .bl-ticket').first().evaluate(ticket=>{
@@ -273,7 +294,7 @@ test('06 mobile ticket keeps its title horizontal beside the price',async({page}
 test('05 mobile community card keeps readable text beside its image',async({page})=>{
   await page.setViewportSize({width:390,height:844});
   const project='mobile-community-card';
-  await page.goto('/v8/?template=05-live-poster&project='+project);
+  await page.goto('/studio/?template=05-live-poster&project='+project);
   await page.waitForTimeout(900);
   await page.evaluate((key)=>{
     const state=JSON.parse(localStorage.getItem(key)||'{}');
@@ -297,7 +318,7 @@ test('05 mobile community card keeps readable text beside its image',async({page
 test('05 mobile ticket art sits between the copy and the price',async({page})=>{
   await page.setViewportSize({width:390,height:844});
   const project='mobile-pass-art';
-  await page.goto('/v8/?template=05-live-poster&project='+project);
+  await page.goto('/studio/?template=05-live-poster&project='+project);
   await page.waitForTimeout(900);
   await page.evaluate((key)=>{
     const state=JSON.parse(localStorage.getItem(key)||'{}');
@@ -318,7 +339,7 @@ test('05 mobile ticket art sits between the copy and the price',async({page})=>{
 });
 
 test('05 info labels keep their own column instead of touching the value',async({page})=>{
-  await page.goto('/v8/?template=05-live-poster&project=info-label-columns');
+  await page.goto('/studio/?template=05-live-poster&project=info-label-columns');
   const frame=page.frameLocator('#liveFrame');
   await expect(frame.locator('.ls-info')).toBeAttached();
   const rows=await frame.locator('.ls-info .pill').evaluateAll(pills=>pills.map(pill=>{
@@ -352,7 +373,7 @@ for(const id of ['05-live-poster','06-band-live','07-tea-party','08-birthday']){
     await page.setViewportSize({width:390,height:844});
     const cloud=await useCloudPublisher(page);
     await signInCloud(page,cloud,'wide-'+id);
-    await page.goto('/v8/?template='+id+'&project=wide-1');
+    await page.goto('/studio/?template='+id+'&project=wide-1');
     await expect(page.frameLocator('#liveFrame').locator('.hero')).toBeAttached();
     await page.waitForTimeout(800);
     const widths=await page.evaluate(()=>{const d=document.querySelector('#liveFrame').contentDocument;return {frame:d.documentElement.scrollWidth,page:document.documentElement.scrollWidth}});
@@ -413,7 +434,7 @@ test('small-event templates are created like every other template, with no extra
   await expect(page.locator('#createDialog input:visible')).toHaveCount(1);
   await page.locator('#createProjectName').fill('周末茶会');
   await page.locator('#createForm button[type=submit]').click();
-  await page.waitForURL(/\/v8\//);
+  await page.waitForURL(/\/studio\//);
   await expect(page.frameLocator('#liveFrame').locator('.tp-site .hero')).toBeAttached();
   await page.waitForTimeout(900);
   await expect(page.locator('dialog[open]')).toHaveCount(0);

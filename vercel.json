@@ -1,6 +1,10 @@
 {
   "cleanUrls": true,
   "trailingSlash": false,
+  "redirects": [
+    {"source": "/v8", "destination": "/studio", "permanent": false},
+    {"source": "/v8/:path+", "destination": "/studio/:path+", "permanent": false}
+  ],
   "headers": [
     {
       "source": "/(.*)",

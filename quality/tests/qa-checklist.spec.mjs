@@ -84,7 +84,7 @@ test('visitor pages contain no internal design explanation copy and renderer has
   const errors=[];
   page.on('pageerror',e=>errors.push(e.message));
   page.on('console',m=>{if(m.type()==='error')errors.push(m.text())});
-  await page.goto('/v8/');
+  await page.goto('/studio/');
   const frame=page.frameLocator('#liveFrame');
   await expect(frame.locator('.hero')).toBeVisible();
 
@@ -100,7 +100,7 @@ test('visitor pages contain no internal design explanation copy and renderer has
 for(const width of [1440,1024,768,430,390]){
   test('visitor layout has no horizontal overflow at '+width+'px',async({page})=>{
     await page.setViewportSize({width:1800,height:1100});
-    await page.goto('/v8/');
+    await page.goto('/studio/');
     await page.locator('#canvas').evaluate((el,width)=>{
       el.style.width=width+'px';
       el.style.maxWidth='none';
@@ -123,7 +123,7 @@ for(const width of [1440,1024,768,430,390]){
 
 test('reduced-motion mode is present and core navigation remains usable',async({page})=>{
   await page.emulateMedia({reducedMotion:'reduce'});
-  await page.goto('/v8/');
+  await page.goto('/studio/');
   const frame=page.frameLocator('#liveFrame');
   await expect(frame.locator('.hero')).toBeVisible();
   const reduce=await frame.locator('html').evaluate(()=>matchMedia('(prefers-reduced-motion: reduce)').matches);

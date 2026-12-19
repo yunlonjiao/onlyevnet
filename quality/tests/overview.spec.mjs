@@ -41,7 +41,7 @@ test('start page shows counts, waiting circles and unpublished changes',async({p
 test('the publish dialog lists what is still missing, and stays out of the way',async({page})=>{
   const cloud=await useCloudPublisher(page);
   await signInCloud(page,cloud,'checks-organizer');
-  await page.goto('/v8/?template=01-ip-only&project=checks-1');
+  await page.goto('/studio/?template=01-ip-only&project=checks-1');
   await expect(page.frameLocator('#liveFrame').locator('.hero')).toBeAttached();
   await page.locator('#publishBtn').click();
   const list=page.locator('#publishChecks');

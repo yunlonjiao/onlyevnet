@@ -1,3 +1,6 @@
+import { ensureProjectState, trashRetentionMs, trashTiming } from './state.js';
+import { currentProjectSite } from '../sites/access.js';
+import { purgeSiteCache } from '../sites/cache.js';
 import { json } from '../core/http.js';
 import { now, id } from '../core/ids.js';
 import { bodyJson, cleanText } from '../core/validation.js';
@@ -7,10 +10,57 @@ import { currentProjectId, projectCookie, emptyProjectCookie } from './access.js
 import { seedProject } from './seed.js';
 import { mediaKeysFromValue } from '../media/keys.js';
 
-export async function ensureProjectState(env,projectId,userId){const t=now();await env.DB.prepare(`INSERT INTO project_state(project_id,user_id,created_at,updated_at) VALUES(?,?,?,?) ON CONFLICT(project_id) DO NOTHING`).bind(projectId,userId,t,t).run()}
 
-export async function createProject(req,env){const u=await requireUser(req,env);await rateLimit(env,'project:'+u.id,60,3600);const b=await bodyJson(req),name=cleanText(b.name,160),localId=cleanText(b.localProjectId,80);if(!name)return json({ok:false,error:'请填写活动名称'},400);if(localId){const found=await env.DB.prepare('SELECT p.id,p.name FROM projects p LEFT JOIN project_state ps ON ps.project_id=p.id WHERE p.user_id=? AND p.local_project_id=? AND (ps.project_id IS NULL OR ps.deleted_at IS NULL)').bind(u.id,localId).first();if(found)return json({ok:true,project:{id:found.id,name:found.name},reused:true},200,{'set-cookie':projectCookie(found.id)})}const pid=id('prj'),created=now(),cfg=seedProject(name,cleanText(b.eventDate,120),cleanText(b.eventLocation,200),cleanText(b.template,40));if(b.template)cfg.templateId=cleanText(b.template,40);await env.DB.batch([env.DB.prepare('INSERT INTO projects(id,user_id,name,config_json,created_at,updated_at,local_project_id) VALUES(?,?,?,?,?,?,?)').bind(pid,u.id,name,JSON.stringify(cfg),created,created,localId||null),env.DB.prepare('INSERT INTO project_state(project_id,user_id,created_at,updated_at) VALUES(?,?,?,?)').bind(pid,u.id,created,created)]);return json({ok:true,project:{id:pid,name},config:cfg},201,{'set-cookie':projectCookie(pid)})}
+export async function createProject(req,env) {
+  const user = await requireUser(req,env);
+  await rateLimit(env,'project:'+user.id,60,3600);
+  const body = await bodyJson(req);
+  const name = cleanText(body.name,160);
+  const localId = cleanText(body.localProjectId,80) || null;
+  if (!name) return json({ok:false,error:'请填写活动名称'},400);
+  const pid = id('prj'), created = now();
+  const template = cleanText(body.template,40);
+  const config = seedProject(name,cleanText(body.eventDate,120),cleanText(body.eventLocation,200),template);
+  if (template) config.templateId = template;
+  const match = 'SELECT p.id,p.name FROM projects p LEFT JOIN project_state ps ON ps.project_id=p.id ' +
+    'WHERE p.user_id=? AND p.local_project_id=? AND ps.deleted_at IS NULL';
+  await env.DB.batch([
+    env.DB.prepare('INSERT INTO projects(id,user_id,name,config_json,created_at,updated_at,local_project_id) ' +
+      'SELECT ?,?,?,?,?,?,? WHERE NOT EXISTS (' + match + ')')
+      .bind(pid,user.id,name,JSON.stringify(config),created,created,localId,user.id,localId),
+    env.DB.prepare('INSERT INTO project_state(project_id,user_id,created_at,updated_at) ' +
+      'SELECT id,user_id,created_at,updated_at FROM projects WHERE id=?').bind(pid)
+  ]);
+  const project = localId ? await env.DB.prepare(match+' ORDER BY p.created_at,p.id LIMIT 1').bind(user.id,localId).first() : {id:pid,name};
+  const reused = project.id !== pid;
+  return json({ok:true,project,...(reused ? {reused:true} : {config})},reused ? 200 : 201,{'set-cookie':projectCookie(project.id)});
+}
+
 export async function duplicateProject(req,env,pid){const u=await requireUser(req,env),p=await env.DB.prepare('SELECT p.* FROM projects p LEFT JOIN project_state ps ON ps.project_id=p.id WHERE p.id=? AND p.user_id=? AND (ps.project_id IS NULL OR ps.deleted_at IS NULL)').bind(pid,u.id).first();if(!p)return json({ok:false,error:'活动项目不存在'},404);let cfg={};try{cfg=JSON.parse(p.config_json||'{}')}catch{cfg=seedProject(p.name)};cfg.visitorSiteUrl='';const newId=id('prj'),created=now(),name=cleanText((p.name||'活动')+' - 副本',160);cfg.eventName=name;await env.DB.batch([env.DB.prepare('INSERT INTO projects(id,user_id,name,config_json,created_at,updated_at) VALUES(?,?,?,?,?,?)').bind(newId,u.id,name,JSON.stringify(cfg),created,created),env.DB.prepare('INSERT INTO project_state(project_id,user_id,created_at,updated_at) VALUES(?,?,?,?)').bind(newId,u.id,created,created)]);for(const key of mediaKeysFromValue(cfg))await env.DB.prepare('INSERT OR IGNORE INTO project_media(project_id,object_key,created_at) VALUES(?,?,?)').bind(newId,key,created).run();return json({ok:true,project:{id:newId,name}},201)}
 export async function openProject(req,env,pid){const u=await requireUser(req,env),p=await env.DB.prepare(`SELECT p.id,p.name FROM projects p LEFT JOIN project_state ps ON ps.project_id=p.id WHERE p.id=? AND (p.user_id=? OR EXISTS(SELECT 1 FROM project_members m WHERE m.project_id=p.id AND m.user_id=?)) AND (ps.project_id IS NULL OR ps.deleted_at IS NULL)`).bind(pid,u.id,u.id).first();if(!p)return json({ok:false,error:'活动项目不存在'},404);return json({ok:true,project:p},200,{'set-cookie':projectCookie(pid)})}
-export async function deleteProject(req,env,pid){const u=await requireUser(req,env),p=await env.DB.prepare('SELECT id FROM projects WHERE id=? AND user_id=?').bind(pid,u.id).first();if(!p)return json({ok:false,error:'活动项目不存在'},404);await ensureProjectState(env,pid,u.id);await env.DB.prepare('UPDATE project_state SET deleted_at=?,updated_at=? WHERE project_id=? AND user_id=?').bind(now(),now(),pid,u.id).run();const extra=currentProjectId(req)===pid?{'set-cookie':emptyProjectCookie()}:{};return json({ok:true},200,extra)}
-export async function restoreProject(req,env,pid){const u=await requireUser(req,env),p=await env.DB.prepare('SELECT p.id FROM projects p JOIN project_state ps ON ps.project_id=p.id WHERE p.id=? AND p.user_id=? AND ps.deleted_at IS NOT NULL').bind(pid,u.id).first();if(!p)return json({ok:false,error:'回收站中没有这个项目'},404);await env.DB.prepare('UPDATE project_state SET deleted_at=NULL,updated_at=? WHERE project_id=? AND user_id=?').bind(now(),pid,u.id).run();return json({ok:true})}
+export async function deleteProject(req,env,pid){
+  const user=await requireUser(req,env);
+  const project=await env.DB.prepare('SELECT id,config_json FROM projects WHERE id=? AND user_id=?').bind(pid,user.id).first();
+  if(!project)return json({ok:false,error:'活动项目不存在'},404);
+  await ensureProjectState(env,pid,user.id);
+  const site=await currentProjectSite(req,env,user,project);
+  const time=now();
+  const changes=[
+    env.DB.prepare('UPDATE project_state SET deleted_at=COALESCE(deleted_at,?),published_at=NULL,published_config_json=NULL,updated_at=? WHERE project_id=? AND user_id=? RETURNING deleted_at').bind(time,time,pid,user.id),
+    env.DB.prepare('DELETE FROM project_publications WHERE project_id=?').bind(pid),
+    env.DB.prepare("UPDATE projects SET config_json=json_set(config_json,'$.visitorSiteUrl','') WHERE id=?").bind(pid)
+  ];
+  if(site)changes.push(env.DB.prepare("UPDATE sites SET status='paused',updated_at=? WHERE id=?").bind(time,site.id));
+  const [removed]=await env.DB.batch(changes);
+  if(site)await purgeSiteCache(req,env,site.slug);
+  return json({ok:true,deletedAt:removed.results[0].deleted_at,...trashTiming(removed.results[0].deleted_at,time)},200,currentProjectId(req)===pid?{'set-cookie':emptyProjectCookie()}:{});
+}
+export async function restoreProject(req,env,pid){
+  const user=await requireUser(req,env);
+  const cutoff=new Date(Date.now()-trashRetentionMs).toISOString();
+  const restored=await env.DB.prepare(
+    'UPDATE project_state SET deleted_at=NULL,updated_at=? WHERE project_id=? AND user_id=? AND deleted_at>? RETURNING project_id'
+  ).bind(now(),pid,user.id,cutoff).first();
+  if(!restored)return json({ok:false,error:'回收站中没有这个项目或已超过 30 天'},404);
+  return json({ok:true});
+}

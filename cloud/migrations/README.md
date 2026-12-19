@@ -1,6 +1,8 @@
 ﻿# D1 migrations
 
-`0001_init.sql` is the current schema captured as the initial migration.
+`0001_init.sql` captures the initial database. The current schema is in ../schema.sql.
+The local npm test command compares the ordered migrations with a fresh schema in memory.
+0005_site_version_stages.sql adds publication revisions and the stage history for future releases.
 
 Do not keep changing `0001_init.sql` after it has been applied to a shared database.
 Add a new numbered migration instead:

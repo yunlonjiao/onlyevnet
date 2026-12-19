@@ -53,7 +53,7 @@ const reviewInPage=()=>{
 };
 
 async function review(page,id){
-  await page.goto('/v8/?template='+id+'&embed=preview');
+  await page.goto('/studio/?template='+id+'&embed=preview');
   await page.frameLocator('#liveFrame').locator('.hero,.cc-catalogue').first().waitFor({state:'attached'});
   await page.evaluate(()=>document.querySelector('#liveFrame').contentDocument.querySelector('#loader')?.remove());
   await page.waitForTimeout(900);
@@ -74,7 +74,7 @@ for(const size of sizes){
 test('stage and small-event templates (05-08) have no circle or booth pages',async({page})=>{
   test.setTimeout(120000);
   for(const id of ids.slice(2)){
-    await page.goto('/v8/?template='+id+'&embed=preview');
+    await page.goto('/studio/?template='+id+'&embed=preview');
     await page.frameLocator('#liveFrame').locator('.hero,.cc-catalogue').first().waitFor({state:'attached'});
     await page.waitForTimeout(500);
     const frame=page.frames().find(f=>f.url().includes('render.html'));
@@ -89,7 +89,7 @@ test('04 catalogue book: every page spread passes the same review, on desktop an
   await page.addInitScript(()=>{try{sessionStorage.clear()}catch{}});
   for(const size of sizes){
     await page.setViewportSize({width:size.width,height:size.height});
-    await page.goto('/v8/?template=04-creator-catalogue&embed=preview');
+    await page.goto('/studio/?template=04-creator-catalogue&embed=preview');
     await page.frameLocator('#liveFrame').locator('.cb-book').waitFor({state:'attached'});
     await page.evaluate(()=>document.querySelector('#liveFrame').contentDocument.querySelector('#loader')?.remove());
     const frame=page.frames().find(f=>f.url().includes('render.html'));

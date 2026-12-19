@@ -4,7 +4,7 @@ import {useCloudPublisher,signInCloud,visitSite} from './cloud-publisher.mjs';
 test.use({viewport:{width:1440,height:900}});
 
 async function publish(page,cloud,slug,template='01-ip-only'){
-  await page.goto('/v8/?template='+template+'&project=growth-'+slug);
+  await page.goto('/studio/?template='+template+'&project=growth-'+slug);
   await expect(page.frameLocator('#liveFrame').locator('.hero')).toBeAttached();
   await page.locator('#publishBtn').click();
   await page.locator('#publishSlug').fill(slug);
@@ -15,7 +15,7 @@ async function publish(page,cloud,slug,template='01-ip-only'){
 test('the share dialog shows a scannable QR code for the published site',async({page})=>{
   const cloud=await useCloudPublisher(page);
   await signInCloud(page,cloud,'qr-organizer');
-  await page.goto('/v8/?template=01-ip-only&project=growth-qr');
+  await page.goto('/studio/?template=01-ip-only&project=growth-qr');
   await expect(page.frameLocator('#liveFrame').locator('.hero')).toBeAttached();
   await page.locator('#shareBtn').click();
   await expect(page.locator('#shareQr')).toHaveCount(0);
@@ -142,7 +142,7 @@ test('visitors can ask a question and the answer shows up as a public FAQ',async
 test('staged reveal: pages that are not public yet are not served, and appear when their time comes',async({page})=>{
   const cloud=await useCloudPublisher(page);
   await signInCloud(page,cloud,'stage-organizer');
-  await page.goto('/v8/?template=03-creator-market&project=growth-stage');
+  await page.goto('/studio/?template=03-creator-market&project=growth-stage');
   await expect(page.frameLocator('#liveFrame').locator('.hero')).toBeAttached();
   await page.locator('#publishBtn').click();
   await page.locator('#publishSlug').fill('stage-site');
@@ -156,7 +156,10 @@ test('staged reveal: pages that are not public yet are not served, and appear wh
   await expect(page.locator('#publishStatus')).toHaveText('网站已上线',{timeout:20000});
   const base=JSON.parse(cloud.requests.find(r=>r.method==='POST'&&r.path==='/api/sites').body).html;
   expect(base).not.toContain('浮光工房');
-  expect(cloud.requests.some(r=>r.method==='PUT'&&/\/stages$/.test(r.path))).toBe(true);
+  const batch=JSON.parse(cloud.requests.find(r=>r.method==='POST'&&r.path==='/api/sites').body);
+  expect(batch.version).toBeTruthy();
+  expect(batch.stages).toHaveLength(1);
+  expect(batch.stages[0].html).toContain('浮光工房');
   expect((await visitSite(cloud,'stage-site')).html).not.toContain('浮光工房');
   // the editor itself still has the full page
   await expect(page.frameLocator('#liveFrame').locator('#booths')).toHaveCount(1);
@@ -206,7 +209,7 @@ test('sign-up forms can be created, filled by a visitor, reviewed and exported',
 test('live updates and recap: the editor builds the section and it ships in the exported page',async({page})=>{
   const cloud=await useCloudPublisher(page);
   await signInCloud(page,cloud,'recap-organizer');
-  await page.goto('/v8/?template=03-creator-market&project=growth-recap');
+  await page.goto('/studio/?template=03-creator-market&project=growth-recap');
   const frame=page.frameLocator('#liveFrame');
   await expect(frame.locator('.hero')).toBeAttached();
   await expect(frame.locator('#recap')).toHaveCount(0);
@@ -275,7 +278,7 @@ test('the feedback and share dialogs keep their content away from the edges',asy
   const box=await page.locator('#feedbackDialog').boundingBox(),area=await page.locator('#feedbackText').boundingBox();
   expect(area.x-box.x).toBeGreaterThanOrEqual(12);
   expect(box.x+box.width-(area.x+area.width)).toBeGreaterThanOrEqual(12);
-  await page.goto('/v8/?template=01-ip-only&project=dialog-1');
+  await page.goto('/studio/?template=01-ip-only&project=dialog-1');
   await expect(page.frameLocator('#liveFrame').locator('.hero')).toBeAttached();
   await page.locator('#shareBtn').click();
   const title=await page.locator('#shareDialog [data-seo-field="ogTitle"]').boundingBox();
@@ -299,7 +302,7 @@ test('help opens inside the page, not in a new tab',async({page,context})=>{
 test('publishing starts from default share settings and the organizer can change or reset them',async({page})=>{
   const cloud=await useCloudPublisher(page);
   await signInCloud(page,cloud,'share-default');
-  await page.goto('/v8/?template=01-ip-only&project=growth-share-default');
+  await page.goto('/studio/?template=01-ip-only&project=growth-share-default');
   await expect(page.frameLocator('#liveFrame').locator('.hero')).toBeAttached();
   await page.locator('#publishBtn').click();
   await expect(page.locator('#publishShareMode')).toContainText('使用默认');

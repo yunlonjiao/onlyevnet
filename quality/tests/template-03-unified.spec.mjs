@@ -15,11 +15,11 @@ const legacyProject={
 
 async function openStudio(page,project,seed){
   if(seed){
-    await page.goto('/v8/render.html');
+    await page.goto('/studio/render.html');
     await page.evaluate(([k,v])=>localStorage.setItem(k,JSON.stringify(v)),['onlyevent-studio-v8:03-creator-market:'+project+':iframe',seed]);
   }
   const errors=[];page.on('pageerror',e=>errors.push(e.message));
-  await page.goto('/v8/?template=03-creator-market&project='+project);
+  await page.goto('/studio/?template=03-creator-market&project='+project);
   const frame=page.frameLocator('#liveFrame');
   await expect(frame.locator('.cm-site')).toBeAttached();
   return {frame,errors};
@@ -82,7 +82,7 @@ test('03 spotlight tiles open the booth page in preview',async({page})=>{
 });
 
 for(const id of ['01-ip-only','02-scrapbook','03-creator-market'])test(id+' exported visitor HTML runs on its own',async({page,browser})=>{
-  await page.goto('/v8/?template='+id+'&project=export-runs-'+id);
+  await page.goto('/studio/?template='+id+'&project=export-runs-'+id);
   await expect(page.frameLocator('#liveFrame').locator('[data-oe-field="eventName"]').first()).toBeAttached();
   const html=await page.evaluate(()=>new Promise(resolve=>{
     addEventListener('message',e=>{if(e.data?.type==='OE_EXPORT_HTML_RESULT')resolve(e.data.html)});
@@ -91,12 +91,30 @@ for(const id of ['01-ip-only','02-scrapbook','03-creator-market'])test(id+' expo
   expect(html).not.toContain('<\\/script>');
   const visitor=await browser.newPage();
   const errors=[];visitor.on('pageerror',e=>errors.push(e.message));
-  await visitor.setContent(html);
+  const published='https://visitor.test/event';
+  await visitor.route(published,route=>route.fulfill({contentType:'text/html',body:html}));
+  await visitor.goto(published,{waitUntil:'domcontentloaded'});
   expect(await visitor.evaluate(()=>{try{new Function(document.scripts[document.scripts.length-1].textContent);return true}catch{return false}})).toBe(true);
-  // Use the real link handler; the entry gate may still cover the page.
-  await visitor.evaluate(()=>document.querySelector('#skip')?.click());
-  await visitor.evaluate(()=>document.querySelector('a[data-page-link="booths"]').click());
+  async function openBooths(){
+    await visitor.locator('#skip').click();
+    await expect(visitor.locator('#loader')).toBeHidden();
+    await visitor.locator('[data-page-link="booths"]:visible').first().click();
+  }
+  await openBooths();
   await expect(visitor.locator('#booths')).toBeVisible();
+  const directory=visitor.locator('#booths');
+  const favorite=directory.locator('[data-favorite-booth]:visible').first();
+  await favorite.click();
+  await expect(favorite).toHaveAttribute('aria-pressed','true');
+  await directory.locator('[data-view-booth-products]:visible').first().click();
+  const wish=directory.locator('[data-wishlist-product]:visible').first();
+  await wish.click();
+  await expect(wish).toHaveAttribute('aria-pressed','true');
+  await visitor.reload({waitUntil:'domcontentloaded'});
+  await openBooths();
+  await expect(favorite).toHaveAttribute('aria-pressed','true');
+  await directory.locator('[data-view-booth-products]:visible').first().click();
+  await expect(wish).toHaveAttribute('aria-pressed','true');
   if(id==='03-creator-market'){
     await visitor.evaluate(()=>document.querySelector('a[data-page-link="home"]').click());
     await expect(visitor.locator('.cm-tile')).toHaveCount(6);

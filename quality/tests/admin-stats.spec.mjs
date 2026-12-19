@@ -1,13 +1,35 @@
 import {test,expect} from './fixtures.mjs';
 import worker from '../../cloud/src/worker.js';
+import {siteTracker} from '../../cloud/src/stats.js';
 import {useCloudPublisher,signInCloud} from './cloud-publisher.mjs';
 
 test.use({viewport:{width:1440,height:900}});
 
+test('catalogue navigation does not count as a ticket click',async({page})=>{
+  await page.evaluate(()=>{
+    window.clickReports=[];
+    navigator.sendBeacon=(_url,payload)=>{
+      window.clickReports.push(payload.text().then(JSON.parse));
+      return true;
+    };
+  });
+  await page.setContent(`
+    <a href="#map" class="cb-buy cb-nav">导航到场馆</a>
+    <a href="#tickets" class="cb-buy ticket-purchase-link">购买门票</a>
+    ${siteTracker('catalogue')}
+  `);
+  await page.locator('.cb-nav').click();
+  await page.locator('.ticket-purchase-link').click();
+  const reports=await page.evaluate(()=>Promise.all(window.clickReports));
+  expect(reports.filter(r=>r.target==='ticket')).toEqual([
+    {slug:'catalogue',target:'ticket',key:'ticket',label:'购买门票'}
+  ]);
+});
+
 test('statistics page shows the counts of a published site',async({page})=>{
   const cloud=await useCloudPublisher(page);
   await signInCloud(page,cloud,'stats-organizer');
-  await page.goto('/v8/?template=01-ip-only&project=stats-01');
+  await page.goto('/studio/?template=01-ip-only&project=stats-01');
   await expect(page.frameLocator('#liveFrame').locator('.hero')).toBeVisible();
   await page.locator('#publishBtn').click();
   await page.locator('#publishSlug').fill('stats-demo');
@@ -40,6 +62,12 @@ test('statistics page shows the counts of a published site',async({page})=>{
   await expect(page.locator('#statsClickBooths')).toContainText('2 次');
   await expect(page.locator('#statsClickProducts')).toContainText('星空画集');
   await expect(page.locator('#statsClickTickets')).toContainText('购买门票');
+  await cloud.env.DB.prepare("UPDATE sites SET status='paused' WHERE slug=?").bind('stats-demo').run();
+  await page.reload();
+  await page.locator('[data-admin-page="stats"]').click();
+  await expect(page.locator('#statsMessage')).toContainText('网站当前未上线');
+  await expect(page.locator('#statsCards')).toBeVisible();
+  await expect(page.locator('#statTotal')).toHaveText('5');
 });
 
 test.describe('statistics on a phone',()=>{
@@ -48,7 +76,7 @@ test.describe('statistics on a phone',()=>{
   test('cards, channels and chart fit without sideways scrolling',async({page})=>{
     const cloud=await useCloudPublisher(page);
     await signInCloud(page,cloud,'stats-phone');
-    await page.goto('/v8/?template=01-ip-only&project=stats-phone-1');
+    await page.goto('/studio/?template=01-ip-only&project=stats-phone-1');
     await expect(page.frameLocator('#liveFrame').locator('.hero')).toBeVisible();
     await page.locator('#mNativeApp [data-mn-publish]').click();
     await page.locator('#publishSlug').fill('stats-phone');

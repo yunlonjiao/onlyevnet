@@ -8,7 +8,7 @@ test.use({viewport:{width:1440,height:900}});
 
 // The public form calls its own origin, so those calls are sent into the same in-memory Worker.
 async function routeSameOrigin(page,env){
-  await page.route('http://127.0.0.1:4173/api/**',async route=>{
+  await page.route('/api/**',async route=>{
     const req=route.request(),body=['GET','HEAD'].includes(req.method())?undefined:req.postDataBuffer()||undefined;
     const res=await worker.fetch(new Request(req.url(),{method:req.method(),headers:req.headers(),body}),env);
     await route.fulfill({status:res.status,headers:Object.fromEntries(res.headers),body:Buffer.from(await res.arrayBuffer())});

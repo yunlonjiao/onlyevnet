@@ -24,12 +24,12 @@ const rel = (path) => path.replace(ROOT + '\\', '').replace(ROOT + '/', '').repl
 const read = (path) => readFileSync(path, 'utf8');
 const importsOf = (text) => [...text.matchAll(/(?:import|export)\s+(?:[^'"]*?\s+from\s+)?['"]([^'"]+)['"]/g)].map((m) => m[1]);
 
-const files = walk(ROOT);
-const sourceFiles = files.filter((path) => /\.(js|mjs|html)$/.test(path) && rel(path).startsWith('v8/'));
-const templateFiles = sourceFiles.filter((path) => rel(path).startsWith('v8/templates/'));
-const rendererFiles = sourceFiles.filter((path) => rel(path).startsWith('v8/renderer/'));
-const mobileFiles = sourceFiles.filter((path) => rel(path).startsWith('v8/mobile/'));
-const desktopFiles = sourceFiles.filter((path) => rel(path).startsWith('v8/editor/') && !rel(path).startsWith('v8/editor/mobile/'));
+const files = walk(join(ROOT, 'studio'));
+const sourceFiles = files.filter((path) => /\.(js|mjs|html)$/.test(path));
+const templateFiles = sourceFiles.filter((path) => rel(path).startsWith('studio/templates/'));
+const rendererFiles = sourceFiles.filter((path) => rel(path).startsWith('studio/renderer/'));
+const mobileFiles = sourceFiles.filter((path) => rel(path).startsWith('studio/mobile/'));
+const desktopFiles = sourceFiles.filter((path) => rel(path).startsWith('studio/editor/') && !rel(path).startsWith('studio/editor/mobile/'));
 
 const errors = [];
 const warnings = [];
@@ -41,14 +41,14 @@ const forbidden = (filesList, test, label) => {
   }
 };
 
-forbidden(templateFiles, (spec) => spec.includes('/v8/editor/') || spec.includes('/v8/app.js') || spec.includes('/v8/mobile/'), 'template must not import editor');
-forbidden(rendererFiles, (spec) => spec.includes('/v8/editor/') || spec.includes('/v8/app.js'), 'renderer must not import editor');
-forbidden(mobileFiles, (spec) => spec.includes('/v8/editor/desktop/'), 'mobile must not import desktop UI');
-forbidden(desktopFiles, (spec) => spec.includes('/v8/mobile/'), 'desktop must not import mobile UI');
+forbidden(templateFiles, (spec) => spec.includes('/studio/editor/') || spec.includes('/studio/app.js') || spec.includes('/studio/mobile/'), 'template must not import editor');
+forbidden(rendererFiles, (spec) => spec.includes('/studio/editor/') || spec.includes('/studio/app.js'), 'renderer must not import editor');
+forbidden(mobileFiles, (spec) => spec.includes('/studio/editor/desktop/'), 'mobile must not import desktop UI');
+forbidden(desktopFiles, (spec) => spec.includes('/studio/mobile/'), 'desktop must not import mobile UI');
 
 const templateStorage = templateFiles.filter((path) => /\blocalStorage\s*[.\[]/.test(read(path)));
 for (const path of templateStorage) errors.push(`template must not access localStorage: ${rel(path)}`);
-const appSource = read(join(ROOT, 'v8/app.js'));
+const appSource = read(join(ROOT, 'studio/app.js'));
 if (/\b(?:localStorage|sessionStorage)\s*[.\[]/.test(appSource)) {
   errors.push('app.js must not access browser storage directly; use studio-storage');
 }
@@ -57,7 +57,7 @@ if (/\bsave\s*\(\s*\)\s*;\s*send\s*\(/.test(appSource)) {
 }
 
 // `!important` is ratcheted per file by tools/check-important-baseline.mjs.
-const css = read(join(ROOT, 'v8/styles.css'));
+const css = read(join(ROOT, 'studio/styles.css'));
 
 const genericSelectors = [];
 const ruleRe = /([^{}]+)\{[^}]*\}/g;

@@ -31,7 +31,7 @@ async function mobilePage(project) {
   const context = await browser.newContext({ viewport: { width: 393, height: 852 }, isMobile: true, hasTouch: true, deviceScaleFactor: 2 });
   const page = await context.newPage();
   page.setDefaultTimeout(30000);
-  await goto(page, `${BASE}/v8/?template=01-ip-only&project=${project}`, { waitUntil: 'domcontentloaded' });
+  await goto(page, `${BASE}/studio/?template=01-ip-only&project=${project}`, { waitUntil: 'domcontentloaded' });
   await waitForMobileShell(page);
   await page.waitForTimeout(1200);
   return { context, page };
@@ -222,7 +222,7 @@ await run('mobile: map popup escapes HTML', async () => {
   const { context, page } = await mobilePage('suite-map-popup');
   try {
     const result = await page.evaluate(async () => {
-      const { paintMapPop } = await import('/v8/renderer/runtime.js');
+      const { paintMapPop } = await import('/studio/renderer/runtime.js');
       const pop = document.createElement('div');
       const pin = document.createElement('div');
       pin.dataset.name = '<img src=x onerror="window.__oeXss=1">';
@@ -500,7 +500,7 @@ await run('flow: staged publish record survives reopen', async () => {
       else if (path.startsWith('/api/sites/') && method === 'PUT') body = { ok: true, site: { id: 'site_flow', slug: 'flow-stage', url: 'https://flow-stage.onlyevent.cn' } };
       return route.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify(body) });
     });
-    await goto(page, `${BASE}/v8/?template=01-ip-only&project=suite-flow-stages`, { waitUntil: 'domcontentloaded' });
+    await goto(page, `${BASE}/studio/?template=01-ip-only&project=suite-flow-stages`, { waitUntil: 'domcontentloaded' });
     await waitForMobileShell(page);
     await page.waitForTimeout(800);
     await page.evaluate(() => document.querySelector('#publishBtn')?.click());
@@ -549,7 +549,7 @@ await run('templates: all eight preview pages', async () => {
   try {
     for (const id of ids) {
       for (let attempt = 0; attempt < 2; attempt++) {
-        try { await goto(page, `${BASE}/v8/preview.html?template=${id}&project=default&embed=1`, { waitUntil: 'domcontentloaded' }); break; }
+        try { await goto(page, `${BASE}/studio/preview.html?template=${id}&project=default&embed=1`, { waitUntil: 'domcontentloaded' }); break; }
         catch (error) { if (attempt === 1) throw error; await page.waitForTimeout(1500); }
       }
       await page.waitForFunction(() => {
@@ -572,7 +572,7 @@ await run('templates: all eight preview pages', async () => {
 await run('desktop: editor layout unchanged', async () => {
   const context = await browser.newContext({ viewport: { width: 1440, height: 900 } });
   const page = await context.newPage();
-  await goto(page, `${BASE}/v8/?template=01-ip-only&project=suite-desktop`, { waitUntil: 'domcontentloaded' });
+  await goto(page, `${BASE}/studio/?template=01-ip-only&project=suite-desktop`, { waitUntil: 'domcontentloaded' });
   await page.waitForTimeout(6000);
   const data = await page.evaluate(() => ({
     native: !!document.querySelector('#mNativeApp'),
@@ -592,7 +592,7 @@ await run('desktop: editor layout unchanged', async () => {
 await run('mobile 320: page grid and fields fit', async () => {
   const context = await browser.newContext({ viewport: { width: 320, height: 568 }, isMobile: true, hasTouch: true, deviceScaleFactor: 2 });
   const page = await context.newPage();
-  await goto(page, `${BASE}/v8/?template=01-ip-only&project=suite-320`, { waitUntil: 'domcontentloaded' });
+  await goto(page, `${BASE}/studio/?template=01-ip-only&project=suite-320`, { waitUntil: 'domcontentloaded' });
   await page.waitForFunction(() => (document.querySelector('#mNativeApp .page-tree-row')?.getBoundingClientRect().width || 0) > 60, null, { timeout: 20000 });
   const data = await page.evaluate(() => {
     const app = document.querySelector('#mNativeApp');
@@ -610,7 +610,7 @@ await run('mobile 320: page grid and fields fit', async () => {
 await run('template 08: no stray brace text', async () => {
   const context = await browser.newContext({ viewport: { width: 1440, height: 900 } });
   const page = await context.newPage();
-  await goto(page, `${BASE}/v8/?template=08-birthday&project=suite-08`, { waitUntil: 'domcontentloaded' });
+  await goto(page, `${BASE}/studio/?template=08-birthday&project=suite-08`, { waitUntil: 'domcontentloaded' });
   await page.waitForFunction(() => {
     const doc = document.querySelector('#liveFrame')?.contentDocument;
     const text = doc?.body?.innerText || '';
@@ -635,7 +635,7 @@ for (const view of [{ w: 430, h: 932, name: '430' }, { w: 768, h: 1024, name: '7
   await run(`mobile ${view.name}: drawer and fields`, async () => {
     const context = await browser.newContext({ viewport: { width: view.w, height: view.h }, isMobile: true, hasTouch: true, deviceScaleFactor: 2 });
     const page = await context.newPage();
-    await goto(page, `${BASE}/v8/?template=01-ip-only&project=suite-${view.name}`, { waitUntil: 'domcontentloaded' });
+    await goto(page, `${BASE}/studio/?template=01-ip-only&project=suite-${view.name}`, { waitUntil: 'domcontentloaded' });
     await page.waitForTimeout(6500);
     const data = await page.evaluate(() => ({
       app: Math.round(document.querySelector('#mNativeApp').getBoundingClientRect().height),
@@ -651,7 +651,7 @@ for (const view of [{ w: 430, h: 932, name: '430' }, { w: 768, h: 1024, name: '7
 await run('mobile landscape: shell still usable', async () => {
   const context = await browser.newContext({ viewport: { width: 844, height: 390 }, isMobile: true, hasTouch: true, deviceScaleFactor: 2 });
   const page = await context.newPage();
-  await goto(page, `${BASE}/v8/?template=01-ip-only&project=suite-landscape`, { waitUntil: 'domcontentloaded' });
+  await goto(page, `${BASE}/studio/?template=01-ip-only&project=suite-landscape`, { waitUntil: 'domcontentloaded' });
   await page.waitForTimeout(6500);
   const data = await page.evaluate(() => ({
     native: !!document.querySelector('#mNativeApp'),
@@ -673,7 +673,7 @@ await run('desktop 04: no duplicate book street page', async () => {
   const errors = [];
   page.on('pageerror', (error) => errors.push(error.message));
   try {
-    await goto(page, `${BASE}/v8/?template=04-creator-catalogue&project=suite-book-street`, { waitUntil: 'domcontentloaded' });
+    await goto(page, `${BASE}/studio/?template=04-creator-catalogue&project=suite-book-street`, { waitUntil: 'domcontentloaded' });
     await page.waitForTimeout(6500);
     const row = await page.evaluate(() => !!document.querySelector('[data-page-row="bookStreets"]'));
     assert(row === false, 'duplicate book street page remains');

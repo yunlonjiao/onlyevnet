@@ -8,7 +8,7 @@ test.use({viewport:{width:1440,height:900}});
 const ids=['01-ip-only','02-scrapbook','03-creator-market','04-creator-catalogue','05-live-poster','06-band-live','07-tea-party','08-birthday'];
 
 test('desktop 03 guide shows the rules content instead of home',async({page})=>{
-  await page.goto('/v8/?template=03-creator-market&project=desktop-guide-route');
+  await page.goto('/studio/?template=03-creator-market&project=desktop-guide-route');
   const frame=page.frameLocator('#liveFrame');
   await expect(frame.locator('#booths')).toBeAttached();
   await page.locator('[data-page="booths"]').first().click();
@@ -24,7 +24,7 @@ test('desktop 03 guide shows the rules content instead of home',async({page})=>{
 });
 
 test('desktop street shortcuts filter the booth directory',async({page})=>{
-  await page.goto('/v8/?template=03-creator-market&project=desktop-street-filter');
+  await page.goto('/studio/?template=03-creator-market&project=desktop-street-filter');
   const frame=page.frameLocator('#liveFrame');
   const shortcut=frame.locator('[data-street-jump]').first();
   await expect(shortcut).toBeVisible();
@@ -36,7 +36,10 @@ test('desktop street shortcuts filter the booth directory',async({page})=>{
 });
 
 test('desktop streets open a list before a street detail',async({page})=>{
-  await page.goto('/v8/?template=04-creator-catalogue&project=desktop-street-list');
+  await page.goto('/studio/?template=04-creator-catalogue&project=desktop-street-list-04');
+  await expect(page.locator('#pageContentNav [data-page-tool="streets"]')).toHaveCount(0);
+  await page.goto('/studio/?template=03-creator-market&project=desktop-street-list-03');
+  await page.locator('.page-nav [data-page="booths"]').click();
   await page.locator('#pageContentNav [data-page-tool="streets"]').click();
   await expect(page.locator('#contentListPanel [data-street-add]')).toBeVisible();
   const firstRow=page.locator('#contentListPanel .sidebar-content-row').first();
@@ -56,14 +59,14 @@ test('desktop streets open a list before a street detail',async({page})=>{
 });
 
 test('desktop media inspectors only show the desktop upload',async({page})=>{
-  await page.goto('/v8/?template=03-creator-market&project=desktop-device-media');
+  await page.goto('/studio/?template=03-creator-market&project=desktop-device-media');
   await page.locator('[data-page-tool="banner"]:visible').first().click();
   const banner=page.locator('.inspector-body .item-media');
   await expect(banner).toHaveCount(1);
   await expect(banner).toContainText('横幅');
   await expect(page.locator('.inspector-body')).not.toContainText('桌面');
   await expect(page.locator('.inspector-body')).not.toContainText('手机');
-  await page.goto('/v8/?template=01-ip-only&project=desktop-entry-media');
+  await page.goto('/studio/?template=01-ip-only&project=desktop-entry-media');
   await page.locator('[data-page="animation"]').click();
   await page.evaluate(()=>document.querySelector('#pageContentNav button')?.click());
   const entry=page.locator('.inspector-body [data-kv-image]');
@@ -72,7 +75,7 @@ test('desktop media inspectors only show the desktop upload',async({page})=>{
 });
 
 test('03 inspector keeps one header and first-module rhythm',async({page})=>{
-  await page.goto('/v8/?template=03-creator-market&project=inspector-rhythm-03');
+  await page.goto('/studio/?template=03-creator-market&project=inspector-rhythm-03');
   await expect(page.locator('[data-page-tool="basic"]:visible')).toBeVisible();
   const measure=()=>page.evaluate(()=>{
     const header=document.querySelector('.inspector-header'),body=document.querySelector('.inspector-body');
@@ -92,7 +95,7 @@ test('03 inspector keeps one header and first-module rhythm',async({page})=>{
 });
 
 test('03 metadata pills share one height and baseline',async({page})=>{
-  await page.goto('/v8/?template=03-creator-market&project=meta-pill-03');
+  await page.goto('/studio/?template=03-creator-market&project=meta-pill-03');
   const frame=page.frameLocator('#liveFrame');
   await expect(frame.locator('.meta .pill').first()).toBeVisible();
   const metrics=await frame.locator('.meta .pill').evaluateAll(pills=>pills.map(el=>{const box=el.getBoundingClientRect();return {height:+box.height.toFixed(1),top:+box.y.toFixed(1),minHeight:getComputedStyle(el).minHeight}}));
@@ -117,9 +120,9 @@ const radius=r=>{const v=parseFloat(r)||0;return v<4?'sharp':v<10?'small':v<20?'
 const border=b=>{const v=parseFloat(b)||0;return v===0?'none':v<2.5?'thin':'thick'};
 
 async function measure(page,id){
-  await page.goto('/v8/?template='+id+'&embed=preview');
+  await page.goto('/studio/?template='+id+'&embed=preview');
   const frame=page.frameLocator('#liveFrame');
-  await expect(frame.locator('[data-oe-field="eventName"]').first()).toBeAttached();
+  await expect(frame.locator('.hero h1,.cb-cover h1,[data-oe-field="eventName"]').first()).toBeAttached();
   await page.waitForTimeout(1800);
   await page.evaluate(()=>{const d=document.querySelector('#liveFrame').contentDocument;d.querySelectorAll('#loader,.loader').forEach(e=>e.remove())});
   return page.evaluate(async id=>{
@@ -131,7 +134,7 @@ async function measure(page,id){
     const card=q('.ticket')||q('.guest-card'),h2=q('.head h2')||q('h2'),h1=q('.hero h1')||q('h1'),btn=q('.nav .btn')||q('.ticket-purchase-link');
     const shadow=e=>{const s=cs(e)?.boxShadow||'none';if(s==='none')return 'none';const m=s.match(/(-?\d+)px (-?\d+)px (\d+)px/);return m&&+m[3]===0&&(+m[1]||+m[2])?'hard':'soft'};
     const head=q('.head'),hs=head?cs(head):null;
-    const registry=await import('/v8/templates/registry.js');
+    const registry=await import('/studio/templates/registry.js');
     const t=registry.getTemplate(id);
     return {page:solid(q('.section')||d.body),hero:solid(q('.hero')||d.body),btn:btn?cs(btn).backgroundColor:'',
       h2font:h2?cs(h2).fontFamily.split(',')[0].replace(/"/g,'').toLowerCase():'',h2weight:h2?cs(h2).fontWeight:'',h2italic:h2?cs(h2).fontStyle:'',h1transform:h1?cs(h1).textTransform:'',

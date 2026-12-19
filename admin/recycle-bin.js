@@ -25,7 +25,9 @@ export function renderRecycleBin({
         badge.textContent = '共享';
         card.querySelector('.project-card-title b').after(badge);
       }
-      card.querySelector('.project-card-title span').textContent = '还剩 ' + daysLeft(project) + ' 天自动清除';
+      const days=daysLeft(project);
+      card.querySelector('.project-card-title span').textContent = days===null ? '等待同步保留期限' :
+        days===0 ? '已过恢复期限' : '还可恢复 ' + days + ' 天';
       card.querySelector('.project-template').textContent = getTemplate(project.templateId)?.label || project.templateId || '模板';
       card.querySelector('.project-time').textContent = '删除了 ' + formatTime(project.deletedAt);
 

@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {createProjectActions} from '../../admin/project-actions.js';
 
-function setup({projects = [], trash = []} = {}) {
+function setup({projects = [], trash = [], overrides = {}} = {}) {
   let currentProjects = [...projects];
   let currentTrash = [...trash];
   const selected = new Set(['a']);
@@ -19,6 +19,7 @@ function setup({projects = [], trash = []} = {}) {
     renderBin: () => { calls.renderBin++; },
     currentSearch: () => '',
     daysLeft: () => 30,
+    recordTrashTime: () => {},
     cloudIdOf: project => project.cloudProjectId || '',
     getPublishRecord: () => ({}),
     publishStorageKey: project => 'publish:' + project.id,
@@ -28,12 +29,14 @@ function setup({projects = [], trash = []} = {}) {
     purgeCloudProject: async () => {},
     purgeLocalData: () => {},
     projectStorageKey: project => 'state:' + project.id,
+    readLocalState: project => JSON.parse(localStorage.getItem('state:' + project.id) || 'null'),
     copyCost: () => {},
     ensureProject: async () => 'prj_new',
     saveConfig: async () => {},
     hasSession: () => false,
     uid: () => 'copy-id',
-    defaultTemplateId: '01-ip-only'
+    defaultTemplateId: '01-ip-only',
+    ...overrides
   });
   return {
     actions,
@@ -62,7 +65,7 @@ test('duplicateProjects copies local state and appends a draft', async () => {
     const count = await context.actions.duplicateProjects([{id: 'a', name: 'A', templateId: '01-ip-only'}]);
     assert.equal(count, 1);
     assert.equal(context.projects().length, 2);
-    assert.ok(storage.has('onlyevent-studio-v8:01-ip-only:copy-id:iframe'));
+    assert.ok(storage.has('state:copy-id'));
     assert.equal(context.selected.size, 0);
     assert.equal(context.calls.renderProjects, 1);
   } finally {
@@ -97,4 +100,74 @@ test('restoreFromTrash restores the project and clears bin selection', async () 
   assert.equal(context.binSelected.size, 0);
   assert.equal(context.calls.renderBin, 1);
   assert.equal(context.calls.renderProjects, 1);
+});
+
+test('duplicateProjects reads an uncached cloud project and saves against the new revision', async () => {
+  const previous = globalThis.localStorage;
+  let saved, local;
+  globalThis.localStorage = {getItem:()=>null,setItem:(key,value)=>{local=JSON.parse(value)}};
+  try {
+    const context = setup({overrides:{
+      hasSession:()=>true,
+      loadConfig:async id=>id==='prj_source'
+        ? {config:{booths:[{id:'b'}],visitorSiteUrl:'https://old.example'},version:'source'}
+        : {version:'target'},
+      saveConfig:async args=>{saved=args}
+    }});
+    assert.equal(await context.actions.duplicateProjects([{id:'a',cloudProjectId:'prj_source',name:'A'}]),1);
+    assert.equal(saved.baseVersion,'target');
+    assert.equal(saved.projectId,'prj_new');
+    assert.equal(saved.config.visitorSiteUrl,undefined);
+    assert.deepEqual(saved.config.booths,[{id:'b'}]);
+    assert.deepEqual(local,saved.config);
+  } finally { globalThis.localStorage = previous; }
+});
+
+test('duplicateProjects keeps a large local draft when localStorage is full', async () => {
+  const previous = globalThis.localStorage;
+  globalThis.localStorage = {setItem(){throw Error('quota')},removeItem(key){assert.ok(writes.has(key))}};
+  const writes = new Map();
+  try {
+    const context = setup({overrides:{
+      readLocalState:async()=>({cover:'local-art'}),
+      writeLargeState:async(key,value)=>writes.set(key,value)
+    }});
+    assert.equal(await context.actions.duplicateProjects([{id:'a',name:'A'}]),1);
+    assert.equal(writes.get('state:copy-id').cover,'local-art');
+  } finally { globalThis.localStorage = previous; }
+});
+
+for(const operation of ['restoreFromTrash','purgeFromTrash']){
+  test(operation+' completes only local rows while signed out',async t=>{
+    const messages=[],removed=[];
+    const oldAlert=globalThis.alert,oldConfirm=globalThis.confirm;
+    t.after(()=>{globalThis.alert=oldAlert;globalThis.confirm=oldConfirm});
+    globalThis.alert=message=>messages.push(message);
+    globalThis.confirm=()=>true;
+    const trash=[{id:'local',name:'Local'},{id:'remote',name:'Remote',cloudProjectId:'prj_remote'}];
+    const context=setup({trash,overrides:{purgeLocalData:p=>removed.push(p.id)}});
+    await context.actions[operation](trash);
+    assert.deepEqual(context.trash(),[trash[1]]);
+    assert.deepEqual([...context.binSelected],['remote']);
+    assert.deepEqual(context.projects().map(p=>p.id),operation==='restoreFromTrash'?['local']:[]);
+    assert.deepEqual(removed,operation==='purgeFromTrash'?['local']:[]);
+    assert.equal(messages.length,1);
+    assert.match(messages[0],/Remote/);
+  });
+}
+
+test('startup only purges expired entries present at startup',async()=>{
+  const trash=['expired','pending','new'].map(id=>({id,deletedAt:'2025-01-01'}));
+  const context=setup({trash,overrides:{daysLeft:p=>p.id==='pending'?null:0}});
+  await context.actions.purgeExpiredTrash(new Set(['expired','pending']));
+  assert.deepEqual(context.trash().map(p=>p.id),['pending','new']);
+});
+
+test('expiry while signed out leaves cloud projects pending without a dialog',async()=>{
+  const context=setup({trash:[{id:'remote',deletedAt:'2025-01-01'}],overrides:{
+    daysLeft:()=>0,cloudIdOf:()=> 'prj_remote'
+  }});
+  await context.actions.purgeExpiredTrash();
+  assert.equal(context.trash().length,1);
+  assert.equal(context.calls.renderBin,0);
 });

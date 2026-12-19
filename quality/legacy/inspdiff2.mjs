@@ -3,7 +3,7 @@ import {chromium} from '@playwright/test';
 const exe='C:\\Users\\32224\\AppData\\Local\\ms-playwright\\chromium-1223\\chrome-win64\\chrome.exe';
 const b=await chromium.launch({headless:true,executablePath:exe});
 const p=await b.newPage({viewport:{width:1500,height:1000}});
-await p.goto('http://127.0.0.1:4321/v8/?template=06-band-live&project=insrich3',{waitUntil:'domcontentloaded'});
+await p.goto('http://127.0.0.1:4321/studio/?template=06-band-live&project=insrich3',{waitUntil:'domcontentloaded'});
 await p.waitForTimeout(2400);
 const grab=()=>p.evaluate(()=>{
  const pick=['fontSize','fontWeight','lineHeight','color','backgroundColor','padding','margin','borderRadius','borderWidth','display','gap','minHeight','letterSpacing','alignItems','justifyContent','boxSizing','overflow'];

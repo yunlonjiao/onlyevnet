@@ -4,20 +4,20 @@
 
 | 模块 | 可以依赖 |
 |---|---|
-| `v8/templates/*` | `v8/templates/shared-sections.js`、`v8/templates/registry.js` |
-| `v8/renderer/*` | `v8/renderer/*`、模板契约、状态快照 |
-| `v8/mobile/*` | 共享业务层、手机 UI 自身 |
-| `v8/editor/*`（桌面） | 共享业务层、桌面 UI 自身 |
-| `v8/app.js` | 各 UI 入口与共享业务层 |
+| `studio/templates/*` | `studio/templates/shared-sections.js`、`studio/templates/registry.js` |
+| `studio/renderer/*` | `studio/renderer/*`、模板契约、状态快照 |
+| `studio/mobile/*` | 共享业务层、手机 UI 自身 |
+| `studio/editor/*`（桌面） | 共享业务层、桌面 UI 自身 |
+| `studio/app.js` | 各 UI 入口与共享业务层 |
 
 ## 禁止
 
 | 模块 | 禁止依赖 |
 |---|---|
-| `v8/templates/*` | `v8/editor/*`、`v8/app.js`、`v8/mobile/*`、localStorage 写操作 |
-| `v8/renderer/*` | `v8/editor/*`、`v8/app.js`、编辑器 DOM |
-| `v8/mobile/*` | `v8/editor/desktop/*`、桌面 DOM |
-| `v8/editor/desktop/*` | `v8/mobile/*`、手机壳 DOM |
+| `studio/templates/*` | `studio/editor/*`、`studio/app.js`、`studio/mobile/*`、localStorage 写操作 |
+| `studio/renderer/*` | `studio/editor/*`、`studio/app.js`、编辑器 DOM |
+| `studio/mobile/*` | `studio/editor/desktop/*`、桌面 DOM |
+| `studio/editor/desktop/*` | `studio/mobile/*`、手机壳 DOM |
 | 桌面 UI | 直接修改手机壳节点 |
 | 手机 UI | 直接修改桌面根节点 |
 | 渲染器 | 删除编辑器内容、全局 MutationObserver 清理 |

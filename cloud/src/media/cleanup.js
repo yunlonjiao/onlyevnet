@@ -1,6 +1,25 @@
-import { mediaKeysFromValue } from './keys.js';
+// Count distinct projects, including copies that only contain a URL.
+const references = `SELECT COUNT(*) FROM (
+  SELECT project_id FROM project_media WHERE object_key=media_release.object_key
+  UNION SELECT id FROM projects WHERE instr(config_json,media_release.object_key)>0
+  UNION SELECT project_id FROM project_state WHERE instr(published_config_json,media_release.object_key)>0
+  UNION SELECT project_id FROM collect_entries WHERE instr(data_json,media_release.object_key)>0
+)`;
 
-export async function deleteProjectMedia(env,userId,projectId,cfg){
-  const keys=mediaKeysFromValue(cfg||{}),tracked=await env.DB.prepare('SELECT object_key FROM project_media WHERE project_id=?').bind(projectId).all();for(const r of tracked.results||[])keys.add(r.object_key);
-  for(const key of keys){const ref=await env.DB.prepare('SELECT 1 AS x FROM project_media WHERE object_key=? AND project_id<>? LIMIT 1').bind(key,projectId).first();if(ref)continue;const other=await env.DB.prepare('SELECT 1 AS x FROM projects WHERE user_id=? AND id<>? AND instr(config_json,?)>0 LIMIT 1').bind(userId,projectId,key).first();if(!other)await env.SITES.delete(key)}
+export function scheduleMediaRelease(env,timestamp){
+  return env.DB.prepare(`UPDATE media_release SET unreferenced_at=
+    CASE WHEN (${references})>0 THEN NULL ELSE COALESCE(unreferenced_at,?) END`)
+    .bind(timestamp.toISOString()).run();
+}
+
+export async function collectReleasedMedia(env,timestamp){
+  await scheduleMediaRelease(env,timestamp);
+  const cutoff=new Date(timestamp.getTime()-7*86400000).toISOString();
+  const {results}=await env.DB.prepare(
+    'SELECT object_key FROM media_release WHERE unreferenced_at<=?'
+  ).bind(cutoff).all();
+  for(const {object_key:key} of results){
+    await env.SITES.delete(key);
+    await env.DB.prepare('DELETE FROM media_release WHERE object_key=?').bind(key).run();
+  }
 }

@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { createProjectStore } from '../../v8/editor/studio-project-store.js';
+import { createProjectStore } from '../../studio/editor/studio-project-store.js';
 
 function harness() {
   let state = { eventName: 'OLD', tickets: [{ name: 'A' }] };

@@ -24,7 +24,7 @@ test('a new organizer can register, choose a template and reach the editor',asyn
   await page.locator('#createProjectName').fill('首次体验活动');
   await page.locator('#createForm button[type="submit"]').click();
 
-  await page.waitForURL(/\/v8\/\?/);
+  await page.waitForURL(/\/studio\/\?/);
   await expect(page.frameLocator('#liveFrame').locator('.hero')).toBeVisible();
   await expect(page.locator('#publishBtn')).toBeVisible();
   await expect(page.locator('[data-page-tool="hero"]')).toBeVisible();
@@ -35,7 +35,7 @@ test('the first hero upload confirms the crop and refreshes the panel',async({pa
   await signInCloud(page,cloud,'上传体验');
   await page.goto('/admin/');
   await page.evaluate(()=>localStorage.setItem('onlyevent-admin-projects-v1',JSON.stringify([{id:'first-run-upload',name:'上传体验活动',templateId:'01-ip-only',status:'draft',updatedAt:new Date().toISOString(),siteUrl:''}])));
-  await page.goto('/v8/?template=01-ip-only&project=first-run-upload&name=%E4%B8%8A%E4%BC%A0%E4%BD%93%E9%AA%8C%E6%B4%BB%E5%8A%A8');
+  await page.goto('/studio/?template=01-ip-only&project=first-run-upload&name=%E4%B8%8A%E4%BC%A0%E4%BD%93%E9%AA%8C%E6%B4%BB%E5%8A%A8');
   await expect(page.frameLocator('#liveFrame').locator('.hero')).toBeVisible();
 
   await page.locator('[data-page-tool="hero"]').click();
@@ -50,7 +50,7 @@ test('the first hero upload confirms the crop and refreshes the panel',async({pa
   await expect(page.locator('#inspector [data-hero-image="heroImage"]')).toHaveCount(0);
   await expect(page.locator('#inspector [data-hero-image-remove="heroImage"]')).toBeVisible();
   await expect.poll(()=>page.evaluate(()=>{
-    const key=Object.keys(localStorage).find(k=>k.startsWith('onlyevent-studio-v8:01-ip-only:first-run-upload'));
+    const key=Object.keys(localStorage).find(k=>k.startsWith('onlyevent-studio-v8:01-ip-only:first-run-upload')&&k.endsWith(':iframe'));
     return key?String(JSON.parse(localStorage.getItem(key)).heroImage||''):'';
   })).not.toBe('');
 });
@@ -58,7 +58,7 @@ test('the first hero upload confirms the crop and refreshes the panel',async({pa
 test('first preview opens a visitor page and the first publish returns a public URL',async({page})=>{
   const cloud=await useCloudPublisher(page);
   await signInCloud(page,cloud,'发布体验');
-  await page.goto('/v8/?template=01-ip-only&project=first-run-publish');
+  await page.goto('/studio/?template=01-ip-only&project=first-run-publish');
   await expect(page.frameLocator('#liveFrame').locator('.hero')).toBeVisible();
 
   const popupPromise=page.waitForEvent('popup');

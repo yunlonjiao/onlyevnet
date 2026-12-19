@@ -15,15 +15,14 @@ function readAllJs(dir){
 }
 
 async function loadState(page,mutator=()=>{}){
-  await page.goto('/v8/');
-  await expect(page.frameLocator('#liveFrame').locator('.hero')).toBeVisible();
+  await page.goto('/studio/render.html');
   await page.evaluate(async({storage,mutatorSource})=>{
-    const mod=await import('/v8/templates/01-ip-only.js?v=qa-complete');
+    const mod=await import('/studio/templates/01-ip-only.js?v=qa-complete');
     const state=structuredClone(mod.template01.defaults);
     (0,eval)('('+mutatorSource+')')(state);
     localStorage.setItem(storage,JSON.stringify(state));
   },{storage:STORAGE,mutatorSource:mutator.toString()});
-  await page.reload();
+  await page.goto('/studio/');
   await expect(page.locator('html')).toHaveAttribute('data-oe-boot', /editor-ready|renderer-ready/, {timeout:10000});
   await expect(page.frameLocator('#liveFrame').locator('.hero')).toBeVisible();
   return page.frameLocator('#liveFrame');
@@ -127,7 +126,7 @@ test('same-origin assets do not return 404 and renderer has no runtime errors',a
   const failures=[];
   page.on('response',res=>{
     const u=new URL(res.url());
-    if(u.origin==='http://127.0.0.1:4173'&&res.status()>=400)failures.push(res.status()+' '+u.pathname);
+    if(u.origin===new URL(page.url()).origin&&res.status()>=400)failures.push(res.status()+' '+u.pathname);
   });
   const errors=[];
   page.on('pageerror',e=>errors.push(e.message));
@@ -142,8 +141,8 @@ test('same-origin assets do not return 404 and renderer has no runtime errors',a
 });
 
 test('source has reduced-motion fallback, no autoplay video, and no unpinned latest dependency',async()=>{
-  const preview=readFileSync(resolve(ROOT,'v8/templates/01-ip-only-preview.js'),'utf8');
-  const runtime=readAllJs(resolve(ROOT,'v8/renderer/runtime-style'))+readAllJs(resolve(ROOT,'v8/templates/01-ip-only/styles'));
+  const preview=readFileSync(resolve(ROOT,'studio/templates/01-ip-only-preview.js'),'utf8');
+  const runtime=readAllJs(resolve(ROOT,'studio/renderer/runtime-style'))+readAllJs(resolve(ROOT,'studio/templates/01-ip-only/styles'));
   const motion=readFileSync(resolve(ROOT,'motion-resources.md'),'utf8');
   const pkg=readFileSync(resolve(ROOT,'quality/package.json'),'utf8');
   expect(preview+runtime).toContain('prefers-reduced-motion');

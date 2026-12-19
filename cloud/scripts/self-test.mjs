@@ -3,7 +3,7 @@ import path from 'node:path';
 import {fileURLToPath} from 'node:url';
 const cloud=path.resolve(path.dirname(fileURLToPath(import.meta.url)),'..'),repo=path.resolve(cloud,'..');
 const read=p=>fs.readFileSync(path.join(cloud,p),'utf8');
-const worker=read('src/worker.js'),schema=read('schema.sql'),publisher=fs.readFileSync(path.join(repo,'v8/publisher.js'),'utf8');
+const worker=read('src/worker.js'),schema=read('schema.sql'),publisher=fs.readFileSync(path.join(repo,'studio/publisher.js'),'utf8');
 const walk=(dir)=>fs.readdirSync(path.join(cloud,dir),{withFileTypes:true}).flatMap((e)=>e.isDirectory()?walk(path.join(dir,e.name)):e.name.endsWith('.js')?[fs.readFileSync(path.join(cloud,dir,e.name),'utf8')]:[]);
 const source=walk('src').join('\n');
 let failed=0;
@@ -20,6 +20,6 @@ check(source.includes("path.startsWith('/admin/')")&&source.includes('no-cache')
 check(/location\.hostname/.test(publisher)&&publisher.includes('onlyevent.cn'),'editor uses the same origin on onlyevent.cn');
 // The generated front end must be complete before anything is deployed.
 const web=p=>fs.existsSync(path.join(cloud,'web',p));
-for(const p of ['index.html','robots.txt','admin/index.html','admin/app.js','v8/index.html','v8/render.html','v8/publisher.js','v8/templates/registry.js','v8/renderer/main.js'])check(web(p),'cloud/web/'+p);
+for(const p of ['index.html','robots.txt','admin/index.html','admin/app.js','studio/index.html','studio/render.html','studio/publisher.js','studio/templates/registry.js','studio/renderer/main.js'])check(web(p),'cloud/web/'+p);
 if(failed){console.error('\n'+failed+' checks failed.');process.exit(1)}
 console.log('\nAll checks passed.');

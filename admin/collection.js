@@ -1,3 +1,4 @@
+import {pendingDraft,writeProjectState} from '../studio/editor/studio-storage.js';
 /* Circle collection: organizer-side form, review queue and booth approval. */
 export function createCollection({
   getProjects,
@@ -12,8 +13,8 @@ export function createCollection({
   collectLink,
   cloudMediaUrl,
   projectStorageKey,
+  readLocalState,
   loadConfig,
-  saveConfig,
   uid,
   formatTime,
   networkMessage,
@@ -162,12 +163,10 @@ export function createCollection({
     if (!current) return;
     const data = entry.data || {};
     const key = projectStorageKey(current);
-    let state = null;
+    const projectId = cloudId;
+    let state, version;
     try {
-      state = JSON.parse(localStorage.getItem(key) || 'null');
-    } catch {}
-    try {
-      if (!state) state = await loadConfig(cloudId);
+      ({config:state, version} = await loadConfig(projectId));
     } catch (err) {
       message(networkMessage(err), 'error');
       return;
@@ -177,7 +176,7 @@ export function createCollection({
       return;
     }
     const booth = {
-      id: uid(),
+      id: 'collect-' + entry.id,
       no,
       name: data.name || '',
       logo: cloudMediaUrl(data.logo || ''),
@@ -192,17 +191,23 @@ export function createCollection({
         image: cloudMediaUrl(product.image || '')
       }))
     };
-    state.booths = [...(Array.isArray(state.booths) ? state.booths : []), booth];
+    const booths = state.booths || [];
+    state.booths = [...booths.filter(item => item.id !== booth.id), booth];
     try {
-      localStorage.setItem(key, JSON.stringify(state));
-    } catch {
-      message('浏览器存储空间不足，没能加入摊位。', 'error');
+      const saved = await setEntryStatus(projectId, entry.id, 'approved', {config:state, baseVersion:version});
+      state = saved.config;
+      entry.status = 'approved';
+    } catch (err) {
+      message(networkMessage(err), 'error');
       return;
     }
+    render();
     try {
-      await saveConfig({projectId: cloudId, config: state});
-    } catch {}
-    await change(entry, 'approved');
+      if (!await pendingDraft(key)) await writeProjectState(key,state);
+    } catch {
+      message('摊位已同步到云端，本机存储空间不足。', 'error');
+      return;
+    }
     message('已加入摊位：' + booth.name + (no ? '（' + no + '）' : '') + '。记得回编辑器点「更新网站」。', 'ok');
   }
 
@@ -230,18 +235,24 @@ export function createCollection({
     }
   }
 
-  function exportCsv() {
+  async function exportCsv() {
     const current = project();
     if (!current) return;
     if (!entries.length) {
       message('还没有人提交。');
       return;
     }
-    let booths = [];
+    const snapshot = [...entries];
+    const dirty = await pendingDraft(projectStorageKey(current));
+    let state;
     try {
-      booths = JSON.parse(localStorage.getItem(projectStorageKey(current)) || '{}').booths || [];
-    } catch {}
-    const numberByName = new Map(booths.map(booth => [booth.name, booth.no]));
+      if (cloudId && hasSession() && !dirty) state = (await loadConfig(cloudId)).config;
+      state ??= await readLocalState(current);
+    } catch (err) {
+      message(networkMessage(err), 'error');
+      return;
+    }
+    const boothNumber = collectionNumbers(state?.booths || [], snapshot);
     const labels = {pending: '待审核', approved: '已通过', rejected: '未通过'};
     const cell = value => {
       const text = String(value ?? '');
@@ -249,12 +260,12 @@ export function createCollection({
     };
     const contactText = value => value === '' || value == null ? '' : '\t' + value;
     const rows = [['摊位号', '社团名称', '类型', '介绍', '联系方式', '制品', '状态', '提交时间']];
-    [...entries]
+    snapshot
       .sort((a, b) => (a.status === 'approved' ? 0 : 1) - (b.status === 'approved' ? 0 : 1) || String(a.createdAt).localeCompare(String(b.createdAt)))
       .forEach(entry => {
         const data = entry.data || {};
         rows.push([
-          numberByName.get(data.name) || '',
+          boothNumber(entry),
           data.name,
           data.type,
           data.intro,
@@ -275,4 +286,24 @@ export function createCollection({
   }
 
   return {renderProjects, load, render, toggle, enable, reset, exportCsv};
+}
+
+export function collectionNumbers(booths, entries) {
+  const byId = new Map();
+  const legacy = new Map();
+  const approvedNames = new Map();
+  for (const {status, data} of entries) {
+    if (status === 'approved') approvedNames.set(data?.name, (approvedNames.get(data?.name) || 0) + 1);
+  }
+  for (const {id, name, no} of booths) {
+    byId.set(id, no);
+    if (!String(id).startsWith('collect-')) legacy.set(name, legacy.has(name) ? '' : no);
+  }
+  return entry => {
+    if (entry.status !== 'approved') return '';
+    const id = 'collect-' + entry.id;
+    if (byId.has(id)) return byId.get(id) ?? '';
+    const name = entry.data?.name;
+    return name && approvedNames.get(name) === 1 ? legacy.get(name) ?? '' : '';
+  };
 }

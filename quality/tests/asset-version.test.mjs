@@ -5,7 +5,7 @@ import {readFileSync} from 'node:fs';
 const root = new URL('../../', import.meta.url);
 
 test('source entries carry no hardcoded asset cache version', () => {
-  const files = ['v8/index.html', 'v8/render.html', 'v8/renderer/main.js', 'admin/index.html'];
+  const files = ['studio/index.html', 'studio/render.html', 'studio/renderer/main.js', 'admin/index.html'];
   for (const file of files) {
     const source = readFileSync(new URL(file, root), 'utf8');
     assert.ok(!/\?v=/.test(source), file + ' still contains a hardcoded ?v=');

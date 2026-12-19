@@ -5,6 +5,8 @@
   "scripts": {
     "contract": "node ./check-renderer-contract.mjs",
     "unit": "node --test ./tests/*.test.mjs",
+    "check:editor-build": "node ./scripts/check-editor-build.mjs",
+    "compare:templates": "node ./scripts/compare-templates.mjs",
     "smoke": "playwright test",
     "smoke:shards": "node ./scripts/run-smoke-shards.mjs",
     "check": "npm run architecture && npm run css:ratchet && npm run dup:check && npm run typecheck && npm run typecheck:editor && npm run contract && npm run unit && npm run smoke:shards",

@@ -1,9 +1,10 @@
 import { json } from '../core/http.js';
-import { now, id } from '../core/ids.js';
+import { insertQuestion } from './submissions.js';
+import { now } from '../core/ids.js';
 import { bodyJson, cleanSlug } from '../core/validation.js';
 import { ownedProject } from '../projects/access.js';
 import { rateLimit, clientIp } from '../auth/rate-limit.js';
-import { collectText } from './collect.js';
+import { collectText } from './text.js';
 
 /* ---- visitor question centre ---- */
 const ASK_MAX_PER_PROJECT=500;
@@ -23,9 +24,8 @@ export async function askSubmit(req,env,slug){
   if(!t||!t.enabled)return json({ok:false,error:'这个网站没有开放提问'},404);
   const text=collectText((await bodyJson(req)).text,300);
   if(text.length<2)return json({ok:false,error:'请写一下你想问的问题'},400);
-  const n=await env.DB.prepare('SELECT COUNT(*) AS n FROM questions WHERE project_id=?').bind(t.pid).first();
-  if(Number(n?.n||0)>=ASK_MAX_PER_PROJECT)return json({ok:false,error:'提问太多了，请稍后再试'},429);
-  await env.DB.prepare('INSERT INTO questions(id,project_id,text,created_at) VALUES(?,?,?,?)').bind(id('q'),t.pid,text,now()).run();
+  const inserted=await insertQuestion(env.DB,t.pid,text,ASK_MAX_PER_PROJECT);
+  if(!inserted)return json({ok:false,error:'本活动的提问已达到上限，请联系主办方'},429);
   return json({ok:true},201);
 }
 export async function askOverview(req,env,pid){

@@ -48,7 +48,7 @@ test('restore adds project without overwriting a colliding existing project',asy
   const backup=makeProjectBackup([{id:'same-id',name:'导入活动',templateId:'03-creator-market'}],{
    getItem:key=>key.endsWith('same-id:iframe')?JSON.stringify({eventName:'导入活动',products:[{name:'星星徽章'}]}):null
   });
-  const imported=restoreProjectBackup(backup,storage,{existingProjects:[original],allowedTemplateIds:['01-ip-only','03-creator-market'],makeId:()=> 'imported-unique'});
+  const imported=await restoreProjectBackup(backup,storage,{existingProjects:[original],allowedTemplateIds:['01-ip-only','03-creator-market'],makeId:()=> 'imported-unique'});
   return {
    count:imported.projects.length,id:imported.added[0].id,
    oldState:JSON.parse(values.get('onlyevent-studio-v8:01-ip-only:same-id:iframe')),
@@ -66,12 +66,12 @@ test('published sites require explicit publisher credentials to remain manageabl
    getItem:k=>map.get(k)??null,setItem:(k,v)=>map.set(k,v),removeItem:k=>map.delete(k)
   };
   const backup={kind:'onlyevent-project-backup',version:1,records:[{project:template,state:{eventName:'已发布活动'}}]};
-  const noCredential=restoreProjectBackup(backup,storage,{allowedTemplateIds:['01-ip-only']});
+  const noCredential=await restoreProjectBackup(backup,storage,{allowedTemplateIds:['01-ip-only']});
   const secondStore=new Map(),store2={
    getItem:k=>secondStore.get(k)??null,setItem:(k,v)=>secondStore.set(k,v),removeItem:k=>secondStore.delete(k)
   };
   backup.records[0].publication={siteId:'site-1',cloudProjectId:'prj_1',url:'https://example.onlyevent.cn',slug:'example'};
-  const withCredential=restoreProjectBackup(backup,store2,{allowedTemplateIds:['01-ip-only']});
+  const withCredential=await restoreProjectBackup(backup,store2,{allowedTemplateIds:['01-ip-only']});
   return {noCredential:noCredential.added[0],withCredential:withCredential.added[0],publishedRecord:JSON.parse(secondStore.get('onlyevent-studio-publish:01-ip-only:pub:iframe'))};
  });
  expect(result.noCredential).toMatchObject({status:'draft',siteUrl:''});
@@ -91,7 +91,7 @@ test('failed import rolls back all changes including the project list',async({pa
    removeItem:k=>map.delete(k)
   };
   let error='';
-  try{restoreProjectBackup(data,storage,{allowedTemplateIds:['01-ip-only']})}catch(e){error=e.message}
+  try{await restoreProjectBackup(data,storage,{allowedTemplateIds:['01-ip-only']})}catch(e){error=e.message}
   return {error,keys:[...map.keys()],projects:map.get('onlyevent-admin-projects-v1')};
  });
  expect(result.error).toContain('导入失败');
@@ -134,8 +134,55 @@ test('organizer can export JSON, import it, and reopen a restored project',async
  const restored=page.locator('#projectGrid .project-card').filter({hasText:'转移的漫展'}).first();
  await expect(restored).toContainText('转移的漫展');
  await restored.locator('.edit-project').click();
- await expect(page).toHaveURL(/\/v8\/\?template=03-creator-market&project=/);
+ await expect(page).toHaveURL(/\/studio\/\?template=03-creator-market&project=/);
  await expect(page.locator('#projectEventName')).toHaveText('转移的漫展');
  // Template 03 now runs on the shared core; the old description becomes the hero tagline.
  await expect(page.frameLocator('#liveFrame').locator('.cm-title [data-oe-field="tagline"]')).toHaveText('Cloudflare 项目迁移测试');
+});
+
+test('large backup restores through IndexedDB when local storage cannot fit the draft',async({page})=>{
+  await page.goto('/studio/render.html');
+  const result=await page.evaluate(async()=>{
+    const {makeProjectBackup,restoreProjectBackup,projectStateKey}=await import('/admin/project-backup.js');
+    const {idbRead,idbWrite,idbRemove,loadStudioProjectAsync}=await import('/studio/editor/studio-storage.js');
+    const project={id:'large',name:'大稿',templateId:'01-ip-only'};
+    const key=projectStateKey(project.templateId,project.id);
+    const backup=makeProjectBackup([project],{getItem:k=>k===key?JSON.stringify({eventName:'大稿',cover:'x'.repeat(100000)}):null});
+    const storage={
+      getItem:k=>localStorage.getItem(k),
+      setItem(k,v){if(k===key)throw new DOMException('full','QuotaExceededError');localStorage.setItem(k,v)},
+      removeItem:k=>localStorage.removeItem(k)
+    };
+    await restoreProjectBackup(backup,storage,{largeStore:{read:idbRead,write:idbWrite,remove:idbRemove}});
+    const restored=await loadStudioProjectAsync({storageKey:key,projectId:project.id,templateId:project.templateId});
+    return [restored.source,JSON.parse(restored.raw).cover.length,JSON.parse(localStorage.getItem('onlyevent-admin-projects-v1'))[0].id];
+  });
+  expect(result).toEqual(['indexeddb',100000,'large']);
+});
+
+test('export from IndexedDB restores media, collections and version provenance into a fresh browser',async({page,browser,baseURL})=>{
+  await page.goto('/studio/render.html');
+  const backup=await page.evaluate(async()=>{
+    const {exportProjectBackup,projectStateKey}=await import('/admin/project-backup.js');
+    const {idbWrite}=await import('/studio/editor/studio-storage.js');
+    const project={id:'transfer',name:'迁移',templateId:'01-ip-only'};
+    const key=projectStateKey(project.templateId,project.id);
+    const state={projectId:project.id,templateId:project.templateId,eventName:'迁移',cover:'data:image/png;base64,'+'A'.repeat(100000),booths:[{name:'春'},{name:'夏'}]};
+    await idbWrite(key,state,{version:'revision-4'});
+    return exportProjectBackup([project],localStorage);
+  });
+  expect(backup.records[0].source).toBe('indexeddb');
+  expect(backup.records[0].baseVersion).toBe('revision-4');
+  const target=await browser.newContext({baseURL});
+  try {
+    const tab=await target.newPage();
+    await tab.goto('/studio/render.html');
+    const state=await tab.evaluate(async backup=>{
+      const {restoreProjectBackup,projectStateKey}=await import('/admin/project-backup.js');
+      const {readProjectSnapshot}=await import('/studio/editor/studio-storage.js');
+      await restoreProjectBackup(backup,localStorage);
+      return JSON.parse((await readProjectSnapshot(projectStateKey('01-ip-only','transfer'))).raw);
+    },backup);
+    expect(state).toEqual(backup.records[0].state);
+  } finally {await target.close();}
 });

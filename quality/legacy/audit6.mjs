@@ -12,7 +12,7 @@ for(const tpl of templates){
   const errs=[],warns=[];
   page.on('pageerror',e=>errs.push(e.message.slice(0,140)));
   page.on('console',m=>{if(m.type()==='error')warns.push(m.text().slice(0,140))});
-  await page.goto('http://127.0.0.1:4321/v8/?template='+tpl+'&project=audit'+tpl+label,{waitUntil:'domcontentloaded'});
+  await page.goto('http://127.0.0.1:4321/studio/?template='+tpl+'&project=audit'+tpl+label,{waitUntil:'domcontentloaded'});
   await page.waitForTimeout(3200);
   const f=page.frames().find(x=>x.url().includes('render.html'));
   const info=await f.evaluate(()=>{

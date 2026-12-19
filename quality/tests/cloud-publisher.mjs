@@ -5,11 +5,21 @@ import {createEnv} from '../../cloud/scripts/fake-env.mjs';
 
 export const PUBLISHER='https://convention-publisher.onlyevents.workers.dev';
 
+async function seedStudioSession(page,data,username){
+  const origin='http://127.0.0.1:'+(process.env.PORT||4173);
+  const session={token:data.token,username,userId:data.user.id,expiresAt:data.expiresAt};
+  await page.addInitScript(({origin,session})=>{
+    if(window!==window.top||location.origin!==origin)return;
+    const key='onlyevent-cloud-session-v1';
+    if(!localStorage.getItem(key))localStorage.setItem(key,JSON.stringify(session));
+  },{origin,session});
+}
+
 export async function useCloudPublisher(page,shared){
   // Pass another cloud to simulate a second device talking to the same Worker.
   const env=shared?.env||createEnv(),requests=[];
   const handle=async route=>{
-    const req=route.request(),headers={...req.headers(),origin:'http://127.0.0.1:4173'};
+    const req=route.request(),headers={...req.headers(),origin:'http://127.0.0.1:'+(process.env.PORT||4173)};
     const body=['GET','HEAD'].includes(req.method())?undefined:req.postDataBuffer()||undefined;
     const res=await worker.fetch(new Request(req.url(),{method:req.method(),headers,body}),env);
     const text=await res.text();
@@ -27,7 +37,7 @@ export async function signInCloud(page,cloud,username='QA 主办方',password='q
   const res=await worker.fetch(new Request(PUBLISHER+'/api/account/register',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({username,password})}),cloud.env);
   const data=await res.json();
   if(!res.ok)throw new Error(data.error);
-  await page.addInitScript(session=>{if(!localStorage.getItem('onlyevent-cloud-session-v1'))localStorage.setItem('onlyevent-cloud-session-v1',JSON.stringify(session))},{token:data.token,username,userId:data.user.id,expiresAt:data.expiresAt});
+  await seedStudioSession(page,data,username);
   return data;
 }
 
@@ -36,7 +46,7 @@ export async function loginCloud(page,cloud,username,password='qa-password-01'){
   const res=await worker.fetch(new Request(PUBLISHER+'/api/account/login',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({username,password})}),cloud.env);
   const data=await res.json();
   if(!res.ok)throw new Error(data.error);
-  await page.addInitScript(session=>{if(!localStorage.getItem('onlyevent-cloud-session-v1'))localStorage.setItem('onlyevent-cloud-session-v1',JSON.stringify(session))},{token:data.token,username,userId:data.user.id,expiresAt:data.expiresAt});
+  await seedStudioSession(page,data,username);
   return data;
 }
 

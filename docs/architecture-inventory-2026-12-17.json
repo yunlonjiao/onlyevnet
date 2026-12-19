@@ -1,0 +1,5032 @@
+{
+  "totals": {
+    "admin": [
+      22,
+      20,
+      3681
+    ],
+    "cloud/src": [
+      47,
+      47,
+      2047
+    ],
+    "collect": [
+      3,
+      1,
+      132
+    ],
+    "signup": [
+      3,
+      1,
+      87
+    ],
+    "v8": [
+      351,
+      346,
+      20915
+    ],
+    "v8/templates": [
+      160,
+      160,
+      9012
+    ],
+    "v8/editor": [
+      119,
+      119,
+      4453
+    ],
+    "v8/renderer": [
+      60,
+      60,
+      3637
+    ],
+    "v8/mobile": [
+      1,
+      1,
+      363
+    ],
+    "v8/shared": [
+      4,
+      3,
+      45
+    ],
+    "all": [
+      427,
+      415,
+      26863
+    ]
+  },
+  "components": [
+    [
+      "cloud/src/sites/history.js",
+      "cloud/src/sites/publish.js",
+      "cloud/src/projects/lifecycle.js"
+    ]
+  ],
+  "modules": [
+    {
+      "file": "admin/app.js",
+      "lines": 492,
+      "bytes": 28294,
+      "largestFunction": {
+        "name": "(anonymous)",
+        "line": 374,
+        "chars": 1053
+      },
+      "imports": [
+        "admin/project-storage.js",
+        "v8/editor/project-keys.js",
+        "v8/editor/studio-storage.js",
+        "admin/project-backup.js",
+        "admin/project-sync.js",
+        "admin/project-list.js",
+        "admin/recycle-bin.js",
+        "admin/stats.js",
+        "admin/feedback.js",
+        "admin/collection.js",
+        "admin/templates.js",
+        "admin/project-actions.js",
+        "admin/auth.js",
+        "admin/overview.js",
+        "v8/templates/registry.js",
+        "admin/cost.js",
+        "admin/deadlines.js",
+        "admin/collaborators.js",
+        "admin/form-pages.js",
+        "v8/publisher.js"
+      ],
+      "lazy": []
+    },
+    {
+      "file": "admin/ask.js",
+      "lines": 40,
+      "bytes": 3037,
+      "largestFunction": {
+        "name": "loadAsk",
+        "line": 8,
+        "chars": 2227
+      },
+      "imports": [
+        "v8/publisher.js"
+      ],
+      "lazy": []
+    },
+    {
+      "file": "admin/auth.js",
+      "lines": 314,
+      "bytes": 12177,
+      "largestFunction": {
+        "name": "createAuth",
+        "line": 2,
+        "chars": 11702
+      },
+      "imports": [],
+      "lazy": []
+    },
+    {
+      "file": "admin/collaborators.js",
+      "lines": 82,
+      "bytes": 4020,
+      "largestFunction": {
+        "name": "createCollaborators",
+        "line": 18,
+        "chars": 3271
+      },
+      "imports": [
+        "v8/publisher.js"
+      ],
+      "lazy": []
+    },
+    {
+      "file": "admin/collection.js",
+      "lines": 309,
+      "bytes": 11137,
+      "largestFunction": {
+        "name": "createCollection",
+        "line": 3,
+        "chars": 9750
+      },
+      "imports": [
+        "v8/editor/studio-storage.js"
+      ],
+      "lazy": []
+    },
+    {
+      "file": "admin/cost.js",
+      "lines": 70,
+      "bytes": 5549,
+      "largestFunction": {
+        "name": "mountCost",
+        "line": 33,
+        "chars": 3184
+      },
+      "imports": [],
+      "lazy": []
+    },
+    {
+      "file": "admin/deadlines.js",
+      "lines": 64,
+      "bytes": 4571,
+      "largestFunction": {
+        "name": "mountDeadlines",
+        "line": 35,
+        "chars": 2396
+      },
+      "imports": [],
+      "lazy": []
+    },
+    {
+      "file": "admin/feedback.js",
+      "lines": 38,
+      "bytes": 1364,
+      "largestFunction": {
+        "name": "createFeedback",
+        "line": 2,
+        "chars": 1277
+      },
+      "imports": [],
+      "lazy": []
+    },
+    {
+      "file": "admin/form-pages.js",
+      "lines": 45,
+      "bytes": 1563,
+      "largestFunction": {
+        "name": "createFormPages",
+        "line": 12,
+        "chars": 1202
+      },
+      "imports": [
+        "admin/ask.js",
+        "admin/signups.js"
+      ],
+      "lazy": []
+    },
+    {
+      "file": "admin/index.html",
+      "lines": 547,
+      "bytes": 38139
+    },
+    {
+      "file": "admin/overview.js",
+      "lines": 60,
+      "bytes": 1703,
+      "largestFunction": {
+        "name": "createOverview",
+        "line": 2,
+        "chars": 1625
+      },
+      "imports": [],
+      "lazy": []
+    },
+    {
+      "file": "admin/project-actions.js",
+      "lines": 201,
+      "bytes": 6926,
+      "largestFunction": {
+        "name": "createProjectActions",
+        "line": 7,
+        "chars": 6371
+      },
+      "imports": [
+        "v8/editor/studio-storage.js",
+        "admin/project-upload.js"
+      ],
+      "lazy": []
+    },
+    {
+      "file": "admin/project-backup.js",
+      "lines": 154,
+      "bytes": 8019,
+      "largestFunction": {
+        "name": "restoreProjectBackup",
+        "line": 105,
+        "chars": 2485
+      },
+      "imports": [
+        "v8/editor/studio-storage.js",
+        "v8/editor/project-keys.js"
+      ],
+      "lazy": []
+    },
+    {
+      "file": "admin/project-list.js",
+      "lines": 136,
+      "bytes": 5630,
+      "largestFunction": {
+        "name": "renderProjectList",
+        "line": 5,
+        "chars": 4479
+      },
+      "imports": [],
+      "lazy": []
+    },
+    {
+      "file": "admin/project-storage.js",
+      "lines": 27,
+      "bytes": 1286,
+      "largestFunction": {
+        "name": "createProjectStorage",
+        "line": 4,
+        "chars": 1139
+      },
+      "imports": [
+        "v8/editor/studio-storage.js",
+        "v8/editor/project-keys.js"
+      ],
+      "lazy": []
+    },
+    {
+      "file": "admin/project-sync.js",
+      "lines": 253,
+      "bytes": 10629,
+      "largestFunction": {
+        "name": "createProjectSync",
+        "line": 11,
+        "chars": 10115
+      },
+      "imports": [
+        "v8/editor/studio-storage.js",
+        "admin/project-upload.js",
+        "v8/editor/project-keys.js"
+      ],
+      "lazy": []
+    },
+    {
+      "file": "admin/project-upload.js",
+      "lines": 11,
+      "bytes": 535,
+      "largestFunction": {
+        "name": "saveImportedProject",
+        "line": 2,
+        "chars": 447
+      },
+      "imports": [],
+      "lazy": []
+    },
+    {
+      "file": "admin/recycle-bin.js",
+      "lines": 57,
+      "bytes": 2562,
+      "largestFunction": {
+        "name": "renderRecycleBin",
+        "line": 2,
+        "chars": 1866
+      },
+      "imports": [],
+      "lazy": []
+    },
+    {
+      "file": "admin/signups.js",
+      "lines": 113,
+      "bytes": 11255,
+      "largestFunction": {
+        "name": "loadSignups",
+        "line": 33,
+        "chars": 7857
+      },
+      "imports": [
+        "v8/publisher.js"
+      ],
+      "lazy": []
+    },
+    {
+      "file": "admin/stats.js",
+      "lines": 128,
+      "bytes": 5196,
+      "largestFunction": {
+        "name": "createStats",
+        "line": 2,
+        "chars": 4968
+      },
+      "imports": [],
+      "lazy": []
+    },
+    {
+      "file": "admin/styles.css",
+      "lines": 464,
+      "bytes": 53720
+    },
+    {
+      "file": "admin/templates.js",
+      "lines": 76,
+      "bytes": 3613,
+      "largestFunction": {
+        "name": "createTemplateGallery",
+        "line": 2,
+        "chars": 3495
+      },
+      "imports": [],
+      "lazy": []
+    },
+    {
+      "file": "cloud/src/auth/account.js",
+      "lines": 43,
+      "bytes": 7075,
+      "largestFunction": {
+        "name": "deleteAccount",
+        "line": 25,
+        "chars": 1764
+      },
+      "imports": [
+        "cloud/src/core/http.js",
+        "cloud/src/core/ids.js",
+        "cloud/src/core/validation.js",
+        "cloud/src/auth/session.js",
+        "cloud/src/auth/password.js",
+        "cloud/src/auth/recovery.js",
+        "cloud/src/auth/rate-limit.js",
+        "cloud/src/media/keys.js"
+      ],
+      "lazy": []
+    },
+    {
+      "file": "cloud/src/auth/email-account.js",
+      "lines": 104,
+      "bytes": 5678,
+      "largestFunction": {
+        "name": "registerEmail",
+        "line": 17,
+        "chars": 1830
+      },
+      "imports": [
+        "cloud/src/core/http.js",
+        "cloud/src/core/ids.js",
+        "cloud/src/core/validation.js",
+        "cloud/src/auth/password.js",
+        "cloud/src/auth/recovery.js",
+        "cloud/src/auth/rate-limit.js",
+        "cloud/src/auth/session.js",
+        "cloud/src/auth/email.js"
+      ],
+      "lazy": []
+    },
+    {
+      "file": "cloud/src/auth/email.js",
+      "lines": 125,
+      "bytes": 7389,
+      "largestFunction": {
+        "name": "passwordResetEmailContent",
+        "line": 85,
+        "chars": 3117
+      },
+      "imports": [],
+      "lazy": []
+    },
+    {
+      "file": "cloud/src/auth/password.js",
+      "lines": 15,
+      "bytes": 589,
+      "largestFunction": {
+        "name": "hashPassword",
+        "line": 5,
+        "chars": 373
+      },
+      "imports": [
+        "cloud/src/core/crypto.js"
+      ],
+      "lazy": []
+    },
+    {
+      "file": "cloud/src/auth/rate-limit.js",
+      "lines": 20,
+      "bytes": 1139,
+      "largestFunction": {
+        "name": "rateLimit",
+        "line": 8,
+        "chars": 799
+      },
+      "imports": [
+        "cloud/src/core/errors.js"
+      ],
+      "lazy": []
+    },
+    {
+      "file": "cloud/src/auth/recovery.js",
+      "lines": 17,
+      "bytes": 522,
+      "largestFunction": {
+        "name": "recoveryCandidates",
+        "line": 13,
+        "chars": 217
+      },
+      "imports": [],
+      "lazy": []
+    },
+    {
+      "file": "cloud/src/auth/session.js",
+      "lines": 59,
+      "bytes": 2513,
+      "largestFunction": {
+        "name": "issueSession",
+        "line": 48,
+        "chars": 600
+      },
+      "imports": [
+        "cloud/src/core/errors.js",
+        "cloud/src/core/http.js",
+        "cloud/src/core/crypto.js"
+      ],
+      "lazy": []
+    },
+    {
+      "file": "cloud/src/auth/status.js",
+      "lines": 5,
+      "bytes": 518,
+      "largestFunction": {
+        "name": "accountStatus",
+        "line": 4,
+        "chars": 251
+      },
+      "imports": [
+        "cloud/src/core/http.js",
+        "cloud/src/auth/session.js"
+      ],
+      "lazy": []
+    },
+    {
+      "file": "cloud/src/cleanup.js",
+      "lines": 38,
+      "bytes": 1733,
+      "largestFunction": {
+        "name": "retireSites",
+        "line": 13,
+        "chars": 978
+      },
+      "imports": [
+        "cloud/src/media/cleanup.js",
+        "cloud/src/core/ids.js"
+      ],
+      "lazy": []
+    },
+    {
+      "file": "cloud/src/core/crypto.js",
+      "lines": 21,
+      "bytes": 641,
+      "largestFunction": {
+        "name": "sha256",
+        "line": 18,
+        "chars": 207
+      },
+      "imports": [],
+      "lazy": []
+    },
+    {
+      "file": "cloud/src/core/errors.js",
+      "lines": 22,
+      "bytes": 950,
+      "largestFunction": {
+        "name": "errorPayload",
+        "line": 11,
+        "chars": 419
+      },
+      "imports": [],
+      "lazy": []
+    },
+    {
+      "file": "cloud/src/core/http.js",
+      "lines": 89,
+      "bytes": 3829,
+      "largestFunction": {
+        "name": "allowedOrigin",
+        "line": 13,
+        "chars": 750
+      },
+      "imports": [
+        "cloud/src/core/errors.js"
+      ],
+      "lazy": []
+    },
+    {
+      "file": "cloud/src/core/ids.js",
+      "lines": 7,
+      "bytes": 166,
+      "largestFunction": {
+        "name": "id",
+        "line": 5,
+        "chars": 100
+      },
+      "imports": [],
+      "lazy": []
+    },
+    {
+      "file": "cloud/src/core/validation.js",
+      "lines": 18,
+      "bytes": 593,
+      "largestFunction": {
+        "name": "cleanSlug",
+        "line": 7,
+        "chars": 165
+      },
+      "imports": [
+        "cloud/src/core/errors.js"
+      ],
+      "lazy": []
+    },
+    {
+      "file": "cloud/src/core/version.js",
+      "lines": 1,
+      "bytes": 35,
+      "imports": [],
+      "lazy": []
+    },
+    {
+      "file": "cloud/src/entry.js",
+      "lines": 82,
+      "bytes": 6897,
+      "largestFunction": {
+        "name": "fetch",
+        "line": 14,
+        "chars": 6149
+      },
+      "imports": [
+        "cloud/src/core/errors.js",
+        "cloud/src/core/http.js",
+        "cloud/src/core/ids.js",
+        "cloud/src/core/version.js",
+        "cloud/src/media/upload.js",
+        "cloud/src/sites/serve.js",
+        "cloud/src/visitor-sw.js",
+        "cloud/src/sites/host.js",
+        "cloud/src/routes/api.js",
+        "cloud/src/cleanup.js"
+      ],
+      "lazy": []
+    },
+    {
+      "file": "cloud/src/forms/collect.js",
+      "lines": 83,
+      "bytes": 6223,
+      "largestFunction": {
+        "name": "collectSubmit",
+        "line": 67,
+        "chars": 1202
+      },
+      "imports": [
+        "cloud/src/forms/text.js",
+        "cloud/src/projects/config.js",
+        "cloud/src/core/http.js",
+        "cloud/src/forms/submissions.js",
+        "cloud/src/core/ids.js",
+        "cloud/src/core/validation.js",
+        "cloud/src/projects/access.js",
+        "cloud/src/auth/rate-limit.js",
+        "cloud/src/media/upload.js"
+      ],
+      "lazy": []
+    },
+    {
+      "file": "cloud/src/forms/questions.js",
+      "lines": 71,
+      "bytes": 6922,
+      "largestFunction": {
+        "name": "askWidget",
+        "line": 53,
+        "chars": 3235
+      },
+      "imports": [
+        "cloud/src/core/http.js",
+        "cloud/src/forms/submissions.js",
+        "cloud/src/core/ids.js",
+        "cloud/src/core/validation.js",
+        "cloud/src/projects/access.js",
+        "cloud/src/auth/rate-limit.js",
+        "cloud/src/forms/text.js"
+      ],
+      "lazy": []
+    },
+    {
+      "file": "cloud/src/forms/signup.js",
+      "lines": 115,
+      "bytes": 7836,
+      "largestFunction": {
+        "name": "signupEntryUpdate",
+        "line": 70,
+        "chars": 1160
+      },
+      "imports": [
+        "cloud/src/core/errors.js",
+        "cloud/src/core/http.js",
+        "cloud/src/forms/submissions.js",
+        "cloud/src/core/validation.js",
+        "cloud/src/projects/access.js",
+        "cloud/src/auth/rate-limit.js",
+        "cloud/src/forms/text.js"
+      ],
+      "lazy": []
+    },
+    {
+      "file": "cloud/src/forms/submissions.js",
+      "lines": 35,
+      "bytes": 2006,
+      "largestFunction": {
+        "name": "insertSignup",
+        "line": 12,
+        "chars": 734
+      },
+      "imports": [
+        "cloud/src/core/ids.js"
+      ],
+      "lazy": []
+    },
+    {
+      "file": "cloud/src/forms/text.js",
+      "lines": 1,
+      "bytes": 140,
+      "largestFunction": {
+        "name": "collectText",
+        "line": 1,
+        "chars": 139
+      },
+      "imports": [],
+      "lazy": []
+    },
+    {
+      "file": "cloud/src/media/cleanup.js",
+      "lines": 25,
+      "bytes": 1211,
+      "largestFunction": {
+        "name": "collectReleasedMedia",
+        "line": 15,
+        "chars": 477
+      },
+      "imports": [],
+      "lazy": []
+    },
+    {
+      "file": "cloud/src/media/keys.js",
+      "lines": 16,
+      "bytes": 488,
+      "largestFunction": {
+        "name": "mediaKeysFromValue",
+        "line": 1,
+        "chars": 484
+      },
+      "imports": [],
+      "lazy": []
+    },
+    {
+      "file": "cloud/src/media/upload.js",
+      "lines": 9,
+      "bytes": 1937,
+      "largestFunction": {
+        "name": "uploadImage",
+        "line": 8,
+        "chars": 974
+      },
+      "imports": [
+        "cloud/src/core/http.js",
+        "cloud/src/core/ids.js",
+        "cloud/src/auth/session.js",
+        "cloud/src/auth/rate-limit.js",
+        "cloud/src/projects/access.js"
+      ],
+      "lazy": []
+    },
+    {
+      "file": "cloud/src/overview.js",
+      "lines": 29,
+      "bytes": 2243,
+      "largestFunction": {
+        "name": "accountOverview",
+        "line": 23,
+        "chars": 888
+      },
+      "imports": [
+        "cloud/src/core/http.js",
+        "cloud/src/core/ids.js",
+        "cloud/src/core/validation.js",
+        "cloud/src/auth/session.js",
+        "cloud/src/auth/rate-limit.js",
+        "cloud/src/stats.js"
+      ],
+      "lazy": []
+    },
+    {
+      "file": "cloud/src/projects/access.js",
+      "lines": 39,
+      "bytes": 2010,
+      "largestFunction": {
+        "name": "projectFor",
+        "line": 16,
+        "chars": 570
+      },
+      "imports": [
+        "cloud/src/core/errors.js",
+        "cloud/src/core/http.js",
+        "cloud/src/core/validation.js",
+        "cloud/src/auth/session.js"
+      ],
+      "lazy": []
+    },
+    {
+      "file": "cloud/src/projects/config.js",
+      "lines": 93,
+      "bytes": 4953,
+      "largestFunction": {
+        "name": "persistConfig",
+        "line": 47,
+        "chars": 2348
+      },
+      "imports": [
+        "cloud/src/core/http.js",
+        "cloud/src/core/validation.js",
+        "cloud/src/core/ids.js",
+        "cloud/src/auth/session.js",
+        "cloud/src/projects/access.js",
+        "cloud/src/projects/lifecycle.js",
+        "cloud/src/projects/seed.js"
+      ],
+      "lazy": []
+    },
+    {
+      "file": "cloud/src/projects/lifecycle.js",
+      "lines": 66,
+      "bytes": 5648,
+      "largestFunction": {
+        "name": "createProject",
+        "line": 14,
+        "chars": 1550
+      },
+      "imports": [
+        "cloud/src/sites/access.js",
+        "cloud/src/sites/publish.js",
+        "cloud/src/core/http.js",
+        "cloud/src/core/ids.js",
+        "cloud/src/core/validation.js",
+        "cloud/src/auth/session.js",
+        "cloud/src/auth/rate-limit.js",
+        "cloud/src/projects/access.js",
+        "cloud/src/projects/seed.js",
+        "cloud/src/media/keys.js"
+      ],
+      "lazy": []
+    },
+    {
+      "file": "cloud/src/projects/list.js",
+      "lines": 58,
+      "bytes": 3174,
+      "largestFunction": {
+        "name": "listProjects",
+        "line": 35,
+        "chars": 1590
+      },
+      "imports": [
+        "cloud/src/core/http.js",
+        "cloud/src/auth/session.js",
+        "cloud/src/projects/access.js"
+      ],
+      "lazy": []
+    },
+    {
+      "file": "cloud/src/projects/members.js",
+      "lines": 32,
+      "bytes": 2462,
+      "largestFunction": {
+        "name": "addProjectMember",
+        "line": 14,
+        "chars": 997
+      },
+      "imports": [
+        "cloud/src/core/http.js",
+        "cloud/src/core/ids.js",
+        "cloud/src/core/validation.js",
+        "cloud/src/auth/session.js",
+        "cloud/src/projects/access.js"
+      ],
+      "lazy": []
+    },
+    {
+      "file": "cloud/src/projects/purge.js",
+      "lines": 27,
+      "bytes": 1398,
+      "largestFunction": {
+        "name": "purgeProject",
+        "line": 8,
+        "chars": 1025
+      },
+      "imports": [
+        "cloud/src/core/http.js",
+        "cloud/src/auth/session.js",
+        "cloud/src/projects/access.js",
+        "cloud/src/sites/access.js",
+        "cloud/src/sites/resources.js",
+        "cloud/src/media/cleanup.js"
+      ],
+      "lazy": []
+    },
+    {
+      "file": "cloud/src/projects/seed.js",
+      "lines": 10,
+      "bytes": 3027,
+      "largestFunction": {
+        "name": "seedProject",
+        "line": 3,
+        "chars": 2980
+      },
+      "imports": [
+        "cloud/src/seed.js"
+      ],
+      "lazy": []
+    },
+    {
+      "file": "cloud/src/routes/api.js",
+      "lines": 98,
+      "bytes": 5807,
+      "largestFunction": {
+        "name": "handleApi",
+        "line": 89,
+        "chars": 459
+      },
+      "imports": [
+        "cloud/src/core/http.js",
+        "cloud/src/core/version.js",
+        "cloud/src/auth/session.js",
+        "cloud/src/auth/account.js",
+        "cloud/src/auth/email-account.js",
+        "cloud/src/auth/status.js",
+        "cloud/src/projects/list.js",
+        "cloud/src/projects/lifecycle.js",
+        "cloud/src/projects/purge.js",
+        "cloud/src/projects/config.js",
+        "cloud/src/projects/members.js",
+        "cloud/src/media/upload.js",
+        "cloud/src/sites/publish.js",
+        "cloud/src/sites/manage.js",
+        "cloud/src/sites/stages.js",
+        "cloud/src/sites/list.js",
+        "cloud/src/forms/collect.js",
+        "cloud/src/forms/signup.js",
+        "cloud/src/forms/questions.js",
+        "cloud/src/stats.js",
+        "cloud/src/overview.js"
+      ],
+      "lazy": []
+    },
+    {
+      "file": "cloud/src/seed.js",
+      "lines": 1,
+      "bytes": 948,
+      "imports": [],
+      "lazy": []
+    },
+    {
+      "file": "cloud/src/sites/access.js",
+      "lines": 20,
+      "bytes": 1471,
+      "largestFunction": {
+        "name": "ensureLegacyProjectSiteBinding",
+        "line": 6,
+        "chars": 1113
+      },
+      "imports": [
+        "cloud/src/core/http.js",
+        "cloud/src/core/ids.js",
+        "cloud/src/core/validation.js",
+        "cloud/src/projects/access.js"
+      ],
+      "lazy": []
+    },
+    {
+      "file": "cloud/src/sites/history.js",
+      "lines": 55,
+      "bytes": 3007,
+      "largestFunction": {
+        "name": "publicationStatements",
+        "line": 10,
+        "chars": 1274
+      },
+      "imports": [
+        "cloud/src/core/ids.js",
+        "cloud/src/sites/resources.js",
+        "cloud/src/projects/lifecycle.js"
+      ],
+      "lazy": []
+    },
+    {
+      "file": "cloud/src/sites/host.js",
+      "lines": 8,
+      "bytes": 693,
+      "largestFunction": {
+        "name": "getSlugFromHost",
+        "line": 8,
+        "chars": 318
+      },
+      "imports": [
+        "cloud/src/core/http.js",
+        "cloud/src/core/validation.js"
+      ],
+      "lazy": []
+    },
+    {
+      "file": "cloud/src/sites/list.js",
+      "lines": 9,
+      "bytes": 1255,
+      "largestFunction": {
+        "name": "listSites",
+        "line": 7,
+        "chars": 545
+      },
+      "imports": [
+        "cloud/src/core/http.js",
+        "cloud/src/auth/session.js",
+        "cloud/src/projects/access.js",
+        "cloud/src/sites/access.js"
+      ],
+      "lazy": []
+    },
+    {
+      "file": "cloud/src/sites/manage.js",
+      "lines": 52,
+      "bytes": 3804,
+      "largestFunction": {
+        "name": "rollbackSite",
+        "line": 17,
+        "chars": 1720
+      },
+      "imports": [
+        "cloud/src/core/http.js",
+        "cloud/src/core/ids.js",
+        "cloud/src/auth/session.js",
+        "cloud/src/projects/access.js",
+        "cloud/src/sites/access.js",
+        "cloud/src/sites/history.js",
+        "cloud/src/sites/publish.js",
+        "cloud/src/sites/stages.js",
+        "cloud/src/sites/resources.js"
+      ],
+      "lazy": []
+    },
+    {
+      "file": "cloud/src/sites/page.js",
+      "lines": 62,
+      "bytes": 2159,
+      "largestFunction": {
+        "name": "insertWidgets",
+        "line": 11,
+        "chars": 1742
+      },
+      "imports": [],
+      "lazy": []
+    },
+    {
+      "file": "cloud/src/sites/publish.js",
+      "lines": 119,
+      "bytes": 6556,
+      "largestFunction": {
+        "name": "publish",
+        "line": 31,
+        "chars": 5118
+      },
+      "imports": [
+        "cloud/src/sites/page.js",
+        "cloud/src/core/http.js",
+        "cloud/src/core/ids.js",
+        "cloud/src/core/validation.js",
+        "cloud/src/auth/session.js",
+        "cloud/src/auth/rate-limit.js",
+        "cloud/src/projects/access.js",
+        "cloud/src/sites/access.js",
+        "cloud/src/sites/history.js",
+        "cloud/src/sites/stages.js",
+        "cloud/src/sites/host.js"
+      ],
+      "lazy": []
+    },
+    {
+      "file": "cloud/src/sites/resources.js",
+      "lines": 25,
+      "bytes": 1211,
+      "largestFunction": {
+        "name": "removeSiteStatements",
+        "line": 14,
+        "chars": 655
+      },
+      "imports": [],
+      "lazy": []
+    },
+    {
+      "file": "cloud/src/sites/serve.js",
+      "lines": 60,
+      "bytes": 3068,
+      "largestFunction": {
+        "name": "serveSlug",
+        "line": 39,
+        "chars": 1228
+      },
+      "imports": [
+        "cloud/src/sites/page.js",
+        "cloud/src/core/http.js",
+        "cloud/src/core/ids.js",
+        "cloud/src/core/validation.js",
+        "cloud/src/stats.js",
+        "cloud/src/forms/questions.js"
+      ],
+      "lazy": []
+    },
+    {
+      "file": "cloud/src/sites/stages.js",
+      "lines": 60,
+      "bytes": 2812,
+      "largestFunction": {
+        "name": "prepareStages",
+        "line": 24,
+        "chars": 1026
+      },
+      "imports": [
+        "cloud/src/sites/page.js",
+        "cloud/src/core/http.js",
+        "cloud/src/core/errors.js",
+        "cloud/src/core/ids.js",
+        "cloud/src/core/validation.js",
+        "cloud/src/auth/session.js",
+        "cloud/src/auth/rate-limit.js",
+        "cloud/src/projects/access.js",
+        "cloud/src/sites/access.js",
+        "cloud/src/sites/resources.js"
+      ],
+      "lazy": []
+    },
+    {
+      "file": "cloud/src/stats.js",
+      "lines": 75,
+      "bytes": 6911,
+      "largestFunction": {
+        "name": "projectStats",
+        "line": 57,
+        "chars": 2243
+      },
+      "imports": [
+        "cloud/src/core/http.js",
+        "cloud/src/core/validation.js",
+        "cloud/src/projects/access.js"
+      ],
+      "lazy": []
+    },
+    {
+      "file": "cloud/src/visitor-sw.js",
+      "lines": 27,
+      "bytes": 1639,
+      "imports": [],
+      "lazy": []
+    },
+    {
+      "file": "cloud/src/worker.js",
+      "lines": 1,
+      "bytes": 38,
+      "imports": [
+        "cloud/src/entry.js"
+      ],
+      "lazy": []
+    },
+    {
+      "file": "collect/app.js",
+      "lines": 67,
+      "bytes": 4723,
+      "largestFunction": {
+        "name": "(anonymous)",
+        "line": 1,
+        "chars": 4388
+      },
+      "imports": [],
+      "lazy": []
+    },
+    {
+      "file": "collect/index.html",
+      "lines": 38,
+      "bytes": 1887
+    },
+    {
+      "file": "collect/styles.css",
+      "lines": 27,
+      "bytes": 2161
+    },
+    {
+      "file": "index.html",
+      "lines": 1,
+      "bytes": 312
+    },
+    {
+      "file": "signup/app.js",
+      "lines": 43,
+      "bytes": 2868,
+      "largestFunction": {
+        "name": "(anonymous)",
+        "line": 1,
+        "chars": 2489
+      },
+      "imports": [],
+      "lazy": []
+    },
+    {
+      "file": "signup/index.html",
+      "lines": 24,
+      "bytes": 756
+    },
+    {
+      "file": "signup/styles.css",
+      "lines": 20,
+      "bytes": 1495
+    },
+    {
+      "file": "v8/app.js",
+      "lines": 548,
+      "bytes": 43103,
+      "largestFunction": {
+        "name": "syncCanvasSelection",
+        "line": 353,
+        "chars": 1797
+      },
+      "imports": [
+        "v8/editor/template-switch.js",
+        "v8/editor/project-keys.js",
+        "v8/shared/social-platform.js",
+        "v8/editor/studio-controls.js",
+        "v8/editor/studio-collections.js",
+        "v8/editor/studio-history.js",
+        "v8/editor/studio-project-store.js",
+        "v8/editor/publish-checks.js",
+        "v8/editor/studio-publish.js",
+        "v8/editor/studio-crop.js",
+        "v8/editor/studio-cropper-controller.js",
+        "v8/editor/studio-canvas-frame.js",
+        "v8/editor/studio-text-utils.js",
+        "v8/editor/studio-preview-frame.js",
+        "v8/editor/studio-image-slot-controller.js",
+        "v8/editor/studio-inspector-shell.js",
+        "v8/editor/studio-publish-record-controller.js",
+        "v8/editor/studio-share-recap.js",
+        "v8/editor/studio-collection-media-actions.js",
+        "v8/editor/studio-page-navigation.js",
+        "v8/editor/studio-mobile-runtime.js",
+        "v8/editor/studio-renderer-messages.js",
+        "v8/editor/studio-field.js",
+        "v8/editor/studio-chrome.js",
+        "v8/renderer/street-spotlight.js",
+        "v8/templates/lazy-registry.js",
+        "v8/publisher.js",
+        "v8/templates/creator-market-migration.js",
+        "v8/editor/studio-constants.js",
+        "v8/editor/studio-format.js",
+        "v8/editor/studio-storage.js",
+        "v8/editor/studio-admin-cache.js",
+        "v8/editor/studio-toast.js",
+        "v8/editor/studio-stage-state.js",
+        "v8/editor/studio-publish-record.js",
+        "v8/editor/studio-guide-label.js",
+        "v8/editor/studio-stage-html.js",
+        "v8/editor/studio-content-thumb.js",
+        "v8/editor/studio-publish-share.js",
+        "v8/editor/studio-stage-ui.js",
+        "v8/editor/studio-publish-ui.js",
+        "v8/editor/studio-publish-flow.js",
+        "v8/editor/studio-history-ui.js",
+        "v8/editor/draft-resolver.js",
+        "v8/editor/studio-cloud-sync.js",
+        "v8/editor/studio-cloud-bootstrap.js",
+        "v8/editor/studio-startup-state.js",
+        "v8/editor/studio-cropped-image.js",
+        "v8/editor/studio-content-manager.js",
+        "v8/editor/studio-presets.js",
+        "v8/editor/studio-page-content.js",
+        "v8/editor/studio-collection-page.js",
+        "v8/editor/studio-custom-page.js",
+        "v8/editor/studio-custom-page-nav-html.js",
+        "v8/editor/studio-product-inspector-html.js",
+        "v8/editor/studio-collection-meta.js",
+        "v8/editor/studio-participation-fields.js",
+        "v8/editor/studio-share-dialog-html.js",
+        "v8/editor/studio-share-text.js",
+        "v8/editor/studio-share-dialog.js",
+        "v8/editor/studio-qr.js",
+        "v8/editor/studio-ticket-inspector-html.js",
+        "v8/editor/studio-address-inspector-html.js",
+        "v8/editor/studio-lifecycle-inspector-html.js",
+        "v8/editor/studio-hero-title-inspector-html.js",
+        "v8/editor/studio-field-inspector-html.js",
+        "v8/editor/studio-recap-dialog.js",
+        "v8/editor/studio-reference-cleanup.js",
+        "v8/editor/studio-device.js",
+        "v8/editor/studio-page-inspectors.js",
+        "v8/editor/studio-optional-page.js",
+        "v8/editor/studio-field-inspector.js",
+        "v8/editor/studio-page-tool.js",
+        "v8/editor/studio-collection-panel.js",
+        "v8/editor/studio-item-mutations.js",
+        "v8/editor/studio-street-manager.js",
+        "v8/editor/studio-entry-animation.js",
+        "v8/editor/studio-image-inspector.js",
+        "v8/editor/studio-image-variants.js",
+        "v8/editor/studio-blob.js",
+        "v8/editor/studio-save.js",
+        "v8/editor/studio-state-migration.js",
+        "v8/editor/studio-image-slot-config.js",
+        "v8/editor/boot-state.js",
+        "v8/editor/inspector-chunks.js",
+        "v8/editor/studio-image-slot-resolve.js",
+        "v8/editor/studio-booth-products-html.js",
+        "v8/editor/studio-canvas-download.js",
+        "v8/editor/studio-content-counts.js",
+        "v8/editor/studio-page-nav.js",
+        "v8/editor/studio-page-nav-html.js",
+        "v8/editor/studio-preset-entries.js",
+        "v8/editor/studio-collection.js",
+        "v8/editor/studio-extra-inspector.js",
+        "v8/editor/studio-item-inspector-html.js",
+        "v8/editor/studio-item-media-html.js",
+        "v8/editor/studio-module-controls.js",
+        "v8/editor/studio-page-content-active.js",
+        "v8/editor/studio-optional-page-html.js",
+        "v8/editor/studio-page-inspector-html.js",
+        "v8/editor/studio-entry-animation-html.js",
+        "v8/editor/studio-page-label.js"
+      ],
+      "lazy": []
+    },
+    {
+      "file": "v8/editor/boot-state.js",
+      "lines": 19,
+      "bytes": 592,
+      "largestFunction": {
+        "name": "markBoot",
+        "line": 5,
+        "chars": 342
+      },
+      "imports": [],
+      "lazy": []
+    },
+    {
+      "file": "v8/editor/draft-merge.js",
+      "lines": 81,
+      "bytes": 3441,
+      "largestFunction": {
+        "name": "mergeDraft",
+        "line": 7,
+        "chars": 1979
+      },
+      "imports": [],
+      "lazy": []
+    },
+    {
+      "file": "v8/editor/draft-resolver.js",
+      "lines": 49,
+      "bytes": 2116,
+      "largestFunction": {
+        "name": "createDraftResolver",
+        "line": 3,
+        "chars": 1894
+      },
+      "imports": [
+        "v8/editor/draft-merge.js"
+      ],
+      "lazy": []
+    },
+    {
+      "file": "v8/editor/inspector-chunks.js",
+      "lines": 17,
+      "bytes": 723,
+      "largestFunction": {
+        "name": "lazyInspector",
+        "line": 8,
+        "chars": 314
+      },
+      "imports": [],
+      "lazy": []
+    },
+    {
+      "file": "v8/editor/media-action-cleanup.js",
+      "lines": 16,
+      "bytes": 878,
+      "largestFunction": {
+        "name": "stripMediaActions",
+        "line": 8,
+        "chars": 321
+      },
+      "imports": [],
+      "lazy": []
+    },
+    {
+      "file": "v8/editor/media-field-html.js",
+      "lines": 19,
+      "bytes": 1131,
+      "largestFunction": {
+        "name": "mediaFieldHtml",
+        "line": 5,
+        "chars": 813
+      },
+      "imports": [],
+      "lazy": []
+    },
+    {
+      "file": "v8/editor/project-keys.js",
+      "lines": 15,
+      "bytes": 702,
+      "largestFunction": {
+        "name": "studioKeys",
+        "line": 9,
+        "chars": 285
+      },
+      "imports": [],
+      "lazy": []
+    },
+    {
+      "file": "v8/editor/publish-checks.js",
+      "lines": 29,
+      "bytes": 2586,
+      "largestFunction": {
+        "name": "publishChecks",
+        "line": 7,
+        "chars": 1774
+      },
+      "imports": [],
+      "lazy": []
+    },
+    {
+      "file": "v8/editor/studio-address-inspector-html.js",
+      "lines": 13,
+      "bytes": 1226,
+      "largestFunction": {
+        "name": "addressInspectorHtml",
+        "line": 3,
+        "chars": 998
+      },
+      "imports": [
+        "v8/editor/studio-inspector-primitives.js"
+      ],
+      "lazy": []
+    },
+    {
+      "file": "v8/editor/studio-admin-cache.js",
+      "lines": 13,
+      "bytes": 577,
+      "largestFunction": {
+        "name": "upsertAdminProject",
+        "line": 5,
+        "chars": 452
+      },
+      "imports": [
+        "v8/editor/studio-storage.js"
+      ],
+      "lazy": []
+    },
+    {
+      "file": "v8/editor/studio-blob.js",
+      "lines": 3,
+      "bytes": 202,
+      "largestFunction": {
+        "name": "blobToDataUrl",
+        "line": 1,
+        "chars": 201
+      },
+      "imports": [],
+      "lazy": []
+    },
+    {
+      "file": "v8/editor/studio-booth-products-html.js",
+      "lines": 8,
+      "bytes": 1273,
+      "largestFunction": {
+        "name": "boothProductsHtml",
+        "line": 1,
+        "chars": 1179
+      },
+      "imports": [],
+      "lazy": []
+    },
+    {
+      "file": "v8/editor/studio-canvas-download.js",
+      "lines": 7,
+      "bytes": 426,
+      "largestFunction": {
+        "name": "downloadSvg",
+        "line": 5,
+        "chars": 221
+      },
+      "imports": [],
+      "lazy": []
+    },
+    {
+      "file": "v8/editor/studio-canvas-frame.js",
+      "lines": 28,
+      "bytes": 1015,
+      "largestFunction": {
+        "name": "createCanvasFrame",
+        "line": 1,
+        "chars": 1014
+      },
+      "imports": [],
+      "lazy": []
+    },
+    {
+      "file": "v8/editor/studio-chrome.js",
+      "lines": 33,
+      "bytes": 2230,
+      "largestFunction": {
+        "name": "renderPageTree",
+        "line": 8,
+        "chars": 446
+      },
+      "imports": [],
+      "lazy": []
+    },
+    {
+      "file": "v8/editor/studio-cloud-bootstrap.js",
+      "lines": 79,
+      "bytes": 2768,
+      "largestFunction": {
+        "name": "resolveCloudProject",
+        "line": 16,
+        "chars": 2384
+      },
+      "imports": [],
+      "lazy": []
+    },
+    {
+      "file": "v8/editor/studio-cloud-sync.js",
+      "lines": 79,
+      "bytes": 3215,
+      "largestFunction": {
+        "name": "createCloudSync",
+        "line": 1,
+        "chars": 2972
+      },
+      "imports": [],
+      "lazy": []
+    },
+    {
+      "file": "v8/editor/studio-collection-media-actions.js",
+      "lines": 137,
+      "bytes": 4653,
+      "largestFunction": {
+        "name": "createCollectionMediaActions",
+        "line": 1,
+        "chars": 4586
+      },
+      "imports": [],
+      "lazy": []
+    },
+    {
+      "file": "v8/editor/studio-collection-meta.js",
+      "lines": 12,
+      "bytes": 1573,
+      "imports": [],
+      "lazy": []
+    },
+    {
+      "file": "v8/editor/studio-collection-page.js",
+      "lines": 7,
+      "bytes": 341,
+      "largestFunction": {
+        "name": "collectionStudioPageFor",
+        "line": 3,
+        "chars": 257
+      },
+      "imports": [
+        "v8/editor/studio-page-content.js"
+      ],
+      "lazy": []
+    },
+    {
+      "file": "v8/editor/studio-collection-panel.js",
+      "lines": 59,
+      "bytes": 5452,
+      "largestFunction": {
+        "name": "createCollectionPanel",
+        "line": 5,
+        "chars": 5083
+      },
+      "imports": [
+        "v8/templates/editor-policy.js",
+        "v8/editor/studio-search-field.js",
+        "v8/editor/studio-template-editor.js"
+      ],
+      "lazy": []
+    },
+    {
+      "file": "v8/editor/studio-collection.js",
+      "lines": 11,
+      "bytes": 425,
+      "largestFunction": {
+        "name": "collectionPathFor",
+        "line": 7,
+        "chars": 228
+      },
+      "imports": [],
+      "lazy": []
+    },
+    {
+      "file": "v8/editor/studio-collections.js",
+      "lines": 20,
+      "bytes": 2307,
+      "largestFunction": {
+        "name": "renderStudioCollectionPanel",
+        "line": 13,
+        "chars": 724
+      },
+      "imports": [
+        "v8/editor/studio-search-field.js"
+      ],
+      "lazy": []
+    },
+    {
+      "file": "v8/editor/studio-constants.js",
+      "lines": 3,
+      "bytes": 668,
+      "imports": [
+        "v8/shared/custom-page-layouts.js"
+      ],
+      "lazy": []
+    },
+    {
+      "file": "v8/editor/studio-content-counts.js",
+      "lines": 17,
+      "bytes": 744,
+      "largestFunction": {
+        "name": "createContentCounts",
+        "line": 4,
+        "chars": 613
+      },
+      "imports": [
+        "v8/templates/editor-policy.js",
+        "v8/renderer/street-spotlight.js"
+      ],
+      "lazy": []
+    },
+    {
+      "file": "v8/editor/studio-content-manager.js",
+      "lines": 16,
+      "bytes": 1715,
+      "largestFunction": {
+        "name": "createContentManagerMeta",
+        "line": 1,
+        "chars": 1409
+      },
+      "imports": [],
+      "lazy": []
+    },
+    {
+      "file": "v8/editor/studio-content-thumb.js",
+      "lines": 14,
+      "bytes": 845,
+      "largestFunction": {
+        "name": "contentThumb",
+        "line": 3,
+        "chars": 777
+      },
+      "imports": [
+        "v8/editor/studio-format.js"
+      ],
+      "lazy": []
+    },
+    {
+      "file": "v8/editor/studio-controls.js",
+      "lines": 16,
+      "bytes": 1031,
+      "largestFunction": {
+        "name": "setStudioDevice",
+        "line": 3,
+        "chars": 477
+      },
+      "imports": [],
+      "lazy": []
+    },
+    {
+      "file": "v8/editor/studio-crop.js",
+      "lines": 31,
+      "bytes": 2894,
+      "largestFunction": {
+        "name": "createStudioCropper",
+        "line": 23,
+        "chars": 1375
+      },
+      "imports": [],
+      "lazy": [
+        "v8/vendor/cropperjs.js",
+        "v8/vendor/cropperjs.js?v=retry1"
+      ]
+    },
+    {
+      "file": "v8/editor/studio-cropped-image.js",
+      "lines": 40,
+      "bytes": 1563,
+      "largestFunction": {
+        "name": "optimizeUploadBlob",
+        "line": 3,
+        "chars": 751
+      },
+      "imports": [
+        "v8/editor/studio-canvas-download.js"
+      ],
+      "lazy": []
+    },
+    {
+      "file": "v8/editor/studio-cropper-controller.js",
+      "lines": 36,
+      "bytes": 1035,
+      "largestFunction": {
+        "name": "createCropperController",
+        "line": 1,
+        "chars": 1016
+      },
+      "imports": [],
+      "lazy": [
+        "v8/editor/studio-image-cropper.js"
+      ]
+    },
+    {
+      "file": "v8/editor/studio-custom-page-item-html.js",
+      "lines": 15,
+      "bytes": 1246,
+      "largestFunction": {
+        "name": "customPageItemInspectorHtml",
+        "line": 4,
+        "chars": 1055
+      },
+      "imports": [
+        "v8/editor/media-field-html.js",
+        "v8/editor/studio-inspector-primitives.js"
+      ],
+      "lazy": []
+    },
+    {
+      "file": "v8/editor/studio-custom-page-items-html.js",
+      "lines": 8,
+      "bytes": 1016,
+      "largestFunction": {
+        "name": "customPageItemsPanelHtml",
+        "line": 1,
+        "chars": 989
+      },
+      "imports": [],
+      "lazy": []
+    },
+    {
+      "file": "v8/editor/studio-custom-page-nav-html.js",
+      "lines": 3,
+      "bytes": 174,
+      "largestFunction": {
+        "name": "customPageNavHtml",
+        "line": 1,
+        "chars": 165
+      },
+      "imports": [],
+      "lazy": []
+    },
+    {
+      "file": "v8/editor/studio-custom-page-rows.js",
+      "lines": 6,
+      "bytes": 1191,
+      "largestFunction": {
+        "name": "customPageRowsHtml",
+        "line": 1,
+        "chars": 1155
+      },
+      "imports": [],
+      "lazy": []
+    },
+    {
+      "file": "v8/editor/studio-custom-page-settings-html.js",
+      "lines": 10,
+      "bytes": 715,
+      "largestFunction": {
+        "name": "customPageSettingsHtml",
+        "line": 3,
+        "chars": 574
+      },
+      "imports": [
+        "v8/editor/studio-inspector-primitives.js"
+      ],
+      "lazy": []
+    },
+    {
+      "file": "v8/editor/studio-custom-page.js",
+      "lines": 6,
+      "bytes": 173,
+      "largestFunction": {
+        "name": "customPagePreset",
+        "line": 4,
+        "chars": 113
+      },
+      "imports": [
+        "v8/editor/studio-presets.js"
+      ],
+      "lazy": []
+    },
+    {
+      "file": "v8/editor/studio-custom-pages-entry.js",
+      "lines": 15,
+      "bytes": 572,
+      "largestFunction": {
+        "name": "createCustomPagesComplete",
+        "line": 7,
+        "chars": 211
+      },
+      "imports": [
+        "v8/editor/studio-custom-pages.js",
+        "v8/editor/studio-custom-page-rows.js",
+        "v8/editor/studio-custom-page-settings-html.js",
+        "v8/editor/studio-custom-page-items-html.js",
+        "v8/editor/studio-custom-page-item-html.js"
+      ],
+      "lazy": []
+    },
+    {
+      "file": "v8/editor/studio-custom-pages.js",
+      "lines": 89,
+      "bytes": 7080,
+      "largestFunction": {
+        "name": "createCustomPages",
+        "line": 1,
+        "chars": 6942
+      },
+      "imports": [],
+      "lazy": []
+    },
+    {
+      "file": "v8/editor/studio-device.js",
+      "lines": 9,
+      "bytes": 582,
+      "largestFunction": {
+        "name": "initDeviceControls",
+        "line": 1,
+        "chars": 581
+      },
+      "imports": [],
+      "lazy": []
+    },
+    {
+      "file": "v8/editor/studio-entry-animation-html.js",
+      "lines": 17,
+      "bytes": 1390,
+      "largestFunction": {
+        "name": "entryAnimationHtml",
+        "line": 9,
+        "chars": 842
+      },
+      "imports": [
+        "v8/editor/media-field-html.js",
+        "v8/editor/studio-template-editor.js"
+      ],
+      "lazy": []
+    },
+    {
+      "file": "v8/editor/studio-entry-animation.js",
+      "lines": 46,
+      "bytes": 2020,
+      "largestFunction": {
+        "name": "createEntryAnimationInspector",
+        "line": 5,
+        "chars": 1784
+      },
+      "imports": [
+        "v8/editor/studio-image-variants.js",
+        "v8/editor/studio-entry-animation-html.js",
+        "v8/editor/studio-template-editor.js"
+      ],
+      "lazy": []
+    },
+    {
+      "file": "v8/editor/studio-entry.js",
+      "lines": 4,
+      "bytes": 193,
+      "imports": [
+        "v8/version.js"
+      ],
+      "lazy": [
+        "v8/app.js"
+      ]
+    },
+    {
+      "file": "v8/editor/studio-extra-inspector.js",
+      "lines": 60,
+      "bytes": 7369,
+      "largestFunction": {
+        "name": "extraInspectorHtml",
+        "line": 4,
+        "chars": 6837
+      },
+      "imports": [
+        "v8/templates/editor-policy.js",
+        "v8/editor/media-field-html.js"
+      ],
+      "lazy": []
+    },
+    {
+      "file": "v8/editor/studio-field-inspector-html.js",
+      "lines": 9,
+      "bytes": 460,
+      "largestFunction": {
+        "name": "fieldEditorHtml",
+        "line": 7,
+        "chars": 191
+      },
+      "imports": [
+        "v8/editor/studio-inspector-primitives.js"
+      ],
+      "lazy": []
+    },
+    {
+      "file": "v8/editor/studio-field-inspector.js",
+      "lines": 66,
+      "bytes": 3150,
+      "largestFunction": {
+        "name": "createFieldInspector",
+        "line": 4,
+        "chars": 2972
+      },
+      "imports": [
+        "v8/editor/studio-field-inspector-html.js",
+        "v8/editor/studio-template-editor.js"
+      ],
+      "lazy": []
+    },
+    {
+      "file": "v8/editor/studio-field.js",
+      "lines": 23,
+      "bytes": 1148,
+      "largestFunction": {
+        "name": "bindStudioField",
+        "line": 3,
+        "chars": 802
+      },
+      "imports": [],
+      "lazy": []
+    },
+    {
+      "file": "v8/editor/studio-format.js",
+      "lines": 1,
+      "bytes": 124,
+      "largestFunction": {
+        "name": "(anonymous)",
+        "line": 1,
+        "chars": 105
+      },
+      "imports": [],
+      "lazy": []
+    },
+    {
+      "file": "v8/editor/studio-guide-label.js",
+      "lines": 5,
+      "bytes": 182,
+      "largestFunction": {
+        "name": "guideLabelFor",
+        "line": 3,
+        "chars": 109
+      },
+      "imports": [
+        "v8/editor/studio-template-editor.js"
+      ],
+      "lazy": []
+    },
+    {
+      "file": "v8/editor/studio-hero-title-inspector-html.js",
+      "lines": 23,
+      "bytes": 1528,
+      "largestFunction": {
+        "name": "heroTitleInspectorHtml",
+        "line": 4,
+        "chars": 1324
+      },
+      "imports": [
+        "v8/editor/media-field-html.js",
+        "v8/editor/studio-inspector-primitives.js"
+      ],
+      "lazy": []
+    },
+    {
+      "file": "v8/editor/studio-history-ui.js",
+      "lines": 6,
+      "bytes": 228,
+      "largestFunction": {
+        "name": "createHistoryUi",
+        "line": 1,
+        "chars": 227
+      },
+      "imports": [],
+      "lazy": []
+    },
+    {
+      "file": "v8/editor/studio-history.js",
+      "lines": 48,
+      "bytes": 1844,
+      "largestFunction": {
+        "name": "createStudioHistory",
+        "line": 6,
+        "chars": 1523
+      },
+      "imports": [],
+      "lazy": []
+    },
+    {
+      "file": "v8/editor/studio-image-cropper.js",
+      "lines": 204,
+      "bytes": 12925,
+      "largestFunction": {
+        "name": "createImageCropper",
+        "line": 5,
+        "chars": 12584
+      },
+      "imports": [
+        "v8/editor/studio-image-variants.js",
+        "v8/editor/studio-template-editor.js",
+        "v8/editor/studio-canvas-download.js"
+      ],
+      "lazy": []
+    },
+    {
+      "file": "v8/editor/studio-image-inspector.js",
+      "lines": 52,
+      "bytes": 3961,
+      "largestFunction": {
+        "name": "createImageInspector",
+        "line": 5,
+        "chars": 3619
+      },
+      "imports": [
+        "v8/editor/studio-image-variants.js",
+        "v8/editor/media-field-html.js",
+        "v8/editor/studio-template-editor.js"
+      ],
+      "lazy": []
+    },
+    {
+      "file": "v8/editor/studio-image-slot-config.js",
+      "lines": 34,
+      "bytes": 4310,
+      "largestFunction": {
+        "name": "imageSlotConfigBaseFor",
+        "line": 3,
+        "chars": 3617
+      },
+      "imports": [
+        "v8/templates/editor-policy.js",
+        "v8/editor/studio-template-editor.js"
+      ],
+      "lazy": []
+    },
+    {
+      "file": "v8/editor/studio-image-slot-controller.js",
+      "lines": 105,
+      "bytes": 3895,
+      "largestFunction": {
+        "name": "createImageSlotController",
+        "line": 2,
+        "chars": 3836
+      },
+      "imports": [
+        "v8/templates/editor-policy.js"
+      ],
+      "lazy": []
+    },
+    {
+      "file": "v8/editor/studio-image-slot-resolve.js",
+      "lines": 4,
+      "bytes": 226,
+      "largestFunction": {
+        "name": "resolveImageSlotConfig",
+        "line": 1,
+        "chars": 205
+      },
+      "imports": [],
+      "lazy": []
+    },
+    {
+      "file": "v8/editor/studio-image-variants.js",
+      "lines": 58,
+      "bytes": 1764,
+      "largestFunction": {
+        "name": "migrateDeviceImageTwins",
+        "line": 48,
+        "chars": 405
+      },
+      "imports": [],
+      "lazy": []
+    },
+    {
+      "file": "v8/editor/studio-inspector-primitives.js",
+      "lines": 21,
+      "bytes": 1076,
+      "largestFunction": {
+        "name": "itemToolsHtml",
+        "line": 19,
+        "chars": 308
+      },
+      "imports": [],
+      "lazy": []
+    },
+    {
+      "file": "v8/editor/studio-inspector-shell.js",
+      "lines": 55,
+      "bytes": 3479,
+      "largestFunction": {
+        "name": "createInspectorShell",
+        "line": 2,
+        "chars": 3377
+      },
+      "imports": [
+        "v8/editor/media-action-cleanup.js"
+      ],
+      "lazy": []
+    },
+    {
+      "file": "v8/editor/studio-item-inspector-html.js",
+      "lines": 21,
+      "bytes": 1255,
+      "largestFunction": {
+        "name": "itemFieldsHtml",
+        "line": 7,
+        "chars": 566
+      },
+      "imports": [
+        "v8/editor/studio-inspector-primitives.js"
+      ],
+      "lazy": []
+    },
+    {
+      "file": "v8/editor/studio-item-inspector.js",
+      "lines": 114,
+      "bytes": 10291,
+      "largestFunction": {
+        "name": "createItemInspector",
+        "line": 2,
+        "chars": 10186
+      },
+      "imports": [
+        "v8/templates/editor-policy.js"
+      ],
+      "lazy": []
+    },
+    {
+      "file": "v8/editor/studio-item-media-html.js",
+      "lines": 14,
+      "bytes": 1190,
+      "largestFunction": {
+        "name": "itemMediaPanels",
+        "line": 3,
+        "chars": 1090
+      },
+      "imports": [
+        "v8/editor/media-field-html.js"
+      ],
+      "lazy": []
+    },
+    {
+      "file": "v8/editor/studio-item-mutations.js",
+      "lines": 56,
+      "bytes": 3547,
+      "largestFunction": {
+        "name": "createItemMutations",
+        "line": 2,
+        "chars": 3358
+      },
+      "imports": [
+        "v8/editor/studio-template-editor.js"
+      ],
+      "lazy": []
+    },
+    {
+      "file": "v8/editor/studio-lifecycle-inspector-html.js",
+      "lines": 9,
+      "bytes": 1099,
+      "largestFunction": {
+        "name": "lifecycleInspectorHtml",
+        "line": 1,
+        "chars": 913
+      },
+      "imports": [],
+      "lazy": []
+    },
+    {
+      "file": "v8/editor/studio-mobile-runtime.js",
+      "lines": 186,
+      "bytes": 6141,
+      "largestFunction": {
+        "name": "createMobileRuntime",
+        "line": 1,
+        "chars": 6072
+      },
+      "imports": [],
+      "lazy": []
+    },
+    {
+      "file": "v8/editor/studio-module-controls.js",
+      "lines": 33,
+      "bytes": 2641,
+      "largestFunction": {
+        "name": "createModuleControls",
+        "line": 1,
+        "chars": 2582
+      },
+      "imports": [],
+      "lazy": []
+    },
+    {
+      "file": "v8/editor/studio-optional-page-html.js",
+      "lines": 12,
+      "bytes": 644,
+      "largestFunction": {
+        "name": "optionalPageHtml",
+        "line": 4,
+        "chars": 482
+      },
+      "imports": [
+        "v8/editor/media-field-html.js",
+        "v8/editor/studio-inspector-primitives.js"
+      ],
+      "lazy": []
+    },
+    {
+      "file": "v8/editor/studio-optional-page.js",
+      "lines": 20,
+      "bytes": 997,
+      "largestFunction": {
+        "name": "createOptionalPageInspector",
+        "line": 3,
+        "chars": 908
+      },
+      "imports": [
+        "v8/editor/studio-optional-page-html.js"
+      ],
+      "lazy": []
+    },
+    {
+      "file": "v8/editor/studio-page-content-active.js",
+      "lines": 6,
+      "bytes": 345,
+      "largestFunction": {
+        "name": "setPageContentActive",
+        "line": 1,
+        "chars": 344
+      },
+      "imports": [],
+      "lazy": []
+    },
+    {
+      "file": "v8/editor/studio-page-content.js",
+      "lines": 26,
+      "bytes": 1230,
+      "imports": [],
+      "lazy": []
+    },
+    {
+      "file": "v8/editor/studio-page-inspector-html.js",
+      "lines": 17,
+      "bytes": 1149,
+      "largestFunction": {
+        "name": "trafficInspectorHtml",
+        "line": 10,
+        "chars": 518
+      },
+      "imports": [
+        "v8/editor/media-field-html.js",
+        "v8/editor/studio-inspector-primitives.js"
+      ],
+      "lazy": []
+    },
+    {
+      "file": "v8/editor/studio-page-inspectors.js",
+      "lines": 59,
+      "bytes": 2267,
+      "largestFunction": {
+        "name": "createTrafficInspector",
+        "line": 23,
+        "chars": 1381
+      },
+      "imports": [
+        "v8/editor/studio-page-inspector-html.js"
+      ],
+      "lazy": []
+    },
+    {
+      "file": "v8/editor/studio-page-label.js",
+      "lines": 4,
+      "bytes": 424,
+      "largestFunction": {
+        "name": "pageLabel",
+        "line": 4,
+        "chars": 152
+      },
+      "imports": [],
+      "lazy": []
+    },
+    {
+      "file": "v8/editor/studio-page-nav-html.js",
+      "lines": 9,
+      "bytes": 491,
+      "largestFunction": {
+        "name": "pageNavHtml",
+        "line": 1,
+        "chars": 490
+      },
+      "imports": [],
+      "lazy": []
+    },
+    {
+      "file": "v8/editor/studio-page-nav.js",
+      "lines": 27,
+      "bytes": 1715,
+      "largestFunction": {
+        "name": "pageContentItems",
+        "line": 1,
+        "chars": 1682
+      },
+      "imports": [],
+      "lazy": []
+    },
+    {
+      "file": "v8/editor/studio-page-navigation.js",
+      "lines": 96,
+      "bytes": 4242,
+      "largestFunction": {
+        "name": "createPageNavigation",
+        "line": 1,
+        "chars": 4215
+      },
+      "imports": [],
+      "lazy": []
+    },
+    {
+      "file": "v8/editor/studio-page-tool.js",
+      "lines": 28,
+      "bytes": 1527,
+      "largestFunction": {
+        "name": "createPageTool",
+        "line": 1,
+        "chars": 1526
+      },
+      "imports": [],
+      "lazy": []
+    },
+    {
+      "file": "v8/editor/studio-palettes.js",
+      "lines": 11,
+      "bytes": 251,
+      "imports": [],
+      "lazy": []
+    },
+    {
+      "file": "v8/editor/studio-participation-fields.js",
+      "lines": 23,
+      "bytes": 1820,
+      "largestFunction": {
+        "name": "participationInspectorFields",
+        "line": 1,
+        "chars": 1733
+      },
+      "imports": [],
+      "lazy": []
+    },
+    {
+      "file": "v8/editor/studio-preset-entries.js",
+      "lines": 17,
+      "bytes": 964,
+      "largestFunction": {
+        "name": "presetEntriesForState",
+        "line": 1,
+        "chars": 873
+      },
+      "imports": [],
+      "lazy": []
+    },
+    {
+      "file": "v8/editor/studio-presets.js",
+      "lines": 48,
+      "bytes": 12152,
+      "imports": [],
+      "lazy": []
+    },
+    {
+      "file": "v8/editor/studio-preview-frame.js",
+      "lines": 62,
+      "bytes": 2116,
+      "largestFunction": {
+        "name": "createPreviewFrame",
+        "line": 1,
+        "chars": 2113
+      },
+      "imports": [],
+      "lazy": []
+    },
+    {
+      "file": "v8/editor/studio-product-inspector-html.js",
+      "lines": 17,
+      "bytes": 1489,
+      "largestFunction": {
+        "name": "productInspectorHtml",
+        "line": 4,
+        "chars": 1250
+      },
+      "imports": [
+        "v8/editor/media-field-html.js",
+        "v8/editor/studio-inspector-primitives.js"
+      ],
+      "lazy": []
+    },
+    {
+      "file": "v8/editor/studio-product-inspector.js",
+      "lines": 105,
+      "bytes": 6288,
+      "largestFunction": {
+        "name": "createProductInspector",
+        "line": 4,
+        "chars": 6084
+      },
+      "imports": [
+        "v8/editor/studio-product-inspector-html.js",
+        "v8/editor/studio-booth-products-html.js"
+      ],
+      "lazy": []
+    },
+    {
+      "file": "v8/editor/studio-project-store.js",
+      "lines": 42,
+      "bytes": 1087,
+      "largestFunction": {
+        "name": "createProjectStore",
+        "line": 8,
+        "chars": 856
+      },
+      "imports": [
+        "v8/editor/studio-state-paths.js"
+      ],
+      "lazy": []
+    },
+    {
+      "file": "v8/editor/studio-publish-flow.js",
+      "lines": 54,
+      "bytes": 2190,
+      "largestFunction": {
+        "name": "createPublishFlow",
+        "line": 1,
+        "chars": 2003
+      },
+      "imports": [],
+      "lazy": []
+    },
+    {
+      "file": "v8/editor/studio-publish-record-controller.js",
+      "lines": 82,
+      "bytes": 2520,
+      "largestFunction": {
+        "name": "createPublishRecordController",
+        "line": 1,
+        "chars": 2503
+      },
+      "imports": [],
+      "lazy": []
+    },
+    {
+      "file": "v8/editor/studio-publish-record.js",
+      "lines": 5,
+      "bytes": 263,
+      "largestFunction": {
+        "name": "persistPublishRecord",
+        "line": 4,
+        "chars": 71
+      },
+      "imports": [
+        "v8/editor/studio-storage.js"
+      ],
+      "lazy": []
+    },
+    {
+      "file": "v8/editor/studio-publish-share.js",
+      "lines": 8,
+      "bytes": 947,
+      "largestFunction": {
+        "name": "renderPublishShare",
+        "line": 1,
+        "chars": 842
+      },
+      "imports": [],
+      "lazy": []
+    },
+    {
+      "file": "v8/editor/studio-publish-ui.js",
+      "lines": 57,
+      "bytes": 2569,
+      "largestFunction": {
+        "name": "createPublishUi",
+        "line": 1,
+        "chars": 2364
+      },
+      "imports": [],
+      "lazy": []
+    },
+    {
+      "file": "v8/editor/studio-publish.js",
+      "lines": 18,
+      "bytes": 1565,
+      "largestFunction": {
+        "name": "publishStudioSite",
+        "line": 10,
+        "chars": 773
+      },
+      "imports": [
+        "v8/publisher.js"
+      ],
+      "lazy": []
+    },
+    {
+      "file": "v8/editor/studio-qr.js",
+      "lines": 5,
+      "bytes": 471,
+      "largestFunction": {
+        "name": "qrSvg",
+        "line": 2,
+        "chars": 451
+      },
+      "imports": [],
+      "lazy": []
+    },
+    {
+      "file": "v8/editor/studio-recap-dialog-html.js",
+      "lines": 9,
+      "bytes": 3071,
+      "largestFunction": {
+        "name": "recapDialogHtml",
+        "line": 1,
+        "chars": 2691
+      },
+      "imports": [],
+      "lazy": []
+    },
+    {
+      "file": "v8/editor/studio-recap-dialog.js",
+      "lines": 54,
+      "bytes": 2218,
+      "largestFunction": {
+        "name": "createRecapDialog",
+        "line": 4,
+        "chars": 2113
+      },
+      "imports": [
+        "v8/editor/studio-format.js",
+        "v8/editor/studio-recap-dialog-html.js"
+      ],
+      "lazy": []
+    },
+    {
+      "file": "v8/editor/studio-reference-cleanup.js",
+      "lines": 16,
+      "bytes": 837,
+      "largestFunction": {
+        "name": "cleanupDeletedReferencesIn",
+        "line": 1,
+        "chars": 836
+      },
+      "imports": [],
+      "lazy": []
+    },
+    {
+      "file": "v8/editor/studio-renderer-messages.js",
+      "lines": 74,
+      "bytes": 2073,
+      "largestFunction": {
+        "name": "bindRendererMessages",
+        "line": 1,
+        "chars": 2028
+      },
+      "imports": [],
+      "lazy": []
+    },
+    {
+      "file": "v8/editor/studio-save.js",
+      "lines": 64,
+      "bytes": 2032,
+      "largestFunction": {
+        "name": "createSaveController",
+        "line": 3,
+        "chars": 1879
+      },
+      "imports": [
+        "v8/editor/studio-storage.js"
+      ],
+      "lazy": []
+    },
+    {
+      "file": "v8/editor/studio-search-field.js",
+      "lines": 5,
+      "bytes": 403,
+      "largestFunction": {
+        "name": "sidebarSearchHtml",
+        "line": 3,
+        "chars": 227
+      },
+      "imports": [],
+      "lazy": []
+    },
+    {
+      "file": "v8/editor/studio-selection-inspectors.js",
+      "lines": 2,
+      "bytes": 134,
+      "imports": [
+        "v8/editor/studio-item-inspector.js",
+        "v8/editor/studio-product-inspector.js"
+      ],
+      "lazy": []
+    },
+    {
+      "file": "v8/editor/studio-share-dialog-html.js",
+      "lines": 19,
+      "bytes": 3358,
+      "largestFunction": {
+        "name": "shareDialogHtml",
+        "line": 3,
+        "chars": 2844
+      },
+      "imports": [
+        "v8/editor/media-field-html.js"
+      ],
+      "lazy": []
+    },
+    {
+      "file": "v8/editor/studio-share-dialog.js",
+      "lines": 64,
+      "bytes": 2782,
+      "largestFunction": {
+        "name": "createShareDialog",
+        "line": 3,
+        "chars": 2655
+      },
+      "imports": [
+        "v8/editor/studio-share-dialog-html.js"
+      ],
+      "lazy": []
+    },
+    {
+      "file": "v8/editor/studio-share-recap.js",
+      "lines": 78,
+      "bytes": 1679,
+      "largestFunction": {
+        "name": "createShareRecap",
+        "line": 6,
+        "chars": 1443
+      },
+      "imports": [
+        "v8/editor/studio-recap-dialog.js",
+        "v8/editor/studio-share-dialog.js",
+        "v8/editor/studio-share-text.js",
+        "v8/editor/media-action-cleanup.js"
+      ],
+      "lazy": []
+    },
+    {
+      "file": "v8/editor/studio-share-text.js",
+      "lines": 4,
+      "bytes": 295,
+      "largestFunction": {
+        "name": "shareTextFor",
+        "line": 1,
+        "chars": 267
+      },
+      "imports": [],
+      "lazy": []
+    },
+    {
+      "file": "v8/editor/studio-simple-inspectors.js",
+      "lines": 102,
+      "bytes": 4955,
+      "largestFunction": {
+        "name": "createSimpleInspectors",
+        "line": 7,
+        "chars": 4469
+      },
+      "imports": [
+        "v8/editor/studio-hero-title-inspector-html.js",
+        "v8/editor/studio-lifecycle-inspector-html.js",
+        "v8/editor/studio-address-inspector-html.js",
+        "v8/editor/studio-ticket-inspector-html.js",
+        "v8/editor/studio-palettes.js"
+      ],
+      "lazy": []
+    },
+    {
+      "file": "v8/editor/studio-stage-html.js",
+      "lines": 3,
+      "bytes": 720,
+      "largestFunction": {
+        "name": "stageRowsHtml",
+        "line": 1,
+        "chars": 676
+      },
+      "imports": [],
+      "lazy": []
+    },
+    {
+      "file": "v8/editor/studio-stage-state.js",
+      "lines": 9,
+      "bytes": 742,
+      "largestFunction": {
+        "name": "stateAtStage",
+        "line": 3,
+        "chars": 475
+      },
+      "imports": [],
+      "lazy": []
+    },
+    {
+      "file": "v8/editor/studio-stage-ui.js",
+      "lines": 77,
+      "bytes": 2834,
+      "largestFunction": {
+        "name": "createStageUi",
+        "line": 4,
+        "chars": 2732
+      },
+      "imports": [
+        "v8/editor/studio-format.js",
+        "v8/editor/studio-stage-html.js"
+      ],
+      "lazy": []
+    },
+    {
+      "file": "v8/editor/studio-startup-state.js",
+      "lines": 31,
+      "bytes": 1954,
+      "largestFunction": {
+        "name": "normalizeTemplateState",
+        "line": 2,
+        "chars": 1886
+      },
+      "imports": [],
+      "lazy": []
+    },
+    {
+      "file": "v8/editor/studio-state-migration.js",
+      "lines": 152,
+      "bytes": 9685,
+      "largestFunction": {
+        "name": "migrateProjectState",
+        "line": 1,
+        "chars": 9545
+      },
+      "imports": [],
+      "lazy": []
+    },
+    {
+      "file": "v8/editor/studio-state-paths.js",
+      "lines": 8,
+      "bytes": 467,
+      "largestFunction": {
+        "name": "setDeepState",
+        "line": 1,
+        "chars": 347
+      },
+      "imports": [],
+      "lazy": []
+    },
+    {
+      "file": "v8/editor/studio-storage.js",
+      "lines": 182,
+      "bytes": 5364,
+      "largestFunction": {
+        "name": "loadStudioProject",
+        "line": 129,
+        "chars": 795
+      },
+      "imports": [],
+      "lazy": []
+    },
+    {
+      "file": "v8/editor/studio-street-manager-html.js",
+      "lines": 52,
+      "bytes": 3545,
+      "largestFunction": {
+        "name": "streetDetailHtml",
+        "line": 31,
+        "chars": 1915
+      },
+      "imports": [
+        "v8/shared/booth-street.js",
+        "v8/renderer/street-spotlight.js",
+        "v8/editor/media-field-html.js",
+        "v8/editor/studio-inspector-primitives.js"
+      ],
+      "lazy": []
+    },
+    {
+      "file": "v8/editor/studio-street-manager.js",
+      "lines": 106,
+      "bytes": 5798,
+      "largestFunction": {
+        "name": "createStreetManager",
+        "line": 5,
+        "chars": 5526
+      },
+      "imports": [
+        "v8/editor/studio-street-manager-html.js"
+      ],
+      "lazy": []
+    },
+    {
+      "file": "v8/editor/studio-template-editor.js",
+      "lines": 6,
+      "bytes": 266,
+      "largestFunction": {
+        "name": "editorContractFor",
+        "line": 3,
+        "chars": 204
+      },
+      "imports": [
+        "v8/templates/lazy-registry.js"
+      ],
+      "lazy": []
+    },
+    {
+      "file": "v8/editor/studio-text-utils.js",
+      "lines": 34,
+      "bytes": 1083,
+      "largestFunction": {
+        "name": "fitMobileInspectorTextareas",
+        "line": 11,
+        "chars": 660
+      },
+      "imports": [],
+      "lazy": []
+    },
+    {
+      "file": "v8/editor/studio-ticket-inspector-html.js",
+      "lines": 9,
+      "bytes": 685,
+      "largestFunction": {
+        "name": "ticketSettingsInspectorHtml",
+        "line": 3,
+        "chars": 505
+      },
+      "imports": [
+        "v8/editor/studio-inspector-primitives.js"
+      ],
+      "lazy": []
+    },
+    {
+      "file": "v8/editor/studio-toast.js",
+      "lines": 8,
+      "bytes": 211,
+      "largestFunction": {
+        "name": "createToast",
+        "line": 1,
+        "chars": 210
+      },
+      "imports": [],
+      "lazy": []
+    },
+    {
+      "file": "v8/editor/template-switch.js",
+      "lines": 65,
+      "bytes": 2992,
+      "largestFunction": {
+        "name": "bindTemplateSwitch",
+        "line": 6,
+        "chars": 2536
+      },
+      "imports": [
+        "v8/publisher.js",
+        "v8/templates/lazy-registry.js",
+        "v8/editor/project-keys.js",
+        "v8/editor/studio-storage.js"
+      ],
+      "lazy": []
+    },
+    {
+      "file": "v8/index.html",
+      "lines": 211,
+      "bytes": 12608
+    },
+    {
+      "file": "v8/mobile/mobile-native.js",
+      "lines": 363,
+      "bytes": 19786,
+      "largestFunction": {
+        "name": "(anonymous)",
+        "line": 2,
+        "chars": 19436
+      },
+      "imports": [],
+      "lazy": []
+    },
+    {
+      "file": "v8/preview.html",
+      "lines": 114,
+      "bytes": 6457
+    },
+    {
+      "file": "v8/publisher.js",
+      "lines": 281,
+      "bytes": 15087,
+      "largestFunction": {
+        "name": "api",
+        "line": 41,
+        "chars": 916
+      },
+      "imports": [],
+      "lazy": []
+    },
+    {
+      "file": "v8/render.html",
+      "lines": 8,
+      "bytes": 1119
+    },
+    {
+      "file": "v8/renderer/activity-layout-fix.js",
+      "lines": 72,
+      "bytes": 2191,
+      "imports": [],
+      "lazy": []
+    },
+    {
+      "file": "v8/renderer/catalogue-book-lazy.js",
+      "lines": 15,
+      "bytes": 389,
+      "largestFunction": {
+        "name": "loadCatalogueBook",
+        "line": 3,
+        "chars": 171
+      },
+      "imports": [],
+      "lazy": [
+        "v8/renderer/catalogue-book.js"
+      ]
+    },
+    {
+      "file": "v8/renderer/catalogue-book.js",
+      "lines": 334,
+      "bytes": 36482,
+      "largestFunction": {
+        "name": "mountCatalogueBook",
+        "line": 31,
+        "chars": 21473
+      },
+      "imports": [],
+      "lazy": []
+    },
+    {
+      "file": "v8/renderer/collections.js",
+      "lines": 693,
+      "bytes": 63096,
+      "largestFunction": {
+        "name": "createCollections",
+        "line": 12,
+        "chars": 60828
+      },
+      "imports": [
+        "v8/shared/social-platform.js",
+        "v8/shared/custom-page-layouts.js",
+        "v8/shared/booth-street.js",
+        "v8/renderer/product-spotlight.js",
+        "v8/renderer/street-spotlight.js",
+        "v8/renderer/hero-carousel.js",
+        "v8/renderer/map-carousel.js",
+        "v8/renderer/catalogue-book-lazy.js",
+        "v8/renderer/ip-only-component-adapters-lazy.js",
+        "v8/renderer/image-lightbox.js"
+      ],
+      "lazy": []
+    },
+    {
+      "file": "v8/renderer/context.js",
+      "lines": 23,
+      "bytes": 805,
+      "largestFunction": {
+        "name": "validateRendererContext",
+        "line": 18,
+        "chars": 306
+      },
+      "imports": [],
+      "lazy": []
+    },
+    {
+      "file": "v8/renderer/custom-palette.js",
+      "lines": 58,
+      "bytes": 5532,
+      "largestFunction": {
+        "name": "customPaletteCss",
+        "line": 35,
+        "chars": 3776
+      },
+      "imports": [],
+      "lazy": []
+    },
+    {
+      "file": "v8/renderer/editor-events.js",
+      "lines": 152,
+      "bytes": 13160,
+      "largestFunction": {
+        "name": "bindEditorEvents",
+        "line": 1,
+        "chars": 13128
+      },
+      "imports": [],
+      "lazy": []
+    },
+    {
+      "file": "v8/renderer/export.js",
+      "lines": 287,
+      "bytes": 31594,
+      "largestFunction": {
+        "name": "createStandaloneExporter",
+        "line": 8,
+        "chars": 30867
+      },
+      "imports": [
+        "v8/renderer/product-spotlight.js",
+        "v8/renderer/street-spotlight.js",
+        "v8/renderer/hero-carousel.js",
+        "v8/renderer/map-carousel.js",
+        "v8/renderer/catalogue-book.js",
+        "v8/renderer/image-lightbox.js"
+      ],
+      "lazy": []
+    },
+    {
+      "file": "v8/renderer/fields.js",
+      "lines": 160,
+      "bytes": 7077,
+      "largestFunction": {
+        "name": "createFields",
+        "line": 2,
+        "chars": 6970
+      },
+      "imports": [
+        "v8/renderer/hero-carousel.js"
+      ],
+      "lazy": []
+    },
+    {
+      "file": "v8/renderer/hero-carousel.js",
+      "lines": 65,
+      "bytes": 2674,
+      "largestFunction": {
+        "name": "mountHeroCarousel",
+        "line": 19,
+        "chars": 1958
+      },
+      "imports": [],
+      "lazy": []
+    },
+    {
+      "file": "v8/renderer/image-lightbox.js",
+      "lines": 74,
+      "bytes": 3611,
+      "largestFunction": {
+        "name": "createImageLightbox",
+        "line": 10,
+        "chars": 2724
+      },
+      "imports": [],
+      "lazy": []
+    },
+    {
+      "file": "v8/renderer/ip-only-component-adapters-lazy.js",
+      "lines": 22,
+      "bytes": 913,
+      "largestFunction": {
+        "name": "loadComponentAdapters",
+        "line": 3,
+        "chars": 199
+      },
+      "imports": [],
+      "lazy": [
+        "v8/renderer/ip-only-component-adapters.js"
+      ]
+    },
+    {
+      "file": "v8/renderer/ip-only-component-adapters.js",
+      "lines": 215,
+      "bytes": 32477,
+      "largestFunction": {
+        "name": "scheduleMarkup",
+        "line": 50,
+        "chars": 4284
+      },
+      "imports": [],
+      "lazy": []
+    },
+    {
+      "file": "v8/renderer/main.js",
+      "lines": 479,
+      "bytes": 29063,
+      "largestFunction": {
+        "name": "handleMessage",
+        "line": 385,
+        "chars": 3776
+      },
+      "imports": [
+        "v8/renderer/recap.js",
+        "v8/templates/template-meta.js",
+        "v8/templates/preview-registry.js",
+        "v8/renderer/utils.js",
+        "v8/renderer/runtime-style.js",
+        "v8/renderer/template-style-plan.js",
+        "v8/renderer/ip-only-component-adapters-lazy.js",
+        "v8/renderer/catalogue-book-lazy.js",
+        "v8/renderer/custom-palette.js",
+        "v8/renderer/activity-layout-fix.js",
+        "v8/renderer/collections.js",
+        "v8/renderer/participation.js",
+        "v8/renderer/router.js",
+        "v8/renderer/fields.js",
+        "v8/renderer/runtime.js",
+        "v8/renderer/editor-events.js",
+        "v8/renderer/context.js",
+        "v8/renderer/map-carousel.js",
+        "v8/renderer/runtime-style/mobile-fixes.js"
+      ],
+      "lazy": [
+        "v8/renderer/runtime-style/mobile-fixes-tea.js",
+        "v8/renderer/export.js"
+      ]
+    },
+    {
+      "file": "v8/renderer/map-carousel.js",
+      "lines": 41,
+      "bytes": 3307,
+      "largestFunction": {
+        "name": "bindMapCarousels",
+        "line": 16,
+        "chars": 921
+      },
+      "imports": [],
+      "lazy": []
+    },
+    {
+      "file": "v8/renderer/participation.js",
+      "lines": 88,
+      "bytes": 8730,
+      "largestFunction": {
+        "name": "createParticipation",
+        "line": 2,
+        "chars": 8446
+      },
+      "imports": [
+        "v8/renderer/ip-only-component-adapters-lazy.js"
+      ],
+      "lazy": []
+    },
+    {
+      "file": "v8/renderer/product-spotlight.js",
+      "lines": 67,
+      "bytes": 7377,
+      "largestFunction": {
+        "name": "mountProductSpotlight",
+        "line": 11,
+        "chars": 6613
+      },
+      "imports": [],
+      "lazy": []
+    },
+    {
+      "file": "v8/renderer/recap.js",
+      "lines": 72,
+      "bytes": 5544,
+      "largestFunction": {
+        "name": "renderRecap",
+        "line": 34,
+        "chars": 2583
+      },
+      "imports": [],
+      "lazy": []
+    },
+    {
+      "file": "v8/renderer/router.js",
+      "lines": 145,
+      "bytes": 9591,
+      "largestFunction": {
+        "name": "createRouter",
+        "line": 2,
+        "chars": 9333
+      },
+      "imports": [
+        "v8/renderer/ip-only-component-adapters-lazy.js"
+      ],
+      "lazy": []
+    },
+    {
+      "file": "v8/renderer/runtime-style.js",
+      "lines": 15,
+      "bytes": 941,
+      "imports": [
+        "v8/renderer/runtime-style/guests.js",
+        "v8/renderer/runtime-style/late.js",
+        "v8/renderer/runtime-style/responsive.js",
+        "v8/renderer/runtime-style/shared.js",
+        "v8/renderer/template-style-plan.js"
+      ],
+      "lazy": []
+    },
+    {
+      "file": "v8/renderer/runtime-style/activities-consolidated.js",
+      "lines": 1,
+      "bytes": 8771,
+      "imports": [],
+      "lazy": []
+    },
+    {
+      "file": "v8/renderer/runtime-style/activities-detail.js",
+      "lines": 1,
+      "bytes": 6259,
+      "imports": [],
+      "lazy": []
+    },
+    {
+      "file": "v8/renderer/runtime-style/activities-overview.js",
+      "lines": 1,
+      "bytes": 9863,
+      "imports": [],
+      "lazy": []
+    },
+    {
+      "file": "v8/renderer/runtime-style/activities-program.js",
+      "lines": 1,
+      "bytes": 8489,
+      "imports": [],
+      "lazy": []
+    },
+    {
+      "file": "v8/renderer/runtime-style/activities.js",
+      "lines": 5,
+      "bytes": 393,
+      "imports": [
+        "v8/renderer/runtime-style/activities-overview.js",
+        "v8/renderer/runtime-style/activities-program.js",
+        "v8/renderer/runtime-style/activities-detail.js",
+        "v8/renderer/runtime-style/activities-consolidated.js"
+      ],
+      "lazy": []
+    },
+    {
+      "file": "v8/renderer/runtime-style/base.js",
+      "lines": 1,
+      "bytes": 31047,
+      "imports": [],
+      "lazy": []
+    },
+    {
+      "file": "v8/renderer/runtime-style/booths.js",
+      "lines": 1,
+      "bytes": 4717,
+      "imports": [],
+      "lazy": []
+    },
+    {
+      "file": "v8/renderer/runtime-style/fixes05.js",
+      "lines": 7,
+      "bytes": 5082,
+      "imports": [],
+      "lazy": []
+    },
+    {
+      "file": "v8/renderer/runtime-style/fixes06.js",
+      "lines": 10,
+      "bytes": 4455,
+      "imports": [],
+      "lazy": []
+    },
+    {
+      "file": "v8/renderer/runtime-style/generated/activities-consolidated-stripped.js",
+      "lines": 2,
+      "bytes": 8848,
+      "imports": [],
+      "lazy": []
+    },
+    {
+      "file": "v8/renderer/runtime-style/generated/activities-detail-stripped.js",
+      "lines": 2,
+      "bytes": 5496,
+      "imports": [],
+      "lazy": []
+    },
+    {
+      "file": "v8/renderer/runtime-style/generated/activities-overview-stripped.js",
+      "lines": 2,
+      "bytes": 9130,
+      "imports": [],
+      "lazy": []
+    },
+    {
+      "file": "v8/renderer/runtime-style/generated/activities-program-stripped.js",
+      "lines": 2,
+      "bytes": 7266,
+      "imports": [],
+      "lazy": []
+    },
+    {
+      "file": "v8/renderer/runtime-style/generated/activities-stripped.js",
+      "lines": 2,
+      "bytes": 29367,
+      "imports": [],
+      "lazy": []
+    },
+    {
+      "file": "v8/renderer/runtime-style/generated/base-stripped-deduped.js",
+      "lines": 2,
+      "bytes": 30633,
+      "imports": [],
+      "lazy": []
+    },
+    {
+      "file": "v8/renderer/runtime-style/generated/base-stripped.js",
+      "lines": 2,
+      "bytes": 30814,
+      "imports": [],
+      "lazy": []
+    },
+    {
+      "file": "v8/renderer/runtime-style/generated/booths-stripped.js",
+      "lines": 2,
+      "bytes": 4664,
+      "imports": [],
+      "lazy": []
+    },
+    {
+      "file": "v8/renderer/runtime-style/generated/guide-access-stripped.js",
+      "lines": 2,
+      "bytes": 3296,
+      "imports": [],
+      "lazy": []
+    },
+    {
+      "file": "v8/renderer/runtime-style/generated/guide-cards-stripped.js",
+      "lines": 2,
+      "bytes": 2648,
+      "imports": [],
+      "lazy": []
+    },
+    {
+      "file": "v8/renderer/runtime-style/generated/guide-editorial-stripped.js",
+      "lines": 2,
+      "bytes": 12272,
+      "imports": [],
+      "lazy": []
+    },
+    {
+      "file": "v8/renderer/runtime-style/generated/guide-stripped.js",
+      "lines": 6,
+      "bytes": 478,
+      "imports": [
+        "v8/renderer/runtime-style/generated/guide-editorial-stripped.js",
+        "v8/renderer/runtime-style/generated/standalone-pages-stripped.js",
+        "v8/renderer/runtime-style/generated/guide-cards-stripped.js",
+        "v8/renderer/runtime-style/generated/guide-access-stripped.js"
+      ],
+      "lazy": []
+    },
+    {
+      "file": "v8/renderer/runtime-style/generated/standalone-pages-stripped.js",
+      "lines": 2,
+      "bytes": 6866,
+      "imports": [],
+      "lazy": []
+    },
+    {
+      "file": "v8/renderer/runtime-style/generated/templates/05-live-poster-activities.js",
+      "lines": 2,
+      "bytes": 33327,
+      "imports": [],
+      "lazy": []
+    },
+    {
+      "file": "v8/renderer/runtime-style/generated/templates/06-band-live-activities.js",
+      "lines": 2,
+      "bytes": 33327,
+      "imports": [],
+      "lazy": []
+    },
+    {
+      "file": "v8/renderer/runtime-style/generated/templates/08-birthday-activities.js",
+      "lines": 2,
+      "bytes": 33327,
+      "imports": [],
+      "lazy": []
+    },
+    {
+      "file": "v8/renderer/runtime-style/guests.js",
+      "lines": 179,
+      "bytes": 3977,
+      "imports": [],
+      "lazy": []
+    },
+    {
+      "file": "v8/renderer/runtime-style/guide-access.js",
+      "lines": 1,
+      "bytes": 3559,
+      "imports": [],
+      "lazy": []
+    },
+    {
+      "file": "v8/renderer/runtime-style/guide-cards.js",
+      "lines": 1,
+      "bytes": 2571,
+      "imports": [],
+      "lazy": []
+    },
+    {
+      "file": "v8/renderer/runtime-style/guide-editorial.js",
+      "lines": 1,
+      "bytes": 12195,
+      "imports": [],
+      "lazy": []
+    },
+    {
+      "file": "v8/renderer/runtime-style/guide.js",
+      "lines": 5,
+      "bytes": 319,
+      "imports": [
+        "v8/renderer/runtime-style/guide-editorial.js",
+        "v8/renderer/runtime-style/standalone-pages.js",
+        "v8/renderer/runtime-style/guide-cards.js",
+        "v8/renderer/runtime-style/guide-access.js"
+      ],
+      "lazy": []
+    },
+    {
+      "file": "v8/renderer/runtime-style/late.js",
+      "lines": 1,
+      "bytes": 5889,
+      "imports": [],
+      "lazy": []
+    },
+    {
+      "file": "v8/renderer/runtime-style/mobile-fixes-tea.js",
+      "lines": 1,
+      "bytes": 1029,
+      "imports": [],
+      "lazy": []
+    },
+    {
+      "file": "v8/renderer/runtime-style/mobile-fixes.js",
+      "lines": 1,
+      "bytes": 293,
+      "imports": [],
+      "lazy": []
+    },
+    {
+      "file": "v8/renderer/runtime-style/responsive.js",
+      "lines": 1,
+      "bytes": 2565,
+      "imports": [],
+      "lazy": []
+    },
+    {
+      "file": "v8/renderer/runtime-style/shared.js",
+      "lines": 17,
+      "bytes": 3537,
+      "imports": [],
+      "lazy": []
+    },
+    {
+      "file": "v8/renderer/runtime-style/standalone-pages.js",
+      "lines": 1,
+      "bytes": 6999,
+      "imports": [],
+      "lazy": []
+    },
+    {
+      "file": "v8/renderer/runtime.js",
+      "lines": 19,
+      "bytes": 1418,
+      "largestFunction": {
+        "name": "createRuntime",
+        "line": 10,
+        "chars": 879
+      },
+      "imports": [],
+      "lazy": []
+    },
+    {
+      "file": "v8/renderer/street-spotlight.js",
+      "lines": 118,
+      "bytes": 8528,
+      "largestFunction": {
+        "name": "mountProductTiles",
+        "line": 77,
+        "chars": 3357
+      },
+      "imports": [],
+      "lazy": []
+    },
+    {
+      "file": "v8/renderer/template-style-plan.js",
+      "lines": 145,
+      "bytes": 4775,
+      "largestFunction": {
+        "name": "loadRuntimeFixes",
+        "line": 141,
+        "chars": 280
+      },
+      "imports": [],
+      "lazy": [
+        "v8/renderer/runtime-style/base.js",
+        "v8/renderer/runtime-style/guide.js",
+        "v8/renderer/runtime-style/booths.js",
+        "v8/renderer/runtime-style/generated/base-stripped.js",
+        "v8/renderer/runtime-style/generated/base-stripped-deduped.js",
+        "v8/renderer/runtime-style/generated/guide-stripped.js",
+        "v8/renderer/runtime-style/generated/booths-stripped.js",
+        "v8/renderer/runtime-style/generated/activities-stripped.js",
+        "v8/renderer/runtime-style/generated/templates/05-live-poster-activities.js",
+        "v8/renderer/runtime-style/generated/templates/06-band-live-activities.js",
+        "v8/renderer/runtime-style/generated/templates/08-birthday-activities.js",
+        "v8/renderer/runtime-style/fixes05.js",
+        "v8/renderer/runtime-style/fixes06.js"
+      ]
+    },
+    {
+      "file": "v8/renderer/utils.js",
+      "lines": 5,
+      "bytes": 554,
+      "largestFunction": {
+        "name": "setByPath",
+        "line": 5,
+        "chars": 207
+      },
+      "imports": [],
+      "lazy": []
+    },
+    {
+      "file": "v8/shared/booth-street.js",
+      "lines": 6,
+      "bytes": 242,
+      "largestFunction": {
+        "name": "boothStreetName",
+        "line": 1,
+        "chars": 231
+      },
+      "imports": [],
+      "lazy": []
+    },
+    {
+      "file": "v8/shared/core.css",
+      "lines": 6,
+      "bytes": 376
+    },
+    {
+      "file": "v8/shared/custom-page-layouts.js",
+      "lines": 10,
+      "bytes": 423,
+      "imports": [],
+      "lazy": []
+    },
+    {
+      "file": "v8/shared/social-platform.js",
+      "lines": 23,
+      "bytes": 1632,
+      "largestFunction": {
+        "name": "socialPlatformMeta",
+        "line": 6,
+        "chars": 1305
+      },
+      "imports": [],
+      "lazy": []
+    },
+    {
+      "file": "v8/styles.css",
+      "lines": 2233,
+      "bytes": 145103
+    },
+    {
+      "file": "v8/templates/01-ip-only-preview.js",
+      "lines": 4,
+      "bytes": 140,
+      "imports": [
+        "v8/templates/01-ip-only/styles.js",
+        "v8/templates/01-ip-only/body.js"
+      ],
+      "lazy": []
+    },
+    {
+      "file": "v8/templates/01-ip-only.js",
+      "lines": 18,
+      "bytes": 1087,
+      "imports": [
+        "v8/templates/01-ip-only/editor.js",
+        "v8/templates/ip-only-template-factory.js",
+        "v8/templates/ip-only-defaults.js"
+      ],
+      "lazy": []
+    },
+    {
+      "file": "v8/templates/01-ip-only/body.js",
+      "lines": 6,
+      "bytes": 258,
+      "imports": [
+        "v8/templates/01-ip-only/body/entry.js",
+        "v8/templates/01-ip-only/body/home.js",
+        "v8/templates/01-ip-only/body/pages.js",
+        "v8/templates/01-ip-only/body/closing.js"
+      ],
+      "lazy": []
+    },
+    {
+      "file": "v8/templates/01-ip-only/body/closing.js",
+      "lines": 11,
+      "bytes": 1603,
+      "imports": [
+        "v8/templates/01-ip-only/sections.js"
+      ],
+      "lazy": []
+    },
+    {
+      "file": "v8/templates/01-ip-only/body/entry.js",
+      "lines": 5,
+      "bytes": 1679,
+      "imports": [],
+      "lazy": []
+    },
+    {
+      "file": "v8/templates/01-ip-only/body/home.js",
+      "lines": 19,
+      "bytes": 4880,
+      "imports": [
+        "v8/templates/01-ip-only/sections.js"
+      ],
+      "lazy": []
+    },
+    {
+      "file": "v8/templates/01-ip-only/body/pages.js",
+      "lines": 8,
+      "bytes": 1400,
+      "imports": [
+        "v8/templates/01-ip-only/sections.js"
+      ],
+      "lazy": []
+    },
+    {
+      "file": "v8/templates/01-ip-only/editor.js",
+      "lines": 9,
+      "bytes": 545,
+      "largestFunction": {
+        "name": "(anonymous)",
+        "line": 5,
+        "chars": 154
+      },
+      "imports": [],
+      "lazy": []
+    },
+    {
+      "file": "v8/templates/01-ip-only/sections.js",
+      "lines": 11,
+      "bytes": 668,
+      "largestFunction": {
+        "name": "pageHead",
+        "line": 3,
+        "chars": 292
+      },
+      "imports": [],
+      "lazy": []
+    },
+    {
+      "file": "v8/templates/01-ip-only/styles.js",
+      "lines": 19,
+      "bytes": 580,
+      "imports": [
+        "v8/templates/01-ip-only/styles/base.js",
+        "v8/templates/shared/visual-foundation.js",
+        "v8/templates/01-ip-only/styles/home.js",
+        "v8/templates/01-ip-only/styles/pages.js",
+        "v8/templates/01-ip-only/styles/typography.js",
+        "v8/templates/01-ip-only/styles/responsive.js",
+        "v8/templates/01-ip-only/styles/entry.js"
+      ],
+      "lazy": []
+    },
+    {
+      "file": "v8/templates/01-ip-only/styles/base.js",
+      "lines": 134,
+      "bytes": 1866,
+      "imports": [],
+      "lazy": []
+    },
+    {
+      "file": "v8/templates/01-ip-only/styles/entry.js",
+      "lines": 192,
+      "bytes": 4256,
+      "imports": [],
+      "lazy": []
+    },
+    {
+      "file": "v8/templates/01-ip-only/styles/home.js",
+      "lines": 623,
+      "bytes": 9554,
+      "imports": [],
+      "lazy": []
+    },
+    {
+      "file": "v8/templates/01-ip-only/styles/pages.js",
+      "lines": 337,
+      "bytes": 5155,
+      "imports": [],
+      "lazy": []
+    },
+    {
+      "file": "v8/templates/01-ip-only/styles/responsive.js",
+      "lines": 235,
+      "bytes": 6676,
+      "imports": [],
+      "lazy": []
+    },
+    {
+      "file": "v8/templates/01-ip-only/styles/typography.js",
+      "lines": 38,
+      "bytes": 713,
+      "imports": [],
+      "lazy": []
+    },
+    {
+      "file": "v8/templates/02-scrapbook-preview.js",
+      "lines": 4,
+      "bytes": 144,
+      "imports": [
+        "v8/templates/02-scrapbook/styles.js",
+        "v8/templates/02-scrapbook/body.js"
+      ],
+      "lazy": []
+    },
+    {
+      "file": "v8/templates/02-scrapbook.js",
+      "lines": 11,
+      "bytes": 881,
+      "imports": [
+        "v8/templates/02-scrapbook/editor.js",
+        "v8/templates/ip-only-template-factory.js"
+      ],
+      "lazy": []
+    },
+    {
+      "file": "v8/templates/02-scrapbook/body.js",
+      "lines": 6,
+      "bytes": 276,
+      "imports": [
+        "v8/templates/02-scrapbook/body/entry.js",
+        "v8/templates/02-scrapbook/body/navigation.js",
+        "v8/templates/02-scrapbook/body/home.js",
+        "v8/templates/02-scrapbook/body/sections.js"
+      ],
+      "lazy": []
+    },
+    {
+      "file": "v8/templates/02-scrapbook/body/entry.js",
+      "lines": 30,
+      "bytes": 1843,
+      "imports": [],
+      "lazy": []
+    },
+    {
+      "file": "v8/templates/02-scrapbook/body/home.js",
+      "lines": 38,
+      "bytes": 2334,
+      "imports": [],
+      "lazy": []
+    },
+    {
+      "file": "v8/templates/02-scrapbook/body/navigation.js",
+      "lines": 18,
+      "bytes": 752,
+      "imports": [],
+      "lazy": []
+    },
+    {
+      "file": "v8/templates/02-scrapbook/body/sections.js",
+      "lines": 61,
+      "bytes": 4318,
+      "imports": [],
+      "lazy": []
+    },
+    {
+      "file": "v8/templates/02-scrapbook/editor.js",
+      "lines": 13,
+      "bytes": 957,
+      "imports": [],
+      "lazy": []
+    },
+    {
+      "file": "v8/templates/02-scrapbook/styles.js",
+      "lines": 35,
+      "bytes": 1158,
+      "imports": [
+        "v8/templates/02-scrapbook/styles/base.js",
+        "v8/templates/02-scrapbook/styles/layout.js",
+        "v8/templates/02-scrapbook/styles/homepage.js",
+        "v8/templates/02-scrapbook/styles/components.js",
+        "v8/templates/02-scrapbook/styles/motion.js",
+        "v8/templates/02-scrapbook/styles/features.js",
+        "v8/templates/02-scrapbook/styles/pages.js",
+        "v8/templates/02-scrapbook/styles/entrance.js",
+        "v8/templates/02-scrapbook/styles/qa-base.js",
+        "v8/templates/02-scrapbook/styles/qa-tickets.js",
+        "v8/templates/02-scrapbook/styles/qa-social.js",
+        "v8/templates/02-scrapbook/styles/sponsors.js",
+        "v8/templates/02-scrapbook/styles/ticket-cover.js",
+        "v8/templates/02-scrapbook/styles/ticket-art.js",
+        "v8/templates/02-scrapbook/styles/ticket-mobile-fix.js"
+      ],
+      "lazy": []
+    },
+    {
+      "file": "v8/templates/02-scrapbook/styles/base.js",
+      "lines": 60,
+      "bytes": 26030,
+      "imports": [],
+      "lazy": []
+    },
+    {
+      "file": "v8/templates/02-scrapbook/styles/components.js",
+      "lines": 340,
+      "bytes": 38518,
+      "imports": [],
+      "lazy": []
+    },
+    {
+      "file": "v8/templates/02-scrapbook/styles/entrance.js",
+      "lines": 66,
+      "bytes": 9198,
+      "imports": [],
+      "lazy": []
+    },
+    {
+      "file": "v8/templates/02-scrapbook/styles/features.js",
+      "lines": 306,
+      "bytes": 19021,
+      "imports": [],
+      "lazy": []
+    },
+    {
+      "file": "v8/templates/02-scrapbook/styles/homepage.js",
+      "lines": 165,
+      "bytes": 16519,
+      "imports": [],
+      "lazy": []
+    },
+    {
+      "file": "v8/templates/02-scrapbook/styles/layout.js",
+      "lines": 47,
+      "bytes": 16705,
+      "imports": [],
+      "lazy": []
+    },
+    {
+      "file": "v8/templates/02-scrapbook/styles/motion.js",
+      "lines": 196,
+      "bytes": 13086,
+      "imports": [],
+      "lazy": []
+    },
+    {
+      "file": "v8/templates/02-scrapbook/styles/pages.js",
+      "lines": 525,
+      "bytes": 39032,
+      "imports": [],
+      "lazy": []
+    },
+    {
+      "file": "v8/templates/02-scrapbook/styles/qa-base.js",
+      "lines": 2,
+      "bytes": 9971,
+      "imports": [],
+      "lazy": []
+    },
+    {
+      "file": "v8/templates/02-scrapbook/styles/qa-social.js",
+      "lines": 2,
+      "bytes": 5125,
+      "imports": [],
+      "lazy": []
+    },
+    {
+      "file": "v8/templates/02-scrapbook/styles/qa-tickets.js",
+      "lines": 2,
+      "bytes": 4210,
+      "imports": [],
+      "lazy": []
+    },
+    {
+      "file": "v8/templates/02-scrapbook/styles/sponsors.js",
+      "lines": 1,
+      "bytes": 2809,
+      "imports": [],
+      "lazy": []
+    },
+    {
+      "file": "v8/templates/02-scrapbook/styles/ticket-art.js",
+      "lines": 1,
+      "bytes": 2496,
+      "imports": [],
+      "lazy": []
+    },
+    {
+      "file": "v8/templates/02-scrapbook/styles/ticket-cover.js",
+      "lines": 1,
+      "bytes": 2886,
+      "imports": [],
+      "lazy": []
+    },
+    {
+      "file": "v8/templates/02-scrapbook/styles/ticket-mobile-fix.js",
+      "lines": 1,
+      "bytes": 1295,
+      "imports": [],
+      "lazy": []
+    },
+    {
+      "file": "v8/templates/03-creator-market-preview.js",
+      "lines": 4,
+      "bytes": 154,
+      "imports": [
+        "v8/templates/03-creator-market/styles.js",
+        "v8/templates/03-creator-market/body.js"
+      ],
+      "lazy": []
+    },
+    {
+      "file": "v8/templates/03-creator-market.js",
+      "lines": 16,
+      "bytes": 1351,
+      "imports": [
+        "v8/templates/03-creator-market/starter.js",
+        "v8/templates/03-creator-market/editor.js",
+        "v8/templates/ip-only-template-factory.js"
+      ],
+      "lazy": []
+    },
+    {
+      "file": "v8/templates/03-creator-market/body.js",
+      "lines": 29,
+      "bytes": 3619,
+      "imports": [
+        "v8/templates/shared/navigation.js",
+        "v8/templates/03-creator-market/entry.js"
+      ],
+      "lazy": []
+    },
+    {
+      "file": "v8/templates/03-creator-market/editor.js",
+      "lines": 12,
+      "bytes": 862,
+      "imports": [],
+      "lazy": []
+    },
+    {
+      "file": "v8/templates/03-creator-market/entry.js",
+      "lines": 1,
+      "bytes": 485,
+      "imports": [],
+      "lazy": []
+    },
+    {
+      "file": "v8/templates/03-creator-market/starter.js",
+      "lines": 29,
+      "bytes": 2489,
+      "largestFunction": {
+        "name": "configureStarter",
+        "line": 1,
+        "chars": 1924
+      },
+      "imports": [],
+      "lazy": []
+    },
+    {
+      "file": "v8/templates/03-creator-market/styles.js",
+      "lines": 25,
+      "bytes": 816,
+      "imports": [
+        "v8/templates/03-creator-market/styles/visual-core.js",
+        "v8/templates/03-creator-market/styles/marketStyle.js",
+        "v8/templates/03-creator-market/styles/referenceStyle.js",
+        "v8/templates/03-creator-market/styles/hotStyle.js",
+        "v8/templates/03-creator-market/styles/spaceStyle.js",
+        "v8/templates/03-creator-market/styles/phoneFix.js",
+        "v8/templates/03-creator-market/styles/layoutStyle.js",
+        "v8/templates/03-creator-market/styles/overrideStyle.js",
+        "v8/templates/03-creator-market/styles/mobileAuditStyle.js",
+        "v8/templates/03-creator-market/styles/carouselStyle.js"
+      ],
+      "lazy": []
+    },
+    {
+      "file": "v8/templates/03-creator-market/styles/carouselStyle.js",
+      "lines": 8,
+      "bytes": 746,
+      "imports": [],
+      "lazy": []
+    },
+    {
+      "file": "v8/templates/03-creator-market/styles/hotStyle.js",
+      "lines": 2,
+      "bytes": 143,
+      "imports": [],
+      "lazy": []
+    },
+    {
+      "file": "v8/templates/03-creator-market/styles/layoutStyle.js",
+      "lines": 2,
+      "bytes": 15186,
+      "imports": [],
+      "lazy": []
+    },
+    {
+      "file": "v8/templates/03-creator-market/styles/marketStyle.js",
+      "lines": 231,
+      "bytes": 24434,
+      "imports": [],
+      "lazy": []
+    },
+    {
+      "file": "v8/templates/03-creator-market/styles/mobileAuditStyle.js",
+      "lines": 17,
+      "bytes": 1200,
+      "imports": [],
+      "lazy": []
+    },
+    {
+      "file": "v8/templates/03-creator-market/styles/overrideStyle.js",
+      "lines": 202,
+      "bytes": 14583,
+      "imports": [],
+      "lazy": []
+    },
+    {
+      "file": "v8/templates/03-creator-market/styles/phoneFix.js",
+      "lines": 5,
+      "bytes": 270,
+      "imports": [],
+      "lazy": []
+    },
+    {
+      "file": "v8/templates/03-creator-market/styles/referenceStyle.js",
+      "lines": 80,
+      "bytes": 6184,
+      "imports": [],
+      "lazy": []
+    },
+    {
+      "file": "v8/templates/03-creator-market/styles/spaceStyle.js",
+      "lines": 20,
+      "bytes": 1564,
+      "imports": [],
+      "lazy": []
+    },
+    {
+      "file": "v8/templates/03-creator-market/styles/visual-core.js",
+      "lines": 2,
+      "bytes": 136,
+      "imports": [
+        "v8/templates/shared/visual-core.js"
+      ],
+      "lazy": []
+    },
+    {
+      "file": "v8/templates/03-school-festival.js",
+      "lines": 8,
+      "bytes": 510,
+      "imports": [
+        "v8/templates/ip-only-template-factory.js"
+      ],
+      "lazy": []
+    },
+    {
+      "file": "v8/templates/04-creator-catalogue-preview.js",
+      "lines": 4,
+      "bytes": 160,
+      "imports": [
+        "v8/templates/04-creator-catalogue/styles.js",
+        "v8/templates/04-creator-catalogue/body.js"
+      ],
+      "lazy": []
+    },
+    {
+      "file": "v8/templates/04-creator-catalogue.js",
+      "lines": 15,
+      "bytes": 1198,
+      "imports": [
+        "v8/templates/04-creator-catalogue/starter.js",
+        "v8/templates/04-creator-catalogue/editor.js",
+        "v8/templates/ip-only-template-factory.js"
+      ],
+      "lazy": []
+    },
+    {
+      "file": "v8/templates/04-creator-catalogue/body.js",
+      "lines": 15,
+      "bytes": 588,
+      "imports": [
+        "v8/templates/shared/navigation.js",
+        "v8/templates/04-creator-catalogue/entry.js"
+      ],
+      "lazy": []
+    },
+    {
+      "file": "v8/templates/04-creator-catalogue/editor.js",
+      "lines": 13,
+      "bytes": 934,
+      "imports": [],
+      "lazy": []
+    },
+    {
+      "file": "v8/templates/04-creator-catalogue/entry.js",
+      "lines": 1,
+      "bytes": 1114,
+      "imports": [],
+      "lazy": []
+    },
+    {
+      "file": "v8/templates/04-creator-catalogue/starter.js",
+      "lines": 10,
+      "bytes": 514,
+      "largestFunction": {
+        "name": "configureStarter",
+        "line": 4,
+        "chars": 314
+      },
+      "imports": [
+        "v8/templates/03-creator-market/starter.js"
+      ],
+      "lazy": []
+    },
+    {
+      "file": "v8/templates/04-creator-catalogue/styles.js",
+      "lines": 25,
+      "bytes": 831,
+      "imports": [
+        "v8/templates/04-creator-catalogue/styles/visual-core.js",
+        "v8/templates/04-creator-catalogue/styles/catalogueStyle.js",
+        "v8/templates/04-creator-catalogue/styles/shapeStyle.js",
+        "v8/templates/04-creator-catalogue/styles/heroStyle.js",
+        "v8/templates/04-creator-catalogue/styles/referenceStyle.js",
+        "v8/templates/04-creator-catalogue/styles/listStyle.js",
+        "v8/templates/04-creator-catalogue/styles/bookPagesStyle.js",
+        "v8/templates/04-creator-catalogue/styles/paperStyle.js",
+        "v8/templates/04-creator-catalogue/styles/fullBookStyle.js",
+        "v8/templates/04-creator-catalogue/styles/mobileAuditStyle.js"
+      ],
+      "lazy": []
+    },
+    {
+      "file": "v8/templates/04-creator-catalogue/styles/bookPagesStyle.js",
+      "lines": 20,
+      "bytes": 1704,
+      "imports": [],
+      "lazy": []
+    },
+    {
+      "file": "v8/templates/04-creator-catalogue/styles/catalogueStyle.js",
+      "lines": 182,
+      "bytes": 21665,
+      "imports": [],
+      "lazy": []
+    },
+    {
+      "file": "v8/templates/04-creator-catalogue/styles/fullBookStyle.js",
+      "lines": 87,
+      "bytes": 6589,
+      "imports": [],
+      "lazy": []
+    },
+    {
+      "file": "v8/templates/04-creator-catalogue/styles/heroStyle.js",
+      "lines": 9,
+      "bytes": 573,
+      "imports": [],
+      "lazy": []
+    },
+    {
+      "file": "v8/templates/04-creator-catalogue/styles/listStyle.js",
+      "lines": 17,
+      "bytes": 1434,
+      "imports": [],
+      "lazy": []
+    },
+    {
+      "file": "v8/templates/04-creator-catalogue/styles/mobileAuditStyle.js",
+      "lines": 6,
+      "bytes": 173,
+      "imports": [],
+      "lazy": []
+    },
+    {
+      "file": "v8/templates/04-creator-catalogue/styles/paperStyle.js",
+      "lines": 48,
+      "bytes": 4277,
+      "imports": [],
+      "lazy": []
+    },
+    {
+      "file": "v8/templates/04-creator-catalogue/styles/referenceStyle.js",
+      "lines": 24,
+      "bytes": 1836,
+      "imports": [],
+      "lazy": []
+    },
+    {
+      "file": "v8/templates/04-creator-catalogue/styles/shapeStyle.js",
+      "lines": 9,
+      "bytes": 626,
+      "imports": [],
+      "lazy": []
+    },
+    {
+      "file": "v8/templates/04-creator-catalogue/styles/visual-core.js",
+      "lines": 2,
+      "bytes": 136,
+      "imports": [
+        "v8/templates/shared/visual-core.js"
+      ],
+      "lazy": []
+    },
+    {
+      "file": "v8/templates/04-museum-editorial.js",
+      "lines": 8,
+      "bytes": 528,
+      "imports": [
+        "v8/templates/ip-only-template-factory.js"
+      ],
+      "lazy": []
+    },
+    {
+      "file": "v8/templates/05-live-poster-preview.js",
+      "lines": 4,
+      "bytes": 148,
+      "imports": [
+        "v8/templates/05-live-poster/styles.js",
+        "v8/templates/05-live-poster/body.js"
+      ],
+      "lazy": []
+    },
+    {
+      "file": "v8/templates/05-live-poster.js",
+      "lines": 16,
+      "bytes": 1040,
+      "imports": [
+        "v8/templates/05-live-poster/starter.js",
+        "v8/templates/05-live-poster/editor.js",
+        "v8/templates/ip-only-template-factory.js"
+      ],
+      "lazy": []
+    },
+    {
+      "file": "v8/templates/05-live-poster/body.js",
+      "lines": 32,
+      "bytes": 2923,
+      "largestFunction": {
+        "name": "(anonymous)",
+        "line": 7,
+        "chars": 49
+      },
+      "imports": [
+        "v8/templates/shared/navigation.js",
+        "v8/templates/05-live-poster/entry.js",
+        "v8/templates/shared-sections.js",
+        "v8/templates/05-live-poster/styles/visual-body.js"
+      ],
+      "lazy": []
+    },
+    {
+      "file": "v8/templates/05-live-poster/editor.js",
+      "lines": 14,
+      "bytes": 763,
+      "imports": [],
+      "lazy": []
+    },
+    {
+      "file": "v8/templates/05-live-poster/entry.js",
+      "lines": 1,
+      "bytes": 881,
+      "imports": [],
+      "lazy": []
+    },
+    {
+      "file": "v8/templates/05-live-poster/starter.js",
+      "lines": 38,
+      "bytes": 5295,
+      "largestFunction": {
+        "name": "configureStarter",
+        "line": 2,
+        "chars": 3761
+      },
+      "imports": [],
+      "lazy": []
+    },
+    {
+      "file": "v8/templates/05-live-poster/styles.js",
+      "lines": 19,
+      "bytes": 582,
+      "imports": [
+        "v8/templates/shared/sponsor-slot-style.js",
+        "v8/templates/05-live-poster/styles/visual-core.js",
+        "v8/templates/05-live-poster/styles/style.js",
+        "v8/templates/05-live-poster/styles/referenceStyle.js",
+        "v8/templates/05-live-poster/styles/ownStyle.js",
+        "v8/templates/05-live-poster/styles/phoneFix.js",
+        "v8/templates/05-live-poster/styles/warmStage.js"
+      ],
+      "lazy": []
+    },
+    {
+      "file": "v8/templates/05-live-poster/styles/ownStyle.js",
+      "lines": 31,
+      "bytes": 2243,
+      "imports": [],
+      "lazy": []
+    },
+    {
+      "file": "v8/templates/05-live-poster/styles/phoneFix.js",
+      "lines": 5,
+      "bytes": 457,
+      "imports": [],
+      "lazy": []
+    },
+    {
+      "file": "v8/templates/05-live-poster/styles/referenceStyle.js",
+      "lines": 44,
+      "bytes": 4563,
+      "imports": [],
+      "lazy": []
+    },
+    {
+      "file": "v8/templates/05-live-poster/styles/style.js",
+      "lines": 236,
+      "bytes": 28463,
+      "imports": [],
+      "lazy": []
+    },
+    {
+      "file": "v8/templates/05-live-poster/styles/visual-body.js",
+      "lines": 2,
+      "bytes": 134,
+      "imports": [
+        "v8/templates/shared/visual-body.js"
+      ],
+      "lazy": []
+    },
+    {
+      "file": "v8/templates/05-live-poster/styles/visual-core.js",
+      "lines": 2,
+      "bytes": 136,
+      "imports": [
+        "v8/templates/shared/visual-core.js"
+      ],
+      "lazy": []
+    },
+    {
+      "file": "v8/templates/05-live-poster/styles/warmStage.js",
+      "lines": 43,
+      "bytes": 4683,
+      "imports": [],
+      "lazy": []
+    },
+    {
+      "file": "v8/templates/06-band-live-preview.js",
+      "lines": 4,
+      "bytes": 144,
+      "imports": [
+        "v8/templates/06-band-live/styles.js",
+        "v8/templates/06-band-live/body.js"
+      ],
+      "lazy": []
+    },
+    {
+      "file": "v8/templates/06-band-live.js",
+      "lines": 16,
+      "bytes": 1059,
+      "imports": [
+        "v8/templates/06-band-live/starter.js",
+        "v8/templates/06-band-live/editor.js",
+        "v8/templates/ip-only-template-factory.js"
+      ],
+      "lazy": []
+    },
+    {
+      "file": "v8/templates/06-band-live/body.js",
+      "lines": 24,
+      "bytes": 2381,
+      "largestFunction": {
+        "name": "(anonymous)",
+        "line": 5,
+        "chars": 39
+      },
+      "imports": [
+        "v8/templates/shared/navigation.js",
+        "v8/templates/shared-sections.js",
+        "v8/templates/06-band-live/styles/visual-body.js"
+      ],
+      "lazy": []
+    },
+    {
+      "file": "v8/templates/06-band-live/editor.js",
+      "lines": 15,
+      "bytes": 791,
+      "imports": [],
+      "lazy": []
+    },
+    {
+      "file": "v8/templates/06-band-live/starter.js",
+      "lines": 42,
+      "bytes": 5358,
+      "largestFunction": {
+        "name": "configureStarter",
+        "line": 2,
+        "chars": 3812
+      },
+      "imports": [],
+      "lazy": []
+    },
+    {
+      "file": "v8/templates/06-band-live/styles.js",
+      "lines": 27,
+      "bytes": 860,
+      "imports": [
+        "v8/templates/shared/sponsor-slot-style.js",
+        "v8/templates/06-band-live/styles/visual-core.js",
+        "v8/templates/06-band-live/styles/style.js",
+        "v8/templates/06-band-live/styles/heroStyle.js",
+        "v8/templates/06-band-live/styles/referenceStyle.js",
+        "v8/templates/06-band-live/styles/splitStyle.js",
+        "v8/templates/06-band-live/styles/ownStyle.js",
+        "v8/templates/06-band-live/styles/featuredFix.js",
+        "v8/templates/06-band-live/styles/phoneFix.js",
+        "v8/templates/06-band-live/styles/featuredShape.js",
+        "v8/templates/06-band-live/styles/bandPalettes.js"
+      ],
+      "lazy": []
+    },
+    {
+      "file": "v8/templates/06-band-live/styles/bandPalettes.js",
+      "lines": 25,
+      "bytes": 1972,
+      "imports": [],
+      "lazy": []
+    },
+    {
+      "file": "v8/templates/06-band-live/styles/featuredFix.js",
+      "lines": 11,
+      "bytes": 1064,
+      "imports": [],
+      "lazy": []
+    },
+    {
+      "file": "v8/templates/06-band-live/styles/featuredShape.js",
+      "lines": 7,
+      "bytes": 440,
+      "imports": [],
+      "lazy": []
+    },
+    {
+      "file": "v8/templates/06-band-live/styles/heroStyle.js",
+      "lines": 11,
+      "bytes": 965,
+      "imports": [],
+      "lazy": []
+    },
+    {
+      "file": "v8/templates/06-band-live/styles/ownStyle.js",
+      "lines": 38,
+      "bytes": 3429,
+      "imports": [],
+      "lazy": []
+    },
+    {
+      "file": "v8/templates/06-band-live/styles/phoneFix.js",
+      "lines": 4,
+      "bytes": 376,
+      "imports": [],
+      "lazy": []
+    },
+    {
+      "file": "v8/templates/06-band-live/styles/referenceStyle.js",
+      "lines": 52,
+      "bytes": 4998,
+      "imports": [],
+      "lazy": []
+    },
+    {
+      "file": "v8/templates/06-band-live/styles/splitStyle.js",
+      "lines": 21,
+      "bytes": 1645,
+      "imports": [],
+      "lazy": []
+    },
+    {
+      "file": "v8/templates/06-band-live/styles/style.js",
+      "lines": 151,
+      "bytes": 18657,
+      "imports": [],
+      "lazy": []
+    },
+    {
+      "file": "v8/templates/06-band-live/styles/visual-body.js",
+      "lines": 2,
+      "bytes": 134,
+      "imports": [
+        "v8/templates/shared/visual-body.js"
+      ],
+      "lazy": []
+    },
+    {
+      "file": "v8/templates/06-band-live/styles/visual-core.js",
+      "lines": 2,
+      "bytes": 136,
+      "imports": [
+        "v8/templates/shared/visual-core.js"
+      ],
+      "lazy": []
+    },
+    {
+      "file": "v8/templates/06-expo-catalogue.js",
+      "lines": 8,
+      "bytes": 519,
+      "imports": [
+        "v8/templates/ip-only-template-factory.js"
+      ],
+      "lazy": []
+    },
+    {
+      "file": "v8/templates/07-immersive-character.js",
+      "lines": 8,
+      "bytes": 527,
+      "imports": [
+        "v8/templates/ip-only-template-factory.js"
+      ],
+      "lazy": []
+    },
+    {
+      "file": "v8/templates/07-tea-party-preview.js",
+      "lines": 4,
+      "bytes": 144,
+      "imports": [
+        "v8/templates/07-tea-party/styles.js",
+        "v8/templates/07-tea-party/body.js"
+      ],
+      "lazy": []
+    },
+    {
+      "file": "v8/templates/07-tea-party.js",
+      "lines": 16,
+      "bytes": 1004,
+      "imports": [
+        "v8/templates/07-tea-party/starter.js",
+        "v8/templates/07-tea-party/editor.js",
+        "v8/templates/ip-only-template-factory.js"
+      ],
+      "lazy": []
+    },
+    {
+      "file": "v8/templates/07-tea-party/body.js",
+      "lines": 27,
+      "bytes": 2587,
+      "largestFunction": {
+        "name": "(anonymous)",
+        "line": 5,
+        "chars": 39
+      },
+      "imports": [
+        "v8/templates/shared/navigation.js",
+        "v8/templates/shared-sections.js",
+        "v8/templates/07-tea-party/styles/visual-body.js"
+      ],
+      "lazy": []
+    },
+    {
+      "file": "v8/templates/07-tea-party/editor.js",
+      "lines": 14,
+      "bytes": 609,
+      "imports": [],
+      "lazy": []
+    },
+    {
+      "file": "v8/templates/07-tea-party/starter.js",
+      "lines": 37,
+      "bytes": 5796,
+      "largestFunction": {
+        "name": "configureStarter",
+        "line": 2,
+        "chars": 3919
+      },
+      "imports": [],
+      "lazy": []
+    },
+    {
+      "file": "v8/templates/07-tea-party/styles.js",
+      "lines": 27,
+      "bytes": 863,
+      "imports": [
+        "v8/templates/shared/sponsor-slot-style.js",
+        "v8/templates/07-tea-party/styles/visual-core.js",
+        "v8/templates/07-tea-party/styles/style.js",
+        "v8/templates/07-tea-party/styles/heroStyle.js",
+        "v8/templates/07-tea-party/styles/referenceStyle.js",
+        "v8/templates/07-tea-party/styles/menuStyle.js",
+        "v8/templates/07-tea-party/styles/ownStyle.js",
+        "v8/templates/07-tea-party/styles/featuredFix.js",
+        "v8/templates/07-tea-party/styles/featuredShape.js",
+        "v8/templates/07-tea-party/styles/mobileAuditStyle.js",
+        "v8/templates/07-tea-party/styles/navFix.js"
+      ],
+      "lazy": []
+    },
+    {
+      "file": "v8/templates/07-tea-party/styles/featuredFix.js",
+      "lines": 11,
+      "bytes": 1006,
+      "imports": [],
+      "lazy": []
+    },
+    {
+      "file": "v8/templates/07-tea-party/styles/featuredShape.js",
+      "lines": 20,
+      "bytes": 1707,
+      "imports": [],
+      "lazy": []
+    },
+    {
+      "file": "v8/templates/07-tea-party/styles/heroStyle.js",
+      "lines": 9,
+      "bytes": 735,
+      "imports": [],
+      "lazy": []
+    },
+    {
+      "file": "v8/templates/07-tea-party/styles/menuStyle.js",
+      "lines": 49,
+      "bytes": 8382,
+      "imports": [],
+      "lazy": []
+    },
+    {
+      "file": "v8/templates/07-tea-party/styles/mobileAuditStyle.js",
+      "lines": 6,
+      "bytes": 184,
+      "imports": [],
+      "lazy": []
+    },
+    {
+      "file": "v8/templates/07-tea-party/styles/navFix.js",
+      "lines": 2,
+      "bytes": 2630,
+      "imports": [],
+      "lazy": []
+    },
+    {
+      "file": "v8/templates/07-tea-party/styles/ownStyle.js",
+      "lines": 41,
+      "bytes": 3273,
+      "imports": [],
+      "lazy": []
+    },
+    {
+      "file": "v8/templates/07-tea-party/styles/referenceStyle.js",
+      "lines": 59,
+      "bytes": 6266,
+      "imports": [],
+      "lazy": []
+    },
+    {
+      "file": "v8/templates/07-tea-party/styles/style.js",
+      "lines": 167,
+      "bytes": 20365,
+      "imports": [],
+      "lazy": []
+    },
+    {
+      "file": "v8/templates/07-tea-party/styles/visual-body.js",
+      "lines": 2,
+      "bytes": 134,
+      "imports": [
+        "v8/templates/shared/visual-body.js"
+      ],
+      "lazy": []
+    },
+    {
+      "file": "v8/templates/07-tea-party/styles/visual-core.js",
+      "lines": 2,
+      "bytes": 136,
+      "imports": [
+        "v8/templates/shared/visual-core.js"
+      ],
+      "lazy": []
+    },
+    {
+      "file": "v8/templates/08-birthday-preview.js",
+      "lines": 4,
+      "bytes": 142,
+      "imports": [
+        "v8/templates/08-birthday/styles.js",
+        "v8/templates/08-birthday/body.js"
+      ],
+      "lazy": []
+    },
+    {
+      "file": "v8/templates/08-birthday.js",
+      "lines": 16,
+      "bytes": 1004,
+      "imports": [
+        "v8/templates/08-birthday/starter.js",
+        "v8/templates/08-birthday/editor.js",
+        "v8/templates/ip-only-template-factory.js"
+      ],
+      "lazy": []
+    },
+    {
+      "file": "v8/templates/08-birthday/body.js",
+      "lines": 32,
+      "bytes": 3419,
+      "largestFunction": {
+        "name": "(anonymous)",
+        "line": 5,
+        "chars": 39
+      },
+      "imports": [
+        "v8/templates/shared/navigation.js",
+        "v8/templates/shared-sections.js",
+        "v8/templates/08-birthday/styles/visual-body.js"
+      ],
+      "lazy": []
+    },
+    {
+      "file": "v8/templates/08-birthday/editor.js",
+      "lines": 14,
+      "bytes": 651,
+      "imports": [],
+      "lazy": []
+    },
+    {
+      "file": "v8/templates/08-birthday/starter.js",
+      "lines": 38,
+      "bytes": 5823,
+      "largestFunction": {
+        "name": "configureStarter",
+        "line": 2,
+        "chars": 3931
+      },
+      "imports": [],
+      "lazy": []
+    },
+    {
+      "file": "v8/templates/08-birthday/styles.js",
+      "lines": 23,
+      "bytes": 730,
+      "imports": [
+        "v8/templates/shared/sponsor-slot-style.js",
+        "v8/templates/08-birthday/styles/visual-core.js",
+        "v8/templates/08-birthday/styles/style.js",
+        "v8/templates/08-birthday/styles/heroStyle.js",
+        "v8/templates/08-birthday/styles/referenceStyle.js",
+        "v8/templates/08-birthday/styles/boardStyle.js",
+        "v8/templates/08-birthday/styles/ownStyle.js",
+        "v8/templates/08-birthday/styles/featuredFix.js",
+        "v8/templates/08-birthday/styles/featuredShape.js"
+      ],
+      "lazy": []
+    },
+    {
+      "file": "v8/templates/08-birthday/styles/boardStyle.js",
+      "lines": 14,
+      "bytes": 1269,
+      "imports": [],
+      "lazy": []
+    },
+    {
+      "file": "v8/templates/08-birthday/styles/featuredFix.js",
+      "lines": 11,
+      "bytes": 1006,
+      "imports": [],
+      "lazy": []
+    },
+    {
+      "file": "v8/templates/08-birthday/styles/featuredShape.js",
+      "lines": 10,
+      "bytes": 966,
+      "imports": [],
+      "lazy": []
+    },
+    {
+      "file": "v8/templates/08-birthday/styles/heroStyle.js",
+      "lines": 13,
+      "bytes": 1329,
+      "imports": [],
+      "lazy": []
+    },
+    {
+      "file": "v8/templates/08-birthday/styles/ownStyle.js",
+      "lines": 37,
+      "bytes": 3328,
+      "imports": [],
+      "lazy": []
+    },
+    {
+      "file": "v8/templates/08-birthday/styles/referenceStyle.js",
+      "lines": 50,
+      "bytes": 4810,
+      "imports": [],
+      "lazy": []
+    },
+    {
+      "file": "v8/templates/08-birthday/styles/style.js",
+      "lines": 308,
+      "bytes": 39718,
+      "imports": [],
+      "lazy": []
+    },
+    {
+      "file": "v8/templates/08-birthday/styles/visual-body.js",
+      "lines": 2,
+      "bytes": 134,
+      "imports": [
+        "v8/templates/shared/visual-body.js"
+      ],
+      "lazy": []
+    },
+    {
+      "file": "v8/templates/08-birthday/styles/visual-core.js",
+      "lines": 2,
+      "bytes": 136,
+      "imports": [
+        "v8/templates/shared/visual-core.js"
+      ],
+      "lazy": []
+    },
+    {
+      "file": "v8/templates/creator-market-migration.js",
+      "lines": 43,
+      "bytes": 3148,
+      "largestFunction": {
+        "name": "migrateCreatorMarketState",
+        "line": 14,
+        "chars": 2308
+      },
+      "imports": [],
+      "lazy": []
+    },
+    {
+      "file": "v8/templates/editor-policy.js",
+      "lines": 17,
+      "bytes": 1433,
+      "largestFunction": {
+        "name": "activityImageFormat",
+        "line": 7,
+        "chars": 341
+      },
+      "imports": [],
+      "lazy": []
+    },
+    {
+      "file": "v8/templates/event-type-contract.js",
+      "lines": 41,
+      "bytes": 2325,
+      "largestFunction": {
+        "name": "listEventTypes",
+        "line": 33,
+        "chars": 143
+      },
+      "imports": [],
+      "lazy": []
+    },
+    {
+      "file": "v8/templates/ip-only-core-contract.js",
+      "lines": 262,
+      "bytes": 7781,
+      "largestFunction": {
+        "name": "validateIpOnlyTemplateDefinition",
+        "line": 252,
+        "chars": 725
+      },
+      "imports": [],
+      "lazy": []
+    },
+    {
+      "file": "v8/templates/ip-only-defaults.js",
+      "lines": 136,
+      "bytes": 10812,
+      "largestFunction": {
+        "name": "createIpOnlyDefaults",
+        "line": 134,
+        "chars": 96
+      },
+      "imports": [],
+      "lazy": []
+    },
+    {
+      "file": "v8/templates/ip-only-preview-core.js",
+      "lines": 55,
+      "bytes": 23929,
+      "imports": [],
+      "lazy": []
+    },
+    {
+      "file": "v8/templates/ip-only-template-factory.js",
+      "lines": 43,
+      "bytes": 2917,
+      "largestFunction": {
+        "name": "makeIpOnlyTemplate",
+        "line": 4,
+        "chars": 2106
+      },
+      "imports": [
+        "v8/templates/ip-only-core-contract.js",
+        "v8/templates/ip-only-defaults.js"
+      ],
+      "lazy": []
+    },
+    {
+      "file": "v8/templates/ip-only-variant-bodies.js",
+      "lines": 261,
+      "bytes": 36512,
+      "largestFunction": {
+        "name": "detailPages",
+        "line": 63,
+        "chars": 10764
+      },
+      "imports": [],
+      "lazy": []
+    },
+    {
+      "file": "v8/templates/ip-only-visual-variants.js",
+      "lines": 836,
+      "bytes": 140476,
+      "largestFunction": {
+        "name": "createVariantPreview",
+        "line": 834,
+        "chars": 267
+      },
+      "imports": [
+        "v8/templates/ip-only-preview-core.js",
+        "v8/templates/ip-only-variant-bodies.js"
+      ],
+      "lazy": []
+    },
+    {
+      "file": "v8/templates/lazy-registry.js",
+      "lines": 32,
+      "bytes": 1749,
+      "largestFunction": {
+        "name": "ensureTemplate",
+        "line": 25,
+        "chars": 328
+      },
+      "imports": [
+        "v8/templates/template-meta.js"
+      ],
+      "lazy": [
+        "v8/templates/01-ip-only.js",
+        "v8/templates/02-scrapbook.js",
+        "v8/templates/03-creator-market.js",
+        "v8/templates/04-creator-catalogue.js",
+        "v8/templates/05-live-poster.js",
+        "v8/templates/06-band-live.js",
+        "v8/templates/07-tea-party.js",
+        "v8/templates/08-birthday.js"
+      ]
+    },
+    {
+      "file": "v8/templates/preview-registry.js",
+      "lines": 37,
+      "bytes": 1830,
+      "largestFunction": {
+        "name": "loadTemplatePreview",
+        "line": 19,
+        "chars": 563
+      },
+      "imports": [
+        "v8/templates/template-meta.js"
+      ],
+      "lazy": [
+        "v8/templates/ip-only-visual-variants.js"
+      ]
+    },
+    {
+      "file": "v8/templates/registry.js",
+      "lines": 38,
+      "bytes": 1782,
+      "largestFunction": {
+        "name": "(anonymous)",
+        "line": 22,
+        "chars": 325
+      },
+      "imports": [
+        "v8/templates/event-type-contract.js",
+        "v8/templates/ip-only-core-contract.js",
+        "v8/templates/01-ip-only.js",
+        "v8/templates/02-scrapbook.js",
+        "v8/templates/03-creator-market.js",
+        "v8/templates/04-creator-catalogue.js",
+        "v8/templates/05-live-poster.js",
+        "v8/templates/06-band-live.js",
+        "v8/templates/07-tea-party.js",
+        "v8/templates/08-birthday.js",
+        "v8/templates/template-meta.js"
+      ],
+      "lazy": []
+    },
+    {
+      "file": "v8/templates/shared-sections.js",
+      "lines": 44,
+      "bytes": 3113,
+      "largestFunction": {
+        "name": "activitySection",
+        "line": 32,
+        "chars": 853
+      },
+      "imports": [],
+      "lazy": []
+    },
+    {
+      "file": "v8/templates/shared/navigation.js",
+      "lines": 6,
+      "bytes": 546,
+      "largestFunction": {
+        "name": "moreLink",
+        "line": 4,
+        "chars": 226
+      },
+      "imports": [],
+      "lazy": []
+    },
+    {
+      "file": "v8/templates/shared/sponsor-slot-style.js",
+      "lines": 8,
+      "bytes": 1022,
+      "imports": [],
+      "lazy": []
+    },
+    {
+      "file": "v8/templates/shared/visual-body.js",
+      "lines": 2,
+      "bytes": 10904,
+      "imports": [],
+      "lazy": []
+    },
+    {
+      "file": "v8/templates/shared/visual-core.js",
+      "lines": 2,
+      "bytes": 20393,
+      "imports": [
+        "v8/templates/shared/visual-foundation.js"
+      ],
+      "lazy": []
+    },
+    {
+      "file": "v8/templates/shared/visual-foundation.js",
+      "lines": 329,
+      "bytes": 7129,
+      "imports": [],
+      "lazy": []
+    },
+    {
+      "file": "v8/templates/template-meta.js",
+      "lines": 10,
+      "bytes": 772,
+      "imports": [],
+      "lazy": []
+    },
+    {
+      "file": "v8/version.js",
+      "lines": 10,
+      "bytes": 498,
+      "largestFunction": {
+        "name": "applyStudioVersion",
+        "line": 5,
+        "chars": 255
+      },
+      "imports": [],
+      "lazy": []
+    }
+  ]
+}

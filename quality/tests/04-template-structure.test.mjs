@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {previewBody} from '../../v8/templates/04-creator-catalogue/body.js';
-import {previewStyle} from '../../v8/templates/04-creator-catalogue/styles.js';
+import {previewBody} from '../../studio/templates/04-creator-catalogue/body.js';
+import {previewStyle} from '../../studio/templates/04-creator-catalogue/styles.js';
 
 test('04 template keeps its body helpers and style layers connected', () => {
   assert.ok(previewBody.length > 500);

@@ -1,0 +1,3 @@
+:root{--field-gap:14px;--textarea-height:90px}
+.event{margin:0 0 4px;color:var(--muted);font-size:13px}
+.lead{white-space:pre-line}

@@ -59,7 +59,7 @@ export function createTemplateGallery({listTemplates, groups, getTemplate, templ
       button.classList.toggle('active', button.dataset.previewDevice === 'desktop');
     });
     $('#previewStage').classList.remove('mobile');
-    $('#previewFrame').src = '/v8/preview.html?template=' + encodeURIComponent(template.id) + '&project=default&embed=1';
+    $('#previewFrame').src = '/studio/preview.html?template=' + encodeURIComponent(template.id) + '&project=default&embed=1';
     $('#previewDialog').showModal();
   }
 

@@ -3,7 +3,7 @@ import {test,expect} from './fixtures.mjs';
 test.use({viewport:{width:1440,height:900}});
 
 test('custom page row stays one line and visitor navigation uses the title only',async({page})=>{
-  await page.goto('/v8/?template=01-ip-only&project=custom-page-nav');
+  await page.goto('/studio/?template=01-ip-only&project=custom-page-nav');
   const frame=page.frameLocator('#liveFrame');
   await expect(frame.locator('.hero')).toBeVisible();
   await page.locator('#createCustomPageBtn').click();
@@ -37,7 +37,7 @@ test('custom page row stays one line and visitor navigation uses the title only'
 });
 
 test('template 03 hides custom page creation on desktop',async({page})=>{
-  await page.goto('/v8/?template=03-creator-market&project=custom-page-03');
+  await page.goto('/studio/?template=03-creator-market&project=custom-page-03');
   await expect(page.locator('#createCustomPageBtn')).toBeHidden();
   await expect(page.locator('#customPageRows')).toBeHidden();
 });
@@ -46,14 +46,14 @@ test.describe('custom pages on a phone',()=>{
   test.use({viewport:{width:390,height:844},hasTouch:true,isMobile:true});
 
   test('template 03 hides custom page creation on phone',async({page})=>{
-    await page.goto('/v8/?template=03-creator-market&project=custom-page-03-phone');
+    await page.goto('/studio/?template=03-creator-market&project=custom-page-03-phone');
     await expect(page.locator('#mNativeApp')).toBeVisible({timeout:15000});
     await expect(page.locator('#mNativeApp #createCustomPageBtn')).toBeHidden();
     await expect(page.locator('#mNativeApp #customPageRows')).toBeHidden();
   });
 
   test('two custom pages share a row and the create button follows them',async({page})=>{
-    await page.goto('/v8/?template=01-ip-only&project=custom-page-grid');
+    await page.goto('/studio/?template=01-ip-only&project=custom-page-grid');
     await expect(page.locator('#mNativeApp')).toBeVisible();
     for(let i=0;i<2;i++){
       await page.locator('#createCustomPageBtn').click();
@@ -72,4 +72,20 @@ test.describe('custom pages on a phone',()=>{
     await expect(page.locator('#mNativeApp [data-mn-screen="fields"]')).toBeVisible();
     await expect(page.locator('#mNativeApp .inspector-body')).toContainText('展示');
   });
+});
+
+test('an older project without the reset marker keeps its custom pages and content',async({page})=>{
+  await page.goto('/studio/render.html');
+  const key='onlyevent-studio-v8:01-ip-only:legacy-pages:iframe';
+  await page.evaluate(key=>localStorage.setItem(key,JSON.stringify({
+    eventName:'旧项目',customPages:[{id:'special',title:'展区说明',preset:'custom',
+      items:[{id:'one',title:'签到',text:'请去北门签到'}]}]
+  })),key);
+  await page.goto('/studio/?template=01-ip-only&project=legacy-pages');
+  await expect(page.locator('.custom-page-title')).toContainText('展区说明',{timeout:4000});
+  await page.locator('#backAdminBtn').click();
+  await page.waitForURL('**/admin/');
+  const pages=await page.evaluate(key=>JSON.parse(localStorage.getItem(key)).customPages,key);
+  expect(pages).toHaveLength(1);
+  expect(pages[0]).toMatchObject({id:'special',title:'展区说明',items:[{id:'one',title:'签到',text:'请去北门签到'}]});
 });

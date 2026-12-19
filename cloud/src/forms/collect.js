@@ -1,5 +1,8 @@
+import { collectText } from './text.js';
+import { saveDraft } from '../projects/config.js';
 import { json } from '../core/http.js';
-import { now, id } from '../core/ids.js';
+import { insertCollection } from './submissions.js';
+import { now } from '../core/ids.js';
 import { bodyJson } from '../core/validation.js';
 import { ownedProject } from '../projects/access.js';
 import { rateLimit, clientIp } from '../auth/rate-limit.js';
@@ -7,7 +10,6 @@ import { extFromType } from '../media/upload.js';
 
 /* ---- circle collection: public form for circle leaders, review queue for the organizer ---- */
 const COLLECT_MAX_ENTRIES=300,COLLECT_MAX_PRODUCTS=8;
-export function collectText(v,max){return String(v==null?'':v).replace(/[\u0000-\u0008\u000b\u000c\u000e-\u001f]/g,'').trim().slice(0,max)}
 function collectView(row){return row?{token:row.token,open:!!row.open}:null}
 export async function collectOverview(req,env,pid){
   await ownedProject(req,env,pid);
@@ -30,11 +32,15 @@ export async function collectManage(req,env,pid){
   return json({ok:true,form:collectView(await env.DB.prepare('SELECT token,open FROM collect_forms WHERE project_id=?').bind(pid).first())});
 }
 export async function collectEntryUpdate(req,env,pid,eid){
-  await ownedProject(req,env,pid);
+  const project=await ownedProject(req,env,pid);
   if(req.method==='DELETE'){await env.DB.prepare('DELETE FROM collect_entries WHERE id=? AND project_id=?').bind(eid,pid).run();return json({ok:true})}
-  const status=String((await bodyJson(req)).status||'');
+  const body=await bodyJson(req);
+  const status=String(body.status||'');
   if(!['pending','approved','rejected'].includes(status))return json({ok:false,error:'状态不正确'},400);
   if(!await env.DB.prepare('SELECT 1 AS x FROM collect_entries WHERE id=? AND project_id=?').bind(eid,pid).first())return json({ok:false,error:'没有找到这条提交'},404);
+  if(status==='approved' && body.config){
+    return saveDraft(env,project,body,eid);
+  }
   await env.DB.prepare('UPDATE collect_entries SET status=? WHERE id=? AND project_id=?').bind(status,eid,pid).run();
   return json({ok:true});
 }
@@ -71,8 +77,7 @@ export async function collectSubmit(req,env,token){
     const name=collectText(p?.name,40);if(!name)continue;
     data.products.push({name,price:collectText(p.price,20),note:collectText(p.note,60),image:img(p.image)});
   }
-  const count=await env.DB.prepare('SELECT COUNT(*) AS n FROM collect_entries WHERE project_id=?').bind(f.project_id).first();
-  if(Number(count?.n||0)>=COLLECT_MAX_ENTRIES)return json({ok:false,error:'提交数量已达上限，请联系主办方'},429);
-  await env.DB.prepare('INSERT INTO collect_entries(id,project_id,data_json,status,created_at) VALUES(?,?,?,?,?)').bind(id('ce'),f.project_id,JSON.stringify(data),'pending',now()).run();
+  const inserted=await insertCollection(env.DB,f.project_id,data,COLLECT_MAX_ENTRIES);
+  if(!inserted)return json({ok:false,error:'提交数量已达上限，请联系主办方'},429);
   return json({ok:true},201);
 }

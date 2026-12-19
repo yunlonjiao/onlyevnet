@@ -1,3 +1,6 @@
+import {pendingDraft,writeProjectState} from '../studio/editor/studio-storage.js';
+import {saveImportedProject} from './project-upload.js';
+import {projectStateKey,legacyStateKey,sharedStateKey,activeTemplateKey} from '../studio/editor/project-keys.js';
 /*
  * Project sync: one place for local -> cloud uploads and trash pulls.
  *
@@ -49,27 +52,6 @@ export function createProjectSync({
     return value;
   }
 
-  async function saveWithRetry(projectId, config) {
-    let lastError;
-    for (let attempt = 0; attempt < 5; attempt++) {
-      try {
-        let baseVersion = '';
-        try {
-          const current = await loadConfig(projectId);
-          baseVersion = current?.version || current?.project?.version || current?.project?.updatedAt || '';
-        } catch {}
-        await saveConfig({projectId, config, baseVersion});
-        return;
-      } catch (err) {
-        lastError = err;
-        const status = Number(err?.status || 0);
-        if (status >= 400 && status < 500 && ![408, 409, 425, 429].includes(status)) throw err;
-        if (attempt < 4) await new Promise(resolve => setTimeout(resolve, Math.min(2000, 300 * 2 ** attempt)));
-      }
-    }
-    throw lastError;
-  }
-
   async function uploadLocalProjects(remoteIds = new Set()) {
     if (!session()) return report;
     resetReport();
@@ -78,11 +60,11 @@ export function createProjectSync({
     for (const project of getProjects()) {
       const templateId = project.templateId || defaultTemplateId;
       const linked = project.cloudProjectId || getCloudId(templateId, project.id) || '';
-      if (linked && remoteIds.has(linked)) {
+      if (linked && remoteIds.has(linked) && !project.pendingUpload) {
         report.already++;
         continue;
       }
-      const state = readLocalState(project);
+      const state = await readLocalState(project);
       if (!state || typeof state !== 'object') {
         report.noState++;
         continue;
@@ -94,7 +76,7 @@ export function createProjectSync({
           name: project.name || state.eventName || '未命名活动'
         });
         const config = await replaceInlineImages({...state, templateId}, cloudProjectId);
-        await saveWithRetry(cloudProjectId, config);
+        await saveImportedProject(project,cloudProjectId,config,loadConfig,saveConfig);
         project.cloudProjectId = cloudProjectId;
         project.localProjectId = project.id;
         project.updatedAt = new Date().toISOString();
@@ -117,14 +99,14 @@ export function createProjectSync({
 
   async function pullTrash() {
     if (!session()) return 0;
+    const trash = getTrash();
     let remote = [];
     try {
       remote = await listTrash();
     } catch {
       return 0;
     }
-    if (!remote.length) return 0;
-    const trash = getTrash();
+    if (trash !== getTrash()) return 0;
     const known = new Set(trash.map(project => project.cloudProjectId || project.id));
     const added = remote
       .filter(project => !known.has(project.id))
@@ -138,28 +120,31 @@ export function createProjectSync({
         cloudProjectId: project.id,
         deletedAt: project.deletedAt || new Date().toISOString()
       }));
-    const remoteIds = new Set(remote.map(project => project.id));
-    const next = [...trash, ...added].filter(project => remoteIds.has(project.cloudProjectId || project.id));
-    if (next.length !== trash.length || added.length) commitTrash(next);
+    const deletedDates = new Map(remote.map(project => [project.id, project.deletedAt]));
+    const next = trash.filter(project => !project.cloudProjectId || deletedDates.has(project.cloudProjectId))
+      .map(project => {
+        const date = deletedDates.get(project.cloudProjectId);
+        return date && date !== project.deletedAt ? {...project, deletedAt:date} : project;
+      }).concat(added);
+    if (next.length !== trash.length || next.some((item,index)=>item!==trash[index])) commitTrash(next);
     return added.length;
   }
 
-  function reconcileProjects(remoteIds) {
-    const kept = getProjects().filter(project => {
+  async function reconcileProjects(remoteIds) {
+    const removed = new Set();
+    for (const project of getProjects()) {
       const cloudId = project.cloudProjectId || getCloudId(project.templateId || defaultTemplateId, project.id);
-      if (cloudId) return remoteIds.has(cloudId);
-      return !!readLocalState(project);
-    });
-    if (kept.length !== getProjects().length) commitProjects(kept);
+      if (project.pendingUpload) continue;
+      if (cloudId ? !remoteIds.has(cloudId) : !await readLocalState(project)) removed.add(project);
+    }
+    if (removed.size) commitProjects(getProjects().filter(project => !removed.has(project)));
   }
 
   async function pullProjects() {
     if (!session()) return {added: 0};
     let remote = await listProjects();
-    await uploadLocalProjects(new Set(remote.map(project => project.id)));
-    try {
-      remote = await listProjects();
-    } catch {}
+    const uploaded = await uploadLocalProjects(new Set(remote.map(project => project.id)));
+    if (uploaded.uploaded) remote = await listProjects();
     const remoteIds = new Set(remote.map(project => project.id));
     const projects = getProjects();
     const staleShared = projects.filter(project => project.shared && !remoteIds.has(project.cloudProjectId || project.id));
@@ -173,29 +158,33 @@ export function createProjectSync({
     const templateIds = new Set(getTemplateIds());
     const added = [];
 
-    const restorePublication = async item => {
-      if (!item.visitorSiteUrl) return;
-      const local = getProjects().find(project => (project.cloudProjectId || getCloudId(project.templateId || defaultTemplateId, project.id)) === item.id);
-      const key = publishKeyFor(item, local);
-      try {
-        if (JSON.parse(localStorage.getItem(key) || '{}').siteId) return;
-      } catch {}
-      if (item.siteId) {
-        try {
-          localStorage.setItem(key, JSON.stringify({
-            siteId: item.siteId,
-            cloudProjectId: item.id,
-            slug: (String(item.visitorSiteUrl || '').replace(/^https?:\/\//, '').split('.onlyevent.cn')[0]) || '',
-            url: item.visitorSiteUrl,
-            publishedAt: item.updatedAt
-          }));
-        } catch {}
-        return;
+    const publications = new Map();
+    const restorePublication = async (item, local) => {
+      const offline=item.siteId===null && item.visitorSiteUrl==='';
+      if (!offline && !item.visitorSiteUrl) return;
+      const key = publishKeyFor(item,local);
+      const previous = localStorage.getItem(key);
+      let record;
+      try { record=JSON.parse(previous); } catch {}
+      let siteUrl='';
+      if (!offline) {
+        const site=item.siteId && item.siteSlug
+          ? {id:item.siteId,slug:item.siteSlug,url:item.visitorSiteUrl}
+          : await getSite(item.id);
+        if (!site) return;
+        siteUrl=site.url;
+        const next=JSON.stringify({
+          ...(record?.siteId===site.id ? record : {}),
+          siteId:site.id,cloudProjectId:item.id,slug:site.slug,url:siteUrl,
+          publishedAt:item.publishedAt || site.updated_at || item.updatedAt
+        });
+        if (previous!==next) localStorage.setItem(key,next);
+      } else if (record?.siteId) {
+        localStorage.removeItem(key);
       }
-      try {
-        const site = await getSite(item.id);
-        if (site) localStorage.setItem(key, JSON.stringify({siteId: site.id, cloudProjectId: item.id, slug: site.slug, url: site.url, publishedAt: site.updated_at}));
-      } catch {}
+      if (local && (local.siteUrl!==siteUrl || previous!==localStorage.getItem(key))) {
+        publications.set(local.id,{siteUrl,status:siteUrl?'published':'draft'});
+      }
     };
 
     const localTemplateByCloud = new Map();
@@ -208,23 +197,60 @@ export function createProjectSync({
     const remoteResolved = remote.map(item => {
       let templateId = item.templateId;
       if (!templateId) templateId = localTemplateByCloud.get(item.id) || localTemplateByLocalId.get(item.localProjectId) || '';
-      return {...item, templateId, _backfill: !!templateId && !item.templateId};
+      return {...item, templateId, _backfill: templateIds.has(templateId) && !item.templateId};
     });
     const knownHits = remoteResolved.filter(item => known.has(item.id) || getProjects().some(project => project.id === item.id));
-    await Promise.all(knownHits.map(restorePublication));
+    async function resolveDraft(item) {
+      const snapshot = item.config ? {config:item.config,version:item.updatedAt} : await loadConfig(item.id);
+      const config = snapshot.config;
+      if (!config || typeof config !== 'object') return null;
+      if (!item._backfill || config.templateId || item.shared) return config;
+      const updated = {...config,templateId:item.templateId};
+      await saveConfig({projectId:item.id,config:updated,baseVersion:snapshot.version});
+      return updated;
+    }
+
+    function reportPullError(item, error) {
+      report.failed++;
+      report.lastError = (item.name || item.id) + '：' + error.message;
+      console.warn('[project-sync] pull failed', item.id, error);
+    }
+
+    const switched = new Map();
+    await Promise.all(knownHits.map(async item => {
+      const local = getProjects().find(p => (p.cloudProjectId || getCloudId(p.templateId || defaultTemplateId,p.id) || p.id) === item.id);
+      if (!local || local.pendingUpload) return;
+      try { await restorePublication(item,local); }
+      catch (error) { reportPullError(item,error); }
+      const changed = templateIds.has(item.templateId) && item.templateId !== local.templateId;
+      if (!changed && (!item._backfill || item.shared)) return;
+      try {
+        const source = projectStateKey(local.templateId,local.id);
+        const target = sharedStateKey(local.id);
+        if (await pendingDraft(source) || (source!==target && await pendingDraft(target))) return;
+        const config = await resolveDraft(item);
+        if (!changed || !config) return;
+        const templateId = config.templateId || item.templateId;
+        if (!templateIds.has(templateId) || templateId === local.templateId) return;
+        if (await pendingDraft(legacyStateKey(templateId,local.id))) return;
+        await writeProjectState(target,{...config,projectId:local.id,templateId});
+        localStorage.setItem(activeTemplateKey(local.id),templateId);
+        setCloudId(templateId,local.id,item.id);
+        const next = {...local,templateId,cloudProjectId:item.id};
+        await restorePublication(item,next);
+        switched.set(local.id,{templateId,cloudProjectId:item.id});
+      } catch (error) { reportPullError(item,error); }
+    }));
     const candidates = remoteResolved.filter(item => !known.has(item.id) && !getProjects().some(project => project.id === item.id));
     await Promise.all(candidates.map(async item => {
       try {
-        let config = item.config || await loadConfig(item.id);
+        const config = await resolveDraft(item);
         if (!config || typeof config !== 'object') return;
         const resolvedTemplate = (item.templateId && templateIds.has(item.templateId)) ? item.templateId : ((config.templateId && templateIds.has(config.templateId)) ? config.templateId : defaultTemplateId);
-        if (item._backfill && !config.templateId) {
-          config = {...config, templateId: resolvedTemplate};
-          try { await saveConfig({projectId: item.id, config}); } catch {}
-        }
-        localStorage.setItem('onlyevent-studio-v8:' + resolvedTemplate + ':' + item.id + ':iframe', JSON.stringify({...config, projectId: item.id, templateId: resolvedTemplate}));
+        await writeProjectState(projectStateKey(resolvedTemplate, item.id), {...config, projectId: item.id, templateId: resolvedTemplate});
         setCloudId(resolvedTemplate, item.id, item.id);
-        await restorePublication({...item, templateId: resolvedTemplate});
+        try { await restorePublication({...item, templateId: resolvedTemplate}); }
+        catch (error) { reportPullError(item,error); }
         added.push({
           id: item.id,
           name: item.name || config.eventName || '未命名活动',
@@ -233,13 +259,18 @@ export function createProjectSync({
           siteUrl: item.visitorSiteUrl || '',
           updatedAt: item.updatedAt,
           cloudProjectId: item.id,
+          localProjectId: item.localProjectId || undefined,
           shared: !!item.shared
         });
-      } catch {}
+      } catch (error) { reportPullError(item,error); }
     }));
-    if (added.length) commitProjects([...getProjects(), ...added]);
-    reconcileProjects(new Set(remote.map(project => project.id)));
-    return {added: added.length};
+    if (switched.size || publications.size || added.length) {
+      const current = getProjects().map(p=>switched.has(p.id)||publications.has(p.id)
+        ? {...p,...switched.get(p.id),...publications.get(p.id)} : p);
+      commitProjects([...current,...added]);
+    }
+    await reconcileProjects(new Set(remote.map(project => project.id)));
+    return {added: added.length, switched: switched.size, publications:publications.size};
   }
 
   return {

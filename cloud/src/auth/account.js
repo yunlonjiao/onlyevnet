@@ -31,6 +31,7 @@ export async function deleteAccount(req,env){
   const keys=new Set();
   const add=rows=>{for(const r of rows.results||[])if(r.object_key)keys.add(r.object_key)};
   add(await env.DB.prepare('SELECT object_key FROM sites WHERE user_id=?').bind(u.id).all());
+  add(await env.DB.prepare('SELECT vs.object_key FROM site_version_stages vs JOIN site_versions v ON v.id=vs.version_id JOIN sites s ON s.id=v.site_id WHERE s.user_id=?').bind(u.id).all());
   add(await env.DB.prepare('SELECT v.object_key FROM site_versions v JOIN sites s ON s.id=v.site_id WHERE s.user_id=?').bind(u.id).all());
   add(await env.DB.prepare('SELECT v.object_key FROM site_stages v JOIN sites s ON s.id=v.site_id WHERE s.user_id=?').bind(u.id).all());
   add(await env.DB.prepare('SELECT m.object_key FROM project_media m JOIN projects p ON p.id=m.project_id WHERE p.user_id=?').bind(u.id).all());

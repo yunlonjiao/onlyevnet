@@ -1,7 +1,55 @@
-import { now, id } from '../core/ids.js';
-import { projectFor } from '../projects/access.js';
-import { ensureProjectState } from '../projects/lifecycle.js';
+import { id } from '../core/ids.js';
+import { releasePages } from './resources.js';
+import { ensureProjectState } from '../projects/state.js';
 
-export async function markCurrentProjectPublished(req,env,u,cfg){const p=await projectFor(req,env,u);if(!p)return;await ensureProjectState(env,p.id,p.user_id);const t=now();await env.DB.prepare('UPDATE project_state SET published_at=?,published_config_json=?,updated_at=? WHERE project_id=? AND user_id=?').bind(t,JSON.stringify(cfg||{}),t,p.id,u.id).run()}
+export function recordDraftVersion(env, projectId, version) {
+  return env.DB.prepare('INSERT INTO project_publications(project_id,draft_version) VALUES(?,?) ON CONFLICT(project_id) DO UPDATE SET draft_version=excluded.draft_version')
+    .bind(projectId,version);
+}
 
-export async function archiveCurrentSiteVersion(env,site){const obj=await env.SITES.get(site.object_key);if(!obj)return;const verId=id('ver'),key=`versions/${site.id}/${Date.now()}.html`,body=await obj.arrayBuffer();await env.SITES.put(key,body,{httpMetadata:{contentType:'text/html; charset=utf-8'}});await env.DB.prepare('INSERT INTO site_versions(id,site_id,object_key,size_bytes,created_at) VALUES(?,?,?,?,?)').bind(verId,site.id,key,body.byteLength,now()).run();const {results=[]}=await env.DB.prepare('SELECT id,object_key FROM site_versions WHERE site_id=? ORDER BY created_at DESC').bind(site.id).all();for(const old of results.slice(5)){await env.SITES.delete(old.object_key);await env.DB.prepare('DELETE FROM site_versions WHERE id=?').bind(old.id).run()}}
+export async function publicationStatements(env, project, siteId, urlParts, publishedAt, replacePage) {
+  await ensureProjectState(env, project.id, project.user_id);
+  // Read the slug after the site mutation, in the same batch as both snapshots.
+  const address = env.DB.prepare(`UPDATE projects SET config_json=json_set(config_json,'$.visitorSiteUrl',
+    (SELECT ? || slug || ? FROM sites WHERE id=?))
+    WHERE id=? AND user_id=? AND EXISTS (SELECT 1 FROM sites WHERE id=?)`)
+    .bind(...urlParts,siteId,project.id,project.user_id,siteId);
+  if (!replacePage) return [address];
+  return [
+    address,
+    env.DB.prepare(`INSERT INTO project_publications(project_id,draft_version)
+      SELECT ?,? FROM sites WHERE id=?
+      ON CONFLICT(project_id) DO UPDATE SET draft_version=excluded.draft_version`)
+      .bind(project.id,project.updated_at,siteId),
+    env.DB.prepare(`UPDATE project_state SET published_at=?,
+      published_config_json=json_set(?,'$.visitorSiteUrl',
+        (SELECT json_extract(config_json,'$.visitorSiteUrl') FROM projects WHERE id=?)),
+      updated_at=? WHERE project_id=? AND user_id=? AND EXISTS (SELECT 1 FROM sites WHERE id=?)`)
+      .bind(publishedAt,project.config_json,project.id,publishedAt,project.id,project.user_id,siteId)
+  ];
+}
+
+export function archiveStatements(env,site) {
+  if (!site) return [];
+  const versionId = id('ver');
+  return [
+    env.DB.prepare("INSERT INTO site_versions(id,site_id,object_key,size_bytes,created_at) " +
+      "SELECT ?,id,object_key,size_bytes,strftime('%Y-%m-%dT%H:%M:%fZ','now') FROM sites WHERE id=? AND status<>'inactive'")
+      .bind(versionId,site.id),
+    env.DB.prepare('INSERT INTO site_version_stages(version_id,idx,at,object_key) SELECT v.id,s.idx,s.at,s.object_key FROM site_stages s JOIN site_versions v ON v.site_id=s.site_id WHERE v.id=?')
+      .bind(versionId)
+  ];
+}
+
+export async function trimHistory(env,siteId) {
+  const {results} = await env.DB.prepare(
+    'SELECT id FROM site_versions WHERE site_id=? ORDER BY created_at DESC,rowid DESC LIMIT -1 OFFSET 5'
+  ).bind(siteId).all();
+  if (!results.length) return;
+  const ids = JSON.stringify(results.map(version => version.id));
+  const [stages,pages] = await env.DB.batch([
+    env.DB.prepare('DELETE FROM site_version_stages WHERE version_id IN (SELECT value FROM json_each(?)) RETURNING object_key').bind(ids),
+    env.DB.prepare('DELETE FROM site_versions WHERE id IN (SELECT value FROM json_each(?)) RETURNING object_key').bind(ids)
+  ]);
+  await releasePages(env,[...pages.results,...stages.results].map(row => row.object_key));
+}

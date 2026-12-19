@@ -3,16 +3,16 @@ import {test,expect} from './fixtures.mjs';
 const STORAGE='onlyevent-studio-v8:01-ip-only:iframe';
 
 async function loadWith(page,mutator){
-  await page.goto('/v8/');
-  await expect(page.frameLocator('#liveFrame').locator('.hero')).toBeVisible();
+  // Seed the project before Studio starts, outside any active editor save cycle.
+  await page.goto('/studio/render.html');
   await page.evaluate(async({storage,mutatorSource})=>{
-    const mod=await import('/v8/templates/01-ip-only.js?v=qa-stress');
+    const mod=await import('/studio/templates/01-ip-only.js?v=qa-stress');
     const state=structuredClone(mod.template01.defaults);
     const fn=(0,eval)('('+mutatorSource+')');
     fn(state);
     localStorage.setItem(storage,JSON.stringify(state));
   },{storage:STORAGE,mutatorSource:mutator.toString()});
-  await page.reload();
+  await page.goto('/studio/');
   await expect(page.locator('html')).toHaveAttribute('data-oe-boot', /editor-ready|renderer-ready/, {timeout:10000});
   await expect(page.frameLocator('#liveFrame').locator('.hero')).toBeVisible();
   return page.frameLocator('#liveFrame');
@@ -102,7 +102,7 @@ test('zero activities and 30+ schedule rows render safely across two days',async
 
 test('guest and activity links stay consistent from both editors',async({page})=>{
   await page.setViewportSize({width:1440,height:900});
-  await page.goto('/v8/?template=02-scrapbook&project=guest-activity-sync');
+  await page.goto('/studio/?template=02-scrapbook&project=guest-activity-sync');
   await page.waitForFunction(()=>Object.keys(localStorage).some(k=>k.includes('onlyevent-studio-v8')&&k.endsWith(':iframe')));
   const stateKey=await page.evaluate(()=>Object.keys(localStorage).find(k=>k.includes('onlyevent-studio-v8')&&k.endsWith(':iframe')));
   const ids=await page.evaluate(key=>{
@@ -133,7 +133,7 @@ test('guest and activity links stay consistent from both editors',async({page})=
 
 test('desktop featured image uses the shared full-width upload action',async({page})=>{
   await page.setViewportSize({width:1440,height:900});
-  await page.goto('/v8/?template=02-scrapbook&project=desktop-featured-upload');
+  await page.goto('/studio/?template=02-scrapbook&project=desktop-featured-upload');
   await page.locator('.page-nav [data-page="home"]').click();
   await page.locator('[data-page-content-manager="featuredActivities"]').click();
   await page.locator('#contentListPanel [data-open-item]').first().click();
@@ -145,7 +145,7 @@ test('desktop featured image uses the shared full-width upload action',async({pa
 
 test('desktop crop selection can be dragged without resetting',async({page})=>{
   await page.setViewportSize({width:1440,height:900});
-  await page.goto('/v8/?template=02-scrapbook&project=desktop-crop-drag');
+  await page.goto('/studio/?template=02-scrapbook&project=desktop-crop-drag');
   const dataUrl=await page.evaluate(()=>{
     const canvas=document.createElement('canvas');canvas.width=900;canvas.height=600;
     const ctx=canvas.getContext('2d');ctx.fillStyle='#d9a066';ctx.fillRect(0,0,900,600);
@@ -186,7 +186,7 @@ test('desktop crop selection can be dragged without resetting',async({page})=>{
 
 test('desktop inspector keeps field, media and action spacing consistent',async({page})=>{
   await page.setViewportSize({width:1440,height:900});
-  await page.goto('/v8/?template=02-scrapbook&project=desktop-inspector-space');
+  await page.goto('/studio/?template=02-scrapbook&project=desktop-inspector-space');
   await page.locator('.page-nav [data-page="home"]').click();
   await page.locator('[data-page-content-manager="socialLinks"]').click();
   await page.locator('#contentListPanel [data-open-item]').first().click();
@@ -210,9 +210,9 @@ test('desktop inspector keeps field, media and action spacing consistent',async(
 });
 
 test('activity entry can reverse-select guests for every activity type',async({page})=>{
-  await page.goto('/v8/?template=02-scrapbook&project=activity-guest-refs');
+  await page.goto('/studio/?template=02-scrapbook&project=activity-guest-refs');
   const result=await page.evaluate(async()=>{
-    const {extraInspectorHtml}=await import('/v8/editor/studio-extra-inspector.js');
+    const {extraInspectorHtml}=await import('/studio/editor/studio-extra-inspector.js');
     const guest={id:'g1',name:'测试嘉宾'};
     const item={id:'pa1',preset:'cosplay',title:'COS活动',guestIds:['g1']};
     const state={guests:[guest],participation:[item],schedule:[],guides:[]};
@@ -327,11 +327,11 @@ test('interactive-looking controls are keyboard reachable in visitor preview',as
 
 test('existing map image can be removed',async({page})=>{
   await page.setViewportSize({width:1440,height:900});
-  await page.goto('/v8/?template=02-scrapbook&project=map-remove-regression');
+  await page.goto('/studio/?template=02-scrapbook&project=map-remove-regression');
   const data=await page.evaluate(()=>{const c=document.createElement('canvas');c.width=600;c.height=400;const x=c.getContext('2d');x.fillStyle='#3366cc';x.fillRect(0,0,600,400);return c.toDataURL('image/png')});
   await page.evaluate(([key,data])=>localStorage.setItem(key,JSON.stringify({venueMap:{image:data,links:[]}})),['onlyevent-studio-v8:02-scrapbook:map-remove-regression:iframe',data]);
   await page.reload();
-  await page.locator('[data-page-tool="map"]').click({force:true});
+  await page.locator('[data-page-tool="map"]').click();
   await expect(page.locator('#removeImage')).toBeVisible();
   await page.locator('#removeImage').click();
   await expect(page.locator('#removeImage')).toHaveCount(0);
@@ -339,7 +339,7 @@ test('existing map image can be removed',async({page})=>{
 });
 
 test('canvas address field selects the basic-info module on the left',async({page})=>{
-  await page.goto('/v8/?template=01-ip-only&project=canvas-linkage');
+  await page.goto('/studio/?template=01-ip-only&project=canvas-linkage');
   const frame=page.frameLocator('#liveFrame');
   await frame.locator('#skip').click({force:true}).catch(()=>{});
   await frame.locator('.venue-nav').first().evaluate(el=>el.click());

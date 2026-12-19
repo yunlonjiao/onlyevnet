@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {previewBody} from '../../v8/templates/01-ip-only/body.js';
-import {previewStyle} from '../../v8/templates/01-ip-only/styles.js';
+import {previewBody} from '../../studio/templates/01-ip-only/body.js';
+import {previewStyle} from '../../studio/templates/01-ip-only/styles.js';
 
 test('01 template keeps four standalone page shells with a back link', () => {
   const pages = ['booths', 'activities', 'guests', 'guide'];

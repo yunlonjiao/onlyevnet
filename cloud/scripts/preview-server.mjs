@@ -1,5 +1,5 @@
 /* Local preview server for the templates and the editor UI.
-   Serves the repository root, so /v8/?template=... and /admin/ behave like the deployed
+   Serves the repository root, so /studio/?template=... and /admin/ behave like the deployed
    static assets (the publish API is not available here — use onlyevent.cn for that).
    Usage: node cloud/scripts/preview-server.mjs [port] */
 import {createServer} from 'node:http';
@@ -39,7 +39,7 @@ createServer(async (req, res) => {
   }
 }).listen(port, '127.0.0.1', () => {
   console.log('OnlyEvent preview:');
-  console.log('  editor   http://127.0.0.1:' + port + '/v8/?template=03-creator-market');
+  console.log('  editor   http://127.0.0.1:' + port + '/studio/?template=03-creator-market');
   console.log('  templates 01..08: replace template=03-creator-market');
   console.log('  admin UI http://127.0.0.1:' + port + '/admin/');
   console.log('  root     ' + root);

@@ -1,0 +1,527 @@
+{
+  "reference": "cloud/web",
+  "current": "workspace",
+  "maxDiffRatio": 0.01,
+  "comparisons": [
+    {
+      "id": "01-ip-only",
+      "width": 390,
+      "section": "home",
+      "delta": 0,
+      "visible": [
+        true,
+        true
+      ]
+    },
+    {
+      "id": "01-ip-only",
+      "width": 390,
+      "section": "tickets",
+      "delta": 0,
+      "visible": [
+        true,
+        true
+      ]
+    },
+    {
+      "id": "01-ip-only",
+      "width": 390,
+      "section": "community",
+      "delta": 0,
+      "visible": [
+        true,
+        true
+      ]
+    },
+    {
+      "id": "01-ip-only",
+      "width": 390,
+      "section": "booths",
+      "delta": 0,
+      "visible": [
+        true,
+        true
+      ]
+    },
+    {
+      "id": "01-ip-only",
+      "width": 390,
+      "section": "activities",
+      "delta": 0,
+      "visible": [
+        true,
+        true
+      ]
+    },
+    {
+      "id": "01-ip-only",
+      "width": 390,
+      "section": "guests",
+      "delta": 0,
+      "visible": [
+        true,
+        true
+      ]
+    },
+    {
+      "id": "01-ip-only",
+      "width": 390,
+      "section": "guide",
+      "delta": 0,
+      "visible": [
+        true,
+        true
+      ]
+    },
+    {
+      "id": "02-scrapbook",
+      "width": 390,
+      "section": "home",
+      "delta": 0,
+      "visible": [
+        true,
+        true
+      ]
+    },
+    {
+      "id": "02-scrapbook",
+      "width": 390,
+      "section": "tickets",
+      "delta": 0,
+      "visible": [
+        true,
+        true
+      ]
+    },
+    {
+      "id": "02-scrapbook",
+      "width": 390,
+      "section": "community",
+      "delta": 0,
+      "visible": [
+        true,
+        true
+      ]
+    },
+    {
+      "id": "03-creator-market",
+      "width": 390,
+      "section": "home",
+      "delta": 0.0009235630088710657,
+      "visible": [
+        true,
+        true
+      ]
+    },
+    {
+      "id": "03-creator-market",
+      "width": 390,
+      "section": "tickets",
+      "delta": 0,
+      "visible": [
+        true,
+        true
+      ]
+    },
+    {
+      "id": "03-creator-market",
+      "width": 390,
+      "section": "community",
+      "delta": 0,
+      "visible": [
+        true,
+        true
+      ]
+    },
+    {
+      "id": "04-creator-catalogue",
+      "width": 390,
+      "section": "home",
+      "delta": 0,
+      "visible": [
+        true,
+        true
+      ]
+    },
+    {
+      "id": "05-live-poster",
+      "width": 390,
+      "section": "home",
+      "delta": 0,
+      "visible": [
+        true,
+        true
+      ]
+    },
+    {
+      "id": "05-live-poster",
+      "width": 390,
+      "section": "tickets",
+      "delta": 0,
+      "visible": [
+        true,
+        true
+      ]
+    },
+    {
+      "id": "05-live-poster",
+      "width": 390,
+      "section": "community",
+      "delta": 0,
+      "visible": [
+        true,
+        true
+      ]
+    },
+    {
+      "id": "06-band-live",
+      "width": 390,
+      "section": "home",
+      "delta": 0,
+      "visible": [
+        true,
+        true
+      ]
+    },
+    {
+      "id": "06-band-live",
+      "width": 390,
+      "section": "tickets",
+      "delta": 0,
+      "visible": [
+        true,
+        true
+      ]
+    },
+    {
+      "id": "06-band-live",
+      "width": 390,
+      "section": "community",
+      "delta": 0,
+      "visible": [
+        true,
+        true
+      ]
+    },
+    {
+      "id": "07-tea-party",
+      "width": 390,
+      "section": "home",
+      "delta": 0,
+      "visible": [
+        true,
+        true
+      ]
+    },
+    {
+      "id": "07-tea-party",
+      "width": 390,
+      "section": "tickets",
+      "delta": 0,
+      "visible": [
+        true,
+        true
+      ]
+    },
+    {
+      "id": "07-tea-party",
+      "width": 390,
+      "section": "community",
+      "delta": 0,
+      "visible": [
+        true,
+        true
+      ]
+    },
+    {
+      "id": "08-birthday",
+      "width": 390,
+      "section": "home",
+      "delta": 0,
+      "visible": [
+        true,
+        true
+      ]
+    },
+    {
+      "id": "08-birthday",
+      "width": 390,
+      "section": "tickets",
+      "delta": 0,
+      "visible": [
+        true,
+        true
+      ]
+    },
+    {
+      "id": "08-birthday",
+      "width": 390,
+      "section": "community",
+      "delta": 0,
+      "visible": [
+        true,
+        true
+      ]
+    },
+    {
+      "id": "01-ip-only",
+      "width": 1440,
+      "section": "home",
+      "delta": 0,
+      "visible": [
+        true,
+        true
+      ]
+    },
+    {
+      "id": "01-ip-only",
+      "width": 1440,
+      "section": "tickets",
+      "delta": 0,
+      "visible": [
+        true,
+        true
+      ]
+    },
+    {
+      "id": "01-ip-only",
+      "width": 1440,
+      "section": "community",
+      "delta": 0,
+      "visible": [
+        true,
+        true
+      ]
+    },
+    {
+      "id": "01-ip-only",
+      "width": 1440,
+      "section": "booths",
+      "delta": 0,
+      "visible": [
+        true,
+        true
+      ]
+    },
+    {
+      "id": "01-ip-only",
+      "width": 1440,
+      "section": "activities",
+      "delta": 0,
+      "visible": [
+        true,
+        true
+      ]
+    },
+    {
+      "id": "01-ip-only",
+      "width": 1440,
+      "section": "guests",
+      "delta": 0,
+      "visible": [
+        true,
+        true
+      ]
+    },
+    {
+      "id": "01-ip-only",
+      "width": 1440,
+      "section": "guide",
+      "delta": 0,
+      "visible": [
+        true,
+        true
+      ]
+    },
+    {
+      "id": "02-scrapbook",
+      "width": 1440,
+      "section": "home",
+      "delta": 0,
+      "visible": [
+        true,
+        true
+      ]
+    },
+    {
+      "id": "02-scrapbook",
+      "width": 1440,
+      "section": "tickets",
+      "delta": 0,
+      "visible": [
+        true,
+        true
+      ]
+    },
+    {
+      "id": "02-scrapbook",
+      "width": 1440,
+      "section": "community",
+      "delta": 0,
+      "visible": [
+        true,
+        true
+      ]
+    },
+    {
+      "id": "03-creator-market",
+      "width": 1440,
+      "section": "home",
+      "delta": 0.0017391975308641975,
+      "visible": [
+        true,
+        true
+      ]
+    },
+    {
+      "id": "03-creator-market",
+      "width": 1440,
+      "section": "tickets",
+      "delta": 0.0016296296296296295,
+      "visible": [
+        true,
+        true
+      ]
+    },
+    {
+      "id": "03-creator-market",
+      "width": 1440,
+      "section": "community",
+      "delta": 0,
+      "visible": [
+        true,
+        true
+      ]
+    },
+    {
+      "id": "04-creator-catalogue",
+      "width": 1440,
+      "section": "home",
+      "delta": 0,
+      "visible": [
+        true,
+        true
+      ]
+    },
+    {
+      "id": "05-live-poster",
+      "width": 1440,
+      "section": "home",
+      "delta": 0,
+      "visible": [
+        true,
+        true
+      ]
+    },
+    {
+      "id": "05-live-poster",
+      "width": 1440,
+      "section": "tickets",
+      "delta": 0,
+      "visible": [
+        true,
+        true
+      ]
+    },
+    {
+      "id": "05-live-poster",
+      "width": 1440,
+      "section": "community",
+      "delta": 0,
+      "visible": [
+        true,
+        true
+      ]
+    },
+    {
+      "id": "06-band-live",
+      "width": 1440,
+      "section": "home",
+      "delta": 0,
+      "visible": [
+        true,
+        true
+      ]
+    },
+    {
+      "id": "06-band-live",
+      "width": 1440,
+      "section": "tickets",
+      "delta": 0,
+      "visible": [
+        true,
+        true
+      ]
+    },
+    {
+      "id": "06-band-live",
+      "width": 1440,
+      "section": "community",
+      "delta": 0,
+      "visible": [
+        true,
+        true
+      ]
+    },
+    {
+      "id": "07-tea-party",
+      "width": 1440,
+      "section": "home",
+      "delta": 0,
+      "visible": [
+        true,
+        true
+      ]
+    },
+    {
+      "id": "07-tea-party",
+      "width": 1440,
+      "section": "tickets",
+      "delta": 0,
+      "visible": [
+        true,
+        true
+      ]
+    },
+    {
+      "id": "07-tea-party",
+      "width": 1440,
+      "section": "community",
+      "delta": 0,
+      "visible": [
+        true,
+        true
+      ]
+    },
+    {
+      "id": "08-birthday",
+      "width": 1440,
+      "section": "home",
+      "delta": 0,
+      "visible": [
+        true,
+        true
+      ]
+    },
+    {
+      "id": "08-birthday",
+      "width": 1440,
+      "section": "tickets",
+      "delta": 0,
+      "visible": [
+        true,
+        true
+      ]
+    },
+    {
+      "id": "08-birthday",
+      "width": 1440,
+      "section": "community",
+      "delta": 0,
+      "visible": [
+        true,
+        true
+      ]
+    }
+  ]
+}

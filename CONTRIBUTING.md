@@ -7,8 +7,8 @@ UI/样式/布局修复必须遵守：[docs/UI-FIX-SOP.md](docs/UI-FIX-SOP.md)。
 - 项目数据、保存、撤销、成本、发布：共享业务层
 - 桌面界面：桌面 UI，根节点 `.studio-desktop`
 - 手机界面：手机 UI，根节点 `#mNativeApp`
-- 模板美术：`v8/templates/`，只提供展示
-- 渲染逻辑：`v8/renderer/`，不反向操作编辑器
+- 模板美术：`studio/templates/`，只提供展示
+- 渲染逻辑：`studio/renderer/`，不反向操作编辑器
 
 ## 修改功能前
 
@@ -54,8 +54,8 @@ UI/样式/布局修复必须遵守：[docs/UI-FIX-SOP.md](docs/UI-FIX-SOP.md)。
 
 模板禁止：
 
-- 导入 `v8/editor/`
-- 导入 `v8/app.js`
+- 导入 `studio/editor/`
+- 导入 `studio/app.js`
 - 直接读写 localStorage
 - 调用发布接口
 - 操作编辑器 DOM

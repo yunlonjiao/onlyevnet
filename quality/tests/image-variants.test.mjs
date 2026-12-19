@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {imageTwinPath,mirrorImageIfEmpty,clearImageTwin,migrateDeviceImageTwins} from '../../v8/editor/studio-image-variants.js';
+import {imageTwinPath,mirrorImageIfEmpty,clearImageTwin,migrateDeviceImageTwins} from '../../studio/editor/studio-image-variants.js';
 
 test('device-specific image paths have a twin', () => {
   assert.equal(imageTwinPath('heroImage'),'mobileHeroImage');

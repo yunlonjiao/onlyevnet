@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {createCloudSync} from '../../v8/editor/studio-cloud-sync.js';
+import {createCloudSync} from '../../studio/editor/studio-cloud-sync.js';
 
 test('the default local project can sync through a cloud project', () => {
   const sync=createCloudSync({

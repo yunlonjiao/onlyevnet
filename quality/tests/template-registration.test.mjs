@@ -3,9 +3,9 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
 import {fileURLToPath} from 'node:url';
-import {stylePlanFor} from '../../v8/renderer/template-style-plan.js';
+import {stylePlanFor} from '../../studio/renderer/template-style-plan.js';
 
-const templatesDir = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../../v8/templates');
+const templatesDir = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../../studio/templates');
 const registry = fs.readFileSync(path.join(templatesDir, 'preview-registry.js'), 'utf8');
 const ids = fs.readdirSync(templatesDir, {withFileTypes: true})
   .filter((entry) => entry.isDirectory() && /^0[1-9]-/.test(entry.name))

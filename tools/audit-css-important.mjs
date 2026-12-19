@@ -1,7 +1,7 @@
 import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 
-const file = fileURLToPath(new URL('../v8/styles.css', import.meta.url));
+const file = fileURLToPath(new URL('../studio/styles.css', import.meta.url));
 const css = readFileSync(file, 'utf8');
 const rules = [...css.matchAll(/([^{}]+)\{([^{}]*)\}/g)];
 const buckets = new Map();

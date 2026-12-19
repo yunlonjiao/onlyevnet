@@ -4,7 +4,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import {fileURLToPath} from 'node:url';
 
-const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../../v8');
+const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../../studio');
 
 function walk(dir) {
   return fs.readdirSync(dir, {withFileTypes: true}).flatMap((entry) => {
@@ -21,7 +21,7 @@ test('templates never depend on editor internals', () => {
   for (const file of files) {
     if (!relative(file).startsWith('templates/')) continue;
     const source = fs.readFileSync(file, 'utf8');
-    if (/\/v8\/editor\/|\.\.\/editor\//.test(source)) violations.push(relative(file));
+    if (/\/studio\/editor\/|\.\.\/editor\//.test(source)) violations.push(relative(file));
   }
   assert.deepEqual(violations, []);
 });
@@ -32,7 +32,7 @@ test('renderer never imports a concrete template module', () => {
     const name = relative(file);
     if (!name.startsWith('renderer/')) continue;
     if (name === 'renderer/preview-registry.js') continue;
-    const matches = fs.readFileSync(file, 'utf8').match(/\/v8\/templates\/0[1-9]-[a-z-]+/g) || [];
+    const matches = fs.readFileSync(file, 'utf8').match(/\/studio\/templates\/0[1-9]-[a-z-]+/g) || [];
     if (matches.length) violations.push([name, [...new Set(matches)]]);
   }
   assert.deepEqual(violations, []);

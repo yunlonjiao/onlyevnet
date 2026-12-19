@@ -36,16 +36,18 @@ export default {
       if(hostSlug)return await serveSlug(req,env,hostSlug,ctx);
       const sp=path.match(/^\/s\/([a-zA-Z0-9_-]+)\/?$/);if(sp&&req.method==='GET')return await serveSlug(req,env,sp[1],ctx);
       if(path==='/'&&(url.searchParams.has('template')||url.searchParams.has('project'))){
-        const editorUrl=new URL('/v8/',url);editorUrl.search='';
+        const editorUrl=new URL('/studio/',url);editorUrl.search='';
         const editorResponse=await env.ASSETS.fetch(new Request(editorUrl.toString(),req));
         const headers=new Headers(editorResponse.headers);headers.delete('location');
         headers.set('x-content-type-options','nosniff');headers.set('referrer-policy','strict-origin-when-cross-origin');headers.set('x-frame-options','SAMEORIGIN');headers.set('content-security-policy',CONTENT_SECURITY_POLICY);headers.set('cache-control','no-cache, must-revalidate');
         return new Response(editorResponse.body,{status:editorResponse.status,statusText:editorResponse.statusText,headers});
       }
-      if(path==='/v8/'||path==='/v8/index.html')return redirect('/'+(url.search||''));
-      if(path==='/v8/preview.html')return redirect('/preview'+(url.search||''));
+      if(/^\/(?:studio|v8)(?:\/index(?:\.html)?|\/)?$/.test(path))return redirect('/'+url.search);
+      if(path==='/v8/preview.html'||path==='/v8/preview')return redirect('/preview'+url.search);
+      if(path.startsWith('/v8/'))return redirect('/studio/'+path.slice(4)+url.search);
+      if(path==='/studio/preview.html')return redirect('/preview'+(url.search||''));
       if(path==='/preview'||path==='/preview/'){
-        const editorUrl=new URL('/v8/preview',url);editorUrl.search=url.search;
+        const editorUrl=new URL('/studio/preview',url);editorUrl.search=url.search;
         const previewResponse=await env.ASSETS.fetch(new Request(editorUrl.toString(),req));
         const headers=new Headers(previewResponse.headers);headers.delete('location');
         headers.set('x-content-type-options','nosniff');headers.set('referrer-policy','strict-origin-when-cross-origin');headers.set('x-frame-options','SAMEORIGIN');headers.set('content-security-policy',CONTENT_SECURITY_POLICY);headers.set('cache-control','no-cache, must-revalidate');
@@ -54,7 +56,7 @@ export default {
       if(path==='/')return redirect('/admin/');
       if(path==='/admin')return redirect('/admin/');
       const assetResponse=await env.ASSETS.fetch(req);
-      if(path.startsWith('/v8/')||path.startsWith('/admin/')||path==='/robots.txt'){
+      if(path.startsWith('/studio/')||path.startsWith('/admin/')||path==='/robots.txt'){
         // The editor loads same-origin module graphs: keep them revalidated and un-framable from other sites.
         const headers=new Headers(assetResponse.headers);
         headers.set('x-content-type-options','nosniff');headers.set('referrer-policy','strict-origin-when-cross-origin');headers.set('x-frame-options','SAMEORIGIN');headers.set('content-security-policy',CONTENT_SECURITY_POLICY);headers.set('cache-control',new URL(req.url).searchParams.has('v')?'public, max-age=31536000, immutable':'no-cache, must-revalidate');

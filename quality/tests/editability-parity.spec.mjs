@@ -7,7 +7,7 @@ const ids=['01-ip-only','02-scrapbook','03-creator-market','04-creator-catalogue
 // Every template must let the organizer do the same things on the page: type into visible copy,
 // click a card to open it in the side panel, click an image to replace it. 01 and 02 set the bar.
 async function openEditor(page,id){
-  await page.goto('/v8/?template='+id+'&project=parity-'+id+'');
+  await page.goto('/studio/?template='+id+'&project=parity-'+id+'');
   const frame=page.frameLocator('#liveFrame');
   await expect(frame.locator('[data-oe-field="eventName"]:visible').first()).toBeVisible();
   await page.waitForTimeout(1500);
@@ -28,7 +28,7 @@ async function showPage(page,name){
     return false;
   },name);
 }
-const saved=(page,id)=>page.evaluate(id=>{const k=Object.keys(localStorage).find(x=>x.startsWith('onlyevent-studio-v8:'+id+':parity-'));return JSON.parse(localStorage.getItem(k)||'{}')},id);
+const saved=(page,id)=>page.evaluate(id=>{const k=Object.keys(localStorage).find(x=>x.startsWith('onlyevent-studio-v8:'+id+':parity-')&&x.endsWith(':iframe'));return JSON.parse(localStorage.getItem(k)||'{}')},id);
 
 async function typeInto(page,locator,text){
   await locator.evaluate(el=>el.scrollIntoView({block:'center'}));
@@ -48,7 +48,7 @@ for(const id of ids){
     if(id==='04-creator-catalogue'){
       const coverHero=frame.locator('[data-oe-image="heroImage"]:visible').first();
       await coverHero.click({force:true});
-      await expect(page.locator('#inspector [data-hero-image],#inspector #replaceImage,#inspector [data-media-path]').first()).toBeVisible();
+      await expect(page.locator('#inspector [data-banner-image="heroImage"],#inspector [data-hero-image],#inspector #replaceImage,#inspector [data-media-path]').first()).toBeVisible();
       await frame.locator('.cb-cover-badge').click();
       await page.waitForTimeout(900);
       await frame.locator('[data-catalogue-goto]').filter({hasText:'ADMISSION'}).first().click();
@@ -69,7 +69,7 @@ for(const id of ids){
     if(id!=='04-creator-catalogue'){
       const hero=frame.locator('[data-oe-image="heroImage"]:visible').first();
       await hero.evaluate(el=>{el.scrollIntoView({block:'center'});el.click()});
-      await expect(page.locator('#inspector [data-hero-image],#inspector #replaceImage,#inspector [data-media-path]').first()).toBeVisible();
+      await expect(page.locator('#inspector [data-banner-image="heroImage"],#inspector [data-hero-image],#inspector #replaceImage,#inspector [data-media-path]').first()).toBeVisible();
     }
 
     // 04 catalogue and 05 poster intentionally hide booths/guests/activities/guide in studioPages.

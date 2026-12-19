@@ -3,8 +3,8 @@ import assert from 'node:assert/strict';
 import {IMPORTANCE_POLICY} from '../css-importance-policy.mjs';
 
 const modules = await Promise.all([
-  import('../../v8/renderer/runtime-style/responsive.js'),
-  import('../../v8/renderer/runtime-style/shared.js'),
+  import('../../studio/renderer/runtime-style/responsive.js'),
+  import('../../studio/renderer/runtime-style/shared.js'),
 ]);
 
 const counts = {

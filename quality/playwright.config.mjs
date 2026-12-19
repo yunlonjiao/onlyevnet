@@ -3,6 +3,8 @@ import {defineConfig} from '@playwright/test';
 // Local test traffic must not go through an inherited HTTP proxy.
 process.env.NO_PROXY=[process.env.NO_PROXY,'127.0.0.1','localhost'].filter(Boolean).join(',');
 
+const baseURL = 'http://127.0.0.1:' + (process.env.PORT || '4173');
+
 export default defineConfig({
   testDir:'./tests',
   testIgnore:['**/*.test.mjs',...(process.env.OE_SKIP_VISUAL==='1'?['**/visual-baseline.spec.mjs']:[])],
@@ -11,13 +13,8 @@ export default defineConfig({
   expect:{timeout:15000},
   workers:process.env.CI?2:undefined,
   use:{
-    baseURL:'http://127.0.0.1:4173',
+    baseURL,
     headless:true
   },
-  webServer:{
-    command:'node ./scripts/static-server.mjs',
-    url:'http://127.0.0.1:4173/v8/',
-    reuseExistingServer:false,
-    timeout:15000
-  }
+  globalSetup:'./scripts/static-server.mjs'
 });

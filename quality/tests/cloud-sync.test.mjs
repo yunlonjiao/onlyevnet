@@ -2,10 +2,10 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 
-const source = readFileSync(new URL('../../v8/editor/studio-cloud-sync.js', import.meta.url), 'utf8');
+const source = readFileSync(new URL('../../studio/editor/studio-cloud-sync.js', import.meta.url), 'utf8');
 const { createCloudSync } = await import('data:text/javascript;base64,' + Buffer.from(source).toString('base64'));
 
-function harness({ bumpDuringUpload = false, conflict = false, storedVersion = '' } = {}) {
+function harness({ bumpDuringUpload = false, conflict = false, storedVersion = '', savedConfig, offline = false } = {}) {
   let revision = 1, bumped = false;
   const status = { textContent: '' };
   const calls = [], saved = [];
@@ -19,13 +19,15 @@ function harness({ bumpDuringUpload = false, conflict = false, storedVersion = '
     getCloudConfigVersion: () => storedVersion,
     saveCloudConfig: async (payload) => {
       saved.push(payload);
+      if (offline) throw new Error('offline');
       if (conflict) throw Object.assign(new Error('conflict'), { status: 409, data: { code: 'CONFIG_CONFLICT' } });
       if (bumpDuringUpload && !bumped) { bumped = true; revision++; }
-      return { version: 'v2' };
+      return { version: 'v2', config:savedConfig };
     },
     syncAdminProject: () => calls.push('admin'),
     saveStateEl: status,
     getRevision: () => revision,
+    isLocalSaved: () => !offline,
     toast: (message) => calls.push(['toast', message])
   });
   return { cloud, status, calls, saved };
@@ -62,6 +64,21 @@ test('a conflict pauses syncing instead of overwriting newer cloud data', async 
   assert.match(status.textContent, /云端有更新/);
   assert.ok(calls.some(([name, message]) => name === 'toast' && /云端有更新/.test(message)));
   assert.equal(cloud.hasConflict(), true);
+  status.textContent = '已保存';
+  cloud.schedule();
+  assert.match(status.textContent, /暂停同步.*本机/);
   await cloud.sync();
   assert.equal(saved.length, 1, 'conflicted sync must not retry automatically');
+});
+
+test('publication snapshot is the configuration returned with the committed revision', async () => {
+  const config={eventName:'STARDUST ONLY',visitorSiteUrl:'https://renamed.onlyevent.cn'};
+  const {cloud}=harness({savedConfig:config});
+  assert.deepEqual(await cloud.sync(), {config,version:'v2'});
+});
+
+test('a cloud failure does not claim a local save without a matching revision',async()=>{
+  const {cloud,status}=harness({offline:true});
+  await cloud.sync();
+  assert.equal(status.textContent,'本机保存未确认 · 云端同步失败');
 });

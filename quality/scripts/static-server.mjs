@@ -2,6 +2,7 @@ import http from 'node:http';
 import fs from 'node:fs';
 import path from 'node:path';
 import {fileURLToPath} from 'node:url';
+import {once} from 'node:events';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
 const port = Number(process.env.PORT || 4173);
@@ -26,13 +27,19 @@ function send(res, status, body, type = 'text/plain; charset=utf-8') {
   res.end(body);
 }
 
-http.createServer((req, res) => {
+export function createStaticServer(directory = root) {
+  return http.createServer((req,res) => serveStatic(req,res,directory));
+}
+
+function serveStatic(req, res, root) {
   let pathname;
   try {
     pathname = decodeURIComponent(new URL(req.url || '/', 'http://localhost').pathname);
   } catch {
     return send(res, 400, 'bad request');
   }
+  pathname=pathname.replace(/^\/v8(?=\/|$)/,'/studio');
+  if (pathname === '/preview' || pathname === '/preview/') pathname = '/studio/preview.html';
   let file = path.resolve(root, '.' + pathname);
   if (!file.startsWith(root + path.sep) && file !== root) return send(res, 403, 'forbidden');
   fs.stat(file, (error, stat) => {
@@ -61,4 +68,21 @@ http.createServer((req, res) => {
       else res.destroy();
     }).pipe(res);
   }
-}).listen(port, '127.0.0.1', () => console.log('static server on http://127.0.0.1:' + port));
+}
+
+export default async function startServer() {
+  const server = createStaticServer();
+  server.listen(port, '127.0.0.1');
+  await once(server, 'listening');
+  return async () => {
+    const closed = once(server,'close');
+    server.close();
+    server.closeAllConnections();
+    await closed;
+  };
+}
+
+if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
+  await startServer();
+  console.log('static server on http://127.0.0.1:' + port);
+}

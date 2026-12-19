@@ -2,11 +2,11 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 
-const source = readFileSync(new URL('../../v8/editor/studio-publish-flow.js', import.meta.url), 'utf8');
+const source = readFileSync(new URL('../../studio/editor/studio-publish-flow.js', import.meta.url), 'utf8');
 const moduleUrl = 'data:text/javascript;base64,' + Buffer.from(source).toString('base64');
 const { createPublishFlow } = await import(moduleUrl);
 
-function harness({ stageError = null, publishError = null } = {}) {
+function harness({ publishError = null } = {}) {
   const calls = [];
   const state = { eventName: 'STARDUST ONLY', templateId: '01-ip-only' };
   const slugInput = { value: 'stardust-only', focus() {} };
@@ -25,16 +25,13 @@ function harness({ stageError = null, publishError = null } = {}) {
     syncButton: () => calls.push(['syncButton']),
     cleanSlug: (value) => value,
     isValidSlug: () => true,
-    publishStudioSite: async () => {
+    publishStudioSite: async payload => {
+      calls.push(['publish',payload]);
       if (publishError) throw publishError;
       return { siteId: 'site-1', slug: 'stardust-only' };
     },
     getPending: () => [{ at: '2026-12-01T00:00:00Z', html: '<p>stage</p>' }],
     setPending: (value) => calls.push(['setPending', value]),
-    setSiteStages: async () => {
-      calls.push(['setSiteStages']);
-      if (stageError) throw stageError;
-    },
     setBusy: () => {},
     renderDialog: () => {},
     syncAdminProject: () => calls.push(['syncAdminProject']),
@@ -45,25 +42,23 @@ function harness({ stageError = null, publishError = null } = {}) {
   return { flow, calls, statusEl };
 }
 
-test('stage failure keeps the published site record', async () => {
-  const { flow, calls, statusEl } = harness({ stageError: new Error('stages unavailable') });
+test('a failed grouped publication preserves pending stages and the prior record', async () => {
+  const {flow,calls,statusEl}=harness({publishError:new Error('阶段写入失败')});
   await flow.publish('<html></html>');
-  const firstSave = calls.findIndex(([name]) => name === 'saveRecord');
-  const stageCall = calls.findIndex(([name]) => name === 'setSiteStages');
-  assert.ok(firstSave >= 0 && stageCall > firstSave, 'site record must be saved before stages');
-  assert.ok(!calls.some(([name]) => name === 'clearRecord'), 'must not clear the published record');
-  const saves = calls.filter(([name]) => name === 'saveRecord');
-  assert.equal(saves.at(-1)[1].staged, false);
-  assert.ok(!calls.some(([name, value]) => name === 'setPending' && value === null), 'pending stages must be kept for retry');
-  assert.match(statusEl.textContent, /分批公开.*未完成/);
+  assert.equal(statusEl.textContent,'阶段写入失败');
+  assert.ok(!calls.some(([name])=>['saveRecord','clearRecord','setPending','syncAdminProject'].includes(name)));
 });
 
-test('successful stages mark the record as staged', async () => {
-  const { flow, calls } = harness();
-  await flow.publish('<html></html>');
-  const saves = calls.filter(([name]) => name === 'saveRecord');
-  assert.equal(saves.at(-1)[1].staged, true);
-  assert.ok(calls.some(([name]) => name === 'setSiteStages'));
+test('publish sends one snapshot and all stages before recording success', async () => {
+  const {flow,calls}=harness();
+  await flow.publish('<html></html>',{version:'rev-1',config:{eventName:'发布稿',templateId:'01-ip-only'}});
+  const [[,payload]]=calls.filter(([name])=>name==='publish');
+  assert.equal(payload.title,'发布稿');
+  assert.equal(payload.version,'rev-1');
+  assert.deepEqual(payload.stages,[{at:'2026-12-01T00:00:00Z',html:'<p>stage</p>'}]);
+  assert.equal(calls.filter(([name])=>name==='saveRecord').length,1);
+  assert.equal(calls.find(([name])=>name==='saveRecord')[1].staged,true);
+  assert.ok(calls.some(([name,value])=>name==='setPending' && value===null));
 });
 
 test('SITE_NOT_FOUND clears the stale publish record', async () => {

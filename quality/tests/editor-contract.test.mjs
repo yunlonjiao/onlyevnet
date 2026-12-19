@@ -3,15 +3,15 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import {fileURLToPath} from 'node:url';
 import path from 'node:path';
-import {template01} from '../../v8/templates/01-ip-only.js';
-import {template02} from '../../v8/templates/02-scrapbook.js';
-import {template03} from '../../v8/templates/03-creator-market.js';
-import {template04} from '../../v8/templates/04-creator-catalogue.js';
-import {template05} from '../../v8/templates/05-live-poster.js';
-import {template06} from '../../v8/templates/06-band-live.js';
-import {template07} from '../../v8/templates/07-tea-party.js';
-import {template08} from '../../v8/templates/08-birthday.js';
-import {validateIpOnlyTemplateDefinition} from '../../v8/templates/ip-only-core-contract.js';
+import {template01} from '../../studio/templates/01-ip-only.js';
+import {template02} from '../../studio/templates/02-scrapbook.js';
+import {template03} from '../../studio/templates/03-creator-market.js';
+import {template04} from '../../studio/templates/04-creator-catalogue.js';
+import {template05} from '../../studio/templates/05-live-poster.js';
+import {template06} from '../../studio/templates/06-band-live.js';
+import {template07} from '../../studio/templates/07-tea-party.js';
+import {template08} from '../../studio/templates/08-birthday.js';
+import {validateIpOnlyTemplateDefinition} from '../../studio/templates/ip-only-core-contract.js';
 
 const templates=[template01,template02,template03,template04,template05,template06,template07,template08];
 
@@ -41,7 +41,7 @@ test('editor-only template differences live in the contract', () => {
 });
 
 test('editor modules do not branch on template ids', () => {
-  const dir=fileURLToPath(new URL('../../v8/editor', import.meta.url));
+  const dir=fileURLToPath(new URL('../../studio/editor', import.meta.url));
   const offenders=[];
   for(const file of fs.readdirSync(dir)){
     if(!file.endsWith('.js'))continue;

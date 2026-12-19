@@ -1,3 +1,5 @@
+> Historical assessment from 2026-11-26. See the [2026-12-16 review](onlyevent-refactor-checklist.md) for the current implementation and outstanding decisions.
+
 # Security & data-boundary diagnosis — 2026-11-26
 
 Scope: Worker API/auth, published HTML, R2 media, project lifecycle, current tests. Read-only unless noted.

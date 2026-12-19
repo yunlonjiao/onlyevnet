@@ -13,7 +13,7 @@ async function openEditor(template,project){
  const page=await context.newPage();
  const errors=[];
  page.on('pageerror',e=>errors.push(e.message));
- const uri=origin+'/v8/?template='+template+'&project='+encodeURIComponent(project);
+ const uri=origin+'/studio/?template='+template+'&project='+encodeURIComponent(project);
  await page.goto(uri,{waitUntil:'domcontentloaded'});
  await page.locator('#liveFrame').waitFor({timeout:20000});
  await page.frameLocator('#liveFrame').locator('body').waitFor({timeout:20000});
@@ -62,7 +62,7 @@ test('Studio identifiers stay English while organizer event names remain editabl
   const {context,page,errors}=await openEditor(id,'ci-identity-'+id);
   assert.equal(await page.locator('#projectTemplateName').textContent(),label);
   assert.equal(await page.locator('#workspaceTemplateName').textContent(),label);
-  assert.equal(await page.locator('#studioVersion').textContent(),'v'+(await import(new URL('../v8/version.js',import.meta.url))).STUDIO_VERSION);
+  assert.equal(await page.locator('#studioVersion').textContent(),'v'+(await import(new URL('../studio/version.js',import.meta.url))).STUDIO_VERSION);
   assert.deepEqual(errors,[]);
   await context.close();
  }
@@ -75,7 +75,7 @@ test('template style labels are distinct; all fresh sites display STARDUST ONLY'
  };
  const {context:registryContext,page:registryPage}=await openEditor('01-ip-only','ci-style-contract');
  const templates=await registryPage.evaluate(async()=>{
-  const {listTemplates}=await import('/v8/templates/registry.js?v=8.41.5');
+  const {listTemplates}=await import('/studio/templates/registry.js?v=8.41.5');
   return listTemplates().map(t=>({id:t.id,name:t.name,label:t.label,studioName:t.studioName,defaultEvent:t.defaults.eventName}));
  });
  assert.equal(templates.length,8);

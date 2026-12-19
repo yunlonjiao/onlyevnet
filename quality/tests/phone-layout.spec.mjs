@@ -20,7 +20,7 @@ test('on a phone the admin pages stay reachable and nothing scrolls sideways',as
 test('on a phone an organizer can edit the hero title and publish',async({page})=>{
   const cloud=await useCloudPublisher(page);
   await signInCloud(page,cloud,'phone-first-run');
-  await page.goto('/v8/?template=01-ip-only&project=phone-first-run');
+  await page.goto('/studio/?template=01-ip-only&project=phone-first-run');
   await expect(page.frameLocator('#liveFrame').locator('.hero')).toBeVisible();
 
   await page.locator('#mNativeApp [data-page="home"]').click();
@@ -29,7 +29,7 @@ test('on a phone an organizer can edit the hero title and publish',async({page})
   await expect(firstLine).toBeVisible();
   await firstLine.fill('PHONE');
   await expect.poll(()=>page.evaluate(()=>{
-    const key=Object.keys(localStorage).find(k=>k.startsWith('onlyevent-studio-v8:01-ip-only:phone-first-run'));
+    const key=Object.keys(localStorage).find(k=>k.startsWith('onlyevent-studio-v8:01-ip-only:phone-first-run')&&k.endsWith(':iframe'));
     return key?JSON.parse(localStorage.getItem(key)).heroTitle1:'';
   })).toBe('PHONE');
 
@@ -40,7 +40,7 @@ test('on a phone an organizer can edit the hero title and publish',async({page})
 });
 
 test('on a phone page cards have no purple edge and fields are layered',async({page})=>{
-  await page.goto('/v8/?template=01-ip-only&project=phone-layered-fields');
+  await page.goto('/studio/?template=01-ip-only&project=phone-layered-fields');
   await expect(page.locator('#mNativeApp')).toBeVisible();
   const home=page.locator('#mNativeApp [data-page="home"]');
   const shadow=await home.evaluate(el=>getComputedStyle(el).boxShadow);
@@ -63,7 +63,7 @@ test('on a phone page cards have no purple edge and fields are layered',async({p
 });
 
 test('on a phone the navigation action follows the link and palette is last',async({page})=>{
-  await page.goto('/v8/?template=01-ip-only&project=phone-field-order');
+  await page.goto('/studio/?template=01-ip-only&project=phone-field-order');
   await page.locator('#mNativeApp [data-page="home"]').click();
   await page.locator('[data-page-tool="basic"]:visible').click();
   const labels=await page.locator('#mNativeApp .inspector-body .mn-fields > label, #mNativeApp .inspector-body > label').allTextContents();
@@ -72,6 +72,10 @@ test('on a phone the navigation action follows the link and palette is last',asy
   const link=page.locator('#mNativeApp .inspector-body label').filter({hasText:'导航链接'});
   const city=page.locator('#mNativeApp .inspector-body label').filter({hasText:'举办城市'});
   const palette=page.locator('#mNativeApp .inspector-body > label').filter({hasText:'配色方案'});
+  await expect(page.locator('body')).toHaveClass(/m-native-fields/);
+  await page.locator('#mNativeApp .mn-track').evaluate(async el=>{
+    await Promise.allSettled(el.getAnimations().map(animation=>animation.finished));
+  });
   const nbox=await nav.boundingBox(),lbox=await link.boundingBox(),cbox=await city.boundingBox(),pbox=await palette.boundingBox();
   expect(nbox.y).toBeGreaterThan(lbox.y+lbox.height-2);
   expect(pbox.y).toBeGreaterThan(nbox.y);
@@ -81,10 +85,14 @@ test('on a phone the navigation action follows the link and palette is last',asy
 });
 
 test('on a phone sponsor name and level stack in the center',async({page})=>{
-  await page.goto('/v8/?template=03-creator-market&project=phone-sponsor-copy');
+  await page.goto('/studio/?template=03-creator-market&project=phone-sponsor-copy');
   await page.locator('#mNativeApp [data-page="home"]').click();
   await page.locator('#mNativeApp [data-page-content-manager="sponsors"]').click();
   await page.locator('#mNativeApp [data-sidebar-content-add]').click();
+  // The fields screen hides the canvas. Return to the list before measuring it.
+  await expect(page.locator('body')).toHaveClass(/m-native-fields/);
+  await page.locator('#mNativeApp [data-mn-back]').click();
+  await expect(page.frameLocator('#liveFrame').locator('.cm-sponsor').first()).toBeVisible();
   const layout=await page.evaluate(()=>{
     const doc=document.querySelector('#liveFrame')?.contentDocument;
     const card=doc?.querySelector('.cm-sponsor');
@@ -99,7 +107,7 @@ test('on a phone sponsor name and level stack in the center',async({page})=>{
 });
 
 test('on a phone content tabs keep their icons after re-render',async({page})=>{
-  await page.goto('/v8/?template=03-creator-market&project=phone-content-icons');
+  await page.goto('/studio/?template=03-creator-market&project=phone-content-icons');
   await page.locator('#mNativeApp [data-page="booths"]').click();
   const tabs=page.locator('#mNativeApp #pageContentNav button');
   await expect(tabs.first()).toBeVisible();
@@ -113,7 +121,7 @@ test('on a phone content tabs keep their icons after re-render',async({page})=>{
 });
 
 test('on a phone 03 keeps guide content on home without a separate guide page',async({page})=>{
-  await page.goto('/v8/?template=03-creator-market&project=phone-guide-home');
+  await page.goto('/studio/?template=03-creator-market&project=phone-guide-home');
   await expect(page.locator('#mNativeApp [data-page="guide"]')).toBeHidden();
   const layout=await page.evaluate(()=>({overflowY:getComputedStyle(document.body).overflowY,appWidth:Math.round(document.querySelector('#mNativeApp').getBoundingClientRect().width),viewport:innerWidth}));
   expect(layout.overflowY).toBe('hidden');
@@ -121,7 +129,7 @@ test('on a phone 03 keeps guide content on home without a separate guide page',a
 });
 
 test('on a phone view mode fills the screen width',async({page})=>{
-  await page.goto('/v8/?template=03-creator-market&project=phone-view-width');
+  await page.goto('/studio/?template=03-creator-market&project=phone-view-width');
   await page.locator('#mNativeApp [data-mn-back]').click();
   await expect(page.locator('#mnViewBar')).toBeVisible();
   const width=await page.locator('.canvas').evaluate(el=>Math.round(el.getBoundingClientRect().width));
@@ -129,10 +137,12 @@ test('on a phone view mode fills the screen width',async({page})=>{
   const frame=await page.locator('#liveFrame').evaluate(f=>({frame:Math.round(f.getBoundingClientRect().width),inner:f.contentWindow.innerWidth}));
   expect(frame.frame).toBe(width);
   expect(frame.inner).toBe(width);
+  await page.locator('#mnViewBar [data-view-back]').tap();
+  await expect(page).toHaveURL(/\/admin\/$/);
 });
 
 test('on a phone the catalogue book turns with a touch swipe',async({page})=>{
-  await page.goto('/v8/?template=04-creator-catalogue&project=phone-book-swipe');
+  await page.goto('/studio/?template=04-creator-catalogue&project=phone-book-swipe');
   const frame=page.frameLocator('#liveFrame');
   const book=frame.locator('.cb-book');
   await expect(book).toBeVisible();
@@ -150,7 +160,7 @@ test('on a phone the catalogue book turns with a touch swipe',async({page})=>{
 });
 
 test('on a phone catalogue editing hides the page-turn bar and side clicks',async({page})=>{
-  await page.goto('/v8/?template=04-creator-catalogue&project=phone-book-edit-controls');
+  await page.goto('/studio/?template=04-creator-catalogue&project=phone-book-edit-controls');
   const frame=page.frameLocator('#liveFrame');
   await expect(frame.locator('.cb-book')).toBeVisible();
   await expect(frame.locator('.cb-controls')).toBeHidden();
@@ -176,7 +186,7 @@ test('on a phone catalogue editing hides the page-turn bar and side clicks',asyn
 });
 
 test('on a phone a catalogue edit returns to the matching book section',async({page})=>{
-  await page.goto('/v8/?template=04-creator-catalogue&project=phone-book-return');
+  await page.goto('/studio/?template=04-creator-catalogue&project=phone-book-return');
   await page.locator('#mNativeApp [data-page="home"]').click();
   await page.locator('#mNativeApp [data-page-content-manager="booths"]').click();
   await page.locator('#mNativeApp .sidebar-content-row').first().click();
@@ -187,7 +197,7 @@ test('on a phone a catalogue edit returns to the matching book section',async({p
 });
 
 test('on a phone a street can take in another booth',async({page})=>{
-  await page.goto('/v8/?template=03-creator-market&project=phone-street-members');
+  await page.goto('/studio/?template=03-creator-market&project=phone-street-members');
   await page.locator('#mNativeApp [data-page="booths"]').click();
   await page.locator('#mNativeApp [data-page-tool="streets"]').click();
   await page.locator('#mNativeApp [data-street-open]').filter({hasText:'A'}).first().click();
@@ -199,7 +209,7 @@ test('on a phone a street can take in another booth',async({page})=>{
 });
 
 test('on a phone the street tab shows its count like booths',async({page})=>{
-  await page.goto('/v8/?template=03-creator-market&project=phone-street-count');
+  await page.goto('/studio/?template=03-creator-market&project=phone-street-count');
   await page.locator('#mNativeApp [data-page="booths"]').click();
   const street=page.locator('#mNativeApp [data-page-tool="streets"]');
   await expect(street).toBeVisible();
@@ -220,7 +230,7 @@ test('on a phone the street tab shows its count like booths',async({page})=>{
 });
 
 test('on a phone media inspectors only show the phone upload',async({page})=>{
-  await page.goto('/v8/?template=03-creator-market&project=phone-device-media');
+  await page.goto('/studio/?template=03-creator-market&project=phone-device-media');
   await page.locator('#mNativeApp [data-page="home"]').click();
   await page.locator('[data-page-tool="banner"]:visible').click();
   const media=page.locator('#mNativeApp .inspector-body .mn-media');
@@ -232,12 +242,12 @@ test('on a phone media inspectors only show the phone upload',async({page})=>{
 });
 
 test('on a phone the hero inspector matches the template title structure',async({page})=>{
-  await page.goto('/v8/?template=01-ip-only&project=phone-hero-fields-01');
+  await page.goto('/studio/?template=01-ip-only&project=phone-hero-fields-01');
   await page.locator('#mNativeApp [data-page="home"]').click();
   await page.locator('#mNativeApp [data-page-tool="hero"]').click();
   await expect(page.locator('#mNativeApp .inspector-body')).toContainText('第一行');
   await expect(page.locator('#mNativeApp .inspector-body')).not.toContainText('主标题');
-  await page.goto('/v8/?template=06-band-live&project=phone-hero-fields-06');
+  await page.goto('/studio/?template=06-band-live&project=phone-hero-fields-06');
   await page.locator('#mNativeApp [data-page="home"]').click();
   await page.locator('#mNativeApp [data-page-tool="hero"]').click();
   await expect(page.locator('#mNativeApp .inspector-body')).toContainText('主标题');
@@ -245,7 +255,7 @@ test('on a phone the hero inspector matches the template title structure',async(
 });
 
 test('on a phone uploading the 01 hero keeps the hero inspector',async({page})=>{
-  await page.goto('/v8/?template=01-ip-only&project=phone-hero-upload');
+  await page.goto('/studio/?template=01-ip-only&project=phone-hero-upload');
   await page.locator('#mNativeApp [data-page="home"]').click();
   await page.locator('#mNativeApp [data-page-tool="hero"]').click();
   await page.locator('#mNativeApp [data-hero-image]').click();
@@ -258,7 +268,7 @@ test('on a phone uploading the 01 hero keeps the hero inspector',async({page})=>
 });
 
 test('on a phone the 05 content entries open their lists',async({page})=>{
-  await page.goto('/v8/?template=05-live-poster&project=phone-05-content');
+  await page.goto('/studio/?template=05-live-poster&project=phone-05-content');
   await page.locator('#mNativeApp [data-page="home"]').click();
   await expect(page.locator('#mNativeApp #pageContentNav button.active')).toHaveCSS('background-color','rgb(238, 248, 241)');
   await expect(page.locator('#mNativeApp #pageContentNav button.active')).toHaveCSS('color','rgb(7, 168, 84)');
@@ -272,7 +282,7 @@ test('on a phone the 05 content entries open their lists',async({page})=>{
 test('on a phone a sponsor added to any template appears on the page',async({page})=>{
   for(const template of ['01-ip-only','02-scrapbook','03-creator-market','05-live-poster','06-band-live','07-tea-party','08-birthday']){
     const project='phone-sponsor-'+template;
-    await page.goto('/v8/?template='+template+'&project='+project);
+    await page.goto('/studio/?template='+template+'&project='+project);
     await page.waitForTimeout(600);
     await page.evaluate((key)=>{
       const state=JSON.parse(localStorage.getItem(key)||'{}');
@@ -289,7 +299,7 @@ test('on a phone a sponsor added to any template appears on the page',async({pag
 
 test('on a phone every template exposes the community content tool',async({page})=>{
   for(const template of ['01-ip-only','02-scrapbook','03-creator-market','04-creator-catalogue','05-live-poster','06-band-live','07-tea-party','08-birthday']){
-    await page.goto('/v8/?template='+template+'&project=phone-tools-'+template);
+    await page.goto('/studio/?template='+template+'&project=phone-tools-'+template);
     await page.locator('#mNativeApp [data-page="home"]').click();
     const tool=page.locator('#mNativeApp [data-page-content-manager="socialLinks"]');
     await expect(tool, template).toBeVisible();
@@ -300,7 +310,7 @@ test('on a phone every template exposes the community content tool',async({page}
 test('on a phone content actions do not navigate extra live frames',async({page})=>{
   const navigations=[];
   page.on('framenavigated',frame=>{if(frame!==page.mainFrame())navigations.push(frame.url())});
-  await page.goto('/v8/?template=05-live-poster&project=phone-frame-nav');
+  await page.goto('/studio/?template=05-live-poster&project=phone-frame-nav');
   await page.waitForTimeout(900);
   for(let i=0;i<3;i++){
     await page.locator('#mNativeApp [data-page="home"]').click();
@@ -317,7 +327,7 @@ test('on a phone content actions do not navigate extra live frames',async({page}
 });
 
 test('on a phone section highlights do not leave green outlines behind',async({page})=>{
-  await page.goto('/v8/?template=05-live-poster&project=phone-highlight-cleanup');
+  await page.goto('/studio/?template=05-live-poster&project=phone-highlight-cleanup');
   await page.locator('#mNativeApp [data-page="home"]').click();
   await page.locator('#mNativeApp [data-page-content-manager="participation"]').click();
   await page.locator('#mNativeApp [data-open-item]').first().click();
@@ -332,13 +342,13 @@ test('on a phone section highlights do not leave green outlines behind',async({p
 });
 
 test('on a phone the 04 page list has no duplicate street guide row',async({page})=>{
-  await page.goto('/v8/?template=04-creator-catalogue&project=phone-book-street-row');
+  await page.goto('/studio/?template=04-creator-catalogue&project=phone-book-street-row');
   await expect(page.locator('#mNativeApp [data-page-row="bookStreets"]')).toHaveCount(0);
   await expect(page.locator('#mNativeApp [data-page="home"]')).toHaveCount(1);
 });
 
 test('on a phone the 04 cover uses a named white upload card',async({page})=>{
-  await page.goto('/v8/?template=04-creator-catalogue&project=phone-cover-card');
+  await page.goto('/studio/?template=04-creator-catalogue&project=phone-cover-card');
   await page.locator('#mNativeApp [data-page="home"]').click();
   await page.locator('#mNativeApp [data-page-tool="cover"]').click();
   await expect(page.locator('#mNativeApp .mn-title')).toHaveText('封面图');
@@ -350,7 +360,7 @@ test('on a phone the 04 cover uses a named white upload card',async({page})=>{
 });
 
 test('on a phone the traffic navigation link saves without a save button',async({page})=>{
-  await page.goto('/v8/?template=03-creator-market&project=phone-traffic-nav');
+  await page.goto('/studio/?template=03-creator-market&project=phone-traffic-nav');
   await page.locator('#mNativeApp [data-page="home"]').click();
   await page.locator('[data-page-tool="traffic"]:visible').click();
   const input=page.locator('#mNativeApp #trafficNavInput');
@@ -366,7 +376,7 @@ test('on a phone the traffic navigation link saves without a save button',async(
 });
 
 test('on a phone map related entries open their field editor without edit labels',async({page})=>{
-  await page.goto('/v8/?template=02-scrapbook&project=phone-map-links');
+  await page.goto('/studio/?template=02-scrapbook&project=phone-map-links');
   await page.locator('#mNativeApp [data-page="home"]').click();
   await page.locator('[data-page-tool="map"]:visible').click();
   const links=page.locator('#mNativeApp .map-link-edit');
@@ -378,7 +388,7 @@ test('on a phone map related entries open their field editor without edit labels
 });
 
 test('on a phone template 02 hides empty streets and keeps booths in one column',async({page})=>{
-  await page.goto('/v8/?template=02-scrapbook&project=phone-02-booths');
+  await page.goto('/studio/?template=02-scrapbook&project=phone-02-booths');
   await page.locator('#mNativeApp [data-page="booths"]').click();
   await expect(page.locator('#pageContentNav')).not.toContainText('街道');
   const frame=page.frameLocator('#liveFrame');
@@ -392,10 +402,21 @@ test('on a phone template 02 hides empty streets and keeps booths in one column'
   });
   expect(layout.columns).toBe(1);
   expect(layout.width).toBeGreaterThan(300);
+  await frame.locator('[data-directory-view-btn="products"]').click();
+  const product=frame.locator('.scrap-product:visible').first();
+  await expect(product).toBeVisible();
+  const bounds=await product.evaluate(card=>{
+    const button=card.querySelector('[data-wishlist-product]');
+    return {width:card.clientWidth,overflow:card.scrollWidth-card.clientWidth,
+      buttonInset:card.getBoundingClientRect().right-button.getBoundingClientRect().right};
+  });
+  expect(bounds.width).toBeGreaterThan(300);
+  expect(bounds.overflow).toBe(0);
+  expect(bounds.buttonInset).toBeGreaterThanOrEqual(0);
 });
 
 test('on a phone the animation switch controls 02 entry and 02 has no hero upload',async({page})=>{
-  await page.goto('/v8/?template=02-scrapbook&project=phone-entry-switch');
+  await page.goto('/studio/?template=02-scrapbook&project=phone-entry-switch');
   await page.locator('#mNativeApp [data-page="animation"]').click();
   await page.evaluate(()=>document.querySelector('#pageContentNav button')?.click());
   await expect(page.locator('#mNativeApp [data-entry-enabled]')).toBeChecked();
@@ -412,7 +433,7 @@ test('on a phone the animation switch controls 02 entry and 02 has no hero uploa
 });
 
 test('on a phone active pages have no background block',async({page})=>{
-  await page.goto('/v8/?template=01-ip-only&project=phone-active-switch');
+  await page.goto('/studio/?template=01-ip-only&project=phone-active-switch');
   await page.locator('#mNativeApp [data-page="activities"]').click();
   await page.locator('#mNativeApp [data-mn-back]').click();
   const row=page.locator('#mNativeApp .page-tree-row.active');
@@ -429,16 +450,18 @@ test('on a phone active pages have no background block',async({page})=>{
 
 test('on a phone removing the hero image clears the thumbnail',async({page})=>{
   const image='data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+/p9sAAAAASUVORK5CYII=';
-  await page.goto('/v8/?template=01-ip-only&project=phone-remove-hero');
+  await page.goto('/studio/?template=01-ip-only&project=phone-remove-hero');
   await expect(page.locator('#mNativeApp')).toBeVisible();
   await page.waitForFunction(()=>Object.keys(localStorage).some(k=>k.includes('onlyevent-studio-v8')&&k.endsWith(':iframe')));
+  const studioUrl=page.url();
+  await page.goto('/studio/render.html');
   await page.evaluate(src=>{
     const key=Object.keys(localStorage).find(k=>k.includes('onlyevent-studio-v8')&&k.endsWith(':iframe'));
     const state=JSON.parse(localStorage.getItem(key));
     state.heroImage=src;
     localStorage.setItem(key,JSON.stringify(state));
   },image);
-  await page.reload();
+  await page.goto(studioUrl);
   await page.locator('#mNativeApp [data-page="home"]').click();
   await page.locator('[data-page-tool="hero"]:visible').click();
   const row=page.locator('#mNativeApp .inspector-body .mn-media-row').first();
@@ -449,30 +472,35 @@ test('on a phone removing the hero image clears the thumbnail',async({page})=>{
 });
 
 test('on a phone entry KV shows remove instead of crop when set',async({page})=>{
-  const image='data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+/p9sAAAAASUVORK5CYII=';
-  await page.goto('/v8/?template=01-ip-only&project=phone-kv-remove');
-  await expect(page.locator('#mNativeApp')).toBeVisible();
-  await page.waitForFunction(()=>Object.keys(localStorage).some(k=>k.includes('onlyevent-studio-v8')&&k.endsWith(':iframe')));
-  await page.evaluate(src=>{
-    const key=Object.keys(localStorage).find(k=>k.includes('onlyevent-studio-v8')&&k.endsWith(':iframe'));
-    const state=JSON.parse(localStorage.getItem(key));
-    state.entryAnimation.kvDesktop=src;
-    state.entryAnimation.kvMobile=src;
-    localStorage.setItem(key,JSON.stringify(state));
-  },image);
+  await page.goto('/studio/?template=01-ip-only&project=phone-kv-remove');
+  const openAnimation=async()=>{
+    await page.locator('#mNativeApp [data-page="animation"]').click();
+    await page.locator('#pageContentNav button').first().evaluate(button=>button.click());
+  };
+  const choose=page.locator('#mNativeApp [data-kv-image="kvMobile"]');
+  const remove=page.locator('#mNativeApp [data-kv-image-remove="kvMobile"]');
+  await openAnimation();
+  await choose.click();
+  await page.locator('#imageInput').setInputFiles('fixtures/site-shot.png');
+  await expect(page.locator('#cropStage:not(.loading) cropper-selection')).toBeVisible();
+  await page.locator('#cropApply').click();
+  await expect(remove).toBeVisible();
+  const savedImage=()=>page.evaluate(()=>{
+    const draft=localStorage.getItem('onlyevent-studio-v8:01-ip-only:phone-kv-remove:iframe');
+    return Boolean(JSON.parse(draft)?.entryAnimation?.kvMobile);
+  });
+  await expect.poll(savedImage).toBe(true);
   await page.reload();
-  await page.locator('#mNativeApp [data-page="animation"]').click();
-  await page.evaluate(()=>document.querySelector('#pageContentNav button')?.click());
-  const choose=page.locator('#mNativeApp [data-kv-image]').first();
-  const remove=page.locator('#mNativeApp [data-kv-image-remove]').first();
+  await openAnimation();
   await expect(choose).toBeHidden();
   await expect(remove).toBeVisible();
   await remove.click();
-  await expect(page.locator('#mNativeApp [data-kv-image]').first()).toBeVisible();
+  await expect(choose).toBeVisible();
+  await expect.poll(savedImage).toBe(false);
 });
 
 test('on a phone media cards keep their upload row inside the card',async({page})=>{
-  await page.goto('/v8/?template=01-ip-only&project=phone-media-contained');
+  await page.goto('/studio/?template=01-ip-only&project=phone-media-contained');
   await page.locator('#mNativeApp [data-page="booths"]').click();
   await page.evaluate(()=>document.querySelector('#mNativeApp .sidebar-content-row')?.click());
   const media=page.locator('#mNativeApp .inspector-body .mn-media').first();
@@ -483,16 +511,18 @@ test('on a phone media cards keep their upload row inside the card',async({page}
 });
 
 test('on a phone schedule setlist sits under guests and wraps titles',async({page})=>{
-  await page.goto('/v8/?template=01-ip-only&project=phone-setlist');
+  await page.goto('/studio/?template=01-ip-only&project=phone-setlist');
   await expect(page.locator('#mNativeApp')).toBeVisible();
   await page.waitForFunction(()=>Object.keys(localStorage).some(k=>k.includes('onlyevent-studio-v8')&&k.endsWith(':iframe')));
+  const studioUrl=page.url();
+  await page.goto('/studio/render.html');
   await page.evaluate(()=>{
     const key=Object.keys(localStorage).find(k=>k.includes('onlyevent-studio-v8')&&k.endsWith(':iframe'));
     const state=JSON.parse(localStorage.getItem(key));
     if(state.schedule?.[0])state.schedule[0].setlist='1111';
     localStorage.setItem(key,JSON.stringify(state));
   });
-  await page.reload();
+  await page.goto(studioUrl);
   const frame=page.frameLocator('#liveFrame');
   await expect(frame.locator('.timetable-main .bl-setlist')).toContainText('《1111》');
   await expect(frame.locator('.timetable-time .bl-setlist')).toHaveCount(0);
@@ -514,7 +544,7 @@ test('on a phone schedule setlist sits under guests and wraps titles',async({pag
 });
 
 test('on a phone grouped inspector fields flatten into white cards',async({page})=>{
-  await page.goto('/v8/?template=01-ip-only&project=phone-grouped-card');
+  await page.goto('/studio/?template=01-ip-only&project=phone-grouped-card');
   await page.locator('#mNativeApp [data-page="activities"]').click();
   await page.evaluate(()=>document.querySelector('#mNativeApp .sidebar-content-row')?.click());
   const panel=page.locator('#mNativeApp .inspector-body .mn-reference-panel').first();
@@ -532,7 +562,7 @@ test('on a phone grouped inspector fields flatten into white cards',async({page}
 });
 
 test('on a phone media fields keep one hero and one full-width upload',async({page})=>{
-  await page.goto('/v8/?template=01-ip-only&project=phone-media-controls');
+  await page.goto('/studio/?template=01-ip-only&project=phone-media-controls');
   await page.locator('#mNativeApp [data-page="home"]').click();
   await page.locator('[data-page-tool="hero"]:visible').click();
   const hero=page.locator('#mNativeApp .inspector-body');
@@ -549,7 +579,7 @@ test('on a phone media fields keep one hero and one full-width upload',async({pa
 });
 
 test('on a phone activity and explore inspectors stay flat',async({page})=>{
-  await page.goto('/v8/?template=01-ip-only&project=phone-flat-inspectors');
+  await page.goto('/studio/?template=01-ip-only&project=phone-flat-inspectors');
   await page.locator('#mNativeApp [data-page="home"]').click();
   await page.locator('#pageContentNav [data-page-content-manager="featuredActivities"]').click();
   await page.locator('#mNativeApp .sidebar-content-row').first().click();
@@ -575,7 +605,7 @@ test('on a phone activity and explore inspectors stay flat',async({page})=>{
 test('on a phone the editor top bar keeps the publish button readable',async({page})=>{
   const cloud=await useCloudPublisher(page);
   await signInCloud(page,cloud,'phone-editor');
-  await page.goto('/v8/?template=01-ip-only&project=phone-1');
+  await page.goto('/studio/?template=01-ip-only&project=phone-1');
   await expect(page.frameLocator('#liveFrame').locator('.hero')).toBeVisible();
   const publish=page.locator('#mNativeApp [data-mn-publish]');
   await expect(publish).toBeVisible();

@@ -46,10 +46,11 @@ export function createStats({
         name: project.name
       });
       const stats = await getStats(cloudId);
-      if (!stats.published) {
+      if (!stats.published && !stats.slug) {
         setMessage('这个活动还没发布，发布后才会有数据。');
         return;
       }
+      if (!stats.published) setMessage('网站当前未上线，以下为历史访问数据。');
       $('#statToday').textContent = stats.today;
       $('#statWeek').textContent = stats.last7;
       $('#statMonth').textContent = stats.last30;

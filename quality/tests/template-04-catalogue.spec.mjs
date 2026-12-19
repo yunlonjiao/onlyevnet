@@ -12,11 +12,11 @@ const legacyProject={
 
 async function openStudio(page,project,seed){
   if(seed){
-    await page.goto('/v8/render.html');
+    await page.goto('/studio/render.html');
     await page.evaluate(([k,v])=>localStorage.setItem(k,JSON.stringify(v)),['onlyevent-studio-v8:04-creator-catalogue:'+project+':iframe',seed]);
   }
   const errors=[];page.on('pageerror',e=>errors.push(e.message));
-  await page.goto('/v8/?template=04-creator-catalogue&project='+project);
+  await page.goto('/studio/?template=04-creator-catalogue&project='+project);
   const frame=page.frameLocator('#liveFrame');
   await expect(frame.locator('.cc-site .cb-book')).toBeAttached();
   await expect(frame.locator('body[data-oe-ready="1"]')).toBeAttached();
@@ -123,8 +123,8 @@ test('04 exported catalogue works on its own, as single pages on phones',async({
     const visitor=await browser.newPage({viewport});
     const errors=[];visitor.on('pageerror',e=>errors.push(e.message));
     await visitor.setContent(html);
-    await visitor.evaluate(()=>document.querySelector('#skip')?.click());
-    await visitor.evaluate(()=>document.querySelector('.cb-cover-badge')?.click());
+    await expect(visitor.locator('.loader.cc-entry')).toBeHidden();
+    await visitor.locator('.cb-cover-badge').click();
     await expect(visitor.locator('[data-catalogue-count]')).toHaveText(pattern);
     await expect(visitor.locator('.cb-book.is-single')).toHaveCount(viewport.width<760?1:0);
     const pageIds=()=>visitor.locator('.cb-page').evaluateAll(pages=>pages.map(page=>page.dataset.cataloguePage));
@@ -143,7 +143,7 @@ test('04 exported catalogue works on its own, as single pages on phones',async({
 });
 
 test('04 venue map crops at the catalogue page ratio',async({page})=>{
-  await page.goto('/v8/?template=04-creator-catalogue&project=crop04-ratio');
+  await page.goto('/studio/?template=04-creator-catalogue&project=crop04-ratio');
   await page.locator('[data-page-tool="map"]').click({force:true});
   const chooserPromise=page.waitForEvent('filechooser');
   await page.locator('#replaceImage').click({force:true});

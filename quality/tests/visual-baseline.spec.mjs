@@ -6,12 +6,12 @@ const SECTIONS=[['tickets','#tickets'],['community','#community'],['sponsors','#
 const PAGES=[['booths','#booths'],['activities','#activities'],['guests','#guests'],['guide','#guide']];
 
 for(const width of WIDTHS){
-  test('template visual baseline at '+width,async({page})=>{
-    test.setTimeout(240000);
-    await page.setViewportSize({width,height:width===390?844:900});
-    await page.emulateMedia({reducedMotion:'reduce'});
-    for(const template of TEMPLATES){
-      await page.goto('/v8/preview.html?template='+template+'&project=visual-'+width+'&embed=1');
+  for (const template of TEMPLATES) {
+    test(template+' visual baseline at '+width,async({page})=>{
+      test.setTimeout(240000);
+      await page.setViewportSize({width,height:width===390?844:900});
+      await page.emulateMedia({reducedMotion:'reduce'});
+      await page.goto('/studio/preview.html?template='+template+'&project=visual-'+width+'&embed=1');
       const preview=page.frameLocator('#previewFrame');
       await expect(page.locator('#pvLoading')).toBeHidden({timeout:15000});
       await expect(preview.locator('body')).not.toHaveText(/^\s*Loading preview/);
@@ -27,7 +27,7 @@ for(const width of WIDTHS){
         if(!await section.count()||!await section.isVisible())continue;
         const box=await section.boundingBox();
         if(!box||box.height<40)continue;
-        await section.evaluate(el=>window.scrollTo({top:Math.max(0,el.getBoundingClientRect().top+window.scrollY),behavior:'auto'}));
+        await section.evaluate(el=>window.scrollTo({top:Math.max(0,el.getBoundingClientRect().top+window.scrollY),behavior:'instant'}));
         await page.waitForTimeout(200);
         await expect(page).toHaveScreenshot(`template-${template}-${width}-${key}.png`,{
           animations:'disabled',
@@ -46,6 +46,6 @@ for(const width of WIDTHS){
           });
         }
       }
-    }
-  });
+    });
+  }
 }

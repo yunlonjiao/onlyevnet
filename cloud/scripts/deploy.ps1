@@ -73,9 +73,9 @@ function Verify-Live {
   if ($health -match '"version":"([^"]+)"') { Ok "Worker 版本 $($Matches[1])（这是后端版本号，不是编辑器版本）" } else { Bad "/health 没有返回版本：$health" }
 
   $admin = curl.exe -s -m 20 "https://$domain/admin/"
-  if ($admin -match 'authQuickName') { Ok '/admin/ 是新的 v8 后台（含注册表单）' } else { Bad '/admin/ 看起来还是旧后台' }
+  if ($admin -match 'authQuickName') { Ok '/admin/ 是新的 Studio 后台（含注册表单）' } else { Bad '/admin/ 看起来还是旧后台' }
 
-  $pub = curl.exe -s -m 20 "https://$domain/v8/publisher.js"
+  $pub = curl.exe -s -m 20 "https://$domain/studio/publisher.js"
   if ($pub -match 'cn\|localhost') { Ok '编辑器在 onlyevent.cn 下使用同源接口' } else { Bad '编辑器客户端不是最新版本' }
 
   $hdr = (curl.exe -s -m 20 -I "https://$domain/admin/") -join "`n"

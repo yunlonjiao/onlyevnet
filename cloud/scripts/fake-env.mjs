@@ -14,7 +14,7 @@ export function createD1(){
   });
   return {
     prepare:sql=>statement(sql),
-    batch:async list=>{db.exec('BEGIN');try{for(const s of list)await s.run();db.exec('COMMIT')}catch(e){db.exec('ROLLBACK');throw e}}
+    batch:async list=>{db.exec('BEGIN');try{const results=[];for(const s of list)results.push(await s.all());db.exec('COMMIT');return results}catch(e){db.exec('ROLLBACK');throw e}}
   };
 }
 
@@ -22,8 +22,8 @@ export function createR2(){
   const objects=new Map();
   return {
     objects,
-    put:async(key,value,opts={})=>{const bytes=typeof value==='string'?new TextEncoder().encode(value):new Uint8Array(value);objects.set(key,{bytes,opts})},
-    get:async key=>{const o=objects.get(key);if(!o)return null;return {body:o.bytes,text:async()=>new TextDecoder().decode(o.bytes),arrayBuffer:async()=>o.bytes.buffer.slice(0),writeHttpMetadata:h=>{if(o.opts.httpMetadata?.contentType)h.set('content-type',o.opts.httpMetadata.contentType)}}},
+    put:async(key,value,opts={})=>{const bytes=value instanceof ReadableStream ? new Uint8Array(await new Response(value).arrayBuffer()) : typeof value==='string'?new TextEncoder().encode(value):new Uint8Array(value);objects.set(key,{bytes,opts})},
+    get:async key=>{const o=objects.get(key);if(!o)return null;return {size:o.bytes.byteLength,body:new Response(o.bytes).body,text:async()=>new TextDecoder().decode(o.bytes),arrayBuffer:async()=>o.bytes.buffer.slice(0),writeHttpMetadata:h=>{if(o.opts.httpMetadata?.contentType)h.set('content-type',o.opts.httpMetadata.contentType)}}},
     delete:async key=>{objects.delete(key)}
   };
 }

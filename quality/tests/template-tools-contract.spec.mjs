@@ -19,14 +19,14 @@ test('home content tools point at real sections on phone and desktop',async({pag
   for(const width of [390,1440]){
     for(const template of TEMPLATES){
       await page.setViewportSize({width,height:900});
-      await page.goto('/v8/?template='+template+'&project=contract-'+template+'-'+width);
+      await page.goto('/studio/?template='+template+'&project=contract-'+template+'-'+width);
       if(width<760)await page.locator('#mNativeApp [data-page="home"]').click();
       else await page.locator('.page-nav [data-page="home"]').click();
       const buttons=page.locator('#pageContentNav button');
       await expect(buttons.first()).toBeVisible();
       const keys=await buttons.evaluateAll(nodes=>nodes.map(node=>node.dataset.pageTool||node.dataset.pageContentManager||'').filter(Boolean));
       const hiddenContent=await page.evaluate(async template=>{
-        const {templateRegistry}=await import('/v8/templates/registry.js');
+        const {templateRegistry}=await import('/studio/templates/registry.js');
         return templateRegistry[template]?.studioPages?.hiddenContent||[];
       },template);
       for(const hidden of hiddenContent){

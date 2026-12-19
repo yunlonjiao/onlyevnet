@@ -20,9 +20,9 @@ for (const width of widths) {
     const page = await ctx.newPage();
     page.setDefaultTimeout(20000);
     try {
-      await page.goto(`https://onlyevent.cn/v8/?template=${tpl}&project=visaudit-${width}-${tpl}`, {waitUntil:'domcontentloaded'});
+      await page.goto(`https://onlyevent.cn/studio/?template=${tpl}&project=visaudit-${width}-${tpl}`, {waitUntil:'domcontentloaded'});
       await page.waitForTimeout(4200);
-      const frame = page.frames().find(f=>f.url().includes('/v8/render'));
+      const frame = page.frames().find(f=>f.url().includes('/studio/render'));
       if (!frame) { rows.push({width,tpl,error:'no frame'}); await ctx.close(); continue; }
       const r = await frame.evaluate(({intentionalSrc, staticDateSrc, sampleTokens}) => {
         const vw = innerWidth;

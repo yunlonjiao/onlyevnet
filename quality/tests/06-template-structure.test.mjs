@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {previewBody} from '../../v8/templates/06-band-live/body.js';
-import {previewStyle} from '../../v8/templates/06-band-live/styles.js';
+import {previewBody} from '../../studio/templates/06-band-live/body.js';
+import {previewStyle} from '../../studio/templates/06-band-live/styles.js';
 
 test('06 template keeps body helpers and style layers connected', () => {
   assert.ok(previewBody.length > 3000);

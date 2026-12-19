@@ -4,13 +4,13 @@
  * Publish records (site + cloud project IDs) are excluded unless the organizer opts in;
  * managing a restored site still requires signing in to the owning organizer account.
  */
+import {readProjectSnapshot} from '../studio/editor/studio-storage.js';
+import {projectStateKey,projectPublishKey,legacyStateKey,sharedStateKey,activeTemplateKey} from '../studio/editor/project-keys.js';
+export {projectStateKey, projectPublishKey};
 export const BACKUP_KIND='onlyevent-project-backup';
 export const BACKUP_VERSION=1;
 const PROJECTS_KEY='onlyevent-admin-projects-v1';
-const prefix=templateId=>String(templateId||'');
-export const projectStateKey=(templateId,id)=>'onlyevent-studio-v8:'+prefix(templateId)+':'+id+':iframe';
 export const projectCostKey=id=>'onlyevent-cost-v1:'+String(id);
-export const projectPublishKey=(templateId,id)=>'onlyevent-studio-publish:'+prefix(templateId)+':'+id+':iframe';
 
 const object=x=>x!==null&&typeof x==='object'&&!Array.isArray(x);
 const safeText=(x,max=500)=>typeof x==='string'?x.slice(0,max):'';
@@ -29,13 +29,44 @@ const readJSON=(storage,key)=>{
  if(!raw)return null;
  try{return JSON.parse(raw)}catch{throw new Error('项目 '+key+' 的本地数据已损坏，未生成不完整备份')}
 };
+export async function exportProjectBackup(projects,storage,{includePublisherCredentials,loadRemote}={}) {
+  const records = [];
+  const createdAt = new Date().toISOString();
+  for (const project of projects) {
+    const body=sharedStateKey(project.id);
+    const shared=project.id==='default'?null:await readProjectSnapshot(body,storage.getItem(body));
+    const key=shared?.raw ? body : legacyStateKey(project.templateId,project.id);
+    const snapshot=shared?.raw ? shared : await readProjectSnapshot(key,storage.getItem(key));
+    let {raw,source,baseVersion} = snapshot;
+    if (raw === null && loadRemote) {
+      const remote = await loadRemote(project);
+      if (remote?.config) {
+        raw = JSON.stringify(remote.config);
+        source = 'cloud';
+        baseVersion = remote.version;
+      }
+    }
+    const view = {getItem:k => k === key ? raw : storage.getItem(k)};
+    const record = backupRecord(project,view,includePublisherCredentials,key);
+    records.push({...record,source:source || 'metadata-only',baseVersion:baseVersion || null});
+  }
+  return {kind:BACKUP_KIND,version:BACKUP_VERSION,createdAt,containsPublisherCredentials:!!includePublisherCredentials,records};
+}
+
 export function makeProjectBackup(projects,storage,{includePublisherCredentials=false,createdAt=new Date().toISOString()}={}){
  if(!Array.isArray(projects))throw new Error('项目列表格式无效');
- const records=projects.map(p=>{
+ const records=projects.map(p=>backupRecord(p,storage,includePublisherCredentials));
+ return {kind:BACKUP_KIND,version:BACKUP_VERSION,createdAt,containsPublisherCredentials:!!includePublisherCredentials,records};
+}
+
+function backupRecord(p,storage,includePublisherCredentials,key=projectStateKey(p.templateId,p.id,storage)) {
   const project=normalizeProject(p);
-  const state=readJSON(storage,projectStateKey(project.templateId,project.id));
+  const shared=key===sharedStateKey(project.id);
+  const state=readJSON(storage,key);
+  if(shared && state?.templateId)project.templateId=state.templateId;
   if(state!==null&&!object(state))throw new Error('活动「'+project.name+'」的数据格式无效');
   const record={project,state};
+  if(shared)record.sharedBody=true;
   const cost=readJSON(storage,projectCostKey(project.id));
   if(cost!==null&&!object(cost))throw new Error('活动「'+project.name+'」的成本数据格式无效');
   if(cost!==null)record.cost=cost;
@@ -51,8 +82,6 @@ export function makeProjectBackup(projects,storage,{includePublisherCredentials=
    }
   }
   return record;
- });
- return {kind:BACKUP_KIND,version:BACKUP_VERSION,createdAt,containsPublisherCredentials:!!includePublisherCredentials,records};
 }
 export function validateProjectBackup(data,{allowedTemplateIds}={}){
  if(!object(data)||data.kind!==BACKUP_KIND||data.version!==BACKUP_VERSION||!Array.isArray(data.records))
@@ -75,13 +104,13 @@ export function validateProjectBackup(data,{allowedTemplateIds}={}){
    url:safeText(row.publication.url,1200),
    publishedAt:safeText(row.publication.publishedAt,60)
   }:null;
-  return {project,state:row.state??null,publication,cost:row.cost??null};
+  return {project,state:row.state??null,publication,cost:row.cost??null,sharedBody:row.sharedBody===true};
  });
 }
-export function restoreProjectBackup(data,storage,{existingProjects=[],allowedTemplateIds,makeId}={}){
+export async function restoreProjectBackup(data,storage,{existingProjects=[],allowedTemplateIds,makeId,largeStore}={}){
  if(!Array.isArray(existingProjects))throw new Error('现有项目列表格式无效');
  const incoming=validateProjectBackup(data,{allowedTemplateIds});
- const used=new Set(existingProjects.map(p=>String(p.id))),writes=[],added=[];
+ const used=new Set(existingProjects.map(p=>String(p.id))),writes=[],added=[],bodyKeys=new Set();
  const newId=makeId||(()=> 'oe-import-'+Date.now().toString(36)+'-'+Math.random().toString(36).slice(2,10));
  for(const item of incoming){
   let id=item.project.id;
@@ -92,7 +121,13 @@ export function restoreProjectBackup(data,storage,{existingProjects=[],allowedTe
   used.add(id);
   const project={...item.project,id};
   const state=item.state===null?null:{...item.state,projectId:id,templateId:project.templateId};
-  if(state!==null)writes.push([projectStateKey(project.templateId,id),JSON.stringify(state)]);
+  if(state!==null){
+   const shared=id!=='default' && (item.sharedBody || storage.getItem(activeTemplateKey(id)));
+   const key=shared?sharedStateKey(id):projectStateKey(project.templateId,id,storage);
+   bodyKeys.add(key);
+   writes.push([key,JSON.stringify(state)]);
+   if(shared)writes.push([activeTemplateKey(id),project.templateId]);
+  }
   if(item.cost!==null)writes.push([projectCostKey(id),JSON.stringify(item.cost)]);
   const pub=item.publication;
   // Sites without their cloud project record cannot be managed again, so they come back as drafts.
@@ -105,10 +140,22 @@ export function restoreProjectBackup(data,storage,{existingProjects=[],allowedTe
  const merged=[...existingProjects,...added];
  writes.push([PROJECTS_KEY,JSON.stringify(merged)]);
  // A failed quota write must not leave a half-imported workspace behind.
+ const previousLarge=new Map();
  const before=new Map(writes.map(([key])=>[key,storage.getItem(key)]));
  try{
-  for(const [key,value] of writes)storage.setItem(key,value);
+  for(const [key,value] of writes){
+   try { storage.setItem(key,value); }
+   catch(error){
+    if(!largeStore || !bodyKeys.has(key)) throw error;
+    previousLarge.set(key,await largeStore.read(key));
+    await largeStore.write(key,JSON.parse(value));
+    storage.removeItem(key);
+   }
+  }
  }catch(error){
+  for(const [key,oldValue] of previousLarge){
+   try{if(oldValue==null)await largeStore.remove(key);else await largeStore.write(key,oldValue)}catch{}
+  }
   for(const [key,oldValue] of before){
    try{if(oldValue===null)storage.removeItem(key);else storage.setItem(key,oldValue)}catch{}
   }
