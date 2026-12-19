@@ -1281,3 +1281,84 @@ test('waitlisted signups are distinguishable on the stored entry',async()=>{
   assert.equal(entries.find(e=>e.answers.some(a=>a.value==='Alice')).waitlisted,false);
   assert.equal(entries.find(e=>e.answers.some(a=>a.value==='Bob')).waitlisted,true);
 });
+
+test('a rollback racing with the recycle bin cannot bring the site back online',async()=>{
+  const env=createEnv(),{token}=await signUp(env,'rollback-trash-race');
+  const project=await newProject(env,token,'Rollback race');
+  const request=(path,method='GET',body)=>call(env,path,{method,token,project,body});
+  const created=await request('/api/sites','POST',{slug:'rollback-race',html:'version one'});
+  assert.equal(created.status,201);
+  const site='/api/sites/'+created.data.site.id;
+  assert.equal((await request(site,'PUT',{html:'version two'})).status,200);
+  const versions=(await request(site+'/versions')).data.versions;
+  assert.equal(versions.length,1);
+  const beforeKeys=[...env.SITES.objects.keys()].sort();
+  const batch=env.DB.batch;
+  let once=true;
+  env.DB.batch=async list=>{
+    if(once){once=false;env.DB.batch=batch;
+      assert.equal((await request('/api/projects/'+project,'DELETE')).status,200);
+    }
+    return batch(list);
+  };
+  let result;
+  try{result=await request(site+'/rollback/'+versions[0].id,'POST',{});}
+  finally{env.DB.batch=batch;}
+  assert.equal(result.status,409);
+  assert.equal(result.data.code,'PROJECT_STATE_CHANGED');
+  assert.equal((await call(env,'/',{host:'rollback-race.onlyevent.cn'})).status,404);
+  const state=await env.DB.prepare('SELECT ps.deleted_at,ps.published_at,s.status '+
+    'FROM project_state ps JOIN project_sites pj ON pj.project_id=ps.project_id '+
+    'JOIN sites s ON s.id=pj.site_id WHERE ps.project_id=?').bind(project).first();
+  assert.ok(state.deleted_at);
+  assert.equal(state.published_at,null);
+  assert.equal(state.status,'paused');
+  assert.deepEqual([...env.SITES.objects.keys()].sort(),beforeKeys,'the rejected rollback upload is released');
+  assert.equal((await request('/api/projects/'+project+'/restore','POST')).status,200);
+  assert.equal((await call(env,'/',{host:'rollback-race.onlyevent.cn'})).status,404);
+  assert.equal((await request(site,'PUT',{html:'after restore'})).status,200);
+  assert.match((await call(env,'/',{host:'rollback-race.onlyevent.cn'})).data,/after restore/);
+});
+
+test('a failed rollback releases the page it uploaded and keeps the live page',async()=>{
+  const env=createEnv(),{token}=await signUp(env,'rollback-failure-owner');
+  const project=await newProject(env,token,'Rollback failure');
+  const request=(path,method='GET',body)=>call(env,path,{method,token,project,body});
+  const created=await request('/api/sites','POST',{slug:'rollback-failure',html:'version one'});
+  const site='/api/sites/'+created.data.site.id;
+  assert.equal((await request(site,'PUT',{html:'version two'})).status,200);
+  const versions=(await request(site+'/versions')).data.versions;
+  const before=[...env.SITES.objects.keys()].sort();
+  const batch=env.DB.batch;
+  env.DB.batch=list=>batch([...list,env.DB.prepare('SELECT * FROM simulated_missing_table')]);
+  let result;
+  try{result=await request(site+'/rollback/'+versions[0].id,'POST',{});}
+  finally{env.DB.batch=batch;}
+  assert.equal(result.status,500);
+  assert.deepEqual([...env.SITES.objects.keys()].sort(),before);
+  assert.match((await call(env,'/',{host:'rollback-failure.onlyevent.cn'})).data,/version two/);
+});
+
+test('abandoned collect uploads are released after the grace period but submitted ones are kept',async()=>{
+  const env=createEnv(),{token}=await signUp(env,'collect-orphan-owner');
+  const project=await newProject(env,token,'Collect orphans');
+  const abandoned='uploads/collect/'+project+'/abandoned.png';
+  const submitted='uploads/collect/'+project+'/submitted.png';
+  await env.SITES.put(abandoned,'abandoned image');
+  await env.SITES.put(submitted,'submitted image');
+  for(const key of [abandoned,submitted])
+    await env.DB.prepare('INSERT INTO project_media(project_id,object_key,created_at) VALUES(?,?,?)').bind(project,key,'2000-01-01').run();
+  await env.DB.prepare('INSERT INTO collect_entries(id,project_id,data_json,status,created_at) VALUES(?,?,?,?,?)')
+    .bind('ce-submitted',project,JSON.stringify({logo:'/media/'+submitted}),'pending','2000-01-02').run();
+  await cleanupInactiveSites(env);
+  assert.equal(await env.DB.prepare('SELECT 1 AS x FROM project_media WHERE object_key=?').bind(abandoned).first(),null);
+  assert.ok(await env.DB.prepare('SELECT 1 AS x FROM project_media WHERE object_key=?').bind(submitted).first());
+  assert.ok(await env.SITES.objects.has(submitted));
+  const release=await env.DB.prepare('SELECT unreferenced_at FROM media_release WHERE object_key=?').bind(abandoned).first();
+  assert.ok(release&&release.unreferenced_at);
+  assert.equal(await env.DB.prepare('SELECT 1 AS x FROM media_release WHERE object_key=?').bind(submitted).first(),null);
+  await env.DB.prepare("UPDATE media_release SET unreferenced_at='2000-01-01'").run();
+  await cleanupInactiveSites(env);
+  assert.equal(env.SITES.objects.has(abandoned),false);
+  assert.ok(env.SITES.objects.has(submitted));
+});

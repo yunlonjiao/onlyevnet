@@ -12,7 +12,28 @@ export function scheduleMediaRelease(env,timestamp){
     .bind(timestamp.toISOString()).run();
 }
 
+// Collect-form uploads are registered before the submission exists. If the
+// visitor abandons the form, release the registration after the same 7-day
+// grace used for other media. Keys still present in any draft, published
+// config or collect entry are never touched.
+export async function releaseOrphanCollectUploads(env,timestamp){
+  const cutoff=new Date(timestamp.getTime()-7*86400000).toISOString();
+  const stale=`created_at<=?
+    AND object_key LIKE 'uploads/collect/%'
+    AND NOT EXISTS(SELECT 1 FROM collect_entries ce WHERE ce.project_id=project_media.project_id AND instr(ce.data_json,project_media.object_key)>0)
+    AND NOT EXISTS(SELECT 1 FROM projects p WHERE p.id=project_media.project_id AND instr(p.config_json,project_media.object_key)>0)
+    AND NOT EXISTS(SELECT 1 FROM project_state ps WHERE ps.project_id=project_media.project_id AND instr(COALESCE(ps.published_config_json,''),project_media.object_key)>0)`;
+  const {results=[]}=await env.DB.prepare('SELECT project_id,object_key FROM project_media WHERE '+stale).bind(cutoff).all();
+  for(const {project_id,object_key} of results){
+    await env.DB.prepare('INSERT OR IGNORE INTO media_release(object_key) VALUES(?)').bind(object_key).run();
+    // If any draft, published snapshot or collect entry still names the key,
+    // scheduleMediaRelease below clears the release timer again.
+    await env.DB.prepare('DELETE FROM project_media WHERE project_id=? AND object_key=?').bind(project_id,object_key).run();
+  }
+}
+
 export async function collectReleasedMedia(env,timestamp){
+  await releaseOrphanCollectUploads(env,timestamp);
   await scheduleMediaRelease(env,timestamp);
   const cutoff=new Date(timestamp.getTime()-7*86400000).toISOString();
   const claim='release:'+timestamp.getTime();

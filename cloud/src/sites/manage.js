@@ -2,8 +2,9 @@ import { json, publicUrl } from '../core/http.js';
 import { now, id } from '../core/ids.js';
 import { requireUser } from '../auth/session.js';
 import { projectFor } from '../projects/access.js';
+import { ACTIVE_PROJECT_SQL } from '../projects/state.js';
 import { currentProjectSite } from './access.js';
-import { archiveStatements, trimHistory, recordDraftVersion } from './history.js';
+import { archiveStatements, trimHistory } from './history.js';
 import { purgeSiteCache } from './cache.js';
 import { stageStatements } from './stages.js';
 import { removeSiteStatements, releasePages } from './resources.js';
@@ -26,12 +27,31 @@ export async function rollbackSite(req,env,siteId,versionId){
   if(!obj)return json({ok:false,error:'历史版本文件不存在'},404);
   const key = 'sites/' + siteId + '/' + id('page') + '.html';
   const {results:stages} = await env.DB.prepare('SELECT at,object_key FROM site_version_stages WHERE version_id=? ORDER BY idx').bind(versionId).all();
-  await env.SITES.put(key,obj.body,{httpMetadata:{contentType:'text/html; charset=utf-8'},customMetadata:{owner:u.id,slug:site.slug,project:p.id}});
   const t=now();
-  await env.DB.batch([
-    ...archiveStatements(env,site),
-    ...stageStatements(env,siteId,stages),
-    env.DB.prepare(`UPDATE sites SET object_key=?,size_bytes=?,status='active',removed_at=NULL,last_viewed_at=?,updated_at=? WHERE id=?`).bind(key,obj.size,t,t,siteId),env.DB.prepare('UPDATE project_state SET published_at=?,published_config_json=NULL,updated_at=? WHERE project_id=? AND user_id=?').bind(t,t,p.id,u.id),recordDraftVersion(env,p.id,'')]);
+  try{
+    await env.SITES.put(key,obj.body,{httpMetadata:{contentType:'text/html; charset=utf-8'},customMetadata:{owner:u.id,slug:site.slug,project:p.id}});
+    // The rollback writes the same lifecycle-sensitive rows as a publish. Every
+    // statement is conditional on the project still being live at commit time.
+    const siteUpdate=env.DB.prepare(`UPDATE sites SET object_key=?,size_bytes=?,status='active',removed_at=NULL,last_viewed_at=?,updated_at=? WHERE id=? AND ${ACTIVE_PROJECT_SQL} RETURNING id`)
+      .bind(key,obj.size,t,t,siteId,p.id);
+    const statements=[
+      ...archiveStatements(env,site,p.id),
+      ...stageStatements(env,siteId,stages,p.id),
+      siteUpdate,
+      env.DB.prepare(`UPDATE project_state SET published_at=?,published_config_json=NULL,updated_at=? WHERE project_id=? AND user_id=? AND ${ACTIVE_PROJECT_SQL}`)
+        .bind(t,t,p.id,u.id,p.id),
+      env.DB.prepare(`INSERT INTO project_publications(project_id,draft_version) SELECT ?,? FROM sites WHERE id=? AND ${ACTIVE_PROJECT_SQL} ON CONFLICT(project_id) DO UPDATE SET draft_version=excluded.draft_version`).bind(p.id,'',siteId,p.id)
+    ];
+    const committed=await env.DB.batch(statements);
+    const applied=committed[statements.indexOf(siteUpdate)];
+    if(!applied?.results?.length){
+      await releasePages(env,[key]);
+      return json({ok:false,code:'PROJECT_STATE_CHANGED',error:'项目刚刚被移入回收站或已发生变化，请刷新后重试。'},409);
+    }
+  }catch(error){
+    await releasePages(env,[key]).catch(cleanupError=>console.warn('[rollback] release failed',cleanupError));
+    throw error;
+  }
   await purgeSiteCache(req,env,site.slug);
   await trimHistory(env,siteId);
   return json({ok:true,site:{...site,object_key:key,size_bytes:obj.size,staged:!!stages.length,status:'active',updated_at:t,url:publicUrl(env,site.slug,req)},onlineRollback:true})
