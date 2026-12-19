@@ -658,8 +658,8 @@ test('sign-up forms: organizer builds a form, visitors submit without an account
   assert.equal((await call(env,'/api/projects/'+pid+'/signups',{method:'POST',token,body:{kind:'cos',config:{title:'x',fields:[]}}})).status,400);
   const info=await call(env,'/api/signup/'+form.token,{});
   assert.equal(info.data.title,'COS 自由行报名');assert.equal(info.data.fields[0].required,true);
-  assert.equal((await call(env,'/api/signup/'+form.token,{method:'POST',body:{values:{f2:'某角色'}}})).status,400);
-  assert.equal((await call(env,'/api/signup/'+form.token,{method:'POST',body:{values:{f1:'小明',f2:'某角色'}}})).status,201);
+  assert.equal((await call(env,'/api/signup/'+form.token,{method:'POST',body:{values:{f2:'某角色'},revision:info.data.revision}})).status,400);
+  assert.equal((await call(env,'/api/signup/'+form.token,{method:'POST',body:{values:{f1:'小明',f2:'某角色'},revision:info.data.revision}})).status,201);
   const entries=await call(env,'/api/projects/'+pid+'/signups/'+form.id+'/entries',{token});
   assert.equal(entries.data.entries.length,1);
   assert.deepEqual(entries.data.entries[0].answers.map(a=>a.value),['小明','某角色','']);
@@ -791,10 +791,11 @@ test('two submissions compete for one remaining signup slot',async()=>{
   const made=await call(env,'/api/projects/'+pid+'/signups',{method:'POST',token,
     body:{kind:'cos',config:{title:'Capacity',fields:[{label:'ID',required:true}]}}});
   const form=made.data.form;
+  const revision=(await call(env,'/api/signup/'+form.token)).data.revision;
   await env.DB.prepare(`INSERT INTO signup_entries(id,form_id,data_json,created_at)
     WITH RECURSIVE rows(n) AS (SELECT 1 UNION ALL SELECT n+1 FROM rows WHERE n<499)
     SELECT 'existing-'||n,?,'{}','2026-01-01' FROM rows`).bind(form.id).run();
-  const submit=()=>call(env,'/api/signup/'+form.token,{method:'POST',body:{values:{f1:'last'}}});
+  const submit=()=>call(env,'/api/signup/'+form.token,{method:'POST',body:{values:{f1:'last'},revision}});
   const results=await Promise.all([submit(),submit()]);
   assert.deepEqual(results.map(r=>r.status).sort(),[201,429]);
   const path='/api/projects/'+pid+'/signups';
@@ -1012,7 +1013,10 @@ test('admission slots are independent of submission capacity',async()=>{
   const config={fields:[{label:'Name'}],admissionLimit:1};
   const form=(await post(path,{config})).data.form;
   const manage=path+'/'+form.id,publicUrl='/api/signup/'+form.token;
-  const submit=()=>call(env,publicUrl,{method:'POST',body:{values:{f1:'A'}}});
+  const submit=async()=>{
+    const info=await call(env,publicUrl);
+    return call(env,publicUrl,{method:'POST',body:{values:{f1:'A'},revision:info.data.revision}});
+  };
   const entries=async()=> (await call(env,manage+'/entries',{token})).data.entries;
   const change=(id,status)=>post(manage+'/entries/'+id,{status});
   assert.equal((await post(manage,{config:{admissionLimit:0}})).status,400);
@@ -1210,4 +1214,70 @@ test('moving a project to the recycle bin closes its public questions',async()=>
   assert.equal((await call(env,'/api/ask/'+slug,{method:'POST',body:{text:'still accepting?'}})).status,404);
   assert.equal((await request('/api/projects/'+project+'/restore','POST')).status,200);
   assert.equal((await call(env,'/api/ask/'+slug)).data.enabled,true,'restoring the project keeps its question setting');
+});
+
+test('sign-up field ids survive edits and a stale page cannot submit into new questions',async()=>{
+  const env=createEnv(),{token}=await signUp(env,'signup-version-owner');
+  const pid=await newProject(env,token,'Versioned signup');
+  const base='/api/projects/'+pid+'/signups';
+  const created=await call(env,base,{method:'POST',token,body:{kind:'custom',
+    config:{title:'报名',fields:[{label:'姓名',required:true},{label:'角色'},{label:'联系方式'}]}}});
+  assert.equal(created.status,201);
+  const form=created.data.form;
+  assert.deepEqual(form.config.fields.map(f=>f.key),['f1','f2','f3']);
+  assert.equal(form.revision,0);
+  const publicUrl='/api/signup/'+form.token;
+  assert.equal((await call(env,publicUrl)).data.revision,0);
+  assert.equal((await call(env,publicUrl,{method:'POST',body:{revision:0,values:{f1:'小明',f2:'兔子',f3:'wx'}}})).status,201);
+
+  const edited=await call(env,base+'/'+form.id,{method:'POST',token,body:{config:{...form.config,fields:[
+    {key:'f2',label:'角色'},{key:'f3',label:'联系方式'},{label:'作品链接'}
+  ]}}});
+  assert.equal(edited.status,200);
+  const next=edited.data.form;
+  assert.deepEqual(next.config.fields.slice(0,2).map(f=>f.key),['f2','f3']);
+  const newKey=next.config.fields[2].key;
+  assert.ok(!['f1','f2','f3'].includes(newKey),'a new question gets a new permanent id');
+  assert.equal(next.revision,1);
+
+  const stale=await call(env,publicUrl,{method:'POST',body:{revision:0,values:{f2:'兔子',f3:'wx',[newKey]:'link'}}});
+  assert.equal(stale.status,409);
+  assert.equal(stale.data.code,'FORM_CHANGED');
+  assert.equal((await call(env,base+'/'+form.id+'/entries',{token})).data.entries.length,1);
+  assert.equal((await call(env,publicUrl,{method:'POST',body:{revision:1,values:{f2:'兔子',f3:'wx',[newKey]:'link'}}})).status,201);
+
+  const entries=(await call(env,base+'/'+form.id+'/entries',{token})).data.entries;
+  assert.equal(entries.length,2);
+  const first=entries.find(e=>e.fields.some(f=>f.id==='f1'));
+  assert.equal(first.fields.find(f=>f.id==='f1').label,'姓名');
+  assert.equal(first.answers.find(a=>a.fieldId==='f1').value,'小明');
+  const latest=entries.find(e=>e.fields.some(f=>f.id===newKey));
+  assert.equal(latest.answers.find(a=>a.fieldId===newKey).value,'link');
+
+  const {exportCsv}=await import('../../admin/signup-export.js');
+  const lines=exportCsv(next,entries).replace(/^\uFEFF/,'').split('\r\n');
+  assert.match(lines[0],/"提交时间","姓名","角色","联系方式","作品链接","状态"/);
+  assert.match(lines.find(line=>line.includes('小明')),/"小明","兔子","\twx"/);
+  const latestLine=lines.find(line=>line.includes('link'));
+  assert.match(latestLine,/"","兔子","\twx","link","待审核"$/);
+});
+
+test('waitlisted signups are distinguishable on the stored entry',async()=>{
+  const env=createEnv(),{token}=await signUp(env,'signup-waitlist-owner');
+  const pid=await newProject(env,token,'Waitlist source');
+  const base='/api/projects/'+pid+'/signups';
+  const created=await call(env,base,{method:'POST',token,body:{kind:'custom',
+    config:{title:'候补',fields:[{label:'姓名'}],admissionLimit:1,allowWaitlist:true}}});
+  const form=created.data.form,publicUrl='/api/signup/'+form.token;
+  const submit=name=>call(env,publicUrl,{method:'POST',body:{revision:0,values:{f1:name}}});
+  assert.equal((await submit('Alice')).status,201);
+  let entries=(await call(env,base+'/'+form.id+'/entries',{token})).data.entries;
+  const alice=entries.find(e=>e.answers.some(a=>a.value==='Alice'));
+  assert.equal((await call(env,base+'/'+form.id+'/entries/'+alice.id,{method:'POST',token,body:{status:'approved'}})).status,200);
+  const second=await submit('Bob');
+  assert.equal(second.status,201);
+  assert.equal(second.data.waitlisted,true);
+  entries=(await call(env,base+'/'+form.id+'/entries',{token})).data.entries;
+  assert.equal(entries.find(e=>e.answers.some(a=>a.value==='Alice')).waitlisted,false);
+  assert.equal(entries.find(e=>e.answers.some(a=>a.value==='Bob')).waitlisted,true);
 });

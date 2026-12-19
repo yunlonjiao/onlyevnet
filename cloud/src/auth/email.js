@@ -60,9 +60,7 @@ export async function sendEmail(env, {to, subject, html, text}) {
   const key = String(env.RESEND_API_KEY || '').trim();
   if (!key) {
     if (String(env.EMAIL_DEV_MODE || '') === '1') return {delivered: false, dev: true};
-    const error = new Error('邮件服务暂未配置，请联系管理员。');
-    error.status = 503;
-    throw error;
+    throw Object.assign(new Error('邮件服务暂未配置，请联系管理员。'), {status: 503});
   }
   const from = String(env.EMAIL_FROM || 'OnlyEvent <no-reply@onlyevent.cn>');
   const response = await fetch('https://api.resend.com/emails', {
@@ -73,9 +71,7 @@ export async function sendEmail(env, {to, subject, html, text}) {
   if (!response.ok) {
     const detail = await response.text().catch(() => '');
     console.error('[OnlyEvent email]', response.status, detail.slice(0, 300));
-    const error = new Error('邮件发送失败，请稍后重试。');
-    error.status = 502;
-    throw error;
+    throw Object.assign(new Error('邮件发送失败，请稍后重试。'), {status: 502});
   }
   return {delivered: true};
 }

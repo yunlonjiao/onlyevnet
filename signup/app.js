@@ -6,9 +6,14 @@
   let info=null;
   async function load(){
     if(!token){show('链接不完整','请向主办方重新要一份报名链接。');return}
-    let res,data;
-    try{res=await fetch(api);data=await res.json()}catch{show('连不上','请检查网络后刷新页面。');return}
-    if(!res.ok||!data.ok){show('这个报名链接无效','请向主办方确认链接是否正确。');return}
+    let res,data={};
+    try{res=await fetch(api);data=await res.json().catch(()=>({}))}catch{show('暂时连不上报名服务','请检查网络后刷新页面重试。');return}
+    if(!res.ok||!data.ok){
+      if(res.status===404)show('这个报名链接无效','请向主办方确认链接是否正确。');
+      else if(res.status>=500)show('报名服务暂时不可用','请稍后再刷新页面，链接仍然有效。');
+      else show('暂时无法打开报名表',data.error||'请稍后再刷新页面重试。');
+      return;
+    }
     info=data;
     document.title=data.title+' · '+data.eventName;
     if(!data.open){show('报名已关闭','这个报名表现在不接受新的报名。');return}
@@ -32,12 +37,17 @@
     e.preventDefault();
     const values={};document.querySelectorAll('#fields [data-key]').forEach(i=>{values[i.dataset.key]=i.value.trim()});
     for(const f of info.fields)if(f.required&&!values[f.key]){msg('请填写：'+f.label,'error');return}
-    $('#submitBtn').disabled=true;msg('');
+    const button=$('#submitBtn');button.disabled=true;msg('');
     try{
-      const res=await fetch(api,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({values})}),data=await res.json().catch(()=>({}));
-      if(!res.ok)throw new Error(data.error||'提交失败，请稍后再试');
+      const res=await fetch(api,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({values,revision:info.revision})});
+      const data=await res.json().catch(()=>({}));
+      if(!res.ok){
+        if(data.code==='FORM_CHANGED'){msg(data.error||'报名表刚刚有更新，请刷新页面后重新确认填写内容。','error');return}
+        msg(data.error||(res.status>=500?'报名服务暂时不可用，请稍后再试。':'提交失败，请稍后再试。'),'error');return;
+      }
       show(data.waitlisted?'候补报名已提交':'已提交','主办方审核后会联系你。可以关闭这个页面了。');
-    }catch(err){msg(err.message,'error');$('#submitBtn').disabled=false}
+    }catch(err){msg('现在连不上报名服务，请检查网络后重试。','error')}
+    finally{button.disabled=false}
   });
   load();
 })();

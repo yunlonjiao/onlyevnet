@@ -62,3 +62,48 @@
   现有测试覆盖的是「删除执行期间被重新引用」的可复现路径，不代表彻底消除分布式竞态。
 - C03（放弃投稿的暂存图片）、C04（注销账号与项目删除的素材口径）、C05（引用关系索引化）、
   C06（历史版本图片清单）仍保持原状；回滚发布的同类竞态尚未加守卫。
+
+## 2. 版本化数据契约
+
+### 报名表单字段永久 ID 与提交快照（D01、D02）
+- 迁移 `0008_signup_revision.sql` / `schema.sql`：`signup_forms.revision`。
+- `cloud/src/forms/signup.js`：编辑时保留已有字段的 `key`，新增字段用新的唯一 key，不再按位置重排；
+  只有 `signupCreate`（没有历史）继续给出 f1..fN。
+- 提交必须带页面渲染时的 `revision`。服务端在同一 INSERT 中再校验一次 `f.revision`；
+  过期页面返回 409 `FORM_CHANGED`，不会把旧页面的答案交给新问题。公开页保留已填内容并提示刷新。
+- 每条新报名在 `data_json` 写入 `fields`（字段 ID 与提交时标签）和 `answers[].fieldId`。
+  `signupEntries` 返回这两个字段；旧报名没有快照，继续兼容读取。
+- 管理端表单编辑保留 key；导出逻辑抽到纯模块 `admin/signup-export.js`：
+  列按永久字段 ID 聚合，已删除字段保留历史列，重命名字段采用最新标签；
+  旧报名按唯一标签匹配，再退回原来的位置映射。
+- 测试：`quality/tests/signup-export.test.mjs`（3 项）、`api-test.mjs`
+  「sign-up field ids survive edits and a stale page cannot submit into new questions」。
+
+### 候补来源（D03）
+- 候补报名在 `signup_entries.data_json.waitlisted` 写入标记，管理端条目显示「候补」。
+- 测试：`api-test.mjs`「waitlisted signups are distinguishable on the stored entry」。
+
+### 一次提交（D04）
+- `signupUpdate` 将 config、open、revision 合并为一条 UPDATE；录取名额条件也在这条语句里。
+  名额校验不通过时开关与 revision 均保持不变。
+
+### 公开页错误区分（D05）
+- `signup/app.js` 区分：404 链接无效、5xx 服务暂时不可用、网络失败、409 表单已更新。
+  表单已更新或服务异常时保留已填写内容并恢复按钮。
+- 浏览器测试：`admin-project-pages.spec.mjs`
+  「public signup keeps values when the form changes and separates outages from invalid links」。
+
+### 类型检查范围（F03 第一步）
+- 新增 `studio/shared/contracts.js`（只有 JSDoc typedef：ProjectState、PublishedSnapshot、SiteRecord、
+  SignupField、SignupForm、SignupEntry），`admin/signup-export.js` 使用这些类型。
+- 新增 `quality/tsconfig.cloud.json`：从 `cloud/src/worker.js` 出发检查全部 Worker 源文件；
+  修复原有 4 个类型错误（email error.status、api 路由元组、caches.default）。
+- 新增 `quality/tsconfig.contracts.json`；`quality/package.json` 的 check 现在包含
+  `typecheck:cloud` 与 `typecheck:shared`。
+- 验证：architecture、css ratchet、duplication、renderer/editor/cloud/shared 四个 tsc、renderer contract 全部通过；
+  quality 单元测试 125 项通过；目标浏览器用例（admin-project-pages 3 项、growth-tools）通过；
+  cloud `npm test` 通过（含构建与预算检查）。
+
+### Phase 2 仍未覆盖
+- `admin/`、`collect/`、`signup/`、`studio/app.js` 尚未纳入严格 tsc 工程，类型仍是渐进式。
+- 公开页是刷新提示而不是在页内重放旧版字段；旧报名数据与更新后标签的识别依赖唯一标签/位置回退。

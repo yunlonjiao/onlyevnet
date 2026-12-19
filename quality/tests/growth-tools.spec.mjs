@@ -185,7 +185,14 @@ test('sign-up forms can be created, filled by a visitor, reviewed and exported',
   await expect(page.locator('.signup-link code')).toContainText('/signup/?t=');
   const token=(await page.locator('.signup-link code').innerText()).match(/t=([a-f0-9]{20})/)[1];
   const {default:worker}=await import('../../cloud/src/worker.js');
-  const submit=values=>worker.fetch(new Request('https://convention-publisher.onlyevents.workers.dev/api/signup/'+token,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({values})}),cloud.env);
+  const info=async()=>{
+    const res=await worker.fetch(new Request('https://convention-publisher.onlyevents.workers.dev/api/signup/'+token),cloud.env);
+    return res.json();
+  };
+  const submit=async values=>{
+    const revision=(await info()).revision;
+    return worker.fetch(new Request('https://convention-publisher.onlyevents.workers.dev/api/signup/'+token,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({values,revision})}),cloud.env);
+  };
   expect((await submit({f1:'小明',f2:'某角色',f3:'qq123'})).status).toBe(201);
   await page.locator('#signupRefresh').click();
   await expect(page.locator('#signupCount')).toHaveText('1');

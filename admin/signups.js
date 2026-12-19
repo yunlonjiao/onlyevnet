@@ -1,5 +1,7 @@
 /* 报名管理: COS, photographer, volunteer or custom sign-up forms with one public link each. */
 import {listSignups,createSignup,updateSignup,deleteSignup,listSignupEntries,setSignupEntryStatus,deleteSignupEntry,signupLink} from '/studio/publisher.js';
+import {exportCsv,SIGNUP_STATUS} from './signup-export.js';
+export {exportCsv};
 
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 export const SIGNUP_PRESETS={
@@ -8,8 +10,6 @@ export const SIGNUP_PRESETS={
   volunteer:{label:'志愿者申请',title:'志愿者申请',intro:'想来帮忙的朋友，说一下你能来的时间。',fields:[['昵称 / 姓名',1],['能参加的时间段',1],['以前帮忙的经验',0,1],['联系方式（QQ 或微信）',1]]},
   custom:{label:'自定义',title:'报名',intro:'',fields:[['昵称',1],['联系方式',1]]}
 };
-const STATUS={pending:'待审核',approved:'已通过',rejected:'已拒绝',cancelled:'已取消'};
-const csvCell=v=>'"'+String(v??'').replace(/"/g,'""')+'"';
 const toConfig=p=>({title:p.title,intro:p.intro,fields:p.fields.map(([label,required,long])=>({label,required:!!required,long:!!long}))});
 
 function signupSummary(form) {
@@ -20,13 +20,6 @@ function signupSummary(form) {
   const slots=admissionLimit?' / '+admissionLimit+' 人':' 人（不限名额）';
   const full=admissionLimit&&approved>=admissionLimit?(allowWaitlist?'，接受候补':'，已满额'):'';
   return label + ' · 共 ' + form.total + ' 份，待审核 ' + form.pending + remaining+' · 已录取 '+approved+slots+full;
-}
-
-export function exportCsv(form,entries){
-  const labels=form.config.fields.map(f=>f.label);
-  const textColumns=labels.map(l=>/联系|QQ|微信|手机|电话|账号|ID/i.test(l));
-  const rows=[['提交时间',...labels,'状态'],...entries.map(e=>[e.createdAt,...labels.map((l,i)=>{const v=(e.answers[i]&&e.answers[i].value)||'';return textColumns[i]&&v!==''?'\t'+v:v}),STATUS[e.status]||e.status])];
-  return '﻿'+rows.map(r=>r.map(csvCell).join(',')).join('\r\n');
 }
 
 // deps: {$, getProject(), cloudIdFor(project), message(text,kind), onCount(n), download(text,name), copy(text)}
@@ -71,7 +64,7 @@ export async function loadSignups(deps){
       '<div class="sf-rows">'+rows()+'</div><div class="signup-actions"><button type="button" class="quiet" data-addfield>＋ 添加填写项</button><button type="button" class="primary" data-saveform>保存</button></div></div>';
     detail.onclick=async ev=>{
       const bt=ev.target.closest('button');if(!bt)return;
-      const read=()=>{c.title=detail.querySelector('.sf-title').value;c.intro=detail.querySelector('.sf-intro').value;c.fields=[...detail.querySelectorAll('.signup-field')].map(r=>({label:r.querySelector('.sf-label').value,required:r.querySelector('.sf-req').checked,long:r.querySelector('.sf-long').checked}))};
+      const read=()=>{c.title=detail.querySelector('.sf-title').value;c.intro=detail.querySelector('.sf-intro').value;c.fields=[...detail.querySelectorAll('.signup-field')].map(r=>{const prev=c.fields[Number(r.dataset.i)];return {key:prev?.key,label:r.querySelector('.sf-label').value,required:r.querySelector('.sf-req').checked,long:r.querySelector('.sf-long').checked}})};
       if(bt.dataset.rm!==undefined){read();c.fields.splice(Number(bt.dataset.rm),1);detail.querySelector('.sf-rows').innerHTML=rows()}
       else if(bt.hasAttribute('data-addfield')){read();if(c.fields.length>=8){message('一个报名表最多 8 个填写项。','error');return}c.fields.push({label:'',required:false,long:false});detail.querySelector('.sf-rows').innerHTML=rows()}
       else if(bt.hasAttribute('data-saveform')){
@@ -94,7 +87,7 @@ export async function loadSignups(deps){
     const perPage=20,totalPages=Math.max(1,Math.ceil(entries.length/perPage)),current=Math.min(Math.max(1,Number(page)||1),totalPages),shown=entries.slice((current-1)*perPage,current*perPage);
     const pager=totalPages>1?'<div class="signup-pager"><button type="button" class="quiet" data-entry-page="'+(current-1)+'" '+(current===1?'disabled':'')+'>上一页</button><span>第 '+current+' / '+totalPages+' 页 · 共 '+entries.length+' 份</span><button type="button" class="quiet" data-entry-page="'+(current+1)+'" '+(current===totalPages?'disabled':'')+'>下一页</button></div>':'';
     detail.innerHTML='<div class="signup-actions"><button type="button" class="quiet" data-export>导出名单</button><span class="signup-entry-count">共 '+entries.length+' 份</span></div>'+pager+shown.map(en=>
-      '<div class="signup-entry is-'+en.status+'" data-eid="'+esc(en.id)+'"><div class="signup-answers">'+en.answers.map(a=>'<span><small>'+esc(a.label)+'</small>'+esc(a.value||'—')+'</span>').join('')+'</div><div class="signup-actions"><em>'+(STATUS[en.status]||en.status)+'</em>'+
+      '<div class="signup-entry is-'+en.status+'" data-eid="'+esc(en.id)+'"><div class="signup-answers">'+en.answers.map(a=>'<span><small>'+esc(a.label)+'</small>'+esc(a.value||'—')+'</span>').join('')+'</div><div class="signup-actions"><em>'+(SIGNUP_STATUS[en.status]||en.status)+(en.waitlisted?' · 候补':'')+'</em>'+
       (en.status!=='approved'?'<button type="button" class="quiet" data-st="approved">通过</button>':'')+(en.status!=='rejected'?'<button type="button" class="quiet" data-st="rejected">拒绝</button>':'')+
       (en.status==='approved'?'<button type="button" class="quiet" data-st="cancelled">取消录取</button>':'')+'<button type="button" class="quiet" data-del>删除</button></div></div>').join('')+pager;
     detail.onclick=async ev=>{

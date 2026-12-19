@@ -8,19 +8,36 @@ import { collectText } from './text.js';
 
 /* ---- sign-up forms ---- */
 const SIGNUP_MAX_FORMS=8,SIGNUP_MAX_ENTRIES=500,SIGNUP_MAX_FIELDS=8,SIGNUP_KINDS=new Set(['cos','photographer','volunteer','custom']);
-function cleanSignupConfig(c){
+const FIELD_KEY=/^f[A-Za-z0-9_-]{1,40}$/;
+function newFieldKey(){return 'f'+crypto.randomUUID().replace(/-/g,'').slice(0,12)}
+/**
+ * Normalise a form config. Field keys are permanent ids: editing a form keeps
+ * every existing key and gives a new question a fresh key. `previous` is
+ * omitted only when creating a form, which keeps the original f1..fN names.
+ */
+function cleanSignupConfig(c,previous=null){
   c=c&&typeof c==='object'?c:{};
   const fields=[];
-  for(const f of (Array.isArray(c.fields)?c.fields:[]).slice(0,SIGNUP_MAX_FIELDS)){
+  const incoming=Array.isArray(c.fields)?c.fields.slice(0,SIGNUP_MAX_FIELDS):[];
+  for(const [index,f] of incoming.entries()){
     const label=collectText(f?.label,30);if(!label)continue;
-    fields.push({key:'f'+(fields.length+1),label,required:!!f.required,long:!!f.long});
+    const raw=typeof f?.key==='string'&&FIELD_KEY.test(f.key)?f.key:'';
+    let key=raw&&!fields.some(x=>x.key===raw)?raw:'';
+    // Older admin pages did not send keys: keep the same slot's identity.
+    if(!key&&previous){
+      const prior=previous[index]?.key;
+      if(prior&&FIELD_KEY.test(prior)&&!fields.some(x=>x.key===prior))key=prior;
+    }
+    if(!key)key=previous?newFieldKey():'f'+(fields.length+1);
+    while(fields.some(x=>x.key===key))key=newFieldKey();
+    fields.push({key,label,required:!!f.required,long:!!f.long});
   }
   const admissionLimit=c.admissionLimit??null;
   if(admissionLimit!==null&&(!Number.isInteger(admissionLimit)||admissionLimit<1||admissionLimit>SIGNUP_MAX_ENTRIES))
     throw new ApiError(400,'INVALID_ADMISSION_LIMIT','录取名额应为 1 到 '+SIGNUP_MAX_ENTRIES+' 的整数，留空不限');
   return {admissionLimit,allowWaitlist:c.allowWaitlist===true,title:collectText(c.title,40)||'报名',intro:collectText(c.intro,200),fields};
 }
-const signupView=r=>{let config={};try{config=JSON.parse(r.config_json)}catch{}return {id:r.id,kind:r.kind,token:r.token,open:!!r.open,config}};
+const signupView=r=>{let config={};try{config=JSON.parse(r.config_json)}catch{}return {id:r.id,kind:r.kind,token:r.token,open:!!r.open,revision:Number(r.revision)||0,config}};
 async function ownedSignup(env,pid,fid){return env.DB.prepare('SELECT * FROM signup_forms WHERE id=? AND project_id=?').bind(fid,pid).first()}
 export async function signupList(req,env,pid){
   await ownedProject(req,env,pid);
@@ -49,23 +66,30 @@ export async function signupUpdate(req,env,pid,fid){
   const form=await ownedSignup(env,pid,fid);if(!form)return json({ok:false,error:'没有找到这个报名表'},404);
   if(req.method==='DELETE'){await env.DB.prepare('DELETE FROM signup_forms WHERE id=?').bind(fid).run();return json({ok:true})}
   const b=await bodyJson(req);
+  const current=signupView(form).config;
+  let config=current;
   if(b.config!==undefined){
-    const config=cleanSignupConfig({...signupView(form).config,...b.config});
+    config=cleanSignupConfig({...current,...b.config},Array.isArray(current.fields)?current.fields:[]);
     if(!config.fields.length)return json({ok:false,error:'至少要有一个填写项'},400);
-    const saved=await env.DB.prepare(
-      "UPDATE signup_forms SET config_json=? WHERE id=? AND (? IS NULL OR "+
-      "(SELECT COUNT(*) FROM signup_entries WHERE form_id=? AND status='approved')<=?) RETURNING id"
-    ).bind(JSON.stringify(config),fid,config.admissionLimit,fid,config.admissionLimit).first();
-    if(!saved)return json({ok:false,error:'名额不能低于已录取人数'},409);
   }
-  if(b.open!==undefined)await env.DB.prepare('UPDATE signup_forms SET open=? WHERE id=?').bind(b.open?1:0,fid).run();
+  const configJson=JSON.stringify(config);
+  const changed=configJson!==JSON.stringify(current)?1:0;
+  const open=b.open!==undefined?(b.open?1:0):(form.open?1:0);
+  const limit=config.admissionLimit??null;
+  // Config and the open switch commit in one UPDATE. A rejected admission limit
+  // leaves the switch and the revision untouched as well.
+  const saved=await env.DB.prepare(
+    "UPDATE signup_forms SET config_json=?,open=?,revision=revision+? WHERE id=? AND "+
+    "(? IS NULL OR (SELECT COUNT(*) FROM signup_entries WHERE form_id=? AND status='approved')<=?) RETURNING id"
+  ).bind(configJson,open,changed,fid,limit,fid,limit).first();
+  if(!saved)return json({ok:false,error:'名额不能低于已录取人数'},409);
   return json({ok:true,form:signupView(await ownedSignup(env,pid,fid))});
 }
 export async function signupEntries(req,env,pid,fid){
   await ownedProject(req,env,pid);
   if(!await ownedSignup(env,pid,fid))return json({ok:false,error:'没有找到这个报名表'},404);
   const {results=[]}=await env.DB.prepare('SELECT id,data_json,status,created_at FROM signup_entries WHERE form_id=? ORDER BY created_at DESC LIMIT 500').bind(fid).all();
-  return json({ok:true,entries:results.map(r=>{let data={};try{data=JSON.parse(r.data_json)}catch{}return {id:r.id,status:r.status,createdAt:r.created_at,answers:data.answers||[]}})});
+  return json({ok:true,entries:results.map(r=>{let data={};try{data=JSON.parse(r.data_json)}catch{}return {id:r.id,status:r.status,createdAt:r.created_at,answers:data.answers||[],fields:Array.isArray(data.fields)?data.fields:[],waitlisted:!!data.waitlisted}})});
 }
 export async function signupEntryUpdate(req,env,pid,fid,eid){
   await ownedProject(req,env,pid);
@@ -90,7 +114,7 @@ async function signupPublicForm(env,token){
 export async function signupInfo(req,env,token){
   const f=await signupPublicForm(env,token);if(!f)return json({ok:false,error:'这个报名链接无效'},404);
   const v=signupView(f);
-  return json({ok:true,open:v.open,capacityFull:f.total>=SIGNUP_MAX_ENTRIES,
+  return json({ok:true,open:v.open,revision:v.revision,capacityFull:f.total>=SIGNUP_MAX_ENTRIES,
     admissionFull:v.config.admissionLimit!=null&&f.approved>=v.config.admissionLimit,
     allowWaitlist:!!v.config.allowWaitlist,eventName:f.project_name,title:v.config.title,intro:v.config.intro,fields:v.config.fields.map(x=>({key:x.key,label:x.label,required:x.required,long:x.long}))},200,{'cache-control':'no-store'});
 }
@@ -98,18 +122,29 @@ export async function signupSubmit(req,env,token){
   await rateLimit(env,'signup:'+clientIp(req),20,3600);
   const f=await signupPublicForm(env,token);if(!f)return json({ok:false,error:'这个报名链接无效'},404);
   if(!f.open)return json({ok:false,error:'报名已经关闭'},403);
-  const config=signupView(f).config,values=(await bodyJson(req)).values||{},answers=[];
+  const body=await bodyJson(req);
+  // The page sends the revision it rendered. A config change in between must
+  // not be interpreted as the old questions in new positions.
+  if(Number(body.revision)!==Number(f.revision))
+    return json({ok:false,code:'FORM_CHANGED',error:'报名表刚刚有更新，请刷新页面后重新确认填写内容。',revision:Number(f.revision)||0},409);
+  const config=signupView(f).config,values=body.values||{},answers=[];
   for(const field of config.fields){
     const value=collectText(values[field.key],field.long?500:100);
     if(field.required&&!value)return json({ok:false,error:'请填写：'+field.label},400);
-    answers.push({label:field.label,value});
+    answers.push({fieldId:field.key,label:field.label,value});
   }
-  const inserted=await insertSignup(env.DB,f.id,answers,SIGNUP_MAX_ENTRIES);
+  const snapshot={answers,fields:config.fields.map(field=>({id:field.key,label:field.label}))};
+  const inserted=await insertSignup(env.DB,f.id,snapshot,SIGNUP_MAX_ENTRIES,Number(f.revision)||0);
   if(!inserted){
     const current=await signupPublicForm(env,token);
-    if(!current?.open)return json({ok:false,error:'报名已经关闭'},403);
+    if(!current)return json({ok:false,error:'这个报名链接无效'},404);
+    if(Number(current.revision)!==Number(f.revision))
+      return json({ok:false,code:'FORM_CHANGED',error:'报名表刚刚有更新，请刷新页面后重新确认填写内容。',revision:Number(current.revision)||0},409);
+    if(!current.open)return json({ok:false,error:'报名已经关闭'},403);
     if(current.total<SIGNUP_MAX_ENTRIES)return json({ok:false,error:'录取名额已满'},409);
     return json({ok:false,error:'报名表已达到提交上限，请联系主办方'},429);
   }
+  if(inserted.waitlisted)
+    await env.DB.prepare("UPDATE signup_entries SET data_json=json_set(data_json,'$.waitlisted',1) WHERE id=?").bind(inserted.id).run();
   return json({ok:true,waitlisted:!!inserted.waitlisted},201);
 }

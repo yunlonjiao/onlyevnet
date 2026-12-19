@@ -59,6 +59,7 @@ const endpoints = new Map(Object.entries({
   '/api/sites': {GET:listSites, POST:createSite}
 }));
 
+/** @type {Array<[RegExp, Record<string, Function>]>} */
 const resourceRoutes = [
   [/^\/api\/signup\/([a-f0-9]+)$/, {GET:signupInfo, POST:signupSubmit}],
   [/^\/api\/ask\/([a-zA-Z0-9_-]+)$/, {GET:askPublic, POST:askSubmit}],

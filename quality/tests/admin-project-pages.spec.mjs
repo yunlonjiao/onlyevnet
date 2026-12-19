@@ -75,3 +75,23 @@ test('public signup distinguishes waitlisting from submission capacity',async({p
   await page.reload();
   await expect(page.locator('#stateTitle')).toHaveText('报名表已达到提交上限');
 });
+
+test('public signup keeps values when the form changes and separates outages from invalid links',async({page})=>{
+  await page.route('**/api/signup/**',route=>route.fulfill({status:503,json:{ok:false,error:'服务暂时维护'}}));
+  await page.goto('/signup/index.html?t=0123456789abcdef0123');
+  await expect(page.locator('#stateTitle')).toHaveText('报名服务暂时不可用');
+  await page.unroute('**/api/signup/**');
+  await page.route('**/api/signup/**',route=>{
+    if(route.request().method()==='GET')return route.fulfill({json:{ok:true,title:'报名',eventName:'展会',fields:[{key:'f1',label:'姓名',required:true,long:false}],open:true,revision:2}});
+    return route.fulfill({status:409,json:{ok:false,code:'FORM_CHANGED',error:'报名表刚刚有更新，请刷新页面后重新确认填写内容。',revision:3}});
+  });
+  await page.goto('/signup/index.html?t=0123456789abcdef0123');
+  await page.locator('#fields input').fill('小明');
+  await page.getByRole('button',{name:'提交报名'}).click();
+  await expect(page.locator('#formMsg')).toContainText('报名表刚刚有更新');
+  await expect(page.locator('#fields input')).toHaveValue('小明');
+  await page.unroute('**/api/signup/**');
+  await page.route('**/api/signup/**',route=>route.fulfill({status:404,json:{ok:false,error:'这个报名链接无效'}}));
+  await page.reload();
+  await expect(page.locator('#stateTitle')).toHaveText('这个报名链接无效');
+});
