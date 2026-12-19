@@ -11,7 +11,7 @@ import {venueMapList,mapCarouselMarkup,bindMapCarousels} from '/studio/renderer/
 import {catalogueBookData,mountCatalogueBook} from '/studio/renderer/catalogue-book-lazy.js';
 import {ticketMarkup,guestMarkup,scheduleMarkup,updateMarkup,sponsorMarkup,boothMarkup,productMarkup,guideMarkup,communityMarkup,mapLinkMarkup} from '/studio/renderer/ip-only-component-adapters-lazy.js';
 import {createImageLightbox} from '/studio/renderer/image-lightbox.js';
-import {visitorWishlistKey,normalizeVisitorWishlist,visibleDirectoryPage,visitorBoothDetailHtml} from '/studio/renderer/visitor-state.js';
+import {visitorWishlistKey,normalizeVisitorWishlist,visibleDirectoryPage,visitorBoothDetailHtml,visitorDirectorySearch} from '/studio/renderer/visitor-state.js';
 export function createCollections({qs:$,qsa:qa,escapeHtml:esc,getState,getMode,send}){
   const mount=(name,fallback)=>$('[data-oe-mount="'+name+'"]')||(fallback?$(fallback):null);
 
@@ -218,9 +218,7 @@ export function createCollections({qs:$,qsa:qa,escapeHtml:esc,getState,getMode,s
       return result.wish;
     }catch{return {booths:[],products:[]}}
   }
-  function normalizeDirectorySearch(value){
-    return String(value??'').normalize('NFKC').toLocaleLowerCase().replace(/\s+/g,' ').trim();
-  }
+  const normalizeDirectorySearch=visitorDirectorySearch;
   function renderBooths(){
     const state=getState(),box=mount('booths','#booths .booth-directory-rich');if(!box)return;
     const previousView=box.dataset.directoryView==='products'?'products':'booths';

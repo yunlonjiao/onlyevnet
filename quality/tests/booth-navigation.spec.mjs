@@ -219,6 +219,32 @@ test('exported visitor page shares the wishlist and directory behavior with the 
   expect(errors).toEqual([]);
 });
 
+test('exported visitor page opens booth detail with the shared markup',async({page,browser})=>{
+  await expect(page.frameLocator('#liveFrame').locator('.hero')).toBeVisible();
+  const html=await page.evaluate(()=>new Promise(resolve=>{
+    addEventListener('message',e=>{if(e.data?.type==='OE_EXPORT_HTML_RESULT')resolve(e.data.html)});
+    document.querySelector('#liveFrame').contentWindow.postMessage({type:'OE_EXPORT_HTML'},location.origin);
+  }));
+  const visitor=await browser.newPage({viewport:{width:1440,height:900}});
+  const errors=[];visitor.on('pageerror',e=>errors.push(e.message));
+  try{
+    await visitor.route('**/exported-booth.html',route=>route.fulfill({status:200,contentType:'text/html; charset=utf-8',body:html}));
+    await visitor.goto(new URL('/exported-booth.html',page.url()).href);
+    await visitor.evaluate(()=>document.querySelector('#skip')?.click());
+    await visitor.locator('.quick [data-page-link="booths"]').first().click();
+    const card=visitor.locator('#booths [data-directory-grid="booths"] [data-directory-card][data-kind="booth"]').first();
+    const name=(await card.locator('h3').first().innerText()).trim();
+    await card.click({position:{x:6,y:6}});
+    const dialog=visitor.locator('dialog#oeBoothDetail');
+    await expect(dialog).toBeVisible();
+    await expect(dialog.locator('.oe-booth-detail-kicker')).toHaveText('BOOTH DETAIL');
+    await expect(dialog.locator('h2')).toHaveText(name);
+    await dialog.locator('.oe-booth-detail-close').click();
+    await expect(dialog).not.toBeVisible();
+  } finally { await visitor.close(); }
+  expect(errors).toEqual([]);
+});
+
 test('entry animation stays static until play and exits after playback',async({page})=>{
   const frame=page.frameLocator('#liveFrame');
   await page.goto('/studio/');

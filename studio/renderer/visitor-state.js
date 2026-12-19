@@ -18,6 +18,11 @@ export function normalizeVisitorWishlist(raw,state){
   return {wish,changed:wish.booths.length!==boothList.length||wish.products.length!==productList.length};
 }
 
+/** Search text shared by booth/product card data and directory queries. */
+export function visitorDirectorySearch(value){
+  return String(value??'').normalize('NFKC').toLocaleLowerCase().replace(/\s+/g,' ').trim();
+}
+
 /**
  * Filter and paginate one directory view. `items` are plain records, so the same
  * calculation serves preview DOM cards and the exported page.

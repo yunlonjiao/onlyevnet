@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {visitorWishlistKey,normalizeVisitorWishlist,visibleDirectoryPage,visitorBoothDetailHtml} from '../../studio/renderer/visitor-state.js';
+import {visitorWishlistKey,normalizeVisitorWishlist,visibleDirectoryPage,visitorBoothDetailHtml,visitorDirectorySearch} from '../../studio/renderer/visitor-state.js';
 
 test('visitor wishlist drops ids that no longer exist in the project',()=>{
   const state={eventName:'Spring Expo',booths:[{id:'b1',products:[{id:'p1'}]},{id:'b2',products:[]}]};
@@ -12,6 +12,7 @@ test('visitor wishlist drops ids that no longer exist in the project',()=>{
 });
 
 test('visitor directory search and pagination is one calculation for preview and export',()=>{
+  assert.equal(visitorDirectorySearch('  ＡＢＣ  画集 '),'abc 画集');
   const items=[
     {boothId:'b1',search:'社团 一 画集'},
     {boothId:'b2',search:'社团 二 手作'},

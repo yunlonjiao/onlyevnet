@@ -238,3 +238,16 @@
 - 验证：quality 单元 128 项通过；cloud `npm test` 通过（60 项 API/迁移 + 构建配置检查）；
   editor tsc、architecture 通过。预览相关浏览器用例 `booth-navigation`、`content-stress`、
   `mobile-boot`、`production-features` 通过，`checklist-complete` 从 quality 目录重跑 10 项通过。
+## 10. 后续补充：目录搜索归一化共享与终态全量回归
+
+- `visitorDirectorySearch` 提取到 `visitor-state.js`；预览 `collections.js` 与导出 runtime 共用同一份搜索文本归一化，
+  删除导出文件中的内联副本；`visitor-state` 单元测试加入全角/空白归一化断言。
+- 新增浏览器用例「exported visitor page opens booth detail with the shared markup」：
+  在真实 http 源加载导出的 HTML，打开摊位详情弹窗并验证标题、BOOTH DETAIL 文案和关闭动作。
+- **终态全量浏览器回归**（`OE_SKIP_VISUAL=1 OE_SHARDS=4 node quality/scripts/run-smoke-shards.mjs`）：
+  shard 1/2/3/4 = **101 / 109 / 90 / 82**，合计 **382 项通过**，用时 20.6 分钟，0 失败。
+- `cloud npm test` 通过（60 项 API/迁移测试 + sync-web 构建 + 配置检查）；
+  `node tools/check-duplication.mjs`、`tools/check-architecture.mjs` 通过；
+  `app.js` 440 行 / 100 import（基线 440 / 100），模板 ID 字面量 166（基线 166）。
+- 仍未完成（与第 9 节一致）：导出 runtime 中页面切换/地图定位/入场等手写逻辑未统一；
+  模板样式顺序未声明化；`app.js` 仍有发布/渲染消息/事件协调；C04/C05/C06 未做或需产品决定。

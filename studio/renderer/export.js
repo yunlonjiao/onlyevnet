@@ -8,7 +8,7 @@ import {mountHeroCarousel,heroCarouselItems} from '/studio/renderer/hero-carouse
 import {bindMapCarousels} from '/studio/renderer/map-carousel.js';
 import {catalogueBookData,mountCatalogueBook} from '/studio/renderer/catalogue-book.js';
 import {createImageLightbox} from '/studio/renderer/image-lightbox.js';
-import {visitorWishlistKey,normalizeVisitorWishlist,visibleDirectoryPage,visitorBoothDetailHtml} from '/studio/renderer/visitor-state.js';
+import {visitorWishlistKey,normalizeVisitorWishlist,visibleDirectoryPage,visitorBoothDetailHtml,visitorDirectorySearch} from '/studio/renderer/visitor-state.js';
 const imageLightbox=createImageLightbox({id:'oeImagePreview'});
 export function createStandaloneExporter({getState,previewStyle,runtimeExtraStyle='',escapeHtml:esc}){
   return function buildStandaloneHtml(){
@@ -73,6 +73,7 @@ export function createStandaloneExporter({getState,previewStyle,runtimeExtraStyl
       const normaliseWish=${visitorSource(normalizeVisitorWishlist)};
       const visibleDirectory=${visitorSource(visibleDirectoryPage)};
       const boothDetailHtml=${visitorSource(visitorBoothDetailHtml)};
+      const searchText=${visitorSource(visitorDirectorySearch)};
       const mods=S.modules||{},standalone=["booths","activities","guests","guide",...(S.customPages||[]).map(p=>"custom-"+p.id)],fixed=new Set(["tickets","map"]);
       const heroSrc=(matchMedia("(max-width:560px)").matches?(S.mobileHeroImage||S.heroImage):(S.heroImage||S.mobileHeroImage))||"";
       (${visitorSource(bindMapCarousels)})(document);
@@ -121,7 +122,7 @@ export function createStandaloneExporter({getState,previewStyle,runtimeExtraStyl
         qa("#activities .activity-day-tabs [data-activity-day]").forEach((x,i)=>x.classList.toggle("active",i===0));
         applyActivityFilters();
       }
-      function normalizeDirectorySearch(value){return String(value??"").normalize("NFKC").toLocaleLowerCase().replace(/\s+/g," ").trim()}
+      const normalizeDirectorySearch=searchText;
       function applyDirectory(){
         const box=$("#booths .booth-directory-rich");if(!box)return;
         const view=box.dataset.directoryView==="products"?"products":"booths";
