@@ -213,3 +213,14 @@
   共 50 项浏览器用例通过；editor tsc、architecture 通过。
 - 注意：`studio/app.js` 仍有 462 行、100 条 import 及发布/预览等事件协调，仍是渐进收口；
   未达到字面意义上的“只做装配”。
+## 8. 后续补充：booth 详情共享与单元验证
+
+- `visitor-state.js` 再增加 `visitorBoothDetailHtml(booth, state, esc)`：摊位详情弹窗 HTML 只保留一份。
+  `collections.js` 的预览弹窗与 `export.js` 的独立 runtime 都调用这份函数（后者通过 `visitorSource` 注入）。
+- 新增 1 项 visitor-state 单元测试；quality 单元测试 127 → 128 项通过。
+- `state-write-boundaries.test.mjs` 的启动期白名单加入 `studio-boot.js`（启动状态解析/归一化），
+  其余 runtime editor 模块仍禁止直接给 state 属性赋值。
+- 回归：`checklist-complete`、`content-stress`、`template-02-scrapbook`、`booth-navigation`
+  共 64 项浏览器用例通过；cloud `npm test` 通过（60 项 API/迁移测试）。
+- 本轮之后 `studio/app.js` 为 462 行 / 100 条 import（守卫基线已同步下调）；启动状态解析已在
+  `studio-boot.js`。`export.js` 仍有页面路由、地图定位、入场等手写 runtime 未统一。

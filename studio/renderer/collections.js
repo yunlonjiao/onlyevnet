@@ -11,7 +11,7 @@ import {venueMapList,mapCarouselMarkup,bindMapCarousels} from '/studio/renderer/
 import {catalogueBookData,mountCatalogueBook} from '/studio/renderer/catalogue-book-lazy.js';
 import {ticketMarkup,guestMarkup,scheduleMarkup,updateMarkup,sponsorMarkup,boothMarkup,productMarkup,guideMarkup,communityMarkup,mapLinkMarkup} from '/studio/renderer/ip-only-component-adapters-lazy.js';
 import {createImageLightbox} from '/studio/renderer/image-lightbox.js';
-import {visitorWishlistKey,normalizeVisitorWishlist,visibleDirectoryPage} from '/studio/renderer/visitor-state.js';
+import {visitorWishlistKey,normalizeVisitorWishlist,visibleDirectoryPage,visitorBoothDetailHtml} from '/studio/renderer/visitor-state.js';
 export function createCollections({qs:$,qsa:qa,escapeHtml:esc,getState,getMode,send}){
   const mount=(name,fallback)=>$('[data-oe-mount="'+name+'"]')||(fallback?$(fallback):null);
 
@@ -60,7 +60,7 @@ export function createCollections({qs:$,qsa:qa,escapeHtml:esc,getState,getMode,s
     let dlg=$('#oeBoothDetail');
     if(!dlg){dlg=document.createElement('dialog');dlg.id='oeBoothDetail';dlg.className='oe-booth-detail';dlg.innerHTML='<button type="button" class="oe-booth-detail-close" aria-label="关闭">×</button><div class="oe-booth-detail-body"></div>';document.body.appendChild(dlg);dlg.querySelector('.oe-booth-detail-close').onclick=()=>dlg.close();dlg.addEventListener('click',e=>{if(e.target===dlg)dlg.close()});}
     const products=(booth.products||[]).filter(p=>p&&(p.name||p.image));
-    const head='<div class="oe-booth-detail-kicker">BOOTH DETAIL</div><div class="oe-booth-detail-head">'+(booth.logo?'<img src="'+esc(booth.logo)+'" alt="'+esc(booth.name||'')+'">':'<span class="oe-booth-detail-logo">'+esc(booth.no||'摊')+'</span>')+'<div><h2>'+esc(booth.name||'未命名摊位')+'</h2><p>'+esc([booth.no,booth.type].filter(Boolean).join(' · '))+'</p></div></div>'+(booth.intro?'<p class="oe-booth-detail-intro">'+esc(booth.intro)+'</p>':'')+'<ol class="oe-booth-detail-products">'+(products.length?products.map(p=>'<li>'+(p.image?'<img src="'+esc(p.image)+'" alt="'+esc(p.name||'')+'">':'<span class="oe-booth-detail-noimg">NEW</span>')+'<div><b>'+esc(p.name||'未命名制品')+'</b><small>'+esc((state.templateId==='03-creator-market'?[p.tag]:[p.price,p.tag]).filter(Boolean).join(' · '))+'</small></div></li>').join(''):'<li><div><b>暂未上传制品</b><small>可以联系摊主了解详情</small></div></li>')+'</ol>';
+    const head=visitorBoothDetailHtml(booth,state,esc);
     dlg.querySelector('.oe-booth-detail-body').innerHTML=head;guardDialogScroll(dlg);dlg.showModal();
   }
   function equalizeTicketCards(box){
