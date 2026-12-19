@@ -1,5 +1,9 @@
 # Frontend modules
 
+> 历史文档（v8 时期）：下面的 `v8/app.js` 与模块名已过时。当前入口为
+  `studio/app.js`，模块目录为 `studio/editor/`、`studio/renderer/`、`studio/templates/`。
+  新代码的边界以根目录 `ARCHITECTURE.md` 与 `tools/check-architecture.mjs` 为准；本文仅留作迁移记录。
+
 The editor entry is still `v8/app.js`, but presentation and pure helpers are being moved out incrementally.
 
 ## Rules

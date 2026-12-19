@@ -141,3 +141,33 @@
 - `export.js` 中仍有一段约 200 行的手写独立 runtime（页面 show、booth 详情、地图定位、入场等），
   本次只统一了心愿单与目录这一组重复逻辑；完整共享仍需要把游客入口做成可打包的独立 bundle。
 - 模板专属样式顺序仍由 `renderer/main.js` 的拼接数组决定；本次只统一模板注册清单，未搬迁 CSS。
+## 4. 编辑器入口收口（第一步）、守卫与文档
+
+### app.js 抽出的独立模块
+- `studio/editor/studio-scale.js`：大屏缩放与 resize 监听。
+- `studio/editor/studio-legacy-panels.js`：05/06 遗留「嘉宾类型 / 关联活动」面板清理。
+- `studio/editor/studio-canvas-selection.js`：预览里的字段路径 → 编辑工作区/页面/检查器映射；
+  02 的 guests 归属由 app.js 注入，模板特判不再增加新文件计数。
+- `studio/editor/studio-stage-export.js`：阶段导出的 iframe 等待队列、阶段模块清单、
+  `OE_REPLACE_STATE`/`OE_EXPORT_HTML` 消息协调与 pendingStages 所有权。
+- `studio/app.js`：577 → 550 行；import 102 → 105（三个新模块，stage-state 的导入移入导出模块）。
+  它仍然是组合入口，并继续承担启动状态加载与云端 bootstrap；本次是收口的第一步，不宣称已精简为纯装配。
+- 回归：`scheduled-updates`、`booth-navigation`、`layout-review`、`template-component-systems`、
+  `component-adapters` 共 39 项浏览器用例通过；editor/renderer/cloud/shared 四个 tsc 全部通过。
+
+### 新增守卫
+- `tools/check-architecture.mjs` 增加 `studio/app.js` 行数与 import 数上限（当前 550 / 105），
+  超过即失败；数值下降时应同步下调基线。
+- 模板 ID 字面量基线保持 166 / 17 个文件（新文件零增长），当前检查通过。
+- `docs/onlyevent-architecture-closing-2026-12-19.md`（本文件）记录四阶段证据；
+  `ARCHITECTURE.md` 更新现行路径与自动守卫说明；`docs/frontend-modules.md`、`DEBT_INVENTORY.md`、
+  `quality/README.md` 加历史文档提示，避免按 v8 路径改代码。
+
+### 全阶段结束时仍未完成的事项（不能视为全部关闭）
+- 游客运行时只统一了「心愿单 + 摊位/制品目录」逻辑；`export.js` 仍保留约 200 行手写 runtime，
+  页面 show、booth 详情、地图定位、入场等交互仍与预览分开实现，需要独立可打包的游客入口才能完成。
+- `studio/app.js` 仍有 550 行、105 条 import 与启动/云端 bootstrap 代码；本次只抽出四个纯/近纯模块。
+- 模板样式顺序仍由 `renderer/main.js` 的拼接数组控制，模板专属 CSS 覆盖层未搬迁。
+- 数据一致性方面 B01/B03/B07/C01（可复现路径）/C02 与报名契约 D01–D05 的核心已完成；
+  C03/C04/C05/C06 未做，回滚发布竞态未加守卫，对象存储与 D1 的跨系统竞态不能彻底消除。
+- 未经真实设备、生产库、远程 CI 或生产部署验证；本轮只有本地内存 SQLite、模拟 R2 与 Chromium。

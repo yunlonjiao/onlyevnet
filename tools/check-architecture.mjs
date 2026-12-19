@@ -55,6 +55,16 @@ if (/\b(?:localStorage|sessionStorage)\s*[.\[]/.test(appSource)) {
 if (/\bsave\s*\(\s*\)\s*;\s*send\s*\(/.test(appSource)) {
   errors.push('app.js must commit through projectStore, not save(); send()');
 }
+// The composition entry may keep its wiring, but new behaviour should land in a
+// named editor module. Keep both numbers flat while extracting (ratchet).
+const APP_LINE_BASELINE = 550;
+const APP_IMPORT_BASELINE = 105;
+const appLines = appSource.split('\n').length;
+const appImports = (appSource.match(/^\s*import\s/gm) || []).length;
+if (appLines > APP_LINE_BASELINE) errors.push(`studio/app.js grew: ${appLines} lines > ${APP_LINE_BASELINE}`);
+if (appImports > APP_IMPORT_BASELINE) errors.push(`studio/app.js imports grew: ${appImports} > ${APP_IMPORT_BASELINE}`);
+if (appLines < APP_LINE_BASELINE) warnings.push(`studio/app.js reduced: ${appLines} < ${APP_LINE_BASELINE}; lower its baseline`);
+if (appImports < APP_IMPORT_BASELINE) warnings.push(`studio/app.js imports reduced: ${appImports} < ${APP_IMPORT_BASELINE}; lower its baseline`);
 
 // `!important` is ratcheted per file by tools/check-important-baseline.mjs.
 const css = read(join(ROOT, 'studio/styles.css'));
@@ -96,6 +106,7 @@ console.log(`  mobile: ${mobileFiles.length}`);
 console.log(`  desktop: ${desktopFiles.length}`);
 console.log(`  generic Inspector selectors: ${genericSelectors.length} (baseline ${BASELINE_GENERIC_INSPECTOR})`);
 console.log(`  template-id literals in shared studio code: ${templateTotal} (baseline ${templateBaseline.total})`);
+console.log(`  studio/app.js: ${appLines} lines, ${appImports} imports (ceiling ${APP_LINE_BASELINE}/${APP_IMPORT_BASELINE})`);
 
 for (const message of warnings) console.log(`  warning: ${message}`);
 if (errors.length) {

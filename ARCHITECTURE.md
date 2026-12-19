@@ -1,5 +1,8 @@
 # OnlyEvent 架构规范
 
+> 现行代码位置（2026-12-19）：编辑器入口是 `studio/app.js`，模块目录是 `studio/editor/`；
+  原 `v8/` 目录已整体迁移为 `studio/`。本文其余部分描述分层约束，路径以 `studio/` 为准。
+
 目标：共享业务核心，隔离桌面/手机/模板 UI，避免修改一个模块时破坏其他模块。
 
 这份文档是约束，不是重构计划。现有代码逐步迁移，不要求一次改完。
@@ -141,3 +144,13 @@ UI 操作
 ## Frontend module catalog
 
 The current frontend extraction map and strict boundaries are in [docs/frontend-modules.md](docs/frontend-modules.md).
+
+## 自动守卫（2026-12-19）
+
+- `tools/check-architecture.mjs`：模板不引用编辑器、渲染器不引用编辑器、桌面/手机互不引用、
+  模板不直接访问存储、app.js 不直接访问存储、泛化 Inspector 选择器计数、共享代码里模板 ID
+  字面量计数（`tools/template-boundary-baseline.json`）、`studio/app.js` 行数与 import 数上限。
+  这些计数只允许下降；下降后同步下调基线。
+- `tools/check-duplication.mjs`、`tools/check-important-baseline.mjs`、`quality/check-renderer-contract.mjs`。
+- 类型检查：`quality/tsconfig.json`（renderer）、`tsconfig.editor.json`（editor）、
+  `tsconfig.cloud.json`（cloud/src）、`tsconfig.contracts.json`（共享类型与纯导出模块）。

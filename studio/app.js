@@ -31,7 +31,7 @@ import {esc} from '/studio/editor/studio-format.js';
 import {clearPendingDraft,pendingDraft,writeProjectState,readJson,writeJson,removeKey,loadStudioProjectAsync,readText,writeText} from '/studio/editor/studio-storage.js';
 import {bookmarkedDraft,upsertAdminProject} from '/studio/editor/studio-admin-cache.js';
 import {createToast} from '/studio/editor/studio-toast.js';
-import {revealStages,stateAtStage} from '/studio/editor/studio-stage-state.js';
+import {createStageExport} from '/studio/editor/studio-stage-export.js';
 import {loadPublishRecord,persistPublishRecord,clearPublishRecord} from '/studio/editor/studio-publish-record.js';
 import {guideLabelFor} from '/studio/editor/studio-guide-label.js';
 import {stageRowsHtml} from '/studio/editor/studio-stage-html.js';
@@ -77,6 +77,9 @@ import {createStreetManager} from '/studio/editor/studio-street-manager.js';
 import {createEntryAnimationInspector} from '/studio/editor/studio-entry-animation.js';
 import {createImageInspector} from '/studio/editor/studio-image-inspector.js';
 import {migrateDeviceImageTwins} from '/studio/editor/studio-image-variants.js';
+import {bindStudioScale} from '/studio/editor/studio-scale.js';
+import {bindLegacyPanelCleanup} from '/studio/editor/studio-legacy-panels.js';
+import {createCanvasSelection} from '/studio/editor/studio-canvas-selection.js';
 
 import {blobToDataUrl} from '/studio/editor/studio-blob.js';
 import {createSaveController} from '/studio/editor/studio-save.js';
@@ -106,17 +109,7 @@ import {bannerInspectorHtml,trafficInspectorHtml} from '/studio/editor/studio-pa
 import {coverKvHtml,entryAnimationHtml} from '/studio/editor/studio-entry-animation-html.js';
 import {customPageKey, customPageByKey as findCustomPage, pageLabel as pageLabelFor, customPageIndex as pageIndexFor} from '/studio/editor/studio-page-label.js';
 
-// Large monitors get a slightly larger editor without changing browser zoom.
-function applyStudioScale(){
-  const scale=Math.min(1.18,Math.max(1,window.innerWidth/1440));
-  document.body.style.zoom=scale===1?'':String(scale);
-  const shell=/** @type {HTMLElement|null} */ (document.querySelector('.studio-shell'));
-  // body zoom scales the shell too, so undo the topbar offset in CSS pixels.
-  if(shell)shell.style.height=Math.max(0,(window.innerHeight/scale)-64)+'px';
-}
-applyStudioScale();
-requestAnimationFrame(applyStudioScale);
-window.addEventListener('resize',applyStudioScale,{passive:true});
+bindStudioScale();
 const $=s=>document.querySelector(s);
 const shellTemplate=$('#studioShellTemplate');
 if(shellTemplate&&!$('.studio-shell')){document.body.insertBefore(shellTemplate.content.cloneNode(true),shellTemplate);shellTemplate.remove()}
@@ -238,19 +231,14 @@ function renderPublishDialog(){publishUi.render()}
 function openPublishDialog(){publishUi.open()}
 function setPublishBusy(busy,text=''){publishUi.setBusy(busy,text)}
 /* ---- staged reveal: later versions of the site that go live at set times ---- */
-const exportWaiters=[];
-let pendingStages=null;
-const STAGE_MODULES=[['booths','社团'],['activities','活动'],['guests','嘉宾'],['guide',guideLabelText()]];
-const stageModuleList=()=>STAGE_MODULES.filter(([k])=>!(/** @type {any} */ (activeTemplate).studioPages?.hidden||[]).includes(k)&&state.modules?.[k]!==false);
-const stageModuleKeys=()=>stageModuleList().map(([k])=>k);
-function exportHtmlFor(st){return new Promise(ok=>{exportWaiters.push(ok);send({type:'OE_REPLACE_STATE',state:st});send({type:'OE_EXPORT_HTML'})})}
-async function exportStagedSite(snapshot){
- const stages=revealStages(snapshot.config,stageModuleKeys()),htmls=[];
- try{for(let k=0;k<=stages.length;k++)htmls.push(await exportHtmlFor(stateAtStage(snapshot.config,stages,k)))}
- finally{send({type:'OE_REPLACE_STATE',state})}
- pendingStages=stages.map((s,i)=>({at:new Date(s.at).toISOString(),html:htmls[i+1]}));
- await publishFlow.publish(htmls[0],snapshot);
-}
+const stageExport=createStageExport({
+ getState:()=>state,
+ getTemplate:()=>activeTemplate,
+ getGuideLabel:()=>guideLabelText(),
+ send,
+ publishHtml:(html,snapshot)=>publishFlow.publish(html,snapshot)
+});
+const {stageModuleList,exportStagedSite}=stageExport;
 const stageUi=createStageUi({$,getState:()=>state,stageModuleList,save,toast,publishChecks});
 const {renderStageRows,bindStageRows,refreshPublishChecks}=stageUi;
 const publishUi=createPublishUi({
@@ -263,7 +251,7 @@ const publishUi=createPublishUi({
 const publishFlow=createPublishFlow({
   slugInput:publishSlug, statusEl:publishStatus, getState:()=>state, getTemplate:()=>activeTemplate, getProjectId:()=>projectId,
   getRecord:()=>publishRecord, setRecord:(v)=>{publishRecord=v}, saveRecord:savePublishRecord, clearRecord:()=>clearPublishRecord(PUBLISH_STORAGE), hasLiveSite, syncButton:syncPublishButton,
-  cleanSlug, isValidSlug, publishStudioSite, getPending:()=>pendingStages, setPending:(v)=>{pendingStages=v},
+  cleanSlug, isValidSlug, publishStudioSite, getPending:stageExport.getPending, setPending:stageExport.setPending,
   setBusy:setPublishBusy, renderDialog:renderPublishDialog, syncAdminProject, toast,
   isRenaming:()=>renamingSite, setRenaming:(v)=>{renamingSite=v}
 });
@@ -372,29 +360,6 @@ function openLifecycleInspector(){return ensurePageInspectors().then(x=>x.lifecy
 function openAddressInspector(){return ensurePageInspectors().then(x=>x.address())}
 function openTicketSettingsInspector(){return ensurePageInspectors().then(x=>x.ticket())}
 
-function syncCanvasSelection(path){
- if(/^(?:eventName|date|location|edition|navigationUrl)$/.test(path)){syncStudioPageUI('home',{openContent:false});setPageContentActive({tool:'basic'});return}
- if(/^(?:eventStatus|eventStartDateTime|eventEndDateTime)$/.test(path)){syncStudioPageUI('home',{openContent:false});setPageContentActive({tool:'lifecycle'});return}
- if(/^(?:heroImage|mobileHeroImage)$/.test(path)&&activeTemplate.editor?.bannerOnly){syncStudioPageUI('home',{openContent:false});setPageContentActive({tool:'banner'});return}
- if(/^heroTitle|^(?:heroImage|mobileHeroImage)$|^tagline$|^sticker\d+$/.test(path)){syncStudioPageUI('home',{openContent:false});setPageContentActive({tool:'hero'});return}
- if(/^ribbonItems\./.test(path)){syncStudioPageUI('home',{openContent:false});setPageContentActive({collection:'ribbonItems'});return}
- if(/^guide\..+\.image$/.test(path))return {label:'指南配图',ratio:16/9,ratioLabel:'指南配图 · 比例 16:9',width:1600,height:900,fixed:true};
- if(path==='venueMap.image'){syncStudioPageUI('home',{openContent:false});setPageContentActive({tool:'map'});return}
- const map=[
-   [/^tickets\.|^ticketUrl$|^ticketLinkLabel$/,'home','tickets'],
-   [/^venueMap\.links\./,'home','explore'],
-   [/^updates\./,'home','updates'],
-   [/^guests\./,state.templateId==='02-scrapbook'?'home':'guests','guests'],
-   [/^socialLinks\./,'home','socialLinks'],
-   [/^sponsors\./,'home','sponsors'],
-   [/^booths\./,'booths','booths'],
-   [/^participation\./,collectionStudioPage('activities'),'participation'],
-   [/^schedule\./,collectionStudioPage('activities'),'schedule'],
-   [/^guide\.items\./,collectionStudioPage('guide'),'guide']
- ];
- const hit=map.find(([re])=>re.test(path));
- if(hit){syncStudioPageUI(hit[1],{openContent:false});setPageContentActive({collection:hit[2]})}
-}
 function openBannerInspector(){bannerInspectorUi.open()}
 function openTrafficInspector(){trafficInspectorUi.open()}
 function openEntryAnimationInspector(){entryAnimationUi.open()}
@@ -407,6 +372,14 @@ const renderPageContentNav=pageNavigation.renderPageContentNav;
 const syncStudioPageUI=pageNavigation.syncStudioPageUI;
 const setStudioPage=pageNavigation.setStudioPage;
 const bindModuleControls=pageNavigation.bindModuleControls;
+const syncCanvasSelection=createCanvasSelection({
+ getState:()=>state,
+ getTemplate:()=>activeTemplate,
+ syncStudioPageUI,
+ setPageContentActive,
+ collectionStudioPage,
+ guestsPage:()=>state.templateId==='02-scrapbook'?'home':'guests'
+});
 
 bindRendererMessages({
  origin:ORIGIN,
@@ -438,7 +411,7 @@ bindRendererMessages({
  onCollection(collection){const page=collectionStudioPage(collection);setWorkspace('pages');syncStudioPageUI(page,{openContent:false});renderPageContentNav(page,{openDefault:false});openCollectionManager(collection);setPageContentActive({collection});showInspectorEmpty()},
  onItem(collection,index){const page=collectionStudioPage(collection);setWorkspace('pages');syncStudioPageUI(page,{openContent:false});renderPageContentNav(page,{openDefault:false});openCollectionManager(collection,index);setPageContentActive({collection});openItemInspector(collection,index)},
  onProduct(booth,product,focusImage){if(!Number.isInteger(booth)||!Number.isInteger(product))return;setWorkspace('pages');syncStudioPageUI('booths',{openContent:false});renderPageContentNav('booths',{openDefault:false});openCollectionManager('booths',booth);setPageContentActive({collection:'booths'});openProductInspector(booth,product,{focusImage})},
- onExport(html){if(exportWaiters.length){exportWaiters.shift()(html);return}if(publishIntent==='download'){publishIntent='site';downloadPublishedHtml(html)}else publishGeneratedHtml(html)}
+ onExport(html){if(stageExport.takeExportWaiter(html))return;if(publishIntent==='download'){publishIntent='site';downloadPublishedHtml(html)}else publishGeneratedHtml(html)}
 });
 function downloadPublishedHtml(html){
  downloadStudioHtml(html,state.eventName||'onlyevent');
@@ -565,8 +538,7 @@ syncHistory();setStudioPage('home');if(!hasSavedProject&&!embedPreview&&!storage
 /* Shared mobile drawers, identical across every template. */
 restorePublishFromCloud();
 
-const __cleanGuestPanels=()=>{document.querySelectorAll('.inspector .reference-panel').forEach(p=>{const tpl=String(state.templateId||'');const t=(p.querySelector('b')?.textContent||'').trim();if(/^0[56]/.test(tpl)&&(t==='嘉宾类型'||t==='关联活动'))p.remove()})};
-try{new MutationObserver(__cleanGuestPanels).observe(document.body,{childList:true,subtree:true})}catch(e){console.warn('[OnlyEvent]',e)}
+bindLegacyPanelCleanup(document,()=>state.templateId);
 
 const mobileRuntime=createMobileRuntime({
  getState:()=>state,send,openCollectionManager,refreshPublishChecks,stageRowRefresh:__stageRowRefresh,

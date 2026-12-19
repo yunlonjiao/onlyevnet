@@ -1,6 +1,11 @@
 # OnlyEvent 屎山分布清单
 
-统计时间：2026-12-05
+> 历史快照（2026-12-05，v8 时期）。`!important` 的现状以
+  `tools/important-baseline.json` 和 `tools/check-important-baseline.mjs` 的输出为准
+  （2026-12-19 已降至 17 处，含 vendor）。当前执行记录见
+  `docs/onlyevent-architecture-closing-2026-12-19.md`。
+
+统计时间：2026-12-05  
 统计口径：`v8/` 源码，不含 `vendor/`。
 `!important` 以 `tools/important-baseline.json` 为准。
 

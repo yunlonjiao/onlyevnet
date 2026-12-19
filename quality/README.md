@@ -1,4 +1,8 @@
-﻿# Page regression tests
+# Page regression tests
+
+> 当前入口：在 `quality/` 下执行 `npm run check`（架构、重复、CSS 基线、四个 tsc、渲染契约、
+  单元测试与分片浏览器回归）。下面的 `audit6.mjs` / `ux6.mjs` / `probe.mjs` / `inspbase.mjs`
+  已移到 `quality/legacy/`，是 v8 时期的临时探针，不再作为门禁。
 
 Run from the repo root with the preview server on port 4321
 (`node cloud/scripts/preview-server.mjs 4321`).
