@@ -320,3 +320,12 @@
   cloud `npm test` 通过。
 - 仍未完成：导出 runtime 中 `show()` 页面开关、地图滚动、入场计时、activity 过滤等手写交互；
   `app.js` 事件协调；C04/C05/C06。
+## 16. round 10：修复后的终态全量回归
+
+- 全量浏览器回归（`OE_SKIP_VISUAL=1 OE_SHARDS=4 node quality/scripts/run-smoke-shards.mjs`）：
+  shard 1/2/3/4 = **102 / 110 / 90 / 82**，合计 **384 项通过**，用时 20.5 分钟，0 失败。
+  包含本轮新增的 exported runtime contract 测试与导出的 lightbox/map pin 用例。
+- 截至此轮通过的检查：quality 单元 129、cloud API/迁移 60、cloud `npm test`、architecture（app.js 440/100；
+  模板字面量 166；手写 runtime 20,008 字符）、typecheck editor/renderer/cloud/shared/admin/public。
+- 仍保持未关闭的架构事项：导出 runtime 剩余手写交互、`app.js` 事件协调、C04/C05/C06；
+  未执行视觉快照 visual-baseline、远程 CI、生产部署或真实设备验证。
