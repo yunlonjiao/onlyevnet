@@ -107,3 +107,37 @@
 ### Phase 2 仍未覆盖
 - `admin/`、`collect/`、`signup/`、`studio/app.js` 尚未纳入严格 tsc 工程，类型仍是渐进式。
 - 公开页是刷新提示而不是在页内重放旧版字段；旧报名数据与更新后标签的识别依赖唯一标签/位置回退。
+## 3. 游客运行时共享逻辑、模板清单与边界守卫
+
+### 游客状态计算只保留一份（3 的渐进部分）
+- 新增 `studio/renderer/visitor-state.js`：心愿单存储键、心愿单校验（剔除已不存在的 id）、
+  摊位/制品目录的搜索、收藏筛选与分页计算。函数自包含，可被 `Function#toString` 序列化。
+- `studio/renderer/collections.js`（编辑器预览）改为 import 这三个函数；
+  `studio/renderer/export.js` 的独立 HTML runtime 改为通过 `visitorSource()` 注入同一份函数源码，
+  删除两处重复实现（心愿单规范化、目录筛选/分页）。
+- 测试：`quality/tests/visitor-state.test.mjs`（2 项）；新增浏览器用例
+  `booth-navigation.spec.mjs`「exported visitor page shares the wishlist and directory behavior with the preview」。
+  该用例在真实 http 源上加载导出 HTML 后执行收藏、切换制品、搜索筛选；`setContent()` 的不透明源
+  无法使用 localStorage，因此用 route 提供一个同源地址。
+- 回归：`booth-navigation`、`venue-maps`、`template-03-unified`、`template-03-carousel`、
+  `template-04-catalogue`、`template-switch`、`template-02-scrapbook`、`readable-buttons`、
+  `scheduled-updates` 共 103 项浏览器用例通过；随后新增的导出一致性用例通过。
+
+### 官方模板单一清单
+- 新增 `studio/templates/template-manifest.js`：8 套正式模板的 id、preview 路径、懒加载函数只写在这里。
+- `lazy-registry.js` 从清单生成 loaders；`preview-registry.js` 从清单生成 preview 表；
+  `cloud/scripts/sync-web.mjs` 从清单读取 8 个 preview 入口、改写运行时路径、
+  生成模块 preload 图并对 preview 路径加版本号。
+- `template-registration.test.mjs` 改读清单；`cloud npm test` 通过（preview bundles: 8，preload graphs: 8）。
+
+### 模板边界守卫
+- 新增 `tools/template-boundary-baseline.json`：当前共享 studio 代码（templates 目录与纯类型
+  contracts 文件除外）的模板 ID 字面量为 166 处、17 个文件。
+- `tools/check-architecture.mjs` 按文件与总量比较基线：只允许下降；任一新文件或现有文件增加
+  模板 ID 字面量即失败，下降时提示同步下调基线。类型声明文件 `studio/shared/contracts.js` 不计入。
+- 当前检查通过（166 / baseline 166）。
+
+### Phase 3 仍未覆盖
+- `export.js` 中仍有一段约 200 行的手写独立 runtime（页面 show、booth 详情、地图定位、入场等），
+  本次只统一了心愿单与目录这一组重复逻辑；完整共享仍需要把游客入口做成可打包的独立 bundle。
+- 模板专属样式顺序仍由 `renderer/main.js` 的拼接数组决定；本次只统一模板注册清单，未搬迁 CSS。

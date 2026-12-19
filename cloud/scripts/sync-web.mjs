@@ -129,11 +129,11 @@ const hinted={};
 for(const page of ['studio/index.html','studio/render.html','admin/index.html'])hinted[page]=addPreloadHints(page);
 console.log('modulepreload hints: '+Object.entries(hinted).map(([p,n])=>p+' '+n).join(', '));
 
-/* Build one self-contained preview bundle per template. The registry keeps readable source paths in
+/* Build one self-contained preview bundle per template. The manifest keeps readable source paths in
    local development; only the built copy is rewritten. */
 {
-  const previewFiles=readFileSync(path.join(out,'studio/templates/preview-registry.js'),'utf8');
-  const entries=[...previewFiles.matchAll(/'\/studio\/templates\/(\d\d-[a-z0-9-]+)-preview\.js'/g)].map(m=>path.join(repo,'studio/templates/'+m[1]+'-preview.js'));
+  const previewFiles=readFileSync(path.join(out,'studio/templates/template-manifest.js'),'utf8');
+  const entries=[...previewFiles.matchAll(/preview:'\/studio\/templates\/(\d\d-[a-z0-9-]+)-preview\.js'/g)].map(m=>path.join(repo,'studio/templates/'+m[1]+'-preview.js'));
   await build({
     entryPoints:entries,
     charset:'utf8',
@@ -147,18 +147,18 @@ console.log('modulepreload hints: '+Object.entries(hinted).map(([p,n])=>p+' '+n)
     logLevel:'warning',
     plugins:[projectModules()]
   });
-  const registryFile=path.join(out,'studio/templates/preview-registry.js');
-  const rewritten=readFileSync(registryFile,'utf8').replace(/'\/studio\/templates\/(\d\d-[a-z0-9-]+-preview)\.js'/g,"'/studio/dist/previews/$1.js'");
-  writeFileSync(registryFile,rewritten);
+  const manifestFile=path.join(out,'studio/templates/template-manifest.js');
+  const rewritten=readFileSync(manifestFile,'utf8').replace(/'\/studio\/templates\/(\d\d-[a-z0-9-]+-preview)\.js'/g,"'/studio/dist/previews/$1.js'");
+  writeFileSync(manifestFile,rewritten);
   console.log('preview bundles: '+entries.length);
 }
 
 /* Previews load on demand (see studio/templates/preview-registry.js), so the hint list for the open template is
    chosen in the page from the ?template= parameter: its module graph is fetched in parallel with the editor. */
 {
-  const registry=readFileSync(path.join(out,'studio/templates/preview-registry.js'),'utf8');
+  const registry=readFileSync(path.join(out,'studio/templates/template-manifest.js'),'utf8');
   const graphs={};
-  for(const m of registry.matchAll(/'(\d\d-[a-z0-9-]+)':'(\/studio\/(?:templates|dist\/previews)\/[^']+)'/g))graphs[m[1]]=moduleGraph([m[2]]);
+  for(const m of registry.matchAll(/id:'(\d\d-[a-z0-9-]+)',preview:'([^']+)'/g))graphs[m[1]]=moduleGraph([m[2]]);
   const file=path.join(out,'studio/index.html');let html=readFileSync(file,'utf8');
   const script='<script>(function(){var G='+JSON.stringify(graphs)+',t=new URLSearchParams(location.search).get("template"),l=G[t]||G["01-ip-only"]||[];l.forEach(function(u){var k=document.createElement("link");k.rel="modulepreload";k.href=u;document.head.appendChild(k)})})()</script>';
   if(html.includes('<head>')){writeFileSync(file,html.replace('<head>','<head>'+script));console.log('template preload graphs: '+Object.keys(graphs).length)}
@@ -214,7 +214,7 @@ for(const file of cacheFiles.filter(f=>f.endsWith('.js')&&f!==editorFile)){
   const next=text.replace(LOCAL_IMPORT,(m,prefix,quote,url)=>prefix+quote+ver(url)+quote).replace('/studio/shared/core.css','/studio/shared/core.css?v='+BUILD_VERSION);
   if(next!==text)writeFileSync(file,next);
 }
-const previewRegistryFile=path.join(out,'studio/templates/preview-registry.js');
+const previewRegistryFile=path.join(out,'studio/templates/template-manifest.js');
 const previewBundleRe=new RegExp("'/studio/dist/previews/([^']+)\\.js'","g");
 writeFileSync(previewRegistryFile,readFileSync(previewRegistryFile,'utf8').replace(previewBundleRe,(m,name)=>"'/studio/dist/previews/"+name+".js?v="+BUILD_VERSION+"'"));
 for(const file of walkFiles(out).filter(f=>/\.html$/.test(f))){

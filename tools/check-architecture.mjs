@@ -70,12 +70,32 @@ while ((rule = ruleRe.exec(css))) {
 if (genericSelectors.length > BASELINE_GENERIC_INSPECTOR) errors.push(`generic Inspector selectors grew: ${genericSelectors.length} > ${BASELINE_GENERIC_INSPECTOR}`);
 if (genericSelectors.length < BASELINE_GENERIC_INSPECTOR) warnings.push(`generic Inspector selectors reduced: ${genericSelectors.length} < ${BASELINE_GENERIC_INSPECTOR}; lower baseline`);
 
+// Template-specific rules belong in studio/templates/. Shared renderer/editor code
+// may only shrink its existing template-id branches; the baseline is a ceiling.
+const TEMPLATE_IDS = ['01-ip-only','02-scrapbook','03-creator-market','04-creator-catalogue','05-live-poster','06-band-live','07-tea-party','08-birthday'];
+const templateBaseline = JSON.parse(read(join(ROOT, 'tools/template-boundary-baseline.json')));
+const templateLiterals = {};
+for (const path of files.filter((file) => /\.js$/.test(file) && !rel(file).startsWith('studio/templates/') && rel(file) !== 'studio/shared/contracts.js')) {
+  const text = read(path);
+  let count = 0;
+  for (const id of TEMPLATE_IDS) count += text.split(id).length - 1;
+  if (count) templateLiterals[rel(path)] = count;
+}
+const templateTotal = Object.values(templateLiterals).reduce((sum, count) => sum + count, 0);
+for (const [file, count] of Object.entries(templateLiterals)) {
+  const allowed = templateBaseline.files[file] || 0;
+  if (count > allowed) errors.push(`template-specific branch grew in shared code: ${file} ${allowed} -> ${count}`);
+}
+if (templateTotal > templateBaseline.total) errors.push(`template-id literals grew in shared studio code: ${templateTotal} > ${templateBaseline.total}`);
+if (templateTotal < templateBaseline.total) warnings.push(`template-id literals reduced: ${templateTotal} < ${templateBaseline.total}; lower tools/template-boundary-baseline.json`);
+
 console.log('OnlyEvent architecture check');
 console.log(`  templates: ${templateFiles.length}`);
 console.log(`  renderer: ${rendererFiles.length}`);
 console.log(`  mobile: ${mobileFiles.length}`);
 console.log(`  desktop: ${desktopFiles.length}`);
 console.log(`  generic Inspector selectors: ${genericSelectors.length} (baseline ${BASELINE_GENERIC_INSPECTOR})`);
+console.log(`  template-id literals in shared studio code: ${templateTotal} (baseline ${templateBaseline.total})`);
 
 for (const message of warnings) console.log(`  warning: ${message}`);
 if (errors.length) {

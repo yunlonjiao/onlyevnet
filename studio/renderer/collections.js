@@ -11,6 +11,7 @@ import {venueMapList,mapCarouselMarkup,bindMapCarousels} from '/studio/renderer/
 import {catalogueBookData,mountCatalogueBook} from '/studio/renderer/catalogue-book-lazy.js';
 import {ticketMarkup,guestMarkup,scheduleMarkup,updateMarkup,sponsorMarkup,boothMarkup,productMarkup,guideMarkup,communityMarkup,mapLinkMarkup} from '/studio/renderer/ip-only-component-adapters-lazy.js';
 import {createImageLightbox} from '/studio/renderer/image-lightbox.js';
+import {visitorWishlistKey,normalizeVisitorWishlist,visibleDirectoryPage} from '/studio/renderer/visitor-state.js';
 export function createCollections({qs:$,qsa:qa,escapeHtml:esc,getState,getMode,send}){
   const mount=(name,fallback)=>$('[data-oe-mount="'+name+'"]')||(fallback?$(fallback):null);
 
@@ -207,17 +208,14 @@ export function createCollections({qs:$,qsa:qa,escapeHtml:esc,getState,getMode,s
   }
 
   function wishlistKey(){
-    return 'oe-wishlist:'+String(getState().eventName||'event').toLowerCase().replace(/\s+/g,'-');
+    return visitorWishlistKey(getState());
   }
   function wishlistForMode(){return getMode()==='edit'?{booths:[],products:[]}:readWishlist()}
   function readWishlist(){
     try{
-      const raw=JSON.parse(localStorage.getItem(wishlistKey())||'{}'),state=getState();
-      const validBooths=new Set((state.booths||[]).map(x=>x.id));
-      const validProducts=new Set((state.booths||[]).flatMap(b=>(b.products||[]).map(p=>p.id)));
-      const clean={booths:(Array.isArray(raw.booths)?raw.booths:[]).filter(id=>validBooths.has(id)),products:(Array.isArray(raw.products)?raw.products:[]).filter(id=>validProducts.has(id))};
-      if(JSON.stringify(clean)!==JSON.stringify({booths:Array.isArray(raw.booths)?raw.booths:[],products:Array.isArray(raw.products)?raw.products:[]}))localStorage.setItem(wishlistKey(),JSON.stringify(clean));
-      return clean;
+      const raw=JSON.parse(localStorage.getItem(wishlistKey())||'{}'),result=normalizeVisitorWishlist(raw,getState());
+      if(result.changed)localStorage.setItem(wishlistKey(),JSON.stringify(result.wish));
+      return result.wish;
     }catch{return {booths:[],products:[]}}
   }
   function normalizeDirectorySearch(value){
@@ -261,29 +259,25 @@ export function createCollections({qs:$,qsa:qa,escapeHtml:esc,getState,getMode,s
       const searchInput=box.querySelector('[data-directory-search]');
       const view=box.dataset.directoryView==='products'?'products':'booths';
       box.dataset.directoryView=view;
-      const q=normalizeDirectorySearch(searchInput?.value||'');
+      const rawQuery=searchInput?.value||'';
       const savedOnly=box.dataset.directorySaved==='1';
-      const wish=wishlistForMode(),bs=new Set(wish.booths),ps=new Set(wish.products);
+      const wish=wishlistForMode();
       const perPage=view==='booths'?16:20;
       const boothFilter=view==='products'?(box.dataset.directoryBoothFilter||''):'';
-      if(view==='products')box.dataset.productQuery=searchInput?.value||'';else box.dataset.boothQuery=searchInput?.value||'';
+      if(view==='products')box.dataset.productQuery=rawQuery;else box.dataset.boothQuery=rawQuery;
       box.querySelectorAll('[data-directory-grid]').forEach(g=>g.hidden=g.dataset.directoryGrid!==view);
       box.querySelectorAll('[data-directory-view-btn]').forEach(btn=>btn.setAttribute('aria-selected',btn.dataset.directoryViewBtn===view?'true':'false'));
       const cards=[...box.querySelectorAll('[data-directory-grid="'+view+'"] [data-directory-card]')];
-      const matches=cards.filter(card=>{
-        if(boothFilter&&card.dataset.boothId!==boothFilter)return false;
-        if(q&&!String(card.dataset.search||'').includes(q))return false;
-        if(!savedOnly)return true;
-        return view==='booths'?bs.has(card.dataset.boothId):ps.has(card.dataset.productId);
-      });
-      const hasActiveFilter=!!q||savedOnly||!!boothFilter;
-      const pages=Math.max(1,Math.ceil(matches.length/perPage));
-      let page=Math.max(1,Math.min(pages,Number(box.dataset.directoryPage)||1));
+      const slice=visibleDirectoryPage(
+        cards.map(card=>({boothId:card.dataset.boothId,productId:card.dataset.productId,search:card.dataset.search||''})),
+        view,rawQuery,savedOnly,boothFilter,wish,box.dataset.directoryPage,perPage);
+      const {pages,page,total,visible}=slice;
+      const hasActiveFilter=!!normalizeDirectorySearch(rawQuery)||savedOnly||!!boothFilter;
       box.dataset.directoryPage=String(page);
-      const visible=new Set(matches.slice((page-1)*perPage,page*perPage));
-      cards.forEach(card=>{card.hidden=!visible.has(card)});
-      const pager=box.querySelector('.directory-pagination');if(pager)pager.innerHTML=matches.length>perPage?'<button type="button" data-directory-page="'+Math.max(1,page-1)+'" '+(page===1?'disabled':'')+'>←</button><span>'+page+' / '+pages+'</span><button type="button" data-directory-page="'+Math.min(pages,page+1)+'" '+(page===pages?'disabled':'')+'>→</button>':'';
-      const empty=box.querySelector('.booth-no-result');if(empty)empty.hidden=matches.length>0||!hasActiveFilter;
+      const visibleSet=new Set(visible);
+      cards.forEach((card,index)=>{card.hidden=!visibleSet.has(index)});
+      const pager=box.querySelector('.directory-pagination');if(pager)pager.innerHTML=total>perPage?'<button type="button" data-directory-page="'+Math.max(1,page-1)+'" '+(page===1?'disabled':'')+'>←</button><span>'+page+' / '+pages+'</span><button type="button" data-directory-page="'+Math.min(pages,page+1)+'" '+(page===pages?'disabled':'')+'>→</button>':'';
+      const empty=box.querySelector('.booth-no-result');if(empty)empty.hidden=total>0||!hasActiveFilter;
       const input=box.querySelector('[data-directory-search]');if(input)input.placeholder='搜索社团，或制品名称 / Tag';
       const clearSearch=box.querySelector('[data-directory-search-clear]');if(clearSearch)clearSearch.hidden=!(input?.value||'');
       const savedBtn=box.querySelector('[data-directory-saved]'),count=box.querySelector('[data-wishlist-count]');if(savedBtn)savedBtn.firstChild.nodeValue=view==='booths'?'收藏社团 ':'心愿制品 ';if(count)count.textContent=String(view==='booths'?wish.booths.length:wish.products.length);

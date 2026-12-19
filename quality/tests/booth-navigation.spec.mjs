@@ -186,6 +186,39 @@ test('favorite booth and product wishlist work in preview mode',async({page})=>{
   await expect(frame.locator('#booths [data-directory-grid="products"] [data-directory-card]:visible')).toHaveCount(1);
 });
 
+test('exported visitor page shares the wishlist and directory behavior with the preview',async({page,browser})=>{
+  await expect(page.frameLocator('#liveFrame').locator('.hero')).toBeVisible();
+  const html=await page.evaluate(()=>new Promise(resolve=>{
+    addEventListener('message',e=>{if(e.data?.type==='OE_EXPORT_HTML_RESULT')resolve(e.data.html)});
+    document.querySelector('#liveFrame').contentWindow.postMessage({type:'OE_EXPORT_HTML'},location.origin);
+  }));
+  const visitor=await browser.newPage({viewport:{width:1440,height:900}});
+  const errors=[];visitor.on('pageerror',e=>errors.push(e.message));
+  try{
+    // A real http origin is required: wishlist state uses localStorage, which
+    // setContent() documents (opaque origins) refuse to expose.
+    await visitor.route('**/exported-check.html',route=>route.fulfill({status:200,contentType:'text/html; charset=utf-8',body:html}));
+    await visitor.goto(new URL('/exported-check.html',page.url()).href);
+    await visitor.evaluate(()=>document.querySelector('#skip')?.click());
+    await visitor.locator('.quick [data-page-link="booths"]').first().click();
+    const boothFav=visitor.locator('#booths [data-favorite-booth]').first();
+    await expect(boothFav).toHaveText('♡ 收藏社团');
+    await boothFav.click();
+    await expect(boothFav).toHaveText('♥ 已收藏');
+    await expect(visitor.locator('#booths [data-wishlist-count]')).toHaveText('1');
+    await visitor.locator('#booths [data-directory-view-btn="products"]').evaluate(el=>el.click());
+    await expect(visitor.locator('#booths [data-directory-grid="products"]')).toBeVisible();
+    const productFav=visitor.locator('#booths [data-wishlist-product]').first();
+    await expect(productFav).toHaveText('☆ 心愿');
+    await productFav.click();
+    await expect(productFav).toHaveText('★ 已加入');
+    await expect(visitor.locator('#booths [data-wishlist-count]')).toHaveText('1');
+    await visitor.locator('#booths button[data-directory-saved]').click();
+    await expect(visitor.locator('#booths [data-directory-grid="products"] [data-directory-card]:visible')).toHaveCount(1);
+  } finally { await visitor.close(); }
+  expect(errors).toEqual([]);
+});
+
 test('entry animation stays static until play and exits after playback',async({page})=>{
   const frame=page.frameLocator('#liveFrame');
   await page.goto('/studio/');

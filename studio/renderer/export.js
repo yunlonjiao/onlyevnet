@@ -8,6 +8,7 @@ import {mountHeroCarousel,heroCarouselItems} from '/studio/renderer/hero-carouse
 import {bindMapCarousels} from '/studio/renderer/map-carousel.js';
 import {catalogueBookData,mountCatalogueBook} from '/studio/renderer/catalogue-book.js';
 import {createImageLightbox} from '/studio/renderer/image-lightbox.js';
+import {visitorWishlistKey,normalizeVisitorWishlist,visibleDirectoryPage} from '/studio/renderer/visitor-state.js';
 const imageLightbox=createImageLightbox({id:'oeImagePreview'});
 export function createStandaloneExporter({getState,previewStyle,runtimeExtraStyle='',escapeHtml:esc}){
   return function buildStandaloneHtml(){
@@ -68,6 +69,9 @@ export function createStandaloneExporter({getState,previewStyle,runtimeExtraStyl
     const stateJson=JSON.stringify(state).replace(/</g,'\\u003c');
     const runtime=`(()=>{
       const $=s=>document.querySelector(s),qa=s=>[...document.querySelectorAll(s)],S=${stateJson};
+      const visitWishlistKey=${visitorSource(visitorWishlistKey)};
+      const normaliseWish=${visitorSource(normalizeVisitorWishlist)};
+      const visibleDirectory=${visitorSource(visibleDirectoryPage)};
       const mods=S.modules||{},standalone=["booths","activities","guests","guide",...(S.customPages||[]).map(p=>"custom-"+p.id)],fixed=new Set(["tickets","map"]);
       const heroSrc=(matchMedia("(max-width:560px)").matches?(S.mobileHeroImage||S.heroImage):(S.heroImage||S.mobileHeroImage))||"";
       (${visitorSource(bindMapCarousels)})(document);
@@ -99,8 +103,8 @@ export function createStandaloneExporter({getState,previewStyle,runtimeExtraStyl
       }
       const hasContent=k=>k==="booths"?(S.booths||[]).length>0:k==="activities"?(S.participation||[]).length>0||(S.schedule||[]).length>0:k==="guests"?(S.guests||[]).length>0:k==="guide"?(S.guide?.items||[]).length>0:k==="community"?(S.socialLinks||[]).some(x=>String(x?.label||"").trim()||String(x?.note||"").trim()||String(x?.url||"").trim()||String(x?.image||"").trim()):k==="ribbon"?(S.ribbonItems||[]).some(x=>String(x?.text||"").trim()):k==="sponsors"?(S.sponsors||[]).some(x=>String(x?.name||"").trim()||String(x?.logo||"").trim()||String(x?.url||"").trim()):true;
       const on=k=>String(k).startsWith("custom-")?standalone.includes(k):fixed.has(k)?true:mods[k]!==false&&hasContent(k);
-      const wishKey=()=>("oe-wishlist:"+String(S.eventName||"event").toLowerCase().replace(/\s+/g,"-"));
-      const readWish=()=>{try{const x=JSON.parse(localStorage.getItem(wishKey())||"{}"),validBooths=new Set((S.booths||[]).map(b=>b.id)),validProducts=new Set((S.booths||[]).flatMap(b=>(b.products||[]).map(p=>p.id))),clean={booths:(Array.isArray(x.booths)?x.booths:[]).filter(id=>validBooths.has(id)),products:(Array.isArray(x.products)?x.products:[]).filter(id=>validProducts.has(id))};if(JSON.stringify(clean)!==JSON.stringify({booths:Array.isArray(x.booths)?x.booths:[],products:Array.isArray(x.products)?x.products:[]}))localStorage.setItem(wishKey(),JSON.stringify(clean));return clean}catch{return{booths:[],products:[]}}};
+      const wishKey=()=>visitWishlistKey(S);
+      const readWish=()=>{try{const x=JSON.parse(localStorage.getItem(wishKey())||"{}"),r=normaliseWish(x,S);if(r.changed)localStorage.setItem(wishKey(),JSON.stringify(r.wish));return r.wish}catch{return{booths:[],products:[]}}};
       const writeWish=x=>localStorage.setItem(wishKey(),JSON.stringify(x));
       function paintWish(){const x=readWish(),bs=new Set(x.booths),ps=new Set(x.products);qa("[data-favorite-booth]").forEach(b=>{const on=bs.has(b.dataset.favoriteBooth);b.classList.toggle("active",on);b.setAttribute("aria-pressed",String(on));b.textContent=on?"♥ 已收藏":"♡ 收藏社团"});qa("[data-wishlist-product]").forEach(b=>{const on=ps.has(b.dataset.wishlistProduct);b.classList.toggle("active",on);b.setAttribute("aria-pressed",String(on));b.textContent=on?"★ 已加入":"☆ 心愿"});qa("[data-wishlist-count]").forEach(el=>el.textContent=String(new Set([...x.booths,...x.products]).size))}
       function toggleWish(kind,id){const x=readWish(),key=kind==="booth"?"booths":"products",set=new Set(x[key]);set.has(id)?set.delete(id):set.add(id);x[key]=[...set];writeWish(x);paintWish();applyDirectory()}
@@ -121,27 +125,21 @@ export function createStandaloneExporter({getState,previewStyle,runtimeExtraStyl
         const box=$("#booths .booth-directory-rich");if(!box)return;
         const view=box.dataset.directoryView==="products"?"products":"booths";
         const input=box.querySelector("[data-directory-search]");
-        const q=normalizeDirectorySearch(input?.value||"");
-        const savedOnly=box.dataset.directorySaved==="1",wish=readWish(),bs=new Set(wish.booths),ps=new Set(wish.products),perPage=view==="booths"?16:20;
+        const rawQuery=input?.value||"";
+        const savedOnly=box.dataset.directorySaved==="1",wish=readWish(),perPage=view==="booths"?16:20;
         const boothFilter=view==="products"?(box.dataset.directoryBoothFilter||""):"";
-        if(view==="products")box.dataset.productQuery=input?.value||"";else box.dataset.boothQuery=input?.value||"";
+        if(view==="products")box.dataset.productQuery=rawQuery;else box.dataset.boothQuery=rawQuery;
         box.querySelectorAll("[data-directory-grid]").forEach(g=>g.hidden=g.dataset.directoryGrid!==view);
         box.querySelectorAll("[data-directory-view-btn]").forEach(x=>{const on=x.dataset.directoryViewBtn===view;x.classList.toggle("active",on);x.setAttribute("aria-selected",String(on))});
         const cards=[...box.querySelectorAll('[data-directory-grid="'+view+'"] [data-directory-card]')];
-        const matches=cards.filter(card=>{
-          if(boothFilter&&card.dataset.boothId!==boothFilter)return false;
-          if(q&&!String(card.dataset.search||"").includes(q))return false;
-          if(!savedOnly)return true;
-          return view==="booths"?bs.has(card.dataset.boothId):ps.has(card.dataset.productId);
-        });
-        const pages=Math.max(1,Math.ceil(matches.length/perPage));
-        const page=Math.max(1,Math.min(pages,Number(box.dataset.directoryPage)||1));
+        const slice=visibleDirectory(cards.map(card=>({boothId:card.dataset.boothId,productId:card.dataset.productId,search:card.dataset.search||""})),view,rawQuery,savedOnly,boothFilter,wish,box.dataset.directoryPage,perPage);
+        const pages=slice.pages,page=slice.page,total=slice.total;
         box.dataset.directoryPage=String(page);
-        const visible=new Set(matches.slice((page-1)*perPage,page*perPage));
-        cards.forEach(card=>{card.hidden=!visible.has(card)});
+        const visible=new Set(slice.visible);
+        cards.forEach((card,index)=>{card.hidden=!visible.has(index)});
         const pager=box.querySelector(".directory-pagination");
-        if(pager)pager.innerHTML=matches.length>perPage?'<button type="button" data-directory-page="'+Math.max(1,page-1)+'" '+(page===1?"disabled":"")+'>←</button><span>'+page+' / '+pages+'</span><button type="button" data-directory-page="'+Math.min(pages,page+1)+'" '+(page===pages?"disabled":"")+'>→</button>':"";
-        const empty=box.querySelector(".booth-no-result");if(empty)empty.hidden=matches.length>0||(!q&&!savedOnly&&!boothFilter);
+        if(pager)pager.innerHTML=total>perPage?'<button type="button" data-directory-page="'+Math.max(1,page-1)+'" '+(page===1?"disabled":"")+'>←</button><span>'+page+' / '+pages+'</span><button type="button" data-directory-page="'+Math.min(pages,page+1)+'" '+(page===pages?"disabled":"")+'>→</button>':"";
+        const empty=box.querySelector(".booth-no-result");if(empty)empty.hidden=total>0||(!normalizeDirectorySearch(rawQuery)&&!savedOnly&&!boothFilter);
         const context=box.querySelector("[data-directory-context]");if(context){context.hidden=!boothFilter;const label=context.querySelector("span");if(label)label.textContent=boothFilter?(box.dataset.directoryBoothLabel||"当前摊位")+" · 制品":""}
         const clear=box.querySelector("[data-directory-search-clear]");if(clear)clear.hidden=!(input?.value||"");
         const savedBtn=box.querySelector("[data-directory-saved]"),count=box.querySelector("[data-wishlist-count]");

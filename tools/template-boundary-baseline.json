@@ -1,0 +1,22 @@
+{
+  "total": 166,
+  "files": {
+    "studio/renderer/runtime-style/fixes05.js": 39,
+    "studio/renderer/ip-only-component-adapters.js": 35,
+    "studio/renderer/runtime-style/fixes06.js": 35,
+    "studio/renderer/export.js": 10,
+    "studio/renderer/collections.js": 8,
+    "studio/renderer/main.js": 8,
+    "studio/renderer/template-style-plan.js": 8,
+    "studio/app.js": 6,
+    "studio/renderer/router.js": 4,
+    "studio/renderer/participation.js": 3,
+    "studio/renderer/runtime-style/guide-access.js": 2,
+    "studio/renderer/runtime-style/guide-cards.js": 2,
+    "studio/renderer/runtime-style/shared.js": 2,
+    "studio/renderer/activity-layout-fix.js": 1,
+    "studio/renderer/editor-events.js": 1,
+    "studio/renderer/runtime-style/base.js": 1,
+    "studio/renderer/runtime-style/generated/base-deduped.js": 1
+  }
+}
