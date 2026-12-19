@@ -171,3 +171,17 @@
 - 数据一致性方面 B01/B03/B07/C01（可复现路径）/C02 与报名契约 D01–D05 的核心已完成；
   C03/C04/C05/C06 未做，回滚发布竞态未加守卫，对象存储与 D1 的跨系统竞态不能彻底消除。
 - 未经真实设备、生产库、远程 CI 或生产部署验证；本轮只有本地内存 SQLite、模拟 R2 与 Chromium。
+## 5. 本次收尾验证（四阶段改动之后）
+
+- 全量浏览器回归（`OE_SKIP_VISUAL=1 OE_SHARDS=4 node quality/scripts/run-smoke-shards.mjs`）：
+  shard 1/2/3/4 = 100 / 109 / 90 / 82，合计 381 项通过，用时 21.1 分钟，0 失败。
+- `cloud npm test`：同步构建、预算/配置检查、55 → 57 项云端 API/迁移测试、self-test 通过。
+- `quality npm run unit`：127 项通过（含新增 signup-export 3 项、visitor-state 2 项）。
+- 静态检查：architecture、css:ratchet、dup:check、renderer/editor/cloud/shared 四个 tsc、renderer contract 全部通过。
+- 最新提交：`59c484aa`（基线）、`23d87d14`（Phase 1）、`cbb33cc0`（Phase 2）、
+  `848135b8`（Phase 3）、`a0a134fa`（Phase 4，其后仅本文件追加验证记录）。
+- 边界：浏览器回归使用 `OE_SKIP_VISUAL=1`（不含 visual-baseline.spec.mjs）；全部为本地内存 SQLite、
+  模拟 R2 与 Chromium，没有访问生产数据库、真实设备或远端 CI。
+
+**四阶段目标并未全部完成**：Phase 3 的完整游客运行时统一、模板样式顺序迁移，Phase 4 的 app.js
+纯装配化，以及 C03/C04/C05/C06 等数据生命周期项仍是后续工作。本文件把已做与未做明确分开。
