@@ -305,3 +305,18 @@
   本次向 runtime 注入两段共享函数后仍通过（raw 22,467 但手写部分为基线）。
 - 验证：`booth-navigation.spec.mjs` 12 项全部通过；architecture 通过；cloud `npm test` 通过（60 项 API/迁移 + 构建）。
 - 仍未完成：导出 runtime 中 `show()` 页面开关、焦点/地图滚动、入场计时等非共享交互；`app.js` 事件协调；C04/C05/C06。
+## 15. 后续补充：导出 runtime 未定义引用静态检查与最后两处补全
+
+- 用 TypeScript 对真实导出的 runtime 脚本做 checkJs：发现除已修复的 `imageLightbox`/`paintMapPop` 外，
+  还有两处默认参数引用在序列化后丢失模块作用域：
+  - `catalogueBookData(state, status = resolveLifecycleStatus(state))` 的默认参数；
+    `mountHeroCarousel` 内 `items || heroCarouselItems(state)` 的默认回退。
+  - 导出 runtime 额外注入 `resolveLifecycleStatus` 与 `heroCarouselItems`（仍有调用方显式传参的快速路径）。
+- 新增 `quality/tests/exported-runtime-contract.spec.mjs`：导出真实 HTML，取最大的内联 runtime 脚本，
+  用 TypeScript program 检查 TS2304/TS2552（Cannot find name）为 0。这样以后遗漏注入会在测试里失败，
+  而不是等游客点击某个功能才抛 ReferenceError。
+- 验证：新增 contract 测试 1 项通过；`template-03-carousel`、`template-04-catalogue` 共 9 项通过；
+  生成脚本 checkJs 的 Cannot find name 数量为 0；architecture 通过（手写 runtime 仍为 20,008 字符基线）；
+  cloud `npm test` 通过。
+- 仍未完成：导出 runtime 中 `show()` 页面开关、地图滚动、入场计时、activity 过滤等手写交互；
+  `app.js` 事件协调；C04/C05/C06。

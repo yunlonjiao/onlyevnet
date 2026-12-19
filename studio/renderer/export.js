@@ -74,6 +74,8 @@ export function createStandaloneExporter({getState,previewStyle,runtimeExtraStyl
       const visibleDirectory=${visitorSource(visibleDirectoryPage)};
       const boothDetailHtml=${visitorSource(visitorBoothDetailHtml)};
       const searchText=${visitorSource(visitorDirectorySearch)};
+      const resolveLifecycleStatus=${visitorSource(resolveLifecycleStatus)};
+      const heroCarouselItems=${visitorSource(heroCarouselItems)};
       const paintMapPop=${visitorSource(paintMapPop)};
       const imageLightbox=(${visitorSource(createImageLightbox)})({id:'oeImagePreview'});
       const mods=S.modules||{},standalone=["booths","activities","guests","guide",...(S.customPages||[]).map(p=>"custom-"+p.id)],fixed=new Set(["tickets","map"]);
