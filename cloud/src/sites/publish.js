@@ -8,6 +8,8 @@ import { rateLimit } from '../auth/rate-limit.js';
 import { projectFor } from '../projects/access.js';
 import { currentProjectSite } from './access.js';
 import { publicationStatements, archiveStatements, trimHistory } from './history.js';
+import { ACTIVE_PROJECT_SQL } from '../projects/state.js';
+import { releasePages } from './resources.js';
 
 import { MAX_SITE_HTML_BYTES, prepareStages, stageStatements } from './stages.js';
 import { RESERVED_SUBDOMAINS } from './host.js';
@@ -58,55 +60,69 @@ async function publish(req, env, siteId) {
     if (size > MAX_SITE_HTML_BYTES) return json({ok:false,error:'网站文件超过 25MB，请压缩图片后再发布'},413);
   }
   const stages = body.stages === undefined ? (current?.status==='paused'?[]:null) : await prepareStages(env,targetId,project,body.stages);
-  if (replacePage) {
-    await env.SITES.put(key,html,{
-      httpMetadata:{contentType:'text/html; charset=utf-8'},
-      customMetadata:{owner:user.id,slug,project:project.id}
-    });
-  }
-
-  const time = now();
-  const statements = replacePage || stages ? archiveStatements(env,current) : [];
-  let aliasIndex;
-  if (current) {
-    const rename = slug !== current.slug;
-    if (rename) {
-      aliasIndex = statements.length;
-      statements.push(env.DB.prepare(`INSERT INTO site_aliases(old_slug,site_id,created_at)
-        SELECT slug,id,? FROM sites WHERE id=? AND slug<>?
-        ON CONFLICT(old_slug) DO UPDATE SET site_id=excluded.site_id,created_at=excluded.created_at
-        RETURNING old_slug`).bind(time,targetId,slug));
+  // R2 writes cannot join the D1 transaction. Track every object this request
+  // uploaded so a failed or rejected commit can release the unreferenced ones.
+  const uploaded = [];
+  if (stages && body.stages !== undefined) uploaded.push(...stages.map(stage => stage.object_key));
+  try {
+    if (replacePage) {
+      await env.SITES.put(key,html,{
+        httpMetadata:{contentType:'text/html; charset=utf-8'},
+        customMetadata:{owner:user.id,slug,project:project.id}
+      });
+      uploaded.push(key);
     }
-    statements.push(
-      env.DB.prepare(`UPDATE sites SET slug=COALESCE(?,slug),title=COALESCE(?,title),
-        object_key=COALESCE(?,object_key),size_bytes=COALESCE(?,size_bytes),
-        status='active',removed_at=NULL,last_viewed_at=?,updated_at=? WHERE id=? AND user_id=?`)
-        .bind(rename ? slug : null,title !== current.title ? title : null,
-          replacePage ? key : null,replacePage ? size : null,time,time,targetId,user.id),
-      env.DB.prepare('UPDATE project_sites SET updated_at=? WHERE project_id=? AND site_id=?')
-        .bind(time,project.id,targetId)
-    );
-  } else {
-    statements.push(
-      env.DB.prepare('INSERT INTO sites(id,user_id,slug,title,object_key,size_bytes,status,last_viewed_at,created_at,updated_at) VALUES(?,?,?,?,?,?,?,?,?,?)')
-        .bind(targetId,user.id,slug,title,key,size,'active',time,time,time),
-      env.DB.prepare('INSERT INTO project_sites(project_id,site_id,user_id,created_at,updated_at) VALUES(?,?,?,?,?)')
-        .bind(project.id,targetId,user.id,time,time)
-    );
+
+    const time = now();
+    const statements = replacePage || stages ? archiveStatements(env,current,project.id) : [];
+    let aliasIndex;
+    if (current) {
+      const rename = slug !== current.slug;
+      if (rename) {
+        aliasIndex = statements.length;
+        statements.push(env.DB.prepare(`INSERT INTO site_aliases(old_slug,site_id,created_at)
+          SELECT slug,id,? FROM sites WHERE id=? AND slug<>? AND ${ACTIVE_PROJECT_SQL}
+          ON CONFLICT(old_slug) DO UPDATE SET site_id=excluded.site_id,created_at=excluded.created_at
+          RETURNING old_slug`).bind(time,targetId,slug,project.id));
+      }
+      statements.push(
+        env.DB.prepare(`UPDATE sites SET slug=COALESCE(?,slug),title=COALESCE(?,title),
+          object_key=COALESCE(?,object_key),size_bytes=COALESCE(?,size_bytes),
+          status='active',removed_at=NULL,last_viewed_at=?,updated_at=? WHERE id=? AND user_id=? AND ${ACTIVE_PROJECT_SQL}`)
+          .bind(rename ? slug : null,title !== current.title ? title : null,
+            replacePage ? key : null,replacePage ? size : null,time,time,targetId,user.id,project.id),
+        env.DB.prepare('UPDATE project_sites SET updated_at=? WHERE project_id=? AND site_id=? AND ' + ACTIVE_PROJECT_SQL)
+          .bind(time,project.id,targetId,project.id)
+      );
+    } else {
+      statements.push(
+        env.DB.prepare('INSERT INTO sites(id,user_id,slug,title,object_key,size_bytes,status,last_viewed_at,created_at,updated_at) ' +
+          'SELECT ?,?,?,?,?,?,?,?,?,? WHERE ' + ACTIVE_PROJECT_SQL)
+          .bind(targetId,user.id,slug,title,key,size,'active',time,time,time,project.id),
+        env.DB.prepare('INSERT INTO project_sites(project_id,site_id,user_id,created_at,updated_at) SELECT ?,?,?,?,? WHERE ' + ACTIVE_PROJECT_SQL)
+          .bind(project.id,targetId,user.id,time,time,project.id)
+      );
+    }
+    if (stages) statements.push(...stageStatements(env,targetId,stages,project.id));
+    statements.push(...await publicationStatements(env,project,targetId,publicUrlParts(env,req),time,replacePage));
+    statements.push(env.DB.prepare(`SELECT slug,title,size_bytes,status,last_viewed_at,updated_at,created_at FROM sites WHERE id=? AND ${ACTIVE_PROJECT_SQL}`).bind(targetId,project.id));
+    const committed = await env.DB.batch(statements);
+    const saved = committed.at(-1).results[0];
+    if (!saved) {
+      await releasePages(env,uploaded);
+      return json({ok:false,code:'PROJECT_STATE_CHANGED',error:'项目刚刚被移入回收站或已发生变化，请刷新后重试。'},409);
+    }
+    if (current) await trimHistory(env,targetId);
+    const names = new Set([saved.slug]);
+    if (aliasIndex !== undefined) {
+      for (const row of committed[aliasIndex].results) names.add(row.old_slug);
+    }
+    await Promise.all([...names].map(name => purgeSiteCache(req,env,name)));
+    return json({ok:true,site:{
+      id:targetId, project_id:project.id, ...saved, url:publicUrl(env,saved.slug,req)
+    }},current ? 200 : 201);
+  } catch (error) {
+    await releasePages(env,uploaded).catch(cleanupError => console.warn('[publish] release failed',cleanupError));
+    throw error;
   }
-  if (stages) statements.push(...stageStatements(env,targetId,stages));
-  statements.push(...await publicationStatements(env,project,targetId,publicUrlParts(env,req),time,replacePage));
-  statements.push(env.DB.prepare('SELECT slug,title,size_bytes,status,last_viewed_at,updated_at,created_at FROM sites WHERE id=?').bind(targetId));
-  const committed = await env.DB.batch(statements);
-  const saved = committed.at(-1).results[0];
-  if (!saved) return json({ok:false,code:'SITE_NOT_FOUND',error:'这个网站已经被删除或不属于当前活动'},404);
-  if (current) await trimHistory(env,targetId);
-  const names = new Set([saved.slug]);
-  if (aliasIndex !== undefined) {
-    for (const row of committed[aliasIndex].results) names.add(row.old_slug);
-  }
-  await Promise.all([...names].map(name => purgeSiteCache(req,env,name)));
-  return json({ok:true,site:{
-    id:targetId, project_id:project.id, ...saved, url:publicUrl(env,saved.slug,req)
-  }},current ? 200 : 201);
 }

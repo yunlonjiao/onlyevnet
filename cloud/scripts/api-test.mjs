@@ -1082,3 +1082,132 @@ test('draft image reuse restarts the release period and trash expires after 30 d
   await env.DB.prepare("UPDATE project_state SET deleted_at='2000-01-01' WHERE project_id=?").bind(project).run();
   assert.equal((await call(env,path+'/restore',{token,method:'POST'})).status,404);
 });
+
+test('publishing cannot revive a project moved to the recycle bin mid-flight',async()=>{
+  const env=createEnv(),{token}=await signUp(env,'publish-trash-race');
+  const project=await newProject(env,token,'Publish race');
+  const request=(path,method='GET',body)=>call(env,path,{method,token,project,body});
+  const stage={at:'2020-01-01T00:00:00Z',html:'old stage'};
+  const created=await request('/api/sites','POST',{slug:'race-demo',html:'first',stages:[stage]});
+  assert.equal(created.status,201);
+  const site='/api/sites/'+created.data.site.id;
+  const before=[...env.SITES.objects.keys()].sort();
+  const batch=env.DB.batch;
+  let once=true;
+  env.DB.batch=async list=>{
+    if(once){once=false;env.DB.batch=batch;
+      assert.equal((await request('/api/projects/'+project,'DELETE')).status,200);
+    }
+    return batch(list);
+  };
+  let updated;
+  try{updated=await request(site,'PUT',{html:'second',stages:[{at:stage.at,html:'new stage'}]});}
+  finally{env.DB.batch=batch;}
+  assert.equal(updated.status,409);
+  assert.equal(updated.data.code,'PROJECT_STATE_CHANGED');
+  assert.equal((await call(env,'/',{host:'race-demo.onlyevent.cn'})).status,404);
+  const state=await env.DB.prepare('SELECT ps.deleted_at,ps.published_at,ps.published_config_json,s.status '+
+    'FROM project_state ps JOIN project_sites pj ON pj.project_id=ps.project_id '+
+    'JOIN sites s ON s.id=pj.site_id WHERE ps.project_id=?').bind(project).first();
+  assert.ok(state.deleted_at);
+  assert.equal(state.published_at,null);
+  assert.equal(state.published_config_json,null);
+  assert.equal(state.status,'paused');
+  assert.equal((await env.DB.prepare('SELECT COUNT(*) AS n FROM site_versions WHERE site_id=?').bind(created.data.site.id).first()).n,0);
+  assert.deepEqual([...env.SITES.objects.keys()].sort(),before,'rejected publish uploads are released');
+
+  assert.equal((await request('/api/projects/'+project+'/restore','POST')).status,200);
+  assert.equal((await call(env,'/',{host:'race-demo.onlyevent.cn'})).status,404);
+  assert.equal((await request(site,'PUT',{html:'after restore'})).status,200);
+  assert.match((await call(env,'/',{host:'race-demo.onlyevent.cn'})).data,/after restore/);
+});
+
+test('a failed publish releases the page and stages uploaded for that attempt',async()=>{
+  const env=createEnv(),{token}=await signUp(env,'publish-upload-release');
+  const project=await newProject(env,token,'Release uploads');
+  const request=(path,method='GET',body)=>call(env,path,{method,token,project,body});
+  const created=await request('/api/sites','POST',{slug:'release-upload',html:'first',
+    stages:[{at:'2020-01-01T00:00:00Z',html:'stage one'}]});
+  assert.equal(created.status,201);
+  const site='/api/sites/'+created.data.site.id;
+  const before=[...env.SITES.objects.keys()].sort();
+  assert.equal(before.length,2);
+  const batch=env.DB.batch;
+  env.DB.batch=list=>batch([...list,env.DB.prepare('SELECT * FROM simulated_missing_table')]);
+  let failed;
+  try{await request(site,'PUT',{html:'second',stages:[{at:'2020-01-01T00:00:00Z',html:'stage two'}]});}
+  finally{env.DB.batch=batch;}
+  assert.equal((await request(site+'/versions','GET')).data.versions.length,0);
+  assert.deepEqual([...env.SITES.objects.keys()].sort(),before);
+  assert.match((await call(env,'/',{host:'release-upload.onlyevent.cn'})).data,/stage one/);
+});
+
+test('a media object referenced again while its storage delete runs is restored',async()=>{
+  const env=createEnv(),{token}=await signUp(env,'media-delete-race');
+  const project=await newProject(env,token,'Media race');
+  const key='uploads/'+project+'/cover.png';
+  await env.SITES.put(key,'cover');
+  await env.DB.prepare('INSERT INTO project_media(project_id,object_key,created_at) VALUES(?,?,?)').bind(project,key,'2026-01-01').run();
+  const setLogo=url=>env.DB.prepare('UPDATE projects SET config_json=? WHERE id=?').bind(JSON.stringify({logo:url}),project).run();
+  await setLogo('/media/'+key);
+  await setLogo('');
+  await env.DB.prepare("UPDATE media_release SET unreferenced_at='2000-01-01'").run();
+  let once=true;
+  const remove=env.SITES.delete;
+  env.SITES.delete=async name=>{
+    if(once&&name===key){once=false;await setLogo('/media/'+key);}
+    return remove(name);
+  };
+  try{await cleanupInactiveSites(env);}
+  finally{env.SITES.delete=remove;}
+  assert.ok(env.SITES.objects.has(key),'the object is restored after the draft takes its reference back');
+  assert.equal(await (await env.SITES.get(key)).text(),'cover');
+  let row=await env.DB.prepare('SELECT unreferenced_at,deleting_at FROM media_release WHERE object_key=?').bind(key).first();
+  assert.equal(row.unreferenced_at,null);
+  assert.equal(row.deleting_at,null);
+  assert.equal([...env.SITES.objects.keys()].filter(name=>name.startsWith('recycle/')).length,0);
+  await setLogo('');
+  await env.DB.prepare("UPDATE media_release SET unreferenced_at='2000-01-01'").run();
+  await cleanupInactiveSites(env);
+  assert.equal(env.SITES.objects.has(key),false);
+  row=await env.DB.prepare('SELECT object_key FROM media_release WHERE object_key=?').bind(key).first();
+  assert.equal(row,null);
+});
+
+test('deleting a site releases draft media that was kept only for its archive',async()=>{
+  const env=createEnv(),{token}=await signUp(env,'site-delete-media');
+  const project=await newProject(env,token,'Site media');
+  const request=(path,method='GET',body)=>call(env,path,{method,token,project,body});
+  const created=await request('/api/sites','POST',{slug:'site-media-demo',html:'online'});
+  const site='/api/sites/'+created.data.site.id;
+  const key='uploads/'+project+'/draft-only.png';
+  await env.SITES.put(key,'image');
+  await env.DB.prepare('INSERT INTO project_media(project_id,object_key,created_at) VALUES(?,?,?)').bind(project,key,'2026-01-01').run();
+  const setLogo=url=>env.DB.prepare('UPDATE projects SET config_json=? WHERE id=?').bind(JSON.stringify({eventName:'Site media',logo:url}),project).run();
+  await setLogo('/media/'+key);
+  await setLogo('');
+  assert.equal((await env.DB.prepare('SELECT COUNT(*) AS n FROM media_release WHERE object_key=?').bind(key).first()).n,0,'bound site keeps the registration');
+  assert.ok(await env.DB.prepare('SELECT 1 AS x FROM project_media WHERE project_id=? AND object_key=?').bind(project,key).first());
+  assert.equal((await request(site,'DELETE')).status,200);
+  assert.equal(await env.DB.prepare('SELECT 1 AS x FROM project_media WHERE project_id=? AND object_key=?').bind(project,key).first(),null);
+  const release=await env.DB.prepare('SELECT unreferenced_at FROM media_release WHERE object_key=?').bind(key).first();
+  assert.ok(release&&release.unreferenced_at);
+  await env.DB.prepare("UPDATE media_release SET unreferenced_at='2000-01-01'").run();
+  await cleanupInactiveSites(env);
+  assert.equal(env.SITES.objects.has(key),false);
+});
+
+test('moving a project to the recycle bin closes its public questions',async()=>{
+  const env=createEnv(),{token}=await signUp(env,'ask-trash-owner');
+  const project=await newProject(env,token,'Ask trash');
+  const request=(path,method='GET',body)=>call(env,path,{method,token,project,body});
+  const slug='ask-trash-demo';
+  assert.equal((await request('/api/sites','POST',{slug,html:'ask page'})).status,201);
+  assert.equal((await request('/api/projects/'+project+'/questions','POST',{enabled:true})).status,200);
+  assert.equal((await call(env,'/api/ask/'+slug)).data.enabled,true);
+  assert.equal((await request('/api/projects/'+project,'DELETE')).status,200);
+  assert.equal((await call(env,'/api/ask/'+slug)).data.enabled,false);
+  assert.equal((await call(env,'/api/ask/'+slug,{method:'POST',body:{text:'still accepting?'}})).status,404);
+  assert.equal((await request('/api/projects/'+project+'/restore','POST')).status,200);
+  assert.equal((await call(env,'/api/ask/'+slug)).data.enabled,true,'restoring the project keeps its question setting');
+});

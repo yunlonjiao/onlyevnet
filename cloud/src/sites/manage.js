@@ -7,6 +7,7 @@ import { archiveStatements, trimHistory, recordDraftVersion } from './history.js
 import { purgeSiteCache } from './cache.js';
 import { stageStatements } from './stages.js';
 import { removeSiteStatements, releasePages } from './resources.js';
+import { scheduleMediaRelease } from '../media/cleanup.js';
 
 export async function listSiteVersions(req,env,siteId){
   const u=await requireUser(req,env),p=await projectFor(req,env,u),site=p?await currentProjectSite(req,env,u,p):null;
@@ -45,8 +46,17 @@ export async function deleteSite(req,env,siteId){
     ...removeSiteStatements(env,siteId,u.id),
     env.DB.prepare('DELETE FROM project_publications WHERE project_id=?').bind(p.id),
     env.DB.prepare("UPDATE projects SET config_json=json_set(config_json,'$.visitorSiteUrl','') WHERE id=? AND user_id=?").bind(p.id,u.id),
-    env.DB.prepare('UPDATE project_state SET published_at=NULL,published_config_json=NULL,updated_at=? WHERE project_id=? AND user_id=?').bind(t,p.id,u.id)]);
+    env.DB.prepare('UPDATE project_state SET published_at=NULL,published_config_json=NULL,updated_at=? WHERE project_id=? AND user_id=?').bind(t,p.id,u.id),
+    // The site is gone (including its history), so media that only lived in
+    // draft no longer needs to be kept for archived pages. Release after the
+    // commit, through the same reference counter the scheduler uses.
+    env.DB.prepare(`INSERT OR IGNORE INTO media_release(object_key)
+      SELECT m.object_key FROM project_media m
+      WHERE m.project_id=? AND instr((SELECT config_json FROM projects WHERE id=?), m.object_key)=0`).bind(p.id,p.id),
+    env.DB.prepare(`DELETE FROM project_media
+      WHERE project_id=? AND instr((SELECT config_json FROM projects WHERE id=?), object_key)=0`).bind(p.id,p.id)]);
   await purgeSiteCache(req,env,site.slug);
+  await scheduleMediaRelease(env,new Date());
   await releasePages(env,pages.results.map(row=>row.object_key));
   return json({ok:true});
 }

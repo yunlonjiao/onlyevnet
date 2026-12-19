@@ -6,13 +6,23 @@ import { bodyJson } from '../core/validation.js';
 import { requireUser } from '../auth/session.js';
 import { rateLimit } from '../auth/rate-limit.js';
 import { projectFor } from '../projects/access.js';
+import { ACTIVE_PROJECT_SQL } from '../projects/state.js';
 import { currentProjectSite } from './access.js';
 import { releasePages } from './resources.js';
 
 export const MAX_STAGES = 6;
 export const MAX_SITE_HTML_BYTES = 25 * 1024 * 1024;
 
-export function stageStatements(env, siteId, stages) {
+export function stageStatements(env, siteId, stages, projectId = null) {
+  if (projectId) {
+    return [
+      env.DB.prepare('DELETE FROM site_stages WHERE site_id=? AND ' + ACTIVE_PROJECT_SQL + ' RETURNING object_key')
+        .bind(siteId, projectId),
+      ...stages.map(({at,object_key},idx) =>
+        env.DB.prepare('INSERT INTO site_stages(site_id,idx,at,object_key) SELECT ?,?,?,? WHERE ' + ACTIVE_PROJECT_SQL)
+          .bind(siteId, idx, at, object_key, projectId))
+    ];
+  }
   return [
     env.DB.prepare('DELETE FROM site_stages WHERE site_id=? RETURNING object_key').bind(siteId),
     ...stages.map(({at,object_key},idx) =>
@@ -36,10 +46,15 @@ export async function prepareStages(env, siteId, project, list) {
   const stages = [];
   for (const {at,html} of clean) {
     const key = 'sites/' + siteId + '/stage-' + id('page') + '.html';
-    await env.SITES.put(key,html,{
-      httpMetadata:{contentType:'text/html; charset=utf-8'},
-      customMetadata:{owner:project.user_id,project:project.id}
-    });
+    try {
+      await env.SITES.put(key,html,{
+        httpMetadata:{contentType:'text/html; charset=utf-8'},
+        customMetadata:{owner:project.user_id,project:project.id}
+      });
+    } catch (error) {
+      await releasePages(env, [...stages.map(stage => stage.object_key), key]);
+      throw error;
+    }
     stages.push({at,object_key:key});
   }
   return stages;
@@ -54,7 +69,19 @@ export async function putSiteStages(req,env,siteId) {
   if (!site || site.id!==siteId) return json({ok:false,error:'这个网站不属于当前活动项目'},403);
   const body = await bodyJson(req);
   const stages = await prepareStages(env,siteId,project,body.stages);
-  const [old] = await env.DB.batch(stageStatements(env,siteId,stages));
+  let old;
+  try {
+    [old] = await env.DB.batch(stageStatements(env,siteId,stages,project.id));
+  } catch (error) {
+    await releasePages(env,stages.map(stage => stage.object_key));
+    throw error;
+  }
+  const stillActive = await env.DB.prepare('SELECT 1 AS ok FROM project_state WHERE project_id=? AND deleted_at IS NULL')
+    .bind(project.id).first();
+  if (!stillActive) {
+    await releasePages(env,stages.map(stage => stage.object_key));
+    return json({ok:false,code:'PROJECT_STATE_CHANGED',error:'项目刚刚被移入回收站或删除，请刷新后重试。'},409);
+  }
   await releasePages(env,old.results.map(row => row.object_key));
   return json({ok:true,stages:stages.map(stage => stage.at)});
 }

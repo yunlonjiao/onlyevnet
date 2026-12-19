@@ -10,7 +10,7 @@ import { collectText } from './text.js';
 const ASK_MAX_PER_PROJECT=500;
 export async function askTarget(env,slug){
   slug=cleanSlug(slug);if(!slug)return null;
-  return env.DB.prepare('SELECT ps.project_id AS pid,COALESCE(a.enabled,0) AS enabled FROM sites s JOIN project_sites ps ON ps.site_id=s.id LEFT JOIN ask_settings a ON a.project_id=ps.project_id WHERE s.slug=? COLLATE NOCASE').bind(slug).first();
+  return env.DB.prepare('SELECT ps.project_id AS pid,COALESCE(a.enabled,0) AS enabled FROM sites s JOIN project_sites ps ON ps.site_id=s.id LEFT JOIN project_state st ON st.project_id=ps.project_id LEFT JOIN ask_settings a ON a.project_id=ps.project_id WHERE s.slug=? COLLATE NOCASE AND st.deleted_at IS NULL').bind(slug).first();
 }
 export async function askPublic(req,env,slug){
   const t=await askTarget(env,slug);
