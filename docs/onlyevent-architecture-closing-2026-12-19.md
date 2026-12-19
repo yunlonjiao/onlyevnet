@@ -251,3 +251,18 @@
   `app.js` 440 行 / 100 import（基线 440 / 100），模板 ID 字面量 166（基线 166）。
 - 仍未完成（与第 9 节一致）：导出 runtime 中页面切换/地图定位/入场等手写逻辑未统一；
   模板样式顺序未声明化；`app.js` 仍有发布/渲染消息/事件协调；C04/C05/C06 未做或需产品决定。
+## 11. 后续补充：运行时样式级联声明化
+
+- 新增 `studio/renderer/runtime-style-cascade.js`：
+  `RUNTIME_STYLE_LAYERS` 明确列出 15 个样式层顺序，`composeRuntimeStyles(slots)` 按该顺序拼接；
+  原先内联在 `main.js` 的 setlist / meta pill / readable-type 三段样式常量也移入此模块。
+- `renderer/main.js` 的 `mountedCss = [...]` 手写数组改为 `composeRuntimeStyles({...})` 调用；
+  预览与独立导出继续使用同一份 `mountedCss`（`buildStandaloneHtml` 传 `previewStyle: core+mountedCss`）。
+- 模板专属的共享样式、活动样式、runtime fixes 归属仍由 `template-style-plan.js` 的 `STYLE_OWNERSHIP` 声明，
+  模板专属 CSS 本体仍留在各模板目录；本次只是把“谁在谁后面”的级联顺序集中到一个可测试模块。
+- 新增 `quality/tests/runtime-style-cascade.test.mjs`（层顺序、末尾兼容层、readability 为最后层）。
+- 验证：quality 单元 127+2 = **129 项通过**；renderer tsc 通过；
+  `template-03-unified`、`template-02-scrapbook`、`live-and-tea`、`readable-buttons` 共 70 项浏览器用例通过；
+  cloud `npm test` 通过（60 项 API/迁移 + 构建）。
+- 仍未完成：导出 runtime 的页面切换/地图定位/入场等手写逻辑；`app.js` 的发布与消息协调抽取；
+  C04/C05/C06。模板样式顺序已集中但仍是全局层表，不是每个模板各自声明完整层列表。

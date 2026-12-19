@@ -1,4 +1,5 @@
 import {applyReadableType,watchReadableType} from './readable-type.js';
+import {composeRuntimeStyles} from './runtime-style-cascade.js';
 import {refreshPublication} from './publication.js';
 import {resolveLifecycleStatus} from './lifecycle.js';
 // @ts-check
@@ -105,24 +106,6 @@ async function loadCoreCss(){
  if(!coreCssPromise)coreCssPromise=fetch(CORE_HREF).then(r=>r.ok?r.text():'').catch(()=>'');
  return coreCssPromise;
 }
-const setlistLayoutStyle='.timetable-main .bl-setlist{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}.timetable-main .bl-setlist span{font-size:13px;font-weight:700;line-height:1.5}';
-const metaPillStyle='.meta .pill,.meta .pill.venue-nav{display:inline-flex;align-items:center;justify-content:center;line-height:1.2}.hero .meta .event-status-badge{margin-bottom:0}';
-// The reading-size floor takes precedence over unlayered template typography.
-const readableTarget=':where(html:not([data-oe-measuring-type])) .oe-readable-floor:where(:not([data-oe-measuring-type]))';
-const readableTypeStyle = `
-@layer readability {
-  :where(html[data-oe-template] small) {
-    --oe-reading-size:var(--oe-small-size,clamp(12px,.75em,15px));
-  }
-  ${readableTarget} { --oe-reading-size:clamp(12px,1vw,14px) }
-  @media(min-width:821px) {
-    ${readableTarget}.oe-readable-type { --oe-reading-size:clamp(14px,1.15vw,16px) }
-  }
-  :where(html[data-oe-template] small), ${readableTarget} {
-    font-size:var(--oe-reading-size)!important;
-  }
-}
-`;
 let imageObserver=null,imageRaf=0;
 function optimizeImages(root=document.body){
   root.querySelectorAll('img:not([data-oe-optimized])').forEach(node=>{
@@ -161,12 +144,20 @@ async function mountTemplate(templateId=DEFAULT_TEMPLATE_ID){
   const catalogueCss = catalogue?.catalogueBookStyle || '';
   const mobileTemplateCss = mobile?.teaPartyMobileFixes || '';
   // The preview and standalone page share this exact cascade, including mobile styles.
-  mountedCss = [
-    currentPreview.style, sharedCss, runtimeGuestStyle, activityCss,
-    runtimeTailStyle, templateCss, runtimeSuffixStyle,
-    activityLayoutFixStyle, mapCarouselStyle, catalogueCss,
-    mobileFixesStyle, mobileTemplateCss, setlistLayoutStyle, metaPillStyle, readableTypeStyle
-  ].join('');
+  mountedCss = composeRuntimeStyles({
+    previewStyle: currentPreview.style,
+    sharedStyle: sharedCss,
+    guestStyle: runtimeGuestStyle,
+    activityStyle: activityCss,
+    tailStyle: runtimeTailStyle,
+    templateStyle: templateCss,
+    suffixStyle: runtimeSuffixStyle,
+    activityLayoutFixStyle,
+    mapCarouselStyle,
+    catalogueStyle: catalogueCss,
+    mobileFixesStyle,
+    mobileTemplateStyle: mobileTemplateCss
+  });
   runtimeStyle.textContent=mountedCss;
   document.body.innerHTML=currentPreview.body.replace('这不是后台功能，而是一种前台视觉表达。主办方只需要配置哪些企划需要展示，网站负责把它做得像活动场刊。','');
   optimizeImages();
