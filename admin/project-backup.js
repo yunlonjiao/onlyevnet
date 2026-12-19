@@ -29,6 +29,11 @@ const readJSON=(storage,key)=>{
  if(!raw)return null;
  try{return JSON.parse(raw)}catch{throw new Error('项目 '+key+' 的本地数据已损坏，未生成不完整备份')}
 };
+/**
+ * @param {any[]} projects
+ * @param {any} storage
+ * @param {{includePublisherCredentials?: boolean, loadRemote?: Function}} [options]
+ */
 export async function exportProjectBackup(projects,storage,{includePublisherCredentials,loadRemote}={}) {
   const records = [];
   const createdAt = new Date().toISOString();
@@ -83,6 +88,7 @@ function backupRecord(p,storage,includePublisherCredentials,key=projectStateKey(
   }
   return record;
 }
+/** @param {any} data @param {{allowedTemplateIds?: string[]}} [options] */
 export function validateProjectBackup(data,{allowedTemplateIds}={}){
  if(!object(data)||data.kind!==BACKUP_KIND||data.version!==BACKUP_VERSION||!Array.isArray(data.records))
   throw new Error('不是受支持的 OnlyEvent 项目备份（需要 v1 JSON 文件）');
@@ -107,6 +113,11 @@ export function validateProjectBackup(data,{allowedTemplateIds}={}){
   return {project,state:row.state??null,publication,cost:row.cost??null,sharedBody:row.sharedBody===true};
  });
 }
+/**
+ * @param {any} data
+ * @param {any} storage
+ * @param {{existingProjects?: any[], allowedTemplateIds?: string[], makeId?: Function, largeStore?: any}} [options]
+ */
 export async function restoreProjectBackup(data,storage,{existingProjects=[],allowedTemplateIds,makeId,largeStore}={}){
  if(!Array.isArray(existingProjects))throw new Error('现有项目列表格式无效');
  const incoming=validateProjectBackup(data,{allowedTemplateIds});

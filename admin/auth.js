@@ -13,7 +13,8 @@ export function createAuth({
   restoreCloudProjects,
   syncCloudTrash
 }) {
-  const $ = selector => document.querySelector(selector);
+/** @type {(selector:string)=>any} */
+const $ = selector => document.querySelector(selector);
   let lastCloudRefresh = 0;
 
   function setMessage(id, text, type = '') {

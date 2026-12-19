@@ -266,3 +266,17 @@
   cloud `npm test` 通过（60 项 API/迁移 + 构建）。
 - 仍未完成：导出 runtime 的页面切换/地图定位/入场等手写逻辑；`app.js` 的发布与消息协调抽取；
   C04/C05/C06。模板样式顺序已集中但仍是全局层表，不是每个模板各自声明完整层列表。
+## 12. 后续补充：后台 admin 纳入 checkJs
+
+- 新增 `quality/tsconfig.admin.json`（checkJs，`/studio/*` 与 `/admin/*` 路径映射）和 `quality/admin-dom.d.ts`
+  （后台纯 JS 选择器返回 HTML 元素所需的 Element/EventTarget 能力声明，以及 template.content）。
+- 修复纳入检查后暴露的真实类型问题：
+  - `admin/app.js`、`auth.js`、`templates.js` 的 `$` 选择器辅助函数声明返回 any（后台 DOM 约定）；
+  - `deadlines.js` 为 `buildDeadlines` 的 `out` 增加 `DeadlineEntry` typedef，
+    `project-backup.js` 为三个导出函数的参数/选项补充 JSDoc；
+  - `project-sync.js` 对可选依赖 `uploadImage = null`、`removeState = null` 给默认值；
+  - `admin/app.js` 去掉传给 `createProjectActions` 但从未使用的 `uploadImage` 以及 `uploadCloudImage` 导入。
+- `quality/package.json` 的 `check` 加入 `typecheck:admin`。
+- 验证：admin tsc **0 错误**；`admin-project-pages`、`admin-bin`、`admin-platform`、`project-backup`、`growth-tools`
+  共 **34 项浏览器用例通过**；architecture 通过。
+- 仍未纳入：`collect/`、`signup/` 页面的内联脚本、`studio/app.js` 的全部隐式类型。

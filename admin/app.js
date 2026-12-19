@@ -18,9 +18,11 @@ import {mountCost,copyCost,removeCost} from '/admin/cost.js';
 import {mountDeadlines} from '/admin/deadlines.js';
 import {createCollaborators} from './collaborators.js';
 import {createFormPages} from './form-pages.js';
-import {deleteSite,readCloudSession,loginAccount,registerAccount,registerEmailAccount,requestEmailReset,resetEmailPassword,verifyEmail,updateAccountEmail,recoverAccount,fetchAccount,logoutAccount,listCloudProjects,listCloudTrash,loadCloudConfig,deleteCloudProject,restoreCloudProject,purgeCloudProject,getCloudProjectId,setCloudProjectId,getCloudSite,ensureCloudProjectFor,saveCloudConfig,changeAccountPassword,rotateRecoveryCode,deleteAccount,getOverview,sendFeedback,listFeedback,channelLabel,uploadCloudImage,getProjectStats,getCollect,manageCollect,setCollectEntryStatus,deleteCollectEntry,collectLink,cloudMediaUrl} from '/studio/publisher.js';
+import {deleteSite,readCloudSession,loginAccount,registerAccount,registerEmailAccount,requestEmailReset,resetEmailPassword,verifyEmail,updateAccountEmail,recoverAccount,fetchAccount,logoutAccount,listCloudProjects,listCloudTrash,loadCloudConfig,deleteCloudProject,restoreCloudProject,purgeCloudProject,getCloudProjectId,setCloudProjectId,getCloudSite,ensureCloudProjectFor,saveCloudConfig,changeAccountPassword,rotateRecoveryCode,deleteAccount,getOverview,sendFeedback,listFeedback,channelLabel,getProjectStats,getCollect,manageCollect,setCollectEntryStatus,deleteCollectEntry,collectLink,cloudMediaUrl} from '/studio/publisher.js';
 
-const $=s=>document.querySelector(s),qa=s=>[...document.querySelectorAll(s)];
+/** @type {(selector:string)=>any} */
+const $=s=>document.querySelector(s);
+const qa=s=>[...document.querySelectorAll(s)];
 const PROJECTS_KEY='onlyevent-admin-projects-v1';
 // Short Chinese tags for the template gallery (the internal art-direction names stay English).
 const TEMPLATE_TAGS={'01-ip-only':'综合 · 摊位 · 舞台 · 活动','02-scrapbook':'同人 ONLY · 摊位 · COS · 活动','03-creator-market':'社区 · 内容流 · 创作者集市','04-creator-catalogue':'二次元 · 电子场刊','05-live-poster':'舞台 · 节目表 · 嘉宾','06-band-live':'乐队 · 现场 · 演出','07-tea-party':'小型活动 · 茶会 · 邀请函','08-birthday':'小型活动 · 生日 · 应援'};
@@ -152,7 +154,7 @@ const actions=createProjectActions({
  daysLeft,recordTrashTime,cloudIdOf,getPublishRecord,publishStorageKey,deleteSite,
  deleteCloudProject,restoreCloudProject,purgeCloudProject,
  readLocalState:readLocalProjectState,writeLargeState:idbWrite,
- purgeLocalData,projectStorageKey,copyCost,ensureProject:ensureCloudProjectFor,uploadImage:uploadCloudImage,
+ purgeLocalData,projectStorageKey,copyCost,ensureProject:ensureCloudProjectFor,
  loadConfig:loadCloudConfig,saveConfig:saveCloudConfig,hasSession:()=>!!readCloudSession(),
  uid,defaultTemplateId:DEFAULT_TEMPLATE_ID
 })

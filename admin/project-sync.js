@@ -22,10 +22,10 @@ export function createProjectSync({
   loadConfig,
   saveConfig,
   ensureProject,
-  uploadImage,
+  uploadImage = null,
   getCloudId,
   setCloudId,
-  removeState,
+  removeState = null,
   readLocalState,
   defaultTemplateId
 }) {

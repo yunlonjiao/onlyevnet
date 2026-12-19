@@ -1,6 +1,7 @@
 /* Template gallery and preview dialog. Project creation stays in app.js. */
 export function createTemplateGallery({listTemplates, groups, getTemplate, templateTag}) {
-  const $ = selector => document.querySelector(selector);
+/** @type {(selector:string)=>any} */
+const $ = selector => document.querySelector(selector);
   let filter = 'all';
   let previewId = '';
 

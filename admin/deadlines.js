@@ -8,13 +8,17 @@ const toNumber=day=>Date.UTC(+day.slice(0,4),+day.slice(5,7)-1,+day.slice(8,10))
 export function readCustom(){try{const v=JSON.parse(localStorage.getItem(KEY)||'[]');return Array.isArray(v)?v:[]}catch{return[]}}
 export function writeCustom(list){try{localStorage.setItem(KEY,JSON.stringify(list))}catch{}}
 
+/** @typedef {{projectId:string, projectName?:string, label:string, date:string, custom?:boolean, index?:number}} DeadlineEntry */
+
 function currentProjectId(projects, id) {
   return projects.find(p=>p.id===id)?.id || projects.find(p=>p.localProjectId===id)?.id;
 }
 
 // today is a YYYY-MM-DD string so tests do not depend on the clock
 export function buildDeadlines({projects,readState,custom,today}){
-  const out=[],now=toNumber(today),names=new Map(projects.map(p=>[p.id,p.name||'未命名活动']));
+  /** @type {DeadlineEntry[]} */
+  const out=[];
+  const now=toNumber(today),names=new Map(projects.map(p=>[p.id,p.name||'未命名活动']));
   for(const p of projects){
     const s=readState(p)||{},name=names.get(p.id);
     const start=dayOf(s.eventStartDateTime);
