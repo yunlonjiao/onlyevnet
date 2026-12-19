@@ -1,0 +1,4 @@
+{
+  "extends": "./tsconfig.admin.json",
+  "include": ["../collect/app.js", "../signup/app.js", "./browser-dom.d.ts"]
+}

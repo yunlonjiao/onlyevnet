@@ -37,9 +37,9 @@
       '<div class="row"><label>名称<input type="text" class="p-name" maxlength="40"></label><label>价格<input type="text" class="p-price" maxlength="20" placeholder="例如 ¥45"></label></div>'+
       '<label>图片<span class="pick"><span class="thumb">未上传</span><input type="file" accept="image/png,image/jpeg,image/webp,image/gif"></span></label>';
     box.dataset.image='';
-    box.querySelector('header button').onclick=()=>{box.remove();renumber()};
+    box.querySelector('header button').addEventListener('click',()=>{box.remove();renumber()});
     const input=box.querySelector('input[type=file]'),th=box.querySelector('.thumb');
-    input.onchange=()=>pickImage(input,th,url=>{box.dataset.image=url});
+    input.addEventListener('change',()=>pickImage(input,th,url=>{box.dataset.image=url}));
     list.appendChild(box);renumber();
   }
   function renumber(){[...$('#productList').children].forEach((b,i)=>b.querySelector('header span').textContent='制品 '+(i+1));$('#addProduct').hidden=$('#productList').children.length>=MAX}

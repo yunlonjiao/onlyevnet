@@ -99,6 +99,17 @@ for (const [file, count] of Object.entries(templateLiterals)) {
 if (templateTotal > templateBaseline.total) errors.push(`template-id literals grew in shared studio code: ${templateTotal} > ${templateBaseline.total}`);
 if (templateTotal < templateBaseline.total) warnings.push(`template-id literals reduced: ${templateTotal} < ${templateBaseline.total}; lower tools/template-boundary-baseline.json`);
 
+// export.js still embeds a hand-written visitor runtime. Until the remaining
+// interactions move to shared modules this size may only shrink (ratchet).
+const exportSource = read(join(ROOT, 'studio/renderer/export.js'));
+const runtimeStart = exportSource.indexOf('    const runtime=`');
+const runtimeEnd = runtimeStart >= 0 ? exportSource.indexOf('})();`;', runtimeStart) : -1;
+const exportRuntimeLength = runtimeEnd > runtimeStart ? runtimeEnd - runtimeStart : 0;
+const EXPORT_RUNTIME_BASELINE = 22322;
+if (!exportRuntimeLength) errors.push('export.js runtime literal marker not found; update check-architecture.mjs markers');
+else if (exportRuntimeLength > EXPORT_RUNTIME_BASELINE) errors.push(`export.js hand-written visitor runtime grew: ${exportRuntimeLength} > ${EXPORT_RUNTIME_BASELINE}`);
+else if (exportRuntimeLength < EXPORT_RUNTIME_BASELINE) warnings.push(`export.js hand-written visitor runtime reduced: ${exportRuntimeLength} < ${EXPORT_RUNTIME_BASELINE}; lower its baseline`);
+
 console.log('OnlyEvent architecture check');
 console.log(`  templates: ${templateFiles.length}`);
 console.log(`  renderer: ${rendererFiles.length}`);
@@ -107,6 +118,7 @@ console.log(`  desktop: ${desktopFiles.length}`);
 console.log(`  generic Inspector selectors: ${genericSelectors.length} (baseline ${BASELINE_GENERIC_INSPECTOR})`);
 console.log(`  template-id literals in shared studio code: ${templateTotal} (baseline ${templateBaseline.total})`);
 console.log(`  studio/app.js: ${appLines} lines, ${appImports} imports (ceiling ${APP_LINE_BASELINE}/${APP_IMPORT_BASELINE})`);
+console.log(`  export.js hand-written runtime: ${exportRuntimeLength} chars (ceiling ${EXPORT_RUNTIME_BASELINE})`);
 
 for (const message of warnings) console.log(`  warning: ${message}`);
 if (errors.length) {

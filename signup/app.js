@@ -26,16 +26,16 @@
     }
     const box=$('#fields');box.innerHTML='';
     data.fields.forEach(f=>{
-      const label=document.createElement('label'),small=document.createElement('small'),input=document.createElement(f.long?'textarea':'input');
+      const label=document.createElement('label'),small=document.createElement('small'),input=/** @type {HTMLInputElement|HTMLTextAreaElement} */ (document.createElement(f.long?'textarea':'input'));
       label.append(f.label+' ');small.textContent=f.required?'（必填）':'';label.appendChild(small);
-      if(!f.long)input.type='text';input.maxLength=f.long?500:100;input.dataset.key=f.key;input.autocomplete='off';
+      if(!f.long)/** @type {HTMLInputElement} */ (input).type='text';input.maxLength=f.long?500:100;input.dataset.key=f.key;input.autocomplete='off';
       label.appendChild(input);box.appendChild(label);
     });
     $('#signupForm').hidden=false;
   }
   $('#signupForm').addEventListener('submit',async e=>{
     e.preventDefault();
-    const values={};document.querySelectorAll('#fields [data-key]').forEach(i=>{values[i.dataset.key]=i.value.trim()});
+    const values={};document.querySelectorAll('#fields [data-key]').forEach(i=>{const field=/** @type {HTMLInputElement|HTMLTextAreaElement} */ (i);values[field.dataset.key]=field.value.trim()});
     for(const f of info.fields)if(f.required&&!values[f.key]){msg('请填写：'+f.label,'error');return}
     const button=$('#submitBtn');button.disabled=true;msg('');
     try{

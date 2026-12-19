@@ -15,5 +15,5 @@
     "skipLibCheck": true,
     "noImplicitAny": false
   },
-  "include": ["../admin/**/*.js", "./admin-dom.d.ts"]
+  "include": ["../admin/**/*.js", "./browser-dom.d.ts"]
 }

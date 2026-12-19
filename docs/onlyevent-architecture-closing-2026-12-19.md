@@ -280,3 +280,15 @@
 - 验证：admin tsc **0 错误**；`admin-project-pages`、`admin-bin`、`admin-platform`、`project-backup`、`growth-tools`
   共 **34 项浏览器用例通过**；architecture 通过。
 - 仍未纳入：`collect/`、`signup/` 页面的内联脚本、`studio/app.js` 的全部隐式类型。
+## 13. 后续补充：公开表单类型检查与导出 runtime 上限
+
+- `admin-dom.d.ts` 更名为 `browser-dom.d.ts`（后台与公开页共用）；新增 `quality/tsconfig.public.json`
+  检查 `collect/app.js` 与 `signup/app.js`，`quality/package.json` 的 check 加入 `typecheck:public`。
+- 公开表单的类型修复：`collect/app.js` 用 `addEventListener` 替代 `onclick/onchange` 属性赋值；
+  `signup/app.js` 对动态创建的 input/textarea 与查询到的元素做 JSDoc 类型标注。
+- 验证：`typecheck:admin`、`typecheck:public` 均 0 错误；
+  `collect-form`、`admin-project-pages`、`growth-tools` 共 **17 项浏览器用例通过**；quality 单元 129 项通过；
+  cloud `npm test` 通过。
+- `tools/check-architecture.mjs` 新增“导出 runtime 手写代码长度上限”：当前 `export.js` runtime 字面量
+  22,322 字符（216 行）为基线，只允许下降不允许增长，提示后续把剩余交互迁到共享模块。
+- 仍未完成：导出 runtime 的页面切换/地图定位/入场动画等逻辑，`app.js` 的发布/事件协调，C04/C05/C06。
