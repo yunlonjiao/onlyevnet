@@ -66,7 +66,7 @@ body:not([data-oe-current-page]) .trip-site .trip-hero-visual .kv{
 .trip-site .trip-event-fact:nth-child(4){animation-delay:.24s}
 @keyframes oe-fact-arrive{from{opacity:.5;translate:0 16px}to{opacity:1;translate:0 0}}
 /* Real card image zoom lives on the media container to avoid overwritten image transforms. */
-.trip-site .trip-feature .featured-activity-media{overflow:hidden}
+
 .trip-site .trip-feature .featured-activity-media img{transition:scale .4s ease}
 .trip-site .trip-feature .featured-activity-card:hover .featured-activity-media img,
 .trip-site .trip-feature .scrap-activity:hover .featured-activity-media img{scale:1.045}
