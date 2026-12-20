@@ -992,15 +992,15 @@ body[data-oe-template="02-scrapbook"] .trip-site #guide .scrap-guide p {
   }
 }
 
-/* C: guest identity band + detail, mobile only. */
-body[data-oe-template="02-scrapbook"] .trip-site #home-guests#home-guests .scrap-guest-identity>small {
+/* Guest identity and details share the desktop flow and use separate mobile grid areas. */
+body[data-oe-template="02-scrapbook"] .trip-site #home-guests.trip-home-guests .scrap-guest-identity>small {
   display:block;
   font:800 10px/1.2 "Courier New",monospace;
   letter-spacing:.16em;
   color:var(--trip-pink);
   margin-bottom:8px;
 }
-body[data-oe-template="02-scrapbook"] .trip-site #home-guests#home-guests .scrap-guest-identity>.guest-poster-name {
+body[data-oe-template="02-scrapbook"] .trip-site #home-guests.trip-home-guests .scrap-guest-identity>.guest-poster-name {
   display:block;
   margin:8px 0 16px;
   font-family:Arial,"Noto Sans SC",sans-serif;
@@ -1011,14 +1011,14 @@ body[data-oe-template="02-scrapbook"] .trip-site #home-guests#home-guests .scrap
 }
 
 @media(min-width:901px) {
-  body[data-oe-template="02-scrapbook"] .trip-site #home-guests#home-guests .scrap-guest-identity,
-  body[data-oe-template="02-scrapbook"] .trip-site #home-guests#home-guests .scrap-guest-detail {
+  body[data-oe-template="02-scrapbook"] .trip-site #home-guests.trip-home-guests .scrap-guest-identity,
+  body[data-oe-template="02-scrapbook"] .trip-site #home-guests.trip-home-guests .scrap-guest-detail {
     display:contents!important;
   }
 }
 
 @media(max-width:900px) {
-  body[data-oe-template="02-scrapbook"] .trip-site #home-guests#home-guests .scrap-guest {
+  body[data-oe-template="02-scrapbook"] .trip-site #home-guests.trip-home-guests .scrap-guest {
     display:grid!important;
     grid-template-columns:minmax(170px,52%) minmax(0,1fr)!important;
     grid-template-areas:"photo identity" "detail detail"!important;
@@ -1034,8 +1034,9 @@ body[data-oe-template="02-scrapbook"] .trip-site #home-guests#home-guests .scrap
     border-radius:18px!important;
     overflow:hidden!important;
   }
-  body[data-oe-template="02-scrapbook"] .trip-site #home-guests#home-guests .scrap-polaroid {
+  body[data-oe-template="02-scrapbook"] .trip-site #home-guests.trip-home-guests .scrap-polaroid {
     grid-area:photo!important;
+    margin:0!important;
     width:100%!important;
     max-width:none!important;
     min-height:0!important;
@@ -1051,7 +1052,9 @@ body[data-oe-template="02-scrapbook"] .trip-site #home-guests#home-guests .scrap
     align-self:stretch!important;
     height:100%!important;
   }
-  body[data-oe-template="02-scrapbook"] .trip-site #home-guests#home-guests .scrap-polaroid .guest-image {
+  body[data-oe-template="02-scrapbook"] .trip-site #home-guests.trip-home-guests .scrap-polaroid .guest-image {
+    margin:0 auto!important;
+    height:auto!important;
     width:100%!important;
     max-width:none!important;
     aspect-ratio:3/4!important;
@@ -1061,12 +1064,12 @@ body[data-oe-template="02-scrapbook"] .trip-site #home-guests#home-guests .scrap
     box-shadow:0 12px 24px #372a5e2b!important;
     overflow:hidden!important;
   }
-  body[data-oe-template="02-scrapbook"] .trip-site #home-guests#home-guests .scrap-polaroid .guest-image img {
+  body[data-oe-template="02-scrapbook"] .trip-site #home-guests.trip-home-guests .scrap-polaroid .guest-image img {
     width:100%!important;
     height:100%!important;
     object-fit:cover!important;
   }
-  body[data-oe-template="02-scrapbook"] .trip-site #home-guests#home-guests .scrap-polaroid .guest-image.empty {
+  body[data-oe-template="02-scrapbook"] .trip-site #home-guests.trip-home-guests .scrap-polaroid .guest-image.empty {
     width:100%!important;
     max-width:none!important;
     height:auto!important;
@@ -1076,17 +1079,17 @@ body[data-oe-template="02-scrapbook"] .trip-site #home-guests#home-guests .scrap
     place-items:center!important;
     flex:none!important;
   }
-  body[data-oe-template="02-scrapbook"] .trip-site #home-guests#home-guests .scrap-polaroid>span {
+  body[data-oe-template="02-scrapbook"] .trip-site #home-guests.trip-home-guests .scrap-polaroid>span {
     position:static!important;
     margin-top:10px!important;
     font:800 9px/1.2 "Courier New",monospace!important;
     letter-spacing:.16em!important;
     color:#514973!important;
   }
-  body[data-oe-template="02-scrapbook"] .trip-site #home-guests#home-guests .scrap-guest-note {
+  body[data-oe-template="02-scrapbook"] .trip-site #home-guests.trip-home-guests .scrap-guest-note {
     display:contents!important;
   }
-  body[data-oe-template="02-scrapbook"] .trip-site #home-guests#home-guests .scrap-guest-identity {
+  body[data-oe-template="02-scrapbook"] .trip-site #home-guests.trip-home-guests .scrap-guest-identity {
     grid-area:identity!important;
     display:flex!important;
     flex-direction:column!important;
@@ -1097,11 +1100,11 @@ body[data-oe-template="02-scrapbook"] .trip-site #home-guests#home-guests .scrap
     background:#e3dcf8!important;
     min-width:0!important;
   }
-  body[data-oe-template="02-scrapbook"] .trip-site #home-guests#home-guests .scrap-guest-identity>.guest-poster-name {
+  body[data-oe-template="02-scrapbook"] .trip-site #home-guests.trip-home-guests .scrap-guest-identity>.guest-poster-name {
     font-size:32px!important;
     margin:6px 0 10px!important;
   }
-  body[data-oe-template="02-scrapbook"] .trip-site #home-guests#home-guests .scrap-guest-detail {
+  body[data-oe-template="02-scrapbook"] .trip-site #home-guests.trip-home-guests .scrap-guest-detail {
     grid-area:detail!important;
     padding:20px 18px 24px!important;
     background:#f9f7ff!important;
@@ -1111,9 +1114,9 @@ body[data-oe-template="02-scrapbook"] .trip-site #home-guests#home-guests .scrap
 }
 
 /* Guest card type scale: labels 12, body 14, platform 14, related 13. */
-body[data-oe-template="02-scrapbook"] .trip-site #home-guests#home-guests .scrap-guest .guest-info-block>b,
-body[data-oe-template="02-scrapbook"] .trip-site #home-guests#home-guests .scrap-guest .guest-platforms>b,
-body[data-oe-template="02-scrapbook"] .trip-site #home-guests#home-guests .scrap-guest .guest-related-note>b {
+body[data-oe-template="02-scrapbook"] .trip-site #home-guests.trip-home-guests .scrap-guest .guest-info-block>b,
+body[data-oe-template="02-scrapbook"] .trip-site #home-guests.trip-home-guests .scrap-guest .guest-platforms>b,
+body[data-oe-template="02-scrapbook"] .trip-site #home-guests.trip-home-guests .scrap-guest .guest-related-note>b {
   font-size:12px!important;
   font-weight:800!important;
   line-height:1.35!important;
@@ -1121,23 +1124,23 @@ body[data-oe-template="02-scrapbook"] .trip-site #home-guests#home-guests .scrap
   color:#293946!important;
   margin:0 0 6px!important;
 }
-body[data-oe-template="02-scrapbook"] .trip-site #home-guests#home-guests .scrap-guest .guest-info-block .oe-secondary-copy,
-body[data-oe-template="02-scrapbook"] .trip-site #home-guests#home-guests .scrap-guest .guest-info-block p,
-body[data-oe-template="02-scrapbook"] .trip-site #home-guests#home-guests .scrap-guest .guest-info-block span {
+body[data-oe-template="02-scrapbook"] .trip-site #home-guests.trip-home-guests .scrap-guest .guest-info-block .oe-secondary-copy,
+body[data-oe-template="02-scrapbook"] .trip-site #home-guests.trip-home-guests .scrap-guest .guest-info-block p,
+body[data-oe-template="02-scrapbook"] .trip-site #home-guests.trip-home-guests .scrap-guest .guest-info-block span {
   font-size:14px!important;
   line-height:1.7!important;
   font-weight:400!important;
   color:#5b5364!important;
 }
-body[data-oe-template="02-scrapbook"] .trip-site #home-guests#home-guests .scrap-guest .guest-platform-list a span {
+body[data-oe-template="02-scrapbook"] .trip-site #home-guests.trip-home-guests .scrap-guest .guest-platform-list a span {
   font-size:14px!important;
   font-weight:600!important;
 }
-body[data-oe-template="02-scrapbook"] .trip-site #home-guests#home-guests .scrap-guest .guest-related-links a {
+body[data-oe-template="02-scrapbook"] .trip-site #home-guests.trip-home-guests .scrap-guest .guest-related-links a {
   font-size:13px!important;
   font-weight:700!important;
 }
-body[data-oe-template="02-scrapbook"] .trip-site #home-guests#home-guests .scrap-guest .scrap-guest-identity>small {
+body[data-oe-template="02-scrapbook"] .trip-site #home-guests.trip-home-guests .scrap-guest .scrap-guest-identity>small {
   font-size:11px!important;
   letter-spacing:.14em!important;
 }

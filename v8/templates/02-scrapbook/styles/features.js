@@ -466,4 +466,10 @@ body[data-oe-template="02-scrapbook"] .trip-site .trip-hero:after {
   }
 }
 
+body[data-oe-template="02-scrapbook"] .trip-site .trip-feature {
+  background:#E8F0E2!important;
+}
+body[data-oe-template="02-scrapbook"] .trip-site .trip-feature .featured-activity-grid {
+  background:transparent!important;
+}
 `;

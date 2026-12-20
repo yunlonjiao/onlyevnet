@@ -4,13 +4,13 @@ export const baseStyle = `:root{--trip-bg:#eee7db;--trip-paper:#fffaf0;--trip-in
 
 
 body[data-oe-template="02-scrapbook"] .trip-site .trip-feature>header>span,
-body[data-oe-template="02-scrapbook"] .trip-site #map-home#map-home .trip-map-copy>span,
-body[data-oe-template="02-scrapbook"] .trip-site #home-guests#home-guests>.oe-editorial-rail>span,
+body[data-oe-template="02-scrapbook"] .trip-site #map-home.trip-map .trip-map-copy>span,
+body[data-oe-template="02-scrapbook"] .trip-site #home-guests.trip-home-guests>.oe-editorial-rail>span,
 body[data-oe-template="02-scrapbook"] .trip-site .trip-ticket-cover.oe-editorial-rail>small{font-family:"Courier New",monospace!important;font-size:14px!important;font-weight:800!important;letter-spacing:.12em!important;line-height:1.4!important}
 
 body[data-oe-template="02-scrapbook"] .trip-site .trip-feature>header>span,
-body[data-oe-template="02-scrapbook"] .trip-site #map-home#map-home .trip-map-copy>span,
-body[data-oe-template="02-scrapbook"] .trip-site #home-guests#home-guests>.oe-editorial-rail>span,
+body[data-oe-template="02-scrapbook"] .trip-site #map-home.trip-map .trip-map-copy>span,
+body[data-oe-template="02-scrapbook"] .trip-site #home-guests.trip-home-guests>.oe-editorial-rail>span,
 body[data-oe-template="02-scrapbook"] .trip-site .trip-ticket-cover.oe-editorial-rail>small{display:none!important}
 
 body[data-oe-template="02-scrapbook"] .trip-site #community>header h2,
@@ -18,8 +18,6 @@ body[data-oe-template="02-scrapbook"] .trip-site #sponsors>header h2{display:blo
 body[data-oe-template="02-scrapbook"] .trip-site #community>header h2 small,
 body[data-oe-template="02-scrapbook"] .trip-site #sponsors>header h2 small{display:block!important;margin-top:13px!important;font-family:Arial,"Microsoft YaHei",sans-serif!important;font-weight:850!important;font-size:clamp(17px,1.4vw,24px)!important;line-height:1.25!important;letter-spacing:0!important}
 
-body[data-oe-template="02-scrapbook"] #tickets#tickets .scrap-pass aside{border:0!important}
-body[data-oe-template="02-scrapbook"] #tickets#tickets .scrap-pass aside::before{display:none!important;content:none!important}
-
-@media(max-width:900px){body[data-oe-template="02-scrapbook"] #tickets#tickets .scrap-pass{min-height:270px!important}}
+body[data-oe-template="02-scrapbook"] #tickets.trip-ticket-section .scrap-pass aside{border:0!important}
+body[data-oe-template="02-scrapbook"] #tickets.trip-ticket-section .scrap-pass aside::before{display:none!important;content:none!important}
 `;

@@ -52,3 +52,15 @@ test('02 editorial sections retain the anchors used by scoped layout rules', () 
     assert.ok(classes.includes(name), name);
   }
 });
+
+test('02 layout selectors do not multiply ID specificity', () => {
+  const css = previewStyle.replace(/\/\*[\s\S]*?\*\//g, '');
+  assert.doesNotMatch(css, /(#[\w-]+)\1(?![\w-])/);
+});
+
+test('02 guest layouts are independent of ticket and community overrides', async () => {
+  const {qaTicketsStyle} = await import('../../v8/templates/02-scrapbook/styles/qa-tickets.js');
+  const {qaSocialStyle} = await import('../../v8/templates/02-scrapbook/styles/qa-social.js');
+  assert.doesNotMatch(qaTicketsStyle + qaSocialStyle, /#home-guests|\.scrap-guest|\.scrap-polaroid/);
+  assert.doesNotMatch(qaTicketsStyle, /\.trip-feature\b/);
+});
