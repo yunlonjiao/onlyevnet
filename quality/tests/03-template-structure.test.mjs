@@ -4,7 +4,10 @@ import {previewBody} from '../../v8/templates/03-creator-market/body.js';
 import {previewStyle} from '../../v8/templates/03-creator-market/styles.js';
 
 test('03 template keeps its body helpers and style layers connected', () => {
-  assert.ok(previewBody.length > 4000);
+  for (const id of ['loader','spotlight','venueMap','traffic','transitMap','rules','updates',
+    'tickets','community','sponsors','booths','booth-directory']) {
+    assert.ok(previewBody.includes('id="'+id+'"'), 'missing section '+id);
+  }
   assert.match(previewBody, /class="cm-site"/);
   assert.ok(previewStyle.length > 50000);
   assert.match(previewStyle, /\.cm-site/);

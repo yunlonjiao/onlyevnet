@@ -91,10 +91,8 @@ export function createImageSlotController({
     return '';
   }
   function fallbackShape(path) {
-    const id = getState()?.templateId;
-    if (id === '07-tea-party' && /^(?:participation|featuredActivities|socialLinks)\.\d+\.image$/.test(path)) return 'circle';
-    if (id === '08-birthday' && /^(?:heroImage|mobileHeroImage)$/.test(path)) return 'circle';
-    return '';
+    const key = path.replace(/\.\d+\.image$/, '');
+    return getTemplate().editor?.circleImages?.includes(key) ? 'circle' : '';
   }
 
   function config(path, viewportWidth = window.innerWidth) {

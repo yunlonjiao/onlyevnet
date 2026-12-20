@@ -8,7 +8,9 @@ export const template03=makeIpOnlyTemplate({
  theme:'#00aeec',heroTitleColor:'#18191c',heroTitleAccentColor:'#00aeec',
  presentationProfile:{entryAnimation:true,quickAccess:false,ribbon:false,mobileDock:false,scrollProgress:false,floatingStickers:false,passportProgress:false,decorativeSectionOrbits:false,productSpotlight:true,streetSpotlight:true},
  studioPages:{hidden:['activities','guests','guide'],locked:['booths'],hiddenContent:['ribbonItems','featuredActivities'],customPages:false},
- editor:{hideStreets:false,guideLabel:"创作展指南",bannerOnly:true,imageSlots:{heroImage:{label:"首页横幅",ratio:2.5,ratioLabel:"首页横幅 · 比例 5:2（宽幅）",width:1800,height:720,fixed:true},mobileHeroImage:{label:"横幅",ratio:1.5,ratioLabel:"横幅 · 比例 3:2",width:1200,height:800,fixed:true}},homeContent:[{tool:'basic',label:'基本信息'},{tool:'banner',label:'横幅'},{tool:'lifecycle',label:'活动状态'},{tool:'map',label:'场地图'},{collection:'updates',label:'最新公告'},{collection:'tickets',label:'票务'},{collection:'socialLinks',label:'社群'},{collection:'sponsors',label:'赞助'},{collection:'guide',label:'规则与须知'}],excludeHomeContent:['hero','explore','basic','lifecycle','guide']},
+ editor:{
+  exploreTargets:['top','tickets','booths','map-home','community'],
+  hideStreets:false,guideLabel:"创作展指南",bannerOnly:true,imageSlots:{heroImage:{label:"首页横幅",ratio:2.5,ratioLabel:"首页横幅 · 比例 5:2（宽幅）",width:1800,height:720,fixed:true},mobileHeroImage:{label:"横幅",ratio:1.5,ratioLabel:"横幅 · 比例 3:2",width:1200,height:800,fixed:true}},homeContent:[{tool:'basic',label:'基本信息'},{tool:'banner',label:'横幅'},{tool:'lifecycle',label:'活动状态'},{tool:'map',label:'场地图'},{tool:'traffic',label:'交通到达'},{collection:'updates',label:'最新公告'},{collection:'tickets',label:'票务'},{collection:'socialLinks',label:'社群'},{collection:'sponsors',label:'赞助'},{collection:'guide',label:'规则与须知'}],excludeHomeContent:['hero','explore','basic','lifecycle','guide']},
  design:{hero:'portal-carousel+grid',motif:'feed'}
 });
 const d=template03.defaults;

@@ -1,3 +1,4 @@
+import {editorContractFor} from './studio-template-editor.js';
 export function createItemInspector({ $, getState, setLast, collectionMeta, collectionArray, isItemLongField, participationInspectorFields, itemMediaPanels, contentManagerMeta, itemActionsHtml, setInspector, esc, itemInspectorHeadHtml, itemFieldsHtml, extraInspector, fitTextarea, inspector, send, checkpoint, save, collectionPath, cleanValue, setDeep, openCollectionManager, setPageContentActive, mutateItem, addBoothProduct, openBoothProductManager, uid, guestPlatformName }){
 function open(collection,index){
  const state=getState();
@@ -6,7 +7,7 @@ function open(collection,index){
  const count=arr.length;
  const isLong=isItemLongField;
  let inspectorFields=collection==='participation'?participationInspectorFields(item):meta.fields;
- if(collection==='booths'&&state.templateId==='04-creator-catalogue')inspectorFields=inspectorFields.filter(([key])=>key!=='street');
+ if(collection==='booths'&&editorContractFor(state.templateId).hideBoothStreet)inspectorFields=inspectorFields.filter(([key])=>key!=='street');
  const {media,guideMedia}=itemMediaPanels(collection,index,item,esc);
  const itemTitle=contentManagerMeta[collection]?.item?.(item,index)?.[0]||meta.title;
  const itemActions=itemActionsHtml(collection);

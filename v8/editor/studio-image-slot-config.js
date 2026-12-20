@@ -1,9 +1,20 @@
 import {editorContractFor} from './studio-template-editor.js';
+function gcd(a,b){return b ? gcd(b,a%b) : a}
 export function imageSlotConfigBaseFor(path,{templateId,template,state,viewportWidth,presets}){
- const slot=(template&&template.editor&&template.editor.imageSlots&&template.editor.imageSlots[path])||(editorContractFor(templateId).imageSlots||{})[path];
+ const editor = template?.editor || editorContractFor(templateId);
+ const collection = /^(guests|participation|featuredActivities)\.\d+\.image$/.exec(path)?.[1];
+ const size = collection && editor.collectionImageSizes?.[collection];
+ const slot = editor.imageSlots?.[path];
  if(slot)return typeof slot==='function'?slot({viewportWidth,state}):{...slot};
 
- if(/^guests\.\d+\.image$/.test(path)){if(templateId==='07-tea-party')return {label:'嘉宾形象图',ratio:1,ratioLabel:'裁剪框可移动 · 比例 1:1',width:1000,height:1000,fixed:true};return {label:'嘉宾形象图',ratio:3/4,ratioLabel:'嘉宾形象图 · 比例 3:4',width:900,height:1200,fixed:true}}
+ if(size){
+   const [width,height]=size;
+   const label={guests:'嘉宾形象图',participation:'活动宣传图',featuredActivities:'首页活动精选图片'}[collection];
+   const divisor = gcd(width,height);
+   const ratioLabel='裁剪框可移动 · 比例 '+width/divisor+':'+height/divisor;
+   return {label,ratio:width/height,ratioLabel,width,height,fixed:true};
+ }
+ if(/^guests\.\d+\.image$/.test(path)){return {label:'嘉宾形象图',ratio:3/4,ratioLabel:'嘉宾形象图 · 比例 3:4',width:900,height:1200,fixed:true}}
  if(path==='heroImage')return {label:'主视觉',ratio:1,ratioLabel:'裁剪框可移动 · 比例 1:1',width:1400,height:1400,fixed:true};
  if(path==='mobileHeroImage')return {label:'主视觉',ratio:4/5,ratioLabel:'主视觉 · 比例 4:5',width:1080,height:1350,fixed:true};
  if(path==='entryAnimation.kvDesktop')return {label:'开屏主图',ratio:16/9,ratioLabel:'开屏主图 · 比例 16:9',width:1920,height:1080,fixed:true};
@@ -13,8 +24,8 @@ export function imageSlotConfigBaseFor(path,{templateId,template,state,viewportW
  if(path==='seo.ogImage')return {label:'分享封面',ratio:1.91,ratioLabel:'社交分享推荐比例 1.91:1',width:1200,height:628,fixed:true};
  if(/^recap\.photos\.\d+\.image$/.test(path))return {label:'现场照片',ratio:4/3,ratioLabel:'裁剪框可移动 · 比例 4:3',width:1200,height:900,fixed:true};
  if(/^tickets\.\d+\.image$/.test(path))return {label:'票务赠品图',ratio:1,ratioLabel:'裁剪框可移动 · 比例 1:1',width:900,height:900,fixed:true};
- if(/^participation\.\d+\.image$/.test(path)){if(templateId==='06-band-live')return {label:'活动宣传图',ratio:2/3,ratioLabel:'裁剪框可移动 · 比例 2:3',width:1000,height:1500,fixed:true};if(templateId==='07-tea-party')return {label:'活动宣传图',ratio:1,ratioLabel:'裁剪框可移动 · 比例 1:1',width:1000,height:1000,fixed:true};return {label:'活动宣传图',ratio:16/9,ratioLabel:'裁剪框可移动 · 比例 16:9',width:1440,height:810,fixed:true}}
- if(/^featuredActivities\.\d+\.image$/.test(path)){if(templateId==='07-tea-party')return {label:'首页活动精选图片',ratio:1,ratioLabel:'裁剪框可移动 · 比例 1:1',width:1000,height:1000,fixed:true};return {label:'首页活动精选图片',ratio:16/9,ratioLabel:'裁剪框可移动 · 比例 16:9',width:1440,height:810,fixed:true}}
+ if(/^participation\.\d+\.image$/.test(path)){return {label:'活动宣传图',ratio:16/9,ratioLabel:'裁剪框可移动 · 比例 16:9',width:1440,height:810,fixed:true}}
+ if(/^featuredActivities\.\d+\.image$/.test(path)){return {label:'首页活动精选图片',ratio:16/9,ratioLabel:'裁剪框可移动 · 比例 16:9',width:1440,height:810,fixed:true}}
  if(/^booths\.\d+\.products\.\d+\.image$/.test(path))return {label:'制品图片',ratio:1,ratioLabel:'裁剪框可移动 · 比例 1:1',width:1000,height:1000,fixed:true};
  if(path==='venueMap.image'||/^venueMap\.more\.\d+\.image$/.test(path)){
   return {label:'场地图',ratio:16/9,ratioLabel:'场地图 · 与展示框比例一致',width:1600,height:900,fixed:true};

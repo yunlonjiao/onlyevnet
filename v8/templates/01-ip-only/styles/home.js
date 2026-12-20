@@ -327,9 +327,7 @@ export const homeStyle = `
   padding:8px;
   justify-content:center;
   align-items:center;
-  border:1px dashed #ddd4db;
   border-radius:10px;
-  font-size:9px;
   line-height:1.4;
   border:0;
   background:transparent;

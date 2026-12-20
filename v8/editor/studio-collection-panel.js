@@ -39,7 +39,7 @@ function openCollectionManager(collection,selectedIndex=-1){
  const meta=contentManagerMeta[collection],arr=collectionArray(collection),panel=$('#contentListPanel');if(!meta||!Array.isArray(arr)||!panel)return;
  /** @type {NodeListOf<HTMLElement>} */ (document.querySelectorAll('[data-content-manager]')).forEach(x=>x.classList.toggle('active',x.dataset.contentManager===collection));
  setPageContentActive({collection});
- const hideTraffic=collection==='guide'&&state.templateId==='04-creator-catalogue';
+ const hideTraffic=collection==='guide'&&editor.hideGuideTraffic;
  const rows=renderStudioCollectionRows(arr,{escape:esc,selected:selectedIndex,item:meta.item,thumbnail:item=>contentThumb(collection,item)});
  const guideEntries=presetEntriesFor('guide').filter(([key])=>!(hideTraffic&&key==='traffic'));
  const guidePresets=collection==='guide'?'<div class="preset-add"><span>常用预设</span><div>'+guideEntries.map(([key,x])=>'<button type="button" data-add-preset="'+key+'">'+esc(x.title)+'</button>').join('')+'</div></div>':'';
