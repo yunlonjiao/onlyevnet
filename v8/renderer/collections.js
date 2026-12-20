@@ -613,9 +613,9 @@ export function createCollections({qs:$,qsa:qa,escapeHtml:esc,getState,getMode,s
   function renderCollections(){
     const signature=JSON.stringify(getState());
     if(signature===lastCollectionsSignature)return;
-    lastCollectionsSignature=signature;
     renderProductSpotlight();renderCatalogueBook();renderRibbon();renderTickets();renderSchedule();renderGuide();renderMap();renderBooths();renderGuests();renderHomeMirrors();renderUpdates();renderCommunity();renderSponsors();renderCustomPages();renderOptionalPages();renderFooter();
     enhanceImages();
+    lastCollectionsSignature=signature;
   }
   const escStreet=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   function streetNameOf(state,cards){return null}

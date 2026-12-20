@@ -1,13 +1,13 @@
+import {drawerSlots, watchLayout} from './layout.js';
 /* Mobile-native editor shell: live site + swipeable editor drawer. */
 (function () {
   const isPhone = () => innerWidth <= 820 || (matchMedia('(pointer:coarse)').matches && innerHeight <= 560);
-  if (!isPhone()) return;
 
   const ready = () => {
     const pageNav = document.querySelector('.sidebar .page-nav');
     const contentBlock = document.querySelector('.sidebar .page-content-block');
     const inspector = document.querySelector('.inspector');
-    if (!pageNav || !contentBlock || !inspector) return false;
+    if (!contentBlock?.querySelector('#contentListPanel') || !pageNav || !inspector) return false;
 
     const app = document.createElement('div');
     app.id = 'mNativeApp';
@@ -38,12 +38,43 @@
       items: app.querySelector('[data-mn-screen="items"]'),
       fields: app.querySelector('[data-mn-screen="fields"]')
     };
-    screens.pages.appendChild(pageNav);
-    const createPageBtn=pageNav.querySelector('#createCustomPageBtn');
-    if(createPageBtn){const sp=createPageBtn.querySelectorAll('span');if(sp[1])sp[1].textContent='新建页面'}
-    screens.contents.appendChild(contentBlock);
-    screens.fields.appendChild(inspector);
-    screens.items.appendChild(contentBlock.querySelector('#contentListPanel'));
+    const movePanels = drawerSlots([
+      [pageNav,screens.pages], [contentBlock,screens.contents],
+      [inspector,screens.fields], [contentBlock.querySelector('#contentListPanel'),screens.items]
+    ]);
+    const originals = new WeakMap();
+    function remember(el, text = false) {
+      if (!originals.has(el)) originals.set(el, {
+        style:el.getAttribute('style'), aria:el.getAttribute('aria-hidden'),
+        text:text ? el.textContent : null
+      });
+    }
+    function enterMobile() {
+      movePanels(true);
+      const label = pageNav.querySelectorAll('#createCustomPageBtn span')[1];
+      if (label) {
+        remember(label,true);
+        label.textContent = '新建页面';
+      }
+    }
+    enterMobile();
+    function restoreDesktop() {
+      for (const el of app.querySelectorAll('*')) {
+        const old = originals.get(el);
+        if (!old) continue;
+        for (const [key,value] of [['style',old.style],['aria-hidden',old.aria]]) {
+          if (value === null) el.removeAttribute(key);
+          else el.setAttribute(key,value);
+        }
+        if (old.text !== null) el.textContent = old.text;
+        originals.delete(el);
+      }
+    }
+    let pendingScreen, pendingLayout;
+    function scheduleScreen(next, delay) {
+      clearTimeout(pendingScreen);
+      pendingScreen = setTimeout(() => show(next), delay);
+    }
 
     const titleEl = app.querySelector('[data-mn-title]');
     const track = app.querySelector('.mn-track');
@@ -76,14 +107,14 @@
       else {
         titleEl.textContent = (inspector.querySelector('.inspector-header b')?.textContent || '编辑').trim();
         localizeFields();
-      setTimeout(autoGrowTextareas, 80);
+
       }
     }
     function localizeContentLabels() {
       screens.contents.querySelectorAll('#pageContentNav button').forEach((btn) => {
         const old = btn.textContent;
         const next = old.replace(/桌面 KV/g, '主图').replace(/手机 KV/g, '主图').replace(/封面 KV/g, '封面图').replace(/\bKV\b/g, '主图');
-        if (next !== old) btn.textContent = next;
+        if (next !== old && !btn.children.length) { remember(btn,true); btn.textContent = next; }
       });
     }
     function decorateContentGrid() {
@@ -97,17 +128,18 @@
         btn.dataset.mnKey = key;
       });
       const tpl = document.documentElement.dataset.oeTemplate || new URLSearchParams(location.search).get('template') || '';
-      if(tpl.startsWith('01')) screens.contents.querySelectorAll('[data-page-tool="streets"],[data-page-tool="traffic"]').forEach(b=>b.remove());
+      if(tpl.startsWith('01')) screens.contents.querySelectorAll('[data-page-tool="streets"],[data-page-tool="traffic"]').forEach(b=>{remember(b);b.style.setProperty('display','none','important')});
     }
     const contentNavEl = screens.contents.querySelector('#pageContentNav');
     if (contentNavEl) {
-      new MutationObserver(() => { localizeContentLabels(); decorateContentGrid(); }).observe(contentNavEl, {childList: true});
+      new MutationObserver(() => { if (!isPhone()) return; localizeContentLabels(); decorateContentGrid(); }).observe(contentNavEl, {childList: true});
     }
     if (inspector) {
-      new MutationObserver(() => { if (screen === 'fields') { syncTitle(); autoGrowTextareas(); } }).observe(inspector, {childList: true});
+      new MutationObserver(() => { if (isPhone() && screen === 'fields') { syncTitle(); autoGrowTextareas(); } }).observe(inspector, {childList: true});
     }
     function autoGrowTextareas() {
       screens.fields.querySelectorAll('textarea').forEach((ta) => {
+        remember(ta);
         ta.style.setProperty('height','auto','important');
         ta.style.setProperty('overflow','hidden','important');
         ta.style.setProperty('min-height','0','important');
@@ -129,7 +161,7 @@
       if (!body) return;
       const mobileOnly = /手机主图|手机 KV|手机焦点|手机端主图/;
       body.querySelectorAll('label,.item-media,p,.inspector-note').forEach((el) => {
-        if (mobileOnly.test(el.textContent || '')) { el.style.setProperty('display', 'none', 'important'); el.setAttribute('aria-hidden', 'true'); }
+        if (mobileOnly.test(el.textContent || '')) { remember(el,!el.children.length); el.style.setProperty('display', 'none', 'important'); el.setAttribute('aria-hidden', 'true'); }
       });
     }
     function localizeFields() {
@@ -137,6 +169,7 @@
       simplifyForPhone();
       screens.fields.querySelectorAll('.inspector-body span,.inspector-body label,.inspector-body p').forEach((el) => {
         if (!el.textContent || el.children.length) return;
+        remember(el,true);
         el.textContent = el.textContent.replace(/手机主图（可选）/g, '主图').replace(/桌面 KV/g, '主图').replace(/手机 KV/g, '主图').replace(/封面 KV/g, '封面图').replace(/\bKV\b/g, '主图');
       });
     }
@@ -156,6 +189,9 @@
       });
     }
     function show(next) {
+      if (!isPhone()) return;
+      clearTimeout(pendingScreen);
+      clearTimeout(pendingLayout);
       const wasView = document.body.classList.contains('m-native-view');
       screen = next;
       scrollToken += 1;
@@ -173,8 +209,8 @@
       document.body.classList.toggle('m-native-fields', next === 'fields');
       syncTitle();
       if (next === 'contents') decorateContentGrid();
-      if (next === 'items') setTimeout(pinItemsAddButton, 60);
-      if (next === 'fields') setTimeout(autoGrowTextareas, 40);
+      if (next === 'items') pendingLayout = setTimeout(pinItemsAddButton, 60);
+      if (next === 'fields') pendingLayout = setTimeout(autoGrowTextareas, 40);
       app.classList.toggle('is-fields', next === 'fields');
     }
     document.addEventListener('oe-mobile-open-fields', () => show('fields'));
@@ -251,6 +287,9 @@
       return mnViewBar;
     }
     function hide() {
+      if (!isPhone()) return;
+      clearTimeout(pendingScreen);
+      clearTimeout(pendingLayout);
       viewReturnScreen = screen;
       app.hidden = true;
       document.body.classList.add('m-native-view');
@@ -274,11 +313,11 @@
     });
 
     screens.pages.addEventListener('click', (event) => {
-      if (event.target.closest('[data-page]')) setTimeout(() => show('contents'), 0);
+      if (event.target.closest('[data-page]')) scheduleScreen('contents', 0);
     });
     screens.contents.addEventListener('click', (event) => {
       const customNav = event.target.closest('[data-custom-page-nav]');
-      if (customNav) { lastSection='custom-pages'; const next = customNav.dataset.customPageNav === 'settings' ? 'fields' : 'items'; fromManager = next === 'items'; setTimeout(() => show(next), 80); }
+      if (customNav) { lastSection='custom-pages'; const next = customNav.dataset.customPageNav === 'settings' ? 'fields' : 'items'; fromManager = next === 'items'; scheduleScreen(next, 80); }
       const hit = event.target.closest('[data-page-tool],[data-page-content-manager]');
       if (hit) lastSection = hit.dataset.pageTool || hit.dataset.pageContentManager || '';
       const manager = event.target.closest('[data-page-content-manager]');
@@ -286,19 +325,19 @@
         const streetTool = event.target.closest('[data-page-tool="streets"]');
         fromManager = !!streetTool;
         fromCreatePreset = false;
-        setTimeout(() => show(streetTool ? 'items' : 'fields'), 80);
+        scheduleScreen(streetTool ? 'items' : 'fields', 80);
       } else if (manager) {
         fromManager = true;
-        setTimeout(() => show('items'), 80);
+        scheduleScreen('items', 80);
       }
     }, true);
     document.addEventListener('oe-mobile-nested-manager', () => { fromManager = true; });
     screens.items.addEventListener('click', (event) => {
-      if (event.target.closest('[data-open-item]')) { fromManager = true; setTimeout(() => show('fields'), 100); }
-      if (event.target.closest('[data-street-open]')) { fromManager = true; setTimeout(() => show('fields'), 100); }
-      if (event.target.closest('[data-custom-item-index]')) { fromManager = true; setTimeout(() => show('fields'), 100); }
-      if (event.target.closest('[data-add-custom-item]')) { fromManager = true; setTimeout(() => show('fields'), 160); }
-      if (event.target.closest('[data-sidebar-content-add]')) { fromManager = true; setTimeout(() => show('fields'), 160); }
+      if (event.target.closest('[data-open-item]')) { fromManager = true; scheduleScreen('fields', 100); }
+      if (event.target.closest('[data-street-open]')) { fromManager = true; scheduleScreen('fields', 100); }
+      if (event.target.closest('[data-custom-item-index]')) { fromManager = true; scheduleScreen('fields', 100); }
+      if (event.target.closest('[data-add-custom-item]')) { fromManager = true; scheduleScreen('fields', 160); }
+      if (event.target.closest('[data-sidebar-content-add]')) { fromManager = true; scheduleScreen('fields', 160); }
     });
 
     function openMobilePreview() {
@@ -333,24 +372,29 @@
 
     document.addEventListener('click', (event) => {
       if (!isPhone()) return;
-      if (event.target.closest('[data-custom-page-preset]')) { setTimeout(() => show('pages'), 350); return; }
-      if (event.target.closest('#createCustomPageBtn')) { fromCreatePreset = true; setTimeout(() => show('fields'), 80); return; }
+      if (event.target.closest('[data-custom-page-preset]')) { scheduleScreen('pages', 350); return; }
+      if (event.target.closest('#createCustomPageBtn')) { fromCreatePreset = true; scheduleScreen('fields', 80); return; }
     }, true);
 
-    addEventListener('resize', () => {
-      if (!isPhone()) {
-        hide();
-        document.body.classList.remove('m-native-view');
-        if (mnViewBar) mnViewBar.hidden = true;
-        document.body.classList.remove('m-native-open', 'm-native-split', 'm-native-fields');
+    let resumePreview = false;
+    return phone => {
+      if (phone) {
+        enterMobile();
+        if (resumePreview) hide();
+        else show(screen);
+        return;
       }
-    });
-    return true;
+      resumePreview = document.body.classList.contains('m-native-view');
+      clearTimeout(pendingScreen);
+      clearTimeout(pendingLayout);
+      scrollToken++;
+      restoreDesktop();
+      movePanels(false);
+      app.hidden = true;
+      if (mnViewBar) mnViewBar.hidden = true;
+      document.body.classList.remove('m-native-view','m-native-open','m-native-split','m-native-fields');
+      setFrameMode('edit');
+    };
   };
-
-  let tries = 0;
-  const timer = setInterval(() => {
-    tries += 1;
-    if (ready() || tries > 60) clearInterval(timer);
-  }, 100);
+  watchLayout(isPhone, ready);
 })();

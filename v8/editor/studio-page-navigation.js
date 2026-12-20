@@ -42,7 +42,7 @@ export function createPageNavigation({
       return;
     }
     const state = getState();
-    const visibleItems = pageContentItems({page, state, template: getTemplate(), config: PAGE_CONTENT_CONFIG});
+    const visibleItems = pageContentItems({page, state, template: getTemplate(), config: PAGE_CONTENT_CONFIG, desktop: window.matchMedia('(min-width:821px)').matches});
     nav.innerHTML = pageNavHtml(visibleItems, escapeHtml);
     syncContentCounts();
     nav.querySelectorAll('[data-page-content-manager]').forEach(button => button.addEventListener('click', () => openCollectionManager(button.dataset.pageContentManager)));

@@ -1,4 +1,4 @@
-export function pageContentItems({page,state,template,config}){
+export function pageContentItems({page,state,template,config,desktop=false}){
   const editor=template.editor||{};
   let items=editor.homeContentMode==='scrapbook'&&page==='home'?
    config.home.filter(x=>x.collection!=='ribbonItems'&&x.collection!=='explore').flatMap(x=>x.tool==='hero'?[x,{tool:'intro',label:'活动简介'}]:x.tool==='map'?[x,{collection:'guests',label:'嘉宾阵容'}]:[x]):
@@ -14,7 +14,7 @@ export function pageContentItems({page,state,template,config}){
     const ticketIndex=items.findIndex(x=>x.collection==='tickets');
     items.splice(ticketIndex+1,0,{tool:'ticketSettings',label:'购票平台'});
   }
-  if(page==='home'&&editor.desktopExplore&&window.matchMedia('(min-width:821px)').matches){
+  if(page==='home'&&editor.desktopExplore&&desktop){
     const mapIndex=items.findIndex(x=>x.tool==='map');
     if(mapIndex>=0&&!items.some(x=>x.collection==='explore'))items.splice(mapIndex+1,0,{collection:'explore',label:'继续探索'});
   }
