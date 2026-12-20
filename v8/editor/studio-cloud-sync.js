@@ -19,7 +19,7 @@ export function createCloudSync({
   }
 
   async function sync() {
-    if (conflicted) return;
+    if (conflicted || !available()) return;
     if (syncing) { schedule(); return; }
     syncing = true;
     try {

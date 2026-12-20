@@ -44,8 +44,8 @@ export const referenceStyle=`
 .bl-site #tickets .ticket:before,.bl-site #tickets .ticket:after{display:none}
 @media(max-width:620px){
  html[data-oe-template="06-band-live"] .bl-site .bl-ticket{display:grid!important;grid-template-columns:minmax(0,1fr) auto!important;grid-template-areas:"tag tag" "main price"!important;gap:6px 14px!important;align-items:start!important;padding:16px 16px 16px 24px!important}
- html[data-oe-template="06-band-live"] .bl-site .bl-ticket-tag{grid-area:tag;min-width:0!important;font-size:10px!important}
- html[data-oe-template="06-band-live"] .bl-site .bl-ticket-main{grid-area:main;min-width:0!important;flex:none!important}
+ html[data-oe-template="06-band-live"] .bl-site .bl-ticket-tag{grid-area:tag;min-width:0;font-size:10px!important}
+ html[data-oe-template="06-band-live"] .bl-site .bl-ticket-main{grid-area:main;min-width:0}
  html[data-oe-template="06-band-live"] .bl-site .bl-ticket h3{font-size:24px!important;line-height:1.2!important;word-break:normal!important;overflow-wrap:anywhere}
  html[data-oe-template="06-band-live"] .bl-site .bl-ticket-price{grid-area:price;min-width:88px!important;margin:0!important;padding:4px 8px!important;font-size:34px!important;text-align:right!important}
 }

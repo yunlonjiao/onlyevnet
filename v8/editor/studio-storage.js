@@ -38,11 +38,35 @@ export function writeText(key, value) {
 }
 
 export async function loadStudioProjectAsync(options){
- const local=loadStudioProject(options);
- if(local.raw||options.embedPreview)return local;
- const value=await Promise.race([idbRead(options.storageKey),new Promise(res=>setTimeout(()=>res(undefined),250))]);
- if(value==null)return local;
- return {raw:JSON.stringify(value),source:'indexeddb'};
+ if(options.embedPreview)return loadStudioProject(options);
+ const current=readText(options.storageKey);
+ if(current!==null)return {raw:current,source:'current'};
+ const value=await idbRead(options.storageKey);
+ // A different tab may have committed a smaller snapshot during the read.
+ const latest=readText(options.storageKey);
+ if(latest!==null)return {raw:latest,source:'current'};
+ if(value!=null)return {raw:JSON.stringify(value),source:'indexeddb'};
+ return loadStudioProject(options);
+}
+
+export async function persistStudioProject(key, state, isCurrent, writeLarge = idbWrite) {
+  const text = JSON.stringify(state);
+  const tooLarge = text.length > 4.5 * 1024 * 1024;
+  if (!tooLarge && writeText(key, text)) {
+    idbRemove(key).catch(error => console.warn('[OnlyEvent cleanup]', error));
+    return 'current';
+  }
+  const before = readText(key);
+  try {
+    await writeLarge(key, JSON.parse(text));
+  } catch (error) {
+    if (tooLarge) throw new Error('LOCAL_STORAGE_TOO_LARGE', {cause:error});
+    throw error;
+  }
+  if (!isCurrent()) return null;
+  if (readText(key) !== before) throw new Error('LOCAL_PROJECT_CHANGED');
+  if (before !== null) localStorage.removeItem(key);
+  return 'indexeddb';
 }
 
 const DB_NAME='onlyevent-studio';
@@ -54,8 +78,15 @@ function openDb(){
  dbPromise=new Promise(resolve=>{
   const request=indexedDB.open(DB_NAME,1);
   request.onupgradeneeded=()=>{if(!request.result.objectStoreNames.contains(DB_STORE))request.result.createObjectStore(DB_STORE);};
-  request.onsuccess=()=>resolve(request.result);
-  request.onerror=()=>resolve(null);
+  let blocked=false;
+  request.onsuccess=()=>{
+   if(blocked){request.result.close();return}
+   const db=request.result;
+   db.onversionchange=()=>{db.close();dbPromise=null};
+   resolve(db);
+  };
+  request.onblocked=()=>{blocked=true;dbPromise=null;resolve(null)};
+  request.onerror=()=>{if(!blocked)dbPromise=null;resolve(null)};
  });
  return dbPromise;
 }
@@ -64,14 +95,14 @@ export async function idbWrite(key,value){
  return new Promise((resolve,reject)=>{
   const tx=db.transaction(DB_STORE,'readwrite');
   tx.objectStore(DB_STORE).put({value,savedAt:Date.now()},key);
-  tx.oncomplete=()=>resolve(true);tx.onerror=()=>reject(tx.error||new Error('INDEXED_DB_WRITE_FAILED'));
+  tx.oncomplete=()=>resolve(true);tx.onabort=tx.onerror=()=>reject(tx.error||new Error('INDEXED_DB_WRITE_FAILED'));
  });
 }
 export async function idbRead(key){
  const db=await openDb();if(!db)return null;
  return new Promise(resolve=>{
   const tx=db.transaction(DB_STORE,'readonly'),request=tx.objectStore(DB_STORE).get(key);
-  request.onsuccess=()=>resolve(request.result?.value??null);request.onerror=()=>resolve(null);
+  request.onsuccess=()=>resolve(request.result?.value??null);request.onerror=tx.onabort=()=>resolve(null);
  });
 }
 export async function idbRemove(key){
@@ -92,15 +123,15 @@ export function loadStudioProject({
     removeKey(storageKey);
     return { raw: null, source: null };
   }
+  const current = readText(storageKey);
+  if (current !== null) return { raw: current, source: 'current' };
   if (projectId === 'default') {
     const legacyDefault = readText(legacyDefaultKey);
     if (legacyDefault !== null) {
-      writeText(storageKey, legacyDefault);
-      removeKey(legacyDefaultKey);
+      if (writeText(storageKey, legacyDefault)) removeKey(legacyDefaultKey);
+      return { raw: legacyDefault, source: 'legacy' };
     }
   }
-  const current = readText(storageKey);
-  if (current !== null) return { raw: current, source: 'current' };
   if (projectId === 'default' && templateId === defaultTemplateId) {
     const legacy = readText(legacyStorageKey);
     if (legacy !== null) return { raw: legacy, source: 'legacy' };

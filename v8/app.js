@@ -284,7 +284,14 @@ else if(hasSavedProject&&draft?.pending())scheduleCloudSync();
 else if(hasLocalDirty())saveState.textContent='本地草稿待核对，编辑后同步';
 let saveImpl;
 function save(){saveImpl()}
-saveImpl=createSaveController({getState:()=>state,saveStateEl:saveState,storageKey:STORAGE,syncContentCounts,syncStudioIdentity,syncAdminProject,scheduleCloudSync,onSaved:markLocalDirty,onError:error=>toast(error?.message==='LOCAL_STORAGE_TOO_LARGE'?'项目过大：请压缩图片或连接云端保存':'保存失败：浏览器存储不足')});
+saveImpl=createSaveController({getState:()=>state,saveStateEl:saveState,storageKey:STORAGE,syncContentCounts,syncStudioIdentity,syncAdminProject,scheduleCloudSync,onSaved:markLocalDirty,onError:error=>{
+ if(error?.message==='LOCAL_PROJECT_CHANGED'){
+  syncBlocked=true;
+  toast('其他页面已修改项目，请先保留当前修改再刷新');
+  return;
+ }
+ toast(error?.message==='LOCAL_STORAGE_TOO_LARGE'?'项目过大：请压缩图片或连接云端保存':'保存失败：浏览器存储不足');
+}});
 const projectStore=createProjectStore({getState:()=>state,replaceState:next=>{state=next},save,send,syncContentCounts});
 const storeCroppedImageImpl=createCroppedImageStore({
   cloudAvailable:cloudSyncAvailable, getTemplateId:()=>activeTemplate.id, getProjectId:()=>projectId, getEventName:()=>state.eventName,
