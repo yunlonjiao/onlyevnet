@@ -1,0 +1,1 @@
+export const mobileFixesStyle = "@media(max-width:720px){#booths .booth-directory-grid,#booths .booth-grid,#booths .lineup-grid,#booths .product-directory-grid,.booth-directory-grid,.product-directory-grid,.lineup-grid,.sponsor-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}}";

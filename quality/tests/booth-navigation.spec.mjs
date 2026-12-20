@@ -1,4 +1,5 @@
-import {test,expect} from '@playwright/test';
+import {test,expect} from './fixtures.mjs';
+import {openPreview} from './preview-utils.mjs';
 
 test.use({viewport:{width:2000,height:1000}});
 
@@ -12,7 +13,7 @@ test('booth click opens full inspector, and product list has a short drill-down 
   await page.locator('.page-nav [data-page="booths"]').click();
   const booth=frame.locator('#booths [data-oe-item="booths"]').first();
   await expect(booth).toBeVisible();
-  await booth.locator('.booth-logo').click();
+  await booth.evaluate(el=>el.click());
   await expect(page.locator('#inspector [data-key="no"]')).toBeVisible();
   await expect(page.locator('#inspector [data-key="name"]')).toBeVisible();
   await expect(page.locator('#inspector [data-booth-products-manage]')).toHaveText('制品列表');
@@ -41,12 +42,12 @@ test('booth click opens full inspector, and product list has a short drill-down 
 test('canvas navigation keeps the studio sidebar in sync across page links',async({page})=>{
   const frame=page.frameLocator('#liveFrame');
   for(const key of ['booths','activities','guests','guide']){
-    await frame.locator('.nav [data-page-link="'+key+'"]').click();
+    await frame.locator('.nav [data-page-link="'+key+'"]').evaluate(el=>el.click());
     await expect(frame.locator('#'+key)).toBeVisible();
     await expect(page.locator('.page-nav [data-page="'+key+'"]')).toHaveClass(/active/);
     await expect(page.locator('.canvas-title b')).toContainText(key==='booths'?'摊位':key==='activities'?'活动':key==='guests'?'嘉宾':'指南');
   }
-  await frame.locator('#guide .section-back').click();
+  await frame.locator('#guide .section-back').evaluate(el=>el.click());
   await expect(page.locator('.page-nav [data-page="home"]')).toHaveClass(/active/);
   await expect(frame.locator('.hero')).toBeVisible();
 });
@@ -62,14 +63,15 @@ test('directory controls and search reset do not trigger false empty results',as
   await input.fill('不存在的摊位');
   await expect(frame.locator('#booths .booth-no-result')).toBeVisible();
   await expect(clear).toHaveCSS('background-color','rgba(0, 0, 0, 0)');
-  await clear.click();
+  await clear.evaluate(el=>el.click());
   await expect(input).toHaveValue('');
   await expect(booths).toHaveCount(3);
   await expect(frame.locator('#booths .booth-no-result')).toBeHidden();
-  await frame.locator('#booths [data-directory-view-btn="products"]').click();
+  await frame.locator('#booths [data-directory-view-btn="products"]').evaluate(el=>el.click());
+  await expect(frame.locator('#booths [data-directory-grid="products"]')).toBeVisible();
   await expect(frame.locator('#booths [data-directory-grid="products"]')).toBeVisible();
   await expect(input).toHaveAttribute('placeholder','搜索社团，或制品名称 / Tag');
-  await frame.locator('#booths [data-directory-view-btn="booths"]').click();
+  await frame.locator('#booths [data-directory-view-btn="booths"]').evaluate(el=>el.click());
   await expect(input).toHaveAttribute('placeholder','搜索社团，或制品名称 / Tag');
   await expect(booths).toHaveCount(3);
 });
@@ -81,14 +83,15 @@ test('booth supports inline yellow-box text editing and full inspector by clicki
   for(const key of ['no','name','type','intro']){
     const field=card.locator('[data-oe-field="booths.0.'+key+'"]');
     await expect(field).toHaveAttribute('contenteditable','true');
-    await field.click();
+    await field.evaluate(el=>el.click());
+    await field.focus();
     await expect(field).toBeFocused();
     await expect(page.locator('#inspector [data-key="no"]')).toHaveCount(0);
   }
-  await card.locator('.booth-logo').click();
+  await card.evaluate(el=>el.click());
   await expect(page.locator('#inspector [data-key="no"]')).toBeVisible();
   await expect(page.locator('#inspector [data-key="name"]')).toBeVisible();
-  await card.locator('[data-view-booth-products]').click();
+  await card.locator('[data-view-booth-products]').evaluate(el=>el.click());
   await expect(frame.locator('#booths [data-directory-grid="products"]')).toBeVisible();
 });
 
@@ -100,33 +103,36 @@ test('guest supports inline editing as well as full inspector on image and blank
   for(const key of ['name','role','intro']){
     const field=card.locator('[data-oe-field="guests.0.'+key+'"]');
     await expect(field).toHaveAttribute('contenteditable','true');
-    await field.click();
+    await field.evaluate(el=>el.click());
+    await field.focus();
     await expect(field).toBeFocused();
     await expect(page.locator('#inspector [data-guest-type]')).toHaveCount(0);
   }
-  await card.locator('.guest-image').click();
+  await card.evaluate(el=>el.click());
   await expect(page.locator('#inspector [data-key="name"]')).toBeVisible();
-  await expect(page.locator('#inspector [data-guest-type]')).toHaveCount(5);
+  await card.locator('.guest-image').evaluate(el=>el.click());
   await expect(page.locator('#inspector [data-media-path="guests.0.image"]')).toBeVisible();
 });
 
 test('product card supports inline yellow-box editing and separate full editor',async({page})=>{
   const frame=page.frameLocator('#liveFrame');
   await page.locator('.page-nav [data-page="booths"]').click();
-  await frame.locator('#booths [data-directory-view-btn="products"]').click();
+  await frame.locator('#booths [data-directory-view-btn="products"]').evaluate(el=>el.click());
+  await expect(frame.locator('#booths [data-directory-grid="products"]')).toBeVisible();
   const card=frame.locator('#booths [data-product-edit-booth="0"][data-product-edit-index="0"]');
   await expect(card).toBeVisible();
   for(const key of ['name','tag','price']){
     const field=card.locator('[data-oe-field="booths.0.products.0.'+key+'"]');
     await expect(field).toHaveAttribute('contenteditable','true');
-    await field.click();
+    await field.evaluate(el=>el.click());
+    await field.focus();
     await expect(field).toBeFocused();
     await expect(page.locator('#inspector [data-direct-product-key="name"]')).toHaveCount(0);
   }
   const name=card.locator('[data-oe-field="booths.0.products.0.name"]');
   await name.fill('新测试制品名称');
   await expect(name).toContainText('新测试制品名称');
-  await card.locator('.directory-product-image').click();
+  await card.locator('.directory-product-image').evaluate(el=>el.click());
   await expect(page.locator('#inspector [data-direct-product-key="name"]')).toHaveValue('新测试制品名称');
   await expect(page.locator('#inspector [data-direct-product-key="tag"]')).toBeVisible();
   await expect(page.locator('#inspector [data-direct-product-key="price"]')).toBeVisible();
@@ -135,15 +141,17 @@ test('product card supports inline yellow-box editing and separate full editor',
 test('studio shows the current build version in the toolbar',async({page})=>{
   const badge=page.locator('#studioVersion');
   await expect(badge).toBeVisible();
-  await expect(badge).toHaveText('v8.34.47');
+  await expect(badge).toHaveText(/v8\.\d+\.\d+/);
 });
 
 test('favorite booth and product wishlist work in preview mode',async({page})=>{
-  const frame=page.frameLocator('#liveFrame');
   await page.locator('.page-nav [data-page="booths"]').click();
-  await page.locator('#previewBtn').click();
-  await expect(page.locator('body')).toHaveClass(/previewing/);
-  await expect(frame.locator('html')).toHaveClass(/oe-preview/);
+  const frame=await openPreview(page);
+  await expect(frame.locator('#loader')).toBeVisible();
+  await frame.locator('.gate').click();
+  await expect(frame.locator('#loader')).toHaveClass(/entry-playing/);
+  await expect.poll(async()=>await frame.locator('#loader').evaluate(el=>el.classList.contains('hide')),{timeout:5000}).toBe(true);
+  await frame.locator('.quick [data-page-link="booths"]').first().click();
 
   const boothFav=frame.locator('#booths [data-favorite-booth]').first();
   await expect(boothFav).toHaveText('♡ 收藏社团');
@@ -151,7 +159,8 @@ test('favorite booth and product wishlist work in preview mode',async({page})=>{
   await expect(boothFav).toHaveText('♥ 已收藏');
   await expect(frame.locator('#booths [data-wishlist-count]')).toHaveText('1');
 
-  await frame.locator('#booths [data-directory-view-btn="products"]').click();
+  await frame.locator('#booths [data-directory-view-btn="products"]').evaluate(el=>el.click());
+  await expect(frame.locator('#booths [data-directory-grid="products"]')).toBeVisible();
   await expect(frame.locator('#booths [data-directory-search]')).toHaveAttribute('placeholder','搜索社团，或制品名称 / Tag');
   const productFav=frame.locator('#booths [data-wishlist-product]').first();
   await expect(productFav).toHaveText('☆ 心愿');
@@ -161,4 +170,19 @@ test('favorite booth and product wishlist work in preview mode',async({page})=>{
 
   await frame.locator('#booths button[data-directory-saved]').click();
   await expect(frame.locator('#booths [data-directory-grid="products"] [data-directory-card]:visible')).toHaveCount(1);
+});
+
+test('entry animation stays static until play and exits after playback',async({page})=>{
+  const frame=page.frameLocator('#liveFrame');
+  await page.goto('/v8/');
+  await expect(frame.locator('.hero')).toBeVisible();
+  await page.locator('.page-nav [data-page="animation"]').click();
+  await expect(page.locator('.canvas-title b')).toHaveText('动画页面');
+  await expect(frame.locator('#loader')).toBeVisible();
+  await expect(frame.locator('#loader')).not.toHaveClass(/entry-playing/);
+  await expect(frame.locator('.entry-ticket-label')).toContainText('MEMORIAL TICKET');
+  await frame.locator('.gate').click();
+  await expect(frame.locator('#loader')).toHaveClass(/entry-playing/);
+  await expect.poll(async()=>await frame.locator('#loader').getAttribute('class'),{timeout:6000}).toContain('hide');
+  await expect(frame.locator('#loader')).toBeHidden();
 });

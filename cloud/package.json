@@ -1,0 +1,18 @@
+{
+  "name": "onlyevent",
+  "version": "7.27.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "sync": "node ./scripts/sync-web.mjs",
+    "check": "node ./scripts/sync-web.mjs && node ./scripts/check-budgets.mjs && node ./scripts/check-config.mjs && node --check ./src/worker.js",
+    "db:local": "npm run migrate:local",
+    "deploy": "npm run check && npm test && wrangler deploy",
+    "dev": "node ./scripts/sync-web.mjs && wrangler dev --config wrangler.local.jsonc --port 8787",
+    "migrate:local": "wrangler d1 migrations apply DB --config wrangler.local.jsonc --local",
+    "test": "node ./scripts/sync-web.mjs && node ./scripts/check-budgets.mjs && node --test scripts/api-test.mjs && node ./scripts/check-config.mjs && node --check ./src/worker.js && node ./scripts/self-test.mjs"
+  },
+  "devDependencies": {
+    "wrangler": "^4.144.0"
+  }
+}

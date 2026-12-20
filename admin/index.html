@@ -1,0 +1,547 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+  <title>OnlyEvent Studio</title>
+  <link rel="stylesheet" href="/admin/styles.css">
+</head>
+<body>
+  <header class="admin-topbar">
+    <a class="brand-zone" href="/admin/" aria-label="OnlyEvent Studio 首页">
+      <span class="brand-mark" aria-hidden="true"><i></i><i></i></span>
+      <span class="brand-copy"><b>OnlyEvent <strong>Studio</strong></b><small>主办方平台</small></span>
+    </a>
+    <div class="auth-account-actions" id="authAccountActions" hidden>
+      <span class="auth-user-dot"></span>
+      <div><small>当前主办方</small><b id="authCurrentUser">—</b></div>
+      <button id="authLogoutBtn" class="quiet" type="button">退出</button>
+    </div>
+  </header>
+
+
+  <main class="auth-shell" id="authShell" hidden>
+    <section class="auth-visual">
+      <span class="auth-eyebrow">主办方入口</span>
+      <h1>活动网站，<br><em>自己动手做。</em></h1>
+      <p>选一个模板，填好摊位、日程和指南，就能发布。</p>
+      <div class="auth-feature-row"><span>01 选模板</span><span>02 填内容</span><span>03 发布</span></div>
+    </section>
+
+    <section class="auth-card" aria-live="polite">
+      <div class="auth-brand-mini"><span class="brand-mark" aria-hidden="true"><i></i><i></i></span><b>OnlyEvent <strong>Studio</strong></b></div>
+
+      <div class="auth-primary-tabs">
+        <button class="active" type="button" data-auth-page="login">登录</button>
+        <button type="button" data-auth-page="register">注册</button>
+      </div>
+
+      <section class="auth-panel active" data-auth-panel="login">
+        <div class="auth-panel-head"><h2>欢迎回来</h2><p>用主办方名称登录。</p></div>
+        <form id="authLoginForm" class="auth-form">
+          <label><span>主办方名称</span><input id="authLoginAccount" autocomplete="username" placeholder="例如：星尘ONLY执行委员会" required></label>
+          <label><span>密码</span><input id="authLoginPassword" type="password" autocomplete="current-password" placeholder="输入密码" required></label>
+          <div class="auth-form-meta"><label class="auth-check"><input id="authRemember" type="checkbox" checked><span>保持登录</span></label><button class="auth-text-btn" id="authForgotBtn" type="button">忘记密码？</button></div>
+          <button class="primary auth-submit" type="submit">登录</button>
+          <p class="auth-message" id="authLoginMessage"></p>
+        </form>
+      </section>
+
+      <section class="auth-panel" data-auth-panel="register" hidden>
+        <div class="auth-panel-head"><h2>创建主办方账号</h2><p>选择最适合你的注册方式。</p></div>
+        <div class="auth-method-tabs">
+          <button class="active" type="button" data-register-mode="quick"><b>快速注册</b><small>名称 + 密码</small></button>
+          <button type="button" data-register-mode="email"><b>邮箱注册</b><small>方便找回密码</small></button>
+        </div>
+
+        <form id="authQuickRegisterForm" class="auth-form" data-register-panel="quick">
+          <label><span>主办方名称</span><input id="authQuickName" maxlength="32" autocomplete="username" placeholder="作为以后登录账号" required></label>
+          <label><span>密码</span><input id="authQuickPassword" type="password" minlength="6" autocomplete="new-password" placeholder="至少 6 个字符" required></label>
+          <label><span>确认密码</span><input id="authQuickPassword2" type="password" minlength="6" autocomplete="new-password" placeholder="再次输入密码" required></label>
+          <button class="primary auth-submit" type="submit">创建账号</button>
+          <p class="auth-message" id="authQuickMessage"></p>
+        </form>
+
+        <form id="authEmailRegisterForm" class="auth-form" data-register-panel="email" hidden>
+          <label><span>主办方名称</span><input id="authEmailName" maxlength="40" placeholder="显示在后台中的名称" required></label>
+          <label><span>邮箱</span><input id="authEmailAddress" type="email" autocomplete="email" placeholder="name@example.com" required></label>
+          <label><span>密码</span><input id="authEmailPassword" type="password" minlength="6" autocomplete="new-password" placeholder="至少 6 个字符" required></label>
+          <label><span>确认密码</span><input id="authEmailPassword2" type="password" minlength="6" autocomplete="new-password" placeholder="再次输入密码" required></label>
+          <button class="primary auth-submit" type="submit">使用邮箱注册</button>
+          <p class="auth-message" id="authEmailMessage"></p>
+        </form>
+      </section>
+
+      <section class="auth-panel" data-auth-panel="recovery" hidden>
+        <button class="auth-back" id="authRecoveryBack" type="button">← 返回登录</button>
+        <div class="auth-panel-head"><h2>找回密码</h2><p>输入注册时保存的找回码，重设密码。</p></div>
+        <div class="auth-method-tabs recovery-tabs">
+          <button class="active" type="button" data-recovery-mode="code"><b>找回码</b><small>快速重设</small></button>
+          <button type="button" data-recovery-mode="email"><b>邮箱找回</b><small>发送重置邮件</small></button>
+        </div>
+
+        <form id="authCodeRecoveryForm" class="auth-form" data-recovery-panel="code">
+          <label><span>主办方名称</span><input id="authRecoveryName" autocomplete="username" placeholder="注册时填写的名称" required></label>
+          <label><span>找回码</span><input id="authRecoveryCode" autocomplete="off" spellcheck="false" maxlength="64" placeholder="例如 K7QM-2XPA-9TNH" required></label>
+          <label><span>新密码</span><input id="authRecoveryPassword" type="password" minlength="6" autocomplete="new-password" placeholder="设置新密码" required></label>
+          <label><span>确认新密码</span><input id="authRecoveryPassword2" type="password" minlength="6" autocomplete="new-password" placeholder="再次输入新密码" required></label>
+          <button class="primary auth-submit" type="submit">重设密码</button>
+          <p class="auth-message" id="authRecoveryMessage"></p>
+        </form>
+
+        <form id="authEmailRecoveryForm" class="auth-form" data-recovery-panel="email" hidden>
+          <label><span>注册邮箱</span><input id="authRecoveryEmail" type="email" autocomplete="email" placeholder="name@example.com" required></label>
+          <button class="primary auth-submit" type="submit">发送重置邮件</button>
+          <p class="auth-message" id="authRecoveryEmailMessage"></p>
+          <div class="auth-demo-mail" id="authDemoMail" hidden>
+            <span>模拟邮件</span><b>OnlyEvent 密码重置</b>
+            <p>正式上线后这里会由邮件中的安全链接完成。当前用于完整体验界面流程。</p>
+            <button id="authOpenDemoReset" class="quiet" type="button">模拟打开邮件中的重置链接 →</button>
+          </div>
+        </form>
+
+        <form id="authEmailResetForm" class="auth-form" hidden>
+          <div class="auth-reset-for"><span>正在为</span><b id="authResetEmailLabel">—</b><span>重设密码</span></div>
+          <label><span>新密码</span><input id="authEmailResetPassword" type="password" minlength="6" autocomplete="new-password" required></label>
+          <label><span>确认新密码</span><input id="authEmailResetPassword2" type="password" minlength="6" autocomplete="new-password" required></label>
+          <button class="primary auth-submit" type="submit">保存新密码</button>
+          <p class="auth-message" id="authEmailResetMessage"></p>
+        </form>
+      </section>
+
+      <section class="auth-panel recovery-success" id="authRecoveryCodeResult" hidden>
+        <span class="auth-success-icon">✓</span>
+        <div class="auth-panel-head"><h2>账号创建完成</h2><p>这是你的找回码。请截图、抄下来或保存到密码管理器。</p></div>
+        <div class="auth-code-display"><small>找回码</small><strong id="authRecoveryCodeValue">—</strong></div>
+        <div class="auth-code-warning"><b>只显示这一次</b><span>忘记密码时，用主办方名称加这串找回码重设密码。</span></div>
+        <div class="auth-result-actions"><button id="authCopyRecoveryCode" class="quiet" type="button">复制找回码</button><button id="authEnterAdmin" class="primary" type="button">我已保存，进入后台</button></div>
+      </section>
+    </section>
+  </main>
+
+  <main class="admin-shell" id="adminShell" hidden>
+    <aside class="admin-sidebar">
+      <nav>
+        <small class="nav-group">活动</small>
+        <button class="active" data-admin-page="projects" type="button"><span><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/></svg></span><b>我的活动</b></button>
+        <button data-admin-page="templates" type="button"><span><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="8" height="8" rx="2"/><rect x="13" y="3" width="8" height="8" rx="2"/><rect x="3" y="13" width="8" height="8" rx="2"/><rect x="13" y="13" width="8" height="8" rx="2"/></svg></span><b>模板库</b></button>
+        <button data-admin-page="bin" type="button"><span><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/></svg></span><b>回收站</b><i class="nav-badge" id="binCount" hidden>0</i></button>
+        <small class="nav-group">工具</small>
+        <button data-admin-page="cost" type="button"><span><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 7h8M8 12h2M12 12h2M16 12h.01M8 16h2M12 16h2M16 16h.01"/></svg></span><b>成本估算</b></button>
+        <button data-admin-page="stats" type="button"><span><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg></span><b>数据统计</b></button>
+        <button data-admin-page="ask" type="button"><span><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 015 .5c0 1.5-2.5 2-2.5 3.5M12 17h.01"/></svg></span><b>观众问题</b><i class="nav-badge" id="askCount" hidden>0</i></button>
+        <button data-admin-page="signup" type="button"><span><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 8h6M9 12h6M9 16h3"/></svg></span><b>报名管理</b><i class="nav-badge" id="signupCount" hidden>0</i></button>
+        <button data-admin-page="collect" type="button"><span><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg></span><b>社团收集</b><i class="nav-badge" id="collectCount" hidden>0</i></button>
+        <button class="nav-feedback" id="feedbackInboxBtn" data-admin-page="feedback" type="button" hidden><span><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 01-11.6 7.1L4 20l1-4.6A8 8 0 1121 12z"/></svg></span><b>平台反馈</b></button>
+        <button class="nav-feedback" id="feedbackBtn" type="button"><span><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 01-11.6 7.1L4 20l1-4.6A8 8 0 1121 12z"/></svg></span><b>反馈</b></button>
+        <button class="nav-help" id="helpBtn" type="button"><span><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 015 .5c0 1.5-2.5 2-2.5 3.5M12 17h.01"/></svg></span><b>帮助</b></button>
+        <button class="nav-last" data-admin-page="settings" type="button"><span><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></svg></span><b>账号设置</b></button>
+      </nav>
+    </aside>
+
+    <section class="admin-content">
+      <div class="admin-page active" data-page-panel="projects">
+        <div class="page-head">
+          <div>
+            <span class="eyebrow">主办方工作台</span>
+            <h1>我的活动</h1>
+            <p>管理你的全部活动。</p>
+          </div>
+          <button class="primary large" id="newProjectHeroBtn" type="button">新建活动 <span>↗</span></button>
+        </div>
+        <div class="overview-bar" id="overviewBar">
+          <div><small>活动</small><b id="ovProjects">0</b></div>
+          <div><small>已发布</small><b id="ovPublished">0</b></div>
+          <button type="button" class="ov-link" id="ovPendingBtn" hidden><small>待审核的社团</small><b id="ovPending">0</b></button>
+          <button type="button" class="ov-link" id="ovViewsBtn" hidden><small>近 7 天访问</small><b id="ovViews">0</b></button>
+          <div id="ovStale" hidden><small>有改动没发布</small><b id="ovStaleCount">0</b></div>
+        </div>
+        <section class="deadline-panel" id="deadlinePanel" hidden></section>
+        <div class="project-toolbar">
+          <div class="project-stats"><b id="projectCount">0</b><span>个项目</span></div>
+          <label class="project-search"><span>⌕</span><input id="projectSearch" placeholder="搜索活动名称"></label>
+          <button id="selectModeBtn" type="button" class="quiet">批量管理</button>
+          <div class="project-backup-actions">
+            <label class="backup-credential-option" title="包含已发布网站的管理记录，导入后登录同一主办方账号即可继续更新">
+              <input id="includePublisherCredentials" type="checkbox"><span>含发布记录</span>
+            </label>
+            <button id="exportProjectBackupBtn" type="button" class="quiet">导出备份</button>
+            <button id="importProjectBackupBtn" type="button" class="quiet">导入备份</button>
+            <input id="importProjectBackupFile" type="file" accept=".json,application/json" hidden aria-label="选择 OnlyEvent 项目备份文件">
+          </div>
+        </div>
+        <div class="select-bar" id="projectSelectBar" hidden>
+          <label class="select-all"><input type="checkbox" id="selectAllProjects"> 全选</label>
+          <span>已选 <b id="selectedCount">0</b> 个</span>
+          <button type="button" id="bulkDuplicateBtn" class="quiet" disabled>复制</button>
+          <button type="button" id="bulkTrashBtn" class="quiet danger-outline" disabled>移入回收站</button>
+        </div>
+        <p class="project-backup-notice">登录后活动自动保存在云端，换设备登录就能接着做。备份包含活动内容、成本估算；勾选后包含发布记录，不含账号密码。</p>
+        <div class="project-grid" id="projectGrid"></div>
+        <div class="empty-projects" id="emptyProjects" hidden>
+          <div class="empty-orbit"><i></i><i></i></div>
+          <b>还没有活动项目</b>
+          <p>还没有活动，先去模板库挑一个模板。</p>
+          <button class="primary" id="emptyCreateBtn" type="button">选择模板</button>
+        </div>
+      </div>
+
+      <div class="admin-page" data-page-panel="stats" hidden>
+        <div class="page-head compact">
+          <div>
+            <span class="eyebrow">游客网站</span>
+            <h1>数据统计</h1>
+            <p>这里统计网站被打开的次数（PV），不是独立访客人数（UV）。同一浏览器刷新或再次打开会重复计数。</p>
+          </div>
+        </div>
+        <div class="collect-toolbar">
+          <label>选择活动 <select id="statsProject"></select></label>
+          <button type="button" class="quiet" id="statsRefresh">刷新</button>
+        </div>
+        <p class="auth-message" id="statsMessage"></p>
+        <div class="stats-cards" id="statsCards" hidden>
+          <div><small>今天（次）</small><b id="statToday">0</b></div>
+          <div><small>近 7 天（次）</small><b id="statWeek">0</b></div>
+          <div><small>近 30 天（次）</small><b id="statMonth">0</b></div>
+          <div><small>累计（次）</small><b id="statTotal">0</b></div>
+        </div>
+        <section class="settings-card" id="statsChannelBox" hidden>
+          <h2>访问从哪里来（近 30 天）</h2>
+          <div class="stats-channels" id="statsChannels"></div>
+          <p>在编辑器的「分享」里复制各平台的宣传链接，用哪条链接进来的访问就记在哪个平台下；没带标记的访问归在「直接访问」。刷新会重复计入，所以这里统计的是访问次数，不是人数。</p>
+        </section>
+        <section class="settings-card" id="statsDeviceBox" hidden>
+          <h2>访问设备（近 30 天）</h2>
+          <div class="stats-channels" id="statsDevices"></div>
+          <p>仅按浏览器 User-Agent 归为手机、平板、桌面，不识别个人身份。统计仍是访问次数，不是人数。</p>
+        </section>
+        <section class="settings-card" id="statsClickBox" hidden>
+          <h2>点击热度（近 30 天）</h2>
+          <div class="stats-click-grid">
+            <div><h3>社团</h3><div id="statsClickBooths"></div></div>
+            <div><h3>制品</h3><div id="statsClickProducts"></div></div>
+            <div><h3>购票链接</h3><div id="statsClickTickets"></div></div>
+          </div>
+          <p>只统计打开社团、制品和购票链接的次数，不记录谁点的；同一人重复点击会重复计数，未点击的条目不会出现。</p>
+        </section>
+        <section class="settings-card stats-chart" id="statsChartBox" hidden>
+          <h2>近 30 天访问</h2>
+          <div class="stats-bars" id="statsBars"></div>
+          <p>按北京时间每天 0 点重新计数；不含搜索引擎、预加载、预渲染和监控请求。</p>
+        </section>
+      </div>
+
+      <div class="admin-page" data-page-panel="cost" hidden>
+        <div class="page-head compact">
+          <div>
+            <span class="eyebrow">筹备工具</span>
+            <h1>成本估算</h1>
+            <p>填上场地、物料、宣传这些支出和票价，看看要来多少人才不亏。</p>
+          </div>
+        </div>
+        <div class="collect-toolbar"><label>选择活动 <select id="costProject"></select></label></div>
+        <p class="auth-message" id="costMessage"></p>
+        <div id="costRoot" class="cost-root"></div>
+      </div>
+
+      <div class="admin-page" data-page-panel="ask" hidden>
+        <div class="page-head compact">
+          <div>
+            <span class="eyebrow">游客网站</span>
+            <h1>观众问题</h1>
+            <p>游客在网站上提问，你回复一次，公开的回复会变成网站上的常见问题。</p>
+          </div>
+        </div>
+        <div class="collect-toolbar">
+          <label>选择活动 <select id="askProject"></select></label>
+          <button type="button" class="quiet" id="askRefresh">刷新</button>
+        </div>
+        <p class="auth-message" id="askMessage"></p>
+        <section class="settings-card" id="askSetup" hidden>
+          <h2>提问入口</h2>
+          <label class="ask-toggle"><input type="checkbox" id="askEnabled"> 在游客网站上显示「有问题？问主办方」</label>
+          <p>打开后，游客网站左下角会出现提问按钮，已公开的回复显示在里面。打开或关闭不需要重新发布。活动还没发布时不会显示。</p>
+        </section>
+        <div class="ask-list" id="askList"></div>
+        <p class="collect-empty" id="askEmpty" hidden>还没有人提问。</p>
+      </div>
+
+      <div class="admin-page" data-page-panel="signup" hidden>
+        <div class="page-head compact">
+          <div>
+            <span class="eyebrow">活动筹备</span>
+            <h1>报名管理</h1>
+            <p>COS 自由行、摄影师、志愿者……每种报名一个链接，发出去就能填，你在这里审核。社团报名请用「社团收集」。</p>
+          </div>
+        </div>
+        <div class="collect-toolbar">
+          <label>选择活动 <select id="signupProject"></select></label>
+          <button type="button" class="quiet" id="signupRefresh">刷新</button>
+        </div>
+        <p class="auth-message" id="signupMessage"></p>
+        <div class="signup-root" id="signupRoot"></div>
+      </div>
+
+      <div class="admin-page" data-page-panel="collect" hidden>
+        <div class="page-head compact">
+          <div>
+            <span class="eyebrow">参展社团</span>
+            <h1>社团收集</h1>
+            <p>把链接发给各社团，让他们自己填资料、传图片。你审核通过后，就会加入摊位。</p>
+          </div>
+        </div>
+        <div class="collect-toolbar">
+          <label>选择活动 <select id="collectProject"></select></label>
+          <button type="button" class="quiet" id="collectRefresh">刷新</button>
+          <button type="button" class="quiet" id="collectExport">导出名单</button>
+        </div>
+        <p class="auth-message" id="collectMessage"></p>
+        <section class="settings-card" id="collectSetup" hidden>
+          <h2>还没开始收集</h2>
+          <p>开启后生成一个填写链接，不用登录就能打开，只发给参展社团就行。</p>
+          <button class="primary" type="button" id="collectEnable">开启收集</button>
+        </section>
+        <section class="settings-card" id="collectLinkBox" hidden>
+          <h2>填写链接 <span class="collect-state" id="collectState"></span></h2>
+          <div class="collect-link"><input id="collectLinkInput" readonly><button type="button" class="quiet" id="collectCopy">复制链接</button></div>
+          <div class="collect-actions">
+            <button type="button" class="quiet" id="collectToggle">关闭收集</button>
+            <button type="button" class="quiet" id="collectReset">换一个新链接</button>
+          </div>
+          <p>关闭后链接打不开，已收到的资料还在。换新链接后，旧链接作废。</p>
+        </section>
+        <div class="collect-list" id="collectList"></div>
+        <div class="empty-projects" id="collectEmpty" hidden><b>还没有人提交</b><p>社团提交后会显示在这里。</p></div>
+      </div>
+
+      <div class="admin-page" data-page-panel="bin" hidden>
+        <div class="page-head compact">
+          <div>
+            <span class="eyebrow">已删除的活动</span>
+            <h1>回收站</h1>
+            <p>删除的活动保留 30 天，到期自动清除。</p>
+          </div>
+        </div>
+        <div class="select-bar" id="binSelectBar">
+          <label class="select-all"><input type="checkbox" id="selectAllBin"> 全选</label>
+          <span>已选 <b id="binSelectedCount">0</b> 个</span>
+          <button type="button" id="binRestoreBtn" class="quiet" disabled>恢复</button>
+          <button type="button" id="binPurgeBtn" class="quiet danger-outline" disabled>永久删除</button>
+          <button type="button" id="binEmptyBtn" class="danger-link">清空回收站</button>
+        </div>
+        <div class="project-grid" id="binGrid"></div>
+        <div class="empty-projects" id="emptyBin" hidden>
+          <div class="empty-orbit"><i></i><i></i></div>
+          <b>回收站是空的</b>
+          <p>删除的活动会先放在这里。</p>
+        </div>
+      </div>
+
+      <div class="admin-page" data-page-panel="settings" hidden>
+        <div class="page-head compact">
+          <div>
+            <span class="eyebrow">账号</span>
+            <h1>账号设置</h1>
+            <p>当前登录的主办方：<b id="settingsUsername">—</b></p>
+          </div>
+        </div>
+        <div class="settings-grid">
+          <section class="settings-card">
+            <h2>修改密码</h2>
+            <p>修改后，其他设备要重新登录。</p>
+            <form id="changePasswordForm" class="auth-form">
+              <label><span>当前密码</span><input id="oldPassword" type="password" autocomplete="current-password" required></label>
+              <label><span>新密码</span><input id="newPassword" type="password" minlength="6" autocomplete="new-password" placeholder="至少 6 个字符" required></label>
+              <label><span>再输入一次新密码</span><input id="newPassword2" type="password" minlength="6" autocomplete="new-password" required></label>
+              <button class="primary" type="submit">修改密码</button>
+              <p class="auth-message" id="changePasswordMessage"></p>
+            </form>
+          </section>
+          <section class="settings-card">
+            <h2>找回邮箱</h2>
+            <p>仅用于忘记密码时接收重置邮件，不会发送验证邮件。填错可随时在这里修改。</p>
+            <form id="recoveryEmailForm" class="auth-form">
+              <label><span>邮箱</span><input id="settingsEmail" type="email" autocomplete="email" placeholder="name@example.com"></label>
+              <label><span>当前密码</span><input id="settingsEmailPassword" type="password" autocomplete="current-password" required></label>
+              <button class="primary" type="submit">保存邮箱</button>
+              <p class="auth-message" id="settingsEmailMessage"></p>
+            </form>
+          </section>
+          <section class="settings-card">
+            <h2>找回码</h2>
+            <p>忘记密码时，用找回码重设密码。重新生成后，旧找回码作废。</p>
+            <button class="quiet" id="rotateRecoveryBtn" type="button">重新生成找回码</button>
+            <div class="auth-code-display" id="newRecoveryBox" hidden>
+              <small>新的找回码</small><strong id="newRecoveryCodeValue">—</strong>
+              <button class="quiet" id="copyNewRecoveryBtn" type="button">复制</button>
+            </div>
+            <p class="auth-message" id="rotateRecoveryMessage"></p>
+          </section>
+          <section class="settings-card danger-card">
+            <h2>删除账号</h2>
+            <p>账号下的活动、网站、图片和社团资料都会被删除，无法恢复。建议先导出备份。</p>
+            <form id="deleteAccountForm" class="auth-form">
+              <label><span>输入密码确认</span><input id="deleteAccountPassword" type="password" autocomplete="current-password" required></label>
+              <button class="danger-outline" type="submit">删除账号和全部数据</button>
+              <p class="auth-message" id="deleteAccountMessage"></p>
+            </form>
+          </section>
+        </div>
+      </div>
+
+      <div class="admin-page" data-page-panel="feedback" hidden>
+        <div class="page-head compact"><div><span class="eyebrow">平台</span><h1>平台反馈</h1><p>各主办通过「反馈」提交的意见，仅平台管理员可见。</p></div><button class="quiet" id="feedbackRefresh" type="button">刷新</button></div>
+        <div class="feedback-list" id="feedbackList"><p class="auth-message">加载中…</p></div>
+      </div>
+
+      <div class="admin-page" data-page-panel="templates" hidden>
+        <div class="page-head compact">
+          <div>
+            <span class="eyebrow">模板库</span>
+            <h1>选择网站模板</h1>
+            <p>模板只影响外观，摊位、日程这些内容在每个模板里的填法都一样。</p>
+          </div>
+        </div>
+        <div class="template-filter-row" id="templateFilters" role="tablist" aria-label="模板分类"></div>
+        <div class="template-grid" id="templateGrid"></div>
+      </div>
+    </section>
+  </main>
+
+  <dialog class="create-dialog help-dialog" id="helpDialog">
+    <div class="create-shell">
+      <div class="dialog-head">
+        <div><span class="eyebrow">帮助</span><b>常见问题</b></div>
+        <button type="button" id="helpClose" aria-label="关闭">×</button>
+      </div>
+      <div class="dialog-body help-body">
+        <details open><summary>怎么发布游客网站</summary><ol><li>在「我的活动」里点「继续编辑」，填好活动内容。</li><li>点编辑器右上角的「发布」，填一个网址名字。</li><li>发布后，游客用 名字.onlyevent.cn 就能打开。</li></ol></details>
+        <details><summary>改了内容，线上没变</summary><p>编辑只保存在你的账号里，要点「发布」才会更新线上。活动卡片上显示「有未发布修改」，就是还没发布的意思。</p></details>
+        <details><summary>怎么收社团资料</summary><ol><li>左边点「社团收集」，选好活动，点「开启收集」。</li><li>把生成的填写链接发给社团。</li><li>社团填好后，在这一页审核。通过的会进到网站的社团页。</li><li>需要名单时点「导出名单」。</li></ol></details>
+        <details><summary>COS、摄影师、志愿者怎么报名</summary><p>左边点「报名管理」，新建对应的报名表，把链接发出去，在这里审核和导出名单。</p></details>
+        <details><summary>去年的活动怎么用到今年</summary><p>在活动卡片上点「复制」，得到一份内容相同的草稿，改日期、票价和图片后再发布。原来的活动不受影响。</p></details>
+        <details><summary>怎么让网站下线</summary><p>在活动卡片上点「取消发布」，游客就打不开了。内容还在，之后可以重新发布。</p></details>
+        <details><summary>删掉的活动能找回吗</summary><p>删除的活动先进「回收站」，在那里可以恢复。超过期限会自动清除。</p></details>
+        <details><summary>能用自己的域名吗</summary><p>目前不能，游客网站固定是 名字.onlyevent.cn。</p></details>
+        <details><summary>忘记密码</summary><p>登录页有「找回密码」，用注册时保存的恢复码重设。恢复码丢了就没办法找回，请把它存好。</p></details>
+      </div>
+    </div>
+  </dialog>
+
+  <dialog class="create-dialog" id="feedbackDialog">
+    <form method="dialog" class="create-shell" id="feedbackForm">
+      <div class="dialog-head">
+        <div><span class="eyebrow">反馈</span><b>意见反馈</b></div>
+        <button type="button" id="feedbackX" aria-label="关闭">×</button>
+      </div>
+      <div class="dialog-body">
+        <div class="dialog-note">用得不顺、缺什么功能、哪里看不懂，都可以写在这里。</div>
+        <label><span>想说的话</span><textarea id="feedbackText" rows="6" maxlength="2000" required></textarea></label>
+        <p class="auth-message" id="feedbackMessage"></p>
+      </div>
+      <div class="dialog-foot">
+        <button type="button" id="feedbackCancel">取消</button>
+        <button class="primary" type="submit" id="feedbackSend">发送</button>
+      </div>
+    </form>
+  </dialog>
+  <dialog class="preview-dialog" id="previewDialog">
+    <div class="preview-shell">
+      <header class="preview-head">
+        <div class="preview-title"><span class="eyebrow">模板预览</span><b id="previewTitle"></b><small id="previewText"></small></div>
+        <div class="preview-device" role="group" aria-label="预览设备">
+          <button type="button" data-preview-device="desktop" class="active">电脑</button>
+          <button type="button" data-preview-device="mobile">手机</button>
+        </div>
+        <div class="preview-actions"><button class="primary" type="button" id="previewUse">使用此模板</button><button type="button" id="previewClose" aria-label="关闭">×</button></div>
+      </header>
+      <div class="preview-stage" id="previewStage"><iframe id="previewFrame" title="模板预览" src="about:blank"></iframe></div>
+    </div>
+  </dialog>
+
+  <dialog class="create-dialog" id="createDialog">
+    <form method="dialog" class="create-shell" id="createForm">
+      <div class="dialog-head">
+        <div><span class="eyebrow">新建活动</span><b>创建活动网站</b></div>
+        <button type="button" id="createClose" aria-label="关闭">×</button>
+      </div>
+      <div class="dialog-body">
+        <section class="selected-template" id="selectedTemplateCard"></section>
+        <label><span>活动名称</span><input id="createProjectName" maxlength="80" placeholder="例如：STARDUST ONLY" required></label>
+        <div class="dialog-note">创建后直接进入编辑器。</div>
+      </div>
+      <div class="dialog-foot">
+        <button value="cancel" type="button" id="createCancel">取消</button>
+        <button class="primary" value="default" type="submit">使用此模板创建</button>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog class="create-dialog" id="collabDialog">
+     <div class="create-shell">
+       <div class="dialog-head">
+         <div><span class="eyebrow">协作</span><b id="collabTitle">协作者</b></div>
+         <button type="button" id="collabClose" aria-label="关闭">×</button>
+       </div>
+       <div class="dialog-body">
+         <div class="dialog-note" id="collabOwner"></div>
+         <div class="collab-members" id="collabMembers"></div>
+         <label class="collab-add-row"><span>添加协作者（对方的主办方名称）</span>
+           <input id="collabName" maxlength="32" placeholder="输入对方注册的主办方名称">
+           <button type="button" class="quiet" id="collabAdd">添加</button>
+         </label>
+         <p class="auth-message" id="collabMessage"></p>
+       </div>
+       <div class="dialog-foot"><button type="button" class="primary" id="collabDone">完成</button></div>
+     </div>
+   </dialog>
+   <template id="projectCardTemplate">
+    <article class="project-card">
+      <label class="card-select" hidden><input type="checkbox" class="select-project" aria-label="选择这个活动"><span></span></label>
+      <div class="project-cover">
+        <div class="mini-site">
+          <span class="mini-nav"></span><span class="mini-title"></span><span class="mini-art"></span>
+        </div>
+        <span class="project-status"></span>
+      </div>
+      <div class="project-card-body">
+        <div class="project-card-title"><div><b></b><span></span></div><button type="button" class="delete-project danger-link">移入回收站</button></div>
+        <div class="project-meta-row"><span class="project-template"></span><span class="project-time"></span></div>
+        <div class="project-actions"><button class="edit-project" type="button">继续编辑</button><button class="duplicate-project quiet" type="button">复制</button><button class="collab-project quiet" type="button">协作</button><a class="open-site" target="_blank" rel="noopener" hidden>打开网站 ↗</a><button class="unpublish-site danger-outline" type="button" hidden>下线网站</button></div>
+      </div>
+    </article>
+  </template>
+
+  <template id="collectEntryTemplate">
+    <article class="collect-entry">
+      <div class="collect-head"><span class="collect-logo"></span><div class="collect-title"><b></b><small></small></div><span class="collect-pill"></span></div>
+      <p class="collect-intro"></p>
+      <p class="collect-contact"></p>
+      <div class="collect-products"></div>
+      <div class="collect-ops">
+        <label class="collect-no">摊位号 <input type="text" maxlength="12" placeholder="例如 A01"></label>
+        <button type="button" class="approve primary">通过并加入摊位</button>
+        <button type="button" class="reject quiet">不通过</button>
+        <button type="button" class="remove danger-link">删除</button>
+      </div>
+    </article>
+  </template>
+
+  <template id="binCardTemplate">
+    <article class="project-card bin-card">
+      <label class="card-select"><input type="checkbox" class="select-project" aria-label="选择这个活动"><span></span></label>
+      <div class="project-cover">
+        <div class="mini-site"><span class="mini-nav"></span><span class="mini-title"></span><span class="mini-art"></span></div>
+        <span class="project-status">已删除</span>
+      </div>
+      <div class="project-card-body">
+        <div class="project-card-title"><div><b></b><span></span></div></div>
+        <div class="project-meta-row"><span class="project-template"></span><span class="project-time"></span></div>
+        <div class="project-actions"><button class="restore-project" type="button">恢复</button><button class="purge-project danger-outline" type="button">永久删除</button></div>
+      </div>
+    </article>
+  </template>
+
+  <script type="module" src="/admin/app.js"></script>
+</body>
+</html>

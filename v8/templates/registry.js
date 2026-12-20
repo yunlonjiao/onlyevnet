@@ -1,22 +1,38 @@
-import {template01} from '/v8/templates/01-ip-only.js?v=8.34.47';
+export {listEventTypes,getEventType,getEventTypeForTemplate} from '/v8/templates/event-type-contract.js';
+import {validateIpOnlyTemplateDefinition} from '/v8/templates/ip-only-core-contract.js';
+import {template01} from '/v8/templates/01-ip-only.js';
+import {template02} from '/v8/templates/02-scrapbook.js';
 
-export const DEFAULT_TEMPLATE_ID='01-ip-only';
+import {template03} from '/v8/templates/03-creator-market.js';
+import {template04} from '/v8/templates/04-creator-catalogue.js';
+import {template05} from '/v8/templates/05-live-poster.js';
+import {template06} from '/v8/templates/06-band-live.js';
+import {template07} from '/v8/templates/07-tea-party.js';
+import {template08} from '/v8/templates/08-birthday.js';
 
-export const templateRegistry=Object.freeze({
-  [template01.id]:Object.freeze({
-    ...template01,
-    version:'1.0.0',
-    category:'单 IP / 同好活动',
-    description:'适合几百到几千人的单 IP、ONLY、同好主题活动。包含票务、摊位与制品、活动日程、嘉宾、观展指南、社群、赞助、自定义页面与移动端游客站。',
-    engine:'onlyevent-studio-v8',
-    renderer:'01-ip-only'
-  })
-});
+export {DEFAULT_TEMPLATE_ID,TEMPLATE_GROUPS,GROUP_BY_ID} from './template-meta.js';
+import {DEFAULT_TEMPLATE_ID,GROUP_BY_ID} from './template-meta.js';
+
+const all=[template01,template02,template03,template04,template05,template06,template07,template08];
+const contractErrors=all.flatMap(template=>validateIpOnlyTemplateDefinition(template).map(message=>template.id+': '+message));
+if(contractErrors.length)console.error('[OnlyEvent IP ONLY Core Contract]',contractErrors);
+
+
+export const templateRegistry=Object.freeze(Object.fromEntries(
+  all.map(template=>[template.id,Object.freeze({
+    ...template,
+    group:template.group||GROUP_BY_ID[template.id]||'ip-only',
+    category:template.category||'单 IP / 同好活动',
+    description:template.description||'单 IP / ONLY 活动模板。',
+    engine:template.engine||'onlyevent-studio-v8',
+    renderer:template.renderer||template.id
+  })])
+));
 
 export function getTemplate(id=DEFAULT_TEMPLATE_ID){
   return templateRegistry[id]||templateRegistry[DEFAULT_TEMPLATE_ID];
 }
 
 export function listTemplates(){
-  return Object.values(templateRegistry);
+  return all.map(x=>templateRegistry[x.id]);
 }

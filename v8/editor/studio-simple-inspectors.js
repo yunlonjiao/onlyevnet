@@ -1,0 +1,102 @@
+import {heroTitleInspectorHtml} from './studio-hero-title-inspector-html.js';
+import {lifecycleInspectorHtml} from './studio-lifecycle-inspector-html.js';
+import {addressInspectorHtml} from './studio-address-inspector-html.js';
+import {ticketSettingsInspectorHtml} from './studio-ticket-inspector-html.js';
+import {PALETTE_DEFAULTS} from './studio-palettes.js';
+
+export function createSimpleInspectors({
+  $, getState, getTemplate, setInspector, inspector, esc,
+  bindInspectorStateInput, checkpoint, setDeep, save, send, toast, projectStore
+}) {
+  function hero() {
+    const state = getState();
+    const view = heroTitleInspectorHtml(state, esc, getTemplate());
+    setInspector('主视觉', view.title, view.html);
+    inspector.querySelectorAll('[data-sync-path]').forEach((input) => bindInspectorStateInput(input, input.dataset.syncPath, {clean: input.type !== 'color'}));
+    inspector.querySelectorAll('[data-hero-image]').forEach((btn) => btn.addEventListener('click', () => {
+      $('#imageInput').dataset.path = btn.dataset.heroImage;
+      $('#imageInput').click();
+    }));
+    inspector.querySelectorAll('[data-hero-image-remove]').forEach((btn) => btn.addEventListener('click', () => {
+      checkpoint();
+      setDeep(btn.dataset.heroImageRemove, '');
+      save();
+      send({type: 'OE_PATCH_FIELD', path: btn.dataset.heroImageRemove, value: ''});
+      hero();
+    }));
+  }
+
+  function lifecycle() {
+    const state = getState();
+    setInspector('活动状态', '生命周期', lifecycleInspectorHtml(state, esc));
+    inspector.querySelector('[data-event-status-mode="auto"]')?.addEventListener('click', () => {
+      checkpoint();
+      projectStore.update((next) => { next.eventStatusMode = 'auto'; }, {structural: false});
+      lifecycle();
+    });
+    inspector.querySelectorAll('[data-event-status]').forEach((btn) => btn.addEventListener('click', () => {
+      checkpoint();
+      projectStore.update((next) => {
+        next.eventStatusMode = 'manual';
+        next.eventStatus = btn.dataset.eventStatus;
+      }, {structural: false});
+      lifecycle();
+    }));
+  }
+
+  function address() {
+    const state = getState();
+    setInspector('基础信息', '时间、场馆与导航', addressInspectorHtml(state, esc));
+    const tplId = getTemplate()?.id || '';
+    const num = (tplId.match(/^0\d/) || [])[0];
+    if (num && PALETTE_DEFAULTS[num]) {
+      const fallback = PALETTE_DEFAULTS[num] || '#ff5f91';
+      const current = state.paletteColor || fallback;
+      const box = document.createElement('label');
+      box.className = 'oe-inspector-row palette-field';
+      box.innerHTML = '<span>配色方案</span><div class="palette-picker">' +
+        '<input type="color" data-palette-color value="' + current + '" aria-label="选择配色颜色">' +
+        '<b data-palette-value>' + (state.paletteColor || '原色') + '</b>' +
+        '<button type="button" data-palette-reset>原色</button></div>';
+      const body = inspector.querySelector('.inspector-body') || inspector;
+      const note = body.querySelector(':scope > .inspector-note');
+      if (note) body.insertBefore(box, note); else body.appendChild(box);
+      const input = inspector.querySelector('[data-palette-color]');
+      const value = inspector.querySelector('[data-palette-value]');
+      const reset = inspector.querySelector('[data-palette-reset]');
+      input?.addEventListener('change', () => {
+        checkpoint();
+        projectStore.update((next) => { next.paletteColor = input.value; }, {structural: false});
+        value.textContent = input.value;
+      });
+      reset?.addEventListener('click', () => {
+        checkpoint();
+        projectStore.update((next) => { delete next.paletteColor; }, {structural: false});
+        if (input) input.value = fallback;
+        value.textContent = '原色';
+      });
+    }
+    for (const path of ['eventStartDateTime', 'eventEndDateTime', 'date', 'location', 'edition', 'navigationUrl']) {
+      bindInspectorStateInput(inspector.querySelector('[data-sync-path="' + path + '"]'), path, {clean: true});
+    }
+    $('#testNavigation').onclick = () => {
+      const url = String(state.navigationUrl || '').trim();
+      if (url.startsWith('https://') || url.startsWith('http://')) window.open(url, '_blank', 'noopener');
+      else toast('请填写有效的 http/https 链接');
+    };
+  }
+
+  function ticket() {
+    const state = getState();
+    setInspector('票务', '购票平台', ticketSettingsInspectorHtml(state, esc));
+    bindInspectorStateInput($('#ticketLinkLabelInput'), 'ticketLinkLabel', {clean: true});
+    bindInspectorStateInput($('#ticketUrlInput'), 'ticketUrl', {clean: true});
+    $('#testTicketUrl').onclick = () => {
+      const url = String(state.ticketUrl || '').trim();
+      if (/^https?:\/\//i.test(url)) window.open(url, '_blank', 'noopener');
+      else toast('请填写有效的 http/https 链接');
+    };
+  }
+
+  return {hero, lifecycle, address, ticket};
+}

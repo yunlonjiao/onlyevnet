@@ -4,9 +4,17 @@
   "type": "module",
   "scripts": {
     "contract": "node ./check-renderer-contract.mjs",
+    "unit": "node --test ./tests/*.test.mjs",
     "smoke": "playwright test",
-    "check": "npm run typecheck && npm run contract && npm run smoke",
-    "typecheck": "tsc -p ./tsconfig.json"
+    "smoke:shards": "node ./scripts/run-smoke-shards.mjs",
+    "check": "npm run architecture && npm run css:ratchet && npm run dup:check && npm run typecheck && npm run typecheck:editor && npm run contract && npm run unit && npm run smoke:shards",
+    "typecheck": "tsc -p ./tsconfig.json",
+    "typecheck:editor": "tsc -p ./tsconfig.editor.json",
+    "css:audit": "node ../tools/audit-css-important.mjs",
+    "css:ratchet": "node ../tools/check-important-baseline.mjs",
+    "dup:check": "node ../tools/check-duplication.mjs",
+    "architecture": "node ../tools/check-architecture.mjs",
+    "smoke:01": "node ./scripts/smoke-01.mjs"
   },
   "devDependencies": {
     "@playwright/test": "1.55.0",

@@ -2,14 +2,32 @@
 <!-- v8.33.9 activity regression fixes against 8.33.7 -->
 <html lang="zh-CN">
 <head>
+<link rel="icon" href="data:,">
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
   <title>OnlyEvent Studio v8</title>
-  <link rel="stylesheet" href="/v8/styles.css?v=8.34.47">
+  <link rel="stylesheet" href="/v8/styles.css">
+<style id="m-phone-boot">@media(max-width:820px){html.m-phone-pending body{background:#f7f7f8!important}html.m-phone-pending .studio-shell{visibility:hidden!important}}</style>
+<script>if(window.matchMedia('(max-width:820px)').matches){document.documentElement.classList.add('m-phone-pending');setTimeout(function(){document.documentElement.classList.remove('m-phone-pending')},1200)}</script>
 </head>
 <body>
+  <dialog class="share-dialog" id="recapDialog">
+    <div class="share-shell">
+      <div class="share-head"><b>实况与回顾</b><button id="recapClose" type="button" aria-label="关闭">×</button></div>
+      <div class="share-body" id="recapBody"></div>
+    </div>
+  </dialog>
+
+  <dialog class="share-dialog" id="shareDialog">
+    <div class="share-shell">
+      <div class="share-head"><b>分享与推广</b><button id="shareClose" type="button" aria-label="关闭">×</button></div>
+      <div class="share-body" id="shareBody"></div>
+    </div>
+  </dialog>
+
   <header class="studio-topbar">
     <div class="brand-zone">
+      <button id="backAdminBtn" class="back-admin-btn" type="button" title="返回我的活动">← 返回主页</button>
       <div class="brand-mark" aria-hidden="true"><span></span><span></span></div>
       <div class="brand-copy">
         <div class="brand">OnlyEvent <strong>Studio</strong></div>
@@ -18,12 +36,15 @@
     </div>
 
     <div class="top-actions">
+      <div class="action-group mobile-edit-group" aria-label="手机编辑面板">
+      </div>
       <div class="action-group device-group" aria-label="设备预览">
         <button id="deviceDesktopBtn" class="active" data-device="desktop" type="button" title="桌面画布"><span class="action-icon">▭</span><span>桌面</span></button>
         <button id="deviceMobileBtn" data-device="mobile" type="button" title="手机画布"><span class="action-icon">▯</span><span>手机</span></button>
       </div>
-      <span class="studio-version" id="studioVersion" title="当前 Studio 版本">v8.34.47</span>
+      <span class="studio-version" id="studioVersion" title="当前 Studio 版本"></span>
       <div class="action-group preview-group">
+        <button id="shareBtn" type="button" title="分享卡片与宣传文案"><span class="action-icon">⇪</span><span>分享</span></button>
         <button id="previewBtn" type="button" title="查看发布效果"><span class="action-icon">◉</span><span id="previewLabel">预览</span></button>
       </div>
       <div class="action-separator"></div>
@@ -31,12 +52,12 @@
         <button id="undoBtn" class="icon-button" type="button" disabled title="撤销">↶</button>
         <button id="redoBtn" class="icon-button" type="button" disabled title="重做">↷</button>
       </div>
-      <button id="publishBtn" class="primary" type="button"><span id="publishBtnLabel">发布网站</span><span class="publish-arrow">↗</span></button>
     </div>
+      <button id="publishBtn" class="primary" type="button"><span id="publishBtnLabel">发布网站</span><span class="publish-arrow">↗</span></button>
   </header>
 
-  <main class="studio-shell">
-    <aside class="sidebar">
+  <template id="studioShellTemplate"><main class="studio-shell studio-desktop">
+    <aside class="sidebar" id="studioSidebar">
       <div class="sidebar-head">
         <span class="workspace-label">工作区</span>
         <span class="workspace-template" id="workspaceTemplateName">IP ONLY</span>
@@ -47,6 +68,9 @@
         <nav class="page-nav page-tree">
           <div class="page-tree-row is-fixed">
             <button data-page="home" type="button"><span class="nav-icon">⌂</span><span>首页</span></button>
+          </div>
+          <div class="page-tree-row is-fixed entry-animation-row">
+            <button data-page="animation" type="button"><span class="nav-icon">✦</span><span>动画页面</span></button>
           </div>
           <div class="page-tree-row" data-page-row="booths">
             <button data-page="booths" type="button"><span class="nav-icon">⌘</span><span>摊位</span></button>
@@ -86,7 +110,7 @@
         <div class="canvas-hint"></div>
       </div>
       <div class="canvas-stage">
-        <div class="canvas" id="canvas"></div>
+        <div class="canvas" id="canvas"><iframe id="liveFrame" class="live-frame" src="/v8/render.html" title="OnlyEvent live canvas"></iframe></div>
       </div>
     </section>
 
@@ -102,9 +126,9 @@
         </div>
       </div>
     </aside>
-  </main>
+  </main></template>
 
-  <input id="imageInput" type="file" accept="image/*" hidden>
+  <input id="imageInput" type="file" accept="image/*" style="position:fixed;left:-9999px;top:0;width:1px;height:1px;opacity:0;pointer-events:none">
   <dialog id="imageCropDialog" class="image-crop-dialog">
     <div class="crop-shell">
       <div class="crop-head">
@@ -126,7 +150,9 @@
       </div>
       <div class="crop-foot">
         <div class="crop-tools">
-          <button id="cropRotateLeft" type="button">↶ 90°</button>
+          <button id="cropZoomOut" type="button">－ 缩小</button>
+        <button id="cropZoomIn" type="button">＋ 放大</button>
+        <button id="cropRotateLeft" type="button">↶ 90°</button>
           <button id="cropReset" type="button">重置</button>
         </div>
         <div class="crop-actions">
@@ -142,17 +168,32 @@
         <div><span class="publish-kicker">ONLYEVENT PUBLISHER</span><b>发布网站</b></div>
         <button id="publishClose" type="button" aria-label="关闭">×</button>
       </div>
+      <div class="publish-steps" aria-label="发布步骤"><span class="on">1 网站地址</span><span>2 发布前检查</span><span>3 发布</span></div>
       <div class="publish-body">
         <section class="publish-site-card">
           <span>网站地址</span>
           <div class="publish-domain-input"><span>https://</span><input id="publishSlug" autocomplete="off" spellcheck="false" inputmode="url" aria-label="网站地址前缀"><b id="publishHost">.onlyevent.cn</b></div>
-          <small>发布后会生成独立游客网站。再次发布会更新同一个地址。</small>
+          <small id="publishSlugHint">发布后得到一个游客网址，再次发布会更新同一个网站。</small>
+          <button id="publishRename" type="button" class="publish-rename" hidden>修改网址</button>
         </section>
+        <section class="publish-checks-box"><b id="publishChecksTitle" hidden>发布前看一眼（不影响发布）</b><ul class="publish-checks" id="publishChecks" hidden></ul></section>
+        <section class="publish-share-card" id="publishShareCard">
+          <span>分享设置</span>
+          <div class="publish-share-preview"><div class="publish-share-img" id="publishShareImg"></div><div><b id="publishShareTitle"></b><small id="publishShareDesc"></small></div></div>
+          <p class="inspector-note" id="publishShareMode"></p>
+          <div class="publish-share-actions"><button type="button" id="publishShareEdit">修改分享设置</button><button type="button" id="publishShareReset" hidden>恢复默认</button></div>
+        </section>
+        <details class="publish-stages" id="publishStages">
+          <summary>分阶段公开（可选）</summary>
+          <p class="inspector-note">可以先只放活动信息，摊位和嘉宾到时间再开放；没到时间的页面，游客打不开。</p>
+          <div id="stageRows"></div>
+          <button type="button" id="stageAdd" class="publish-rename">＋ 添加一批</button>
+        </details>
         <div class="publish-status" id="publishStatus">设置网站地址后即可发布。</div>
         <section class="publish-result" id="publishResult" hidden>
           <span>线上网站</span>
           <b id="publishUrl"></b>
-          <div><button id="publishOpen" type="button">打开网站 ↗</button><button id="publishCopy" type="button">复制链接</button></div>
+          <div><button id="publishOpen" type="button">打开网站 ↗</button><button id="publishCopy" type="button">复制链接</button><button id="publishShare" type="button">分享与推广</button><button id="publishRecap" type="button">实况与回顾</button></div>
         </section>
       </div>
       <div class="publish-foot">
@@ -163,7 +204,8 @@
   </dialog>
 
   <div id="toast" class="toast" role="status"></div>
-  <script type="module" src="/v8/app.js?v=8.34.47"></script>
+  <script type="module" src="/v8/editor/studio-entry.js"></script>
 <!-- v8.33.9 preview trigger -->
+  <script type="module" src="/v8/mobile/mobile-native.js"></script>
 </body>
 </html>

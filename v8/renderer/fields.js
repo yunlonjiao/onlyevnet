@@ -1,10 +1,12 @@
+import {mountHeroCarousel} from '/v8/renderer/hero-carousel.js';
 export function createFields({qs:$,qsa:qa,getMode,setModeState,setDeep,renderTickets,getState}){
+  const liveField=path=>document.querySelector('.trip-site [data-oe-field="'+path+'"]')||document.querySelector('[data-oe-field="'+path+'"]');
   const fieldMap={
-    eventName:()=>$('.brand'),
-    tagline:()=>$('.hero-copy p'),
-    date:()=>qa('.meta .pill')[0],
-    location:()=>qa('.meta .pill')[1],
-    edition:()=>$('.venue-nav'),
+    eventName:()=>liveField('eventName'),
+    tagline:()=> $('[data-oe-field="tagline"]') || $('.hero-copy p'),
+    date:()=>liveField('date')||$('.hero .meta .pill:first-child'),
+    location:()=>liveField('location')||$('.hero .meta .pill:nth-child(2)'),
+    edition:()=>liveField('edition')||$('.hero .meta .venue-nav'),
     heroTitle1:()=>$('.hero-title-1'),
     heroTitle2:()=>$('.hero-title-2'),
     heroTitle3:()=>$('.hero-title-3'),
@@ -13,11 +15,28 @@ export function createFields({qs:$,qsa:qa,getMode,setModeState,setDeep,renderTic
     sticker3:()=>qa('.sticker .editable-copy')[2],
     heroImage:()=>$('.kv')
   };
-  const extraStatePaths=['heroTitleSize','heroTitleColor','heroTitleAccentColor','navigationUrl','ticketUrl','ticketLinkLabel'];
+  const extraStatePaths=['heroDisplayMode','heroTitleSize','heroTitleColor','heroTitleAccentColor','heroImage','mobileHeroImage','navigationUrl','ticketUrl','ticketLinkLabel'];
 
   function safeExternalUrl(value){
     const v=String(value||'').trim();
     return /^https?:\/\//i.test(v)?v:'#';
+  }
+
+  function applyHeroMedia(){
+    const hero=$('.hero'),kv=$('.kv');if(!hero||!kv)return;
+    const state=getState?.()||{};
+    const desktop=String(state.heroImage||'').trim();
+    const mobile=String(state.mobileHeroImage||'').trim()||desktop;
+    const safeUrl=src=>src?'url("'+src.replace(/"/g,'%22')+'")':'none';
+    hero.style.setProperty('--oe-hero-image-desktop',safeUrl(desktop));
+    hero.style.setProperty('--oe-hero-image-mobile',safeUrl(mobile));
+    hero.style.setProperty('--oe-hero-focal-desktop',String(state.heroFocalDesktop||'50% 50%'));
+    hero.style.setProperty('--oe-hero-focal-mobile',String(state.heroFocalMobile||state.heroFocalDesktop||'50% 50%'));
+
+    kv.classList.toggle('empty',!desktop&&!mobile);
+    // Let the browser decode the KV once for its CSS background.
+    // The previous eager Image() probe decoded large base64 artwork a second time.
+    kv.classList.remove('image-failed');
   }
 
   function applyField(path,value){
@@ -29,10 +48,25 @@ export function createFields({qs:$,qsa:qa,getMode,setModeState,setDeep,renderTic
         markEditable();
         return;
       }
-      qa('[data-oe-field="'+CSS.escape(path)+'"]').forEach(el=>{el.textContent=value??''});
+      // The field being typed in already holds this text; rewriting it would throw the caret back to the start.
+      qa('[data-oe-field="'+CSS.escape(path)+'"]').forEach(el=>{if(el!==document.activeElement)el.textContent=value??''});
       return;
     }
 
+    if(path==='heroFocalDesktop'||path==='heroFocalMobile'){
+      setDeep(path,value);
+      const hero=$('.hero'),s=getState?.()||{};
+      if(hero){
+        hero.style.setProperty('--oe-hero-focal-desktop',String(s.heroFocalDesktop||'50% 50%'));
+        hero.style.setProperty('--oe-hero-focal-mobile',String(s.heroFocalMobile||s.heroFocalDesktop||'50% 50%'));
+      }
+      return;
+    }
+
+    if(path==='heroDisplayMode'){
+      document.body.dataset.oeHeroMode=value==='wide'?'wide':'poster';
+      return;
+    }
     if(path==='heroTitleSize'){
       const n=Math.max(56,Math.min(160,Number(value)||126));
       $('.hero')?.style.setProperty('--oe-hero-title-size',n+'px');
@@ -46,9 +80,13 @@ export function createFields({qs:$,qsa:qa,getMode,setModeState,setDeep,renderTic
       $('.hero')?.style.setProperty('--oe-hero-title-accent',String(value||'#ff5f91'));
       return;
     }
+    if(['heroImage','mobileHeroImage'].includes(path)){
+      applyHeroMedia();
+      return;
+    }
     if(path==='navigationUrl'){
       const a=$('.venue-nav');
-      if(a)a.href=safeExternalUrl(value);
+      if(a){const url=safeExternalUrl(value);a.href=url==='#'?'#map-home':url;a.title=url==='#'?'查看场地图':'打开场馆导航';if(url!=='#')a.target='_blank';else a.removeAttribute('target');a.rel='noopener noreferrer';}
       return;
     }
     if(path==='ticketUrl'||path==='ticketLinkLabel'){
@@ -57,7 +95,7 @@ export function createFields({qs:$,qsa:qa,getMode,setModeState,setDeep,renderTic
         const valid=/^https?:\/\//i.test(stateValue);
         qa('.ticket-purchase-link').forEach(a=>{a.href=valid?stateValue:'#';a.hidden=!valid&&getMode()!=='edit'});
       }else{
-        qa('.ticket-purchase-link').forEach(a=>{a.textContent=(stateValue||'前往官方售票平台')+' ↗'});
+        qa('.ticket-purchase-link:not(.nav .ticket-purchase-link):not(.tp-reserve)').forEach(a=>{a.textContent=(stateValue||'前往官方售票平台')+' ↗'});
       }
       return;
     }
@@ -79,12 +117,13 @@ export function createFields({qs:$,qsa:qa,getMode,setModeState,setDeep,renderTic
       }
     }
 
-    if(path==='heroImage'){
-      const src=String(value||'').trim();
-      el.style.backgroundImage=src?'linear-gradient(180deg,transparent,rgba(0,0,0,.26)),url("'+src.replace(/"/g,'%22')+'")':'';
-      return;
-    }
-    el.textContent=value??'';
+    // Never rewrite the element the organizer is typing in: it would move the caret to the start.
+    if(el!==document.activeElement)el.textContent=value??'';
+    // Templates may show a field in several places (02 travel ticket, 03 hero card and KV);
+    // every copy follows the Shared Core value.
+    qa('[data-oe-field="'+CSS.escape(path)+'"]').forEach(mirror=>{
+      if(mirror!==el && mirror!==document.activeElement)mirror.textContent=value??'';
+    });
 
     if(path.startsWith('ribbon')){
       const i=Number(path.replace('ribbon',''))-1;
@@ -96,7 +135,7 @@ export function createFields({qs:$,qsa:qa,getMode,setModeState,setDeep,renderTic
     Object.entries(fieldMap).forEach(([path,get])=>{
       const el=get();
       if(!el)return;
-      if(path==='heroImage'){
+      if(path==='heroImage'||path==='mobileHeroImage'){
         el.dataset.oeImage=path;
         return;
       }
@@ -104,13 +143,14 @@ export function createFields({qs:$,qsa:qa,getMode,setModeState,setDeep,renderTic
       el.contentEditable=getMode()==='edit'?'true':'false';
       el.spellcheck=false;
     });
-    qa('[data-oe-field]').forEach(el=>el.contentEditable=getMode()==='edit'?'true':'false');
+    qa('[data-oe-field]').forEach(el=>el.contentEditable=(el.closest('#loader')?false:getMode()==='edit')?'true':'false');
   }
 
   function setMode(next){
     setModeState(next);
     document.documentElement.classList.toggle('oe-preview',next==='preview');
-    qa('[data-oe-field]').forEach(el=>el.contentEditable=next==='edit'?'true':'false');
+    document.documentElement.classList.toggle('oe-edit',next==='edit');
+    qa('[data-oe-field]').forEach(el=>el.contentEditable=(next==='edit'&&!el.closest('#loader'))?'true':'false');
   }
 
   return {fieldMap,extraStatePaths,applyField,markEditable,setMode};
