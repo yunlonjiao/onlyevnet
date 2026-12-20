@@ -1,5 +1,5 @@
 import {quickMarkup} from '/v8/renderer/ip-only-component-adapters-lazy.js';
-export function createRouter({qs:$,qsa:qa,getState,getMode,renderParticipation,onPageNavigate=()=>{}}){
+export function createRouter({qs:$,qsa:qa,getState,getMode,onPageNavigate=()=>{}}){
   const mount=(name,fallback)=>$('[data-oe-mount="'+name+'"]')||(fallback?$(fallback):null);
   const lifecycleStatus=()=>{
     const s=getState();
@@ -93,7 +93,7 @@ export function createRouter({qs:$,qsa:qa,getState,getMode,renderParticipation,o
     Object.entries(navMap).forEach(([id,key])=>qa('[data-oe-mount="nav-links"] a[href="#'+id+'"],.nav .links a[href="#'+id+'"],[data-oe-mount="mobile-nav"] a[href="#'+id+'"]').forEach(a=>a.hidden=!moduleOn(key)));
     renderCustomNav();
     renumberSections();
-    renderQuickAccess();renderParticipation();
+    renderQuickAccess();
   }
   function renumberSections(){
     const defs=[

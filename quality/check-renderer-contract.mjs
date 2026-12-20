@@ -11,7 +11,7 @@ const failures=[];
 for(const token of ['qs:$','qsa:qa','escapeHtml:esc','getState:()=>state','getMode:()=>mode']){
   if(!main.includes(token))failures.push('rendererContext missing '+token);
 }
-if(!/createCollections\(\s*(?:rendererContext|\{\s*\.\.\.rendererContext\s*,\s*send\s*\})\s*\)/.test(main))failures.push('collections must use the validated rendererContext');
+if(!/createCollections\(\s*\{\s*\.\.\.rendererContext\s*,\s*send\s*,\s*showBooths\s*\}\s*\)/.test(main))failures.push('collections must use the validated rendererContext');
 if(!main.includes('validateRendererContext'))failures.push('main must validate rendererContext');
 for(const key of ["'qs'","'qsa'","'escapeHtml'","'getState'","'getMode'"]){
   if(!context.includes(key))failures.push('context contract missing '+key);

@@ -1,5 +1,4 @@
-import {mountHeroCarousel} from '/v8/renderer/hero-carousel.js';
-export function createFields({qs:$,qsa:qa,getMode,setModeState,setDeep,renderTickets,getState}){
+export function createFields({qs:$,qsa:qa,getMode,setModeState,renderTickets,getState}){
   const liveField=path=>document.querySelector('.trip-site [data-oe-field="'+path+'"]')||document.querySelector('[data-oe-field="'+path+'"]');
   const fieldMap={
     eventName:()=>liveField('eventName'),
@@ -15,7 +14,7 @@ export function createFields({qs:$,qsa:qa,getMode,setModeState,setDeep,renderTic
     sticker3:()=>qa('.sticker .editable-copy')[2],
     heroImage:()=>$('.kv')
   };
-  const extraStatePaths=['heroDisplayMode','heroTitleSize','heroTitleColor','heroTitleAccentColor','heroImage','mobileHeroImage','navigationUrl','ticketUrl','ticketLinkLabel'];
+  const extraStatePaths=['heroDisplayMode','heroTitleSize','heroTitleColor','heroTitleAccentColor','navigationUrl','ticketUrl','ticketLinkLabel'];
 
   function safeExternalUrl(value){
     const v=String(value||'').trim();
@@ -41,7 +40,6 @@ export function createFields({qs:$,qsa:qa,getMode,setModeState,setDeep,renderTic
 
   function applyField(path,value){
     if(path.includes('.')){
-      setDeep(path,value);
       const parts=path.split('.'),collection=parts[0],index=Number(parts[1]),key=parts[2];
       if(collection==='tickets'&&key==='image'){
         renderTickets();
@@ -54,7 +52,6 @@ export function createFields({qs:$,qsa:qa,getMode,setModeState,setDeep,renderTic
     }
 
     if(path==='heroFocalDesktop'||path==='heroFocalMobile'){
-      setDeep(path,value);
       const hero=$('.hero'),s=getState?.()||{};
       if(hero){
         hero.style.setProperty('--oe-hero-focal-desktop',String(s.heroFocalDesktop||'50% 50%'));
@@ -153,5 +150,10 @@ export function createFields({qs:$,qsa:qa,getMode,setModeState,setDeep,renderTic
     qa('[data-oe-field]').forEach(el=>el.contentEditable=(next==='edit'&&!el.closest('#loader'))?'true':'false');
   }
 
-  return {fieldMap,extraStatePaths,applyField,markEditable,setMode};
+  // heroImage applies both desktop and mobile media from the current state.
+  const paths = [...Object.keys(fieldMap), ...extraStatePaths];
+  function applyAll(state){
+    for(const path of paths) applyField(path,state[path]);
+  }
+  return {fieldMap,applyAll,applyField,markEditable,setMode};
 }

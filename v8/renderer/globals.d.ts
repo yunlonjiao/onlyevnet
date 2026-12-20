@@ -2,7 +2,6 @@ export {};
 
 declare global {
   interface Window {
-    __oeRouter?: unknown;
     __oeCatalogueReplay?: () => void;
     __oeSel?: Range;
     __oeApplyReadableType?: () => void;

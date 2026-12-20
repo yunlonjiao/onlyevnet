@@ -126,19 +126,22 @@ function watchImages(){
 async function mountTemplate(templateId=DEFAULT_TEMPLATE_ID){
   const next=getTemplatePreview(templateId);
   if(currentTemplateId===next.id&&document.body.children.length)return;
+  const [templateCss,sharedCss,activityCss,catalogue,mobile] = await Promise.all([
+    templateRuntimeStyle(next.id),
+    templateSharedStyle(next.id),
+    templateActivityStyle(next.id),
+    needsCatalogueBook(next.id) ? loadCatalogueBook() : null,
+    needsMobileTemplateCss(next.id) ? import('./runtime-style/mobile-fixes-tea.js') : null,
+    needsComponentAdapters(next.id) ? loadComponentAdapters() : null
+  ]);
   currentTemplateId=next.id;currentPreview=next;syncCoreCss();
   document.documentElement.dataset.oeTemplate=next.id;
   document.documentElement.dataset.oeGuideLabel=next.id.indexOf('03')===0||next.id.indexOf('04')===0?'创作展指南':next.id.indexOf('05')===0||next.id.indexOf('06')===0?'观演秩序':next.id.indexOf('07')===0||next.id.indexOf('08')===0?'活动须知':'观展指南';
   document.body.dataset.oeTemplate=next.id;
   watchImages();
-  const templateCss=await templateRuntimeStyle(next.id);
-  const sharedCss=await templateSharedStyle(next.id);
-  const activityCss=await templateActivityStyle(next.id);
-  if(needsComponentAdapters(next.id))await loadComponentAdapters();
-  const catalogue=needsCatalogueBook(next.id)?await loadCatalogueBook():null;
+  collections.invalidateCollections();
   const catalogueCss=catalogue?.catalogueBookStyle||'';
-  // @ts-ignore -- mobile-only lazy css module
-  const mobileTemplateCss=needsMobileTemplateCss(next.id)?(await import('/v8/renderer/runtime-style/mobile-fixes-tea.js')).teaPartyMobileFixes:'';
+  const mobileTemplateCss=mobile?.teaPartyMobileFixes||'';
   runtimeStyle.textContent=currentPreview.style+sharedCss+runtimeGuestStyle+activityCss+runtimeTailStyle+templateCss+runtimeSuffixStyle+activityLayoutFixStyle+mapCarouselStyle+catalogueCss+mobileFixesStyle+mobileTemplateCss+setlistLayoutStyle+metaPillStyle+readableTypeStyle;
   document.body.innerHTML=currentPreview.body.replace('这不是后台功能，而是一种前台视觉表达。主办方只需要配置哪些企划需要展示，网站负责把它做得像活动场刊。','');
   optimizeImages();
@@ -148,7 +151,10 @@ async function mountTemplate(templateId=DEFAULT_TEMPLATE_ID){
 // Wait for OE_INIT_STATE before mounting any template. Rendering the default here
 // flashes Template 01 before the Studio sends the chosen Template 02.
 const getDeep=path=>getByPath(state,path);
-const setDeep=(path,value)=>setByPath(state,path,value);
+function setDeep(path,value){
+  collections.invalidateCollections();
+  return setByPath(state,path,value);
+}
 
 /** @type {import('./context.js').RendererContext} */
 const rendererContext=validateRendererContext({
@@ -159,11 +165,11 @@ const rendererContext=validateRendererContext({
   getMode:()=>mode
 });
 
-const collections=createCollections({...rendererContext,send});
 const participation=createParticipation({...rendererContext,send});
-const router=createRouter({...rendererContext,renderParticipation:participation.renderParticipation,onPageNavigate:page=>{scheduleReadableType();send({type:'OE_PAGE_NAVIGATED',page})}});
-  try{window.__oeRouter=router}catch(error){console.warn('[OnlyEvent]',error)}
-const fields=createFields({...rendererContext,setModeState:next=>{mode=next},setDeep,renderTickets:collections.renderTickets});
+const router=createRouter({...rendererContext,onPageNavigate:page=>{scheduleReadableType();send({type:'OE_PAGE_NAVIGATED',page})}});
+const showBooths=()=>router.showPage('booths');
+const collections=createCollections({...rendererContext,send,showBooths});
+const fields=createFields({...rendererContext,setModeState:next=>{mode=next},renderTickets:collections.renderTickets});
 const runtime=createRuntime(rendererContext);
 function applyReadableType(){
   document.querySelectorAll('.oe-readable-type,.oe-readable-floor').forEach(el=>{const node=/** @type {HTMLElement} */(el);node.classList.remove('oe-readable-type','oe-readable-floor');node.style.removeProperty('font-size')});
@@ -352,8 +358,7 @@ function applyState(next){
    if(next&&Array.isArray(next.socialLinks)&&/^0[5678]/.test(String(next.templateId||""))){next={...next,socialLinks:next.socialLinks.filter(x=>!/摊主|COS|报名/.test(String(x&&x.label||"")))}}
   state={...state,...next};
   customPaletteStyle.textContent=customPaletteCss(state.paletteColor,currentTemplateId);
-  Object.keys(fields.fieldMap).forEach(k=>fields.applyField(k,state[k]));
-  fields.extraStatePaths.forEach(k=>fields.applyField(k,state[k]));
+  fields.applyAll(state);
   applyEntryState();
   applyLifecycleState();
   collections.renderCollections();
@@ -386,8 +391,9 @@ async function handleMessage(m){
     readyAck=true;clearInterval(readyPing);
     await mountTemplate(m.state?.templateId||DEFAULT_TEMPLATE_ID);
     router.setCurrentPage(m.page||'home');
+    fields.setMode(m.mode||'edit');
     applyState(m.state||{});
-    fields.setMode(m.mode||'edit');collections.renderBooths();collections.syncCatalogueEditing?.();collections.renderCatalogueBook?.();
+    collections.syncCatalogueEditing();
     if(m.mode==='preview'&&state.entryAnimation?.enabled!==false)previewEntry({play:false});
     runtime.initRuntime();
     router.showPage(router.getCurrentPage(),false);
@@ -395,14 +401,14 @@ async function handleMessage(m){
   }
   if(m.type==='OE_PATCH_FIELD'){setDeep(m.path,m.value);fields.applyField(m.path,m.value);
      if(__setlistLive)__setlistLive(m.path,m.value);if(m.path!=='heroImage'&&m.path!=='mobileHeroImage')applyEntryState();else{collections.renderProductSpotlight?.();collections.renderCatalogueBook?.()}if(['eventStatus','eventStatusMode','eventStartDateTime','eventEndDateTime'].includes(m.path))applyLifecycleState()}
-  if(m.type==='OE_REPLACE_STATE'){await mountTemplate(m.state?.templateId||DEFAULT_TEMPLATE_ID);state=m.state||{};applyState(state);collections.renderCollections();collections.renderGuide();runtime.initRuntime();requestAnimationFrame(setupHomeMotion)}
+  if(m.type==='OE_REPLACE_STATE'){await mountTemplate(m.state?.templateId||DEFAULT_TEMPLATE_ID);state=m.state||{};applyState(state);runtime.initRuntime();requestAnimationFrame(setupHomeMotion)}
   if(m.type==='OE_SET_MODE'){
-    fields.setMode(m.mode);collections.renderBooths();collections.syncCatalogueEditing?.();collections.renderCatalogueBook?.();
+    fields.setMode(m.mode);
     if(m.mode==='preview'&&state.entryAnimation?.enabled!==false)previewEntry({play:false});
     else if(m.mode!=='preview')hideEntryPreview();
     applyLifecycleState();
     collections.renderCollections();
-    collections.renderProductSpotlight?.();
+    collections.syncCatalogueEditing();
     participation.renderParticipation();
     fields.markEditable();
     router.applyModules();

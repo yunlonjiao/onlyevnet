@@ -1,16 +1,18 @@
+import {createCollectionRender} from './collection-render.js';
 import {socialPlatformHost as guestPlatformHost, socialPlatformMeta as guestPlatformMeta, socialPlatformName as guestPlatformName} from '/v8/shared/social-platform.js';
 import {CUSTOM_PAGE_LAYOUTS} from '/v8/shared/custom-page-layouts.js';
-import {boothStreetName} from '/v8/shared/booth-street.js';
+import {createStreetFilter} from './street-filter.js';
 import {spotlightItems,mountProductSpotlight} from '/v8/renderer/product-spotlight.js';
-import {streetGroups,mountStreetCard,mountStreetLegend,mountProductTiles,mountStreetBanners} from '/v8/renderer/street-spotlight.js';
+import {mountStreetCard,mountStreetLegend,mountProductTiles,mountStreetBanners} from '/v8/renderer/street-spotlight.js';
 import {mountHeroCarousel} from '/v8/renderer/hero-carousel.js';
 import {venueMapList,mapCarouselMarkup,bindMapCarousels} from '/v8/renderer/map-carousel.js';
 // @ts-ignore -- lazy catalogue module
 import {catalogueBookData,mountCatalogueBook} from '/v8/renderer/catalogue-book-lazy.js';
 import {ticketMarkup,guestMarkup,scheduleMarkup,updateMarkup,sponsorMarkup,boothMarkup,productMarkup,guideMarkup,communityMarkup,mapLinkMarkup} from '/v8/renderer/ip-only-component-adapters-lazy.js';
 import {createImageLightbox} from '/v8/renderer/image-lightbox.js';
-export function createCollections({qs:$,qsa:qa,escapeHtml:esc,getState,getMode,send}){
+export function createCollections({qs:$,qsa:qa,escapeHtml:esc,getState,getMode,send,showBooths}){
   const mount=(name,fallback)=>$('[data-oe-mount="'+name+'"]')||(fallback?$(fallback):null);
+  const {bindStreetFilter}=createStreetFilter({getState,qa,mount,showBooths});
 
   function enhanceImages(){
     qa('img[data-product-lightbox]').forEach(img=>{if(!img.hasAttribute('style'))img.style.cursor='zoom-in'});
@@ -609,84 +611,15 @@ export function createCollections({qs:$,qsa:qa,escapeHtml:esc,getState,getMode,s
       if(section)section.hidden=!on('activities')||(!items.length&&!edit);
     }
   }
-  let lastCollectionsSignature='';
-  function renderCollections(){
-    const signature=JSON.stringify(getState());
-    if(signature===lastCollectionsSignature)return;
+  const {renderCollections,invalidateCollections}=createCollectionRender(getState,getMode,()=>{
     renderProductSpotlight();renderCatalogueBook();renderRibbon();renderTickets();renderSchedule();renderGuide();renderMap();renderBooths();renderGuests();renderHomeMirrors();renderUpdates();renderCommunity();renderSponsors();renderCustomPages();renderOptionalPages();renderFooter();
     enhanceImages();
-    lastCollectionsSignature=signature;
-  }
-  const escStreet=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-  function streetNameOf(state,cards){return null}
-    function applyStreetFilter(name){
-    const state=getState(),picked=String(name||'');
-    const boothById=new Map((state.booths||[]).map(b=>[String(b.id),b]));
-    qa('[data-directory-card]').forEach(card=>{
-      const booth=boothById.get(String(card.dataset.boothId));
-      const street=booth?boothStreetName(booth):String(card.dataset.street||'');
-      card.hidden=!!picked&&street!==picked;
-    });
-    const bar=mount('street-filter');
-    if(bar){bar.dataset.street=picked;bar.querySelectorAll('[data-street-pick]').forEach(b=>b.classList.toggle('active',(b.dataset.streetPick||'')===picked));}
-    const box=mount('booths','#booths .booth-directory-rich');
-    if(box){const shown=qa('[data-directory-card][data-kind="booth"]').filter(c=>!c.hidden).length;box.dataset.streetShown=String(shown);}
-  }
-  function bindStreetFilter(){
-    const state=getState(),bar=mount('street-filter');
-    if(!bar)return;
-    const groups=streetGroups(state),picked=String(bar.dataset.street||'');
-    bar.innerHTML='<button type="button" class="cm-street-pick'+(picked?'':' active')+'" data-street-pick="">全部<b>'+(state.booths||[]).length+'</b></button>'+
-      groups.map(g=>'<button type="button" class="cm-street-pick'+(picked===g.name?' active':'')+'" data-street-pick="'+escStreet(g.name)+'">'+escStreet(g.name)+'<b>'+g.count+'</b></button>').join('');
-    const boothById=new Map((state.booths||[]).map(b=>[String(b.id),b]));
-    qa('[data-directory-card][data-kind="booth"]').forEach(card=>{
-      if(card.querySelector('.cm-booth-street'))return;
-      const booth=boothById.get(String(card.dataset.boothId));
-      const street=booth?boothStreetName(booth):String(card.dataset.street||'');
-      if(!street)return;
-      const tag=document.createElement('span');tag.className='cm-booth-street';tag.textContent=street;
-      const no=card.querySelector('[data-oe-field$=".no"]');
-      if(no&&no.parentElement){no.parentElement.insertBefore(tag,no);}
-      else{(card.querySelector('.booth-card-head')||card).prepend(tag);}
-    });
-    if(window.__oeStreetBound!=='1'){
-      window.__oeStreetBound='1';
-      document.addEventListener('click',e=>{
-        const pick=e.target.closest?.('[data-street-pick]');
-        if(pick){e.preventDefault();applyStreetFilter(pick.dataset.streetPick||'');return}
-        const jump=e.target.closest?.('[data-street-jump]');
-        if(jump){e.preventDefault();goBooths(jump.dataset.streetJump||'');return}
-        const tile=e.target.closest?.('[data-spotlight-booth]');
-        if(tile&&!e.target.closest?.('[data-spotlight-step]')){e.preventDefault();goBooths('',tile.dataset.spotlightBooth||'',tile.dataset.spotlightProduct||'',tile.dataset.spotlightProductName||'');}
-      });
-    }
-  }
-  function goBooths(street,boothId,productId,productName){
-    applyStreetFilter(street||'');
-    const link=document.querySelector('a[data-page-link="booths"]');
-    if(link)link.click(); else if(window.__oeRouter)window.__oeRouter.showPage('booths');
-    const focus=()=>{
-      if(productId){
-        const tab=document.querySelector('[data-directory-view-btn="products"]');
-        if(tab&&tab.getAttribute('aria-selected')!=='true')tab.click();
-        const find=()=>document.querySelector('[data-directory-card][data-kind="product"][data-product-id="'+String(productId).replace(/"/g,'')+'"]');
-        let card=find();
-        if(!card&&productName){
-          const input=document.querySelector('[data-directory-search]');
-          if(input){input.value=productName;input.dispatchEvent(new Event('input',{bubbles:true}))}
-          card=find();
-        }
-        if(card){card.scrollIntoView({block:'center',behavior:'auto'});return}
-      }
-      try{window.scrollTo(0,0)}catch{}
-    };
-    requestAnimationFrame(focus);setTimeout(focus,220);
-  }
+  });
   function syncCatalogueEditing(){
     const box=mount('catalogue-book');
     if(box)box.classList.toggle('is-editing',getMode()==='edit');
   }
-  return {openGiftLightbox,renderRibbon,renderTickets,renderHighlights,renderSchedule,renderGuide,renderMap,renderBooths,renderGuests,renderHomeMirrors,renderUpdates,renderCommunity,renderSponsors,renderCustomPages,renderOptionalPages,renderFooter,renderCollections,renderProductSpotlight,renderCatalogueBook,enhanceImages,syncCatalogueEditing};
+  return {invalidateCollections,openGiftLightbox,renderRibbon,renderTickets,renderHighlights,renderSchedule,renderGuide,renderMap,renderBooths,renderGuests,renderHomeMirrors,renderUpdates,renderCommunity,renderSponsors,renderCustomPages,renderOptionalPages,renderFooter,renderCollections,renderProductSpotlight,renderCatalogueBook,enhanceImages,syncCatalogueEditing};
 }
 
 function guideLabel(){return document.documentElement.dataset.oeGuideLabel||'观展指南'}
