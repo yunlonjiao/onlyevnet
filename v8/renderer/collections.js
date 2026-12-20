@@ -1,3 +1,4 @@
+import {createDirectoryView} from './directory-view.js';
 import {configureImage} from './image-loading.js';
 import {createCollectionRender} from './collection-render.js';
 import {socialPlatformHost as guestPlatformHost, socialPlatformMeta as guestPlatformMeta, socialPlatformName as guestPlatformName} from '/v8/shared/social-platform.js';
@@ -218,9 +219,7 @@ export function createCollections({qs:$,qsa:qa,escapeHtml:esc,getState,getMode,s
       return clean;
     }catch{return {booths:[],products:[]}}
   }
-  function normalizeDirectorySearch(value){
-    return String(value??'').normalize('NFKC').toLocaleLowerCase().replace(/\s+/g,' ').trim();
-  }
+  const {normalizeDirectorySearch,applyDirectoryView}=createDirectoryView();
   function renderBooths(){
     const state=getState(),box=mount('booths','#booths .booth-directory-rich');if(!box)return;
     const previousView=box.dataset.directoryView==='products'?'products':'booths';
@@ -255,38 +254,7 @@ export function createCollections({qs:$,qsa:qa,escapeHtml:esc,getState,getMode,s
     box.dataset.directoryView=previousView;box.dataset.directoryPage=previousPage;box.dataset.directorySaved=previousSaved;box.dataset.directoryBoothFilter=previousBoothFilter;box.dataset.directoryBoothLabel=previousBoothLabel;box.dataset.boothQuery=previousBoothQuery;box.dataset.productQuery=previousProductQuery;
     box.innerHTML='<div class="booth-directory-tools"><div class="directory-tabs" role="tablist" aria-label="摊位与制品"><button type="button" role="tab" aria-selected="'+(previousView==='booths'?'true':'false')+'" class="'+(previousView==='booths'?'active':'')+'" data-directory-view-btn="booths">摊位</button><button type="button" role="tab" aria-selected="'+(previousView==='products'?'true':'false')+'" class="'+(previousView==='products'?'active':'')+'" data-directory-view-btn="products">制品</button></div><div class="booth-search"><span class="booth-search-icon" aria-hidden="true"><svg viewBox="0 0 16 16"><circle cx="7" cy="7" r="4.5"/><path d="M10.5 10.5 14 14"/></svg></span><input type="search" data-directory-search value="'+esc(previousQuery)+'" placeholder="搜索社团，或制品名称 / Tag" aria-label="搜索摊位与制品"><button type="button" class="directory-search-clear" data-directory-search-clear aria-label="清除搜索" title="清除搜索"'+(previousQuery?'':' hidden')+'>×</button></div><button type="button" data-directory-saved class="'+(previousSaved==='1'?'active':'')+'">收藏社团 <b data-wishlist-count>'+saved.booths.length+'</b></button></div><div class="directory-context" data-directory-context hidden><span></span><button type="button" data-clear-booth-filter>查看全部制品 ×</button></div><div class="booth-directory-grid" role="tabpanel" data-directory-grid="booths">'+boothCards+'</div><div class="product-directory-grid" role="tabpanel" data-directory-grid="products" hidden>'+productCards+'</div><div class="booth-no-result" hidden><b>没有找到匹配内容</b><span>当前搜索或筛选条件下没有结果。</span><button type="button" data-directory-reset>清除搜索与筛选</button></div><nav class="directory-pagination" aria-label="分页"></nav>';
     bindStreetFilter();
-    const apply=()=>{
-      const searchInput=box.querySelector('[data-directory-search]');
-      const view=box.dataset.directoryView==='products'?'products':'booths';
-      box.dataset.directoryView=view;
-      const q=normalizeDirectorySearch(searchInput?.value||'');
-      const savedOnly=box.dataset.directorySaved==='1';
-      const wish=wishlistForMode(),bs=new Set(wish.booths),ps=new Set(wish.products);
-      const perPage=view==='booths'?16:20;
-      const boothFilter=view==='products'?(box.dataset.directoryBoothFilter||''):'';
-      if(view==='products')box.dataset.productQuery=searchInput?.value||'';else box.dataset.boothQuery=searchInput?.value||'';
-      box.querySelectorAll('[data-directory-grid]').forEach(g=>g.hidden=g.dataset.directoryGrid!==view);
-      box.querySelectorAll('[data-directory-view-btn]').forEach(btn=>btn.setAttribute('aria-selected',btn.dataset.directoryViewBtn===view?'true':'false'));
-      const cards=[...box.querySelectorAll('[data-directory-grid="'+view+'"] [data-directory-card]')];
-      const matches=cards.filter(card=>{
-        if(boothFilter&&card.dataset.boothId!==boothFilter)return false;
-        if(q&&!String(card.dataset.search||'').includes(q))return false;
-        if(!savedOnly)return true;
-        return view==='booths'?bs.has(card.dataset.boothId):ps.has(card.dataset.productId);
-      });
-      const hasActiveFilter=!!q||savedOnly||!!boothFilter;
-      const pages=Math.max(1,Math.ceil(matches.length/perPage));
-      let page=Math.max(1,Math.min(pages,Number(box.dataset.directoryPage)||1));
-      box.dataset.directoryPage=String(page);
-      const visible=new Set(matches.slice((page-1)*perPage,page*perPage));
-      cards.forEach(card=>card.classList.toggle('directory-filtered-out',!visible.has(card)));
-      const pager=box.querySelector('.directory-pagination');if(pager)pager.innerHTML=matches.length>perPage?'<button type="button" data-directory-page="'+Math.max(1,page-1)+'" '+(page===1?'disabled':'')+'>←</button><span>'+page+' / '+pages+'</span><button type="button" data-directory-page="'+Math.min(pages,page+1)+'" '+(page===pages?'disabled':'')+'>→</button>':'';
-      const empty=box.querySelector('.booth-no-result');if(empty)empty.hidden=matches.length>0||!hasActiveFilter;
-      const input=box.querySelector('[data-directory-search]');if(input)input.placeholder='搜索社团，或制品名称 / Tag';
-      const clearSearch=box.querySelector('[data-directory-search-clear]');if(clearSearch)clearSearch.hidden=!(input?.value||'');
-      const savedBtn=box.querySelector('[data-directory-saved]'),count=box.querySelector('[data-wishlist-count]');if(savedBtn)savedBtn.firstChild.nodeValue=view==='booths'?'收藏社团 ':'心愿制品 ';if(count)count.textContent=String(view==='booths'?wish.booths.length:wish.products.length);
-      const context=box.querySelector('[data-directory-context]');if(context){context.hidden=!boothFilter;const label=context.querySelector('span');if(label)label.textContent=boothFilter?(box.dataset.directoryBoothLabel||'当前摊位')+' · 制品':''}
-    };
+    const apply=()=>applyDirectoryView(box,wishlistForMode());
     box._applyDirectory=apply;
     const toggleDirectorySaved=(kind,id)=>{
       const wish=readWishlist(),key=kind==='booth'?'booths':'products',set=new Set(wish[key]);

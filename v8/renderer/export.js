@@ -1,3 +1,4 @@
+import {createDirectoryView,resetExportDirectory} from './directory-view.js';
 import {configureImage} from './image-loading.js';
 import {spotlightItems,mountProductSpotlight} from '/v8/renderer/product-spotlight.js';
 import {streetGroups,mountStreetCard,mountStreetLegend,mountProductTiles,mountStreetBanners} from '/v8/renderer/street-spotlight.js';
@@ -46,7 +47,8 @@ export function createStandaloneExporter({getState,previewStyle,runtimeExtraStyl
     };
     const eventStatus=lifecycleStatus();
     if(eventStatus==='ended')clone.querySelectorAll('.ticket-purchase-link,.nav>.wrap>.btn').forEach(el=>el.remove());
-    const directory=clone.querySelector('#booths .booth-directory-rich');if(directory){directory.dataset.directoryView='booths';directory.dataset.directoryPage='1';directory.dataset.directorySaved='0';directory.querySelectorAll('[data-directory-view-btn]').forEach(x=>x.classList.toggle('active',x.dataset.directoryViewBtn==='booths'));directory.querySelector('[data-directory-saved]')?.classList.remove('active');directory.querySelectorAll('[data-directory-card]').forEach(x=>x.hidden=false);}
+    const directory=clone.querySelector('#booths .booth-directory-rich');
+    if(directory)resetExportDirectory(directory);
 
     const stateJson=JSON.stringify(state).replace(/</g,'\\u003c');
     const runtime=`(()=>{
@@ -96,37 +98,10 @@ export function createStandaloneExporter({getState,previewStyle,runtimeExtraStyl
         qa("#activities .activity-day-tabs [data-activity-day]").forEach((x,i)=>x.classList.toggle("active",i===0));
         applyActivityFilters();
       }
-      function normalizeDirectorySearch(value){return String(value??"").normalize("NFKC").toLocaleLowerCase().replace(/\s+/g," ").trim()}
+      const {applyDirectoryView}=(${createDirectoryView.toString()})();
       function applyDirectory(){
-        const box=$("#booths .booth-directory-rich");if(!box)return;
-        const view=box.dataset.directoryView==="products"?"products":"booths";
-        const input=box.querySelector("[data-directory-search]");
-        const q=normalizeDirectorySearch(input?.value||"");
-        const savedOnly=box.dataset.directorySaved==="1",wish=readWish(),bs=new Set(wish.booths),ps=new Set(wish.products),perPage=view==="booths"?16:20;
-        const boothFilter=view==="products"?(box.dataset.directoryBoothFilter||""):"";
-        if(view==="products")box.dataset.productQuery=input?.value||"";else box.dataset.boothQuery=input?.value||"";
-        box.querySelectorAll("[data-directory-grid]").forEach(g=>g.hidden=g.dataset.directoryGrid!==view);
-        box.querySelectorAll("[data-directory-view-btn]").forEach(x=>{const on=x.dataset.directoryViewBtn===view;x.classList.toggle("active",on);x.setAttribute("aria-selected",String(on))});
-        const cards=[...box.querySelectorAll('[data-directory-grid="'+view+'"] [data-directory-card]')];
-        const matches=cards.filter(card=>{
-          if(boothFilter&&card.dataset.boothId!==boothFilter)return false;
-          if(q&&!String(card.dataset.search||"").includes(q))return false;
-          if(!savedOnly)return true;
-          return view==="booths"?bs.has(card.dataset.boothId):ps.has(card.dataset.productId);
-        });
-        const pages=Math.max(1,Math.ceil(matches.length/perPage));
-        const page=Math.max(1,Math.min(pages,Number(box.dataset.directoryPage)||1));
-        box.dataset.directoryPage=String(page);
-        cards.forEach(c=>c.hidden=true);
-        matches.slice((page-1)*perPage,page*perPage).forEach(c=>c.hidden=false);
-        const pager=box.querySelector(".directory-pagination");
-        if(pager)pager.innerHTML=matches.length>perPage?'<button type="button" data-directory-page="'+Math.max(1,page-1)+'" '+(page===1?"disabled":"")+'>←</button><span>'+page+' / '+pages+'</span><button type="button" data-directory-page="'+Math.min(pages,page+1)+'" '+(page===pages?"disabled":"")+'>→</button>':"";
-        const empty=box.querySelector(".booth-no-result");if(empty)empty.hidden=matches.length>0||(!q&&!savedOnly&&!boothFilter);
-        const context=box.querySelector("[data-directory-context]");if(context){context.hidden=!boothFilter;const label=context.querySelector("span");if(label)label.textContent=boothFilter?(box.dataset.directoryBoothLabel||"当前摊位")+" · 制品":""}
-        const clear=box.querySelector("[data-directory-search-clear]");if(clear)clear.hidden=!(input?.value||"");
-        const savedBtn=box.querySelector("[data-directory-saved]"),count=box.querySelector("[data-wishlist-count]");
-        if(savedBtn)savedBtn.firstChild.nodeValue=view==="booths"?"收藏社团 ":"心愿制品 ";
-        if(count)count.textContent=String(view==="booths"?wish.booths.length:wish.products.length);
+        const box=$("#booths .booth-directory-rich");
+        if(box)applyDirectoryView(box,readWish(),true);
       }
       function focusPoint(id){const pin=document.querySelector('.map-pin[data-point-id="'+CSS.escape(id)+'"]');if(!pin)return;qa(".map-pin.focused").forEach(x=>x.classList.remove("focused"));pin.classList.add("focused");paintMapPop($("#mapPop"),pin);setTimeout(()=>pin.classList.remove("focused"),1800)}
 

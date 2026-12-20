@@ -4,12 +4,11 @@ export const featuresStyle = `/* Feature v8.40.51: consistent full-width editori
 @media(min-width:901px){
 .trip-site .trip-feature.oe-editorial-section{
   display:grid!important;grid-template-columns:minmax(0,27%) minmax(0,73%)!important;
-  padding:0!important;gap:0!important;align-items:stretch!important;
+  padding:0!important;gap:0!important;
   background:#e6f0eb!important;
 }
 .trip-site .trip-feature.oe-editorial-section>header{
-  grid-column:1!important;grid-row:1!important;position:relative!important;
-  background:#c9fb62!important;color:#293946!important;
+  grid-column:1!important;grid-row:1!important;position:relative!important;color:#293946!important;
   border-right:1px solid #bdc9bd!important;
   padding:clamp(34px,4vw,66px) clamp(24px,3vw,48px)!important;
 }
