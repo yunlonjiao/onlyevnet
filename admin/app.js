@@ -111,6 +111,7 @@ const projectSync=createProjectSync({
   ensureProject:ensureCloudProjectFor,
   getCloudId:getCloudProjectId,
   setCloudId:setCloudProjectId,
+  uploadImage:uploadCloudImage,
   readLocalState:readLocalProjectState,
   defaultTemplateId:DEFAULT_TEMPLATE_ID
 });
@@ -162,7 +163,7 @@ const actions=createProjectActions({
  daysLeft,cloudIdOf,getPublishRecord,publishStorageKey,deleteSite,
  deleteCloudProject,restoreCloudProject,purgeCloudProject,
  purgeLocalData,projectStorageKey,copyCost,ensureProject:ensureCloudProjectFor,uploadImage:uploadCloudImage,
- saveConfig:saveCloudConfig,hasSession:()=>!!readCloudSession(),
+ loadConfig:loadCloudConfig,saveConfig:saveCloudConfig,hasSession:()=>!!readCloudSession(),
  uid,defaultTemplateId:DEFAULT_TEMPLATE_ID
 })
 const auth=createAuth({
@@ -230,7 +231,7 @@ async function runCloudImport(){
   const previous=projects.map(project=>({id:project.id,name:project.name,templateId:project.templateId}));
   const {added}=await projectSync.pullProjects();
   const remapped=remapSelection(previous);
-  if(added||remapped){renderProjects($('#projectSearch').value);try{const active=document.querySelector('[data-admin-page].active')?.dataset.adminPage;if(active&&active!=='projects')showPage(active)}catch(e){}}
+  if(added||remapped||projectSync.report().failed){renderProjects($('#projectSearch').value);try{const active=document.querySelector('[data-admin-page].active')?.dataset.adminPage;if(active&&active!=='projects')showPage(active)}catch(e){}}
  }catch(err){console.warn('[admin] cloud pull failed',err)}
  cloudImporting=false;cloudImportDone=true;
  document.body.dataset.cloudImport='done';

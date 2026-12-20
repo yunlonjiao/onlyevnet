@@ -1,3 +1,4 @@
+import {configVersion} from './versioned-config.js';
 /*
  * Project mutations that touch local state, cloud state and published sites.
  * The page supplies storage/state access; this module owns the mutations.
@@ -24,6 +25,7 @@ export function createProjectActions({
   projectStorageKey,
   copyCost,
   ensureProject,
+  loadConfig,
   saveConfig,
   hasSession,
   uid,
@@ -165,9 +167,18 @@ export function createProjectActions({
     if (hasSession()) {
       for (const {project, state} of made) {
         if (state) {
-          ensureProject({templateId: project.templateId, projectId: project.id, name: project.name})
-            .then(cloudId => saveConfig({projectId: cloudId, config: state}))
-            .catch(() => {});
+          try {
+            const projectId = await ensureProject({templateId:project.templateId,projectId:project.id,name:project.name});
+            const baseVersion = configVersion(await loadConfig(projectId));
+            project.uploadBase = {id:projectId,version:baseVersion};
+            await saveConfig({projectId,config:state,baseVersion});
+            delete project.uploadBase;
+          } catch (error) {
+            project.pendingUpload = true;
+            commitProjects(getProjects());
+            renderProjects(currentSearch());
+            console.warn('[project-copy] cloud save failed',error);
+          }
         }
       }
     }

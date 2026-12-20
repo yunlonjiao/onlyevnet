@@ -1,3 +1,4 @@
+import {configVersion,saveWithRetry} from './versioned-config.js';
 /*
  * Project sync: one place for local -> cloud uploads and trash pulls.
  *
@@ -49,36 +50,16 @@ export function createProjectSync({
     return value;
   }
 
-  async function saveWithRetry(projectId, config) {
-    let lastError;
-    for (let attempt = 0; attempt < 5; attempt++) {
-      try {
-        let baseVersion = '';
-        try {
-          const current = await loadConfig(projectId);
-          baseVersion = current?.version || current?.project?.version || current?.project?.updatedAt || '';
-        } catch {}
-        await saveConfig({projectId, config, baseVersion});
-        return;
-      } catch (err) {
-        lastError = err;
-        const status = Number(err?.status || 0);
-        if (status >= 400 && status < 500 && ![408, 409, 425, 429].includes(status)) throw err;
-        if (attempt < 4) await new Promise(resolve => setTimeout(resolve, Math.min(2000, 300 * 2 ** attempt)));
-      }
-    }
-    throw lastError;
-  }
-
   async function uploadLocalProjects(remoteIds = new Set()) {
     if (!session()) return report;
     resetReport();
     let changed = false;
     const removed = new Set();
     for (const project of getProjects()) {
+      if (project.shared) continue;
       const templateId = project.templateId || defaultTemplateId;
       const linked = project.cloudProjectId || getCloudId(templateId, project.id) || '';
-      if (linked && remoteIds.has(linked)) {
+      if (linked && remoteIds.has(linked) && !project.pendingUpload) {
         report.already++;
         continue;
       }
@@ -88,13 +69,23 @@ export function createProjectSync({
         continue;
       }
       try {
+        const original = JSON.stringify(state);
         const cloudProjectId = await ensureProject({
           templateId,
           projectId: project.id,
           name: project.name || state.eventName || '未命名活动'
         });
+        const baseVersion = project.uploadBase?.id === cloudProjectId
+          ? project.uploadBase.version : configVersion(await loadConfig(cloudProjectId));
+        project.uploadBase = {id:cloudProjectId, version:baseVersion};
         const config = await replaceInlineImages({...state, templateId}, cloudProjectId);
-        await saveWithRetry(cloudProjectId, config);
+        const result = await saveWithRetry(saveConfig,{projectId:cloudProjectId, config, baseVersion});
+        if (JSON.stringify(readLocalState(project)) !== original) {
+          if (result?.version) project.uploadBase.version = result.version;
+          throw new Error('上传期间本地草稿发生变化，已保留新草稿，请重新上传。');
+        }
+        delete project.uploadBase;
+        delete project.pendingUpload;
         project.cloudProjectId = cloudProjectId;
         project.localProjectId = project.id;
         project.updatedAt = new Date().toISOString();
@@ -146,6 +137,7 @@ export function createProjectSync({
 
   function reconcileProjects(remoteIds) {
     const kept = getProjects().filter(project => {
+      if (project.pendingUpload) return true;
       const cloudId = project.cloudProjectId || getCloudId(project.templateId || defaultTemplateId, project.id);
       if (cloudId) return remoteIds.has(cloudId);
       return !!readLocalState(project);
@@ -153,29 +145,39 @@ export function createProjectSync({
     if (kept.length !== getProjects().length) commitProjects(kept);
   }
 
-  async function pullProjects() {
+  let pulling;
+  function pullProjects() {
+    if (!pulling) pulling = pullOnce().finally(() => { pulling = undefined; });
+    return pulling;
+  }
+
+  async function pullOnce() {
     if (!session()) return {added: 0};
     let remote = await listProjects();
-    await uploadLocalProjects(new Set(remote.map(project => project.id)));
-    try {
-      remote = await listProjects();
-    } catch {}
+    const result = await uploadLocalProjects(new Set(remote.map(project => project.id)));
+    if (result.uploaded) remote = await listProjects();
     const remoteIds = new Set(remote.map(project => project.id));
     const projects = getProjects();
-    const staleShared = projects.filter(project => project.shared && !remoteIds.has(project.cloudProjectId || project.id));
-    if (staleShared.length) commitProjects(projects.filter(project => !staleShared.includes(project)));
+    const retained = projects.filter(project => !project.shared || remoteIds.has(project.cloudProjectId || project.id));
+    if (retained.length !== projects.length) commitProjects(retained);
 
     const known = new Set(
       [...getProjects(), ...getTrash()]
         .map(project => project.cloudProjectId || getCloudId(project.templateId || defaultTemplateId, project.id))
         .filter(Boolean)
     );
+    const active = new Map();
+    for (const project of getProjects()) {
+      known.add(project.id);
+      const id = project.cloudProjectId || getCloudId(project.templateId || defaultTemplateId, project.id);
+      if (id && !active.has(id)) active.set(id, project);
+    }
     const templateIds = new Set(getTemplateIds());
     const added = [];
 
     const restorePublication = async item => {
       if (!item.visitorSiteUrl) return;
-      const local = getProjects().find(project => (project.cloudProjectId || getCloudId(project.templateId || defaultTemplateId, project.id)) === item.id);
+      const local = active.get(item.id);
       const key = publishKeyFor(item, local);
       try {
         if (JSON.parse(localStorage.getItem(key) || '{}').siteId) return;
@@ -210,19 +212,23 @@ export function createProjectSync({
       if (!templateId) templateId = localTemplateByCloud.get(item.id) || localTemplateByLocalId.get(item.localProjectId) || '';
       return {...item, templateId, _backfill: !!templateId && !item.templateId};
     });
-    const knownHits = remoteResolved.filter(item => known.has(item.id) || getProjects().some(project => project.id === item.id));
+    const knownHits = remoteResolved.filter(item => known.has(item.id));
     await Promise.all(knownHits.map(restorePublication));
-    const candidates = remoteResolved.filter(item => !known.has(item.id) && !getProjects().some(project => project.id === item.id));
+    const candidates = remoteResolved.filter(item => !known.has(item.id));
     await Promise.all(candidates.map(async item => {
       try {
-        let config = item.config || await loadConfig(item.id);
+        const snapshot = item.config ? {config:item.config, version:item.updatedAt} : await loadConfig(item.id);
+        let config = snapshot?.config;
         if (!config || typeof config !== 'object') return;
         const resolvedTemplate = (item.templateId && templateIds.has(item.templateId)) ? item.templateId : ((config.templateId && templateIds.has(config.templateId)) ? config.templateId : defaultTemplateId);
-        if (item._backfill && !config.templateId) {
+        if (item._backfill && !item.shared && !config.templateId) {
           config = {...config, templateId: resolvedTemplate};
-          try { await saveConfig({projectId: item.id, config}); } catch {}
+          await saveConfig({projectId:item.id, config, baseVersion:configVersion(snapshot)});
         }
-        localStorage.setItem('onlyevent-studio-v8:' + resolvedTemplate + ':' + item.id + ':iframe', JSON.stringify({...config, projectId: item.id, templateId: resolvedTemplate}));
+        const key = 'onlyevent-studio-v8:' + resolvedTemplate + ':' + item.id + ':iframe';
+        if (localStorage.getItem(key) === null) {
+          localStorage.setItem(key, JSON.stringify({...config, projectId:item.id, templateId:resolvedTemplate}));
+        }
         setCloudId(resolvedTemplate, item.id, item.id);
         await restorePublication({...item, templateId: resolvedTemplate});
         added.push({
@@ -235,11 +241,16 @@ export function createProjectSync({
           cloudProjectId: item.id,
           shared: !!item.shared
         });
-      } catch {}
+      } catch (error) {
+        report.failed++;
+        report.lastError = (item.name || item.id) + '：' + error.message;
+      }
     }));
-    if (added.length) commitProjects([...getProjects(), ...added]);
-    reconcileProjects(new Set(remote.map(project => project.id)));
-    return {added: added.length};
+    const currentIds = new Set([...getProjects(),...getTrash()].map(p => p.cloudProjectId || getCloudId(p.templateId || defaultTemplateId,p.id) || p.id));
+    const fresh = added.filter(p => !currentIds.has(p.id));
+    if (fresh.length) commitProjects([...getProjects(), ...fresh]);
+    reconcileProjects(remoteIds);
+    return {added: fresh.length};
   }
 
   return {

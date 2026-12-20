@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {createProjectActions} from '../../admin/project-actions.js';
 
-function setup({projects = [], trash = []} = {}) {
+function setup({projects = [], trash = [], overrides = {}} = {}) {
   let currentProjects = [...projects];
   let currentTrash = [...trash];
   const selected = new Set(['a']);
@@ -33,7 +33,8 @@ function setup({projects = [], trash = []} = {}) {
     saveConfig: async () => {},
     hasSession: () => false,
     uid: () => 'copy-id',
-    defaultTemplateId: '01-ip-only'
+    defaultTemplateId: '01-ip-only',
+    ...overrides
   });
   return {
     actions,
@@ -97,4 +98,27 @@ test('restoreFromTrash restores the project and clears bin selection', async () 
   assert.equal(context.binSelected.size, 0);
   assert.equal(context.calls.renderBin, 1);
   assert.equal(context.calls.renderProjects, 1);
+});
+
+test('copy writes against the destination version and retains a failed draft', async t=>{
+  const old=globalThis.localStorage;
+  t.after(()=>{globalThis.localStorage=old});
+  t.mock.method(console,'warn',()=>{});
+  const cache=new Map([['state:a','{"eventName":"A"}']]);
+  globalThis.localStorage={getItem:k=>cache.get(k),setItem:(k,v)=>cache.set(k,v)};
+  const writes=[];
+  const source={id:'a',name:'A',templateId:'01-ip-only'};
+  const context=setup({projects:[source],overrides:{
+    hasSession:()=>true,
+    loadConfig:async id=>({version:'revision-'+id}),
+    saveConfig:async payload=>{writes.push(payload);throw Object.assign(Error('conflict'),{status:409})}
+  }});
+  await context.actions.duplicateProjects([source]);
+  assert.equal(writes.length,1);
+  assert.equal(writes[0].baseVersion,'revision-prj_new');
+  assert.equal(writes[0].config.projectId,'copy-id');
+  const copy=context.projects()[1];
+  assert.equal(copy.pendingUpload,true);
+  assert.equal(copy.uploadBase.version,'revision-prj_new');
+  assert.ok(cache.has('onlyevent-studio-v8:01-ip-only:copy-id:iframe'));
 });

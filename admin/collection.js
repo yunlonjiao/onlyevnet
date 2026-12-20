@@ -1,3 +1,4 @@
+import {approveEntry} from './collection-approval.js';
 /* Circle collection: organizer-side form, review queue and booth approval. */
 export function createCollection({
   getProjects,
@@ -22,6 +23,7 @@ export function createCollection({
 }) {
   const $ = selector => document.querySelector(selector);
   let cloudId = '';
+  let generation = 0;
   let form = null;
   let entries = [];
 
@@ -41,6 +43,7 @@ export function createCollection({
   }
 
   async function load() {
+    const request = ++generation;
     const current = project();
     $('#collectSetup').hidden = true;
     $('#collectLinkBox').hidden = true;
@@ -63,15 +66,19 @@ export function createCollection({
       return;
     }
     try {
-      cloudId = await ensureProject({
+      const id = await ensureProject({
         templateId: current.templateId || defaultTemplateId,
         projectId: current.id,
         name: current.name
       });
-      const data = await getCollect(cloudId);
+      if (request !== generation) return;
+      const data = await getCollect(id);
+      if (request !== generation) return;
+      cloudId = id;
       form = data.form;
       entries = data.entries || [];
     } catch (err) {
+      if (request !== generation) return;
       message(networkMessage(err), 'error');
       return;
     }
@@ -159,51 +166,29 @@ export function createCollection({
 
   async function approve(entry, no) {
     const current = project();
-    if (!current) return;
-    const data = entry.data || {};
+    if (!current || !cloudId || !entries.includes(entry)) return;
+    const request = generation;
     const key = projectStorageKey(current);
-    let state = null;
     try {
-      state = JSON.parse(localStorage.getItem(key) || 'null');
-    } catch {}
-    try {
-      if (!state) state = await loadConfig(cloudId);
+      const before = localStorage.getItem(key);
+      const {config,booth} = await approveEntry({
+        projectId:cloudId,entry,no,loadConfig,saveConfig,setEntryStatus,uid,cloudMediaUrl
+      });
+      if (request !== generation) return;
+      entry.status = 'approved';
+      render();
+      try {
+        if (localStorage.getItem(key) === before && localStorage.getItem('onlyevent-studio-dirty') !== '1') {
+          localStorage.setItem(key,JSON.stringify({...config,projectId:current.id}));
+        }
+      } catch {
+        message('云端已加入摊位，本地缓存未更新，请刷新。','error');
+        return;
+      }
+      message('已加入摊位：' + booth.name + (booth.no ? '（' + booth.no + '）' : '') + '。记得回编辑器点「更新网站」。', 'ok');
     } catch (err) {
-      message(networkMessage(err), 'error');
-      return;
+      if (request === generation) message(networkMessage(err), 'error');
     }
-    if (!state || typeof state !== 'object') {
-      message('这个活动还没在编辑器里保存过，请先进编辑器保存一次。', 'error');
-      return;
-    }
-    const booth = {
-      id: uid(),
-      no,
-      name: data.name || '',
-      logo: cloudMediaUrl(data.logo || ''),
-      type: data.type || '',
-      intro: data.intro || '',
-      products: (data.products || []).map(product => ({
-        id: uid(),
-        name: product.name || '',
-        tag: '',
-        price: product.price || '',
-        note: product.note || '',
-        image: cloudMediaUrl(product.image || '')
-      }))
-    };
-    state.booths = [...(Array.isArray(state.booths) ? state.booths : []), booth];
-    try {
-      localStorage.setItem(key, JSON.stringify(state));
-    } catch {
-      message('浏览器存储空间不足，没能加入摊位。', 'error');
-      return;
-    }
-    try {
-      await saveConfig({projectId: cloudId, config: state});
-    } catch {}
-    await change(entry, 'approved');
-    message('已加入摊位：' + booth.name + (no ? '（' + no + '）' : '') + '。记得回编辑器点「更新网站」。', 'ok');
   }
 
   async function setMode(action) {
