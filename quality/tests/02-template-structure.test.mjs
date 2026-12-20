@@ -30,3 +30,25 @@ test('02 style comments cannot silently swallow later rules', () => {
     assert.ok(!comment[1].includes('/*'), 'nested comment in ' + comment[1].slice(0, 60));
   }
 });
+
+test('02 responsive rules contain declarations at every retained breakpoint', () => {
+  const css = previewStyle.replace(/\/\*[\s\S]*?\*\//g, '');
+  assert.doesNotMatch(css, /@media[^{]+\{\s*\}/);
+});
+
+test('02 editorial sections retain the anchors used by scoped layout rules', () => {
+  const site = previewBody.slice(previewBody.indexOf('<div class="trip-site">'));
+  for (const [id, name] of Object.entries({
+    participation: 'trip-feature',
+    tickets: 'trip-ticket-section',
+    'map-home': 'trip-map',
+    'home-guests': 'trip-home-guests',
+    updates: 'trip-news',
+    community: 'trip-community'
+  })) {
+    const section = site.match(new RegExp('<section[^>]*id="' + id + '"[^>]*>'));
+    assert.ok(section, id);
+    const classes = section[0].match(/class="([^"]+)"/)[1].split(/\s+/);
+    assert.ok(classes.includes(name), name);
+  }
+});
