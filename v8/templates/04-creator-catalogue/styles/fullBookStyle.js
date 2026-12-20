@@ -21,9 +21,9 @@ export const fullBookStyle=`
 .cc-site .cb-infobar{display:flex;flex-wrap:wrap;justify-content:center;gap:4px 8px;margin:0 auto 10px;max-width:min(900px,92vw);font-size:12px;font-weight:700;color:#5b4a3a;text-align:center}
 .cc-site .cb-infobar i{font-style:normal;opacity:.45}
 /* 社团/制品卡片不再被拉长：图片区固定比例，按内容排列 */
-.cc-site .cb-cuts{align-content:start!important;grid-template-rows:none!important;grid-auto-rows:auto!important}
+.cc-site .cb-cuts{align-content:start!important;grid-auto-rows:auto!important}
 .cc-site .cb-cut-art{aspect-ratio:1/1;flex:0 0 auto!important;max-height:none!important}
-.cc-site .cb-works{align-content:start!important;grid-template-rows:none!important;grid-auto-rows:auto!important}
+.cc-site .cb-works{align-content:start!important;grid-auto-rows:auto!important}
 .cc-site .cb-work-art{aspect-ratio:1/1;flex:0 0 auto!important}
 /* 留白页 */
 .cc-site .cb-blank-note{flex:1;display:grid;place-items:center;font-size:12px;letter-spacing:.3em;opacity:.35}

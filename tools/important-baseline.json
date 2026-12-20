@@ -36,11 +36,11 @@
   "v8/templates/03-creator-market/styles/layoutStyle.js": 40,
   "v8/templates/03-creator-market/styles/marketStyle.js": 71,
   "v8/templates/03-creator-market/styles/mobileAuditStyle.js": 15,
-  "v8/templates/03-creator-market/styles/overrideStyle.js": 134,
+  "v8/templates/03-creator-market/styles/overrideStyle.js": 122,
   "v8/templates/03-creator-market/styles/referenceStyle.js": 3,
   "v8/templates/04-creator-catalogue/styles/bookPagesStyle.js": 1,
   "v8/templates/04-creator-catalogue/styles/catalogueStyle.js": 62,
-  "v8/templates/04-creator-catalogue/styles/fullBookStyle.js": 74,
+  "v8/templates/04-creator-catalogue/styles/fullBookStyle.js": 73,
   "v8/templates/04-creator-catalogue/styles/mobileAuditStyle.js": 2,
   "v8/templates/04-creator-catalogue/styles/paperStyle.js": 1,
   "v8/templates/04-creator-catalogue/styles/referenceStyle.js": 2,
@@ -64,7 +64,7 @@
   "v8/templates/08-birthday/styles/featuredShape.js": 8,
   "v8/templates/08-birthday/styles/heroStyle.js": 4,
   "v8/templates/08-birthday/styles/referenceStyle.js": 15,
-  "v8/templates/08-birthday/styles/style.js": 345,
+  "v8/templates/08-birthday/styles/style.js": 339,
   "v8/templates/ip-only-preview-core.js": 13,
   "v8/templates/shared/visual-core.js": 17
 }

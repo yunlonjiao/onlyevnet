@@ -18,7 +18,7 @@ export const featuresStyle = `/* Feature v8.40.51: consistent full-width editori
   grid-template-columns:repeat(12,minmax(0,1fr))!important;
   grid-template-rows:none!important;grid-auto-rows:auto!important;
   gap:0!important;align-items:start!important;align-content:start!important;
-  min-height:0!important;padding:clamp(30px,4vw,64px)!important;
+  min-height:0!important;
   background:#e9f0ed!important;border:0!important;overflow:visible!important;
 }
 .trip-site .trip-feature .featured-activity-grid > :nth-child(1){grid-column:1 / 10!important;grid-row:1!important;z-index:1}
@@ -48,24 +48,16 @@ export const featuresStyle = `/* Feature v8.40.51: consistent full-width editori
   padding:clamp(18px,4vw,32px)!important;min-height:0!important;
   background:#e9f0ed!important;border:0!important;
 }.trip-site .trip-feature .featured-activity-grid>*{
-  position:relative!important;grid-column:auto!important;grid-row:auto!important;
-  margin:0!important;width:100%!important;transform:none!important;
+  position:relative!important;grid-column:auto!important;grid-row:auto!important;width:100%!important;transform:none!important;
 }
 }/* v8.40.52: no overlapping copy — alternating poster cards with balanced text.
    Earlier negative margins collided with variable-length CMS activity descriptions. */
 @media(min-width:901px){
-.trip-site .trip-feature.oe-editorial-section>.featured-activity-grid{
- row-gap:clamp(22px,3vw,42px)!important;
- padding:clamp(24px,3vw,48px)!important;
+.trip-site .trip-feature .featured-activity-grid>:nth-child(1){grid-row:1!important;margin:0!important;z-index:1;
 }
-.trip-site .trip-feature .featured-activity-grid>:nth-child(1){
- grid-column:1 / 11!important;grid-row:1!important;margin:0!important;z-index:1;
+.trip-site .trip-feature .featured-activity-grid>:nth-child(2){margin:0!important;
 }
-.trip-site .trip-feature .featured-activity-grid>:nth-child(2){
- grid-column:3 / 13!important;grid-row:2!important;margin:0!important;z-index:1;
-}
-.trip-site .trip-feature .featured-activity-grid>:nth-child(3){
- grid-column:2 / 12!important;grid-row:3!important;margin:0!important;z-index:1;
+.trip-site .trip-feature .featured-activity-grid>:nth-child(3){margin:0!important;
 }
 }.trip-site .trip-feature .featured-activity-grid>.featured-activity-card,.trip-site .trip-feature .featured-activity-grid>.scrap-activity{
  overflow:visible!important;box-sizing:border-box!important;
@@ -87,66 +79,44 @@ export const featuresStyle = `/* Feature v8.40.51: consistent full-width editori
    Preserve content height and editing hooks; only visual surfaces overlap. */
 @media(min-width:901px){
 .trip-site .trip-feature.oe-editorial-section>.featured-activity-grid{
- padding:clamp(16px,2vw,28px)!important;
  row-gap:0!important;
 }
 
-.trip-site .trip-feature .featured-activity-grid>:nth-child(2){
- grid-column:4 / 13!important;grid-row:2!important;margin-top:-58px!important;z-index:2;
+.trip-site .trip-feature .featured-activity-grid>:nth-child(2){grid-row:2!important;margin-top:-58px!important;z-index:2;
 }
-.trip-site .trip-feature .featured-activity-grid>:nth-child(3){
- grid-column:1 / 11!important;grid-row:3!important;margin-top:-58px!important;z-index:3;
+.trip-site .trip-feature .featured-activity-grid>:nth-child(3){grid-row:3!important;margin-top:-58px!important;z-index:3;
 }
 .trip-site .trip-feature .featured-activity-grid>.featured-activity-card,
 .trip-site .trip-feature .featured-activity-grid>.scrap-activity{
- display:grid!important;grid-template-columns:minmax(0,45%) minmax(0,55%)!important;
+ display:grid!important;
  align-items:stretch!important;min-height:0!important;
  overflow:hidden!important;
 }
 .trip-site .trip-feature .featured-activity-grid .featured-activity-media,
 .trip-site .trip-feature .featured-activity-grid .scrap-activity-photo{
  grid-column:1!important;grid-row:1!important;aspect-ratio:auto!important;
- height:100%!important;min-height:190px!important;
+ height:100%!important;
 }
 .trip-site .trip-feature .featured-activity-grid .featured-activity-copy,
 .trip-site .trip-feature .featured-activity-grid .scrap-activity-copy{
- grid-column:2!important;grid-row:1!important;align-self:center!important;
- padding:clamp(15px,1.6vw,25px)!important;
-}
-.trip-site .trip-feature .featured-activity-grid h2,
-.trip-site .trip-feature .featured-activity-grid h3{
- font-size:clamp(21px,2vw,31px)!important;line-height:1.22!important;
- margin:5px 0 9px!important;
-}
-.trip-site .trip-feature .featured-activity-grid p{
- font-size:clamp(12px,.95vw,15px)!important;
- line-height:1.5!important;margin:5px 0 10px!important;
+ grid-column:2!important;grid-row:1!important;
 }
 /* Ticket display: stacked offset passes with a compact horizontal silhouette. */
-.trip-site .trip-ticket-list{padding:clamp(20px,2.6vw,36px)!important}
+
 .trip-site .trip-ticket-list .ticket-grid{
  display:flex!important;flex-direction:column!important;align-items:stretch!important;
- gap:12px!important;padding:0 5%!important;
 }
-.trip-site .trip-ticket-list .ticket-grid>.scrap-pass{
- width:90%!important;min-height:112px!important;max-height:none!important;
- margin:0!important;grid-template-columns:minmax(0,1fr) 16% 22%!important;
+.trip-site .trip-ticket-list .ticket-grid>.scrap-pass{max-height:none!important;
+ margin:0!important;
  box-shadow:0 8px 22px #23382e14!important;
 }
 .trip-site .trip-ticket-list .ticket-grid>.scrap-pass:nth-child(odd){align-self:flex-start!important}
 .trip-site .trip-ticket-list .ticket-grid>.scrap-pass:nth-child(even){align-self:flex-end!important}
-.trip-site .trip-ticket-list .scrap-pass-main{padding:12px 18px;gap:4px}
-.trip-site .trip-ticket-list .scrap-pass aside{padding:10px 13px!important}
-.trip-site .trip-ticket-list .scrap-pass-art{max-height:140px!important}
-.trip-site .trip-ticket-list .scrap-pass-watermark{width:86px!important;height:86px!important}
-.trip-site .trip-ticket-list .ticket-grid h3{font-size:clamp(17px,1.5vw,23px)!important;line-height:1.25!important}
-}@media(max-width:900px){.trip-site .trip-ticket-list .ticket-grid{gap:12px!important}.trip-site .trip-ticket-list .scrap-pass{min-height:112px!important}.trip-site .trip-ticket-list .scrap-pass-main{padding:12px 15px}
+.trip-site .trip-ticket-list .ticket-grid h3{line-height:1.25!important}
+}@media(max-width:900px){.trip-site .trip-ticket-list .ticket-grid{gap:12px!important}.trip-site .trip-ticket-list .scrap-pass-main{padding:12px 15px}
 }/* v8.40.54: moderate size correction after compact v8.40.53.
    Keep stagger and content flow,restore readable card and ticket proportions. */
 @media(min-width:901px){
-.trip-site .trip-feature.oe-editorial-section>.featured-activity-grid{
- padding:clamp(23px,2.9vw,43px)!important;
-}
 .trip-site .trip-feature .featured-activity-grid>:nth-child(2),
 .trip-site .trip-feature .featured-activity-grid>:nth-child(3){
  margin-top:-44px!important;
@@ -154,14 +124,6 @@ export const featuresStyle = `/* Feature v8.40.51: consistent full-width editori
 .trip-site .trip-feature .featured-activity-grid>.featured-activity-card,
 .trip-site .trip-feature .featured-activity-grid>.scrap-activity{
  grid-template-columns:minmax(0,65%) minmax(0,35%)!important;
-}
-.trip-site .trip-feature .featured-activity-grid .featured-activity-media,
-.trip-site .trip-feature .featured-activity-grid .scrap-activity-photo{
- min-height:265px!important;
-}
-.trip-site .trip-feature .featured-activity-grid .featured-activity-copy,
-.trip-site .trip-feature .featured-activity-grid .scrap-activity-copy{
- padding:clamp(21px,2vw,31px)!important;
 }
 .trip-site .trip-feature .featured-activity-grid h2,
 .trip-site .trip-feature .featured-activity-grid h3{
@@ -174,24 +136,8 @@ export const featuresStyle = `/* Feature v8.40.51: consistent full-width editori
 }
 .trip-site .trip-ticket-list{padding:clamp(24px,3vw,43px)!important}
 .trip-site .trip-ticket-list .ticket-grid{gap:18px!important;padding:0 3%!important}
-.trip-site .trip-ticket-list .ticket-grid>.scrap-pass{
- width:94%!important;min-height:155px!important;
- grid-template-columns:minmax(0,1fr) 19% 22%!important;
-}
-.trip-site .trip-ticket-list .scrap-pass-main{padding:19px 23px;gap:6px}
-.trip-site .trip-ticket-list .scrap-pass aside{padding:16px 18px!important}
-.trip-site .trip-ticket-list .scrap-pass-art{max-height:180px!important}
-.trip-site .trip-ticket-list .scrap-pass-watermark{width:108px!important;height:108px!important}
-.trip-site .trip-ticket-list .ticket-grid h3{font-size:clamp(19px,1.7vw,27px)!important}
 }/* Enlarge the venue map's actual display area without cropping uploaded plans. */
-.trip-site .trip-map.oe-editorial-section>.trip-map-paper{
- padding:clamp(12px,1.6vw,24px)!important;
-}.trip-site .trip-map-paper .map-static{
- height:clamp(370px,42vw,640px)!important;
- max-height:640px!important;
-}.trip-site .trip-map-paper .map-static img{
- width:100%!important;height:100%!important;object-fit:contain!important;
-}@media(max-width:900px){.trip-site .trip-feature .featured-activity-grid{gap:20px!important}.trip-site .trip-ticket-list .scrap-pass{min-height:145px!important}.trip-site .trip-ticket-list .scrap-pass-main{padding:17px 19px!important}.trip-site .trip-map.oe-editorial-section>.trip-map-paper{padding:14px!important}.trip-site .trip-map-paper .map-static{height:clamp(330px,60vw,540px)!important}
+@media(max-width:900px){.trip-site .trip-feature .featured-activity-grid{gap:20px!important}.trip-site .trip-ticket-list .scrap-pass-main{padding:17px 19px!important}.trip-site .trip-map-paper .map-static{height:clamp(330px,60vw,540px)!important}
 }/* v8.40.55: taller feature cards with safe 3-line copy and top-right action.
    Direct-child anchors stay within each card's right-hand content column. */
 @media(min-width:901px){
@@ -226,22 +172,8 @@ export const featuresStyle = `/* Feature v8.40.51: consistent full-width editori
 .trip-site .trip-feature.oe-editorial-section>.featured-activity-grid{
  padding:clamp(12px,1.8vw,25px)!important;
 }
-.trip-site .trip-feature .featured-activity-grid>:nth-child(1){
- grid-column:1 / 13!important;
-}
-.trip-site .trip-feature .featured-activity-grid>:nth-child(2){
- grid-column:2 / 13!important;
-}
-.trip-site .trip-feature .featured-activity-grid>:nth-child(3){
- grid-column:1 / 13!important;
-}
 /* Preserve the present visual length and three-line copy area. */
-.trip-site .trip-feature .featured-activity-grid .featured-activity-media,
-.trip-site .trip-feature .featured-activity-grid .scrap-activity-photo,
-.trip-site .trip-feature .featured-activity-grid .featured-activity-copy,
-.trip-site .trip-feature .featured-activity-grid .scrap-activity-copy{
- min-height:330px!important;
-}
+
 /* Souvenir pass: less extreme width-to-height aspect, retaining editorial stagger. */
 .trip-site .trip-ticket-list .ticket-grid>.scrap-pass{
  min-height:222px!important;width:94%!important;

@@ -1,9 +1,5 @@
 /* 03 overrideStyle styles. Keep source order when editing. */
 export const overrideStyle=`
-
-.cm-site .cm-market-left,.cm-site .cm-market-right{height:clamp(240px,21vw,340px)!important}
-.cm-site .cm-market-right{aspect-ratio:auto!important;grid-template-rows:repeat(2,minmax(0,1fr));grid-auto-rows:minmax(0,1fr)!important}
-.cm-site .cm-street-card{aspect-ratio:auto!important;height:clamp(240px,21vw,340px)!important;box-sizing:border-box}
 @media(max-width:900px){.cm-site .cm-market-left,.cm-site .cm-market-right{height:auto!important}}
 /* 最终覆盖：开屏铺满、banner 无字、购票按钮、票内礼品图、制品格、街道卡比例 */
 .cm-site .loader.cm-entry{padding:0!important}
@@ -15,27 +11,24 @@ export const overrideStyle=`
 .cm-site #tickets .ticket-gift-image{border:0!important;box-shadow:none!important;border-radius:14px!important;overflow:hidden!important}
 .cm-site #tickets .ticket-gift-image img{width:100%!important;height:100%!important;max-width:none!important;max-height:none!important;object-fit:cover!important;border-radius:10px}
 .cm-site #tickets .gift,.cm-site #tickets .gift span{white-space:pre-line}
-.cm-site .cm-tile-art{aspect-ratio:1/1;min-height:0;flex:0 0 auto}
-.cm-site .cm-tile b{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:block}
-.cm-site .cm-street-card{aspect-ratio:4/3!important;height:auto!important;max-height:none!important}
+.cm-site .cm-tile b{display:block}
+.cm-site .cm-street-card{max-height:none!important}
 .cm-site .cm-market-right{height:100%}
 .cm-site .cm-booth-street{display:block;font-size:12px;font-weight:800;color:var(--cm-accent);margin:0 0 2px}
 
 /* 首页街道卡：与街道海报同比例（竖版），右边的制品格跟着同一高度 */
-.cm-site .cm-street-card{aspect-ratio:1/1.414!important;height:auto!important}
+
 .cm-site .cm-market-left,.cm-site .cm-market-right{height:auto!important}
-.cm-site .cm-market-right{grid-template-rows:repeat(2,minmax(0,1fr))}
 /* 制品卡文字不被裁切 */
-.cm-site .cm-tile b{max-height:none!important;height:1.4em;line-height:1.4;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.cm-site .cm-tile small{max-height:none!important;height:1.3em;line-height:1.3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cm-site .cm-tile b{text-overflow:ellipsis}
+.cm-site .cm-tile small{max-height:none!important;white-space:nowrap;text-overflow:ellipsis}
 /* 手机端板块之间留白 */
 @media(max-width:720px){.cm-site .section{padding-top:34px!important;padding-bottom:34px!important}.cm-site .head{margin-bottom:14px}.cm-site .cm-feed-head{margin-bottom:12px}}
 /* 街道宣传图按竖版海报（A4 比例）展示 */
-.cm-site .cm-street-banners{grid-template-columns:repeat(auto-fill,minmax(180px,1fr))}
+
 .cm-site .cm-street-banner-art{aspect-ratio:1/1.414!important}
 /* 制品格：图区吃剩余空间，文字区固定两行高度，避免高低不齐 */
-.cm-site .cm-tile{display:grid!important;grid-template-rows:minmax(0,1fr) auto;height:100%!important}
-.cm-site .cm-tile-art{min-height:0!important}
+.cm-site .cm-tile{display:grid!important;}
 .cm-site .cm-tile b{max-height:1.4em;overflow:hidden}
 .cm-site .cm-tile small{max-height:1.3em;overflow:hidden}
 /* 摊位列表：筛选后卡片保持原大小，不被拉宽 */
@@ -57,33 +50,28 @@ export const overrideStyle=`
 .cm-site #sponsors .sponsor-logo img{width:100%;height:100%;object-fit:cover}
 @media(max-width:900px){.cm-site .cm-street-banners{grid-template-columns:1fr 1fr}}
 @media(max-width:600px){.cm-site .cm-street-banners{grid-template-columns:1fr}}
-.cm-site .cm-market-grid{align-items:stretch}
-.cm-site .cm-street-card{aspect-ratio:auto!important;height:clamp(240px,21vw,340px)!important;box-sizing:border-box;width:100%!important}
-.cm-site .cm-market-right{aspect-ratio:auto!important;height:clamp(240px,21vw,340px)!important;grid-template-rows:repeat(2,minmax(0,1fr));grid-auto-rows:minmax(0,1fr)!important}
-.cm-site .cm-tile{min-height:0}
-.cm-site .cm-tile-art{flex:1 1 auto;min-height:0;aspect-ratio:auto}
+.cm-site .cm-street-card{box-sizing:border-box;}
+.cm-site .cm-market-right{grid-auto-rows:minmax(0,1fr)!important}
+.cm-site .cm-tile-art{min-height:0;aspect-ratio:auto}
 @media(max-width:900px){.cm-site .cm-street-card,.cm-site .cm-market-right{height:auto!important}}
 
-.cm-site .cm-transit{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:16px;align-items:start}
+.cm-site .cm-transit{display:grid;gap:16px;align-items:start}
 .cm-site .cm-transit-map{aspect-ratio:16/10;border:1px solid var(--cm-line);border-radius:12px;background:#f2f4f6 center/cover no-repeat}
 .cm-site .cm-transit-text .guide-detail-content{display:grid;gap:12px}
 .cm-site .cm-rules .guide-detail-content{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
-.cm-site .cm-street-card .cm-street-name{position:absolute;left:16px;bottom:14px;color:#fff;font-weight:800;text-shadow:0 2px 8px #0009}
-@media(max-width:900px){.cm-site .cm-transit{grid-template-columns:1fr}.cm-site .cm-rules .guide-detail-content{grid-template-columns:1fr}}
+@media(max-width:900px){.cm-site .cm-rules .guide-detail-content{grid-template-columns:1fr}}
 @media(max-width:720px){
- .cm-site .cm-headline .wrap{padding-top:12px!important;padding-bottom:12px!important;gap:8px!important}
+ .cm-site .cm-headline .wrap{padding-top:12px!important;padding-bottom:12px!important;}
  .cm-site .cm-headline h1{font-size:22px}
  .cm-site .cm-headline p{display:none!important}
- .cm-site .cm-headline .meta{flex-wrap:nowrap;overflow-x:auto}
+ .cm-site .cm-headline .meta{overflow-x:auto}
 }
-.cm-site .cm-tile b{padding:8px 10px 0!important}
 .cm-site .cm-tile small{padding:2px 10px 10px!important}
 .cm-site .cm-tile{padding:0 0 10px!important;box-sizing:border-box}
-.cm-site .cm-market-grid{grid-template-columns:minmax(200px,0.85fr) minmax(0,2fr);align-items:stretch}
-.cm-site .cm-market-right{height:auto!important;grid-template-rows:repeat(2,minmax(0,1fr))}
+.cm-site .cm-market-grid{grid-template-columns:minmax(200px,0.85fr) minmax(0,2fr);}
 .cm-site .cm-tile{display:flex!important;flex-direction:column;grid-template-rows:none;height:100%!important;min-height:0}
 .cm-site .cm-tile-art{flex:1 1 auto;min-height:0!important}
-.cm-site .cm-tile b{flex:0 0 auto;height:1.4em;line-height:1.4}
+.cm-site .cm-tile b{flex:0 0 auto;height:1.4em;}
 .cm-site .cm-tile small{flex:0 0 auto;height:1.35em;line-height:1.35}
 .cm-site #guide:not(.oe-page-hidden){display:block!important}
 .cm-site .cm-market-grid{align-items:stretch}
@@ -105,9 +93,7 @@ export const overrideStyle=`
 }
 /* 手机端标题带：胶囊不换行、字号收小 */
 @media(max-width:720px){
- .cm-site .cm-headline .meta{gap:6px!important}
  .cm-site .cm-headline .meta .pill{padding:6px 10px!important;font-size:12px;line-height:1.2;white-space:nowrap;min-width:0!important}
- .cm-site .cm-headline .meta .cm-status{padding:5px 9px!important}
 }
 /* 交通到达：文字列更宽，读起来是横排 */
 .cm-site .cm-transit{grid-template-columns:minmax(0,0.9fr) minmax(0,1.1fr);gap:20px!important}
