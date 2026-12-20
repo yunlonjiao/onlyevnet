@@ -1,3 +1,4 @@
+import {hasDraft} from '../v8/shared/project-draft.js';
 import {approveEntry} from './collection-approval.js';
 /* Circle collection: organizer-side form, review queue and booth approval. */
 export function createCollection({
@@ -178,7 +179,7 @@ export function createCollection({
       entry.status = 'approved';
       render();
       try {
-        if (localStorage.getItem(key) === before && localStorage.getItem('onlyevent-studio-dirty') !== '1') {
+        if (localStorage.getItem(key) === before && !hasDraft(key)) {
           localStorage.setItem(key,JSON.stringify({...config,projectId:current.id}));
         }
       } catch {

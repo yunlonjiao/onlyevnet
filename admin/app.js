@@ -1,3 +1,4 @@
+import {draftKey} from '../v8/shared/project-draft.js';
 import {makeProjectBackup,restoreProjectBackup} from '/admin/project-backup.js';
 import {createProjectSync} from '/admin/project-sync.js';
 import {renderProjectList} from '/admin/project-list.js';
@@ -68,6 +69,7 @@ function getPublishRecord(project){
 }
 function clearProjectLocalData(project){
   localStorage.removeItem(projectStorageKey(project));
+  localStorage.removeItem(draftKey(projectStorageKey(project)));
   localStorage.removeItem(publishStorageKey(project));
   removeCost(project.id);
 }

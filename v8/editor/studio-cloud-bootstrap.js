@@ -9,7 +9,6 @@ export async function resolveCloudProject({
   hasLocalContent,
   hasLocalDirty,
   markLocalDirty,
-  markCloudClean,
   readCloudSession,
   listCloudProjects,
   loadCloudConfig,
@@ -18,15 +17,23 @@ export async function resolveCloudProject({
   let nextState = state;
   let nextProjectId = projectId;
   let nextHasSaved = hasSavedProject;
-  let resolved = false;
+  let listed = false, resolved = false;
   let draftVersion = '';
   const contentKeys = ['booths', 'participation', 'guests', 'tickets', 'updates'];
-  const withTimeout = (promise, ms, label) => Promise.race([promise, new Promise((_, reject) => setTimeout(() => reject(new Error(label)), ms))]);
+  async function withTimeout(promise, ms, label) {
+    let timer;
+    const limit = new Promise((_, reject) => {
+      timer = setTimeout(() => reject(new Error(label)), ms);
+    });
+    try { return await Promise.race([promise, limit]); }
+    finally { clearTimeout(timer); }
+  }
 
   if (!embedPreview && readCloudSession()) {
     const localDirty = hasLocalDirty();
     try {
       const projects = await withTimeout(listCloudProjects(), 1000, 'cloud projects timeout');
+      listed = true;
       const wanted = String(nextProjectId || '');
       let hit = projects.find(project => project.id === wanted || project.localProjectId === wanted || project.cloudProjectId === wanted);
       if (!hit && wanted === 'default') {
@@ -41,7 +48,7 @@ export async function resolveCloudProject({
       if (hit) {
         resolved = true;
         nextProjectId = hit.id;
-        if (!localDirty || !hasLocalContent) {
+        if (!localDirty || !hasSavedProject) {
           const remote = await withTimeout(loadCloudConfig(hit.id), 1500, 'cloud config timeout');
           if (remote && remote.config && typeof remote.config === 'object') {
             const remoteHasContent = contentKeys.some(key => Array.isArray(remote.config[key]) && remote.config[key].length > 0);
@@ -49,7 +56,6 @@ export async function resolveCloudProject({
               nextState = {...nextState, ...remote.config};
               nextHasSaved = true;
               draftVersion = remote.version || remote.project?.version || remote.project?.updatedAt || '';
-              markCloudClean();
             } else {
               markLocalDirty();
             }
@@ -61,6 +67,6 @@ export async function resolveCloudProject({
     }
   }
 
-  if (!embedPreview && readCloudSession() && !resolved && nextHasSaved && hasLocalContent) markLocalDirty();
+  if (listed && !resolved && !hasLocalDirty() && nextHasSaved && hasLocalContent) markLocalDirty();
   return {state: nextState, projectId: nextProjectId, hasSavedProject: nextHasSaved, resolved, draftVersion};
 }

@@ -1,3 +1,4 @@
+import {hasDraft} from '../v8/shared/project-draft.js';
 import {configVersion,saveWithRetry} from './versioned-config.js';
 /*
  * Project sync: one place for local -> cloud uploads and trash pulls.
@@ -226,7 +227,7 @@ export function createProjectSync({
           await saveConfig({projectId:item.id, config, baseVersion:configVersion(snapshot)});
         }
         const key = 'onlyevent-studio-v8:' + resolvedTemplate + ':' + item.id + ':iframe';
-        if (localStorage.getItem(key) === null) {
+        if (localStorage.getItem(key) === null && !hasDraft(key)) {
           localStorage.setItem(key, JSON.stringify({...config, projectId:item.id, templateId:resolvedTemplate}));
         }
         setCloudId(resolvedTemplate, item.id, item.id);

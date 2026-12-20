@@ -26,7 +26,8 @@ import {cleanSlug,suggestSlug,isValidSlug,readCloudSession,ensureCloudProjectFor
 import {migrateCreatorMarketState} from '/v8/templates/creator-market-migration.js';
 import {GUIDE_OLD_PLACEHOLDER_TEXT,CUSTOM_PAGE_LAYOUTS} from '/v8/editor/studio-constants.js';
 import {esc} from '/v8/editor/studio-format.js';
-import {readJson,writeJson,removeKey,loadStudioProjectAsync,readText,writeText} from '/v8/editor/studio-storage.js';
+import {createDraftTracker,hasDraft} from '/v8/shared/project-draft.js';
+import {readJson,writeJson,loadStudioProjectAsync} from '/v8/editor/studio-storage.js';
 import {upsertAdminProject} from '/v8/editor/studio-admin-cache.js';
 import {createToast} from '/v8/editor/studio-toast.js';
 import {revealStages,stateAtStage} from '/v8/editor/studio-stage-state.js';
@@ -138,12 +139,8 @@ let projectId=query.get('project')||'default';
 const embedPreview=query.get('embed')==='preview';
 if(embedPreview)document.documentElement.classList.add('embed-preview');
 const initialProjectName=String(query.get('name')||'').trim();
-const DIRTY_STORAGE='onlyevent-studio-dirty';
-function hasLocalDirty(){return readText(DIRTY_STORAGE)==='1'}
-function markLocalDirty(){if(!writeText(DIRTY_STORAGE,'1'))console.warn('[OnlyEvent]','local dirty flag not saved')}
-function markCloudClean(){removeKey(DIRTY_STORAGE)}
 const initialProjectId=projectId;
-let projectStorageSuffix=projectId==='default'?activeTemplate.id:(activeTemplate.id+':'+projectId);
+const projectStorageSuffix=projectId==='default'?activeTemplate.id:(activeTemplate.id+':'+projectId);
 let STORAGE=embedPreview?'onlyevent-preview-scratch:'+activeTemplate.id:`onlyevent-studio-v8:${projectStorageSuffix}:iframe`;
 let PUBLISH_STORAGE=`onlyevent-studio-publish:${projectStorageSuffix}:iframe`;
 const LEGACY_STORAGE='onlyevent-studio-v8:01:iframe',ORIGIN=location.origin;
@@ -151,23 +148,40 @@ let state=structuredClone(activeTemplate.defaults),preview=embedPreview,saveTime
 let hasSavedProject=false;
 // Storage migration and loading live in studio-storage; boot only consumes the result.
 const storedProject=await loadStudioProjectAsync({storageKey:STORAGE,legacyDefaultKey:'onlyevent-studio-v8:'+activeTemplate.id+':default:iframe',legacyStorageKey:LEGACY_STORAGE,projectId,templateId:activeTemplate.id,defaultTemplateId:DEFAULT_TEMPLATE_ID,embedPreview});
+let draft=null,syncBlocked=embedPreview;
+if(!embedPreview){
+ try{draft=createDraftTracker(STORAGE)}catch(error){syncBlocked=true;console.warn('[OnlyEvent]',error)}
+}
+function hasLocalDirty(){return !!draft?.dirty()}
+function markLocalDirty(){
+ try{draft?.mark()}catch(error){console.warn('[OnlyEvent]',error)}
+}
+function markCloudClean(){draft?.clean()}
 if(storedProject.raw){try{let parsed=JSON.parse(storedProject.raw);if(activeTemplate.id==='03-creator-market'||activeTemplate.id==='04-creator-catalogue')parsed=migrateCreatorMarketState(parsed,activeTemplate.defaults);state={...state,...parsed};hasSavedProject=true}catch(error){console.warn('[OnlyEvent]',error)}}
 // Cross-device sync: local storage is device-local. A clean local project follows the cloud;
 // a dirty local project is kept and uploaded instead of being overwritten.
 const localHasContent=['booths','participation','guests','tickets','updates'].some(k=>Array.isArray(state[k])&&state[k].length>0);
 const localBootReady=Boolean(storedProject.raw);
+if(hasLocalDirty()&&!hasSavedProject)syncBlocked=true;
 const cloudBoot=await resolveCloudProject({
- state,activeTemplate,projectId,embedPreview,initialProjectName,hasSavedProject,hasLocalContent:localHasContent,
- hasLocalDirty,markLocalDirty,markCloudClean,readCloudSession,listCloudProjects,loadCloudConfig,quiet:localBootReady
+ state,activeTemplate,projectId,embedPreview:syncBlocked,initialProjectName,hasSavedProject,hasLocalContent:localHasContent,
+ hasLocalDirty,markLocalDirty,readCloudSession,listCloudProjects,loadCloudConfig,quiet:localBootReady
 });
-state=cloudBoot.state;projectId=cloudBoot.projectId;hasSavedProject=cloudBoot.hasSavedProject;
+projectId=cloudBoot.projectId;
 if(projectId!==initialProjectId){
- projectStorageSuffix=projectId==='default'?activeTemplate.id:(activeTemplate.id+':'+projectId);
- const nextStorage=embedPreview?'onlyevent-preview-scratch:'+activeTemplate.id:`onlyevent-studio-v8:${projectStorageSuffix}:iframe`;
- if(!writeJson(nextStorage,state))console.warn('[OnlyEvent]','project state not saved')
- STORAGE=nextStorage;
- PUBLISH_STORAGE=`onlyevent-studio-publish:${projectStorageSuffix}:iframe`;
+ const suffix=projectId==='default'?activeTemplate.id:activeTemplate.id+':'+projectId;
+ const nextStorage=`onlyevent-studio-v8:${suffix}:iframe`;
+ try{
+  if(hasDraft(nextStorage)||!writeJson(nextStorage,cloudBoot.state))syncBlocked=true;
+  else draft?.move(nextStorage);
+ }catch(error){syncBlocked=true;console.warn('[OnlyEvent]',error)}
+ if(syncBlocked)projectId=initialProjectId;
+ else{
+  STORAGE=nextStorage;
+  PUBLISH_STORAGE=`onlyevent-studio-publish:${suffix}:iframe`;
+ }
 }
+if(!syncBlocked){state=cloudBoot.state;hasSavedProject=cloudBoot.hasSavedProject}
 if(!embedPreview&&projectId!=='default'){
  const next=new URL(location.href);
  if(next.searchParams.get('project')!==projectId){next.searchParams.set('project',projectId);history.replaceState(null,'',next.href)}
@@ -175,7 +189,7 @@ if(!embedPreview&&projectId!=='default'){
 const streetsEnabled=activeTemplate.id!=='01-ip-only'&&activeTemplate.id!=='02-scrapbook'&&activeTemplate.id!=='04-creator-catalogue';
 const heroWide=activeTemplate.id==='02-scrapbook';
 state=normalizeTemplateState(state,{activeTemplate,projectId,hasSavedProject,initialProjectName,migrateDemoEventName,streetsEnabled,heroWide});
-if(migrateDeviceImageTwins(state)){markLocalDirty();if(!writeJson(STORAGE,state))console.warn('[OnlyEvent]','project state not saved')}
+if(!syncBlocked&&migrateDeviceImageTwins(state)){markLocalDirty();if(!writeJson(STORAGE,state))console.warn('[OnlyEvent]','project state not saved')}
 publishRecord=loadPublishRecord(PUBLISH_STORAGE);
 state=migrateProjectState({state,template:activeTemplate,storageKey:STORAGE,writeJson,uid,customPageLayouts:CUSTOM_PAGE_LAYOUTS,guideOldPlaceholderText:GUIDE_OLD_PLACEHOLDER_TEXT});
 markBoot('state-ready');
@@ -259,13 +273,15 @@ const openImageInspector=collectionMedia.openImageInspector;
 const syncContentCounts=createContentCounts({collectionArray,getState:()=>state});
 // Signed-in organizers also keep each project in the Worker (D1), so it follows them across devices.
 const cloudSync=createCloudSync({
-  getState:()=>state, getTemplate:()=>activeTemplate, getProjectId:()=>projectId, readCloudSession,
+  getState:()=>state, getTemplate:()=>activeTemplate, getProjectId:()=>projectId, readCloudSession:()=>!syncBlocked&&readCloudSession(),
   ensureCloudProjectFor, loadCloudConfig, saveCloudConfig, getCloudConfigVersion,
   initialDraftVersion:cloudBoot.draftVersion||getCloudConfigVersion(projectId),
   syncAdminProject, saveStateEl:saveState, getRevision:()=>saveImpl.revision(), toast, onSynced:markCloudClean
 });
 const {available:cloudSyncAvailable, schedule:scheduleCloudSync, sync:syncToCloud}=cloudSync;
-if(hasLocalDirty())scheduleCloudSync();
+if(!embedPreview&&syncBlocked)saveState.textContent='自动同步已暂停，请检查本地存储或目标项目草稿';
+else if(hasSavedProject&&draft?.pending())scheduleCloudSync();
+else if(hasLocalDirty())saveState.textContent='本地草稿待核对，编辑后同步';
 let saveImpl;
 function save(){saveImpl()}
 saveImpl=createSaveController({getState:()=>state,saveStateEl:saveState,storageKey:STORAGE,syncContentCounts,syncStudioIdentity,syncAdminProject,scheduleCloudSync,onSaved:markLocalDirty,onError:error=>toast(error?.message==='LOCAL_STORAGE_TOO_LARGE'?'项目过大：请压缩图片或连接云端保存':'保存失败：浏览器存储不足')});
