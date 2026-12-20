@@ -12,7 +12,11 @@ export function createStandaloneExporter({getState,previewStyle,runtimeExtraStyl
     const state=getState(),clone=document.body.cloneNode(true);
     clone.querySelector('#giftLightbox')?.remove();
     // single-page templates (05/06) must not ship their hidden page views
-    const oeTpl=document.documentElement.dataset.oeTemplate||'';
+    const oeTpl=document.documentElement.dataset.oeTemplate||state.templateId||'';
+    const scrapbook=oeTpl==='02-scrapbook';
+    const bodyScope=scrapbook
+      ? ' data-oe-template="02-scrapbook" data-oe-current-page="home" data-oe-hero-mode="'+(state.heroDisplayMode==='wide'?'wide':'poster')+'"'
+      : '';
     if(oeTpl.startsWith('05')||oeTpl.startsWith('06')){clone.querySelectorAll('.oe-page-view,.mobile-dock,.ls-pills').forEach(n=>n.remove())}
     clone.querySelectorAll('.custom-page-empty,.guide-access-media-empty,.optional-page-image.empty,.social-image.empty,.sponsor-logo.empty').forEach(el=>el.remove());
     clone.querySelectorAll('.guest-image.empty,.directory-product-image.empty').forEach(el=>{el.textContent='';el.removeAttribute('data-oe-image');el.setAttribute('aria-hidden','true')});
@@ -53,6 +57,7 @@ export function createStandaloneExporter({getState,previewStyle,runtimeExtraStyl
     const stateJson=JSON.stringify(state).replace(/</g,'\\u003c');
     const runtime=`(()=>{
       const $=s=>document.querySelector(s),qa=s=>[...document.querySelectorAll(s)],S=${stateJson};
+      const scrapbook=${scrapbook};
       const mods=S.modules||{},standalone=["booths","activities","guests","guide",...(S.customPages||[]).map(p=>"custom-"+p.id)],fixed=new Set(["tickets","map"]);
       const heroSrc=(matchMedia("(max-width:560px)").matches?(S.mobileHeroImage||S.heroImage):(S.heroImage||S.mobileHeroImage))||"";
       (${bindMapCarousels.toString()})(document);
@@ -76,6 +81,7 @@ export function createStandaloneExporter({getState,previewStyle,runtimeExtraStyl
       if(stAgain)stAgain.addEventListener('click',e=>{e.preventDefault();e.stopPropagation();(${mountStreetCard.toString()})(stCard||document.createElement('div'),S,{esc:escV,storageKey:'oe-street:'+String(S.projectId||S.eventName||'event')});mountTiles();});
       if(heroSrc){const probe=new Image(),kv=$(".kv");probe.onload=()=>kv?.classList.remove("image-failed");probe.onerror=()=>kv?.classList.add("image-failed");probe.src=heroSrc;}
       const homeSections=[["tickets","tickets"],["map-home","map"],["participation","activities"],["schedule-home","activities"],["community","community"],["sponsors","sponsors"]];
+      if(scrapbook)homeSections.push(["home-guests","guests"]);
       const hasContent=k=>k==="booths"?(S.booths||[]).length>0:k==="activities"?(S.participation||[]).length>0||(S.schedule||[]).length>0:k==="guests"?(S.guests||[]).length>0:k==="guide"?(S.guide?.items||[]).length>0:k==="community"?(S.socialLinks||[]).some(x=>String(x?.label||"").trim()||String(x?.note||"").trim()||String(x?.url||"").trim()||String(x?.image||"").trim()):k==="ribbon"?(S.ribbonItems||[]).some(x=>String(x?.text||"").trim()):k==="sponsors"?(S.sponsors||[]).some(x=>String(x?.name||"").trim()||String(x?.logo||"").trim()||String(x?.url||"").trim()):true;
       const on=k=>String(k).startsWith("custom-")?standalone.includes(k):fixed.has(k)?true:mods[k]!==false&&hasContent(k);
       const wishKey=()=>("oe-wishlist:"+String(S.eventName||"event").toLowerCase().replace(/\s+/g,"-"));
@@ -107,13 +113,17 @@ export function createStandaloneExporter({getState,previewStyle,runtimeExtraStyl
 
 
       function show(page){
+        const guestHome=scrapbook&&page==="guests";
+        if(guestHome)page="home";
         if(page!=="home"&&!standalone.includes(page))page="home";
         if(page!=="home"&&!on(page))page="home";
+        if(scrapbook)document.body.dataset.oeCurrentPage=page;
         [$(".hero"),$(".quick"),...qa(".oe-home-only")].filter(Boolean).forEach(el=>el.classList.toggle("oe-page-hidden",page!=="home"));
         $(".ribbon")?.classList.toggle("oe-page-hidden",page!=="home"||!on("ribbon"));
         homeSections.forEach(([id,key])=>$("#"+id)?.classList.toggle("oe-page-hidden",page!=="home"||!on(key)));
         standalone.forEach(id=>$("#"+id)?.classList.toggle("oe-page-hidden",page!==id||!on(id)));
         $(".footer")?.classList.remove("oe-page-hidden");
+        if(guestHome&&on("guests"))requestAnimationFrame(()=>$("#home-guests")?.scrollIntoView({behavior:"smooth",block:"start"}));
       }
 
       function goHomeSection(id){
@@ -160,7 +170,7 @@ export function createStandaloneExporter({getState,previewStyle,runtimeExtraStyl
         if(explore){
           e.preventDefault();
           const page=explore.dataset.pageLink||"home",kind=explore.dataset.exploreKind||"page",id=explore.dataset.exploreId||"";
-          show(page);
+          show(scrapbook&&kind==="guest"&&id?"home":page);
           if(page==="activities"&&kind==="participation")resetActivityFilters();
           if(kind!=="page"&&id)requestAnimationFrame(()=>{
             const selector=kind==="booth"?"#booth-"+CSS.escape(id):kind==="participation"?"#participation-"+CSS.escape(id):kind==="schedule"?"#schedule-"+CSS.escape(id):kind==="guest"?"#guest-"+CSS.escape(id):kind==="guide"?"#guide-"+CSS.escape(id):kind==="customitem"?"#customitem-"+CSS.escape(id):"";
@@ -169,7 +179,7 @@ export function createStandaloneExporter({getState,previewStyle,runtimeExtraStyl
           return;
         }
         const guestJump=e.target.closest('a[data-guest-id]');
-        if(guestJump){e.preventDefault();show("guests");requestAnimationFrame(()=>$("#guest-"+CSS.escape(guestJump.dataset.guestId))?.scrollIntoView({behavior:"smooth",block:"start"}));return}
+        if(guestJump){e.preventDefault();show(scrapbook?"home":"guests");requestAnimationFrame(()=>$("#guest-"+CSS.escape(guestJump.dataset.guestId))?.scrollIntoView({behavior:"smooth",block:"start"}));return}
         const rich=e.target.closest("[data-product-lightbox]");
         if(rich){
           e.preventDefault();
@@ -256,6 +266,6 @@ export function createStandaloneExporter({getState,previewStyle,runtimeExtraStyl
       ogImage?'<meta property="og:image" content="'+esc(ogImage)+'">':'',
       canonical?'<meta property="og:url" content="'+esc(canonical)+'">':''
     ].join('');
-    return '<!doctype html><html lang="zh-CN" class="event-status-'+eventStatus+'" data-oe-template="'+(state.templateId||'')+'" data-oe-guide-label="'+(document.documentElement.dataset.oeGuideLabel||'')+'"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">'+meta+'<style>'+(previewStyle+extra).replace(/\/\*[\s\S]*?\*\//g,'')+'</style></head><body class="event-status-'+eventStatus+'">'+clone.innerHTML+'<script>'+runtime+'</script><script>'+"if('serviceWorker' in navigator&&location.protocol==='https:'&&/\\.onlyevent\\.cn$/.test(location.hostname))addEventListener('load',()=>navigator.serviceWorker.register('/sw.js').catch(()=>{}));"+'</script></body></html>';
+    return '<!doctype html><html lang="zh-CN" class="event-status-'+eventStatus+'" data-oe-template="'+esc(oeTpl)+'" data-oe-guide-label="'+(document.documentElement.dataset.oeGuideLabel||'')+'"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">'+meta+'<style>'+(previewStyle+extra).replace(/\/\*[\s\S]*?\*\//g,'')+'</style></head><body class="event-status-'+eventStatus+'"'+bodyScope+'>'+clone.innerHTML+'<script>'+runtime+'</script><script>'+"if('serviceWorker' in navigator&&location.protocol==='https:'&&/\\.onlyevent\\.cn$/.test(location.hostname))addEventListener('load',()=>navigator.serviceWorker.register('/sw.js').catch(()=>{}));"+'</script></body></html>';
   }
 }
