@@ -1,3 +1,4 @@
+import {configureImage} from './image-loading.js';
 import {spotlightItems,mountProductSpotlight} from '/v8/renderer/product-spotlight.js';
 import {streetGroups,mountStreetCard,mountStreetLegend,mountProductTiles,mountStreetBanners} from '/v8/renderer/street-spotlight.js';
 import {mountHeroCarousel,heroCarouselItems} from '/v8/renderer/hero-carousel.js';
@@ -32,8 +33,8 @@ export function createStandaloneExporter({getState,previewStyle,runtimeExtraStyl
     clone.querySelectorAll('[data-wishlist-product]').forEach(el=>{el.classList.remove('active');el.setAttribute('aria-pressed','false');el.textContent='☆ 心愿'});
     clone.querySelectorAll('[data-wishlist-count]').forEach(el=>el.textContent='0');
     clone.querySelectorAll('img').forEach(img=>{
-      if(!img.hasAttribute('loading'))img.setAttribute('loading','lazy');
-      if(!img.hasAttribute('decoding'))img.setAttribute('decoding','async');
+      configureImage(img);
+      img.removeAttribute('data-oe-image-guard');
       if(!img.hasAttribute('onerror'))img.setAttribute('onerror',"this.hidden=true;var p=this.parentElement;if(p)p.classList.add('image-failed')");
     });
     const lifecycleStatus=()=>{

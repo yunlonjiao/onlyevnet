@@ -1,3 +1,5 @@
+import {applyReadableType,readableTypeStyle} from './readable-type.js';
+import {watchImages} from './image-loading.js';
 // @ts-check
 /* 不同活动类型用不同的“指南”叫法 */
 (function(){const qs=new URLSearchParams(location.search);const tpl=(document.documentElement.dataset.oeTemplate||qs.get('template')||'');const label=tpl.startsWith('03')||tpl.startsWith('04')?'创作展指南':tpl.startsWith('05')||tpl.startsWith('06')?'观演秩序':tpl.startsWith('07')||tpl.startsWith('08')?'活动须知':'观展指南';document.documentElement.dataset.oeGuideLabel=label})();
@@ -103,26 +105,7 @@ async function loadCoreCss(){
 }
 const setlistLayoutStyle='.timetable-main .bl-setlist{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}.timetable-main .bl-setlist span{font-size:13px;font-weight:700;line-height:1.5}.custom-page-image.empty{aspect-ratio:auto!important;height:160px!important;min-height:160px!important}';
 const metaPillStyle='.meta .pill,.meta .pill.venue-nav{display:inline-flex!important;align-items:center!important;justify-content:center!important;line-height:1.2!important}.meta .event-status-badge{margin-bottom:0!important}';
-const readableTypeStyle='@media(min-width:821px){.oe-readable-type{font-size:clamp(14px,1.15vw,16px)!important}}'+'.oe-readable-floor{font-size:clamp(12px,1vw,14px)!important}';
-let imageObserver=null,imageRaf=0;
-function optimizeImages(root=document.body){
-  root.querySelectorAll('img:not([data-oe-optimized])').forEach(node=>{
-    const img=/** @type {HTMLImageElement} */(node);
-    img.dataset.oeOptimized='1';
-    if(!img.hasAttribute('decoding'))img.decoding='async';
-    const priority=!!img.closest('.loader,.hero,.kv,.entry,.trip-hero-visual');
-    if(!img.hasAttribute('loading'))img.loading=priority?'eager':'lazy';
-    if(priority)img.fetchPriority='high';
-  });
-}
-function watchImages(){
-  if(imageObserver)return;
-  imageObserver=new MutationObserver(()=>{
-    cancelAnimationFrame(imageRaf);
-    imageRaf=requestAnimationFrame(()=>optimizeImages());
-  });
-  imageObserver.observe(document.body,{childList:true,subtree:true});
-}
+let imageObserver;
 async function mountTemplate(templateId=DEFAULT_TEMPLATE_ID){
   const next=getTemplatePreview(templateId);
   if(currentTemplateId===next.id&&document.body.children.length)return;
@@ -138,13 +121,12 @@ async function mountTemplate(templateId=DEFAULT_TEMPLATE_ID){
   document.documentElement.dataset.oeTemplate=next.id;
   document.documentElement.dataset.oeGuideLabel=next.id.indexOf('03')===0||next.id.indexOf('04')===0?'创作展指南':next.id.indexOf('05')===0||next.id.indexOf('06')===0?'观演秩序':next.id.indexOf('07')===0||next.id.indexOf('08')===0?'活动须知':'观展指南';
   document.body.dataset.oeTemplate=next.id;
-  watchImages();
+  imageObserver ??= watchImages(document.body);
   collections.invalidateCollections();
   const catalogueCss=catalogue?.catalogueBookStyle||'';
   const mobileTemplateCss=mobile?.teaPartyMobileFixes||'';
   runtimeStyle.textContent=currentPreview.style+sharedCss+runtimeGuestStyle+activityCss+runtimeTailStyle+templateCss+runtimeSuffixStyle+activityLayoutFixStyle+mapCarouselStyle+catalogueCss+mobileFixesStyle+mobileTemplateCss+setlistLayoutStyle+metaPillStyle+readableTypeStyle;
   document.body.innerHTML=currentPreview.body.replace('这不是后台功能，而是一种前台视觉表达。主办方只需要配置哪些企划需要展示，网站负责把它做得像活动场刊。','');
-  optimizeImages();
   if(needsMobileTemplateCss(next.id))document.querySelectorAll('.tp-site').forEach(site=>site.classList.remove('tp-nav-final','tp-nav-clean','tp-inner-clean','tp-breathe','tp-nav-last','tp-nav-last2','tp-nav-wide','tp-nav-tall','tp-tight-nav'));
   const sponsorSection=$('.sponsors')?.closest('section');if(sponsorSection)sponsorSection.id='sponsors';
 }
@@ -171,27 +153,6 @@ const showBooths=()=>router.showPage('booths');
 const collections=createCollections({...rendererContext,send,showBooths});
 const fields=createFields({...rendererContext,setModeState:next=>{mode=next},renderTickets:collections.renderTickets});
 const runtime=createRuntime(rendererContext);
-function applyReadableType(){
-  document.querySelectorAll('.oe-readable-type,.oe-readable-floor').forEach(el=>{const node=/** @type {HTMLElement} */(el);node.classList.remove('oe-readable-type','oe-readable-floor');node.style.removeProperty('font-size')});
-  const walker=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT),parents=new Set(),floorParents=new Set();
-  let node;
-  while((node=walker.nextNode())){
-    const text=node.nodeValue||'';
-    if(!text.trim()||!/[A-Za-z0-9\u3400-\u9fff]/.test(text))continue;
-    const el=node.parentElement;
-    if(!el||el.classList.contains('oe-readable-type'))continue;
-    if(el.closest('script,style,svg,textarea,input,select,option,[data-directory-saved],[data-wishlist-count],.guide-access-heading,.trip-intro>aside,.scrap-guest'))continue;
-    const inHeading=!!el.closest('h1,h2,h3,h4,h5,h6');
-    const style=getComputedStyle(el);
-    if(style.display==='none'||style.visibility==='hidden')continue;
-    const size=parseFloat(style.fontSize);
-    if(size>0&&size<12)floorParents.add(el);
-    if(size>0&&size<12&&!inHeading)parents.add(el);
-  }
-  floorParents.forEach(el=>{const node=/** @type {HTMLElement} */(el);node.classList.add('oe-readable-floor');node.style.setProperty('font-size','clamp(12px,1vw,14px)','important')});
-  if(!window.matchMedia('(min-width:821px)').matches)return;
-  parents.forEach(el=>{const node=/** @type {HTMLElement} */(el);node.classList.add('oe-readable-type');node.style.setProperty('font-size','clamp(14px,1.15vw,16px)','important')});
-}
 window.__oeApplyReadableType=applyReadableType;
 let readableTypeTimer=0;
 function scheduleReadableType(){

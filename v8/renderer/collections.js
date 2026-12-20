@@ -1,3 +1,4 @@
+import {configureImage} from './image-loading.js';
 import {createCollectionRender} from './collection-render.js';
 import {socialPlatformHost as guestPlatformHost, socialPlatformMeta as guestPlatformMeta, socialPlatformName as guestPlatformName} from '/v8/shared/social-platform.js';
 import {CUSTOM_PAGE_LAYOUTS} from '/v8/shared/custom-page-layouts.js';
@@ -14,12 +15,10 @@ export function createCollections({qs:$,qsa:qa,escapeHtml:esc,getState,getMode,s
   const mount=(name,fallback)=>$('[data-oe-mount="'+name+'"]')||(fallback?$(fallback):null);
   const {bindStreetFilter}=createStreetFilter({getState,qa,mount,showBooths});
 
-  function enhanceImages(){
-    qa('img[data-product-lightbox]').forEach(img=>{if(!img.hasAttribute('style'))img.style.cursor='zoom-in'});
-    qa('img').forEach(img=>{
-      if(!img.hasAttribute('loading'))img.setAttribute('loading','lazy');
-      if(!img.hasAttribute('decoding'))img.setAttribute('decoding','async');
-      if(img.dataset.oeImageGuard==='1')return;
+  function enhanceImages(root=document){
+    root.querySelectorAll('img:not([data-oe-image-guard])').forEach(img=>{
+      if(img.hasAttribute('data-product-lightbox')&&!img.hasAttribute('style'))img.style.cursor='zoom-in';
+      configureImage(img);
       img.dataset.oeImageGuard='1';
       // 所有内容图片都能点开放大（和 01/02 一样）
       if(!img.closest('[data-product-lightbox]')&&!img.closest('.spotlight-feature-art')&&!img.closest('.spotlight-tile-art')&&!img.closest('.cm-tile-art')&&!img.closest('#loader')&&!img.closest('.inspector')&&!img.closest('.sidebar')&&!(getState()?.templateId==='03-creator-market'&&img.closest('[data-directory-card][data-kind="product"]'))){
@@ -315,14 +314,14 @@ export function createCollections({qs:$,qsa:qa,escapeHtml:esc,getState,getMode,s
       box.dataset.directoryView=next;box.dataset.directoryPage='1';box.dataset.directorySaved='0';box.dataset.directoryBoothFilter='';box.dataset.directoryBoothLabel='';
       if(searchInput)searchInput.value=next==='products'?(box.dataset.productQuery||''):(box.dataset.boothQuery||'');
       box.querySelectorAll('[data-directory-view-btn]').forEach(x=>x.classList.toggle('active',x===btn));
-      box.querySelector('[data-directory-saved]')?.classList.remove('active');apply();enhanceImages();
+      box.querySelector('[data-directory-saved]')?.classList.remove('active');apply();enhanceImages(box);
     }));
     box.querySelectorAll('[data-view-booth-products]').forEach(btn=>btn.addEventListener('click',e=>{
       if(btn.disabled)return;e.preventDefault();e.stopPropagation();
       box.dataset.directoryView='products';box.dataset.directoryPage='1';box.dataset.directorySaved='0';box.dataset.directoryBoothFilter=btn.dataset.viewBoothProducts;box.dataset.directoryBoothLabel=btn.dataset.boothLabel||'';box.dataset.productQuery='';
       if(searchInput)searchInput.value='';
       box.querySelectorAll('[data-directory-view-btn]').forEach(x=>x.classList.toggle('active',x.dataset.directoryViewBtn==='products'));
-      box.querySelector('[data-directory-saved]')?.classList.remove('active');apply();enhanceImages();
+      box.querySelector('[data-directory-saved]')?.classList.remove('active');apply();enhanceImages(box);
     }));
     box.querySelector('[data-clear-booth-filter]')?.addEventListener('click',e=>{e.preventDefault();e.stopPropagation();box.dataset.directoryBoothFilter='';box.dataset.directoryBoothLabel='';box.dataset.directoryPage='1';apply()});
     box.querySelector('[data-directory-reset]')?.addEventListener('click',e=>{e.preventDefault();e.stopPropagation();box.dataset.directorySaved='0';box.dataset.directoryBoothFilter='';box.dataset.directoryBoothLabel='';box.dataset.directoryPage='1';if(box.dataset.directoryView==='products')box.dataset.productQuery='';else box.dataset.boothQuery='';if(searchInput)searchInput.value='';box.querySelector('[data-directory-saved]')?.classList.remove('active');apply()});
