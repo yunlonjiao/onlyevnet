@@ -19,8 +19,8 @@
     "studio/renderer/runtime-style/generated/base-deduped.js": 1,
     "studio/renderer/booth-directory.js": 1,
     "studio/renderer/booth-detail.js": 1,
-    "studio/renderer/export-runtime.js": 4,
     "studio/renderer/export-body.js": 2,
-    "studio/renderer/export-document.js": 3
+    "studio/renderer/export-document.js": 3,
+    "studio/visitor/entry.js": 4
   }
 }

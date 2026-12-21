@@ -4,7 +4,7 @@
  * Fails when a change adds a forbidden dependency or grows known structural debt.
  * Baselines may only be lowered: delete old rules instead of raising limits.
  */
-import { readdirSync, readFileSync, statSync } from 'node:fs';
+import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -82,7 +82,7 @@ if (genericSelectors.length < BASELINE_GENERIC_INSPECTOR) warnings.push(`generic
 const TEMPLATE_IDS = ['01-ip-only','02-scrapbook','03-creator-market','04-creator-catalogue','05-live-poster','06-band-live','07-tea-party','08-birthday'];
 const templateBaseline = JSON.parse(read(join(ROOT, 'tools/template-boundary-baseline.json')));
 const templateLiterals = {};
-for (const path of files.filter((file) => /\.js$/.test(file) && !rel(file).startsWith('studio/templates/') && rel(file) !== 'studio/shared/contracts.js')) {
+for (const path of files.filter((file) => /\.js$/.test(file) && !rel(file).startsWith('studio/templates/') && rel(file) !== 'studio/shared/contracts.js' && rel(file) !== 'studio/visitor/visitor-runtime.generated.js')) {
   const text = read(path);
   let count = 0;
   for (const id of TEMPLATE_IDS) count += text.split(id).length - 1;
@@ -96,20 +96,24 @@ for (const [file, count] of Object.entries(templateLiterals)) {
 if (templateTotal > templateBaseline.total) errors.push(`template-id literals grew in shared studio code: ${templateTotal} > ${templateBaseline.total}`);
 if (templateTotal < templateBaseline.total) warnings.push(`template-id literals reduced: ${templateTotal} < ${templateBaseline.total}; lower tools/template-boundary-baseline.json`);
 
-// export-runtime.js still embeds a hand-written visitor runtime. Until the remaining
-// interactions move to shared modules this size may only shrink (ratchet).
-const exportSource = read(join(ROOT, 'studio/renderer/export-runtime.js'));
-const runtimeStart = exportSource.indexOf('    const runtime=`');
-const runtimeEnd = runtimeStart >= 0 ? exportSource.indexOf('})();`;', runtimeStart) : -1;
-// Normalize CRLF so the size baseline is the same in LF checkouts and Windows working copies.
-const runtimeSlice = (runtimeEnd > runtimeStart ? exportSource.slice(runtimeStart, runtimeEnd) : '').replace(/\r\n/g, '\n');
-// Shared helpers injected with visitorSource() are the desired direction and are
-// not counted; only the remaining hand-written interaction code is ratcheted.
-const exportRuntimeLength = runtimeSlice.split('\n').filter((line) => !line.includes('${visitorSource(')).join('\n').length;
-const EXPORT_RUNTIME_BASELINE = 16650;
-if (!exportRuntimeLength) errors.push('export-runtime.js runtime literal marker not found; update check-architecture.mjs markers');
-else if (exportRuntimeLength > EXPORT_RUNTIME_BASELINE) errors.push(`export-runtime.js hand-written visitor runtime grew: ${exportRuntimeLength} > ${EXPORT_RUNTIME_BASELINE}`);
-else if (exportRuntimeLength < EXPORT_RUNTIME_BASELINE) warnings.push(`export-runtime.js hand-written visitor runtime reduced: ${exportRuntimeLength} < ${EXPORT_RUNTIME_BASELINE}; lower its baseline`);
+// The exported visitor runtime is a built bundle (studio/visitor/entry.js).
+// The export path must consume that artifact, never serialize functions into
+// the HTML again.
+const exportFiles = ['export.js', 'export-runtime.js', 'export-document.js', 'export-body.js'];
+for (const file of exportFiles) {
+  const source = read(join(ROOT, 'studio/renderer', file));
+  if (/visitorSource\(|\.toString\(\)\s*\.replace\(/.test(source)) {
+    errors.push(`visitor export path serializes a function again: studio/renderer/${file}`);
+  }
+}
+const exportRuntime = read(join(ROOT, 'studio/renderer/export-runtime.js'));
+if (!exportRuntime.includes('VISITOR_RUNTIME_SOURCE') || !exportRuntime.includes('OnlyEventVisitor.mountVisitor(')) {
+  errors.push('export-runtime.js must inline the built VISITOR_RUNTIME_SOURCE and call OnlyEventVisitor.mountVisitor');
+}
+const visitorEntry = read(join(ROOT, 'studio/visitor/entry.js'));
+if (!/export function mountVisitor\s*\(/.test(visitorEntry)) errors.push('studio/visitor/entry.js must export mountVisitor');
+if (!/return\s*\{\s*destroy\s*\(/.test(visitorEntry)) errors.push('studio/visitor/entry.js mountVisitor must return {destroy}');
+if (!existsSync(join(ROOT, 'studio/visitor/visitor-runtime.generated.js'))) errors.push('visitor runtime bundle is missing; run cloud/scripts/build-visitor-runtime.mjs');
 
 console.log('OnlyEvent architecture check');
 console.log(`  templates: ${templateFiles.length}`);
@@ -119,7 +123,7 @@ console.log(`  desktop: ${desktopFiles.length}`);
 console.log(`  generic Inspector selectors: ${genericSelectors.length} (baseline ${BASELINE_GENERIC_INSPECTOR})`);
 console.log(`  template-id literals in shared studio code: ${templateTotal} (baseline ${templateBaseline.total})`);
 console.log(`  studio/app.js: ${appLines} lines, ${appImports} imports (ceiling ${APP_LINE_BASELINE}/${APP_IMPORT_BASELINE})`);
-console.log(`  export-runtime.js hand-written runtime: ${exportRuntimeLength} chars (ceiling ${EXPORT_RUNTIME_BASELINE})`);
+console.log('  visitor runtime: bundled (studio/visitor/entry.js -> visitor-runtime.generated.js)');
 
 for (const message of warnings) console.log(`  warning: ${message}`);
 if (errors.length) {

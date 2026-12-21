@@ -9,6 +9,8 @@ import path from 'node:path';
 import {createHash} from 'node:crypto';
 import {build} from 'esbuild';
 import './generate-runtime-css.mjs';
+import {buildVisitorRuntime} from './build-visitor-runtime.mjs';
+await buildVisitorRuntime();
 const here=path.dirname(fileURLToPath(import.meta.url)),cloud=path.resolve(here,'..'),repo=path.resolve(cloud,'..'),out=path.join(cloud,'web');
 rmSync(out,{recursive:true,force:true});mkdirSync(out,{recursive:true});
 for(const dir of ['admin','studio','collect','signup']){

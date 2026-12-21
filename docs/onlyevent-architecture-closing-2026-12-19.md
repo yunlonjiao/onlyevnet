@@ -390,3 +390,24 @@
   duplication、contract 全部通过。architecture 当前：app.js 284 行 / 70 import，模板字面量 165，
   手写导出 runtime 16,650 字符。
 - 尚未做：visual-baseline 视觉快照、远程 CI、生产部署/迁移、真实设备验证；本轮只做了本地验证，未 push。
+## 20. 第二阶段 · 游客运行时独立化 R1（2026-12-21）
+
+- 先固定基线：新增 `quality/scripts/capture-visitor-baseline.mjs` + `tools/visitor-runtime-baseline.json`，
+  三跑取中位，记录八套模板预览就绪/JS 请求量/DOM/hero 以及导出 HTML/CSS/脚本/DOM。
+- 建立独立入口 `studio/visitor/entry.js` 导出 `mountVisitor({root, document, eventStatus, services}) → {destroy}`；
+  旧导出 runtime 中手写交互迁为真实 ES 模块代码，不再经 `Function#toString` 注入；入口自身 listener 与
+  发布时间刷新定时器纳入 destroy。helper 内部观察器/监听器清理仍待后续。
+- 新增 esbuild 构建入口 `cloud/scripts/build-visitor-runtime.mjs`，产出
+  `studio/visitor/visitor-runtime.generated.js`（IIFE 全局 `OnlyEventVisitor`，约 60 KB minified）；
+  导出只内联该产物 + JSON 快照并调用 `mountVisitor`；`sync-web` 构建前重建同一 bundle。
+- 守卫更新：`check-architecture` 移除旧 runtime 字符数基线，改为禁止导出链路再出现
+  `visitorSource(` / 函数字符串替换，并检查入口导出与 `{destroy}`、生成物存在；
+  `visitor-runtime-bundle.test.mjs` 检查 bundle 是否与源一致；`renderer-export.test` 改为直接验证共享
+  showBoothDetail / visitorBoothDetailHtml 与导出引用，不再解析旧字符串源码。
+- 回归修复：转换时曾把发布时间 interval 误放进 destroy 回调导致 9 个 scheduled-updates 失败，已改为
+  挂载立即启动并登记清理；随后全量 385 通过（103/110/90/82，21.1 分钟）。quality 单元 172、cloud
+  71 通过，静态门禁全绿。
+- 改造前后（同脚本、headless Chromium，局部参考值）：导出 HTML 235,618–401,765 字节，较基线下降
+  5%–9%；最大内联脚本下降 23%–24%（如 01：93,562 → 71,586）；导出 DOM 节点/正文长度不变。
+  预览路径本轮未切换到新 bundle，预览耗时差异不能归因于运行时改造。尚未拆 features/core 分包、
+  尚未完成预览接入与全量 destroy 清理，未声称最终目标达成。

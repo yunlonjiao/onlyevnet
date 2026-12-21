@@ -1,0 +1,318 @@
+{
+  "capturedAt": "2026-12-21T11:12:35.676Z",
+  "commit": "37158754",
+  "browser": "140.0.7339.16",
+  "viewport": {
+    "width": 1440,
+    "height": 900
+  },
+  "note": "Pre-visitor-bundle baseline: preview is the live Studio renderer; export is generated from the editor before any runtime-bundle change. Performance medians are local headless Chromium on Windows and are comparisons, not service-level promises.",
+  "templates": {
+    "01-ip-only": {
+      "preview": {
+        "readyMsMedian": 291,
+        "readyMs": [
+          291,
+          271,
+          527
+        ],
+        "jsRequests": 68,
+        "jsEncodedBytes": 338148,
+        "resourceCount": 69,
+        "domNodes": 627,
+        "textLength": 902,
+        "hero": {
+          "width": 1180,
+          "height": 720
+        },
+        "scrollWidth": 1180,
+        "clientWidth": 1180,
+        "loader": true
+      },
+      "export": {
+        "htmlBytes": 257594,
+        "inlineScriptCount": 2,
+        "inlineScriptBytes": 93754,
+        "inlineStyleBytes": 130669,
+        "externalScripts": [],
+        "largestInlineScriptBytes": 93562,
+        "legacySerializedRuntime": true,
+        "domNodes": 617,
+        "textLength": 926,
+        "hero": {
+          "width": 1440,
+          "height": 736
+        },
+        "scrollWidth": 1440,
+        "clientWidth": 1440
+      }
+    },
+    "02-scrapbook": {
+      "preview": {
+        "readyMsMedian": 538,
+        "readyMs": [
+          538,
+          594,
+          518
+        ],
+        "jsRequests": 76,
+        "jsEncodedBytes": 524937,
+        "resourceCount": 77,
+        "domNodes": 664,
+        "textLength": 1665,
+        "hero": {
+          "width": 1180,
+          "height": 1049
+        },
+        "scrollWidth": 1180,
+        "clientWidth": 1180,
+        "loader": true
+      },
+      "export": {
+        "htmlBytes": 423741,
+        "inlineScriptCount": 2,
+        "inlineScriptBytes": 93959,
+        "inlineStyleBytes": 291000,
+        "externalScripts": [],
+        "largestInlineScriptBytes": 93767,
+        "legacySerializedRuntime": true,
+        "domNodes": 655,
+        "textLength": 1634,
+        "hero": {
+          "width": 1440,
+          "height": 900
+        },
+        "scrollWidth": 1440,
+        "clientWidth": 1440
+      }
+    },
+    "03-creator-market": {
+      "preview": {
+        "readyMsMedian": 473,
+        "readyMs": [
+          294,
+          473,
+          484
+        ],
+        "jsRequests": 73,
+        "jsEncodedBytes": 412786,
+        "resourceCount": 74,
+        "domNodes": 420,
+        "textLength": 1117,
+        "hero": {
+          "width": 1180,
+          "height": 240
+        },
+        "scrollWidth": 1180,
+        "clientWidth": 1180,
+        "loader": true
+      },
+      "export": {
+        "htmlBytes": 292657,
+        "inlineScriptCount": 2,
+        "inlineScriptBytes": 92987,
+        "inlineStyleBytes": 173200,
+        "externalScripts": [],
+        "largestInlineScriptBytes": 92795,
+        "legacySerializedRuntime": true,
+        "domNodes": 416,
+        "textLength": 1117,
+        "hero": {
+          "width": 1440,
+          "height": 240
+        },
+        "scrollWidth": 1440,
+        "clientWidth": 1440
+      }
+    },
+    "04-creator-catalogue": {
+      "preview": {
+        "readyMsMedian": 514,
+        "readyMs": [
+          514,
+          579,
+          246
+        ],
+        "jsRequests": 74,
+        "jsEncodedBytes": 425719,
+        "resourceCount": 75,
+        "domNodes": 97,
+        "textLength": 94,
+        "hero": null,
+        "scrollWidth": 1180,
+        "clientWidth": 1180,
+        "loader": true
+      },
+      "export": {
+        "htmlBytes": 261988,
+        "inlineScriptCount": 2,
+        "inlineScriptBytes": 93613,
+        "inlineStyleBytes": 163285,
+        "externalScripts": [],
+        "largestInlineScriptBytes": 93421,
+        "legacySerializedRuntime": true,
+        "domNodes": 99,
+        "textLength": 94,
+        "hero": null,
+        "scrollWidth": 1440,
+        "clientWidth": 1440
+      }
+    },
+    "05-live-poster": {
+      "preview": {
+        "readyMsMedian": 505,
+        "readyMs": [
+          505,
+          513,
+          276
+        ],
+        "jsRequests": 78,
+        "jsEncodedBytes": 416695,
+        "resourceCount": 79,
+        "domNodes": 379,
+        "textLength": 2252,
+        "hero": {
+          "width": 1180,
+          "height": 690
+        },
+        "scrollWidth": 1180,
+        "clientWidth": 1180,
+        "loader": false
+      },
+      "export": {
+        "htmlBytes": 277319,
+        "inlineScriptCount": 2,
+        "inlineScriptBytes": 92842,
+        "inlineStyleBytes": 164770,
+        "externalScripts": [],
+        "largestInlineScriptBytes": 92650,
+        "legacySerializedRuntime": true,
+        "domNodes": 378,
+        "textLength": 2221,
+        "hero": {
+          "width": 1440,
+          "height": 690
+        },
+        "scrollWidth": 1440,
+        "clientWidth": 1440
+      }
+    },
+    "06-band-live": {
+      "preview": {
+        "readyMsMedian": 553,
+        "readyMs": [
+          553,
+          597,
+          500
+        ],
+        "jsRequests": 82,
+        "jsEncodedBytes": 411115,
+        "resourceCount": 83,
+        "domNodes": 431,
+        "textLength": 1483,
+        "hero": {
+          "width": 405,
+          "height": 1049
+        },
+        "scrollWidth": 1180,
+        "clientWidth": 1180,
+        "loader": false
+      },
+      "export": {
+        "htmlBytes": 272551,
+        "inlineScriptCount": 2,
+        "inlineScriptBytes": 90866,
+        "inlineStyleBytes": 160226,
+        "externalScripts": [],
+        "largestInlineScriptBytes": 90674,
+        "legacySerializedRuntime": true,
+        "domNodes": 430,
+        "textLength": 1452,
+        "hero": {
+          "width": 496,
+          "height": 900
+        },
+        "scrollWidth": 1440,
+        "clientWidth": 1440
+      }
+    },
+    "07-tea-party": {
+      "preview": {
+        "readyMsMedian": 492,
+        "readyMs": [
+          501,
+          480,
+          492
+        ],
+        "jsRequests": 77,
+        "jsEncodedBytes": 411136,
+        "resourceCount": 78,
+        "domNodes": 457,
+        "textLength": 576,
+        "hero": {
+          "width": 954,
+          "height": 675
+        },
+        "scrollWidth": 1180,
+        "clientWidth": 1180,
+        "loader": false
+      },
+      "export": {
+        "htmlBytes": 276444,
+        "inlineScriptCount": 2,
+        "inlineScriptBytes": 91567,
+        "inlineStyleBytes": 161229,
+        "externalScripts": [],
+        "largestInlineScriptBytes": 91375,
+        "legacySerializedRuntime": true,
+        "domNodes": 456,
+        "textLength": 569,
+        "hero": {
+          "width": 954,
+          "height": 675
+        },
+        "scrollWidth": 1440,
+        "clientWidth": 1440
+      }
+    },
+    "08-birthday": {
+      "preview": {
+        "readyMsMedian": 547,
+        "readyMs": [
+          622,
+          547,
+          494
+        ],
+        "jsRequests": 78,
+        "jsEncodedBytes": 417673,
+        "resourceCount": 79,
+        "domNodes": 473,
+        "textLength": 760,
+        "hero": {
+          "width": 1180,
+          "height": 729
+        },
+        "scrollWidth": 1180,
+        "clientWidth": 1180,
+        "loader": false
+      },
+      "export": {
+        "htmlBytes": 282822,
+        "inlineScriptCount": 2,
+        "inlineScriptBytes": 91399,
+        "inlineStyleBytes": 166371,
+        "externalScripts": [],
+        "largestInlineScriptBytes": 91207,
+        "legacySerializedRuntime": true,
+        "domNodes": 472,
+        "textLength": 762,
+        "hero": {
+          "width": 1440,
+          "height": 729
+        },
+        "scrollWidth": 1440,
+        "clientWidth": 1440
+      }
+    }
+  }
+}

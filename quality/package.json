@@ -20,6 +20,8 @@
     "css:ratchet": "node ../tools/check-important-baseline.mjs",
     "dup:check": "node ../tools/check-duplication.mjs",
     "architecture": "node ../tools/check-architecture.mjs",
+    "build:visitor": "node ../cloud/scripts/build-visitor-runtime.mjs",
+    "baseline:visitor": "node ./scripts/capture-visitor-baseline.mjs",
     "smoke:01": "node ./scripts/smoke-01.mjs"
   },
   "devDependencies": {
