@@ -54,7 +54,11 @@ export async function buildVisitorRuntime({check = false} = {}) {
   // export artifact.
   const split = await build({
     absWorkingDir: repo,
-    entryPoints: [entry],
+    entryPoints: {
+      'visitor-core': entry,
+      'template-runtime': path.join(repo, 'studio/visitor/template-runtime.js'),
+      'editor-bridge': path.join(repo, 'studio/renderer/editor-events.js')
+    },
     bundle: true,
     minify: true,
     format: 'esm',
@@ -63,8 +67,8 @@ export async function buildVisitorRuntime({check = false} = {}) {
     target: 'esnext',
     charset: 'utf8',
     legalComments: 'none',
+    banner: {js: '// @ts-nocheck'},
     outdir: splitDir,
-    entryNames: 'visitor-core',
     chunkNames: 'visitor-features-[hash]',
     write: false,
     metafile: true,
@@ -91,9 +95,9 @@ export async function buildVisitorRuntime({check = false} = {}) {
     for (const file of files) writeFileSync(file.path, file.text, 'utf8');
     writeFileSync(path.join(splitDir, 'manifest.json'), JSON.stringify({
       generatedBy: 'cloud/scripts/build-visitor-runtime.mjs',
-      entry: 'visitor-core.js',
-      chunks: files.filter(file => path.basename(file.path) !== 'visitor-core.js').map(file => path.basename(file.path)).sort(),
-      note: 'ESM split build. visitor-core statically imports only the shared chunk; feature chunks are conditional dynamic imports from studio/visitor/features.js.'
+      entries: files.filter(file => /^(?:visitor-core|template-runtime|editor-bridge)\.js$/.test(path.basename(file.path))).map(file => path.basename(file.path)).sort(),
+      chunks: files.filter(file => !/^(?:visitor-core|template-runtime|editor-bridge)\.js$/.test(path.basename(file.path))).map(file => path.basename(file.path)).sort(),
+      note: 'ESM split build. Entry artifacts: visitor-core, template-runtime, editor-bridge. Shared chunks are imported by entries; feature chunks are conditional dynamic imports from studio/visitor/features.js.'
     }, null, 2) + '\n', 'utf8');
     console.log('split visitor runtime: ' + files.map(file => path.basename(file.path) + '=' + Buffer.byteLength(file.text)).join(', '));
   }

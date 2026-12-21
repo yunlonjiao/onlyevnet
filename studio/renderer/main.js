@@ -20,7 +20,7 @@ import {createParticipation} from '/studio/renderer/participation.js';
 import {createRouter} from '/studio/renderer/router.js';
 import {createFields} from '/studio/renderer/fields.js';
 import {createRuntime} from '/studio/renderer/runtime.js';
-import {bindEditorEvents} from '/studio/renderer/editor-events.js';
+import {bindEditorEvents} from '/studio/visitor/generated/editor-bridge.js';
 import {validateRendererContext} from '/studio/renderer/context.js';
 import {mapCarouselStyle} from '/studio/renderer/map-carousel.js';
 import {mobileFixesStyle} from '/studio/renderer/runtime-style/mobile-fixes.js';

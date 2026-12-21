@@ -491,3 +491,22 @@
 - 仍未完成：template-runtime 仍静态进入 core chunk（不是独立构建产物）、editor-bridge 仍是现有
   `studio/renderer/editor-events.js`（未单独产物化）；live editor iframe 的 OE_SET_MODE preview / embedPreview
   仍是旧路径；首屏性能专项对比、视觉/动画专项回归仍未做。
+## 26. 第二阶段 · 四个构建入口产物（2026-12-21）
+
+- split ESM 构建改为多入口：`visitor-core`（studio/visitor/entry.js）、`template-runtime`
+  （studio/visitor/template-runtime.js）、`editor-bridge`（studio/renderer/editor-events.js），
+  esbuild 继续自动切出共享 chunk（`visitor-features-<hash>.js`）和按需 feature chunk。
+  清单中 entries 现在是 `editor-bridge.js / template-runtime.js / visitor-core.js`。
+- `studio/renderer/main.js` 的 `bindEditorEvents` 导入改为构建产物
+  `/studio/visitor/generated/editor-bridge.js`；源码 `editor-events.js` 作为构建输入保留。
+  `template-runtime.js` 是 126 字节的 re-export 入口，实际模板判定函数被 esbuild 放进
+  core 同时导入的共享 chunk（`visitor-features-PJRA4U7A.js`，144 字节）以避免重复。
+- esbuild 为生成 split 产物加 `// @ts-nocheck` banner（源码仍由六个 typecheck 工程覆盖；
+  否则 main 导入生成 editor-bridge 会让 tsc 检查压缩 chunk 报 Element 属性错误）。
+  `quality/tsconfig.json` 与 architecture 模板字面量统计都排除了 `studio/visitor/generated/**`。
+- 产物大小（当前）：visitor-core 21,028；template-runtime 126；editor-bridge 9,394；
+  共享/feature chunk 从 144 到 32,427 字节。正式导出仍用单文件 IIFE（76,869 字节）。
+- 验证：全量浏览器回归 **387 通过**（103/110/90/84，24.6 分钟，0 失败）；全部静态门禁、unit 172、
+  cloud 71 通过。`build-visitor-runtime.mjs --check` 在仓库根与 quality 目录均稳定通过。
+- 仍未完成：live editor iframe 的 `OE_SET_MODE preview` / `embed=preview` 旧过程序路径；首屏性能正式
+  对比、视觉/动画专项回归；`template-runtime.js` 入口本身不是 core 直接 import 的模块（实际代码在共享 chunk）。

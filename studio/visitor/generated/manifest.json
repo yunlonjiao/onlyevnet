@@ -1,14 +1,20 @@
 {
   "generatedBy": "cloud/scripts/build-visitor-runtime.mjs",
-  "entry": "visitor-core.js",
-  "chunks": [
-    "visitor-features-5CLWUJNL.js",
-    "visitor-features-66PXAS6L.js",
-    "visitor-features-7IRYGAC3.js",
-    "visitor-features-M2HLIM5W.js",
-    "visitor-features-MENPZAN2.js",
-    "visitor-features-SNVI7XRR.js",
-    "visitor-features-YPAYV7UE.js"
+  "entries": [
+    "editor-bridge.js",
+    "template-runtime.js",
+    "visitor-core.js"
   ],
-  "note": "ESM split build. visitor-core statically imports only the shared chunk; feature chunks are conditional dynamic imports from studio/visitor/features.js."
+  "chunks": [
+    "visitor-features-22ILJJLD.js",
+    "visitor-features-AIKLE2I7.js",
+    "visitor-features-DIDAWZY6.js",
+    "visitor-features-GPMLCX3J.js",
+    "visitor-features-O45BJQE6.js",
+    "visitor-features-PC5OCWZI.js",
+    "visitor-features-PJRA4U7A.js",
+    "visitor-features-QAHDFV3T.js",
+    "visitor-features-UKAAAOT2.js"
+  ],
+  "note": "ESM split build. Entry artifacts: visitor-core, template-runtime, editor-bridge. Shared chunks are imported by entries; feature chunks are conditional dynamic imports from studio/visitor/features.js."
 }
