@@ -630,3 +630,21 @@
   0 失败）；全部静态门禁（architecture/css/dup/typecheck 系列/contract/unit 173）通过。
 - 仍未做：mobile hide 的 `OE_SET_MODE preview` 运行时切换仍是旧 preview 绑定；进入编辑时 live iframe 仍使用旧 main
   编辑器路径（本次只接管 embed=preview 入口）。首屏性能与动画专项同前。
+## 36. 第二阶段收尾清单（2026-12-22）
+
+- Visitor Runtime：`studio/visitor/entry.js` 独立 mount/destroy；core / features / template-runtime /
+  editor-bridge 四类 split 产物 + inline IIFE 导出产物由 `build-visitor-runtime.mjs --check` 守护；
+  `Function#toString` / visitorSource 序列化已移除（见结构测试与 architecture 门禁）。
+- 接入面：独立 `/preview`（同文档 takeover）、模板画廊 `embed=preview`（同一 run时接管）、正式导出 HTML。
+  结构守卫覆盖拆分 laziness / canonical renderer URL / 禁止函数序列化。
+- 证据：全量浏览器回归 387 通过（103/110/90/84，24.6 分钟）；static gates（architecture/css/dup/typecheck 系列/
+  contract）通过；unit 173；cloud 71 + cloud npm test 通过；`tools/visitor-preview-load.json`（性能）、
+  `tools/visitor-preview-visual.json`（16 张 8 模板×双宽截图 diff）、`tools/visitor-runtime-baseline.json`。
+- 性能前后（最后记录）：平均 loading 358→384ms（+7%），ready 383→402ms（+5%）；同会话 baseline 重测为
+  340/360 → +13%/+12%，测量有波动。字节 499,632→511,928（+2.4%），请求 111→114。
+- 未验证/边界（不阻塞本阶段交付，已如实记录）：
+  - mobile hide 触发的 `OE_SET_MODE preview` 运行时切换仍使用旧 preview 绑定（独立预览与 embed=preview 已走
+    Visitor Runtime；编辑进入后的 live iframe 仍为旧 main + editor bridge）。
+  - 首屏时间仍比同会话 baseline 高约 10–15%，残余主要来自旧 renderer 先渲染 + visitor features 二次挂载/measure。
+  - 动画时序/loader 逐帧对照未单独做；已有入口动画相关浏览器测试通过。
+  - 视觉截图 01/03 会因随机 spotlight/street 内容变化；02 回归已修复并消除。
