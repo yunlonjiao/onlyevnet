@@ -101,7 +101,8 @@ if (templateTotal < templateBaseline.total) warnings.push(`template-id literals 
 const exportSource = read(join(ROOT, 'studio/renderer/export-runtime.js'));
 const runtimeStart = exportSource.indexOf('    const runtime=`');
 const runtimeEnd = runtimeStart >= 0 ? exportSource.indexOf('})();`;', runtimeStart) : -1;
-const runtimeSlice = runtimeEnd > runtimeStart ? exportSource.slice(runtimeStart, runtimeEnd) : '';
+// Normalize CRLF so the size baseline is the same in LF checkouts and Windows working copies.
+const runtimeSlice = (runtimeEnd > runtimeStart ? exportSource.slice(runtimeStart, runtimeEnd) : '').replace(/\r\n/g, '\n');
 // Shared helpers injected with visitorSource() are the desired direction and are
 // not counted; only the remaining hand-written interaction code is ratcheted.
 const exportRuntimeLength = runtimeSlice.split('\n').filter((line) => !line.includes('${visitorSource(')).join('\n').length;
