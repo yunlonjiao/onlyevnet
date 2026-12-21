@@ -219,7 +219,7 @@
     }
   },
   "after": {
-    "capturedAt": "2026-12-21T16:10:52.730Z",
+    "capturedAt": "2026-12-21T16:12:31.751Z",
     "sourceRoot": "C:\\Users\\32224\\Documents\\GitHub\\onlyevnet",
     "viewport": {
       "width": 1440,
@@ -228,208 +228,208 @@
     "note": "Local headless Chromium preview tab; 3 runs, median. loadingMs = until #pvLoading hidden; readyMs = until visitor body[data-oe-ready] attached.",
     "templates": {
       "01-ip-only": {
-        "loadingMsMedian": 457,
-        "readyMsMedian": 475,
+        "loadingMsMedian": 461,
+        "readyMsMedian": 484,
         "scriptResponses": 106,
         "scriptBytes": 430259,
         "runs": [
           {
-            "loadingMs": 499,
-            "readyMs": 523,
+            "loadingMs": 593,
+            "readyMs": 622,
             "scriptResponses": 106,
             "scriptBytes": 430259
           },
           {
-            "loadingMs": 431,
-            "readyMs": 449,
+            "loadingMs": 461,
+            "readyMs": 484,
             "scriptResponses": 106,
             "scriptBytes": 430259
           },
           {
-            "loadingMs": 457,
-            "readyMs": 475,
+            "loadingMs": 448,
+            "readyMs": 473,
             "scriptResponses": 106,
             "scriptBytes": 430259
           }
         ]
       },
       "02-scrapbook": {
-        "loadingMsMedian": 462,
-        "readyMsMedian": 480,
+        "loadingMsMedian": 451,
+        "readyMsMedian": 469,
         "scriptResponses": 114,
         "scriptBytes": 617048,
         "runs": [
           {
-            "loadingMs": 462,
-            "readyMs": 480,
+            "loadingMs": 541,
+            "readyMs": 560,
             "scriptResponses": 114,
             "scriptBytes": 617048
           },
           {
-            "loadingMs": 465,
-            "readyMs": 485,
+            "loadingMs": 451,
+            "readyMs": 469,
             "scriptResponses": 114,
             "scriptBytes": 617048
           },
           {
-            "loadingMs": 417,
-            "readyMs": 435,
+            "loadingMs": 439,
+            "readyMs": 463,
             "scriptResponses": 114,
             "scriptBytes": 617048
           }
         ]
       },
       "03-creator-market": {
-        "loadingMsMedian": 437,
-        "readyMsMedian": 455,
+        "loadingMsMedian": 346,
+        "readyMsMedian": 367,
         "scriptResponses": 111,
         "scriptBytes": 504897,
         "runs": [
           {
-            "loadingMs": 360,
-            "readyMs": 377,
+            "loadingMs": 317,
+            "readyMs": 340,
             "scriptResponses": 111,
             "scriptBytes": 504897
           },
           {
-            "loadingMs": 437,
-            "readyMs": 455,
+            "loadingMs": 420,
+            "readyMs": 437,
             "scriptResponses": 111,
             "scriptBytes": 504897
           },
           {
-            "loadingMs": 439,
-            "readyMs": 458,
+            "loadingMs": 346,
+            "readyMs": 367,
             "scriptResponses": 111,
             "scriptBytes": 504897
           }
         ]
       },
       "04-creator-catalogue": {
-        "loadingMsMedian": 396,
-        "readyMsMedian": 417,
+        "loadingMsMedian": 369,
+        "readyMsMedian": 389,
         "scriptResponses": 112,
         "scriptBytes": 518154,
         "runs": [
           {
-            "loadingMs": 398,
-            "readyMs": 417,
+            "loadingMs": 385,
+            "readyMs": 402,
             "scriptResponses": 112,
             "scriptBytes": 518154
           },
           {
-            "loadingMs": 355,
-            "readyMs": 375,
+            "loadingMs": 369,
+            "readyMs": 389,
             "scriptResponses": 112,
             "scriptBytes": 518154
           },
           {
-            "loadingMs": 396,
-            "readyMs": 421,
+            "loadingMs": 335,
+            "readyMs": 353,
             "scriptResponses": 112,
             "scriptBytes": 518154
           }
         ]
       },
       "05-live-poster": {
-        "loadingMsMedian": 469,
-        "readyMsMedian": 484,
+        "loadingMsMedian": 414,
+        "readyMsMedian": 431,
         "scriptResponses": 116,
         "scriptBytes": 508806,
         "runs": [
           {
-            "loadingMs": 455,
-            "readyMs": 470,
+            "loadingMs": 443,
+            "readyMs": 465,
             "scriptResponses": 116,
             "scriptBytes": 508806
           },
           {
-            "loadingMs": 469,
-            "readyMs": 484,
+            "loadingMs": 396,
+            "readyMs": 409,
             "scriptResponses": 116,
             "scriptBytes": 508806
           },
           {
-            "loadingMs": 470,
-            "readyMs": 489,
+            "loadingMs": 414,
+            "readyMs": 431,
             "scriptResponses": 116,
             "scriptBytes": 508806
           }
         ]
       },
       "06-band-live": {
-        "loadingMsMedian": 494,
-        "readyMsMedian": 519,
+        "loadingMsMedian": 334,
+        "readyMsMedian": 358,
         "scriptResponses": 120,
         "scriptBytes": 503226,
         "runs": [
           {
-            "loadingMs": 494,
-            "readyMs": 519,
+            "loadingMs": 334,
+            "readyMs": 358,
             "scriptResponses": 120,
             "scriptBytes": 503226
           },
           {
-            "loadingMs": 453,
-            "readyMs": 471,
+            "loadingMs": 328,
+            "readyMs": 345,
             "scriptResponses": 120,
             "scriptBytes": 503226
           },
           {
-            "loadingMs": 525,
-            "readyMs": 557,
+            "loadingMs": 419,
+            "readyMs": 439,
             "scriptResponses": 120,
             "scriptBytes": 503226
           }
         ]
       },
       "07-tea-party": {
-        "loadingMsMedian": 471,
-        "readyMsMedian": 494,
+        "loadingMsMedian": 347,
+        "readyMsMedian": 365,
         "scriptResponses": 115,
         "scriptBytes": 503247,
         "runs": [
           {
-            "loadingMs": 601,
-            "readyMs": 619,
+            "loadingMs": 372,
+            "readyMs": 389,
             "scriptResponses": 115,
             "scriptBytes": 503247
           },
           {
-            "loadingMs": 471,
-            "readyMs": 494,
+            "loadingMs": 316,
+            "readyMs": 336,
             "scriptResponses": 115,
             "scriptBytes": 503247
           },
           {
-            "loadingMs": 382,
-            "readyMs": 398,
+            "loadingMs": 347,
+            "readyMs": 365,
             "scriptResponses": 115,
             "scriptBytes": 503247
           }
         ]
       },
       "08-birthday": {
-        "loadingMsMedian": 462,
-        "readyMsMedian": 481,
+        "loadingMsMedian": 434,
+        "readyMsMedian": 451,
         "scriptResponses": 116,
         "scriptBytes": 509784,
         "runs": [
           {
-            "loadingMs": 413,
-            "readyMs": 430,
+            "loadingMs": 417,
+            "readyMs": 436,
             "scriptResponses": 116,
             "scriptBytes": 509784
           },
           {
-            "loadingMs": 467,
-            "readyMs": 484,
+            "loadingMs": 434,
+            "readyMs": 451,
             "scriptResponses": 116,
             "scriptBytes": 509784
           },
           {
-            "loadingMs": 462,
-            "readyMs": 481,
+            "loadingMs": 481,
+            "readyMs": 498,
             "scriptResponses": 116,
             "scriptBytes": 509784
           }
@@ -440,11 +440,11 @@
   "summary": {
     "loadingMsMedian": [
       358,
-      456
+      395
     ],
     "readyMsMedian": [
       383,
-      476
+      414
     ],
     "scriptResponses": [
       111,
@@ -457,5 +457,239 @@
   },
   "previousAttempt": {
     "note": "srcdoc replace: +41% loading; externalized modules across new document made it worse; same-document mount replaced that attempt."
-  }
+  },
+  "beforeRecheck": {
+    "capturedAt": "2026-12-21T16:11:55.713Z",
+    "sourceRoot": "C:\\Users\\32224\\AppData\\Local\\Temp\\oe-previsitor-perf",
+    "note": "Same-session re-measurement of the pre-refactor worktree for time-of-day comparison.",
+    "templates": {
+      "01-ip-only": {
+        "loadingMsMedian": 363,
+        "readyMsMedian": 387,
+        "scriptResponses": 103,
+        "scriptBytes": 418769,
+        "runs": [
+          {
+            "loadingMs": 410,
+            "readyMs": 440,
+            "scriptResponses": 103,
+            "scriptBytes": 418769
+          },
+          {
+            "loadingMs": 363,
+            "readyMs": 387,
+            "scriptResponses": 103,
+            "scriptBytes": 418769
+          },
+          {
+            "loadingMs": 308,
+            "readyMs": 338,
+            "scriptResponses": 103,
+            "scriptBytes": 418769
+          }
+        ]
+      },
+      "02-scrapbook": {
+        "loadingMsMedian": 373,
+        "readyMsMedian": 395,
+        "scriptResponses": 111,
+        "scriptBytes": 605637,
+        "runs": [
+          {
+            "loadingMs": 338,
+            "readyMs": 354,
+            "scriptResponses": 111,
+            "scriptBytes": 605637
+          },
+          {
+            "loadingMs": 390,
+            "readyMs": 424,
+            "scriptResponses": 111,
+            "scriptBytes": 605637
+          },
+          {
+            "loadingMs": 373,
+            "readyMs": 395,
+            "scriptResponses": 111,
+            "scriptBytes": 605637
+          }
+        ]
+      },
+      "03-creator-market": {
+        "loadingMsMedian": 317,
+        "readyMsMedian": 337,
+        "scriptResponses": 108,
+        "scriptBytes": 492538,
+        "runs": [
+          {
+            "loadingMs": 313,
+            "readyMs": 329,
+            "scriptResponses": 108,
+            "scriptBytes": 492538
+          },
+          {
+            "loadingMs": 321,
+            "readyMs": 340,
+            "scriptResponses": 108,
+            "scriptBytes": 492538
+          },
+          {
+            "loadingMs": 317,
+            "readyMs": 337,
+            "scriptResponses": 108,
+            "scriptBytes": 492538
+          }
+        ]
+      },
+      "04-creator-catalogue": {
+        "loadingMsMedian": 310,
+        "readyMsMedian": 324,
+        "scriptResponses": 109,
+        "scriptBytes": 505116,
+        "runs": [
+          {
+            "loadingMs": 336,
+            "readyMs": 356,
+            "scriptResponses": 109,
+            "scriptBytes": 505116
+          },
+          {
+            "loadingMs": 310,
+            "readyMs": 324,
+            "scriptResponses": 109,
+            "scriptBytes": 505116
+          },
+          {
+            "loadingMs": 305,
+            "readyMs": 324,
+            "scriptResponses": 109,
+            "scriptBytes": 505116
+          }
+        ]
+      },
+      "05-live-poster": {
+        "loadingMsMedian": 350,
+        "readyMsMedian": 371,
+        "scriptResponses": 113,
+        "scriptBytes": 496339,
+        "runs": [
+          {
+            "loadingMs": 350,
+            "readyMs": 371,
+            "scriptResponses": 113,
+            "scriptBytes": 496339
+          },
+          {
+            "loadingMs": 555,
+            "readyMs": 573,
+            "scriptResponses": 113,
+            "scriptBytes": 496339
+          },
+          {
+            "loadingMs": 342,
+            "readyMs": 359,
+            "scriptResponses": 113,
+            "scriptBytes": 496339
+          }
+        ]
+      },
+      "06-band-live": {
+        "loadingMsMedian": 339,
+        "readyMsMedian": 360,
+        "scriptResponses": 117,
+        "scriptBytes": 490683,
+        "runs": [
+          {
+            "loadingMs": 348,
+            "readyMs": 374,
+            "scriptResponses": 117,
+            "scriptBytes": 490683
+          },
+          {
+            "loadingMs": 335,
+            "readyMs": 357,
+            "scriptResponses": 117,
+            "scriptBytes": 490683
+          },
+          {
+            "loadingMs": 339,
+            "readyMs": 360,
+            "scriptResponses": 117,
+            "scriptBytes": 490683
+          }
+        ]
+      },
+      "07-tea-party": {
+        "loadingMsMedian": 310,
+        "readyMsMedian": 328,
+        "scriptResponses": 112,
+        "scriptBytes": 490631,
+        "runs": [
+          {
+            "loadingMs": 299,
+            "readyMs": 318,
+            "scriptResponses": 112,
+            "scriptBytes": 490631
+          },
+          {
+            "loadingMs": 310,
+            "readyMs": 328,
+            "scriptResponses": 112,
+            "scriptBytes": 490631
+          },
+          {
+            "loadingMs": 375,
+            "readyMs": 403,
+            "scriptResponses": 112,
+            "scriptBytes": 490631
+          }
+        ]
+      },
+      "08-birthday": {
+        "loadingMsMedian": 355,
+        "readyMsMedian": 378,
+        "scriptResponses": 113,
+        "scriptBytes": 497339,
+        "runs": [
+          {
+            "loadingMs": 345,
+            "readyMs": 367,
+            "scriptResponses": 113,
+            "scriptBytes": 497339
+          },
+          {
+            "loadingMs": 384,
+            "readyMs": 406,
+            "scriptResponses": 113,
+            "scriptBytes": 497339
+          },
+          {
+            "loadingMs": 355,
+            "readyMs": 378,
+            "scriptResponses": 113,
+            "scriptBytes": 497339
+          }
+        ]
+      }
+    }
+  },
+  "beforeRecheckSummary": {
+    "loadingMsMedian": [
+      340,
+      395
+    ],
+    "readyMsMedian": [
+      360,
+      414
+    ],
+    "scriptResponses": [
+      111,
+      114
+    ],
+    "scriptBytes": [
+      499632,
+      511928
+    ]
+  },
+  "preloadNote": "After early module preload + legacy observer/timer cleanup; same-session baseline recheck included."
 }

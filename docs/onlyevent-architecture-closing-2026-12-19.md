@@ -568,3 +568,15 @@
 - 回归：全量浏览器 **387 通过**（103/110/90/84，23.8 分钟，0 失败）；静态门禁/unit/cloud 通过（见提交）。
 - 性能之后复测（最新一次）：loading 358→456ms，ready 383→476ms；同修复后另一次为 435/455ms，波动较大。
   仍高于改造前 baseline，但字节差 2.4% 不变；首屏性能目标仍未完全满足。
+## 31. 第二阶段 · 预览提前预载 visitor 模块（2026-12-22）
+
+- 在 preview 收到 `OE_READY`（尚未发 INIT_STATE）时先在该 iframe document 里 `<script type=module>` import
+  `/studio/visitor/generated/visitor-core.js`，与旧 renderer 应用 state 的工作重叠；ACK 后注入的 mount module
+  从同一 document module map 重用已加载模块，不再等旧 renderer 完成后才开始下载。
+- 复测（`measure-preview-load.mjs`，3 次取中位）：与原记录 baseline 对比 loading 358→395ms（+10%）、
+  ready 383→414ms（+8%）；与同会话重测的 baseline 340/360 对比为 +16%/+15%。脚本字节 499,632→511,928
+  （+2.4%）、响应 111→114 不变。`tools/visitor-preview-load.json` 已更新 after 与 beforeRecheck。
+- 验证：全量浏览器回归 **387 通过**（103/110/90/84，24.1 分钟，0 失败）；checklist-complete 与
+  production-features 16 项在改动后先通过。视觉修复 (README前节) 未改 DOM/行为。
+- 仍未满足“首屏不出现明显退化”：剩约 30–55ms 中位差，主要是旧 renderer 完成后再挂 visitor features 的
+  二次挂载/measuring；后续可评估保留已挂载 feature handler 或轻量预览渲染入口。

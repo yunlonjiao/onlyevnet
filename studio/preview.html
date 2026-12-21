@@ -74,7 +74,7 @@ body.embed .pv-bar{display:none}
   setTimeout(() => { const small = loadingEl?.querySelector('small'); if (small && loadingEl && !loadingEl.hidden) small.textContent = '模板较大，仍在加载…'; }, 3000);
 
   const session = (crypto.randomUUID?.() || (Date.now().toString(36) + Math.random().toString(36).slice(2)));
-  let acked = false, attempts = 0, retryTimer = 0, upgrading = false, pendingSnapshot = null;
+  let acked = false, attempts = 0, retryTimer = 0, upgrading = false, pendingSnapshot = null, visitorPreloaded = false;
   const timer = setTimeout(() => { if (!acked) { hideLoading(); fail.style.display = 'block'; } }, 12000);
 
   const postState = () => {
@@ -87,6 +87,17 @@ body.embed .pv-bar{display:none}
     if (acked) return;
     clearTimeout(timer);
     postState();
+  };
+  const preloadVisitor = () => {
+    if (visitorPreloaded) return;
+    visitorPreloaded = true;
+    try {
+      const doc = frame.contentDocument;
+      const script = doc.createElement('script');
+      script.type = 'module';
+      script.textContent = 'import "/studio/visitor/generated/visitor-core.js";';
+      (doc.head || doc.documentElement).appendChild(script);
+    } catch (error) {}
   };
 
   window.addEventListener('message', (event) => {
@@ -107,6 +118,9 @@ body.embed .pv-bar{display:none}
       return;
     }
     if (m.type !== 'OE_READY') return;
+    // Start fetching the visitor module while the legacy renderer is applying
+    // the initial state; the later mount imports from the same document cache.
+    preloadVisitor();
     sendState();
   });
   // Keep the already rendered document and replace only the legacy listeners.
