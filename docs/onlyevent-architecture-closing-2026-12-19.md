@@ -611,3 +611,22 @@
   387 通过的结果保持有效。
 - 仍待完成项与上一轮一致：首屏中位仍高于同会话 baseline；live editor 的 OE_SET_MODE preview /
   embed=preview 旧路径；动画时序专项。
+## 35. 第二阶段 · embed=preview 接入 Visitor Runtime（2026-12-22）
+
+- 新增 `studio/editor/studio-embed-visitor.js`：`bindEmbedPreviewUpgrade` 在 `embed=preview` 的 studio 页面监听
+  iframe 的 `OE_INIT_ACK`，向 legacy renderer 取 `OE_VISITOR_SNAPSHOT`，移除记录到的旧 listeners、disconnect 旧
+  observers、clear 旧 timers，并在同一 iframe document 注入 `/studio/visitor/generated/visitor-core.js` mount
+  (`window.__oePreviewRuntime`)，等 `data-oe-visitor-ready` 后写 `body[data-oe-ready]`。
+- `studio/editor/studio-preview-frame.js` 在 iframe 创建时对 embedPreview 使用
+  `/studio/render.html?visitorPreview=1` 并绑定上述升级；`studio/index.html` 在解析 iframe 后用内联脚本为
+  embed=preview 立刻切换 src 到 visitorPreview（保留原 src 供普通编辑器，不改变普通编辑器加载）。
+- 过程中修复两个回归：
+  1. 若等 `previewFrame.mount()` 后再换 src，旧 iframe 已发 `OE_READY` 使 `ready=true`，新文档不再收到 INIT_STATE
+     而空白（phone/偶发）。改为 iframe 解析时决定 URL。
+  2. 移除 iframe src 属性会让 about:blank 也产生一次 framenavigated，触发 phone-layout
+     “content actions do not navigate extra live frames” 的 <=1 断言；恢复 src 并只对 embedPreview 用内联脚本
+     立刻改 src 后通过（最终 31 个 embed 相关用例 + 该 phone 用例通过）。
+- 验证：最终 4 个 embed=preview 相关 spec **31 passed**；全量浏览器回归 **387 通过**（103/110/90/84，24.6 分钟，
+  0 失败）；全部静态门禁（architecture/css/dup/typecheck 系列/contract/unit 173）通过。
+- 仍未做：mobile hide 的 `OE_SET_MODE preview` 运行时切换仍是旧 preview 绑定；进入编辑时 live iframe 仍使用旧 main
+  编辑器路径（本次只接管 embed=preview 入口）。首屏性能与动画专项同前。

@@ -110,6 +110,7 @@
       </div>
       <div class="canvas-stage">
         <div class="canvas" id="canvas"><iframe id="liveFrame" class="live-frame" src="/studio/render.html" title="OnlyEvent live canvas"></iframe></div>
+        <script>if(new URLSearchParams(location.search).get('embed')==='preview')document.getElementById('liveFrame').src='/studio/render.html?visitorPreview=1';</script>
       </div>
     </section>
 

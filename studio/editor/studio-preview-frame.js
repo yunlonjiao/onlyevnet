@@ -1,6 +1,10 @@
+import {bindEmbedPreviewUpgrade} from '/studio/editor/studio-embed-visitor.js';
+
 export function createPreviewFrame({canvas, fitCanvasFrame, origin}) {
   let frame = null;
   let ready = false;
+  const embedPreview = new URLSearchParams(location.search).get('embed') === 'preview';
+  const rendererUrl = '/studio/render.html' + (embedPreview ? '?visitorPreview=1' : '');
 
   function mount() {
     let next = document.getElementById('liveFrame');
@@ -8,7 +12,7 @@ export function createPreviewFrame({canvas, fitCanvasFrame, origin}) {
       next = /** @type {HTMLIFrameElement} */ (document.createElement('iframe'));
       next.id = 'liveFrame';
       next.className = 'live-frame';
-      /** @type {HTMLIFrameElement} */ (next).src = '/studio/render.html';
+      /** @type {HTMLIFrameElement} */ (next).src = rendererUrl;
       next.title = 'OnlyEvent live canvas';
       canvas.replaceChildren(next);
     } else if (next.parentElement !== canvas) {
@@ -18,6 +22,7 @@ export function createPreviewFrame({canvas, fitCanvasFrame, origin}) {
       if (node !== next) node.remove();
     });
     frame = next;
+    bindEmbedPreviewUpgrade(frame, origin);
     let loading = canvas.querySelector('.preview-loading');
     if (!loading) {
       loading = document.createElement('div');
