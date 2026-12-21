@@ -542,3 +542,15 @@
   script 请求 111 → 114、script 字节 499,632 → 511,928（+2.4%）。同一代码前一次复测为 478/499 ms，
   仍有波动。字节量已基本回到基线，但时间仍高于改造前；**“无明显退化”尚未完全达成**，需继续核对旧 main
   已做的挂载工作与 visitor feature 二次挂载/measuring 成本。
+## 29. 第二阶段 · 八套模板预览截图对照（2026-12-21，发现 1 处待修）
+
+- 新增 `quality/scripts/capture-preview-screenshots.mjs`：8 套模板 × 1440/390 两宽度，reducedMotion=reduce，
+  字体 ready 后等 350ms 截 viewport；`tools/visitor-preview-visual.json` 记录逐图 diff 统计与第二次捕获。
+- 改造前（`37158754`）与当前（`a1a93769` 之后工作区）16 张截图：**11 张完全相同**。5 张有差异：
+  01-ip-only 1440/390、03-creator-market 1440/390、02-scrapbook 390。
+- 对照同一版本重复截图：01/03 的差异在 before↔before2、after↔after2 中也出现（随机 spotlight/street
+  内容不同），可判定为随机内容而非回归；02-390 在两次 after 捕获中稳定复现、而 before twice 相同。
+- 02-scrapbook 390 的确定性差异在 `.trip-event-fact` 区：探针测得标签 `span` 在 baseline 为 12px、
+  visitor 重测后为 10px（`.trip-event-fact` 的 VENUE 行高度 85→83px）；与 readable-type 类/重测有关，
+  需在后续修复。**未达到“八套模板视觉表现保持”的完全验证**。
+- 未覆盖：动画时序、loader 表现的逐帧/录屏对照；真实手机设备；产出截图放在 ignored test-results，不提交大图片。
