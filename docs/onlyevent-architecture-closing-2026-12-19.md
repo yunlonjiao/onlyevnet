@@ -589,3 +589,14 @@
   `OE_READY` 预载的 395/414 更慢（与旧 renderer 的模块加载争抢），已撤销，不保留。
 - 当前结论：主运行时/构建产物/预览/导出/视觉回归(02)均已验证；首屏中位仍比同会话 baseline 高约 15%，
   “无明显退化”未闭环；live editor 的 OE_SET_MODE preview / embed=preview 也仍走旧路径。
+## 33. 第二阶段 · 缩短 preview 就绪轮询（2026-12-22）
+
+- preview 注入 mount module 后的 ready 轮询从 20ms 改为 2ms（`setTimeout(check,2)`），避免轮询本身给
+  `data-oe-visitor-ready` 设置后再延迟最多 20ms 才写 body ready/隐藏 loading。
+- 复测：相对原始记录 baseline loading 358→384ms（+7%）、ready 383→402ms（+5%）；
+  对同会话 baseline 340/360 仍为 +13%/+12%。requests 111→114、bytes 499,632→511,928 不变。
+  `tools/visitor-preview-load.json` 已更新 after/summary。
+- 验证：checklist-complete 10 项通过；全量浏览器回归 **387 通过**（103/110/90/84，23.8 分钟，0 失败）。
+  本次只改 preview.html 与 benchmark JSON；其余质量门禁的上一轮通过状态未受 type 检查影响。
+- 仍未满足“首屏无明显退化”：残余 30–45ms 主要来自 visitor features 的二次挂载/measuring 与快照/清理开销；
+  live editor `OE_SET_MODE preview` / `embed=preview` 旧路径也未切换。
