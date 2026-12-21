@@ -72,6 +72,9 @@ test('on a phone the navigation action follows the link and palette is last',asy
   const link=page.locator('#mNativeApp .inspector-body label').filter({hasText:'导航链接'});
   const city=page.locator('#mNativeApp .inspector-body label').filter({hasText:'举办城市'});
   const palette=page.locator('#mNativeApp .inspector-body > label').filter({hasText:'配色方案'});
+  const picker=palette.locator('[data-palette-color]');
+  await expect(picker).toHaveCSS('width','46px');
+  await expect(picker).toHaveCSS('height','30px');
   const nbox=await nav.boundingBox(),lbox=await link.boundingBox(),cbox=await city.boundingBox(),pbox=await palette.boundingBox();
   expect(nbox.y).toBeGreaterThan(lbox.y+lbox.height-2);
   expect(pbox.y).toBeGreaterThan(nbox.y);
