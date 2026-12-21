@@ -96,13 +96,17 @@ export function mountVisitor(options={}){
 
 
       function show(page){
+        const guestHome=S.templateId==="02-scrapbook"&&page==="guests";
+        if(guestHome)page="home";
         if(page!=="home"&&!standalone.includes(page))page="home";
         if(page!=="home"&&!on(page))page="home";
+        doc.body.dataset.oeCurrentPage=page;
         [$(".hero"),$(".quick"),...qa(".oe-home-only")].filter(Boolean).forEach(el=>el.classList.toggle("oe-page-hidden",page!=="home"));
         $(".ribbon")?.classList.toggle("oe-page-hidden",page!=="home"||!on("ribbon"));
         homeSections.forEach(([id,key])=>$("#"+id)?.classList.toggle("oe-page-hidden",page!=="home"||!on(key)));
         standalone.forEach(id=>$("#"+id)?.classList.toggle("oe-page-hidden",page!==id||!on(id)));
         $(".footer")?.classList.remove("oe-page-hidden");
+        if(guestHome)requestAnimationFrame(()=>$("#home-guests")?.scrollIntoView({behavior:"smooth",block:"start"}));
       }
 
       function goHomeSection(id){

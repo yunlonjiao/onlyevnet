@@ -438,3 +438,22 @@
   再 mount 恢复。两例通过。
 - 验证：template-04-catalogue 7 项通过；2 项新增生命周期测试通过。全部静态门禁与 unit 通过；
   全量浏览器回归 **387 通过**（103 / 110 / 90 / 84，19.7 分钟，新增的 2 项生命周期用例包含在 shard 4）。
+
+## 23. 第二阶段 · 独立预览标签页切到 visitor runtime（2026-12-21）
+
+- `/studio/preview.html` 在收到 `OE_INIT_ACK` 后发送 `OE_EXPORT_HTML`，把同一个导出 HTML 设为
+  iframe `srcdoc`；并注入只存在于预览页的 `OE_EXPORT_HTML` 回包桥，继续满足旧测试对
+  “当前预览导出快照”的查询。独立预览中的收藏、目录、轮播、画册与页面跳转现在都由 built bundle 执行。
+- 为避免旧 renderer 的瞬时 DOM 让测试在导航前抓取，`OE_INIT_STATE` 带 `visitorPreview:true` 时
+  旧 renderer 在 ACK 前将 documentElement 设为 visibility:hidden；`mode==='preview'` 时不再写
+  body[data-oe-ready]，bridge 在新 visitor body 加载后写回 ready 标记。
+- 游客运行时 `show(page)` 现在同步 `document.body.dataset.oeCurrentPage`；补上 02-scrapbook
+  `guests → home + #home-guests` 的特殊路由（原 router.js 行为），让独立预览路由矩阵与原预览一致。
+- 更新三个旧预览断言到 visitor DOM：mobile-boot 用可见的 `.trip-logo` 文字（导出 DOM 不含编辑用
+  data-oe-field）；production-features 的 ended 状态 CTA 数量从 hidden>0 改为 0（导出会直接移除）；
+  update-targets 的更新链接改用 `#updates a[data-page-link]`（data-oe-item 已被导出清理）。
+- 验证：独立预览相关 8 个 spec 先分轮修复后全部通过；最终全量浏览器回归 **387 通过**
+  （103 / 110 / 90 / 84，21.4 分钟），全部静态门禁与 unit 172 项通过。
+- 仍未完成：live editor iframe 的 `OE_SET_MODE preview` / `embed=preview` 仍走旧 preview bindings；
+  preview 页面首次 DOM 仍由旧 main renderer 生成后替换；bundle 还没有拆 core/features/template；
+  视觉/动画/首屏性能专项对照未做。

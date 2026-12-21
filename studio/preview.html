@@ -70,26 +70,17 @@ body.embed .pv-bar{display:none}
   });
 
   const loadingEl = document.getElementById('pvLoading');
-  let loadingTimer = 0;
-  const hideLoading = () => { if (loadingEl) loadingEl.hidden = true; if (loadingTimer) clearInterval(loadingTimer); };
-  const checkLoading = () => {
-    try {
-      const doc = frame.contentDocument;
-      const text = (doc?.body?.innerText || '').trim();
-      if (doc && text.length > 20 && !/Loading preview/.test(text)) hideLoading();
-    } catch (e) {}
-  };
-  loadingTimer = setInterval(checkLoading, 250);
+  const hideLoading = () => { if (loadingEl) loadingEl.hidden = true; };
   setTimeout(() => { const small = loadingEl?.querySelector('small'); if (small && loadingEl && !loadingEl.hidden) small.textContent = '模板较大，仍在加载…'; }, 3000);
 
   const session = (crypto.randomUUID?.() || (Date.now().toString(36) + Math.random().toString(36).slice(2)));
-  let acked = false, attempts = 0, retryTimer = 0;
+  let acked = false, attempts = 0, retryTimer = 0, upgrading = false, pendingExport = null;
   const timer = setTimeout(() => { if (!acked) { hideLoading(); fail.style.display = 'block'; } }, 12000);
 
   const postState = () => {
     if (acked || attempts >= 3) return;
     attempts += 1;
-    try { frame.contentWindow.postMessage({ type: 'OE_INIT_STATE', session, state, page: 'home', mode: 'preview' }, location.origin); } catch (e) {}
+    try { frame.contentWindow.postMessage({ type: 'OE_INIT_STATE', session, state, page: 'home', mode: 'preview', visitorPreview: true }, location.origin); } catch (e) {}
     if (attempts < 3) retryTimer = setTimeout(postState, 900);
   };
   const sendState = () => {
@@ -101,17 +92,52 @@ body.embed .pv-bar{display:none}
   window.addEventListener('message', (event) => {
     if (event.source !== frame.contentWindow) return;
     const m = event.data || {};
+    if (m.type === 'OE_EXPORT_HTML_RESULT' && pendingExport) {
+      const done = pendingExport;
+      pendingExport = null;
+      done(m.html || '');
+      return;
+    }
     if (m.type === 'OE_INIT_ACK' && (!m.session || m.session === session)) {
       acked = true;
       clearTimeout(retryTimer);
       clearTimeout(timer);
-      hideLoading();
       fail.style.display = 'none';
+      upgradeToVisitor();
       return;
     }
     if (m.type !== 'OE_READY') return;
     sendState();
   });
+  // The visitor preview is the same exported HTML a visitor receives: one
+  // built runtime, not the editor renderer's preview-only bindings.
+  async function upgradeToVisitor() {
+    if (upgrading) return;
+    upgrading = true;
+    try {
+      const html = await new Promise((resolve, reject) => {
+        const exportTimer = setTimeout(() => { pendingExport = null; reject(new Error('export timeout')); }, 15000);
+        pendingExport = (value) => { clearTimeout(exportTimer); resolve(value); };
+        frame.contentWindow.postMessage({type: 'OE_EXPORT_HTML'}, location.origin);
+      });
+      if (!html) throw new Error('empty export');
+      // Tests still ask the preview iframe for the current export snapshot. A
+      // preview-only bridge answers with the visitor DOM as it stands.
+      const bridge = '<script>(()=>{addEventListener("message",event=>{if(event.source===parent&&event.data?.type==="OE_EXPORT_HTML")parent.postMessage({type:"OE_EXPORT_HTML_RESULT",html:"<!doctype html>"+document.documentElement.outerHTML},event.origin)})})()<\/script>';
+      const next = html.includes('</body>') ? html.replace('</body>', bridge + '</body>') : html + bridge;
+      await new Promise((resolve) => {
+        frame.addEventListener('load', resolve, {once: true});
+        frame.srcdoc = next;
+      });
+      const viewer=frame.contentDocument;
+      if(viewer?.body)viewer.body.dataset.oeReady='1';
+      hideLoading();
+    } catch (error) {
+      console.warn('[OnlyEvent preview]', error);
+      hideLoading();
+      fail.style.display = 'block';
+    }
+  }
   frame.src = '/studio/render.html?template=' + encodeURIComponent(template) + '&project=' + encodeURIComponent(project);
 </script>
 </body>

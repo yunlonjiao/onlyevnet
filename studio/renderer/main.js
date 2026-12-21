@@ -334,7 +334,10 @@ function applyState(next){
   fields.markEditable();
   router.applyModules();
   router.showPage(router.getCurrentPage(),false);
-  document.body.dataset.oeReady='1';
+  // The preview tab replaces this transient renderer with the exported visitor
+  // DOM; it marks its own body ready after that load. Keeping the marker off
+  // the transient preview DOM stops consumers from running against the old frame.
+  if(mode!=='preview')document.body.dataset.oeReady='1';
 }
 
 bindEditorEvents({
@@ -372,6 +375,7 @@ async function handleMessage(m){
     runtime.initRuntime();
     router.showPage(router.getCurrentPage(),false);
     requestAnimationFrame(setupHomeMotion);
+    if(m.visitorPreview)document.documentElement.style.visibility='hidden';
     send({type:'OE_INIT_ACK',session:m.session});
   }
   if(m.type==='OE_PATCH_FIELD'){

@@ -43,11 +43,15 @@ runtime.destroy();
   `visitor-runtime-lifecycle.spec.mjs` 验证销毁后再次挂载不会重复触发收藏切换，并验证
   画册全局钩子在 destroy 后消失、再次挂载恢复。
 - 导出 HTML 内不再依赖任何编辑器模块或外部脚本；独立 HTML 仍可离线打开。
+- 从编辑器「预览」打开的新标签页（`/preview`）现在先用旧 renderer 生成导出 HTML，随后把 iframe
+  替换为同一次导出的 visitor HTML（带一个仅在预览页存在的 `OE_EXPORT_HTML` 回包桥）。测试看到的
+  收藏、目录、轮播、画册、排版和页面路由都在 built visitor runtime 上运行。
 
 ## 仍未完成（不得当作已完成）
 
-1. 编辑器预览（`studio/renderer/main.js` 的 `mode === 'preview'` 路径）还没有改为挂载这个
-   bundle，预览与导出目前只在共享的 helper 层有部分复用，尚未真正共用入口。
+1. 编辑器内 live iframe 的 `mode === 'preview'` 路径（`OE_SET_MODE preview` / `embed=preview`）
+   仍走 `main.js` 的旧 preview bindings；`/preview` 新标签页虽然已经切换到导出的 visitor HTML，
+   但首次 DOM 仍借旧 renderer 生成后再导出替换。尚未做到渲染完全独立于旧预览链路。
 2. 还没有拆成 `visitor-core` / `visitor-features` / `template-runtime` / `editor-bridge`
    四个构建产物；当前单 bundle 约 60 KB（minified），包含画册、轮播等可选特性。
 3. destroy/remount 行为测试目前覆盖收藏切换与画册全局钩子，还没有逐个 helper 的独立计时器/

@@ -38,7 +38,9 @@ test('update target matrix 01-08', async ({page})=>{
       await page.waitForTimeout(1400);
       const out=await f.locator('body').evaluate(async()=>{
         const sheet=document.querySelector('.bl-sheet');window.scrollTo(0,0);if(sheet)sheet.scrollTop=0;
-        const a=document.querySelector('[data-oe-item="updates"]');
+        // The preview is the exported visitor DOM, which intentionally drops
+        // editor-only data-oe-item markers. Target the update link itself.
+        const a=document.querySelector('#updates a[data-page-link]');
         const target=a?.dataset.pageLink||'';const mode=a?.dataset.targetMode||'';
         a?.click();
         await new Promise(r=>setTimeout(r,1400));

@@ -14,7 +14,9 @@ for (const width of [390,1440]) {
     await page.goto('/studio/?template=02-scrapbook&project=large-preview');
     await expect(page.frameLocator('#liveFrame').locator('.trip-logo [data-oe-field="eventName"]')).toHaveText('大草稿预览');
     const preview=await openPreview(page);
-    await expect(preview.locator('.trip-logo [data-oe-field="eventName"]')).toHaveText('大草稿预览');
+    // The visitor preview is the exported DOM, so editor-only data-oe-field
+    // markers are gone; assert the visible brand instead.
+    await expect(preview.locator('.trip-logo')).toContainText('大草稿预览');
     expect(await page.evaluate(async()=>{
       const {idbRead}=await import('/studio/editor/studio-storage.js');
       return (await idbRead('oe-preview-state:02-scrapbook:large-preview')).description.length;

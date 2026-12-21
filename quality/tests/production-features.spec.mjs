@@ -78,8 +78,9 @@ test('lifecycle changes visitor emphasis and ended mode removes ticket CTA',asyn
   await expect(frame.locator('.event-status-badge')).toContainText('活动已结束');
   frame=await openPreview(page);
   const purchaseLinks=frame.locator('.ticket-purchase-link');
-  expect(await purchaseLinks.count()).toBeGreaterThan(0);
-  for(const link of await purchaseLinks.all())await expect(link).toBeHidden();
+  // The exported visitor body removes ended-mode CTAs entirely; preview now
+  // shares that body, so there is nothing left to hide.
+  expect(await purchaseLinks.count()).toBe(0);
   await expect(frame.locator('.nav>.wrap>.btn')).toBeHidden();
   await expect(frame.locator('.quick-grid [data-page-link="tickets"]')).toHaveCount(0);
 });

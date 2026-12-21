@@ -1,5 +1,5 @@
 {
-  "total": 165,
+  "total": 166,
   "files": {
     "studio/renderer/runtime-style/fixes05.js": 39,
     "studio/renderer/ip-only-component-adapters.js": 35,
@@ -21,6 +21,6 @@
     "studio/renderer/booth-detail.js": 1,
     "studio/renderer/export-body.js": 2,
     "studio/renderer/export-document.js": 3,
-    "studio/visitor/entry.js": 4
+    "studio/visitor/entry.js": 5
   }
 }
