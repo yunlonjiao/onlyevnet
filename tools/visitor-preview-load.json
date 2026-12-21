@@ -1,0 +1,458 @@
+{
+  "before": {
+    "capturedAt": "2026-12-21T14:58:56.961Z",
+    "sourceRoot": "pre-visitor-runtime commit 37158754 (temp worktree)",
+    "viewport": {
+      "width": 1440,
+      "height": 900
+    },
+    "note": "Local headless Chromium preview tab; 3 runs, median. loadingMs = until #pvLoading hidden; readyMs = until visitor body[data-oe-ready] attached.",
+    "templates": {
+      "01-ip-only": {
+        "loadingMsMedian": 364,
+        "readyMsMedian": 392,
+        "scriptResponses": 103,
+        "scriptBytes": 418769,
+        "runs": [
+          {
+            "loadingMs": 701,
+            "readyMs": 723,
+            "scriptResponses": 103,
+            "scriptBytes": 418769
+          },
+          {
+            "loadingMs": 364,
+            "readyMs": 392,
+            "scriptResponses": 103,
+            "scriptBytes": 418769
+          },
+          {
+            "loadingMs": 350,
+            "readyMs": 383,
+            "scriptResponses": 103,
+            "scriptBytes": 418769
+          }
+        ]
+      },
+      "02-scrapbook": {
+        "loadingMsMedian": 373,
+        "readyMsMedian": 397,
+        "scriptResponses": 111,
+        "scriptBytes": 605637,
+        "runs": [
+          {
+            "loadingMs": 410,
+            "readyMs": 426,
+            "scriptResponses": 111,
+            "scriptBytes": 605637
+          },
+          {
+            "loadingMs": 371,
+            "readyMs": 397,
+            "scriptResponses": 111,
+            "scriptBytes": 605637
+          },
+          {
+            "loadingMs": 373,
+            "readyMs": 394,
+            "scriptResponses": 111,
+            "scriptBytes": 605637
+          }
+        ]
+      },
+      "03-creator-market": {
+        "loadingMsMedian": 356,
+        "readyMsMedian": 381,
+        "scriptResponses": 108,
+        "scriptBytes": 492538,
+        "runs": [
+          {
+            "loadingMs": 356,
+            "readyMs": 381,
+            "scriptResponses": 108,
+            "scriptBytes": 492538
+          },
+          {
+            "loadingMs": 360,
+            "readyMs": 389,
+            "scriptResponses": 108,
+            "scriptBytes": 492538
+          },
+          {
+            "loadingMs": 344,
+            "readyMs": 367,
+            "scriptResponses": 108,
+            "scriptBytes": 492538
+          }
+        ]
+      },
+      "04-creator-catalogue": {
+        "loadingMsMedian": 337,
+        "readyMsMedian": 359,
+        "scriptResponses": 109,
+        "scriptBytes": 505116,
+        "runs": [
+          {
+            "loadingMs": 337,
+            "readyMs": 359,
+            "scriptResponses": 109,
+            "scriptBytes": 505116
+          },
+          {
+            "loadingMs": 316,
+            "readyMs": 337,
+            "scriptResponses": 109,
+            "scriptBytes": 505116
+          },
+          {
+            "loadingMs": 459,
+            "readyMs": 477,
+            "scriptResponses": 109,
+            "scriptBytes": 505116
+          }
+        ]
+      },
+      "05-live-poster": {
+        "loadingMsMedian": 378,
+        "readyMsMedian": 404,
+        "scriptResponses": 113,
+        "scriptBytes": 496339,
+        "runs": [
+          {
+            "loadingMs": 375,
+            "readyMs": 401,
+            "scriptResponses": 113,
+            "scriptBytes": 496339
+          },
+          {
+            "loadingMs": 399,
+            "readyMs": 429,
+            "scriptResponses": 113,
+            "scriptBytes": 496339
+          },
+          {
+            "loadingMs": 378,
+            "readyMs": 404,
+            "scriptResponses": 113,
+            "scriptBytes": 496339
+          }
+        ]
+      },
+      "06-band-live": {
+        "loadingMsMedian": 348,
+        "readyMsMedian": 367,
+        "scriptResponses": 117,
+        "scriptBytes": 490683,
+        "runs": [
+          {
+            "loadingMs": 361,
+            "readyMs": 385,
+            "scriptResponses": 117,
+            "scriptBytes": 490683
+          },
+          {
+            "loadingMs": 348,
+            "readyMs": 367,
+            "scriptResponses": 117,
+            "scriptBytes": 490683
+          },
+          {
+            "loadingMs": 332,
+            "readyMs": 358,
+            "scriptResponses": 117,
+            "scriptBytes": 490683
+          }
+        ]
+      },
+      "07-tea-party": {
+        "loadingMsMedian": 340,
+        "readyMsMedian": 370,
+        "scriptResponses": 112,
+        "scriptBytes": 490631,
+        "runs": [
+          {
+            "loadingMs": 333,
+            "readyMs": 351,
+            "scriptResponses": 112,
+            "scriptBytes": 490631
+          },
+          {
+            "loadingMs": 361,
+            "readyMs": 388,
+            "scriptResponses": 112,
+            "scriptBytes": 490631
+          },
+          {
+            "loadingMs": 340,
+            "readyMs": 370,
+            "scriptResponses": 112,
+            "scriptBytes": 490631
+          }
+        ]
+      },
+      "08-birthday": {
+        "loadingMsMedian": 365,
+        "readyMsMedian": 392,
+        "scriptResponses": 113,
+        "scriptBytes": 497339,
+        "runs": [
+          {
+            "loadingMs": 387,
+            "readyMs": 417,
+            "scriptResponses": 113,
+            "scriptBytes": 497339
+          },
+          {
+            "loadingMs": 359,
+            "readyMs": 376,
+            "scriptResponses": 113,
+            "scriptBytes": 497339
+          },
+          {
+            "loadingMs": 365,
+            "readyMs": 392,
+            "scriptResponses": 113,
+            "scriptBytes": 497339
+          }
+        ]
+      }
+    }
+  },
+  "after": {
+    "capturedAt": "2026-12-21T14:59:15.970Z",
+    "sourceRoot": "commit 92be6804 after visitor runtime",
+    "viewport": {
+      "width": 1440,
+      "height": 900
+    },
+    "note": "Local headless Chromium preview tab; 3 runs, median. loadingMs = until #pvLoading hidden; readyMs = until visitor body[data-oe-ready] attached.",
+    "templates": {
+      "01-ip-only": {
+        "loadingMsMedian": 425,
+        "readyMsMedian": 457,
+        "scriptResponses": 114,
+        "scriptBytes": 529384,
+        "runs": [
+          {
+            "loadingMs": 509,
+            "readyMs": 550,
+            "scriptResponses": 114,
+            "scriptBytes": 529384
+          },
+          {
+            "loadingMs": 425,
+            "readyMs": 457,
+            "scriptResponses": 114,
+            "scriptBytes": 529384
+          },
+          {
+            "loadingMs": 402,
+            "readyMs": 434,
+            "scriptResponses": 114,
+            "scriptBytes": 529384
+          }
+        ]
+      },
+      "02-scrapbook": {
+        "loadingMsMedian": 969,
+        "readyMsMedian": 1016,
+        "scriptResponses": 122,
+        "scriptBytes": 716173,
+        "runs": [
+          {
+            "loadingMs": 969,
+            "readyMs": 1016,
+            "scriptResponses": 122,
+            "scriptBytes": 716173
+          },
+          {
+            "loadingMs": 581,
+            "readyMs": 630,
+            "scriptResponses": 122,
+            "scriptBytes": 716173
+          },
+          {
+            "loadingMs": 1009,
+            "readyMs": 1052,
+            "scriptResponses": 122,
+            "scriptBytes": 716173
+          }
+        ]
+      },
+      "03-creator-market": {
+        "loadingMsMedian": 391,
+        "readyMsMedian": 430,
+        "scriptResponses": 121,
+        "scriptBytes": 612435,
+        "runs": [
+          {
+            "loadingMs": 391,
+            "readyMs": 430,
+            "scriptResponses": 121,
+            "scriptBytes": 612435
+          },
+          {
+            "loadingMs": 485,
+            "readyMs": 523,
+            "scriptResponses": 122,
+            "scriptBytes": 618373
+          },
+          {
+            "loadingMs": 374,
+            "readyMs": 410,
+            "scriptResponses": 121,
+            "scriptBytes": 612435
+          }
+        ]
+      },
+      "04-creator-catalogue": {
+        "loadingMsMedian": 416,
+        "readyMsMedian": 451,
+        "scriptResponses": 121,
+        "scriptBytes": 649706,
+        "runs": [
+          {
+            "loadingMs": 432,
+            "readyMs": 492,
+            "scriptResponses": 121,
+            "scriptBytes": 649706
+          },
+          {
+            "loadingMs": 416,
+            "readyMs": 451,
+            "scriptResponses": 121,
+            "scriptBytes": 649706
+          },
+          {
+            "loadingMs": 381,
+            "readyMs": 414,
+            "scriptResponses": 121,
+            "scriptBytes": 649706
+          }
+        ]
+      },
+      "05-live-poster": {
+        "loadingMsMedian": 501,
+        "readyMsMedian": 547,
+        "scriptResponses": 124,
+        "scriptBytes": 607931,
+        "runs": [
+          {
+            "loadingMs": 529,
+            "readyMs": 557,
+            "scriptResponses": 124,
+            "scriptBytes": 607931
+          },
+          {
+            "loadingMs": 470,
+            "readyMs": 530,
+            "scriptResponses": 124,
+            "scriptBytes": 607931
+          },
+          {
+            "loadingMs": 501,
+            "readyMs": 547,
+            "scriptResponses": 124,
+            "scriptBytes": 607931
+          }
+        ]
+      },
+      "06-band-live": {
+        "loadingMsMedian": 416,
+        "readyMsMedian": 460,
+        "scriptResponses": 128,
+        "scriptBytes": 602351,
+        "runs": [
+          {
+            "loadingMs": 1097,
+            "readyMs": 1137,
+            "scriptResponses": 128,
+            "scriptBytes": 602351
+          },
+          {
+            "loadingMs": 409,
+            "readyMs": 447,
+            "scriptResponses": 128,
+            "scriptBytes": 602351
+          },
+          {
+            "loadingMs": 416,
+            "readyMs": 460,
+            "scriptResponses": 128,
+            "scriptBytes": 602351
+          }
+        ]
+      },
+      "07-tea-party": {
+        "loadingMsMedian": 459,
+        "readyMsMedian": 492,
+        "scriptResponses": 123,
+        "scriptBytes": 602372,
+        "runs": [
+          {
+            "loadingMs": 459,
+            "readyMs": 489,
+            "scriptResponses": 123,
+            "scriptBytes": 602372
+          },
+          {
+            "loadingMs": 451,
+            "readyMs": 492,
+            "scriptResponses": 123,
+            "scriptBytes": 602372
+          },
+          {
+            "loadingMs": 463,
+            "readyMs": 495,
+            "scriptResponses": 123,
+            "scriptBytes": 602372
+          }
+        ]
+      },
+      "08-birthday": {
+        "loadingMsMedian": 455,
+        "readyMsMedian": 492,
+        "scriptResponses": 124,
+        "scriptBytes": 608909,
+        "runs": [
+          {
+            "loadingMs": 432,
+            "readyMs": 462,
+            "scriptResponses": 124,
+            "scriptBytes": 608909
+          },
+          {
+            "loadingMs": 992,
+            "readyMs": 1027,
+            "scriptResponses": 124,
+            "scriptBytes": 608909
+          },
+          {
+            "loadingMs": 455,
+            "readyMs": 492,
+            "scriptResponses": 124,
+            "scriptBytes": 608909
+          }
+        ]
+      }
+    }
+  },
+  "summary": {
+    "loadingMsMedian": [
+      358,
+      504
+    ],
+    "readyMsMedian": [
+      383,
+      543
+    ],
+    "scriptResponses": [
+      111,
+      122
+    ],
+    "scriptBytes": [
+      499632,
+      616158
+    ]
+  }
+}

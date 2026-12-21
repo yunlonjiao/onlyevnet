@@ -510,3 +510,16 @@
   cloud 71 通过。`build-visitor-runtime.mjs --check` 在仓库根与 quality 目录均稳定通过。
 - 仍未完成：live editor iframe 的 `OE_SET_MODE preview` / `embed=preview` 旧过程序路径；首屏性能正式
   对比、视觉/动画专项回归；`template-runtime.js` 入口本身不是 core 直接 import 的模块（实际代码在共享 chunk）。
+## 27. 第二阶段 · 预览首屏性能对照（2026-12-21，发现问题，待优化）
+
+- 新增 `quality/scripts/measure-preview-load.mjs`：对 8 套模板从 `/studio/preview.html?...&embed=1` 启动，
+  3 次取中位，记录 `#pvLoading` 隐藏时间、`body[data-oe-ready]` 出现时间、脚本响应数与响应字节（静态
+  `no-store` 服务器，空缓存）。基线来自 `37158754` worktree，当前为 `92be6804`；数据保存为
+  `tools/visitor-preview-load.json`。
+- 结果：平均 loading 358 → 504 ms（+41%），ready 383 → 543 ms（+42%），脚本响应 111 → 122 次，
+  脚本字节 499,632 → 616,158（+23%）。原因是预览先加载旧 renderer + 旧 preview modules 生成导出，
+  再进入 ESM visitor core 与 feature chunks，相当于走两套运行时。
+- 尝试过把 split ESM 中的 renderer 模块 external 成 `/studio/renderer/...` 试图利用旧文档的模块表，
+  但由于 srcdoc 新文档模块表清空，反而变成 1026 次响应、avg loading 630ms；已撤销，不保留该方案。
+- 结论：**用户要求的“首屏加载性能不出现明显退化”尚未满足**。下一步应把 preview 改为同一文档内渲染后
+  直接挂 visitor runtime（或提供不加载旧 renderer 的轻量预览入口），避免双加载后再复测。
