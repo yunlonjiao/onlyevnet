@@ -59,7 +59,10 @@ test('creating from Template 01 opens a project-scoped Studio and returns to adm
 });
 
 test('admin exposes explicit project deletion and published-site unpublish controls',async({page})=>{
-  await signInSim(page);
+  // Local-only admin records have no draft for the cloud reconcile to upload;
+  // a signed-in pull removes them (and round14 now re-renders that change).
+  // Check these local controls while signed out.
+  await page.goto('/admin/');
   await page.evaluate(()=>{
     const project={id:'published-test',name:'已发布测试',templateId:'01-ip-only',siteUrl:'https://published-test.onlyevent.cn',status:'published',updatedAt:new Date().toISOString()};
     localStorage.setItem('onlyevent-admin-projects-v1',JSON.stringify([project]));
@@ -86,7 +89,8 @@ test('admin header has no duplicate template/create shortcuts and sidebar stays 
 });
 
 test('empty-project panel disappears when a project exists',async({page})=>{
-  await signInSim(page);
+  // Same local-only fixture as above: no cloud session, so the record stays.
+  await page.goto('/admin/');
   await page.evaluate(()=>{
     localStorage.setItem('onlyevent-admin-projects-v1',JSON.stringify([{
       id:'one-project',name:'第一个活动',templateId:'01-ip-only',status:'draft',updatedAt:new Date().toISOString(),siteUrl:''

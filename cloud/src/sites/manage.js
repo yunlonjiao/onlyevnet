@@ -38,6 +38,9 @@ export async function rollbackSite(req,env,siteId,versionId){
       ...archiveStatements(env,site,p.id),
       ...stageStatements(env,siteId,stages,p.id),
       siteUpdate,
+      env.DB.prepare(`INSERT OR IGNORE INTO page_media(site_id,page_key,object_key)
+        SELECT site_id,?,object_key FROM page_media WHERE page_key=? AND site_id=?
+        AND EXISTS(SELECT 1 FROM sites WHERE id=? AND object_key=?)`).bind(key,ver.object_key,siteId,siteId,key),
       env.DB.prepare(`UPDATE project_state SET published_at=?,published_config_json=NULL,updated_at=? WHERE project_id=? AND user_id=? AND ${ACTIVE_PROJECT_SQL}`)
         .bind(t,t,p.id,u.id,p.id),
       env.DB.prepare(`INSERT INTO project_publications(project_id,draft_version) SELECT ?,? FROM sites WHERE id=? AND ${ACTIVE_PROJECT_SQL} ON CONFLICT(project_id) DO UPDATE SET draft_version=excluded.draft_version`).bind(p.id,'',siteId,p.id)

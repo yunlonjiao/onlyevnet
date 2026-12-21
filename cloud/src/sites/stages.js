@@ -1,3 +1,4 @@
+import { pageMediaStatements } from './page-media.js';
 import { preparePage } from './page.js';
 import { json } from '../core/http.js';
 import { ApiError } from '../core/errors.js';
@@ -20,7 +21,8 @@ export function stageStatements(env, siteId, stages, projectId = null) {
         .bind(siteId, projectId),
       ...stages.map(({at,object_key},idx) =>
         env.DB.prepare('INSERT INTO site_stages(site_id,idx,at,object_key) SELECT ?,?,?,? WHERE ' + ACTIVE_PROJECT_SQL)
-          .bind(siteId, idx, at, object_key, projectId))
+          .bind(siteId, idx, at, object_key, projectId)),
+      ...stages.flatMap(stage => stage.mediaStatements || [])
     ];
   }
   return [
@@ -55,7 +57,7 @@ export async function prepareStages(env, siteId, project, list) {
       await releasePages(env, [...stages.map(stage => stage.object_key), key]);
       throw error;
     }
-    stages.push({at,object_key:key});
+    stages.push({at,object_key:key,mediaStatements:pageMediaStatements(env,siteId,key,html)});
   }
   return stages;
 }

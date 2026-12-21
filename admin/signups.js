@@ -42,7 +42,7 @@ export async function loadSignups(deps){
   const formById=id=>forms.find(f=>f.id===id);
   root.onchange=async e=>{
     if(!e.target.hasAttribute('data-open'))return;const f=formById(e.target.closest('.signup-card').dataset.id);
-    try{await updateSignup(cid,f.id,{open:e.target.checked});message(e.target.checked?'已开始接受报名。':'已停止接受报名。','ok')}catch(err){e.target.checked=!e.target.checked;fail(err)}
+    e.target.disabled=true;try{await updateSignup(cid,f.id,{open:e.target.checked,revision:f.revision});message(e.target.checked?'已开始接受报名。':'已停止接受报名。','ok')}catch(err){e.target.checked=!e.target.checked;fail(err)}finally{e.target.disabled=false}
   };
   root.onclick=async e=>{
     const b=e.target.closest('button');if(!b)return;
@@ -64,7 +64,7 @@ export async function loadSignups(deps){
       '<div class="sf-rows">'+rows()+'</div><div class="signup-actions"><button type="button" class="quiet" data-addfield>＋ 添加填写项</button><button type="button" class="primary" data-saveform>保存</button></div></div>';
     detail.onclick=async ev=>{
       const bt=ev.target.closest('button');if(!bt)return;
-      const read=()=>{c.title=detail.querySelector('.sf-title').value;c.intro=detail.querySelector('.sf-intro').value;c.fields=[...detail.querySelectorAll('.signup-field')].map(r=>{const prev=c.fields[Number(r.dataset.i)];return {key:prev?.key,label:r.querySelector('.sf-label').value,required:r.querySelector('.sf-req').checked,long:r.querySelector('.sf-long').checked}})};
+      const read=()=>{c.title=detail.querySelector('.sf-title').value;c.intro=detail.querySelector('.sf-intro').value;c.fields=[...detail.querySelectorAll('.signup-field')].map(r=>{const prev=c.fields[Number(r.dataset.i)];return {key:prev?.key??null,label:r.querySelector('.sf-label').value,required:r.querySelector('.sf-req').checked,long:r.querySelector('.sf-long').checked}})};
       if(bt.dataset.rm!==undefined){read();c.fields.splice(Number(bt.dataset.rm),1);detail.querySelector('.sf-rows').innerHTML=rows()}
       else if(bt.hasAttribute('data-addfield')){read();if(c.fields.length>=8){message('一个报名表最多 8 个填写项。','error');return}c.fields.push({label:'',required:false,long:false});detail.querySelector('.sf-rows').innerHTML=rows()}
       else if(bt.hasAttribute('data-saveform')){
@@ -73,7 +73,7 @@ export async function loadSignups(deps){
         read();
         c.admissionLimit=limit.value===''?null:limit.valueAsNumber;
         c.allowWaitlist=detail.querySelector('.sf-waitlist').checked;
-        try{await updateSignup(cid,f.id,{config:c});message('已保存。已提交的报名保留当时的填写项。','ok');reload()}catch(err){fail(err)}}
+        try{await updateSignup(cid,f.id,{config:c,revision:f.revision});message('已保存。已提交的报名保留当时的填写项。','ok');reload()}catch(err){fail(err)}}
     };
   }
   async function renderEntries(detail,f,page=1){
@@ -87,7 +87,7 @@ export async function loadSignups(deps){
     const perPage=20,totalPages=Math.max(1,Math.ceil(entries.length/perPage)),current=Math.min(Math.max(1,Number(page)||1),totalPages),shown=entries.slice((current-1)*perPage,current*perPage);
     const pager=totalPages>1?'<div class="signup-pager"><button type="button" class="quiet" data-entry-page="'+(current-1)+'" '+(current===1?'disabled':'')+'>上一页</button><span>第 '+current+' / '+totalPages+' 页 · 共 '+entries.length+' 份</span><button type="button" class="quiet" data-entry-page="'+(current+1)+'" '+(current===totalPages?'disabled':'')+'>下一页</button></div>':'';
     detail.innerHTML='<div class="signup-actions"><button type="button" class="quiet" data-export>导出名单</button><span class="signup-entry-count">共 '+entries.length+' 份</span></div>'+pager+shown.map(en=>
-      '<div class="signup-entry is-'+en.status+'" data-eid="'+esc(en.id)+'"><div class="signup-answers">'+en.answers.map(a=>'<span><small>'+esc(a.label)+'</small>'+esc(a.value||'—')+'</span>').join('')+'</div><div class="signup-actions"><em>'+(SIGNUP_STATUS[en.status]||en.status)+(en.waitlisted?' · 候补':'')+'</em>'+
+      '<div class="signup-entry is-'+en.status+'" data-eid="'+esc(en.id)+'"><div class="signup-answers">'+en.answers.map(a=>'<span><small>'+esc(a.label)+'</small>'+esc(a.value||'—')+'</span>').join('')+'</div><div class="signup-actions"><em>'+(SIGNUP_STATUS[en.status]||en.status)+(en.waitlisted?(en.status==='pending'?' · 候补':' · 原候补'):'')+'</em>'+
       (en.status!=='approved'?'<button type="button" class="quiet" data-st="approved">通过</button>':'')+(en.status!=='rejected'?'<button type="button" class="quiet" data-st="rejected">拒绝</button>':'')+
       (en.status==='approved'?'<button type="button" class="quiet" data-st="cancelled">取消录取</button>':'')+'<button type="button" class="quiet" data-del>删除</button></div></div>').join('')+pager;
     detail.onclick=async ev=>{

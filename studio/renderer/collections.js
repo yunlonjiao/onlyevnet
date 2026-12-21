@@ -1,19 +1,22 @@
+import {createBoothDirectory} from './booth-directory.js';
+import {createCustomPageRenderer} from './custom-pages.js';
+import {communityHtml} from './community.js';
+import {communityLinks,hasCommunity} from '../shared/community-links.js';
 import {refreshPublication} from './publication.js';
 import {applyActivityFilters} from './activity-filters.js';
 import {socialPlatformHost as guestPlatformHost, socialPlatformMeta as guestPlatformMeta, socialPlatformName as guestPlatformName} from '/studio/shared/social-platform.js';
-import {CUSTOM_PAGE_LAYOUTS} from '/studio/shared/custom-page-layouts.js';
 import {boothStreetName} from '/studio/shared/booth-street.js';
 import {spotlightItems,mountProductSpotlight} from '/studio/renderer/product-spotlight.js';
 import {streetGroups,mountStreetCard,mountStreetLegend,mountProductTiles,mountStreetBanners} from '/studio/renderer/street-spotlight.js';
 import {mountHeroCarousel} from '/studio/renderer/hero-carousel.js';
 import {venueMapList,mapCarouselMarkup,bindMapCarousels} from '/studio/renderer/map-carousel.js';
-// @ts-ignore -- lazy catalogue module
 import {catalogueBookData,mountCatalogueBook} from '/studio/renderer/catalogue-book-lazy.js';
-import {ticketMarkup,guestMarkup,scheduleMarkup,updateMarkup,sponsorMarkup,boothMarkup,productMarkup,guideMarkup,communityMarkup,mapLinkMarkup} from '/studio/renderer/ip-only-component-adapters-lazy.js';
+import {ticketMarkup,guestMarkup,scheduleMarkup,updateMarkup,sponsorMarkup,guideMarkup,communityMarkup,mapLinkMarkup} from '/studio/renderer/ip-only-component-adapters-lazy.js';
 import {createImageLightbox} from '/studio/renderer/image-lightbox.js';
-import {visitorWishlistKey,normalizeVisitorWishlist,visibleDirectoryPage,visitorBoothDetailHtml,visitorDirectorySearch} from '/studio/renderer/visitor-state.js';
 export function createCollections({qs:$,qsa:qa,escapeHtml:esc,getState,getMode,send}){
   const mount=(name,fallback)=>$('[data-oe-mount="'+name+'"]')||(fallback?$(fallback):null);
+  const renderBooths=createBoothDirectory({getState,getMode,mount,field,esc,send,enhanceImages,bindStreetFilter});
+  const {renderCustomPages,renderOptionalPages}=createCustomPageRenderer({getState,getMode,$,qa,esc,field,externalHref});
 
   function enhanceImages(){
     qa('img[data-product-lightbox]').forEach(img=>{if(!img.hasAttribute('style'))img.style.cursor='zoom-in'});
@@ -55,14 +58,6 @@ export function createCollections({qs:$,qsa:qa,escapeHtml:esc,getState,getMode,s
   const lightbox=createImageLightbox({id:'giftLightbox'});
   function openGiftLightbox(src,list){lightbox.open(src,list)}
 
-  function openBoothDetail(card){
-    const state=getState(),booth=(state.booths||[]).find(b=>String(b.id)===String(card.dataset.boothId));if(!booth)return;
-    let dlg=$('#oeBoothDetail');
-    if(!dlg){dlg=document.createElement('dialog');dlg.id='oeBoothDetail';dlg.className='oe-booth-detail';dlg.innerHTML='<button type="button" class="oe-booth-detail-close" aria-label="关闭">×</button><div class="oe-booth-detail-body"></div>';document.body.appendChild(dlg);dlg.querySelector('.oe-booth-detail-close').onclick=()=>dlg.close();dlg.addEventListener('click',e=>{if(e.target===dlg)dlg.close()});}
-    const products=(booth.products||[]).filter(p=>p&&(p.name||p.image));
-    const head=visitorBoothDetailHtml(booth,state,esc,state.templateId==='03-creator-market');
-    dlg.querySelector('.oe-booth-detail-body').innerHTML=head;guardDialogScroll(dlg);dlg.showModal();
-  }
   function equalizeTicketCards(box){
     if(!box||!matchMedia('(max-width:560px)').matches)return;
     const cards=[...box.querySelectorAll(':scope > .scrap-pass')];
@@ -100,7 +95,6 @@ export function createCollections({qs:$,qsa:qa,escapeHtml:esc,getState,getMode,s
   }
 
   function getGuest(id){return (getState().guests||[]).find(x=>x.id===id)}
-  function getBooth(id){return (getState().booths||[]).find(x=>x.id===id)}
   function externalHref(value){
     const raw=String(value||'').trim();if(!raw)return '';
     if(/^https?:\/\//i.test(raw))return raw;
@@ -207,165 +201,6 @@ export function createCollections({qs:$,qsa:qa,escapeHtml:esc,getState,getMode,s
     if(rail)rail.hidden=!links.length;
   }
 
-  function wishlistKey(){
-    return visitorWishlistKey(getState());
-  }
-  function wishlistForMode(){return getMode()==='edit'?{booths:[],products:[]}:readWishlist()}
-  function readWishlist(){
-    try{
-      const raw=JSON.parse(localStorage.getItem(wishlistKey())||'{}'),result=normalizeVisitorWishlist(raw,getState());
-      if(result.changed)localStorage.setItem(wishlistKey(),JSON.stringify(result.wish));
-      return result.wish;
-    }catch{return {booths:[],products:[]}}
-  }
-  const normalizeDirectorySearch=visitorDirectorySearch;
-  function renderBooths(){
-    const state=getState(),box=mount('booths','#booths .booth-directory-rich');if(!box)return;
-    const previousView=box.dataset.directoryView==='products'?'products':'booths';
-    const previousPage=box.dataset.directoryPage||'1';
-    const previousSaved=innerWidth<=820?'0':(box.dataset.directorySaved||'0');
-    const previousBoothFilter=box.dataset.directoryBoothFilter||'';
-    const previousBoothLabel=box.dataset.directoryBoothLabel||'';
-    const liveQuery=box.querySelector('[data-directory-search]')?.value;
-    if(liveQuery!==undefined){
-      if(previousView==='products')box.dataset.productQuery=liveQuery;
-      else box.dataset.boothQuery=liveQuery;
-    }
-    const previousBoothQuery=box.dataset.boothQuery||'';
-    const previousProductQuery=box.dataset.productQuery||'';
-    const previousQuery=previousView==='products'?previousProductQuery:previousBoothQuery;
-    const saved=wishlistForMode(),savedBooths=new Set(saved.booths),savedProducts=new Set(saved.products);
-    const boothCards=(state.booths||[]).map((b,i)=>{
-      const logo=b.logo?'<img class="booth-logo" src="'+esc(b.logo)+'" alt="'+esc(b.name||'摊位')+' logo">':'<div class="booth-logo booth-logo-empty" aria-hidden="true">'+esc((b.no||'摊').slice(0,2))+'</div>';
-      const fav=savedBooths.has(b.id),search=normalizeDirectorySearch([b.no,b.name,b.type,b.intro,...(b.products||[]).flatMap(p=>[p.name,p.tag])].filter(Boolean).join(' '));
-      const productCount=(b.products||[]).length;
-      const adapted=boothMarkup({state,b,i,field,esc,logo,fav,search,productCount});
-      if(adapted)return adapted;
-      return '<article class="booth-directory-card" id="booth-'+esc(b.id)+'" data-directory-card data-kind="booth" data-booth-id="'+esc(b.id)+'" data-street="'+esc(String(b.street||''))+'" data-search="'+esc(search)+'" data-oe-item="booths" data-oe-index="'+i+'"><div class="booth-card-head">'+logo+'<div>'+field('booths.'+i+'.no',b.no||'','span','booth-no')+field('booths.'+i+'.name',b.name||'','h3')+field('booths.'+i+'.type',b.type||'','small')+'</div></div>'+field('booths.'+i+'.intro',b.intro||'','p')+'<div class="booth-card-foot"><button class="booth-products-link" type="button" data-view-booth-products="'+esc(b.id)+'" data-booth-label="'+esc((b.no?b.no+' · ':'')+(b.name||'摊位'))+'">'+(productCount?productCount+' 件制品 ↗':'暂无制品')+'</button><button class="favorite-booth'+(fav?' active':'')+'" type="button" data-favorite-booth="'+esc(b.id)+'" aria-pressed="'+fav+'">'+(fav?'♥ 已收藏':'♡ 收藏社团')+'</button></div></article>';
-    }).join('');
-    const productCards=(state.booths||[]).flatMap((b,i)=>(b.products||[]).map((p,j)=>{
-      const wished=savedProducts.has(p.id),search=normalizeDirectorySearch([p.name,p.tag].filter(Boolean).join(' '));
-      const img=p.image?(state.templateId==='03-creator-market'?'<div class="directory-product-image" data-oe-image="booths.'+i+'.products.'+j+'.image"><img src="'+esc(p.image)+'" alt="'+esc(p.name||'制品')+'"></div>':'<button class="directory-product-image" data-product-lightbox="'+esc(p.image)+'" data-oe-image="booths.'+i+'.products.'+j+'.image" type="button" aria-label="查看制品大图"><img src="'+esc(p.image)+'" alt="'+esc(p.name||'制品')+'"><span class="product-image-zoom" data-product-zoom="'+esc(p.image)+'" role="button" tabindex="0" aria-label="放大查看制品图片">↗</span></button>'):(getMode()==='edit'?'<button class="directory-product-image empty" data-oe-image="booths.'+i+'.products.'+j+'.image" type="button">＋ 制品图片</button>':'<div class="directory-product-image empty" aria-hidden="true"></div>');
-      const adapted=productMarkup({state,b,p,i,j,field,esc,img,wished,search});
-      if(adapted)return adapted;
-      return '<article class="directory-product-card" data-directory-card data-kind="product" data-product-id="'+esc(p.id)+'" data-booth-id="'+esc(b.id)+'" data-product-edit-booth="'+i+'" data-product-edit-index="'+j+'" data-search="'+esc(search)+'">'+img+'<div class="directory-product-copy">'+field('booths.'+i+'.products.'+j+'.name',p.name||'','b')+field('booths.'+i+'.products.'+j+'.tag',p.tag||'','em','product-tag')+field('booths.'+i+'.products.'+j+'.price',p.price||'','span')+'<small>'+esc((b.no?b.no+' · ':'')+(b.name||''))+'</small></div><button class="wishlist-product'+(wished?' active':'')+'" type="button" data-wishlist-product="'+esc(p.id)+'" data-booth-id="'+esc(b.id)+'" aria-pressed="'+wished+'">'+(wished?'★ 已加入':'☆ 心愿')+'</button></article>';
-    })).join('');
-    box.dataset.directoryView=previousView;box.dataset.directoryPage=previousPage;box.dataset.directorySaved=previousSaved;box.dataset.directoryBoothFilter=previousBoothFilter;box.dataset.directoryBoothLabel=previousBoothLabel;box.dataset.boothQuery=previousBoothQuery;box.dataset.productQuery=previousProductQuery;
-    box.innerHTML='<div class="booth-directory-tools"><div class="directory-tabs" role="tablist" aria-label="摊位与制品"><button type="button" role="tab" aria-selected="'+(previousView==='booths'?'true':'false')+'" class="'+(previousView==='booths'?'active':'')+'" data-directory-view-btn="booths">摊位</button><button type="button" role="tab" aria-selected="'+(previousView==='products'?'true':'false')+'" class="'+(previousView==='products'?'active':'')+'" data-directory-view-btn="products">制品</button></div><div class="booth-search"><span class="booth-search-icon" aria-hidden="true"><svg viewBox="0 0 16 16"><circle cx="7" cy="7" r="4.5"/><path d="M10.5 10.5 14 14"/></svg></span><input type="search" data-directory-search value="'+esc(previousQuery)+'" placeholder="搜索社团，或制品名称 / Tag" aria-label="搜索摊位与制品"><button type="button" class="directory-search-clear" data-directory-search-clear aria-label="清除搜索" title="清除搜索"'+(previousQuery?'':' hidden')+'>×</button></div><button type="button" data-directory-saved class="'+(previousSaved==='1'?'active':'')+'">收藏社团 <b data-wishlist-count>'+saved.booths.length+'</b></button></div><div class="directory-context" data-directory-context hidden><span></span><button type="button" data-clear-booth-filter>查看全部制品 ×</button></div><div class="booth-directory-grid" role="tabpanel" data-directory-grid="booths">'+boothCards+'</div><div class="product-directory-grid" role="tabpanel" data-directory-grid="products" hidden>'+productCards+'</div><div class="booth-no-result" hidden><b>没有找到匹配内容</b><span>当前搜索或筛选条件下没有结果。</span><button type="button" data-directory-reset>清除搜索与筛选</button></div><nav class="directory-pagination" aria-label="分页"></nav>';
-    bindStreetFilter();
-    const apply=()=>{
-      const searchInput=box.querySelector('[data-directory-search]');
-      const view=box.dataset.directoryView==='products'?'products':'booths';
-      box.dataset.directoryView=view;
-      const rawQuery=searchInput?.value||'';
-      const savedOnly=box.dataset.directorySaved==='1';
-      const wish=wishlistForMode();
-      const perPage=view==='booths'?16:20;
-      const boothFilter=view==='products'?(box.dataset.directoryBoothFilter||''):'';
-      if(view==='products')box.dataset.productQuery=rawQuery;else box.dataset.boothQuery=rawQuery;
-      box.querySelectorAll('[data-directory-grid]').forEach(g=>g.hidden=g.dataset.directoryGrid!==view);
-      box.querySelectorAll('[data-directory-view-btn]').forEach(btn=>btn.setAttribute('aria-selected',btn.dataset.directoryViewBtn===view?'true':'false'));
-      const cards=[...box.querySelectorAll('[data-directory-grid="'+view+'"] [data-directory-card]')];
-      const slice=visibleDirectoryPage(
-        cards.map(card=>({boothId:card.dataset.boothId,productId:card.dataset.productId,search:card.dataset.search||''})),
-        view,rawQuery,savedOnly,boothFilter,wish,box.dataset.directoryPage,perPage);
-      const {pages,page,total,visible}=slice;
-      const hasActiveFilter=!!normalizeDirectorySearch(rawQuery)||savedOnly||!!boothFilter;
-      box.dataset.directoryPage=String(page);
-      const visibleSet=new Set(visible);
-      cards.forEach((card,index)=>{card.hidden=!visibleSet.has(index)});
-      const pager=box.querySelector('.directory-pagination');if(pager)pager.innerHTML=total>perPage?'<button type="button" data-directory-page="'+Math.max(1,page-1)+'" '+(page===1?'disabled':'')+'>←</button><span>'+page+' / '+pages+'</span><button type="button" data-directory-page="'+Math.min(pages,page+1)+'" '+(page===pages?'disabled':'')+'>→</button>':'';
-      const empty=box.querySelector('.booth-no-result');if(empty)empty.hidden=total>0||!hasActiveFilter;
-      const input=box.querySelector('[data-directory-search]');if(input)input.placeholder='搜索社团，或制品名称 / Tag';
-      const clearSearch=box.querySelector('[data-directory-search-clear]');if(clearSearch)clearSearch.hidden=!(input?.value||'');
-      const savedBtn=box.querySelector('[data-directory-saved]'),count=box.querySelector('[data-wishlist-count]');if(savedBtn)savedBtn.firstChild.nodeValue=view==='booths'?'收藏社团 ':'心愿制品 ';if(count)count.textContent=String(view==='booths'?wish.booths.length:wish.products.length);
-      const context=box.querySelector('[data-directory-context]');if(context){context.hidden=!boothFilter;const label=context.querySelector('span');if(label)label.textContent=boothFilter?(box.dataset.directoryBoothLabel||'当前摊位')+' · 制品':''}
-    };
-    box._applyDirectory=apply;
-    const toggleDirectorySaved=(kind,id)=>{
-      const wish=readWishlist(),key=kind==='booth'?'booths':'products',set=new Set(wish[key]);
-      set.has(id)?set.delete(id):set.add(id);wish[key]=[...set];
-      try{localStorage.setItem(wishlistKey(),JSON.stringify(wish))}catch(error){console.warn('[OnlyEvent]',error)}
-      const boothSet=new Set(wish.booths),productSet=new Set(wish.products);
-      box.querySelectorAll('[data-favorite-booth]').forEach(btn=>{const on=boothSet.has(btn.dataset.favoriteBooth);btn.classList.toggle('active',on);btn.setAttribute('aria-pressed',String(on));btn.textContent=on?'♥ 已收藏':'♡ 收藏社团'});
-      box.querySelectorAll('[data-wishlist-product]').forEach(btn=>{const on=productSet.has(btn.dataset.wishlistProduct);btn.classList.toggle('active',on);btn.setAttribute('aria-pressed',String(on));btn.textContent=on?'★ 已加入':'☆ 心愿'});
-      apply();
-    };
-    const searchInput=box.querySelector('[data-directory-search]');
-    box.querySelectorAll('[data-favorite-booth]').forEach(btn=>btn.addEventListener('click',e=>{
-      if(getMode()!=='preview')return;
-      e.preventDefault();e.stopPropagation();
-      toggleDirectorySaved('booth',btn.dataset.favoriteBooth);
-    }));
-    box.querySelectorAll('[data-wishlist-product]').forEach(btn=>btn.addEventListener('click',e=>{
-      if(getMode()!=='preview')return;
-      e.preventDefault();e.stopPropagation();
-      toggleDirectorySaved('product',btn.dataset.wishlistProduct);
-    }));
-    box.querySelectorAll('[data-directory-view-btn]').forEach(btn=>btn.addEventListener('click',e=>{
-      e.preventDefault();e.stopPropagation();
-      const next=btn.dataset.directoryViewBtn==='products'?'products':'booths';
-      box.dataset.directoryView=next;box.dataset.directoryPage='1';box.dataset.directorySaved='0';box.dataset.directoryBoothFilter='';box.dataset.directoryBoothLabel='';
-      if(searchInput)searchInput.value=next==='products'?(box.dataset.productQuery||''):(box.dataset.boothQuery||'');
-      box.querySelectorAll('[data-directory-view-btn]').forEach(x=>x.classList.toggle('active',x===btn));
-      box.querySelector('[data-directory-saved]')?.classList.remove('active');apply();enhanceImages();
-    }));
-    box.querySelectorAll('[data-view-booth-products]').forEach(btn=>btn.addEventListener('click',e=>{
-      if(btn.disabled)return;e.preventDefault();e.stopPropagation();
-      box.dataset.directoryView='products';box.dataset.directoryPage='1';box.dataset.directorySaved='0';box.dataset.directoryBoothFilter=btn.dataset.viewBoothProducts;box.dataset.directoryBoothLabel=btn.dataset.boothLabel||'';box.dataset.productQuery='';
-      if(searchInput)searchInput.value='';
-      box.querySelectorAll('[data-directory-view-btn]').forEach(x=>x.classList.toggle('active',x.dataset.directoryViewBtn==='products'));
-      box.querySelector('[data-directory-saved]')?.classList.remove('active');apply();enhanceImages();
-    }));
-    box.querySelector('[data-clear-booth-filter]')?.addEventListener('click',e=>{e.preventDefault();e.stopPropagation();box.dataset.directoryBoothFilter='';box.dataset.directoryBoothLabel='';box.dataset.directoryPage='1';apply()});
-    box.querySelector('[data-directory-reset]')?.addEventListener('click',e=>{e.preventDefault();e.stopPropagation();box.dataset.directorySaved='0';box.dataset.directoryBoothFilter='';box.dataset.directoryBoothLabel='';box.dataset.directoryPage='1';if(box.dataset.directoryView==='products')box.dataset.productQuery='';else box.dataset.boothQuery='';if(searchInput)searchInput.value='';box.querySelector('[data-directory-saved]')?.classList.remove('active');apply()});
-    box.querySelector('[data-directory-saved]')?.addEventListener('click',e=>{e.preventDefault();e.stopPropagation();box.dataset.directorySaved=box.dataset.directorySaved==='1'?'0':'1';box.dataset.directoryPage='1';e.currentTarget.classList.toggle('active',box.dataset.directorySaved==='1');apply()});
-    box.addEventListener('click',e=>{
-      const pageBtn=e.target.closest?.('button[data-directory-page]');
-      if(pageBtn&&!pageBtn.disabled){e.preventDefault();e.stopPropagation();box.dataset.directoryPage=pageBtn.dataset.directoryPage;apply();return}
-    });
-    const onDirectorySearch=e=>{if(!e.target.matches('[data-directory-search]'))return;const view=box.dataset.directoryView==='products'?'products':'booths';if(view==='products')box.dataset.productQuery=e.target.value;else box.dataset.boothQuery=e.target.value;box.dataset.directoryPage='1';apply()};
-    if(searchInput){searchInput.addEventListener('input',onDirectorySearch);searchInput.addEventListener('search',onDirectorySearch)}
-    box.querySelector('[data-directory-search-clear]')?.addEventListener('click',e=>{
-      e.preventDefault();e.stopPropagation();
-      if(!searchInput)return;
-      searchInput.value='';
-      onDirectorySearch({target:searchInput});
-      searchInput.focus({preventScroll:true});
-    });
-    // Treat the booth card itself as the editor selection target. Do not rely on
-    // document-level delegation, which can be suppressed by directory guards.
-    box.querySelectorAll('[data-oe-item="booths"]').forEach(card=>card.addEventListener('click',e=>{
-      if(getMode()==='edit'){
-        if(e.target.closest?.('[data-oe-field],[data-view-booth-products],[data-favorite-booth]'))return;
-        e.preventDefault();e.stopPropagation();
-        send?.({type:'OE_SELECT_ITEM',collection:'booths',index:Number(card.dataset.oeIndex)});
-        return;
-      }
-      // A card body click opens the booth detail; buttons inside keep their own behavior.
-      if(!e.target.closest?.('button,a,[data-oe-field],[data-product-lightbox]')){e.preventDefault();e.stopPropagation();openBoothDetail(card)}
-    }));
-    box.querySelectorAll('[data-product-edit-booth]').forEach(card=>card.addEventListener('click',e=>{
-      if(getMode()!=='edit'||e.target.closest?.('[data-oe-field],[data-wishlist-product]'))return;
-      e.preventDefault();e.stopPropagation();
-      send?.({type:'OE_SELECT_PRODUCT',boothIndex:Number(card.dataset.productEditBooth),productIndex:Number(card.dataset.productEditIndex),focusImage:!!e.target.closest?.('[data-oe-image]')});
-    }));
-    box.addEventListener('click',e=>{
-      const productCard=e.target.closest?.('[data-directory-card][data-kind="product"]');
-      if(productCard&&getMode()!=='edit'&&!e.target.closest?.('button,a,[data-product-lightbox],[data-oe-field],[data-wishlist-product]')&&typeof window.__oeOpenProductDetail==='function'){
-        const booth=state.booths?.[Number(productCard.dataset.productEditBooth)],product=booth?.products?.[Number(productCard.dataset.productEditIndex)];
-        if(product){e.preventDefault();e.stopImmediatePropagation();window.__oeOpenProductDetail({id:String(product.id||''),name:String(product.name||''),price:String(product.price||''),image:String(product.image||''),tag:String(product.tag||''),note:String(product.note||''),boothId:String(booth.id||''),boothName:String(booth.name||''),boothNo:String(booth.no||'')});return}
-      }
-      const interactive=e.target.closest?.('[data-directory-view-btn],[data-directory-search],[data-directory-search-clear],button[data-directory-saved],[data-view-booth-products],[data-clear-booth-filter],[data-directory-reset],[data-directory-page],[data-product-lightbox],[data-oe-image],[data-wishlist-product],[data-favorite-booth],[data-oe-item],[data-product-edit-booth],[data-directory-card] [data-oe-field]');
-      if(!interactive){e.preventDefault();e.stopImmediatePropagation()}
-    },true);
-    apply();
-  }
-
-  
-  
-  
-  
   function guestPlatformIcon(url){
     const meta=guestPlatformMeta(url),host=guestPlatformHost(url);
     if(meta.slug)return 'https://cdn.simpleicons.org/'+encodeURIComponent(meta.slug);
@@ -436,12 +271,7 @@ export function createCollections({qs:$,qsa:qa,escapeHtml:esc,getState,getMode,s
 
   function renderCommunity(){
     const state=getState(),box=mount('community','#community .community');if(!box)return;
-    box.innerHTML=(state.socialLinks||[]).map((x,i)=>{
-      const img=x.image?'<button class="social-image" data-product-lightbox="'+esc(x.image)+'" data-oe-image="socialLinks.'+i+'.image" type="button"><img src="'+esc(x.image)+'" alt="'+esc(x.label||'社群')+'"></button>':'';
-      const href=externalHref(x.url),action=href?'<a class="social-action" href="'+esc(href)+'" target="_blank" rel="noopener">进入 ↗</a>':'<span class="social-action muted">未设置链接</span>';
-      const adapted=communityMarkup({state,x,i,field,esc,img,action});
-      return adapted||'<article data-oe-item="socialLinks" data-oe-index="'+i+'">'+field('socialLinks.'+i+'.label',x.label,'b')+field('socialLinks.'+i+'.note',x.note||'','p')+img+action+'</article>';
-    }).join('');
+    box.innerHTML=communityHtml(state,{esc,field,externalHref,communityMarkup});
   }
 
   function renderSponsors(){
@@ -461,47 +291,6 @@ export function createCollections({qs:$,qsa:qa,escapeHtml:esc,getState,getMode,s
     if(sponsorsSection)sponsorsSection.hidden=items.length===0;
   }
 
-  function customPageLayout(page){
-    return page?.layout||CUSTOM_PAGE_LAYOUTS[page?.preset]||'gallery';
-  }
-  function customPageMeta(meta,layout){
-    const parts=String(meta||'').split(/\s*·\s*/).map(x=>x.trim()).filter(Boolean);
-    if(!parts.length)return '';
-    return '<div class="custom-page-meta custom-page-meta-'+esc(layout)+'">'+parts.map((part,index)=>{
-      const price=layout==='product'&&index===0&&/(?:¥|￥|元|免费|交换|领取)/.test(part);
-      return '<span'+(price?' class="is-price"':'')+'>'+esc(part)+'</span>';
-    }).join('')+'</div>';
-  }
-  function renderCustomPages(){
-    const state=getState(),footer=$('.footer'),host=footer?.parentNode||$('.trip-site')||$('main')||document.body;if(!host)return;
-    qa('[data-custom-page-root]').forEach(x=>x.remove());
-    (state.customPages||[]).forEach((page,pi)=>{
-      const key='custom-'+page.id,preset=page.preset||'custom',layout=customPageLayout(page);
-      const section=document.createElement('section');
-      section.className='section oe-page-view custom-page-view custom-page-'+preset+' custom-page-layout-'+layout;
-      section.id=key;section.dataset.customPageRoot=page.id;section.dataset.customPageLayout=layout;
-      const items=(page.items||[]).map((item,ii)=>{
-        const image=item.image?'<button class="custom-page-image" type="button" data-product-lightbox="'+esc(item.image)+'"><img src="'+esc(item.image)+'" alt="'+esc(item.title||page.title||'展示内容')+'"></button>':(getMode()==='edit'?'<div class="custom-page-image empty">＋ 图片</div>':'');
-        const href=externalHref(item.url),action=href?'<a class="custom-page-action" href="'+esc(href)+'" target="_blank" rel="noopener">查看详情 ↗</a>':'';
-        const meta=customPageMeta(item.meta,layout);
-        return '<article class="custom-page-card custom-page-card-'+esc(layout)+'" id="customitem-'+esc(item.id||String(ii))+'" data-oe-custom-page="'+esc(page.id)+'" data-oe-custom-index="'+ii+'">'+image+'<div class="custom-page-card-copy"><b>'+esc(item.title||'未命名内容')+'</b>'+meta+(item.text?'<p>'+esc(item.text)+'</p>':'')+action+'</div></article>';
-      }).join('');
-      section.innerHTML='<div class="wrap"><div class="head" data-oe-custom-page-settings="'+esc(page.id)+'"><div><span class="ey">'+esc(page.eyebrow||'SPECIAL')+'</span><h2>'+esc(page.title||'专题页面')+'</h2></div><a class="section-back" href="#home" data-page-link="home">← 返回首页</a></div>'+
-        (page.intro?'<p class="custom-page-intro" data-oe-custom-page-settings="'+esc(page.id)+'">'+esc(page.intro)+'</p>':'')+
-        '<div class="custom-page-grid custom-page-grid-'+esc(preset)+' custom-page-grid-layout-'+esc(layout)+'" style="--custom-image-ratio:'+esc(Number(page.ratio)||1.333333)+'">'+(items||(getMode()==='edit'?'<div class="custom-page-empty" data-oe-custom-page-settings="'+esc(page.id)+'">还没有展示内容，点击这里开始编辑。</div>':''))+'</div></div>';
-      if(footer?.parentNode===host)host.insertBefore(section,footer);else host.appendChild(section);
-    });
-  }
-
-  function renderOptionalPages(){
-    const state=getState();
-    [['freewalk','COS自由行'],['itasha','痛车展示']].forEach(([key,fallback])=>{
-      const root=$('[data-optional-page="'+key+'"]');if(!root)return;
-      const item=state[key]||{},image=item.image?'<button class="optional-page-image" type="button" data-product-lightbox="'+esc(item.image)+'" data-oe-image="'+key+'.image"><img src="'+esc(item.image)+'" alt="'+esc(item.title||fallback)+'"></button>':(getMode()==='edit'?'<button class="optional-page-image empty" type="button" data-oe-image="'+key+'.image">＋ 上传活动图片</button>':'');
-      root.innerHTML='<div class="optional-page-copy">'+field(key+'.title',item.title||fallback,'h3')+field(key+'.text',item.text||'','p')+'</div>'+image;
-    });
-  }
-
   function renderFooter(){
     const state=getState(),mods=state.modules||{},editing=getMode()==='edit';
     const has=k=>{
@@ -509,7 +298,7 @@ export function createCollections({qs:$,qsa:qa,escapeHtml:esc,getState,getMode,s
       if(k==='activities')return (state.participation||[]).length>0||(state.schedule||[]).length>0;
       if(k==='guests')return (state.guests||[]).length>0;
       if(k==='guide')return (state.guide?.items||[]).length>0;
-      if(k==='community')return (state.socialLinks||[]).some(x=>String(x?.label||'').trim()||String(x?.note||'').trim()||String(x?.url||'').trim()||String(x?.image||'').trim());
+      if(k==='community')return hasCommunity(state);
       return true;
     };
     const on=k=>mods[k]!==false&&(editing||has(k));
@@ -530,7 +319,7 @@ export function createCollections({qs:$,qsa:qa,escapeHtml:esc,getState,getMode,s
       visit.innerHTML='<b>观展</b><nav>'+links.join('')+'</nav>';
     }
     const social=mount('footer-social','.footer-social');if(social){
-      const links=on('community')?(state.socialLinks||[]).map(x=>{const href=externalHref(x.url);return href?'<a href="'+esc(href)+'" target="_blank" rel="noopener">'+esc(x.label||'社群')+' ↗</a>':'<span>'+esc(x.label||'社群')+'</span>'}):[];
+      const links=on('community')?communityLinks(state).map(x=>{const href=externalHref(x.url);return href?'<a href="'+esc(href)+'" target="_blank" rel="noopener">'+esc(x.label||'社群')+' ↗</a>':'<span>'+esc(x.label||'社群')+'</span>'}):[];
       social.innerHTML='<b>社群</b><nav>'+links.join('')+'</nav>';
       social.hidden=!links.length;
     }
@@ -626,7 +415,6 @@ export function createCollections({qs:$,qsa:qa,escapeHtml:esc,getState,getMode,s
     enhanceImages();
   }
   const escStreet=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-  function streetNameOf(state,cards){return null}
     function applyStreetFilter(name){
     const state=getState(),picked=String(name||'');
     const boothById=new Map((state.booths||[]).map(b=>[String(b.id),b]));
@@ -671,16 +459,16 @@ export function createCollections({qs:$,qsa:qa,escapeHtml:esc,getState,getMode,s
   }
   function goBooths(street,boothId,productId,productName){
     applyStreetFilter(street||'');
-    const link=document.querySelector('a[data-page-link="booths"]');
+    const link=/** @type {HTMLAnchorElement} */ (document.querySelector('a[data-page-link="booths"]'));
     if(link)link.click(); else if(window.__oeRouter)window.__oeRouter.showPage('booths');
     const focus=()=>{
       if(productId){
-        const tab=document.querySelector('[data-directory-view-btn="products"]');
+        const tab=/** @type {HTMLButtonElement} */ (document.querySelector('[data-directory-view-btn="products"]'));
         if(tab&&tab.getAttribute('aria-selected')!=='true')tab.click();
         const find=()=>document.querySelector('[data-directory-card][data-kind="product"][data-product-id="'+String(productId).replace(/"/g,'')+'"]');
         let card=find();
         if(!card&&productName){
-          const input=document.querySelector('[data-directory-search]');
+          const input=/** @type {HTMLInputElement} */ (document.querySelector('[data-directory-search]'));
           if(input){input.value=productName;input.dispatchEvent(new Event('input',{bubbles:true}))}
           card=find();
         }

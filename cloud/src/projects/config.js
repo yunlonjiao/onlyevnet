@@ -24,7 +24,7 @@ export async function getConfig(req, env) {
     ok:true, config, version,
     session:{role:'organizer', username:user.username, boothId:null},
     project:{
-      id:project.id, name:project.name, shared:project.user_id !== user.id, updatedAt:version, version, publishedAt,
+      id:project.id, createdAt:project.created_at, name:project.name, shared:project.user_id !== user.id, updatedAt:version, version, publishedAt,
       hasUnpublishedChanges:!!publishedAt && (state.draft_version == null ? Date.parse(version) > Date.parse(publishedAt) : state.draft_version !== version)
     }
   });

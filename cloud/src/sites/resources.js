@@ -7,6 +7,12 @@ export async function releasePages(env, keys) {
     EXCEPT SELECT object_key FROM site_stages
     EXCEPT SELECT object_key FROM site_version_stages
   `).bind(JSON.stringify(keys)).all();
+  if (results.length) {
+    const released = JSON.stringify(results.map(row => row.object_key));
+    await env.DB.prepare("DELETE FROM missing_pages WHERE page_key IN (SELECT value FROM json_each(?))").bind(released).run();
+    await env.DB.prepare("DELETE FROM page_media WHERE page_key IN (SELECT value FROM json_each(?))").bind(released).run();
+    await env.DB.prepare("DELETE FROM indexed_pages WHERE page_key IN (SELECT value FROM json_each(?))").bind(released).run();
+  }
   for (const {object_key} of results) await env.SITES.delete(object_key);
 }
 

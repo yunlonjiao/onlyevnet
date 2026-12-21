@@ -63,7 +63,7 @@ import {fitMobileInspectorTextareas as autoGrowTextareas} from '../editor/studio
     screens.items.appendChild(contentBlock.querySelector('#contentListPanel'));
 
     const titleEl = app.querySelector('[data-mn-title]');
-    const track = app.querySelector('.mn-track');
+    const track = /** @type {HTMLElement} */ (app.querySelector('.mn-track'));
     let mnViewBar = null;
     let screen = 'pages';
     let fromManager = false;
@@ -124,7 +124,7 @@ import {fitMobileInspectorTextareas as autoGrowTextareas} from '../editor/studio
       new MutationObserver(() => { if (screen === 'fields') { syncTitle(); autoGrowTextareas(); } }).observe(inspector, {childList: true});
     }
     screens.fields.addEventListener('input', (event) => {
-      if (event.target.tagName === 'TEXTAREA') autoGrowTextareas();
+      if (event.target instanceof HTMLTextAreaElement) autoGrowTextareas();
     });
 
     function showAllFields() {
@@ -151,7 +151,7 @@ import {fitMobileInspectorTextareas as autoGrowTextareas} from '../editor/studio
     function setFrameMode(mode) {
       if (frameMode === mode) return;
       frameMode = mode;
-      const frame = document.querySelector('#liveFrame');
+      const frame = /** @type {HTMLIFrameElement} */ (document.querySelector('#liveFrame'));
       frame?.contentWindow?.postMessage({ type: 'OE_SET_MODE', mode }, location.origin);
     }
     function revealMobileItem(){
@@ -198,14 +198,14 @@ import {fitMobileInspectorTextareas as autoGrowTextareas} from '../editor/studio
     function scrollPreviewToPath(path, token = scrollToken) {
       if (token !== scrollToken) return;
       try {
-        const frame = document.querySelector('#liveFrame');
+        const frame = /** @type {HTMLIFrameElement} */ (document.querySelector('#liveFrame'));
         const doc = frame && frame.contentDocument;
         if (!doc) return;
         let el = null;
         if (path) el = doc.querySelector('[data-oe-field="' + path + '"]') || doc.querySelector('[data-oe-image="' + path + '"]');
         if (!el && path) {
           const p = String(path);
-          const book = doc.querySelector('[data-catalogue-book]');
+          const book = /** @type {Element & {_oeCatalogueGoKind?: (kind: string) => boolean}} */ (doc.querySelector('[data-catalogue-book]'));
           if (book && typeof book._oeCatalogueGoKind === 'function') {
             let kind = '';
             if (/^heroImage|^cover/.test(p)) kind = 'cover';
@@ -276,9 +276,9 @@ import {fitMobileInspectorTextareas as autoGrowTextareas} from '../editor/studio
       clearTimeout(pendingScreen);
       if (screen === 'fields' && fromCreatePreset) { fromCreatePreset = false; show('pages'); return; }
       if (screen === 'fields') {
-        const productBack = app.querySelector('[data-direct-product-back]');
+        const productBack = /** @type {HTMLButtonElement} */ (app.querySelector('[data-direct-product-back]'));
         if (productBack) { productBack.click(); return; }
-        const boothProductsBack = app.querySelector('[data-booth-product-back]');
+        const boothProductsBack = /** @type {HTMLButtonElement} */ (app.querySelector('[data-booth-product-back]'));
         if (boothProductsBack) { boothProductsBack.click(); return; }
       }
       if (screen === 'fields') { const p = lastEditPath || lastSection; show(fromManager ? 'items' : 'contents'); revealMobileItem(); schedulePreviewScroll(p); return; }
@@ -315,16 +315,17 @@ import {fitMobileInspectorTextareas as autoGrowTextareas} from '../editor/studio
       if (event.target.closest('[data-sidebar-content-add]')) { fromManager = true; scheduleScreen('fields', 160); }
     });
 
-    app.querySelector('[data-mn-preview]').addEventListener('click', () => document.querySelector('#previewBtn')?.click());
-    app.querySelector('[data-mn-publish]').addEventListener('click', () => document.querySelector('#publishBtn')?.click());
+    app.querySelector('[data-mn-preview]').addEventListener('click', () => document.getElementById('previewBtn')?.click());
+    app.querySelector('[data-mn-publish]').addEventListener('click', () => document.getElementById('publishBtn')?.click());
 
     // Swipe the editor drawer left/right between page → content → field.
     let sx = 0, sy = 0, swiping = false;
-    app.querySelector('.mn-main').addEventListener('touchstart', (event) => {
+    const drawer=/** @type {HTMLElement} */ (app.querySelector('.mn-main'));
+    drawer.addEventListener('touchstart', (event) => {
       if (event.target.closest('input,textarea,select,a,button,[contenteditable="true"]')) return;
       const t = event.touches[0]; sx = t.clientX; sy = t.clientY; swiping = true;
     }, { passive: true });
-    app.querySelector('.mn-main').addEventListener('touchend', (event) => {
+    drawer.addEventListener('touchend', (event) => {
       if (!swiping) return;
       swiping = false;
       const t = event.changedTouches[0], dx = t.clientX - sx, dy = t.clientY - sy;

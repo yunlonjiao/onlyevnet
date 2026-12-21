@@ -19,14 +19,16 @@ function cleanSignupConfig(c,previous=null){
   c=c&&typeof c==='object'?c:{};
   const fields=[];
   const incoming=Array.isArray(c.fields)?c.fields.slice(0,SIGNUP_MAX_FIELDS):[];
-  for(const [index,f] of incoming.entries()){
+  const legacy=previous && incoming.every(field=>field?.key===undefined);
+  for(const f of incoming){
     const label=collectText(f?.label,30);if(!label)continue;
     const raw=typeof f?.key==='string'&&FIELD_KEY.test(f.key)?f.key:'';
-    let key=raw&&!fields.some(x=>x.key===raw)?raw:'';
-    // Older admin pages did not send keys: keep the same slot's identity.
-    if(!key&&previous){
-      const prior=previous[index]?.key;
-      if(prior&&FIELD_KEY.test(prior)&&!fields.some(x=>x.key===prior))key=prior;
+    let key=raw && (!previous||previous.some(x=>x.key===raw)) && !fields.some(x=>x.key===raw)?raw:'';
+    // Keyless legacy clients can preserve a unique question, never a slot.
+    if(legacy){
+      const matches=previous.filter(field=>field.label===label);
+      if(matches.length===1 && incoming.filter(field=>collectText(field?.label,30)===label).length===1)
+        key=matches[0].key;
     }
     if(!key)key=previous?newFieldKey():'f'+(fields.length+1);
     while(fields.some(x=>x.key===key))key=newFieldKey();
@@ -74,14 +76,18 @@ export async function signupUpdate(req,env,pid,fid){
   }
   const configJson=JSON.stringify(config);
   const changed=configJson!==JSON.stringify(current)?1:0;
-  const open=b.open!==undefined?(b.open?1:0):(form.open?1:0);
+  const open=b.open===undefined?null:(b.open?1:0);
+  const revision=Number(form.revision)||0;
+  const conflict=()=>json({ok:false,code:'FORM_CHANGED',error:'报名表已被修改，请刷新后重新编辑。'},409);
+  if(b.revision!==undefined&&b.revision!==revision)return conflict();
   const limit=config.admissionLimit??null;
   // Config and the open switch commit in one UPDATE. A rejected admission limit
   // leaves the switch and the revision untouched as well.
   const saved=await env.DB.prepare(
-    "UPDATE signup_forms SET config_json=?,open=?,revision=revision+? WHERE id=? AND "+
+    "UPDATE signup_forms SET config_json=?,open=COALESCE(?,open),revision=revision+? WHERE id=? AND revision=? AND "+
     "(? IS NULL OR (SELECT COUNT(*) FROM signup_entries WHERE form_id=? AND status='approved')<=?) RETURNING id"
-  ).bind(configJson,open,changed,fid,limit,fid,limit).first();
+  ).bind(configJson,open,changed,fid,revision,limit,fid,limit).first();
+  if(!saved && (await ownedSignup(env,pid,fid))?.revision!==revision)return conflict();
   if(!saved)return json({ok:false,error:'名额不能低于已录取人数'},409);
   return json({ok:true,form:signupView(await ownedSignup(env,pid,fid))});
 }
@@ -144,7 +150,5 @@ export async function signupSubmit(req,env,token){
     if(current.total<SIGNUP_MAX_ENTRIES)return json({ok:false,error:'录取名额已满'},409);
     return json({ok:false,error:'报名表已达到提交上限，请联系主办方'},429);
   }
-  if(inserted.waitlisted)
-    await env.DB.prepare("UPDATE signup_entries SET data_json=json_set(data_json,'$.waitlisted',1) WHERE id=?").bind(inserted.id).run();
   return json({ok:true,waitlisted:!!inserted.waitlisted},201);
 }

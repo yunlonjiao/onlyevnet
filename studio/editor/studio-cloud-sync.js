@@ -1,6 +1,6 @@
 export function createCloudSync({
   reconcile = null, remember = null, initialVersion = '', onVersion = (_version = '') => {}, getState, getTemplate, getProjectId, readCloudSession,
-  ensureCloudProjectFor, loadCloudConfig, saveCloudConfig, getCloudConfigVersion,
+  ensureCloudProjectFor, loadCloudConfig, saveCloudConfig,
   syncAdminProject, saveStateEl, getRevision, isLocalSaved = () => true, toast = (_message = '') => {}, onSynced = () => {}
 }) {
   let sessionVersion = initialVersion;
@@ -36,8 +36,15 @@ export function createCloudSync({
       const revision = getRevision();
       const config = structuredClone({...state, templateId:template.id});
       cloudProjectId = await ensureCloudProjectFor({templateId: template.id, projectId: getProjectId(), name: state.eventName});
-      const baseVersion = sessionVersion || getCloudConfigVersion(cloudProjectId)
-        || (await loadCloudConfig(cloudProjectId)).version;
+      let baseVersion = sessionVersion;
+      if (!baseVersion) {
+        const remote = await loadCloudConfig(cloudProjectId);
+        // Only a newly seeded project can accept a first write without a draft baseline.
+        if (!remote.version || remote.project?.createdAt !== remote.version) {
+          throw Object.assign(new Error('Missing draft baseline'), {status:409,data:{code:'VERSION_REQUIRED'}});
+        }
+        baseVersion = remote.version;
+      }
       const saved = await saveCloudConfig({projectId: cloudProjectId, config, baseVersion});
       sessionVersion = saved.version;
       remember?.(sessionVersion,saved.config??config);

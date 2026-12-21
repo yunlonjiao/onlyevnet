@@ -22,8 +22,7 @@ const walk = (dir, out = []) => {
 };
 const rel = (path) => path.replace(ROOT + '\\', '').replace(ROOT + '/', '').replaceAll('\\', '/');
 const read = (path) => readFileSync(path, 'utf8');
-const importsOf = (text) => [...text.matchAll(/(?:import|export)\s+(?:[^'"]*?\s+from\s+)?['"]([^'"]+)['"]/g)].map((m) => m[1]);
-
+import {analyzeModules} from '../quality/scripts/module-graph.mjs';
 const files = walk(join(ROOT, 'studio'));
 const sourceFiles = files.filter((path) => /\.(js|mjs|html)$/.test(path));
 const templateFiles = sourceFiles.filter((path) => rel(path).startsWith('studio/templates/'));
@@ -34,17 +33,15 @@ const desktopFiles = sourceFiles.filter((path) => rel(path).startsWith('studio/e
 const errors = [];
 const warnings = [];
 
-const forbidden = (filesList, test, label) => {
-  for (const path of filesList) {
-    const hit = importsOf(read(path)).find(test);
-    if (hit) errors.push(`${label}: ${rel(path)} → ${hit}`);
+const sources = new Map();
+for (const dir of ['studio','admin','cloud/src','collect','signup']) {
+  for (const file of walk(join(ROOT,dir))) {
+    if (/\.(js|mjs|html)$/.test(file)) sources.set(rel(file), read(file));
   }
-};
-
-forbidden(templateFiles, (spec) => spec.includes('/studio/editor/') || spec.includes('/studio/app.js') || spec.includes('/studio/mobile/'), 'template must not import editor');
-forbidden(rendererFiles, (spec) => spec.includes('/studio/editor/') || spec.includes('/studio/app.js'), 'renderer must not import editor');
-forbidden(mobileFiles, (spec) => spec.includes('/studio/editor/desktop/'), 'mobile must not import desktop UI');
-forbidden(desktopFiles, (spec) => spec.includes('/studio/mobile/'), 'desktop must not import mobile UI');
+}
+const graph = analyzeModules(sources);
+errors.push(...graph.errors);
+console.log(`Dependency graph: ${sources.size} files, ${graph.edges} edges`);
 
 const templateStorage = templateFiles.filter((path) => /\blocalStorage\s*[.\[]/.test(read(path)));
 for (const path of templateStorage) errors.push(`template must not access localStorage: ${rel(path)}`);
@@ -57,8 +54,8 @@ if (/\bsave\s*\(\s*\)\s*;\s*send\s*\(/.test(appSource)) {
 }
 // The composition entry may keep its wiring, but new behaviour should land in a
 // named editor module. Keep both numbers flat while extracting (ratchet).
-const APP_LINE_BASELINE = 440;
-const APP_IMPORT_BASELINE = 100;
+const APP_LINE_BASELINE = 284;
+const APP_IMPORT_BASELINE = 70;
 const appLines = appSource.split('\n').length;
 const appImports = (appSource.match(/^\s*import\s/gm) || []).length;
 if (appLines > APP_LINE_BASELINE) errors.push(`studio/app.js grew: ${appLines} lines > ${APP_LINE_BASELINE}`);
@@ -99,19 +96,19 @@ for (const [file, count] of Object.entries(templateLiterals)) {
 if (templateTotal > templateBaseline.total) errors.push(`template-id literals grew in shared studio code: ${templateTotal} > ${templateBaseline.total}`);
 if (templateTotal < templateBaseline.total) warnings.push(`template-id literals reduced: ${templateTotal} < ${templateBaseline.total}; lower tools/template-boundary-baseline.json`);
 
-// export.js still embeds a hand-written visitor runtime. Until the remaining
+// export-runtime.js still embeds a hand-written visitor runtime. Until the remaining
 // interactions move to shared modules this size may only shrink (ratchet).
-const exportSource = read(join(ROOT, 'studio/renderer/export.js'));
+const exportSource = read(join(ROOT, 'studio/renderer/export-runtime.js'));
 const runtimeStart = exportSource.indexOf('    const runtime=`');
 const runtimeEnd = runtimeStart >= 0 ? exportSource.indexOf('})();`;', runtimeStart) : -1;
 const runtimeSlice = runtimeEnd > runtimeStart ? exportSource.slice(runtimeStart, runtimeEnd) : '';
 // Shared helpers injected with visitorSource() are the desired direction and are
 // not counted; only the remaining hand-written interaction code is ratcheted.
 const exportRuntimeLength = runtimeSlice.split('\n').filter((line) => !line.includes('${visitorSource(')).join('\n').length;
-const EXPORT_RUNTIME_BASELINE = 20008;
-if (!exportRuntimeLength) errors.push('export.js runtime literal marker not found; update check-architecture.mjs markers');
-else if (exportRuntimeLength > EXPORT_RUNTIME_BASELINE) errors.push(`export.js hand-written visitor runtime grew: ${exportRuntimeLength} > ${EXPORT_RUNTIME_BASELINE}`);
-else if (exportRuntimeLength < EXPORT_RUNTIME_BASELINE) warnings.push(`export.js hand-written visitor runtime reduced: ${exportRuntimeLength} < ${EXPORT_RUNTIME_BASELINE}; lower its baseline`);
+const EXPORT_RUNTIME_BASELINE = 16650;
+if (!exportRuntimeLength) errors.push('export-runtime.js runtime literal marker not found; update check-architecture.mjs markers');
+else if (exportRuntimeLength > EXPORT_RUNTIME_BASELINE) errors.push(`export-runtime.js hand-written visitor runtime grew: ${exportRuntimeLength} > ${EXPORT_RUNTIME_BASELINE}`);
+else if (exportRuntimeLength < EXPORT_RUNTIME_BASELINE) warnings.push(`export-runtime.js hand-written visitor runtime reduced: ${exportRuntimeLength} < ${EXPORT_RUNTIME_BASELINE}; lower its baseline`);
 
 console.log('OnlyEvent architecture check');
 console.log(`  templates: ${templateFiles.length}`);
@@ -121,7 +118,7 @@ console.log(`  desktop: ${desktopFiles.length}`);
 console.log(`  generic Inspector selectors: ${genericSelectors.length} (baseline ${BASELINE_GENERIC_INSPECTOR})`);
 console.log(`  template-id literals in shared studio code: ${templateTotal} (baseline ${templateBaseline.total})`);
 console.log(`  studio/app.js: ${appLines} lines, ${appImports} imports (ceiling ${APP_LINE_BASELINE}/${APP_IMPORT_BASELINE})`);
-console.log(`  export.js hand-written runtime: ${exportRuntimeLength} chars (ceiling ${EXPORT_RUNTIME_BASELINE})`);
+console.log(`  export-runtime.js hand-written runtime: ${exportRuntimeLength} chars (ceiling ${EXPORT_RUNTIME_BASELINE})`);
 
 for (const message of warnings) console.log(`  warning: ${message}`);
 if (errors.length) {

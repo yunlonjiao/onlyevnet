@@ -1,11 +1,8 @@
-import {bindTemplateSwitch} from '/studio/editor/template-switch.js';
+import {createCanvasActions} from '/studio/editor/studio-canvas-actions.js';
+import {bindHistoryRestore} from '/studio/editor/studio-history-restore.js';
 import {socialPlatformName as guestPlatformName} from '/studio/shared/social-platform.js';
 import {setStudioDevice,setStudioPreviewChrome} from '/studio/editor/studio-controls.js';
-import {renderStudioCollectionRows} from '/studio/editor/studio-collections.js';
-import {createStudioHistory} from '/studio/editor/studio-history.js';
 import {createProjectStore} from '/studio/editor/studio-project-store.js';
-import {publishChecks} from '/studio/editor/publish-checks.js';
-import {downloadStudioHtml,publishStudioSite,hasLiveSite} from '/studio/editor/studio-publish.js';
 import {loadStudioCropper,createStudioCropper} from '/studio/editor/studio-crop.js';
 import {createCropperController} from '/studio/editor/studio-cropper-controller.js';
 import {createCanvasFrame} from '/studio/editor/studio-canvas-frame.js';
@@ -13,52 +10,31 @@ import {uid,fitTextarea,fitMobileInspectorTextareas,cleanValue} from '/studio/ed
 import {createPreviewFrame} from '/studio/editor/studio-preview-frame.js';
 import {createImageSlotController} from '/studio/editor/studio-image-slot-controller.js';
 import {createInspectorShell} from '/studio/editor/studio-inspector-shell.js';
-import {createPublishRecordController} from '/studio/editor/studio-publish-record-controller.js';
 import {createShareRecap} from '/studio/editor/studio-share-recap.js';
 import {createCollectionMediaActions} from '/studio/editor/studio-collection-media-actions.js';
 import {createPageNavigation} from '/studio/editor/studio-page-navigation.js';
 import {createMobileRuntime} from '/studio/editor/studio-mobile-runtime.js';
 import {bindRendererMessages} from '/studio/editor/studio-renderer-messages.js';
 import {renderInspector,syncStudioIdentity as renderStudioIdentity} from '/studio/editor/studio-chrome.js';
-import {getTemplate} from '/studio/templates/lazy-registry.js';
-import {cleanSlug,suggestSlug,isValidSlug,readCloudSession,ensureCloudProjectFor,loadCloudConfig,saveCloudConfig,getCloudConfigVersion,uploadCloudImage,PROMO_CHANNELS,listCloudProjects,getCloudSite} from '/studio/publisher.js';
+import {ensureCloudProjectFor,uploadCloudImage,PROMO_CHANNELS} from '/studio/publisher.js';
+import {createDraftSession} from '/studio/editor/studio-draft-session.js';
+import {createStudioPublishing} from '/studio/editor/studio-publishing.js';
 import {CUSTOM_PAGE_LAYOUTS} from '/studio/editor/studio-constants.js';
 import {esc} from '/studio/editor/studio-format.js';
-import {writeProjectState,writeJson,readText,writeText} from '/studio/editor/studio-storage.js';
+import {writeProjectState,writeJson} from '/studio/editor/studio-storage.js';
 import {upsertAdminProject} from '/studio/editor/studio-admin-cache.js';
 import {createToast} from '/studio/editor/studio-toast.js';
-import {createStageExport} from '/studio/editor/studio-stage-export.js';
-import {persistPublishRecord,clearPublishRecord} from '/studio/editor/studio-publish-record.js';
 import {guideLabelFor} from '/studio/editor/studio-guide-label.js';
-import {stageRowsHtml} from '/studio/editor/studio-stage-html.js';
-import {contentThumb} from '/studio/editor/studio-content-thumb.js';
-import {renderPublishShare} from '/studio/editor/studio-publish-share.js';
-import {createStageUi} from '/studio/editor/studio-stage-ui.js';
-import {createPublishUi} from '/studio/editor/studio-publish-ui.js';
-import {createPublishFlow} from '/studio/editor/studio-publish-flow.js';
-import {createHistoryUi} from '/studio/editor/studio-history-ui.js';
-import {createDraftResolver} from '/studio/editor/draft-resolver.js';
-import {createCloudSync} from '/studio/editor/studio-cloud-sync.js';
 import {createCroppedImageStore} from '/studio/editor/studio-cropped-image.js';
 import {createContentManagerMeta} from '/studio/editor/studio-content-manager.js';
 import {GUIDE_PRESETS,PARTICIPATION_PRESETS,CUSTOM_PAGE_PRESETS} from '/studio/editor/studio-presets.js';
-import {PAGE_CONTENT_CONFIG,COLLECTION_PAGE,INLINE_HOME_COLLECTIONS} from '/studio/editor/studio-page-content.js';
+import {PAGE_CONTENT_CONFIG} from '/studio/editor/studio-page-content.js';
 import {collectionStudioPageFor} from '/studio/editor/studio-collection-page.js';
 import {customPagePreset} from '/studio/editor/studio-custom-page.js';
 import {customPageNavHtml} from '/studio/editor/studio-custom-page-nav-html.js';
-import {productInspectorHtml} from '/studio/editor/studio-product-inspector-html.js';
 import {collectionMeta} from '/studio/editor/studio-collection-meta.js';
 import {participationInspectorFields} from '/studio/editor/studio-participation-fields.js';
-import {shareDialogHtml} from '/studio/editor/studio-share-dialog-html.js';
-import {shareTextFor} from '/studio/editor/studio-share-text.js';
-import {createShareDialog} from '/studio/editor/studio-share-dialog.js';
 import {qrSvg} from '/studio/editor/studio-qr.js';
-import {ticketSettingsInspectorHtml} from '/studio/editor/studio-ticket-inspector-html.js';
-import {addressInspectorHtml} from '/studio/editor/studio-address-inspector-html.js';
-import {lifecycleInspectorHtml} from '/studio/editor/studio-lifecycle-inspector-html.js';
-import {heroTitleInspectorHtml} from '/studio/editor/studio-hero-title-inspector-html.js';
-import {taglineEditorHtml,fieldEditorHtml} from '/studio/editor/studio-field-inspector-html.js';
-import {createRecapDialog} from '/studio/editor/studio-recap-dialog.js';
 import {cleanupDeletedReferencesIn} from '/studio/editor/studio-reference-cleanup.js';
 import {initDeviceControls} from '/studio/editor/studio-device.js';
 import {createBannerInspector,createTrafficInspector} from '/studio/editor/studio-page-inspectors.js';
@@ -76,34 +52,24 @@ import {openStudioPreviewTab} from '/studio/editor/studio-preview-tab.js';
 import {createInspectorStateInput} from '/studio/editor/studio-inspector-input.js';
 import {bindLegacyPanelCleanup} from '/studio/editor/studio-legacy-panels.js';
 import {createCanvasSelection} from '/studio/editor/studio-canvas-selection.js';
-
 import {blobToDataUrl} from '/studio/editor/studio-blob.js';
-import {createSaveController} from '/studio/editor/studio-save.js';
-
 import {imageSlotConfigBaseFor} from '/studio/editor/studio-image-slot-config.js';
 import {markBoot} from '/studio/editor/boot-state.js';
-
 import {inspectorChunks,lazyInspector} from '/studio/editor/inspector-chunks.js';
 // @ts-ignore -- injected only in the production shell
 const productionAssets=window.__OE_PROD_ASSETS__;
 import {resolveImageSlotConfig} from '/studio/editor/studio-image-slot-resolve.js';
-import {boothProductsHtml} from '/studio/editor/studio-booth-products-html.js';
-import {canvasToBlob,downloadSvg} from '/studio/editor/studio-canvas-download.js';
+import {downloadSvg} from '/studio/editor/studio-canvas-download.js';
 import {createContentCounts} from '/studio/editor/studio-content-counts.js';
 import {pageContentItems} from '/studio/editor/studio-page-nav.js';
 import {pageNavHtml} from '/studio/editor/studio-page-nav-html.js';
-import {presetEntriesForState} from '/studio/editor/studio-preset-entries.js';
 import {collectionArrayFor,collectionPathFor} from '/studio/editor/studio-collection.js';
 import {extraInspectorHtml} from '/studio/editor/studio-extra-inspector.js';
 import {itemInspectorHeadHtml,itemFieldsHtml,isItemLongField,itemActionsHtml} from '/studio/editor/studio-item-inspector-html.js';
 import {itemMediaPanels} from '/studio/editor/studio-item-media-html.js';
 import {createModuleControls} from '/studio/editor/studio-module-controls.js';
 import {setPageContentActive} from '/studio/editor/studio-page-content-active.js';
-import {optionalPageHtml} from '/studio/editor/studio-optional-page-html.js';
-import {bannerInspectorHtml,trafficInspectorHtml} from '/studio/editor/studio-page-inspector-html.js';
-import {coverKvHtml,entryAnimationHtml} from '/studio/editor/studio-entry-animation-html.js';
 import {customPageKey, customPageByKey as findCustomPage, pageLabel as pageLabelFor, customPageIndex as pageIndexFor} from '/studio/editor/studio-page-label.js';
-
 bindStudioScale();
 const $=s=>document.querySelector(s);
 const shellTemplate=$('#studioShellTemplate');
@@ -118,59 +84,11 @@ const canvas=$('#canvas'),inspector=$('#inspector'),saveState=$('#saveState'),to
 const canvasFrame=createCanvasFrame(canvas),fitCanvasFrame=canvasFrame.fit;
 const previewFrame=createPreviewFrame({canvas,fitCanvasFrame,origin:location.origin});
 const boot=await loadStudioBoot();
-const {activeTemplate,projectId,embedPreview,STORAGE,PUBLISH_STORAGE,ORIGIN,hasSavedProject,storagePending,cloudBoot,hasLocalDirty,markLocalDirty,markCloudClean,draftVersionKey}=boot;
+const {activeTemplate,projectId,embedPreview,STORAGE,ORIGIN,hasSavedProject,storagePending,cloudBoot}=boot;
 let state=boot.state;
 let publishRecord=boot.publishRecord;
-let preview=embedPreview,saveTimer=null,focusCheckpointTaken=false,currentPage='home',publishIntent='site';
+let preview=embedPreview,currentPage='home';
 const toast=createToast(toastEl);
-const publishDialog=$('#publishDialog'),publishSlug=$('#publishSlug'),publishPrimary=$('#publishPrimary'),publishStatus=$('#publishStatus'),publishResult=$('#publishResult'),publishUrl=$('#publishUrl');
-const publishRecordController=createPublishRecordController({
- getState:()=>state,getProjectId:()=>projectId,getTemplate:()=>activeTemplate,getRecord:()=>publishRecord,setRecord:value=>{publishRecord=value},
- storageKey:PUBLISH_STORAGE,hasLiveSite,persistRecord:persistPublishRecord,clearRecord:clearPublishRecord,
- readCloudSession,getCloudSite,listCloudProjects:()=>listCloudProjects({summary:true}),renderDialog:()=>renderPublishDialog()
-});
-const syncPublishButton=publishRecordController.syncButton;
-const savePublishRecord=publishRecordController.save;
-const restorePublishFromCloud=publishRecordController.restore;
-let renamingSite=false;
-// Sharing starts from defaults (event name, intro, key visual); the organizer only decides whether to change them.
-$('#publishShareEdit').onclick=()=>openShareDialog();
-$('#publishShareReset').onclick=()=>{checkpoint();projectStore.update(s=>{s.seo??={};s.seo.ogTitle='';s.seo.ogDescription='';s.seo.ogImage=''},{structural:false});renderPublishShare(state)};
-$('#shareDialog').addEventListener('close',()=>renderPublishShare(state));
-$('#shareDialog').addEventListener('input',e=>{if(e.target.closest?.('[data-seo-field]'))renderPublishShare(state)});
-$('#publishRecap').onclick=()=>{publishDialog.close();openRecapDialog()};
-function renderPublishDialog(){publishUi.render()}
-function openPublishDialog(){publishUi.open()}
-function setPublishBusy(busy,text=''){publishUi.setBusy(busy,text)}
-/* ---- staged reveal: later versions of the site that go live at set times ---- */
-const stageExport=createStageExport({
- getState:()=>state,
- getTemplate:()=>activeTemplate,
- getGuideLabel:()=>guideLabelText(),
- send,
- publishHtml:(html,snapshot)=>publishFlow.publish(html,snapshot)
-});
-const {stageModuleList,exportStagedSite}=stageExport;
-const stageUi=createStageUi({$,getState:()=>state,stageModuleList,save,toast,publishChecks});
-const {renderStageRows,bindStageRows,refreshPublishChecks}=stageUi;
-const publishUi=createPublishUi({
-  $, getState:()=>state, getTemplate:()=>activeTemplate, getRecord:()=>publishRecord,
-  hasLiveSite, cleanSlug, suggestSlug, publishChecks,
-  renderStages:()=>renderStageRows(), renderShare:()=>renderPublishShare(state),
-  dialog:publishDialog, slugInput:publishSlug, primary:publishPrimary, status:publishStatus, result:publishResult, url:publishUrl,
-  isRenaming:()=>renamingSite, setRenaming:(v)=>{renamingSite=v}
-});
-const publishFlow=createPublishFlow({
-  slugInput:publishSlug, statusEl:publishStatus, getState:()=>state, getTemplate:()=>activeTemplate, getProjectId:()=>projectId,
-  getRecord:()=>publishRecord, setRecord:(v)=>{publishRecord=v}, saveRecord:savePublishRecord, clearRecord:()=>clearPublishRecord(PUBLISH_STORAGE), hasLiveSite, syncButton:syncPublishButton,
-  cleanSlug, isValidSlug, publishStudioSite, getPending:stageExport.getPending, setPending:stageExport.setPending,
-  setBusy:setPublishBusy, renderDialog:renderPublishDialog, syncAdminProject, toast,
-  isRenaming:()=>renamingSite, setRenaming:(v)=>{renamingSite=v}
-});
-function __stageRowRefresh(e){stageUi.handleRowEvent(e)}
-
-async function publishGeneratedHtml(html){return publishFlow.publish(html)}
-
 function syncStudioIdentity(){renderStudioIdentity(activeTemplate,state.eventName)}
 function syncAdminProject(extra={}){
  upsertAdminProject({projectId,templateId:activeTemplate.id,name:state.eventName,extra});
@@ -193,61 +111,24 @@ const openImageInspector=collectionMedia.openImageInspector;
 
 const syncContentCounts=createContentCounts({collectionArray,getState:()=>state});
 // Signed-in organizers also keep each project in the Worker (D1), so it follows them across devices.
-const draftResolver=createDraftResolver({
-  button:$('#resolveDraft'),key:STORAGE,loadCloudConfig,toast,
-  snapshot:()=>({...state,templateId:activeTemplate.id}),revision:()=>saveImpl.revision(),
-  apply:config=>{checkpoint();projectStore.replace(config);renderCustomPageRows();reconcilePageAfterHistory();setStudioPage('home')},
-  useTemplate:async id=>{
-    await saveImpl.finish();
-    markCloudClean();
-    const url=new URL(location.href);
-    url.searchParams.set('template',id);
-    location.replace(url.href);
-  }
+const {save:saveImpl,cloudSyncAvailable,syncToCloud}=createDraftSession({
+  boot,$,getState:()=>state,saveState,toast,syncContentCounts,syncStudioIdentity,syncAdminProject,
+  apply:config=>{checkpoint();projectStore.replace(config);renderCustomPageRows();historyRestore.clear();setStudioPage('home')}
 });
-if(cloudBoot.baseline)draftResolver.remember(cloudBoot.version,cloudBoot.baseline);
-const cloudSync=createCloudSync({
-  ...draftResolver,
-  initialVersion:cloudBoot.version || boot.largePending?.version || readText(draftVersionKey()) || getCloudConfigVersion(projectId),
-  onVersion:version=>writeText(draftVersionKey(),version),
-  getState:()=>state, getTemplate:()=>activeTemplate, getProjectId:()=>projectId, readCloudSession,
-  ensureCloudProjectFor, loadCloudConfig, saveCloudConfig, getCloudConfigVersion,
-  syncAdminProject, saveStateEl:saveState, getRevision:()=>saveImpl.revision(), isLocalSaved:()=>saveImpl.isSaved(), toast, onSynced:markCloudClean
-});
-const {available:cloudSyncAvailable, schedule:scheduleCloudSync, sync:syncToCloud}=cloudSync;
-if(hasLocalDirty())scheduleCloudSync();
-let saveImpl;
 function save(){saveImpl()}
-saveImpl=createSaveController({getVersion:cloudSync.version,getState:()=>state,saveStateEl:saveState,storageKey:STORAGE,syncContentCounts,syncStudioIdentity,syncAdminProject,scheduleCloudSync,onSaved:storage=>{
-  const version=cloudSync.version();
-  boot.largePending=storage==='indexeddb'?{version}:null;
-  if(boot.largePending)return;
-  markLocalDirty();
-  if(version)writeText(draftVersionKey(),version);
-},onError:error=>toast(error?.message==='LOCAL_STORAGE_TOO_LARGE'?'项目过大：请压缩图片或连接云端保存':'保存失败：浏览器存储不足')});
-if(!embedPreview)bindTemplateSwitch({
-  button:$('#workspaceTemplateName'),projectId,activeTemplate,toast,
-  getState:()=>state,finish:()=>saveImpl.finish(),cloudSync,hasLocalDirty,
-  stateKey:STORAGE,publishKey:PUBLISH_STORAGE,updateAdmin:templateId=>syncAdminProject({templateId})
-});
 const projectStore=createProjectStore({getState:()=>state,replaceState:next=>{state=next},save,send,syncContentCounts});
 const storeCroppedImageImpl=createCroppedImageStore({
   cloudAvailable:cloudSyncAvailable, getTemplateId:()=>activeTemplate.id, getProjectId:()=>projectId, getEventName:()=>state.eventName,
   ensureCloudProjectFor, uploadCloudImage, toast, blobToDataUrl
 });
 async function storeCroppedImage(blob){return storeCroppedImageImpl(blob)}
-// Signed in, cropped images go to R2 instead of filling browser storage with data URLs.
-const studioHistory=createStudioHistory({limit:80,onChange:()=>syncHistory()});
- let lastCollection='',lastItemIndex=-1;
 function openItemInspector(collection,index){return ensureSelectionInspectors().then(x=>x.itemInspectorUi.open(collection,index))}
 function openProductInspector(boothIndex,productIndex,opts){return ensureSelectionInspectors().then(x=>x.productUi.product(boothIndex,productIndex,opts))}
 function openBoothProductManager(boothIndex){return ensureSelectionInspectors().then(x=>x.productUi.booth(boothIndex))}
 
-function openCollectionManager(collection,selectedIndex=-1){panelUi.openCollectionManager(collection,selectedIndex)}
-function addPresetItem(collection,key){panelUi.addPresetItem(collection,key)}
-const historyUi=createHistoryUi(studioHistory,$('#undoBtn'),$('#redoBtn'));
-function checkpoint(){historyUi.checkpoint(state)}
-function syncHistory(){historyUi.sync()}
+function openCollectionManager(collection,index=-1,inspect=true){panelUi.openCollectionManager(collection,index,inspect)}
+
+function checkpoint(){historyRestore.checkpoint()}
 function setDeep(path,value){projectStore.set(path,value)}
 function getDeep(path){return path.split('.').reduce((o,k)=>o?.[/^\d+$/.test(k)?Number(k):k],state)}
 function send(message){previewFrame.send(message)}
@@ -278,7 +159,7 @@ function openEntryAnimationInspector(){entryAnimationUi.open()}
 function openStreetManager(){streetUi.open()}
 function openPageTool(tool){pageTool(tool)}
 const pageNavigation=createPageNavigation({
- $,getState:()=>state,getCurrentPage:()=>currentPage,setCurrentPage:page=>{currentPage=page},getTemplate:()=>activeTemplate,pageLabel,customPageByKey,pageContentItems,PAGE_CONTENT_CONFIG,pageNavHtml,customPageNavHtml,escapeHtml:esc,syncContentCounts,openCustomPageItemsManager,openCollectionManager,openPageTool,send,checkpoint,commit:projectStore.commit,syncModuleControls:()=>syncModuleControls(),guestPageFallsBackHome:()=>activeTemplate.id==='02-scrapbook'
+ $,getState:()=>state,getCurrentPage:()=>currentPage,setCurrentPage:page=>{if(page!==currentPage)historyRestore.clear();currentPage=page},getTemplate:()=>activeTemplate,pageLabel,customPageByKey,pageContentItems,PAGE_CONTENT_CONFIG,pageNavHtml,customPageNavHtml,escapeHtml:esc,syncContentCounts,openCustomPageItemsManager,openCollectionManager,openPageTool,send,checkpoint,commit:projectStore.commit,syncModuleControls:()=>syncModuleControls(),guestPageFallsBackHome:()=>activeTemplate.id==='02-scrapbook'
 });
 const renderPageContentNav=pageNavigation.renderPageContentNav;
 const syncStudioPageUI=pageNavigation.syncStudioPageUI;
@@ -303,32 +184,15 @@ bindRendererMessages({
  getPreview:()=>preview,
  getPage:()=>currentPage,
  toast,
- onPageNavigated(page){
-  if(currentPage==='animation'||page===currentPage)return;
-  setWorkspace('pages');syncStudioPageUI(page,{openContent:true});showInspectorEmpty();
- },
- onSelectField(path){
-  document.querySelectorAll('[data-content-manager]').forEach(x=>x.classList.remove('active'));
-  syncCanvasSelection(path);focusCheckpointTaken=false;openFieldInspector(path);openInspectorSheetOnPhone();
- },
- onFieldFocus(){if(!focusCheckpointTaken){checkpoint();focusCheckpointTaken=true}},
- onFieldChange(path,value){
-  setDeep(path,value);send({type:'OE_PATCH_FIELD',path,value});
-  const f=$('#fieldInput');if(f&&f.dataset.path===path)f.value=value;
-  const linked=inspector.querySelector('[data-sync-path="'+CSS.escape(path)+'"]');if(linked)linked.value=value;
- },
- onSelectImage(path){document.querySelectorAll('[data-content-manager]').forEach(x=>x.classList.remove('active'));syncCanvasSelection(path);if(activeTemplate.editor?.bannerOnly&&/^(?:heroImage|mobileHeroImage)$/.test(path))openBannerInspector();else openImageInspector(path)},
- onCustomPage(id){const key=customPageKey(id);setWorkspace('pages');syncStudioPageUI(key,{openContent:false});renderPageContentNav(key,{openDefault:false});openCustomPageSettings(id)},
- onCustomItem(id,index){const key=customPageKey(id);setWorkspace('pages');syncStudioPageUI(key,{openContent:false});renderPageContentNav(key,{openDefault:false});$('#pageContentNav')?.querySelector('[data-custom-page-nav="items"]')?.classList.add('active');openCustomPageItemsManager(id,index);openCustomPageItemInspector(id,index)},
- onCollection(collection){const page=collectionStudioPage(collection);setWorkspace('pages');syncStudioPageUI(page,{openContent:false});renderPageContentNav(page,{openDefault:false});openCollectionManager(collection);setPageContentActive({collection});showInspectorEmpty()},
- onItem(collection,index){const page=collectionStudioPage(collection);setWorkspace('pages');syncStudioPageUI(page,{openContent:false});renderPageContentNav(page,{openDefault:false});openCollectionManager(collection,index);setPageContentActive({collection});openItemInspector(collection,index)},
- onProduct(booth,product,focusImage){if(!Number.isInteger(booth)||!Number.isInteger(product))return;setWorkspace('pages');syncStudioPageUI('booths',{openContent:false});renderPageContentNav('booths',{openDefault:false});openCollectionManager('booths',booth);setPageContentActive({collection:'booths'});openProductInspector(booth,product,{focusImage})},
- onExport(html){if(stageExport.takeExportWaiter(html))return;if(publishIntent==='download'){publishIntent='site';downloadPublishedHtml(html)}else publishGeneratedHtml(html)}
+ ...createCanvasActions({
+   $,inspector,getPage:()=>currentPage,setWorkspace,syncStudioPageUI,renderPageContentNav,showInspectorEmpty,
+   syncCanvasSelection,checkpoint,setDeep,openFieldInspector,openBannerInspector,openImageInspector,
+   bannerOnly:activeTemplate.editor?.bannerOnly,openCustomPageSettings,openCustomPageItemsManager,
+   openCustomPageItemInspector,collectionStudioPage,openCollectionManager,openProductInspector,
+   clearSelection:()=>historyRestore.clear()
+ }),
+ onExport:html=>publishing.onExport(html)
 });
-function downloadPublishedHtml(html){
- downloadStudioHtml(html,state.eventName||'onlyevent');
- toast('已生成游客站');
-}
 
 const bindInspectorStateInput=createInspectorStateInput({checkpoint,setDeep,send});
 
@@ -340,7 +204,7 @@ const shareRecap=createShareRecap({
 const openRecapDialog=shareRecap.openRecapDialog;
 const renderRecapDialog=shareRecap.renderRecapDialog;
 const bindRecapDialog=shareRecap.bindRecapDialog;
-const renderShareDialog=shareRecap.renderShareDialog;
+
 const openShareDialog=shareRecap.openShareDialog;
 const openSeoInspector=shareRecap.openSeoInspector;
 
@@ -351,7 +215,7 @@ const imageSlotConfig=imageSlotController.config;
 const imageSlotConfigForTwin=imageSlotController.base;
 const cropperController=createCropperController({$,getState:()=>state,send,setDeep,checkpoint,save,finishSave:()=>saveImpl.finish(),toast,storeCroppedImage,imageSlotConfig,imageSlotConfigForTwin,createStudioCropper,loadStudioCropper,openImageInspector,refreshHero:()=>activeTemplate.editor?.bannerOnly?openBannerInspector():openHeroTitleInspector(),renderRecapDialog,openEntryAnimationInspector,openCustomPageItemInspector,openProductInspector,openItemInspector});
 const openImageCropper=cropperController.open;
-const closeImageCropper=cropperController.close;
+
 cropperController.warm();
 initDeviceControls({$,canvas,setStudioDevice});
 function setPreview(next){
@@ -366,41 +230,23 @@ $('.page-nav')?.addEventListener('click',e=>{
  const b=e.target.closest('[data-page]');if(!b)return;
  setWorkspace('pages');setStudioPage(b.dataset.page);
 });
-function reconcilePageAfterHistory(){
- if(String(currentPage).startsWith('custom-')&&!customPageByKey(currentPage)){setStudioPage('home');return}
- if(String(currentPage).startsWith('custom-'))renderPageContentNav(currentPage,{openDefault:false});
-}
-$('#undoBtn').onclick=()=>{const next=studioHistory.undo(state);if(!next)return;projectStore.replace(next);renderCustomPageRows();syncHistory();reconcilePageAfterHistory()
-  try{const rows=collectionArray(lastCollection);if(lastCollection&&Array.isArray(rows)){if(lastItemIndex>=0&&lastItemIndex<rows.length){openCollectionManager(lastCollection,lastItemIndex);openItemInspector(lastCollection,lastItemIndex)}else{openCollectionManager(lastCollection)}}}catch(e){console.warn('[OnlyEvent]',e)}
-};
-$('#redoBtn').onclick=()=>{const next=studioHistory.redo(state);if(!next)return;projectStore.replace(next);renderCustomPageRows();syncHistory();reconcilePageAfterHistory()
-  try{const rows=collectionArray(lastCollection);if(lastCollection&&Array.isArray(rows)){if(lastItemIndex>=0&&lastItemIndex<rows.length){openCollectionManager(lastCollection,lastItemIndex);openItemInspector(lastCollection,lastItemIndex)}else{openCollectionManager(lastCollection)}}}catch(e){console.warn("[history refresh]",e&&e.message||e)}
-};
+const historyRestore=bindHistoryRestore({
+ undo:$('#undoBtn'),redo:$('#redoBtn'),getState:()=>state,replace:projectStore.replace,
+ renderCustomPageRows,getPage:()=>currentPage,customPageByKey,setStudioPage,renderPageContentNav,
+ collectionArray,openCollectionManager
+});
 $('#backAdminBtn')?.addEventListener('click',async()=>{
  await saveImpl.finish();
  location.assign('/admin/');
 });
-$('#publishBtn').onclick=openPublishDialog;
-$('#publishClose').onclick=()=>publishDialog.close();
-$('#publishCancel').onclick=()=>publishDialog.close();
-publishPrimary.onclick=async()=>{
- publishIntent='site';
- if(!cloudSyncAvailable()){setPublishBusy(false,'请先登录主办方账号');return}
- setPublishBusy(true,'正在保存发布版本…');
- await saveImpl.finish();
- const snapshot=await syncToCloud();
- if(!snapshot){setPublishBusy(false,'草稿尚未同步，请确认保存状态后重试。');return}
- await exportStagedSite(snapshot);
-};
-const __dlBtn=$('#publishDownload');if(__dlBtn)__dlBtn.onclick=()=>{publishIntent='download';send({type:'OE_EXPORT_HTML'})};
-$('#publishOpen').onclick=()=>{if(publishRecord?.url)window.open(publishRecord.url,'_blank','noopener')};
-$('#shareBtn').onclick=openShareDialog;$('#shareClose').onclick=()=>shareDialog.close();$('#publishShare').onclick=()=>{publishDialog.close?.();openShareDialog()};
-$('#publishCopy').onclick=async()=>{if(!publishRecord?.url)return;try{await navigator.clipboard.writeText(publishRecord.url);toast('链接已复制')}catch{toast('复制失败')}};
-$('#publishRename').addEventListener('click',()=>{renamingSite=true;renderPublishDialog();publishSlug.disabled=false;publishSlug.focus();publishSlug.select()});
-publishSlug.addEventListener('input',()=>{const clean=cleanSlug(publishSlug.value);if(clean!==publishSlug.value)publishSlug.value=clean});
+const publishing=createStudioPublishing({
+  $,boot,getState:()=>state,projectStore,getRecord:()=>publishRecord,setRecord:value=>{publishRecord=value},
+  checkpoint,openShareDialog,openRecapDialog,guideLabelText,send,save,finishSave:()=>saveImpl.finish(),
+  cloudSyncAvailable,syncToCloud,syncAdminProject,toast
+});
+const {syncPublishButton,bindStageRows,refreshPublishChecks,stageRowRefresh,restorePublishFromCloud}=publishing;
 if(!embedPreview&&projectId!=='default'&&!hasSavedProject&&!storagePending){writeJson(STORAGE,state);syncAdminProject()}
 const pageTool=createPageTool({$,setPageContentActive,openEntryAnimationInspector,openAddressInspector,openLifecycleInspector,openHeroTitleInspector,openBannerInspector,openImageInspector,openTrafficInspector,openFieldInspector,openSeoInspector,openRecapDialog,openStreetManager,openOptionalPageInspector,openTicketSettingsInspector,showInspectorEmpty});
-function presetEntriesFor(collection){return presetEntriesForState(collection,state.templateId,GUIDE_PRESETS,PARTICIPATION_PRESETS)}
 const imageInspectorUi=createImageInspector({$,getState:()=>state,getDeep,setInspector,inspector,esc,moreMapsMarkup,bindMoreMaps,openCollectionManager,setPageContentActive,mutateItem,checkpoint,setDeep,save,send,toast});
 const entryAnimationUi=createEntryAnimationInspector({$,getState:()=>state,setInspector,inspector,esc,checkpoint,save,send,setDeep});
 const streetUi=createStreetManager({$,getState:()=>state,setInspector,inspector,esc,checkpoint,projectStore});
@@ -408,10 +254,10 @@ const itemMutations=createItemMutations({getState:()=>state,collectionArray,chec
 const visibleCollectionMeta=(state.templateId==='01-ip-only'||state.templateId==='02-scrapbook')?{...collectionMeta,booths:{...collectionMeta.booths,fields:collectionMeta.booths.fields.filter(([key])=>key!=='street')}}:collectionMeta;
 const ensureSelectionInspectors=lazyInspector(inspectorChunks.selection,mod=>{
   const productUi=mod.createProductInspector({$,getState:()=>state,setInspector,inspector,esc,fitTextarea,checkpoint,save,send,cleanValue,openBoothProductManager,openImageCropper,openItemInspector,moveBoothProduct,addBoothProduct});
-  const itemInspectorUi=mod.createItemInspector({$,getState:()=>state,setLast:(c,i)=>{lastCollection=c;lastItemIndex=i},collectionMeta:visibleCollectionMeta,collectionArray,isItemLongField,participationInspectorFields,itemMediaPanels,contentManagerMeta,itemActionsHtml,setInspector,esc,itemInspectorHeadHtml,itemFieldsHtml,extraInspector,fitTextarea,inspector,send,checkpoint,save,collectionPath,cleanValue,setDeep,openCollectionManager,setPageContentActive,mutateItem,addBoothProduct,openBoothProductManager,uid,guestPlatformName});
+  const itemInspectorUi=mod.createItemInspector({$,getState:()=>state,setLast:historyRestore.select,collectionMeta:visibleCollectionMeta,collectionArray,isItemLongField,participationInspectorFields,itemMediaPanels,contentManagerMeta,itemActionsHtml,setInspector,esc,itemInspectorHeadHtml,itemFieldsHtml,extraInspector,fitTextarea,inspector,send,checkpoint,save,collectionPath,cleanValue,setDeep,openCollectionManager,setPageContentActive,mutateItem,addBoothProduct,openBoothProductManager,uid,guestPlatformName});
   return {itemInspectorUi,productUi};
 },productionAssets);
-const panelUi=createCollectionPanel({$,state,contentManagerMeta,collectionArray,setInspector,setPageContentActive,renderStudioCollectionRows,esc,presetEntriesFor,contentThumb,openItemInspector,checkpoint,uid,save,send,GUIDE_PRESETS,PARTICIPATION_PRESETS,setLast:(c,i)=>{lastCollection=c;if(i>=0)lastItemIndex=i},syncContentCounts,syncModuleControls:()=>syncModuleControls(),mutateItem});
+const panelUi=createCollectionPanel({$,getState:()=>state,contentManagerMeta,collectionArray,setInspector,setPageContentActive,esc,openItemInspector,checkpoint,uid,save,send,GUIDE_PRESETS,PARTICIPATION_PRESETS,setLast:historyRestore.select,syncContentCounts,syncModuleControls:()=>syncModuleControls(),mutateItem});
 const fieldInspectorUi=createFieldInspector({$,getState:()=>state,setInspector,inspector,esc,setWorkspace,syncStudioPageUI,renderPageContentNav,openCollectionManager,setPageContentActive,openItemInspector,openTicketSettingsInspector,openAddressInspector,openLifecycleInspector,openSeoInspector,openHeroTitleInspector,openBannerInspector,setDeep,send,getDeep,fitTextarea,cleanValue,save,checkpoint});
 const ensurePageInspectors=lazyInspector(inspectorChunks.page,mod=>
   mod.createSimpleInspectors({$,getState:()=>state,getTemplate:()=>activeTemplate,setInspector,inspector,esc,bindInspectorStateInput,checkpoint,setDeep,save,send,toast,projectStore}),productionAssets);
@@ -423,7 +269,7 @@ const ensureCustomPages=lazyInspector(inspectorChunks.custom,mod=>
 const syncModuleControls=createModuleControls({getState:()=>state,getTemplate:()=>activeTemplate,guideLabelText,checkpoint,save,send});
 syncStudioIdentity();syncPublishButton();renderCustomPageRows();syncModuleControls();syncContentCounts();setWorkspace('pages');bindModuleControls();bindStageRows();bindRecapDialog();$('#recapClose').onclick=()=>recapDialog.close();const mountPreview=()=>previewFrame.mount();
 if("requestIdleCallback" in window)requestIdleCallback(mountPreview,{timeout:1200});else setTimeout(mountPreview,120);
-syncHistory();setStudioPage('home');if(!hasSavedProject&&!embedPreview&&!storagePending&&!cloudBoot.error)save();markBoot('editor-ready');
+setStudioPage('home');if(!hasSavedProject&&!embedPreview&&!storagePending&&!cloudBoot.error)save();markBoot('editor-ready');
 
 /* Shared mobile drawers, identical across every template. */
 restorePublishFromCloud();
@@ -431,9 +277,7 @@ restorePublishFromCloud();
 bindLegacyPanelCleanup(document,()=>state.templateId);
 
 const mobileRuntime=createMobileRuntime({
- getState:()=>state,send,openCollectionManager,refreshPublishChecks,stageRowRefresh:__stageRowRefresh,
+ getState:()=>state,send,openCollectionManager,refreshPublishChecks,stageRowRefresh,
  shouldDropAnimationPage:current=>/^0[78]/.test(String(current.templateId||''))
 });
 mobileRuntime.start();
-
-function openInspectorSheetOnPhone(){if(document.querySelector('#mNativeApp'))document.dispatchEvent(new CustomEvent('oe-mobile-open-fields'))}

@@ -5,7 +5,7 @@ import { requireUser, issueSession } from './session.js';
 import { hashPassword, newSalt } from './password.js';
 import { newRecoveryCode, formatRecoveryCode, recoveryCandidates } from './recovery.js';
 import { rateLimit, clientIp } from './rate-limit.js';
-import { mediaKeysFromValue } from '../media/keys.js';
+import { deleteAccountWithMedia } from '../media/cleanup.js';
 
 export async function register(req,env){await rateLimit(env,'register:'+clientIp(req),5,3600);const b=await bodyJson(req),username=cleanText(b.username,32),password=String(b.password||'');if(!validUsername(username))return json({ok:false,error:'主办方名称需为 2–32 个字符，可使用中英文、数字、空格、_ 或 -'},400);if(password.length<6)return json({ok:false,error:'密码至少 6 位'},400);const exists=await env.DB.prepare('SELECT id FROM users WHERE username=? COLLATE NOCASE').bind(username).first();if(exists)return json({ok:false,error:'这个账号已经注册'},409);const salt=newSalt(),passwordHash=await hashPassword(password,salt),userId=id('usr'),recoveryCode=newRecoveryCode(),recoverySalt=newSalt(),recoveryHash=await hashPassword(recoveryCode,recoverySalt),created=now();await env.DB.batch([env.DB.prepare('INSERT INTO users(id,username,password_hash,password_salt,created_at) VALUES(?,?,?,?,?)').bind(userId,username,passwordHash,salt,created),env.DB.prepare('INSERT INTO account_recovery(user_id,code_hash,code_salt,updated_at) VALUES(?,?,?,?)').bind(userId,recoveryHash,recoverySalt,created)]);return issueSession(env,userId,username,201,{recoveryCode:formatRecoveryCode(recoveryCode)})}
 export async function login(req,env){const b=await bodyJson(req),identifier=cleanText(b.username,254),password=String(b.password||'');await rateLimit(env,'login-ip:'+clientIp(req),30,900);await rateLimit(env,'login:'+identifier.toLowerCase(),10,900);const row=await env.DB.prepare('SELECT id,username,password_hash,password_salt FROM users WHERE username=? COLLATE NOCASE').bind(identifier).first();if(!row)return json({ok:false,error:'账号或密码不正确'},401);const got=await hashPassword(password,row.password_salt);if(got!==row.password_hash)return json({ok:false,error:'账号或密码不正确'},401);return issueSession(env,row.id,row.username)}
@@ -34,10 +34,7 @@ export async function deleteAccount(req,env){
   add(await env.DB.prepare('SELECT vs.object_key FROM site_version_stages vs JOIN site_versions v ON v.id=vs.version_id JOIN sites s ON s.id=v.site_id WHERE s.user_id=?').bind(u.id).all());
   add(await env.DB.prepare('SELECT v.object_key FROM site_versions v JOIN sites s ON s.id=v.site_id WHERE s.user_id=?').bind(u.id).all());
   add(await env.DB.prepare('SELECT v.object_key FROM site_stages v JOIN sites s ON s.id=v.site_id WHERE s.user_id=?').bind(u.id).all());
-  add(await env.DB.prepare('SELECT m.object_key FROM project_media m JOIN projects p ON p.id=m.project_id WHERE p.user_id=?').bind(u.id).all());
-  const {results=[]}=await env.DB.prepare('SELECT config_json FROM projects WHERE user_id=?').bind(u.id).all();
-  for(const r of results){try{for(const k of mediaKeysFromValue(JSON.parse(r.config_json||'{}')))keys.add(k)}catch{}}
-  await env.DB.prepare('DELETE FROM users WHERE id=?').bind(u.id).run();
+  await deleteAccountWithMedia(env,u.id);
   for(const key of keys){try{await env.SITES.delete(key)}catch(e){console.error(e)}}
   return json({ok:true});
 }

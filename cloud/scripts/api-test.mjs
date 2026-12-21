@@ -2,6 +2,7 @@
    an in-memory R2 bucket, and the exact request shapes /studio/publisher.js sends. */
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
+import {indexPendingMedia} from '../src/media/documents.js';
 import {cleanupInactiveSites} from '../src/cleanup.js';
 import worker from '../src/worker.js';
 import {createEnv} from './fake-env.mjs';
@@ -1361,4 +1362,220 @@ test('abandoned collect uploads are released after the grace period but submitte
   await cleanupInactiveSites(env);
   assert.equal(env.SITES.objects.has(abandoned),false);
   assert.ok(env.SITES.objects.has(submitted));
+});
+
+test('account deletion retains media referenced by another organizer until the last draft releases it',async()=>{
+  const env=createEnv();
+  const a=await signUp(env,'source-owner'),b=await signUp(env,'other-owner');
+  const source=await newProject(env,a.token,'A'),other=await newProject(env,b.token,'B');
+  const key='uploads/'+source+'/shared.png';
+  await env.SITES.put(key,'shared');
+  await env.DB.prepare('INSERT INTO project_media(project_id,object_key,created_at) VALUES(?,?,?)').bind(source,key,'2026-01-01').run();
+  await env.DB.prepare('UPDATE projects SET config_json=? WHERE id=?').bind(JSON.stringify({logo:'/media/'+key}),other).run();
+  const result=await call(env,'/api/account/delete',{method:'POST',token:a.token,body:{password:'secret-123'}});
+  assert.equal(result.status,200);
+  assert.ok(env.SITES.objects.has(key));
+  const row=await env.DB.prepare('SELECT unreferenced_at,deleting_at FROM media_release WHERE object_key=?').bind(key).first();
+  assert.equal(row.unreferenced_at,null);
+  assert.equal(row.deleting_at,null);
+
+  await env.DB.prepare("UPDATE projects SET config_json='{}' WHERE id=?").bind(other).run();
+  await cleanupInactiveSites(env);
+  assert.ok(env.SITES.objects.has(key));
+  await env.DB.prepare("UPDATE media_release SET unreferenced_at='2000-01-01' WHERE object_key=?").bind(key).run();
+  await cleanupInactiveSites(env);
+  assert.equal(env.SITES.objects.has(key),false);
+});
+
+test('archived page media survives collection and rollback until site removal',async()=>{
+  const env=createEnv(),{token}=await signUp(env,'page-media-owner');
+  const project=await newProject(env,token,'History');
+  const request=(path,method,body)=>call(env,path,{token,project,method,body});
+  const keys=['uploads/demo/base.png','uploads/demo/stage.png'];
+  for(const key of keys) await env.SITES.put(key,'picture');
+  const image=i=>'<img src="/media/'+keys[i]+'">';
+  const created=await request('/api/sites','POST',{slug:'history-media',html:image(0)+image(0),
+    stages:[{at:'2020-01-01T00:00:00Z',html:image(1)}]});
+  const site='/api/sites/'+created.data.site.id;
+  assert.equal((await request(site,'PUT',{html:'replacement',stages:[]})).status,200);
+  for(const key of keys) await env.DB.prepare("INSERT OR REPLACE INTO media_release(object_key,unreferenced_at) VALUES(?,'2000-01-01')").bind(key).run();
+  await cleanupInactiveSites(env);
+  for(const key of keys) assert.ok(env.SITES.objects.has(key),key);
+  const version=(await request(site+'/versions','GET')).data.versions[0];
+  assert.equal((await request(site+'/rollback/'+version.id,'POST',{})).status,200);
+  const rows=await env.DB.prepare('SELECT object_key FROM page_media WHERE page_key IN (SELECT object_key FROM sites UNION SELECT object_key FROM site_stages)').all();
+  assert.deepEqual(rows.results.map(r=>r.object_key).sort(),keys);
+  assert.equal((await request(site,'DELETE')).status,200);
+  await env.DB.prepare("UPDATE media_release SET unreferenced_at='2000-01-01'").run();
+  await cleanupInactiveSites(env);
+  for(const key of keys) assert.equal(env.SITES.objects.has(key),false);
+});
+
+test('history trimming releases only images from evicted pages',async()=>{
+  const env=createEnv(),{token}=await signUp(env,'trim-media-owner');
+  const project=await newProject(env,token,'Trim');
+  const request=(path,method,body)=>call(env,path,{token,project,method,body});
+  const html=i=>'<img src="/media/uploads/demo/'+i+'.png">';
+  const created=await request('/api/sites','POST',{slug:'trim-media',html:html(0)});
+  const site='/api/sites/'+created.data.site.id;
+  for(let i=1;i<=6;i++) assert.equal((await request(site,'PUT',{html:html(i)})).status,200);
+  const {results}=await env.DB.prepare('SELECT object_key FROM page_media ORDER BY object_key').all();
+  assert.deepEqual(results.map(r=>r.object_key),[1,2,3,4,5,6].map(i=>'uploads/demo/'+i+'.png'));
+});
+
+test('legacy page scan resumes after missing R2 content and skips completed empty pages',async()=>{
+  const env=createEnv(),{token}=await signUp(env,'legacy-media-owner');
+  const project=await newProject(env,token,'Legacy');
+  const request=(path,method,body)=>call(env,path,{token,project,method,body});
+  const key='uploads/demo/legacy.png',html='<img src="/media/'+key+'">';
+  const created=await request('/api/sites','POST',{slug:'legacy-media',html,
+    stages:[{at:'2020-01-01T00:00:00Z',html}]});
+  const site='/api/sites/'+created.data.site.id;
+  assert.equal((await request(site,'PUT',{html:'empty',stages:[]})).status,200);
+  await env.DB.prepare('DELETE FROM indexed_pages').run();
+  await env.DB.prepare('DELETE FROM page_media').run();
+  const {object_key}=await env.DB.prepare('SELECT object_key FROM site_version_stages').first();
+  await env.SITES.delete(object_key);
+  for(const k of [key,'uploads/demo/unused.png']){
+    await env.SITES.put(k,'picture');
+    await env.DB.prepare("INSERT INTO media_release(object_key,unreferenced_at) VALUES(?,'2000-01-01')").bind(k).run();
+  }
+  await cleanupInactiveSites(env);
+  assert.ok(env.SITES.objects.has('uploads/demo/unused.png'));
+  assert.equal((await env.DB.prepare('SELECT count(*) n FROM indexed_pages').first()).n,2);
+  await env.SITES.put(object_key,html);
+  const get=env.SITES.get,reads=[];
+  env.SITES.get=async k=>{if(k.startsWith('sites/')) reads.push(k);return get(k)};
+  await cleanupInactiveSites(env);
+  await cleanupInactiveSites(env);
+  assert.deepEqual(reads,[object_key]);
+  assert.equal((await env.DB.prepare('SELECT count(*) n FROM page_media').first()).n,2);
+  assert.ok(env.SITES.objects.has(key));
+  assert.equal(env.SITES.objects.has('uploads/demo/unused.png'),false);
+});
+
+test('document index rejects a stale scan and protects concurrent edits before reindexing',async()=>{
+  const env=createEnv(),{token}=await signUp(env,'index-owner');
+  const project=await newProject(env,token,'Index');
+  await indexPendingMedia(env);
+  const edit=value=>env.DB.prepare('UPDATE projects SET config_json=? WHERE id=?')
+    .bind(JSON.stringify({html:value}),project).run();
+  const key='uploads/demo/new.png';
+  await edit('uploads/demo/old.png');
+  const batch=env.DB.batch;
+  env.DB.batch=async statements=>{
+    env.DB.batch=batch;
+    await edit('url(/media/'+key+') '+key);
+    return batch(statements);
+  };
+  await indexPendingMedia(env,1);
+  assert.ok(await env.DB.prepare("SELECT 1 FROM pending_media WHERE kind='draft'").first());
+  await env.DB.prepare("INSERT INTO media_release(object_key,unreferenced_at) VALUES(?,'2000-01-01')").bind(key).run();
+  const {scheduleMediaRelease}=await import('../src/media/cleanup.js');
+  await scheduleMediaRelease(env,new Date());
+  assert.equal((await env.DB.prepare('SELECT unreferenced_at FROM media_release').first()).unreferenced_at,null);
+  await indexPendingMedia(env);
+  const rows=await env.DB.prepare('SELECT object_key FROM document_media').all();
+  assert.deepEqual(rows.results.map(r=>r.object_key),[key]);
+});
+
+test('published snapshot and collect entry references are indexed and retired independently',async()=>{
+  const env=createEnv(),{token}=await signUp(env,'index-sources');
+  const project=await newProject(env,token,'Sources');
+  const json=JSON.stringify({cover:'uploads/demo/shared.png'});
+  const publish=value=>env.DB.prepare('UPDATE project_state SET published_config_json=? WHERE project_id=?').bind(value,project).run();
+  await publish(json);
+  await env.DB.prepare("INSERT INTO collect_entries(id,project_id,data_json,created_at) VALUES('entry',?,?,'2026-01-01')").bind(project,json).run();
+  const count=async()=> (await env.DB.prepare("SELECT count(*) n FROM document_media WHERE object_key='uploads/demo/shared.png'").first()).n;
+  await indexPendingMedia(env);
+  assert.equal(await count(),2);
+  await env.DB.prepare("DELETE FROM collect_entries WHERE id='entry'").run();
+  assert.equal(await count(),1);
+  await publish(null);
+  await indexPendingMedia(env);
+  assert.equal(await count(),0);
+});
+
+test('account deletion defers reclamation while a surviving site is not indexed',async()=>{
+  const env=createEnv(),a=await signUp(env,'legacy-source'),b=await signUp(env,'legacy-reader');
+  const source=await newProject(env,a.token,'Source'),project=await newProject(env,b.token,'Reader');
+  const key='uploads/demo/legacy-shared.png';
+  await env.SITES.put(key,'picture');
+  await env.DB.prepare("INSERT INTO project_media(project_id,object_key,created_at) VALUES(?,?,'2026-01-01')").bind(source,key).run();
+  const site=await call(env,'/api/sites',{method:'POST',token:b.token,project,body:{slug:'legacy-reader',html:'<img src="/media/'+key+'">'}});
+  assert.equal(site.status,201);
+  await env.DB.prepare('DELETE FROM indexed_pages').run();
+  await env.DB.prepare('DELETE FROM page_media').run();
+  assert.equal((await call(env,'/api/account/delete',{method:'POST',token:a.token,body:{password:'secret-123'}})).status,200);
+  assert.ok(env.SITES.objects.has(key));
+  await cleanupInactiveSites(env);
+  assert.ok(await env.DB.prepare('SELECT 1 FROM page_media WHERE object_key=?').bind(key).first());
+});
+
+test('a full missing page batch cannot starve later pages or document indexing',async()=>{
+  const env=createEnv(),{token}=await signUp(env,'queue-page-owner');
+  const project=await newProject(env,token,'Queue');
+  const created=await call(env,'/api/sites',{token,project,method:'POST',body:{slug:'queue-owner',html:'home'}});
+  for(let i=0;i<=20;i++){
+    await env.DB.prepare("INSERT INTO site_versions(id,site_id,object_key,created_at) VALUES(?,?,?,'2026-01-01')")
+      .bind('version-'+i,created.data.site.id,'legacy-'+String(i).padStart(2,'0')).run();
+  }
+  await env.SITES.put('legacy-20','<img src="/media/uploads/test/last.png">');
+  await cleanupInactiveSites(env);
+  assert.equal((await env.DB.prepare('SELECT count(*) n FROM missing_pages').first()).n,20);
+  assert.equal(await env.DB.prepare('SELECT 1 FROM pending_media').first(),null);
+  await env.SITES.put('legacy-00','recovered');
+  await cleanupInactiveSites(env);
+  assert.ok(await env.DB.prepare("SELECT 1 FROM page_media WHERE page_key='legacy-20'").first());
+  assert.equal((await env.DB.prepare('SELECT count(*) n FROM missing_pages').first()).n,19);
+});
+
+test('document indexing commits 96 entries in 12 batches and resumes the remainder',async()=>{
+  const env=createEnv(),{token}=await signUp(env,'bulk-media-owner');
+  const project=await newProject(env,token,'Bulk');
+  await indexPendingMedia(env);
+  for(let i=0;i<101;i++){
+    await env.DB.prepare("INSERT INTO collect_entries(id,project_id,data_json,created_at) VALUES(?,?,?,'2026-01-01')")
+      .bind('bulk-'+i,project,JSON.stringify({image:'uploads/bulk/'+i+'.png'})).run();
+  }
+  const batch=env.DB.batch;
+  let calls=0;
+  env.DB.batch=list=>{calls++;return batch(list)};
+  await indexPendingMedia(env);
+  assert.equal(calls,12);
+  assert.equal((await env.DB.prepare('SELECT count(*) n FROM pending_media').first()).n,5);
+  await indexPendingMedia(env);
+  assert.equal(calls,13);
+  assert.equal((await env.DB.prepare('SELECT count(DISTINCT object_key) n FROM document_media').first()).n,101);
+});
+
+test('replacing a signup question never gives the new answer a deleted field ID',async()=>{
+  const env=createEnv(),{token}=await signUp(env,'signup-replace');
+  const path='/api/projects/'+await newProject(env,token,'Fields')+'/signups';
+  const post=(url,body)=>call(env,url,{token,method:'POST',body});
+  const form=(await post(path,{config:{fields:[{label:'姓名'},{label:'角色'}]}})).data.form;
+  const edit=path+'/'+form.id;
+  const updated=(await post(edit,{revision:0,config:{fields:[{key:'f1',label:'姓名'},{label:'作品链接'}]}})).data.form;
+  assert.equal(updated.config.fields[0].key,'f1');
+  assert.notEqual(updated.config.fields[1].key,'f2');
+  const legacy=(await post(edit,{config:{fields:[{label:'作品链接'},{label:'姓名'}]}})).data.form;
+  assert.deepEqual(legacy.config.fields.map(f=>f.key),[updated.config.fields[1].key,'f1']);
+  const replaced=(await post(edit,{config:{fields:[{key:null,label:'姓名'}]}})).data.form;
+  assert.notEqual(replaced.config.fields[0].key,'f1');
+});
+
+test('stale organizer edits cannot change the open switch or overwrite a newer form',async()=>{
+  const env=createEnv(),{token}=await signUp(env,'signup-conflict');
+  const path='/api/projects/'+await newProject(env,token,'Shared')+'/signups';
+  const post=(url,body)=>call(env,url,{token,method:'POST',body});
+  const form=(await post(path,{config:{title:'original',fields:[{label:'姓名'}]}})).data.form;
+  const edit=path+'/'+form.id;
+  const saved=await post(edit,{revision:0,open:false,config:{title:'latest'}});
+  assert.equal(saved.data.form.revision,1);
+  const stale=await post(edit,{revision:0,open:true,config:{title:'older'}});
+  assert.equal(stale.status,409);
+  assert.equal(stale.data.code,'FORM_CHANGED');
+  const current=(await call(env,path,{token})).data.forms[0];
+  assert.equal(current.open,false);
+  assert.equal(current.config.title,'latest');
 });

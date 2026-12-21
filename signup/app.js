@@ -8,10 +8,11 @@
     if(!token){show('链接不完整','请向主办方重新要一份报名链接。');return}
     let res,data={};
     try{res=await fetch(api);data=await res.json().catch(()=>({}))}catch{show('暂时连不上报名服务','请检查网络后刷新页面重试。');return}
-    if(!res.ok||!data.ok){
+    if(!res.ok||!data?.ok){
       if(res.status===404)show('这个报名链接无效','请向主办方确认链接是否正确。');
-      else if(res.status>=500)show('报名服务暂时不可用','请稍后再刷新页面，链接仍然有效。');
-      else show('暂时无法打开报名表',data.error||'请稍后再刷新页面重试。');
+      else if(res.status===429)show('访问过于频繁','请稍后刷新页面重试。');
+      else if(res.status>=500)show('报名服务暂时不可用','请稍后刷新页面重试。');
+      else show('暂时无法打开报名表',data?.error||'请稍后再刷新页面重试。');
       return;
     }
     info=data;
@@ -24,6 +25,7 @@
       $('#formIntro').textContent+=' 录取名额已满，目前仅接受候补，需主办方审核。';
       $('#submitBtn').textContent='提交候补报名';
     }
+    if(!Array.isArray(data.fields))return show('暂时无法打开报名表','请稍后刷新页面重试。');
     const box=$('#fields');box.innerHTML='';
     data.fields.forEach(f=>{
       const label=document.createElement('label'),small=document.createElement('small'),input=/** @type {HTMLInputElement|HTMLTextAreaElement} */ (document.createElement(f.long?'textarea':'input'));
@@ -40,7 +42,12 @@
     const button=$('#submitBtn');button.disabled=true;msg('');
     try{
       const res=await fetch(api,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({values,revision:info.revision})});
-      const data=await res.json().catch(()=>({}));
+      const data=(await res.json().catch(()=>null))||{};
+      if(res.ok&&data.ok!==true){
+        msg('无法确认提交结果，请先联系主办方核实，避免重复提交。','error');
+        $('#submitBtn').disabled=false;
+        return;
+      }
       if(!res.ok){
         if(data.code==='FORM_CHANGED'){msg(data.error||'报名表刚刚有更新，请刷新页面后重新确认填写内容。','error');return}
         msg(data.error||(res.status>=500?'报名服务暂时不可用，请稍后再试。':'提交失败，请稍后再试。'),'error');return;

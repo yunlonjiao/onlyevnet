@@ -13,7 +13,7 @@ const num=i=>String(i+1).padStart(2,'0');
 
 export function ticketMarkup({state,x,i,field,esc,image}){
   const id=tid(state);
-  if(usesBase(id,'ticketMarkup'))return '';
+  if(usesBase(id))return '';
   const name=field('tickets.'+i+'.name',x.name,'h3');
   const price=field('tickets.'+i+'.price',x.price||'','div','oe-ticket-price');
   const gift=field('tickets.'+i+'.gift',x.gift||'','span','oe-ticket-gift');
@@ -32,7 +32,7 @@ export function ticketMarkup({state,x,i,field,esc,image}){
 }
 
 export function guestMarkup({state,g,i,field,esc,img,related,worksBlock,introBlock,social,guestType}){
-  const id=tid(state); if(usesBase(id,'guestMarkup'))return '';
+  const id=tid(state); if(usesBase(id))return '';
   const name=field('guests.'+i+'.name',g.name||'','b','guest-poster-name');
   const role=field('guests.'+i+'.role',g.role||'GUEST','small');
   const common=' id="guest-'+esc(g.id)+'" data-oe-item="guests" data-oe-index="'+i+'"';
@@ -48,7 +48,7 @@ export function guestMarkup({state,g,i,field,esc,img,related,worksBlock,introBlo
 }
 
 export function scheduleMarkup({state,x,i,field,esc,day,area,endTime,guestHtml,planLink,reg}){
-  const id=tid(state); if(usesBase(id,'scheduleMarkup'))return '';
+  const id=tid(state); if(usesBase(id))return '';
   const range=[x.time,endTime].filter(Boolean),time=range[0]||'时间待定',end=range[1]||'';
   const common=' id="schedule-'+esc(x.id||String(i))+'" data-activity-index="'+i+'" data-activity-day="'+esc(day)+'" data-activity-area="'+esc(area)+'" data-oe-item="schedule" data-oe-index="'+i+'"';
   const title=field('schedule.'+i+'.title',x.title,'b'),detail=field('schedule.'+i+'.detail',x.detail||'','p','oe-secondary-copy'),stage=field('schedule.'+i+'.stage',area,'span');
@@ -64,7 +64,7 @@ export function scheduleMarkup({state,x,i,field,esc,day,area,endTime,guestHtml,p
 }
 
 export function updateMarkup({state,u,i,field,esc,target,mode}){
-  const id=tid(state); if(usesBase(id,'updateMarkup'))return '';
+  const id=tid(state); if(usesBase(id))return '';
   const common=' href="#'+esc(target)+'" data-target-mode="'+mode+'" data-page-link="'+esc(target)+'" data-oe-item="updates" data-oe-index="'+i+'"';
   if(id===CM)return '<a class="cm-update"'+common+'><span class="cm-update-tag">公告</span>'+field('updates.'+i+'.title',u.title||'','b')+'<time>'+esc(u.date||'')+'</time></a>';
   if(id===BL)return '<a class="bl-update"'+common+'><time>'+esc(u.date||'')+'</time>'+field('updates.'+i+'.title',u.title||'','b')+'<i aria-hidden="true">→</i></a>';
@@ -79,7 +79,7 @@ export function updateMarkup({state,u,i,field,esc,target,mode}){
 }
 
 export function sponsorMarkup({state,x,i,field,esc,logo,action}){
-  const id=tid(state); if(usesBase(id,'sponsorMarkup'))return '';
+  const id=tid(state); if(usesBase(id))return '';
   const name=field('sponsors.'+i+'.name',x.name||'','b'),level=field('sponsors.'+i+'.level',x.level||'','small');
   const common=' data-oe-item="sponsors" data-oe-index="'+i+'"';
   if(id==='05-live-poster')return '<article class="sponsor-card ls-sponsor"'+common+'>'+logo+name+action+'</article>';
@@ -123,7 +123,7 @@ export function productMarkup({state,b,p,i,j,field,esc,img,wished,search}){
 
 
 export function activityMarkup({state,x,i,field,esc,image,scheduleInfo,venueInfo,guestHtml,action,modules,type,typeLabel}){
-  const id=tid(state);if(usesBase(id,'activityMarkup'))return '';
+  const id=tid(state);if(usesBase(id))return '';
   const common=' id="participation-'+esc(x.id||String(i))+'" data-oe-item="participation" data-oe-index="'+i+'"';
   const title=field('participation.'+i+'.title',x.title||'活动','h3');
   const summary=String(x.text||'').trim()?field('participation.'+i+'.text',x.text,'p','oe-secondary-copy'):'';
@@ -148,7 +148,7 @@ export function activityMarkup({state,x,i,field,esc,image,scheduleInfo,venueInfo
 }
 
 export function guideMarkup({state,x,i,field,esc,image,navigation,preset,kindLabel,scope}){
-  const id=tid(state);if(usesBase(id,'guideMarkup'))return '';
+  const id=tid(state);if(usesBase(id))return '';
   const common=' id="guide-'+scope+'-'+esc(x.id||String(i))+'" data-oe-item="guide" data-oe-index="'+i+'"';
   const title=field('guide.items.'+i+'.title',x.title||'','span'),text=field('guide.items.'+i+'.text',x.text||'','p');
   const label=esc(x.label||kindLabel[preset]||'GUIDE');
@@ -166,7 +166,7 @@ export function guideMarkup({state,x,i,field,esc,image,navigation,preset,kindLab
 }
 
 export function communityMarkup({state,x,i,field,esc,img,action}){
-  const id=tid(state);if(usesBase(id,'communityMarkup'))return '';
+  const id=tid(state);if(usesBase(id))return '';
   const common=' data-oe-item="socialLinks" data-oe-index="'+i+'"';
   const label=field('socialLinks.'+i+'.label',x.label,'b'),note=field('socialLinks.'+i+'.note',x.note||'','p');
   if(id===CM)return '<article class="cm-social"'+common+'><div class="cm-social-avatar">'+img+'</div><div class="cm-social-text">'+label+note+'</div>'+action+'</article>';
@@ -183,7 +183,7 @@ export function communityMarkup({state,x,i,field,esc,img,action}){
 
 
 export function quickMarkup({state,x,i,esc}){
-  const id=tid(state);if(usesBase(id,'quickMarkup'))return '';
+  const id=tid(state);if(usesBase(id))return '';
   const href='#'+x[1],mode=x[4],label=x[2],hint=x[3],n=num(i);
   const common=' href="'+href+'" data-target-mode="'+mode+'" data-page-link="'+esc(x[1])+'"';
   if(id===BL)return '<a class="bl-index"'+common+'><span>'+n+'</span><b>'+esc(label)+'</b><i>'+esc(hint)+'</i></a>';
@@ -198,7 +198,7 @@ export function quickMarkup({state,x,i,esc}){
 }
 
 export function mapLinkMarkup({state,item,index,field,esc,target,kind,itemId}){
-  const id=tid(state);if(usesBase(id,'mapLinkMarkup'))return '';
+  const id=tid(state);if(usesBase(id))return '';
   const common=' href="#'+esc(target)+'" data-target-mode="page" data-page-link="'+esc(target)+'" data-explore-link data-explore-kind="'+esc(kind)+'" data-explore-id="'+esc(itemId)+'" data-oe-item="explore" data-oe-index="'+index+'"';
   const label=field('venueMap.links.'+index+'.label',item.label,'span');
   if(id===CM)return '<a class="cm-map-tag"'+common+'><b>#</b>'+label+'</a>';

@@ -1,7 +1,8 @@
+import {hasCommunity} from '../shared/community-links.js';
 import {applyActivityFilters,setActivityView} from './activity-filters.js';
 import {resolveLifecycleStatus} from './lifecycle.js';
 import {quickMarkup} from '/studio/renderer/ip-only-component-adapters-lazy.js';
-export function createRouter({qs:$,qsa:qa,getState,getMode,renderParticipation,onPageNavigate=()=>{}}){
+export function createRouter({qs:$,qsa:qa,getState,getMode,renderParticipation,onPageNavigate=(_page='')=>{}}){
   const mount=(name,fallback)=>$('[data-oe-mount="'+name+'"]')||(fallback?$(fallback):null);
   const baseStandalonePages=['booths','activities','guests','guide'];
   const fixedModules=new Set(['tickets','map']);
@@ -22,7 +23,7 @@ export function createRouter({qs:$,qsa:qa,getState,getMode,renderParticipation,o
     if(key==='activities')return (state.participation||[]).length>0||(state.schedule||[]).length>0;
     if(key==='guests')return (state.guests||[]).length>0;
     if(key==='guide')return (state.guide?.items||[]).length>0;
-    if(key==='community')return (state.socialLinks||[]).some(x=>String(x?.label||'').trim()||String(x?.note||'').trim()||String(x?.url||'').trim()||String(x?.image||'').trim());
+    if(key==='community')return hasCommunity(state);
     if(key==='ribbon')return (state.ribbonItems||[]).some(x=>String(x?.text||'').trim());
     if(key==='sponsors')return hasSponsors();
     return true;

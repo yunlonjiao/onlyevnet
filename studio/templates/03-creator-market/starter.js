@@ -21,7 +21,7 @@ export function configureStarter(d) {
   ];
   d.venueMap={image:'',links:[{id:'ml2',label:'社团摊位',target:'booths',itemType:'page',itemId:''},{id:'ml3',label:'观展指南',target:'guide',itemType:'page',itemId:''}]};
   d.updates=[{id:'u1',date:'10/01',title:'参展社团名单公开',target:'booths'}];
-  d.socialLinks=[{id:'sl1',label:'游客群',note:'游客交流与活动信息',url:'',image:''},{id:'sl2',label:'摊主群',note:'摊主沟通与布撤展信息',url:'',image:''}];
+  d.socialLinks=[{id:'sl1',kind:'general',label:'游客群',note:'游客交流与活动信息',url:'',image:''},{id:'sl2',kind:'booth',label:'摊主群',note:'摊主沟通与布撤展信息',url:'',image:''}];
   d.featuredActivities=[];
   /* 纯摊位展：观展指南里不要 COS / 道具规则，活动里不要 COS 舞台、COS 自由行、痛车。 */
   d.guide={...d.guide,items:(d.guide.items||[]).filter(x=>x.preset!=='cosplay')};

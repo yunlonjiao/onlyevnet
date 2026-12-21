@@ -1,6 +1,6 @@
 // Starter content for a birthday support event: what is set up, what can be taken home, and when.
 export function configureStarter(d) {
-  d.socialLinks=(d.socialLinks||[]).filter(x=>!/摊主|COS|报名/.test(String(x.label||'')));
+  d.socialLinks=(d.socialLinks||[]).filter(x=>x.kind==='general');
   d.tagline='今天是 TA 的生日。来看布置、领赠品，也留下一句祝福。';
   d.modules={...d.modules,booths:false,sponsors:false,ribbon:false,guests:true,activities:true,guide:true,community:true};
   d.ticketLinkLabel='预约领取';

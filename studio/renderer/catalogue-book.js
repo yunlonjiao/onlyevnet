@@ -42,6 +42,7 @@ export function mountCatalogueBook(root,data,{storageKey='oe-catalogue-page'}={}
     return data.news.filter(item=>data.editable||!(Date.parse(item.publishAt)>now));
   };
   function buildPages(news){
+    /** @type {Array<{kind:string,html:string,kinds?:string[],h?:number}>} */
     const pages=[];
     pages.push({kind:'cover',html:'<div class="cb-cover'+(data.cover?' has-art':'')+'"'+(data.editable?' data-oe-image="heroImage"':'')+(data.cover?' style="background-image:url(&quot;'+esc(data.cover)+'&quot;)"':'')+'><span class="cb-cover-badge">WEB CATALOGUE</span><span class="cb-cover-vol">电子场刊 VOL.01</span>'+fld('eventName',data.eventName||'STARDUST ONLY','h1')+'<p>'+esc([data.date,data.location].filter(Boolean).join(' · '))+'</p><i class="cb-cover-star">✦</i></div>'});
     const sections=[...(news.length?[['news','NEWS','最新公告']]:[]),...(data.tickets.length?[['tickets','ADMISSION','入场票']]:[]),['venue','VENUE MAP','场地图'],...(data.circles.length?[['circles','CIRCLE LIST','参展社团']]:[]),...(data.works.length?[['works','NEW WORKS','新刊与制品']]:[]),...(data.traffic?[['traffic','ACCESS','交通到达']]:[]),...(data.rules.length?[['rules','RULES','入场与须知']]:[]),...(data.social.length?[['community','COMMUNITY','社群']]:[]),...(data.sponsors.length?[['sponsors','SPONSORS','合作伙伴']]:[])];
@@ -169,7 +170,7 @@ export function mountCatalogueBook(root,data,{storageKey='oe-catalogue-page'}={}
   jump?.addEventListener('change',doJump);
   if(document.__oeBookOpen)document.removeEventListener('click',document.__oeBookOpen,true);
   document.__oeBookOpen=e=>{
-    const o=e.target.closest&&e.target.closest('[data-catalogue-open]');if(!o)return;
+    const o=e.target instanceof Element && e.target.closest('[data-catalogue-open]');if(!(o instanceof HTMLElement))return;
     const at2=o.dataset.catalogueOpen==='cover'?0:starts[o.dataset.catalogueOpen];if(at2===undefined)return;
     e.preventDefault();e.stopPropagation();go(at2);root.scrollIntoView({behavior:'smooth',block:'start'});
   };

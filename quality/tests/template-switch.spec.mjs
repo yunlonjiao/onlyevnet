@@ -167,7 +167,7 @@ test('offline round trip keeps the latest text and restores each palette',async(
   await page.keyboard.type('新正文');
   expect(await change(a)).toMatchObject({eventName:'新正文',paletteColor:'#116699',heroTitleSize:93});
   expect(await change(b)).toMatchObject({eventName:'新正文',paletteColor:'#ee2244'});
-  expect(await page.evaluate(keys=>keys.map(k=>localStorage.getItem(k+':dirty')),[key(a),key(b),sharedKey(project)])).toEqual([null,null,'1']);
+  expect(await page.evaluate(keys=>keys.map(k=>localStorage.getItem(k+':dirty')),[key(a),key(b),sharedKey(project)])).toEqual([null,null,expect.stringMatching(/^[0-9]+(?:-[0-9]+){3}$/)]);
   await page.evaluate(k=>{
     localStorage.removeItem('onlyevent-admin-projects-v1');
     localStorage.removeItem(k+':template');

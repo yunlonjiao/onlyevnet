@@ -1,6 +1,6 @@
 import {mergeDraft,chooseDraftValue} from './draft-merge.js';
 
-export function createDraftResolver({button,key,loadCloudConfig,toast,snapshot,revision,apply,useTemplate}){
+export function createDraftResolver({button,key,loadCloudConfig,toast,snapshot,revision,apply,useTemplate,choose=chooseDraftValue}){
   let base;
   const storageKey=key+':mergeBase';
   try{base=JSON.parse(sessionStorage.getItem(storageKey))}catch{}
@@ -22,7 +22,7 @@ export function createDraftResolver({button,key,loadCloudConfig,toast,snapshot,r
           if(!manual){toast('草稿有冲突，请点击“处理冲突”选择内容');return}
           const choices=[];
           for(const [path,left,right] of pending){
-            const choice=await chooseDraftValue(path,left,right);
+            const choice=await choose(path,left,right);
             if(!choice)return;
             choices.push(choice);
           }
@@ -30,7 +30,7 @@ export function createDraftResolver({button,key,loadCloudConfig,toast,snapshot,r
         }
         if(start!==revision()){toast('草稿又有修改，请重新处理冲突');return}
         if(config.templateId&&config.templateId!==local.templateId){
-          await useTemplate(config.templateId);
+          await useTemplate(structuredClone(config),remote.version);
           return;
         }
         remember(remote.version,remote.config);

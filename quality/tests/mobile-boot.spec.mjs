@@ -29,14 +29,16 @@ test('mobile shell appears without waiting for the preview canvas', async ({page
   await expect(page.locator('body.m-native-open')).toHaveCount(1);
 });
 
-test('mobile boots when indexeddb never answers', async ({page}) => {
+test('mobile shows a retryable error when indexeddb never answers', async ({page}) => {
   await page.setViewportSize({width: 395, height: 844});
   await page.addInitScript(() => {
     try { indexedDB.open = () => ({}); } catch {}
   });
   await page.goto('/studio/?template=01-ip-only&project=mobile-idb-hang', {waitUntil: 'domcontentloaded'});
-  await expect(page.locator('#mNativeApp')).toBeVisible({timeout: 4000});
-  await expect.poll(() => page.evaluate(() => document.querySelector('#liveFrame')?.contentDocument?.querySelector('#oeBoot')?.textContent || null)).toBeNull();
-  await page.waitForTimeout(300);
+  // Round 14 waits for a slow draft instead of booting an empty editor; after the
+  // timeout the entry shows a retryable error and never writes a default draft.
+  await expect(page.getByRole('alert')).toContainText('本机草稿读取超时，请刷新重试', {timeout: 25000});
+  await expect(page.getByRole('button', {name: '重新读取草稿'})).toBeVisible();
+  await expect(page.locator('#mNativeApp')).toHaveCount(0);
   expect(await page.evaluate(()=>localStorage.getItem('onlyevent-studio-v8:01-ip-only:mobile-idb-hang:iframe'))).toBeNull();
 });

@@ -33,6 +33,7 @@ async function retireSites(env, timestamp) {
 
 export async function cleanupInactiveSites(env) {
   const timestamp = new Date();
-  const [count] = await Promise.all([retireSites(env,timestamp), expireSessions(env,timestamp), collectReleasedMedia(env,timestamp)]);
+  const [count] = await Promise.all([retireSites(env,timestamp), expireSessions(env,timestamp)]);
+  await collectReleasedMedia(env,timestamp);
   return count;
 }

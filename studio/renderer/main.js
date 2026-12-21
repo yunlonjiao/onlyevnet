@@ -5,44 +5,24 @@ import {resolveLifecycleStatus} from './lifecycle.js';
 // @ts-check
 /* 不同活动类型用不同的“指南”叫法 */
 document.documentElement.dataset.oeGuideLabel = guideLabelFor(document.documentElement.dataset.oeTemplate || new URLSearchParams(location.search).get('template') || '');
-// @ts-ignore -- browser cache-busted absolute ESM URL
 import {renderRecap} from '/studio/renderer/recap.js';
 import {DEFAULT_TEMPLATE_ID} from '../templates/template-meta.js';
-// @ts-ignore -- browser cache-busted absolute ESM URL
 import {getTemplatePreview,loadTemplatePreview} from '/studio/templates/preview-registry.js';
-// @ts-ignore -- browser cache-busted absolute ESM URL
 import {qs as $,qsa as qa,escapeHtml as esc,getByPath,setByPath} from '/studio/renderer/utils.js';
-// @ts-ignore -- browser cache-busted absolute ESM URL
 import {runtimeGuestStyle,runtimeTailStyle,runtimeSuffixStyle,templateRuntimeStyle,templateActivityStyle,templateSharedStyle} from '/studio/renderer/runtime-style.js';
-// @ts-ignore -- browser cache-busted absolute ESM URL
 import {guideLabelFor,entryDefaultsFor,needsCatalogueBook,needsComponentAdapters,needsMobileTemplateCss} from '/studio/renderer/template-style-plan.js';
-// @ts-ignore -- lazy adapter facade
 import {loadComponentAdapters} from '/studio/renderer/ip-only-component-adapters-lazy.js';
-// @ts-ignore -- lazy catalogue module
 import {loadCatalogueBook} from '/studio/renderer/catalogue-book-lazy.js';
-// @ts-ignore -- browser cache-busted absolute ESM URL
 import {customPaletteCss} from '/studio/renderer/custom-palette.js';
-// @ts-ignore -- browser cache-busted absolute ESM URL
 import {activityLayoutFixStyle} from '/studio/renderer/activity-layout-fix.js';
-// @ts-ignore -- browser cache-busted absolute ESM URL
 import {createCollections} from '/studio/renderer/collections.js';
-// @ts-ignore -- browser cache-busted absolute ESM URL
 import {createParticipation} from '/studio/renderer/participation.js';
-// @ts-ignore -- browser cache-busted absolute ESM URL
 import {createRouter} from '/studio/renderer/router.js';
-// @ts-ignore -- browser cache-busted absolute ESM URL
 import {createFields} from '/studio/renderer/fields.js';
-// @ts-ignore -- browser cache-busted absolute ESM URL
 import {createRuntime} from '/studio/renderer/runtime.js';
-// @ts-ignore -- browser cache-busted absolute ESM URL
 import {bindEditorEvents} from '/studio/renderer/editor-events.js';
-// @ts-ignore -- browser cache-busted absolute ESM URL
-// @ts-ignore -- browser cache-busted absolute ESM URL
 import {validateRendererContext} from '/studio/renderer/context.js';
-// @ts-ignore -- browser cache-busted absolute ESM URL
 import {mapCarouselStyle} from '/studio/renderer/map-carousel.js';
-// @ts-ignore -- browser cache-busted absolute ESM URL
-// @ts-ignore -- browser cache-busted absolute ESM URL
 import {mobileFixesStyle} from '/studio/renderer/runtime-style/mobile-fixes.js';
 
 try{history.scrollRestoration='manual'}catch(error){console.warn('[OnlyEvent]',error)}
@@ -189,7 +169,6 @@ const scheduleReadableType=watchReadableType(applyReadableType);
 async function buildStandaloneHtml(){
   applyReadableType();
   const core=await loadCoreCss();
-  // @ts-ignore -- export-only lazy module
   const {createStandaloneExporter}=await import('/studio/renderer/export.js');
   return createStandaloneExporter({
     getState:()=>state,
@@ -341,7 +320,6 @@ function paintTransitImage(){
   el.style.backgroundImage=src?'url("'+src.replace(/"/g,'%22')+'")':'';
 }
 function applyState(next){
-   if(next&&Array.isArray(next.socialLinks)&&/^0[5678]/.test(String(next.templateId||""))){next={...next,socialLinks:next.socialLinks.filter(x=>!/摊主|COS|报名/.test(String(x&&x.label||"")))}}
   state={...state,...next};
   customPaletteStyle.textContent=customPaletteCss(state.paletteColor,currentTemplateId);
   Object.keys(fields.fieldMap).forEach(k=>fields.applyField(k,state[k]));

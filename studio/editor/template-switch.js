@@ -1,14 +1,15 @@
+import {TEMPLATE_INFO} from '../templates/template-catalogue.js';
 import {getCloudProjectId,setCloudProjectId} from '../publisher.js';
 import {templateIds,ensureTemplate} from '../templates/lazy-registry.js';
 import {studioKeys,legacyStateKey,sharedStateKey,activeTemplateKey} from './project-keys.js';
-import {writeProjectState,writeText,readText,removeKey,pendingDraft,clearPendingDraft} from './studio-storage.js';
+import {markPendingLocal,writeProjectState,writeText,readText,removeKey,pendingDraft,clearPendingDraft} from './studio-storage.js';
 import {switchDraftTemplate} from './template-draft.js';
 
 export function bindTemplateSwitch({button,projectId,activeTemplate,toast,getState,finish,cloudSync,hasLocalDirty,stateKey,publishKey,updateAdmin}){
-  async function change(id){
+  async function change(id,resolved=null){
     await finish();
-    if(cloudSync.hasConflict())return toast('请先处理草稿冲突');
-    if(cloudSync.available()&&hasLocalDirty()&&!await cloudSync.sync())return toast('草稿尚未同步，请稍后切换');
+    if(!resolved&&cloudSync.hasConflict())return toast('请先处理草稿冲突');
+    if(!resolved&&cloudSync.available()&&hasLocalDirty()&&!await cloudSync.sync())return toast('草稿尚未同步，请稍后切换');
     const target=studioKeys(id,projectId,false);
     const shared=projectId!=='default';
     const oldTarget=shared?legacyStateKey(id,projectId):target.state;
@@ -16,11 +17,11 @@ export function bindTemplateSwitch({button,projectId,activeTemplate,toast,getSta
     if(await pendingDraft(oldTarget) || (other && await pendingDraft(sharedStateKey(projectId)))){
       if(!confirm('目标模板中有未同步的本机稿。用当前内容替换它吗？'))return;
     }
-    const version=cloudSync.version();
-    const config=switchDraftTemplate(getState(),activeTemplate.id,await ensureTemplate(id));
+    const version=resolved?.version??cloudSync.version();
+    const config=resolved?.config??switchDraftTemplate(getState(),activeTemplate.id,await ensureTemplate(id));
     const body=shared?sharedStateKey(projectId):target.state;
     const storage=await writeProjectState(body,config,undefined,{version});
-    if(storage==='local')writeText(body+':dirty','1');
+    if(storage==='local')markPendingLocal(body);
     if(version)writeText(body+':baseVersion',version);
     else removeKey(body+':baseVersion');
     if(shared)writeText(activeTemplateKey(projectId),id);
@@ -37,7 +38,7 @@ export function bindTemplateSwitch({button,projectId,activeTemplate,toast,getSta
     location.replace(url.href);
   }
 
-  button.onclick=async()=>{
+  button.onclick=()=>{
     const dialog=document.createElement('dialog');
     dialog.style.cssText='width:min(420px,90vw);padding:22px;border:none;border-radius:16px';
     const title=document.createElement('h3');
@@ -45,16 +46,15 @@ export function bindTemplateSwitch({button,projectId,activeTemplate,toast,getSta
     const note=document.createElement('p');
     note.textContent='保留活动内容，已发布的网站保持原样。';
     dialog.append(title,note);
-    const options=templateIds.map(id=>{
+    templateIds.forEach(id=>{
       const option=document.createElement('button');
       option.type='button';
       option.dataset.template=id;
-      option.textContent=id;
+      option.textContent=TEMPLATE_INFO[id].name;
       option.disabled=id===activeTemplate.id;
       option.style.cssText='display:block;width:100%;padding:9px;text-align:left;margin:4px 0';
       option.onclick=()=>dialog.close(id);
       dialog.append(option);
-      return option;
     });
     const cancel=document.createElement('button');
     cancel.textContent='取消';
@@ -66,9 +66,6 @@ export function bindTemplateSwitch({button,projectId,activeTemplate,toast,getSta
     };
     document.body.append(dialog);
     dialog.showModal();
-    await Promise.all(templateIds.map(async(id,i)=>{
-      const template=await ensureTemplate(id);
-      options[i].textContent=template.name;
-    }));
   };
+  return (config,version)=>change(config.templateId,{config,version});
 }

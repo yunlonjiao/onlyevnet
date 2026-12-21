@@ -45,7 +45,15 @@
   function renumber(){[...$('#productList').children].forEach((b,i)=>b.querySelector('header span').textContent='制品 '+(i+1));$('#addProduct').hidden=$('#productList').children.length>=MAX}
   async function init(){
     if(!token)return show('链接不完整','请向主办方要完整的填写链接。');
-    let info;try{const res=await fetch(api);info=await res.json();if(!res.ok)throw new Error(info.error||'')}catch(e){return show('这个链接用不了',e.message||'链接无效或已失效，请向主办方确认。')}
+    let res;
+    try{res=await fetch(api)}
+    catch{return show('暂时连不上征集服务','请检查网络后刷新页面重试。')}
+    if(res.status===404)return show('这个征集链接无效','请向主办方确认链接是否正确。');
+    if(res.status===429)return show('访问过于频繁','请稍后刷新页面重试。');
+    if(res.status>=500)return show('征集服务暂时不可用','请稍后刷新页面重试。');
+    const info=await res.json().catch(()=>null);
+    if(!res.ok||!info?.ok||typeof info.open!=='boolean')
+      return show('暂时无法打开征集表',info?.error||'请稍后刷新页面重试。');
     if(!info.open)return show('收集已结束','主办方已关闭填写，需要补充请联系主办方。');
     $('#formTitle').textContent=info.eventName+' · 社团信息';document.title=info.eventName+' · 社团信息填写';
     $('#collectForm').hidden=false;addProduct();
@@ -58,10 +66,15 @@
     $('#submitBtn').disabled=true;msg('提交中…');
     try{
       const res=await fetch(api,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({name:$('#fName').value,type:$('#fType').value,intro:$('#fIntro').value,contact:$('#fContact').value,logo,products})});
-      const data=await res.json().catch(()=>({}));
+      const data=(await res.json().catch(()=>null))||{};
+      if(res.ok&&data.ok!==true){
+        msg('无法确认提交结果，请先联系主办方核实，避免重复提交。','error');
+        $('#submitBtn').disabled=false;
+        return;
+      }
       if(!res.ok)throw new Error(data.error||'提交失败，请稍后再试');
       show('提交成功','已收到。需要修改请直接联系主办方。');
-    }catch(err){msg(err.message,'error');$('#submitBtn').disabled=false}
+    }catch(err){msg(err instanceof TypeError?'网络连接中断，无法确认提交结果，请先联系主办方核实。':err.message,'error');$('#submitBtn').disabled=false}
   };
   init();
 })();

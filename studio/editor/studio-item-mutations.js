@@ -34,7 +34,7 @@ export function createItemMutations({
           collection === 'booths' ? {id: uid('b'), no: '', name: '新摊位', logo: '', type: '', intro: '', products: [{id: uid('p'), name: '新制品', tag: '', price: '', note: '', image: ''}]} :
           collection === 'updates' ? {id: uid('u'), date: '', title: '新更新', target: 'top'} :
           collection === 'participation' ? {id: uid('pa'), preset: 'custom', activityType: 'general', title: '新活动', text: '', detail: '', participationMode: '自由参加', requirements: '', rules: '', signingRules: '', activityLocation: '', availabilityNote: '', setlist: '', image: '', target: 'activities', url: '', guestIds: []} :
-          collection === 'socialLinks' ? {id: uid('sl'), label: '新社群入口', note: '', url: '', image: ''} :
+          collection === 'socialLinks' ? {id: uid('sl'), kind:'general', label: '新社群入口', note: '', url: '', image: ''} :
           collection === 'sponsors' ? {id: uid('sp'), name: '新赞助商', level: '合作伙伴', url: '', logo: ''} :
           {id: uid('s'), time: '12:00', title: '新活动', stage: 'MAIN STAGE', detail: '', participationId: '', guestIds: [], registrationUrl: ''};
         list.splice(nextIndex + 1, 0, fresh); nextIndex++;

@@ -10,5 +10,5 @@
     "skipLibCheck": true,
     "noImplicitAny": false
   },
-  "include": ["../cloud/src/worker.js"]
+  "include": ["../cloud/src/**/*.js"]
 }

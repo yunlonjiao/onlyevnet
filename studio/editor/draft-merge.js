@@ -23,9 +23,9 @@ export function mergeDraft(base,local,remote,choose=(_path,_left,_right)=>null){
     if(byId){
       const index=rows=>new Map(rows.map(x=>[x.id,x]));
       const before=index(old),a=index(left),b=index(right);
-      const shared=rows=>rows.map(x=>x.id).filter(id=>before.has(id)&&a.has(id)&&b.has(id));
-      const original=shared(old),l=shared(left),r=shared(right);
-      const order=!same(l,r)&&(!same(l,original)||!same(r,original))
+      const shared=rows=>rows.map(x=>x.id).filter(id=>a.has(id)&&b.has(id));
+      const l=shared(left),r=shared(right);
+      const order=!same(l,r)
         ?decide(path+' · 排序',l,r):l;
       const ids=new Set([...a.keys(),...b.keys()]);
       const rows=new Map();

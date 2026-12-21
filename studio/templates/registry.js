@@ -11,7 +11,7 @@ import {template07} from '/studio/templates/07-tea-party.js';
 import {template08} from '/studio/templates/08-birthday.js';
 
 export {DEFAULT_TEMPLATE_ID,TEMPLATE_GROUPS,GROUP_BY_ID} from './template-meta.js';
-import {DEFAULT_TEMPLATE_ID,GROUP_BY_ID} from './template-meta.js';
+import {DEFAULT_TEMPLATE_ID,decorateTemplate} from './template-meta.js';
 import {historicalTemplates} from './historical.js';
 export {historicalTemplateIds} from './template-meta.js';
 
@@ -21,14 +21,7 @@ if(contractErrors.length)console.error('[OnlyEvent IP ONLY Core Contract]',contr
 
 
 export const templateRegistry=Object.freeze(Object.fromEntries(
-  all.map(template=>[template.id,Object.freeze({
-    ...template,
-    group:template.group||GROUP_BY_ID[template.id]||'ip-only',
-    category:template.category||'单 IP / 同好活动',
-    description:template.description||'单 IP / ONLY 活动模板。',
-    engine:template.engine||'onlyevent-studio-v8',
-    renderer:template.renderer||template.id
-  })])
+  all.map(template=>[template.id,decorateTemplate(template)])
 ));
 
 export function getTemplate(id=DEFAULT_TEMPLATE_ID){

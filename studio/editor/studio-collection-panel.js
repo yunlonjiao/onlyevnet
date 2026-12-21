@@ -1,8 +1,11 @@
+import {contentThumb} from './studio-content-thumb.js';
+import {presetEntriesForState} from './studio-preset-entries.js';
+import {renderStudioCollectionRows} from './studio-collections.js';
 import {usesCatalogueGuide} from '../templates/editor-policy.js';
 import {sidebarSearchHtml} from './studio-search-field.js';
 import {editorContractFor} from './studio-template-editor.js';
 
-export function createCollectionPanel({ $, state, contentManagerMeta, collectionArray, setInspector, setPageContentActive, renderStudioCollectionRows, esc, presetEntriesFor, contentThumb, openItemInspector, checkpoint, uid, save, send, GUIDE_PRESETS, PARTICIPATION_PRESETS, setLast, syncContentCounts, syncModuleControls, mutateItem }){
+export function createCollectionPanel({ $, getState, contentManagerMeta, collectionArray, setInspector, setPageContentActive, esc, openItemInspector, checkpoint, uid, save, send, GUIDE_PRESETS, PARTICIPATION_PRESETS, setLast, syncContentCounts, syncModuleControls, mutateItem }){
 function addPresetItem(collection,key){
  checkpoint();
  const arr=collectionArray(collection);if(!Array.isArray(arr))return;
@@ -27,14 +30,16 @@ function addPresetItem(collection,key){
   };
  })():{};
  arr.push({id:uid(collection==='guide'?'gd':'pa'),...structuredClone(source),...extra});
- save();send({type:'OE_REPLACE_STATE',state});
- openCollectionManager(collection,arr.length-1);openItemInspector(collection,arr.length-1);
+ save();send({type:'OE_REPLACE_STATE',state:getState()});
+ openCollectionManager(collection,arr.length-1);
 }
 
-function openCollectionManager(collection,selectedIndex=-1){
+function openCollectionManager(collection,selectedIndex=-1,inspect=true){
+ const state=getState();
   try{document.dispatchEvent(new CustomEvent('oe-mobile-nested-manager'))}catch(e){console.warn('[OnlyEvent]',e)}
   setLast(collection,selectedIndex);
   if(selectedIndex<0){const m=contentManagerMeta[collection];if(m)try{setInspector('内容',m.title,'<div class="inspector-note">选择左侧条目开始编辑</div>')}catch(e){console.warn('[OnlyEvent]',e)}}
+ const presetEntriesFor=key=>presetEntriesForState(key,state.templateId,GUIDE_PRESETS,PARTICIPATION_PRESETS);
  const editor=editorContractFor(state.templateId);
  if((editor.hiddenCollections||[]).includes(collection))return;
  const meta=contentManagerMeta[collection],arr=collectionArray(collection),panel=$('#contentListPanel');if(!meta||!Array.isArray(arr)||!panel)return;
@@ -52,7 +57,7 @@ function openCollectionManager(collection,selectedIndex=-1){
  panel.querySelectorAll('[data-open-item]').forEach(btn=>btn.onclick=()=>{const i=Number(btn.dataset.openItem);panel.querySelectorAll('[data-open-item]').forEach(x=>x.classList.toggle('active',x===btn));openItemInspector(collection,i)});
  panel.querySelectorAll('[data-add-preset]').forEach(btn=>btn.onclick=()=>addPresetItem(collection,btn.dataset.addPreset));
  panel.querySelector('[data-sidebar-content-add]')?.addEventListener('click',()=>mutateItem(collection,arr.length-1,'add'));
- panel.querySelector('[data-sidebar-content-search]')?.addEventListener('input',e=>{const q=e.target.value.trim().toLowerCase();panel.querySelectorAll('[data-open-item]').forEach(row=>row.hidden=!!q&&!String(row.dataset.search||'').includes(q))});if(selectedIndex>=0)openItemInspector(collection,selectedIndex);
+ panel.querySelector('[data-sidebar-content-search]')?.addEventListener('input',e=>{const q=e.target.value.trim().toLowerCase();panel.querySelectorAll('[data-open-item]').forEach(row=>row.hidden=!!q&&!String(row.dataset.search||'').includes(q))});if(inspect&&selectedIndex>=0)openItemInspector(collection,selectedIndex);
 }
 
   return {openCollectionManager, addPresetItem};

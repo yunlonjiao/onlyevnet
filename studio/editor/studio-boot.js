@@ -2,7 +2,7 @@ import {DEFAULT_TEMPLATE_ID,getTemplate,ensureTemplate} from '/studio/templates/
 import {studioKeys,activeTemplateKey,sharedStateKey} from '/studio/editor/project-keys.js';
 import {readCloudSession,loadCloudConfig,listCloudProjects} from '/studio/publisher.js';
 import {openTemplateDraft} from '/studio/templates/open-draft.js';
-import {clearPendingDraft,pendingDraft,writeProjectState,writeJson,removeKey,loadStudioProjectAsync,readText,writeText} from '/studio/editor/studio-storage.js';
+import {markPendingLocal,clearPendingDraft,pendingDraft,writeProjectState,writeJson,removeKey,loadStudioProjectAsync,readText,writeText} from '/studio/editor/studio-storage.js';
 import {bookmarkedDraft} from '/studio/editor/studio-admin-cache.js';
 import {loadPublishRecord} from '/studio/editor/studio-publish-record.js';
 import {resolveCloudProject,loadSwitchedDraft} from '/studio/editor/studio-cloud-bootstrap.js';
@@ -33,12 +33,14 @@ export async function loadStudioBoot(){
   const dirtyStorageKey=()=>STORAGE+':dirty';
   const draftVersionKey=()=>STORAGE+':baseVersion';
   let largePending=null;
-  function hasLocalDirty(){return !!largePending || readText(dirtyStorageKey())==='1'}
-  function markLocalDirty(){if(!writeText(dirtyStorageKey(),'1'))console.warn('[OnlyEvent]','local dirty flag not saved')}
-  function markCloudClean(){largePending=null;clearPendingDraft(STORAGE)}
+  let ownedMarker;
+  function hasLocalDirty(){return !!largePending || !!readText(dirtyStorageKey())}
+  function markLocalDirty(){ownedMarker=markPendingLocal(STORAGE)}
+  function markCloudClean(){largePending=null;return clearPendingDraft(STORAGE,ownedMarker)}
   const initialProjectId=projectId;
   let {state:STORAGE,publish:PUBLISH_STORAGE}=studioKeys(activeTemplate.id,projectId,embedPreview);
   if(bookmark?.storageKey)STORAGE=bookmark.storageKey;
+  ownedMarker=readText(dirtyStorageKey());
   const LEGACY_STORAGE='onlyevent-studio-v8:01:iframe',ORIGIN=location.origin;
   let state=structuredClone(activeTemplate.defaults),publishRecord={};
   let hasSavedProject=false;
@@ -74,6 +76,7 @@ export async function loadStudioBoot(){
     if(STORAGE===sharedStateKey(projectId))writeText(activeTemplateKey(projectId),activeTemplate.id);
     state=draft.state;
     largePending=draft.largePending;
+    ownedMarker=readText(dirtyStorageKey());
     cloudBoot.version=draft.version;
     cloudBoot.baseline=draft.baseline;
     storagePending=false;

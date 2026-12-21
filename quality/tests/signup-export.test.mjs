@@ -37,3 +37,20 @@ test('legacy answers without field ids still match surviving labels by name',()=
   assert.equal(rows[0],'"提交时间","角色","联系方式","状态"');
   assert.match(rows[1],/"兔子","\twx","已通过"$/);
 });
+
+test('deleted and renamed legacy questions keep their answers outside new columns',()=>{
+  const legacy=entry('2026-01-01','approved',undefined,[
+    {label:'姓名',value:'Alice'},{label:'角色',value:'主唱'},{label:'联系方式',value:'123'}
+  ]);
+  const form={config:{fields:[{key:'role',label:'角色'},{key:'phone',label:'手机'}]}};
+  const rows=exportCsv(form,[legacy]).split('\r\n');
+  assert.match(rows[1],/"主唱","","Alice","\t123","已通过"$/);
+});
+
+test('CSV separates original waitlist placement from the final review status',()=>{
+  const entries=[{...entry('today','approved',[],[]),waitlisted:true},entry('yesterday','pending',[],[])];
+  const csv=exportCsv({config:{fields:[]}},entries);
+  assert.match(csv,/"提交时是否候补","状态"/);
+  assert.match(csv,/"today","是","已通过"/);
+  assert.match(csv,/"yesterday","否","待审核"/);
+});

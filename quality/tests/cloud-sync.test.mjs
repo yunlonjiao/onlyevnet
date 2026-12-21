@@ -5,7 +5,7 @@ import { readFileSync } from 'node:fs';
 const source = readFileSync(new URL('../../studio/editor/studio-cloud-sync.js', import.meta.url), 'utf8');
 const { createCloudSync } = await import('data:text/javascript;base64,' + Buffer.from(source).toString('base64'));
 
-function harness({ bumpDuringUpload = false, conflict = false, storedVersion = '', savedConfig, offline = false } = {}) {
+function harness({ bumpDuringUpload = false, conflict = false, storedVersion = '', remote = {version:'v1',project:{createdAt:'v1'}}, savedConfig, offline = false } = {}) {
   let revision = 1, bumped = false;
   const status = { textContent: '' };
   const calls = [], saved = [];
@@ -15,8 +15,8 @@ function harness({ bumpDuringUpload = false, conflict = false, storedVersion = '
     getProjectId: () => 'local-1',
     readCloudSession: () => ({ token: 't' }),
     ensureCloudProjectFor: async () => 'cloud-1',
-    loadCloudConfig: async () => ({ version: 'v1' }),
-    getCloudConfigVersion: () => storedVersion,
+    loadCloudConfig: async () => remote,
+    initialVersion: storedVersion, getCloudConfigVersion: () => "",
     saveCloudConfig: async (payload) => {
       saved.push(payload);
       if (offline) throw new Error('offline');
@@ -81,4 +81,11 @@ test('a cloud failure does not claim a local save without a matching revision',a
   const {cloud,status}=harness({offline:true});
   await cloud.sync();
   assert.equal(status.textContent,'本机保存未确认 · 云端同步失败');
+});
+
+test('missing draft baseline must not authorize replacing an existing cloud draft',async()=>{
+  const {cloud,saved}=harness({remote:{version:'v2',project:{createdAt:'v1'},config:{eventName:'new'}}});
+  await cloud.sync();
+  assert.equal(saved.length,0);
+  assert.equal(cloud.hasConflict(),true);
 });

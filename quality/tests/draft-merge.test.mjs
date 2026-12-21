@@ -22,3 +22,11 @@ test('delete vs edit, conflicting fields and ordering require a choice',()=>{
   assert.deepEqual(mergeDraft(base,sorted,remote).conflicts,['items · 排序']);
   assert.equal(mergeDraft(base,local,{...remote,templateId:'b'}).conflicts.length,1);
 });
+
+test('concurrent additions with incompatible order require an explicit choice',()=>{
+  const draft=ids=>({items:[...ids].map(id=>({id}))});
+  const args=[draft('A'),draft('ABC'),draft('ACB')];
+  assert.deepEqual(mergeDraft(...args).conflicts,['items · 排序']);
+  assert.deepEqual(mergeDraft(...args,()=> 'remote').config,args[2]);
+  assert.deepEqual(mergeDraft(...args,()=> 'local').config,args[1]);
+});

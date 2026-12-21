@@ -150,7 +150,8 @@ test('a second device can update and take down a site that was published from th
   await second.close();
 });
 
-for (const sameBrowser of [false,true]) test((sameBrowser?'two tabs':'two devices')+' keep distinct cloud and local drafts after a conflict, another edit and a reload',async({page,browser,baseURL})=>{
+for (const scenario of ['two devices','two tabs','phone after reload']) test(scenario+' keep distinct cloud and local drafts after a conflict, another edit and a reload',async({page,browser,baseURL})=>{
+  const sameBrowser=scenario==='two tabs';
   const cloud=await useCloudPublisher(page);
   await signInCloud(page,cloud,'conflict-owner');
   const field=tab=>tab.frameLocator('#liveFrame').locator('[data-oe-field="eventName"]').first();
@@ -195,6 +196,16 @@ for (const sameBrowser of [false,true]) test((sameBrowser?'two tabs':'two device
     expect(await remoteName()).toBe('设备甲已提交');
     expect(device.requests.filter(r=>r.method==='PUT'&&r.path==='/api/config').map(r=>r.status)).toEqual([409,409]);
     await other.locator('#publishCancel').click();
+    if(scenario==='phone after reload'){
+      await other.setViewportSize({width:390,height:844});
+      await other.reload();
+      const bar=other.locator('#mNativeApp .mn-project-bar');
+      await expect(bar.locator('#resolveDraft')).toBeVisible();
+      await bar.locator('#workspaceTemplateName').click();
+      await expect(other.locator('dialog[open] [data-template]')).toHaveCount(8);
+      await other.getByRole('button',{name:'取消',exact:true}).click();
+      await expect(bar.locator('#resolveDraft')).toBeVisible();
+    }
     await other.locator('#resolveDraft').click();
     await other.getByRole('button',{name:'暂不处理',exact:true}).click();
     expect(await remoteName()).toBe('设备甲已提交');

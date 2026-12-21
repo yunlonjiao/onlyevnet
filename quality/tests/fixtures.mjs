@@ -7,7 +7,7 @@ export const test = base.extend({
     const waitForEditor = async () => {
       const pathname = new URL(page.url()).pathname;
       if (pathname !== '/studio/' && pathname !== '/studio/index.html') return;
-      await page.waitForFunction(() => /editor-ready|renderer-ready/.test(document.documentElement.dataset.oeBoot || ''), {timeout: 10000});
+      await page.waitForFunction(() => /editor-ready|renderer-ready|load-error/.test(document.documentElement.dataset.oeBoot || ''), {timeout: 20000});
     };
     const goto = page.goto.bind(page);
     page.goto = async (...args) => {

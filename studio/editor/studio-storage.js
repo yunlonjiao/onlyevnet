@@ -45,15 +45,15 @@ export async function readProjectSnapshot(key,raw=readText(key)) {
   return {raw:JSON.stringify(value),source:'indexeddb',baseVersion:pending?.version || null};
 }
 
-export async function loadStudioProjectAsync(options){
+export async function loadStudioProjectAsync(options,readSnapshot=readProjectSnapshot){
  const local=loadStudioProject(options);
  if(local.raw||options.embedPreview)return local;
  let timeout;
  try {
    return await Promise.race([
-     readProjectSnapshot(options.storageKey,local.raw),
-     new Promise(resolve => {
-       timeout = setTimeout(() => resolve({raw:null,source:'pending'}),1500);
+     readSnapshot(options.storageKey,local.raw),
+     new Promise((_,reject) => {
+       timeout = setTimeout(() => reject(new Error('本机草稿读取超时，请刷新重试')),15000);
      })
    ]);
  } finally {
@@ -82,7 +82,7 @@ export async function pendingDraft(key) {
     const large = await idbRead(pendingKey(key));
     if (large) return large;
   }
-  return readText(key + ':dirty') === '1' ? {version:readText(key + ':baseVersion') || ''} : null;
+  return readText(key + ':dirty') ? {version:readText(key + ':baseVersion') || ''} : null;
 }
 
 export async function idbWrite(key,value,pending=null){
@@ -120,7 +120,15 @@ export function idbRemove(key) {
   return removeRecords([key, pendingKey(key)]);
 }
 
-export function clearPendingDraft(key) {
+export function markPendingLocal(key) {
+  const token=crypto.getRandomValues(new Uint32Array(4)).join('-');
+  if(!writeText(key+':dirty',token))throw new Error('LOCAL_MARKER_WRITE_FAILED');
+  return token;
+}
+
+export function clearPendingDraft(key,expected=undefined) {
+  if(expected!==undefined && readText(key+':dirty')!==expected)return Promise.resolve();
+
   removeKey(key + ':dirty');
   removeKey(key + ':baseVersion');
   return removeRecords([pendingKey(key)]);

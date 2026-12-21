@@ -28,10 +28,10 @@ export function createImageLightbox({id='giftLightbox'}={}){
     dialog.className='gift-lightbox';
     dialog.style.cssText='position:fixed;inset:0;margin:auto;overflow:visible';
     dialog.innerHTML='<button type="button" class="gift-lightbox-close" aria-label="关闭">×</button><button type="button" class="gift-lightbox-nav prev" aria-label="上一张">‹</button><button type="button" class="gift-lightbox-nav next" aria-label="下一张">›</button><img alt="图片预览"><span class="gift-lightbox-count"></span>';
-    const close=dialog.querySelector('.gift-lightbox-close');
-    const prev=dialog.querySelector('.gift-lightbox-nav.prev');
-    const next=dialog.querySelector('.gift-lightbox-nav.next');
-    const count=dialog.querySelector('.gift-lightbox-count');
+    const close=/** @type {HTMLElement} */ (dialog.querySelector('.gift-lightbox-close'));
+    const prev=/** @type {HTMLElement} */ (dialog.querySelector('.gift-lightbox-nav.prev'));
+    const next=/** @type {HTMLElement} */ (dialog.querySelector('.gift-lightbox-nav.next'));
+    const count=/** @type {HTMLElement} */ (dialog.querySelector('.gift-lightbox-count'));
     if(close)close.style.cssText=CLOSE_STYLE;
     if(prev){prev.style.cssText=NAV_STYLE;prev.style.left='-58px'}
     if(next){next.style.cssText=NAV_STYLE;next.style.right='-58px'}

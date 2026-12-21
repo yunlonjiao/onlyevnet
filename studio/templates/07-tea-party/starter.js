@@ -1,6 +1,6 @@
 // Starter content for a small gathering: a few activities, a short agenda and the hosts.
 export function configureStarter(d) {
-  d.socialLinks=(d.socialLinks||[]).filter(x=>!/摊主|COS|报名/.test(String(x.label||'')));
+  d.socialLinks=(d.socialLinks||[]).filter(x=>x.kind==='general');
   d.tagline='喝茶，聊天，玩小游戏。一个下午，和同好待在一起。';
   d.modules={...d.modules,booths:false,sponsors:false,ribbon:false,guests:true,activities:true,guide:true,community:true};
   d.tickets=[

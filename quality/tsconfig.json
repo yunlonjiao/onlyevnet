@@ -1,22 +1,9 @@
 {
-  "compilerOptions": {
-    "allowJs": true,
-    "checkJs": true,
-    "noEmit": true,
-    "target": "ES2022",
-    "module": "ESNext",
-    "moduleResolution": "Bundler",
-    "baseUrl": ".",
-    "paths": {
-      "/studio/templates/registry.js": ["../studio/renderer/stubs/registry.d.ts"]
-    },
-    "lib": ["ES2022", "DOM"],
-    "skipLibCheck": true,
-    "noImplicitAny": false
-  },
-  "files": [
+  "extends": "./tsconfig.editor.json",
+  "include": [
+    "../studio/**/*.js",
     "../studio/renderer/globals.d.ts",
-    "../studio/renderer/context.js",
-    "../studio/renderer/main.js"
-  ]
+    "./browser-dom.d.ts"
+  ],
+  "exclude": ["../studio/vendor/**"]
 }

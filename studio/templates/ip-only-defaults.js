@@ -100,12 +100,12 @@ export const ipOnlyDefaults={
       {id:'u2',date:'09/28',title:'当天日程已更新',target:'schedule-home'}
     ],
     socialLinks:[
-      {id:'sl1',label:'游客群',note:'游客交流、现场问答与活动信息',url:'',image:''},
-      {id:'sl2',label:'摊主群',note:'摊主沟通与布撤展信息',url:'',image:''},
-      {id:'sl3',label:'COS自由行群',note:'自由行、COS 集合与摄影交流',url:'',image:''},
-      {id:'sl4',label:'节目 / 活动报名',note:'节目、舞台或互动活动报名入口',url:'',image:''},
-      {id:'sl5',label:'B站',note:'PV、嘉宾公开与节目预告',url:'',image:''},
-      {id:'sl6',label:'小红书',note:'宣发、返图与观展攻略',url:'',image:''}
+      {id:'sl1',kind:'general',label:'游客群',note:'游客交流、现场问答与活动信息',url:'',image:''},
+      {id:'sl2',kind:'booth',label:'摊主群',note:'摊主沟通与布撤展信息',url:'',image:''},
+      {id:'sl3',kind:'cosplay',label:'COS自由行群',note:'自由行、COS 集合与摄影交流',url:'',image:''},
+      {id:'sl4',kind:'signup',label:'节目 / 活动报名',note:'节目、舞台或互动活动报名入口',url:'',image:''},
+      {id:'sl5',kind:'general',label:'B站',note:'PV、嘉宾公开与节目预告',url:'',image:''},
+      {id:'sl6',kind:'general',label:'小红书',note:'宣发、返图与观展攻略',url:'',image:''}
     ],
     sponsors:[],
     customPages:[],

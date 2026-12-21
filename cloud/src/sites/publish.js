@@ -1,3 +1,4 @@
+import { pageMediaStatements } from './page-media.js';
 import { purgeSiteCache } from './cache.js';
 import { preparePage } from './page.js';
 import { json, publicUrl, publicUrlParts } from '../core/http.js';
@@ -103,6 +104,7 @@ async function publish(req, env, siteId) {
           .bind(project.id,targetId,user.id,time,time,project.id)
       );
     }
+    if (replacePage) statements.push(...pageMediaStatements(env,targetId,key,html));
     if (stages) statements.push(...stageStatements(env,targetId,stages,project.id));
     statements.push(...await publicationStatements(env,project,targetId,publicUrlParts(env,req),time,replacePage));
     statements.push(env.DB.prepare(`SELECT slug,title,size_bytes,status,last_viewed_at,updated_at,created_at FROM sites WHERE id=? AND ${ACTIVE_PROJECT_SQL}`).bind(targetId,project.id));

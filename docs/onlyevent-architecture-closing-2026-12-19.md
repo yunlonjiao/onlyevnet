@@ -367,3 +367,26 @@
 - `studio/app.js` 仍有发布流程、渲染器消息与事件协调，不是真正的纯装配入口；守卫只防增长。
 - C04 注销账号素材规则需产品决定；C05 引用关系索引化、C06 历史版本图片清单未做。
 - 未运行 visual-baseline 视觉快照；未做远程 CI、生产部署/迁移、真实设备与线上压测验证。
+## 19. round14 架构包合入（2026-12-21）
+
+- 合入 `OnlyEvent-studio-round14.zip` 的 96 个文件（66 修改 + 30 新增）：`studio/app.js` 440 → 284 行、
+  100 → 70 import；导出器拆成 export-body/export-document/export-runtime；renderer 再拆出
+  booth-directory、booth-detail、directory-view、community、custom-pages 等；新增模块依赖图
+  `quality/scripts/module-graph.mjs` 与更广的 checkJs 覆盖；新增迁移 0009–0012 及素材/清理队列逻辑。
+- 合入后的回归修复：
+  - 运行 `node cloud/scripts/generate-runtime-css.mjs`，更新 `base-deduped.js` / `activities-deduped.js`
+    （包内没有带这两个生成文件；未生成时 quality 单测报 stale）。
+  - `studio-draft-session.js` 的 `initialVersion` 补 `|| ''`：round14 去掉 `getCloudConfigVersion`
+    后首次大稿 pending 的 version 变成 null，studio-save 两例失败。
+  - `export-runtime.js` 的 `visitorSource` 改为清除任意 JSDoc 注释；round14 在 catalogue-book
+    函数体内新增 `/** @type {Array<…>} */` 被序列化到导出 HTML，venue-maps 注释用例失败。
+  - admin-platform 两个本地项目用例改为未登录加载（无本地正文的假项目在登录态会被云端 reconciler
+    按既有规则清理；round14 新增的重渲染让这个测试假设暴露）。
+  - mobile-boot 超时用例按 round14 的新语义更新：IndexedDB 永不响应时等待 15 秒后显示可重试错误，
+    不再静默回退为空编辑器；`studio-entry.js` 标记 `data-oe-boot="load-error"`，fixture 的
+    waitForEditor 同时识别 error 状态（等待上限 20 秒）。
+- 最终验证（2026-12-21）：全量浏览器回归 **385 项通过**（103 / 110 / 90 / 82，22.1 分钟，0 失败）；
+  quality 单元 170 项；cloud API/迁移 71 项 + `npm test`；六个 typecheck、architecture、css ratchet、
+  duplication、contract 全部通过。architecture 当前：app.js 284 行 / 70 import，模板字面量 165，
+  手写导出 runtime 16,650 字符。
+- 尚未做：visual-baseline 视觉快照、远程 CI、生产部署/迁移、真实设备验证；本轮只做了本地验证，未 push。

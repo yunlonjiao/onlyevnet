@@ -1,3 +1,5 @@
+import {TEMPLATE_INFO} from '/studio/templates/template-catalogue.js';
+import {shareRefresh,remapSelection} from './project-refresh.js';
 import {createTrashClock} from './trash-clock.js';
 import {createProjectStorage} from './project-storage.js';
 import {projectStateKey,projectPublishKey,activeTemplateKey} from '../studio/editor/project-keys.js';
@@ -25,10 +27,9 @@ const $=s=>document.querySelector(s);
 const qa=s=>[...document.querySelectorAll(s)];
 const PROJECTS_KEY='onlyevent-admin-projects-v1';
 // Short Chinese tags for the template gallery (the internal art-direction names stay English).
-const TEMPLATE_TAGS={'01-ip-only':'综合 · 摊位 · 舞台 · 活动','02-scrapbook':'同人 ONLY · 摊位 · COS · 活动','03-creator-market':'社区 · 内容流 · 创作者集市','04-creator-catalogue':'二次元 · 电子场刊','05-live-poster':'舞台 · 节目表 · 嘉宾','06-band-live':'乐队 · 现场 · 演出','07-tea-party':'小型活动 · 茶会 · 邀请函','08-birthday':'小型活动 · 生日 · 应援'};
-const templateTag=t=>TEMPLATE_TAGS[t.id]||'';
+const templateTag=t=>TEMPLATE_INFO[t.id]?.tag||'';
 let selectedTemplateId=DEFAULT_TEMPLATE_ID;
-let projects=readProjects();let cloudImporting=false,cloudImportDone=false,cloudImportPromise=null;
+let projects=readProjects();let cloudImporting=false;
 
 function readProjects(){
   try{return JSON.parse(localStorage.getItem(PROJECTS_KEY)||'[]')||[]}catch{return []}
@@ -84,12 +85,14 @@ function writeTrash(next){trash=next;localStorage.setItem(TRASH_KEY,JSON.stringi
 const cloudIdOf=project=>project.cloudProjectId||getCloudProjectId(project.templateId||DEFAULT_TEMPLATE_ID,project.id)||'';
 const {record:recordTrashTime,daysLeft}=createTrashClock(cloudIdOf);
 async function listTimedTrash(){
-  const rows=await listCloudTrash();
+  const token=readCloudSession()?.token;
+ const rows=await listCloudTrash();
+ if(token!==readCloudSession()?.token)return [];
   for(const row of rows)recordTrashTime(row.id,row);
   return rows;
 }
 const projectSync=createProjectSync({
-  session:()=>!!readCloudSession(),
+  session:()=>readCloudSession()?.token,
   getProjects:()=>projects,
   commitProjects:writeProjects,
   getTrash:()=>trash,
@@ -200,36 +203,21 @@ async function loadCollect(){return collection.load()}
 function renderSettings(){const session=readCloudSession();$('#settingsUsername').textContent=session?.username||'';$('#newRecoveryBox').hidden=true;authSetMessage('changePasswordMessage','');authSetMessage('rotateRecoveryMessage','');authSetMessage('settingsEmailMessage','');fetchAccount().then(account=>{$('#settingsEmail').value=account.email||''}).catch(()=>{})}
 /* Projects saved in the cloud on another device appear here after signing in. */
 async function syncCloudTrash(){await projectSync.pullTrash();renderBin()}
-function remapSelection(previous=[]){
- const before=new Set(selected);
- const oldById=new Map(previous.map(project=>[String(project.id),project]));
- selected.clear();
- for(const oldId of before){
-  const direct=projects.find(project=>String(project.id)===String(oldId));
-  if(direct){selected.add(direct.id);continue}
-  const old=oldById.get(String(oldId));
-  const migrated=projects.find(project=>
-   String(project.localProjectId||'')===String(oldId)||
-   String(project.cloudProjectId||'')===String(oldId)||
-   (old&&project.name===old.name&&project.templateId===old.templateId)
-  );
-  if(migrated)selected.add(migrated.id);
- }
- return before.size!==selected.size||[...before].some(id=>!selected.has(id));
-}
-async function runCloudImport(){
+async function runCloudImport(token){
+ if(!token||token!==readCloudSession()?.token)return;
  loadOverview();
- if(!readCloudSession())return;
  cloudImporting=true;
  const ep=$('#emptyProjects'),eb=ep?.querySelector('b'),epP=ep?.querySelector('p');
  if(!projects.length&&ep){ep.hidden=false;if(eb)eb.textContent='正在同步账号里的活动…';if(epP)epP.textContent='稍等，正在从云端拉取活动。'}
  try{
-  const previous=projects.map(project=>({id:project.id,name:project.name,templateId:project.templateId}));
+  const previous=projects;
   const {added,switched,publications}=await projectSync.pullProjects();
-  const remapped=remapSelection(previous);
-  if(added||remapped||switched||publications){renderProjects($('#projectSearch').value);try{const active=document.querySelector('[data-admin-page].active')?.dataset.adminPage;if(active&&active!=='projects')showPage(active)}catch(e){}}
+  if(token!==readCloudSession()?.token)return;
+  const remapped=remapSelection(selected,projects);
+  if(previous!==projects||added||remapped||switched||publications){renderProjects($('#projectSearch').value);try{const active=document.querySelector('[data-admin-page].active')?.dataset.adminPage;if(active&&active!=='projects')showPage(active)}catch(e){}}
  }catch(err){console.warn('[admin] cloud pull failed',err)}
- cloudImporting=false;cloudImportDone=true;
+ if(token!==readCloudSession()?.token)return;
+ cloudImporting=false;
  document.body.dataset.cloudImport='done';
  if(eb)eb.textContent='还没有活动项目';if(epP)epP.textContent='还没有活动，先去模板库挑一个模板。';
 }
@@ -249,7 +237,7 @@ async function retryUpload(project){
  if(statusEl){statusEl.textContent='上传中';statusEl.classList.add('pending-pill');}
  if(edit){edit.disabled=true;edit.textContent='上传中…';}
  try{
-  await runCloudImport();
+  await restoreCloudProjects();
   const still=projects.find(item=>item.id===project.id);
   if(still){
    if(!uploadAlerted.has(project.id)){uploadAlerted.add(project.id);alert('仍然上传失败：'+uploadFailureDetail(projectSync.report?.(),still.pendingUpload?'请检查网络后重试。':'本地数据缺失。'));}
@@ -261,11 +249,7 @@ async function retryUpload(project){
   renderProjects($('#projectSearch').value);
  }
 }
-async function restoreCloudProjects(){
- if(cloudImportPromise)return cloudImportPromise;
- cloudImportPromise=runCloudImport().finally(()=>{cloudImportPromise=null;cloudImportDone=true});
- return cloudImportPromise;
-}
+const restoreCloudProjects=shareRefresh(()=>readCloudSession()?.token,runCloudImport);
 function migrateLegacyProject(){
   if(projects.length)return;
   let state=null;

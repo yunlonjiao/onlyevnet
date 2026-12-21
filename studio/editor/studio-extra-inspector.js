@@ -1,7 +1,15 @@
+import {communityKind} from '../shared/community-links.js';
 import {linkTargets} from '../templates/editor-policy.js';
 import {mediaFieldHtml} from './media-field-html.js';
 
 export function extraInspectorHtml(collection,index,item,state,{esc,guideLabelText,customPageKey,guestPlatformName}){
+ if(collection==='socialLinks'){
+   const options=[['general','通用链接'],['booth','摊主交流'],['cosplay','COS 自由行'],['signup','活动报名']];
+   const kind=communityKind(item);
+   return '<div class="item-fields"><label><span>链接用途</span><select data-key="kind">'+
+     options.map(([value,text])=>'<option value="'+value+'"'+(value===kind?' selected':'')+'>'+text+'</option>').join('')+
+     '</select></label></div><p class="inspector-note">舞台演出和小型活动模板只显示通用链接。</p>';
+ }
  if(collection==='featuredActivities'){
    const options=(state.participation||[]).map(a=>'<option value="'+esc(a.id)+'" '+(a.id===item.participationId?'selected':'')+'>'+esc(a.title||'活动')+'</option>').join('');
    const linkedIndex=(state.participation||[]).findIndex(a=>a.id===item.participationId);

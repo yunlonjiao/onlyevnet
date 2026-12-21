@@ -39,13 +39,13 @@ function open(collection,index){
      if(!started){checkpoint();started=true}
      const key=e.target.dataset.key;
      let value=e.target.value;
-     item[key]=value;save();if(key==='url'||key==='target')send({type:'OE_REPLACE_STATE',state:getState()});else{send({type:'OE_PATCH_FIELD',path:collectionPath(collection,index,key),value});refreshPreviewSoon()}
+     item[key]=value;save();if(key==='url'||key==='target'||key==='kind')send({type:'OE_REPLACE_STATE',state:getState()});else{send({type:'OE_PATCH_FIELD',path:collectionPath(collection,index,key),value});refreshPreviewSoon()}
      if(e.target.tagName==='TEXTAREA')fitTextarea(e.target);
    });
    input.addEventListener('blur',e=>{
      if(e.target.type==='color')return;
      const key=e.target.dataset.key,cleaned=cleanValue(e.target.value);
-     if(cleaned!==e.target.value){e.target.value=cleaned;item[key]=cleaned;save();if(key==='url'||key==='target')send({type:'OE_REPLACE_STATE',state:getState()});else send({type:'OE_PATCH_FIELD',path:collectionPath(collection,index,key),value:cleaned});if(e.target.tagName==='TEXTAREA')fitTextarea(e.target)}
+     if(cleaned!==e.target.value){e.target.value=cleaned;item[key]=cleaned;save();if(key==='url'||key==='target'||key==='kind')send({type:'OE_REPLACE_STATE',state:getState()});else send({type:'OE_PATCH_FIELD',path:collectionPath(collection,index,key),value:cleaned});if(e.target.tagName==='TEXTAREA')fitTextarea(e.target)}
    send({type:'OE_REPLACE_STATE',state:getState()});
    });
  });
