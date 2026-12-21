@@ -1,6 +1,4 @@
-/* Pure visitor behaviour shared by the live Studio preview (collections.js) and the
-   standalone HTML runtime embedded by export.js. Functions here must stay
-   self-contained: export.js serialises them with Function#toString. */
+/* Pure visitor behaviour shared by the renderer helpers and the built visitor runtime. */
 
 export function visitorWishlistKey(state){
   return 'oe-wishlist:'+String(state?.eventName||'event').toLowerCase().replace(/\s+/g,'-');

@@ -99,11 +99,10 @@ if (templateTotal < templateBaseline.total) warnings.push(`template-id literals 
 // The exported visitor runtime is a built bundle (studio/visitor/entry.js).
 // The export path must consume that artifact, never serialize functions into
 // the HTML again.
-const exportFiles = ['export.js', 'export-runtime.js', 'export-document.js', 'export-body.js'];
-for (const file of exportFiles) {
-  const source = read(join(ROOT, 'studio/renderer', file));
-  if (/visitorSource\(|\.toString\(\)\s*\.replace\(/.test(source)) {
-    errors.push(`visitor export path serializes a function again: studio/renderer/${file}`);
+for (const path of files.filter(file => /\.js$/.test(file) && !rel(file).endsWith('.generated.js'))) {
+  const source = read(path);
+  if (/visitorSource\(|\.toString\(\)\s*\.replace\(|Function\.prototype\.toString/.test(source)) {
+    errors.push(`visitor runtime path serializes a function again: ${rel(path)}`);
   }
 }
 const exportRuntime = read(join(ROOT, 'studio/renderer/export-runtime.js'));

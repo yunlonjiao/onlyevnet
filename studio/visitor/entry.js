@@ -31,17 +31,24 @@ export function mountVisitor(options={}){
       const boothDetailHtml=visitorBoothDetailHtml;
       const searchText=visitorDirectorySearch;
       const imageLightbox=(createImageLightbox)({id:'oeImagePreview'});
+      cleanups.push(()=>imageLightbox.destroy());
       const mods=S.modules||{},standalone=["booths","activities","guests","guide",...(S.customPages||[]).map(p=>"custom-"+p.id)],fixed=new Set(["tickets","map"]);
       const heroSrc=(matchMedia("(max-width:560px)").matches?(S.mobileHeroImage||S.heroImage):(S.heroImage||S.mobileHeroImage))||"";
-      (bindMapCarousels)(doc);
+      const cleanupMaps=bindMapCarousels(doc);
+      if(typeof cleanupMaps==='function')cleanups.push(cleanupMaps);
       const measureType=(applyReadableType);
-      (watchReadableType)(measureType);
+      const stopReadable=watchReadableType(measureType);
+      cleanups.push(()=>stopReadable.dispose?.());
       const catalogue=$('[data-oe-mount="catalogue-book"]');
       if(catalogue&&S.presentationProfile?.catalogueBook!==false)(mountCatalogueBook)(catalogue,(catalogueBookData)(S,eventStatus),{storageKey:'oe-catalogue:'+String(S.projectId||S.eventName||'event')});
       const spotlight=$('[data-oe-mount="product-spotlight"]');
-      if(spotlight&&S.presentationProfile?.productSpotlight!==false)(mountProductSpotlight)(spotlight,(spotlightItems)(S),{autoplay:true,storageKey:'oe-spotlight:'+String(S.projectId||S.eventName||'event')});      const escV=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+      if(spotlight&&S.presentationProfile?.productSpotlight!==false){
+        const stopSpotlight=(mountProductSpotlight)(spotlight,(spotlightItems)(S),{autoplay:true,storageKey:'oe-spotlight:'+String(S.projectId||S.eventName||'event')});
+        if(typeof stopSpotlight==='function')cleanups.push(stopSpotlight);
+      }      const escV=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
       const heroCar=$('[data-oe-mount="hero-carousel"]');
-      if(heroCar)(mountHeroCarousel)(heroCar,S,{autoplay:true,esc:escV,items:(heroCarouselItems)(S)});
+      const stopHero=heroCar?(mountHeroCarousel)(heroCar,S,{autoplay:true,esc:escV,items:(heroCarouselItems)(S)}):null;
+      if(typeof stopHero==='function')cleanups.push(stopHero);
       const stCard=$('[data-oe-mount="street-card"]');
       if(stCard)(mountStreetCard)(stCard,S,{esc:escV,storageKey:'oe-street:'+String(S.projectId||S.eventName||'event')});
       const stBanners=$('[data-oe-mount="street-banners"]');
@@ -49,8 +56,10 @@ export function mountVisitor(options={}){
       const stLegend=$('[data-oe-mount="street-legend"]');
       if(stLegend)(mountStreetLegend)(stLegend,S,{esc:escV});
       const stTiles=$('[data-oe-mount="product-tiles"]');
-      const mountTiles=()=>{if(stTiles)(mountProductTiles)(stTiles,(spotlightItems)(S),{esc:escV,count:6,storageKey:'oe-tiles:'+String(S.projectId||S.eventName||'event')});};
+      let stopTiles=null;
+      const mountTiles=()=>{stopTiles?.();stopTiles=stTiles?(mountProductTiles)(stTiles,(spotlightItems)(S),{esc:escV,count:6,storageKey:'oe-tiles:'+String(S.projectId||S.eventName||'event')}):null;};
       mountTiles();
+      cleanups.push(()=>stopTiles?.());
       const stAgain=$('[data-spotlight-shuffle]');
       if(stAgain)addListener(stAgain,'click',e=>{e.preventDefault();e.stopPropagation();(mountStreetCard)(stCard||doc.createElement('div'),S,{esc:escV,storageKey:'oe-street:'+String(S.projectId||S.eventName||'event')});mountTiles();});
       if(heroSrc){const probe=new Image(),kv=$(".kv");probe.onload=()=>kv?.classList.remove("image-failed");probe.onerror=()=>kv?.classList.add("image-failed");probe.src=heroSrc;}

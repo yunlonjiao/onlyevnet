@@ -19,12 +19,13 @@ export function heroCarouselItems(state) {
 export function mountHeroCarousel(root,state,{autoplay=false,esc=v=>String(v??''),items=null}={}) {
   if (!root) return;
   clearInterval(root._oeHeroTimer);
+  const cleanup=()=>clearInterval(root._oeHeroTimer);
   const slides = items || heroCarouselItems(state);
   root.dataset.heroSlides = String(slides.length);
   root.dataset.heroAutoplay = String(autoplay);
   if (!slides.length) {
     root.innerHTML = '<strong class="cm-kv-fallback" data-oe-field="eventName">'+esc(state.eventName || 'BILIBILI ONLY')+'</strong>';
-    return;
+    return cleanup;
   }
   root.innerHTML = '<div class="cm-hero-slides"></div>';
   const strip = root.firstElementChild;
@@ -62,4 +63,5 @@ export function mountHeroCarousel(root,state,{autoplay=false,esc=v=>String(v??''
     },5000);
   }
   show(0);
+  return cleanup;
 }

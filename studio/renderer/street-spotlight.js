@@ -1,8 +1,6 @@
 /* Street spotlight for booth-only events (template 03).
    Booths carry a free-text `street`; the street list, its booth range and its count are derived
-   from the booths themselves, so organizers keep one source of truth.
-   Everything here must stay self-contained: the standalone exporter inlines these functions
-   with Function.prototype.toString(). */
+   from the booths themselves, so organizers keep one source of truth. */
 
 export function streetGroups(state){
   const booths=Array.isArray(state?.booths)?state.booths:[];
@@ -76,8 +74,11 @@ export function mountStreetLegend(root,state,{esc=v=>String(v??'')}={}){
 
 export function mountProductTiles(root,items,{count=6,esc=v=>String(v??''),storageKey='oe-tiles-last'}={}){
   if(!root)return;
+  const controller=new AbortController();
+  let ownedOpenPd=null;
+  const cleanup=()=>{controller.abort();if(ownedOpenPd&&window.__oeOpenProductDetail===ownedOpenPd)window.__oeOpenProductDetail=undefined;};
   const pool=Array.isArray(items)?items.filter(p=>p&&(p.name||p.image)):[];
-  if(!pool.length){root.innerHTML='';root.hidden=true;return}
+  if(!pool.length){root.innerHTML='';root.hidden=true;return cleanup}
   root.hidden=false;
   const shuffle=list=>{const a=[...list];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
   let order=shuffle(pool);
@@ -98,8 +99,10 @@ export function mountProductTiles(root,items,{count=6,esc=v=>String(v??''),stora
   if(!pdDetail){pdHost.insertAdjacentHTML('beforeend','<div class="pd-detail" hidden><div class="pd-detail-card" role="dialog" aria-modal="true" aria-labelledby="pd-detail-title"><button type="button" class="pd-detail-close" data-pd-close aria-label="关闭">×</button><div class="pd-detail-media" data-pd-media></div><div class="pd-detail-body"><small class="pd-detail-kicker">PRODUCT DETAIL</small><h3 id="pd-detail-title" data-pd-title></h3><p class="pd-detail-meta" data-pd-meta></p><p class="pd-detail-price" data-pd-price></p><p class="pd-detail-tag" data-pd-tag></p><p class="pd-detail-note" data-pd-note></p></div></div></div>');pdDetail=/** @type {HTMLElement} */ (document.querySelector('.pd-detail'));}
   const openPd=(p)=>{if(!pdDetail||!p)return;pdDetail.querySelector('[data-pd-media]').innerHTML=p.image?'<img src="'+esc(p.image)+'" alt="'+esc(p.name||'')+'">':'<em>NEW</em>';pdDetail.querySelector('[data-pd-title]').textContent=p.name||'未命名制品';pdDetail.querySelector('[data-pd-meta]').textContent=[p.boothNo,p.boothName].filter(Boolean).join(' · ');const price=/** @type {HTMLElement} */ (pdDetail.querySelector('[data-pd-price]'));price.textContent=p.price||'';price.hidden=!p.price;const tag=/** @type {HTMLElement} */ (pdDetail.querySelector('[data-pd-tag]'));tag.textContent=p.tag||'';tag.hidden=!p.tag;pdDetail.querySelector('[data-pd-note]').textContent=p.note||'暂无说明';pdDetail.hidden=false};
   window.__oeOpenProductDetail=openPd;
-  pdDetail?.addEventListener('click',e=>{if(e.target===pdDetail||/** @type {Element} */ (e.target).closest?.('[data-pd-close]')){e.preventDefault();pdDetail.hidden=true}});
-  document.addEventListener('keydown',e=>{if(e.key==='Escape'&&pdDetail&&!pdDetail.hidden)pdDetail.hidden=true});
+  ownedOpenPd=openPd;
+  pdDetail?.addEventListener('click',e=>{if(e.target===pdDetail||/** @type {Element} */ (e.target).closest?.('[data-pd-close]')){e.preventDefault();pdDetail.hidden=true}},{signal:controller.signal});
+  document.addEventListener('keydown',e=>{if(e.key==='Escape'&&pdDetail&&!pdDetail.hidden)pdDetail.hidden=true},{signal:controller.signal});
+  return cleanup;
 }
 
 export function mountStreetBanners(root,state,{esc=v=>String(v??'')}={}){

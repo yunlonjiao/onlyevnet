@@ -52,7 +52,7 @@ export function watchReadableType(measure){
     },120);
   };
   const schedule=()=>{full=true;enqueue()};
-  new MutationObserver(records=>{
+  const observer=new MutationObserver(records=>{
     for(const record of records){
       const el=record.type==='characterData'?record.target.parentElement:record.target;
       // Structural edits can affect sibling selectors and inherited text sizes.
@@ -64,7 +64,13 @@ export function watchReadableType(measure){
       changed.add(el);
     }
     enqueue();
-  }).observe(document.body,{childList:true,subtree:true,characterData:true});
+  });
+  observer.observe(document.body,{childList:true,subtree:true,characterData:true});
   window.addEventListener('resize',schedule,{passive:true});
-  return schedule;
+  const dispose=()=>{
+    clearTimeout(timer);
+    observer.disconnect();
+    window.removeEventListener('resize',schedule);
+  };
+  return Object.assign(schedule,{dispose});
 }

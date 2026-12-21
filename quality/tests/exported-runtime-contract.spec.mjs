@@ -4,9 +4,9 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 
-// export.js still embeds a serialized runtime that references some shared
-// functions through Function#toString(). A missing helper only surfaces when a
-// visitor clicks that feature, so check the generated script for free names.
+// The exported visitor runtime is a built bundle script. A missing dependency
+// only surfaces when a visitor clicks that feature, so check the generated
+// script for undefined browser references.
 test('exported visitor runtime has no undefined browser references', async ({page}) => {
   await page.goto('/studio/?template=01-ip-only&project=exported-runtime-contract');
   await expect(page.frameLocator('#liveFrame').locator('.hero')).toBeVisible();

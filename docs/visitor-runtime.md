@@ -36,9 +36,10 @@ runtime.destroy();
 ```
 
 - `mountVisitor` 在挂载时读取同一份项目快照并绑定游客交互，返回 `{destroy}`。
-- `destroy` 目前会移除入口自身绑定的 document/target 监听器并停止发布时间刷新定时器；
-  helper（画册、地图轮播、readable-type 等）内部的监听器/观察器尚未全部具备清理钩子，
-  这是下一步拆分 features 时要补的边界。
+- `destroy` 目前会移除入口自身绑定的 document/target 监听器、停止发布时间刷新定时器，
+  并调用已经具备清理返回的 helper：地图轮播、readable-type 观察器、hero 轮播定时器、
+  product spotlight/tiles、图片灯箱。**画册 `mountCatalogueBook` 的 document/observer
+  监听器还没有清理钩子**，重复挂载前仍需先补这一块。
 - 导出 HTML 内不再依赖任何编辑器模块或外部脚本；独立 HTML 仍可离线打开。
 
 ## 仍未完成（不得当作已完成）
@@ -47,10 +48,10 @@ runtime.destroy();
    bundle，预览与导出目前只在共享的 helper 层有部分复用，尚未真正共用入口。
 2. 还没有拆成 `visitor-core` / `visitor-features` / `template-runtime` / `editor-bridge`
    四个构建产物；当前单 bundle 约 60 KB（minified），包含画册、轮播等可选特性。
-3. `destroy` 尚未覆盖所有 helper 内部监听器和观察器。
+3. `destroy` 尚未覆盖画册的全部监听器/观察器（其余已加清理钩子的 helper 还未写重复挂载测试）。
 4. 模板专属交互仍留在统一入口里（05/06 的分支及模板 helper）。
-5. 未重新核对导出 HTML 大小、首屏性能与八套模板的视觉/动画专项目标值；
-   baseline 是改造前参考，还没有生成改造后的对比报告。
+5. 首屏性能与八套模板的视觉/动画专项目标值还没有专项对比报告；导出体积已在基线 JSON 与
+   closing 文档中记录了第一轮改造后的结果。
 
 完整回归与每一步的证据会继续记录在
 `docs/onlyevent-architecture-closing-2026-12-19.md`。

@@ -411,3 +411,18 @@
   5%–9%；最大内联脚本下降 23%–24%（如 01：93,562 → 71,586）；导出 DOM 节点/正文长度不变。
   预览路径本轮未切换到新 bundle，预览耗时差异不能归因于运行时改造。尚未拆 features/core 分包、
   尚未完成预览接入与全量 destroy 清理，未声称最终目标达成。
+## 21. 第二阶段 · helper 生命周期清理（2026-12-21）
+
+- 给 `watchReadableType` 返回的 schedule 增加 `.dispose()`（清定时器/断开 MutationObserver/移 resize 监听）。
+  `bindMapCarousels` 返回清理函数；`mountHeroCarousel`、`mountProductSpotlight`、`mountProductTiles`
+  返回清理函数（清定时器、AbortController 解除信号监听、恢复全局 product detail hook）；`createImageLightbox`
+  增加 `destroy()`（中止它自己的监听并移除自己创建的 dialog）。入口 `mountVisitor.destroy` 已收集这些
+  cleanup，并在重新挂 tiles 前清理旧实例。
+- 清除 3 个 helper 与导出 contract 测试里“通过 Function#toString 序列化”的过时注释；
+  `check-architecture` 把序列化守卫从 4 个导出文件扩大到整个 studio 的非生成 JS，并继续禁止
+  `visitorSource(` / `.toString().replace(` / `Function.prototype.toString`。
+- 仍剩：`mountCatalogueBook` 的 document/observer/定时器清理未实现；helper cleanup 的重复挂载
+  行为还没有专门测试。预览接入与 bundle 分包仍未完成。
+- 验证：全部静态门禁与 unit 通过；helper 相关的 54 项浏览器用例（booth-navigation / template-03-carousel /
+  template-04-catalogue / venue-maps / scheduled-updates / readable-buttons）通过。
+- 全量浏览器回归 385 通过（103/110/90/82，20.2 分钟，0 失败）；静态门禁与 unit 全通过。

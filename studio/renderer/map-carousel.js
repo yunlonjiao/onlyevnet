@@ -14,20 +14,28 @@ export function mapCarouselMarkup(maps,esc){
 }
 
 export function bindMapCarousels(root){
+  const cleanups=[];
   (root||document).querySelectorAll('[data-map-carousel]').forEach(carousel=>{
     if(carousel.dataset.mapBound==='1')return;
     carousel.dataset.mapBound='1';
     const track=carousel.querySelector('[data-map-track]'),count=carousel.querySelector('[data-map-count]');
     const total=track.children.length,current=()=>Math.round(track.scrollLeft/Math.max(1,track.clientWidth));
     const paint=()=>{if(count)count.textContent=(Math.min(total-1,current())+1)+' / '+total};
-    carousel.querySelectorAll('[data-map-step]').forEach(button=>button.addEventListener('click',e=>{
+    carousel.querySelectorAll('[data-map-step]').forEach(button=>{
+      const onStep=e=>{
       e.preventDefault();e.stopPropagation();
       const next=(current()+Number(button.dataset.mapStep)+total)%total;
       track.scrollTo({left:next*track.clientWidth,behavior:'smooth'});
-    }));
-    track.addEventListener('scroll',()=>requestAnimationFrame(paint),{passive:true});
+      };
+      button.addEventListener('click',onStep);
+      cleanups.push(()=>button.removeEventListener('click',onStep));
+    });
+    const onScroll=()=>requestAnimationFrame(paint);
+    track.addEventListener('scroll',onScroll,{passive:true});
+    cleanups.push(()=>{track.removeEventListener('scroll',onScroll);carousel.dataset.mapBound=''});
     paint();
   });
+  return ()=>{for(const off of cleanups.splice(0))off()};
 }
 
 export const mapCarouselStyle=`

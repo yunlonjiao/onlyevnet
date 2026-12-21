@@ -4,11 +4,13 @@
  * the two entry points from drifting apart again.
  */
 export function createImageLightbox({id='giftLightbox'}={}){
-  // Kept inside the factory so export.js can serialize this function (Function#toString).
+  // Kept inside the factory so the visitor bundle owns its dialog shell and styles.
   const CLOSE_STYLE='position:absolute;top:-8px;right:-8px;z-index:3;width:34px;height:34px;border:0;border-radius:50%;background:#fff;color:#1b1240;font-size:18px;line-height:1;cursor:pointer';
   const NAV_STYLE='position:absolute;top:50%;transform:translateY(-50%);z-index:3;width:46px;height:46px;border:0;border-radius:50%;background:#ffffffd9;color:#1b1240;font-size:26px;line-height:1;cursor:pointer;display:grid;place-items:center;box-shadow:0 6px 18px #0005';
   const COUNT_STYLE='position:absolute;bottom:-34px;left:50%;transform:translateX(-50%);color:#fff;font:800 12px/1 system-ui;letter-spacing:.12em;opacity:.85';
   let dialog=null;
+  let owned=false;
+  let listenerAbort=null;
   let list=[];
   let at=0;
 
@@ -37,14 +39,18 @@ export function createImageLightbox({id='giftLightbox'}={}){
     if(next){next.style.cssText=NAV_STYLE;next.style.right='-58px'}
     if(count)count.style.cssText=COUNT_STYLE;
     document.body.appendChild(dialog);
-    close?.addEventListener('click',()=>dialog?.close());
-    dialog.addEventListener('click',event=>{if(event.target===dialog)dialog?.close()});
-    prev?.addEventListener('click',event=>{event.stopPropagation();step(-1)});
-    next?.addEventListener('click',event=>{event.stopPropagation();step(1)});
+    owned=true;
+    listenerAbort?.abort();
+    listenerAbort=new AbortController();
+    const {signal}=listenerAbort;
+    close?.addEventListener('click',()=>dialog?.close(),{signal});
+    dialog.addEventListener('click',event=>{if(event.target===dialog)dialog?.close()},{signal});
+    prev?.addEventListener('click',event=>{event.stopPropagation();step(-1)},{signal});
+    next?.addEventListener('click',event=>{event.stopPropagation();step(1)},{signal});
     dialog.addEventListener('keydown',event=>{
       if(event.key==='ArrowLeft'){event.preventDefault();step(-1)}
       if(event.key==='ArrowRight'){event.preventDefault();step(1)}
-    });
+    },{signal});
     return dialog;
   }
 
@@ -70,5 +76,13 @@ export function createImageLightbox({id='giftLightbox'}={}){
     setTimeout(()=>window.scrollTo(0,scrollY),0);
   }
 
-  return {open,close:()=>dialog?.close()};
+  function destroy(){
+    listenerAbort?.abort();
+    listenerAbort=null;
+    if(owned)dialog?.remove();
+    dialog=null;
+    owned=false;
+  }
+
+  return {open,close:()=>dialog?.close(),destroy};
 }
