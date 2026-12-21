@@ -580,3 +580,12 @@
   production-features 16 项在改动后先通过。视觉修复 (README前节) 未改 DOM/行为。
 - 仍未满足“首屏不出现明显退化”：剩约 30–55ms 中位差，主要是旧 renderer 完成后再挂 visitor features 的
   二次挂载/measuring；后续可评估保留已挂载 feature handler 或轻量预览渲染入口。
+## 32. 第二阶段 · 预载后再验证与失败实验记录（2026-12-22）
+
+- 复测预载改动后的 16 张截图（同样的 8 模板 × 两宽度）：02-scrapbook 390 已完全一致；只剩 01 的 1440/390 与 03 的 1440/390 有差异（重复截图也会变化的随机 spotlight/street 内容）。新增记录在
+  `tools/visitor-preview-visual.json` 的 `afterPreload`。
+- 又尝试在 `renderer/main.js` 模块体一开始就 `import('/studio/visitor/generated/visitor-core.js')` 以进一步提前下载；
+  在 preview 帧内测得 avg loading 417ms、ready 435ms（同会话 baseline 340/360），比只由 preview 页在
+  `OE_READY` 预载的 395/414 更慢（与旧 renderer 的模块加载争抢），已撤销，不保留。
+- 当前结论：主运行时/构建产物/预览/导出/视觉回归(02)均已验证；首屏中位仍比同会话 baseline 高约 15%，
+  “无明显退化”未闭环；live editor 的 OE_SET_MODE preview / embed=preview 也仍走旧路径。
