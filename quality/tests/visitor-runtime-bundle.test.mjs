@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {execFileSync} from 'node:child_process';
-import {readFileSync} from 'node:fs';
+import {readFileSync, readdirSync} from 'node:fs';
 import {fileURLToPath} from 'node:url';
 
 test('visitor runtime bundle matches studio/visitor/entry.js', () => {
@@ -17,4 +17,20 @@ test('export runtime consumes the visitor bundle instead of serializing helpers'
   const runtime = readFileSync(new URL('../../studio/renderer/export-runtime.js', import.meta.url), 'utf8');
   assert.match(runtime, /VISITOR_RUNTIME_SOURCE/);
   assert.match(runtime, /OnlyEventVisitor\.mountVisitor\(/);
+});
+
+test('split ESM artifacts keep optional feature code out of the visitor core chunk', () => {
+  const dir = new URL('../../studio/visitor/generated/', import.meta.url);
+  const manifest = JSON.parse(readFileSync(new URL('manifest.json', dir), 'utf8'));
+  for (const name of ['visitor-core.js', 'template-runtime.js', 'editor-bridge.js']) {
+    assert.ok(manifest.entries.includes(name), name + ' missing from the split manifest');
+    assert.ok(readFileSync(new URL(name, dir), 'utf8').length > 0);
+  }
+  const core = readFileSync(new URL('visitor-core.js', dir), 'utf8');
+  const features = [...readdirSync(dir)].filter(name => name.endsWith('.js')).map(name => readFileSync(new URL(name, dir), 'utf8'));
+  for (const name of ['catalogue-book.js', 'hero-carousel.js', 'map-carousel.js', 'product-spotlight.js', 'street-spotlight.js']) {
+    assert.equal(core.includes(name), false, 'visitor-core must not statically include ' + name);
+    assert.ok(features.some(text => text.includes(name)), name + ' must live in a lazy feature chunk');
+  }
+  assert.ok(core.includes('/studio/renderer/directory-view.js'), 'shared renderer modules must keep their canonical URL');
 });

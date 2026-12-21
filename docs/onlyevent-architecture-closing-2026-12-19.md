@@ -600,3 +600,14 @@
   本次只改 preview.html 与 benchmark JSON；其余质量门禁的上一轮通过状态未受 type 检查影响。
 - 仍未满足“首屏无明显退化”：残余 30–45ms 主要来自 visitor features 的二次挂载/measuring 与快照/清理开销；
   live editor `OE_SET_MODE preview` / `embed=preview` 旧路径也未切换。
+## 34. 第二阶段 · 拆包结构守卫（2026-12-22）
+
+- 扩展 `quality/tests/visitor-runtime-bundle.test.mjs`：校验 split manifest 含
+  `visitor-core.js / template-runtime.js / editor-bridge.js` 三个 entry；`visitor-core.js` 内不得出现
+  catalogue-book / hero-carousel / map-carousel / product-spotlight / street-spotlight 的模块名，
+  而生成的 lazy feature chunk 中必须包含它们；core 中共享 renderer 仍使用 canonical
+  `/studio/renderer/directory-view.js` URL（防止再次被打包复制或丢掉按需加载边界）。
+- 该守卫通过：3 个相关单测；全量 unit 变为 **173 通过**。本轮未改运行时代码，上一轮全量浏览器
+  387 通过的结果保持有效。
+- 仍待完成项与上一轮一致：首屏中位仍高于同会话 baseline；live editor 的 OE_SET_MODE preview /
+  embed=preview 旧路径；动画时序专项。
