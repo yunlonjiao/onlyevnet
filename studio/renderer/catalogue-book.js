@@ -32,6 +32,10 @@ export function catalogueBookData(state,status=resolveLifecycleStatus(state)){
 
 export function mountCatalogueBook(root,data,{storageKey='oe-catalogue-page'}={}){
   if(!root)return;
+  const controller=new AbortController();
+  const timers=new Set();
+  const after=(fn,ms)=>{const id=setTimeout(()=>{timers.delete(id);fn()},ms);timers.add(id);return id};
+  const listen=(target,type,fn,opts)=>{if(!target)return;const options=typeof opts==='boolean'?{capture:opts,signal:controller.signal}:{...(opts||{}),signal:controller.signal};target.addEventListener(type,fn,options)};
   const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   // Only the editor gets editable fields; the exported page carries plain text (the attribute name is split so the exported script itself never contains it)
   const fld=(path,v,tag)=>'<'+(tag||'span')+(data.editable?' data-oe-field="'+path+'" content'+'editable="true" spellcheck="false"':'')+'>'+esc(v)+'</'+(tag||'span')+'>';
@@ -141,9 +145,9 @@ export function mountCatalogueBook(root,data,{storageKey='oe-catalogue-page'}={}
     book.appendChild(leaf);
     applyBookReadable();
     requestAnimationFrame(()=>requestAnimationFrame(()=>leaf.classList.add('turning')));
-    setTimeout(()=>{busy=false;render();if(pendingPublication)updateNews()},620);
+    after(()=>{busy=false;render();if(pendingPublication)updateNews()},620);
   };
-  root.querySelectorAll('[data-catalogue-step]').forEach(b=>b.addEventListener('click',e=>{e.preventDefault();e.stopPropagation();go(at+Number(b.dataset.catalogueStep)*(single()?1:2))}));
+  root.querySelectorAll('[data-catalogue-step]').forEach(b=>listen(b,'click',e=>{e.preventDefault();e.stopPropagation();go(at+Number(b.dataset.catalogueStep)*(single()?1:2))}));
   const jump=root.querySelector('.cb-jump');if(jump)jump.max=String(total);
   let pendingPublication=false;
   const updateNews=()=>{
@@ -164,25 +168,26 @@ export function mountCatalogueBook(root,data,{storageKey='oe-catalogue-page'}={}
     selectedPage=first+offset;
     render();
   };
-  book.addEventListener('oe-publication',updateNews);
+  listen(book,'oe-publication',updateNews);
   const doJump=()=>{const n=Math.round(Number(jump.value));if(!n)return;go(Math.max(0,Math.min(total-1,n-1)));jump.blur()};
-  jump?.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();doJump()}});
-  jump?.addEventListener('change',doJump);
+  listen(jump,'keydown',e=>{if(e.key==='Enter'){e.preventDefault();doJump()}});
+  listen(jump,'change',doJump);
   if(document.__oeBookOpen)document.removeEventListener('click',document.__oeBookOpen,true);
   document.__oeBookOpen=e=>{
     const o=e.target instanceof Element && e.target.closest('[data-catalogue-open]');if(!(o instanceof HTMLElement))return;
     const at2=o.dataset.catalogueOpen==='cover'?0:starts[o.dataset.catalogueOpen];if(at2===undefined)return;
     e.preventDefault();e.stopPropagation();go(at2);root.scrollIntoView({behavior:'smooth',block:'start'});
   };
-  document.addEventListener('click',document.__oeBookOpen,true);
-  root.addEventListener('click',e=>{const g=e.target.closest('[data-catalogue-goto]');if(g){e.preventDefault();e.stopPropagation();go(Number(g.dataset.catalogueGoto))}});
+  const openHandler=document.__oeBookOpen;
+  listen(document,'click',openHandler,true);
+  listen(root,'click',e=>{const g=e.target.closest('[data-catalogue-goto]');if(g){e.preventDefault();e.stopPropagation();go(Number(g.dataset.catalogueGoto))}});
   let startX=null,startY=null,startT=0;
   const openOnClick=()=>{
     if(single()&&at===0){go(1);return true}
     if(book.classList.contains('is-closed')&&!single()){go(1);return true}
     return false;
   };
-  book.addEventListener('click',e=>{
+  listen(book,'click',e=>{
     if(e.target.closest?.('[data-oe-field]'))return;
     // In the editor the cover is the hero image control; let its click reach OE_SELECT_IMAGE.
     if(e.target.closest?.('[data-oe-image]')&&e.target.closest?.('.cb-cover')?.querySelector?.('[data-oe-field]')&&!e.target.closest?.('.cb-cover-badge'))return;
@@ -204,48 +209,57 @@ export function mountCatalogueBook(root,data,{storageKey='oe-catalogue-page'}={}
     swipeLock=Date.now();book._oeSwiped=true;
     go(at+(dx<0?1:-1)*(single()?1:2));
   };
-  book.addEventListener('pointerdown',e=>{startX=e.clientX;startY=e.clientY;startT=Date.now()});
-  book.addEventListener('pointerup',e=>{
+  listen(book,'pointerdown',e=>{startX=e.clientX;startY=e.clientY;startT=Date.now()});
+  listen(book,'pointerup',e=>{
     if(startX===null)return;
     const dx=e.clientX-startX,dy=e.clientY-startY,dt=Date.now()-startT;startX=null;startY=null;
     if(Math.abs(dx)>=55&&Math.abs(dx)>=Math.abs(dy)*1.2&&dt<=900){swipeTo(dx);return}
   });
   let touchX=null,touchY=0,touchT=0;
-  book.addEventListener('touchstart',e=>{if(e.touches.length!==1)return;touchX=e.touches[0].clientX;touchY=e.touches[0].clientY;touchT=Date.now()},{passive:true});
-  book.addEventListener('touchend',e=>{
+  listen(book,'touchstart',e=>{if(e.touches.length!==1)return;touchX=e.touches[0].clientX;touchY=e.touches[0].clientY;touchT=Date.now()},{passive:true});
+  listen(book,'touchend',e=>{
     if(touchX===null)return;
     const t=e.changedTouches[0],dx=t.clientX-touchX,dy=t.clientY-touchY,dt=Date.now()-touchT;
     touchX=null;
     if(Math.abs(dx)>=55&&Math.abs(dx)>=Math.abs(dy)*1.2&&dt<=900){swipeTo(dx);return}
     if(Math.abs(dx)<12&&Math.abs(dy)<12)openOnClick();
   },{passive:true});
-  book.addEventListener('click',e=>{if(book._oeSwiped){e.preventDefault();e.stopPropagation();book._oeSwiped=false}},true);
+  listen(book,'click',e=>{if(book._oeSwiped){e.preventDefault();e.stopPropagation();book._oeSwiped=false}},true);
 
   const detail=root.querySelector('.cb-detail');
   const findWork=(key)=>{const [b,p]=String(key||'').split(':').map(Number);return {b,p,work:data.works.find(w=>w.boothIndex===b&&w.productIndex===p)}};
   const openDetail=(key)=>{const {work}=findWork(key);if(!work||!detail)return;detail.querySelector('[data-cb-detail-media]').innerHTML=work.image?'<img src="'+esc(work.image)+'" alt="'+esc(work.name)+'">':'<em>NEW</em>';detail.querySelector('[data-cb-detail-title]').textContent=work.name||'未命名制品';detail.querySelector('[data-cb-detail-meta]').textContent=[work.no,work.circle].filter(Boolean).join(' · ');const price=detail.querySelector('[data-cb-detail-price]');price.textContent=work.price||'';price.hidden=!work.price;const tag=detail.querySelector('[data-cb-detail-tag]');tag.textContent=work.tag||'';tag.hidden=!work.tag;detail.querySelector('[data-cb-detail-note]').textContent=work.note||'暂无说明';detail.hidden=false};
   const closeDetail=()=>{if(detail)detail.hidden=true};
-  book.addEventListener('click',e=>{const trigger=e.target.closest?.('[data-catalogue-product-detail]');if(trigger){e.preventDefault();e.stopImmediatePropagation();openDetail(trigger.dataset.catalogueProductDetail);return}if(root.classList.contains('is-editing'))return;const work=e.target.closest?.('[data-catalogue-product]');if(!work)return;e.preventDefault();e.stopImmediatePropagation();openDetail(work.dataset.catalogueProduct)},true);
-  detail?.addEventListener('click',e=>{if(e.target===detail||e.target.closest?.('[data-cb-detail-close]')){e.preventDefault();closeDetail()}});
-  root.addEventListener('keydown',e=>{if(e.key==='Escape'&&detail&&!detail.hidden){e.preventDefault();e.stopPropagation();closeDetail()}});
+  listen(book,'click',e=>{const trigger=e.target.closest?.('[data-catalogue-product-detail]');if(trigger){e.preventDefault();e.stopImmediatePropagation();openDetail(trigger.dataset.catalogueProductDetail);return}if(root.classList.contains('is-editing'))return;const work=e.target.closest?.('[data-catalogue-product]');if(!work)return;e.preventDefault();e.stopImmediatePropagation();openDetail(work.dataset.catalogueProduct)},true);
+  listen(detail,'click',e=>{if(e.target===detail||e.target.closest?.('[data-cb-detail-close]')){e.preventDefault();closeDetail()}});
+  listen(root,'keydown',e=>{if(e.key==='Escape'&&detail&&!detail.hidden){e.preventDefault();e.stopPropagation();closeDetail()}});
   root.tabIndex=0;
-  root.addEventListener('keydown',e=>{if(e.key==='ArrowRight'){e.preventDefault();go(at+(single()?1:2))}if(e.key==='ArrowLeft'){e.preventDefault();go(at-(single()?1:2))}});
+  listen(root,'keydown',e=>{if(e.key==='ArrowRight'){e.preventDefault();go(at+(single()?1:2))}if(e.key==='ArrowLeft'){e.preventDefault();go(at-(single()?1:2))}});
   book._oeCatalogueGoKind=(kind)=>{
     const target=kind==='cover'?0:starts[kind];
     if(target==null)return false;
     go(target);
     return true;
   };
-  if(typeof ResizeObserver==='function'){let wasSingle=single();new ResizeObserver(()=>{if(single()!==wasSingle&&!busy){wasSingle=single();render()}}).observe(root)}
+  let resizeObserver=null;
+  if(typeof ResizeObserver==='function'){let wasSingle=single();resizeObserver=new ResizeObserver(()=>{if(single()!==wasSingle&&!busy){wasSingle=single();render()}});resizeObserver.observe(root)}
   render();
   // Generic pagination: measure list pages and push whatever overflows to continuation pages.
   try{
     window.__oeCatalogueReplay=()=>{
       busy=false;selectedPage=0;render();
       try{root.scrollIntoView({block:'start'})}catch(error){console.warn('[OnlyEvent]',error)}
-      setTimeout(()=>{if(!busy)go(1)},260);
+      after(()=>{if(!busy)go(1)},260);
     };
   }catch(error){console.warn('[OnlyEvent]',error)}
+  const replay=window.__oeCatalogueReplay;
+  return ()=>{
+    controller.abort();
+    for(const id of timers)clearTimeout(id);timers.clear();
+    resizeObserver?.disconnect();
+    if(document.__oeBookOpen===openHandler){try{delete document.__oeBookOpen}catch(error){console.warn('[OnlyEvent]',error)}}
+    if(window.__oeCatalogueReplay===replay){try{delete window.__oeCatalogueReplay}catch(error){console.warn('[OnlyEvent]',error)}}
+  };
 }
 
 export const catalogueBookStyle=`

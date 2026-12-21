@@ -426,3 +426,15 @@
 - 验证：全部静态门禁与 unit 通过；helper 相关的 54 项浏览器用例（booth-navigation / template-03-carousel /
   template-04-catalogue / venue-maps / scheduled-updates / readable-buttons）通过。
 - 全量浏览器回归 385 通过（103/110/90/82，20.2 分钟，0 失败）；静态门禁与 unit 全通过。
+
+## 22. 第二阶段 · 画册清理与 destroy/remount 测试（2026-12-21）
+
+- `mountCatalogueBook` 改用 AbortController 作用域监听（16 处 addEventListener），跟踪两个
+  setTimeout、ResizeObserver，返回清理函数并安全恢复 `document.__oeBookOpen` 与
+  `window.__oeCatalogueReplay`（只清除自己设置的那个引用）。入口收集画册 cleanup。
+- 新增 `quality/tests/visitor-runtime-lifecycle.spec.mjs` 两例：① 导出页手动 mount → 收藏
+  一次成功 → destroy → 再 mount → 再点收藏仅切换一次（无重复监听导致的双 toggle）；
+  ② 04 画册挂载后 `__oeCatalogueReplay`/`__oeBookOpen` 存在，destroy 后变为 undefined，
+  再 mount 恢复。两例通过。
+- 验证：template-04-catalogue 7 项通过；2 项新增生命周期测试通过。全部静态门禁与 unit 通过；
+  全量浏览器回归 **387 通过**（103 / 110 / 90 / 84，19.7 分钟，新增的 2 项生命周期用例包含在 shard 4）。

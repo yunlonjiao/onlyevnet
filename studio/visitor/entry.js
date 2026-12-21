@@ -40,7 +40,10 @@ export function mountVisitor(options={}){
       const stopReadable=watchReadableType(measureType);
       cleanups.push(()=>stopReadable.dispose?.());
       const catalogue=$('[data-oe-mount="catalogue-book"]');
-      if(catalogue&&S.presentationProfile?.catalogueBook!==false)(mountCatalogueBook)(catalogue,(catalogueBookData)(S,eventStatus),{storageKey:'oe-catalogue:'+String(S.projectId||S.eventName||'event')});
+      if(catalogue&&S.presentationProfile?.catalogueBook!==false){
+        const cleanupCatalogue=(mountCatalogueBook)(catalogue,(catalogueBookData)(S,eventStatus),{storageKey:'oe-catalogue:'+String(S.projectId||S.eventName||'event')});
+        if(typeof cleanupCatalogue==='function')cleanups.push(cleanupCatalogue);
+      }
       const spotlight=$('[data-oe-mount="product-spotlight"]');
       if(spotlight&&S.presentationProfile?.productSpotlight!==false){
         const stopSpotlight=(mountProductSpotlight)(spotlight,(spotlightItems)(S),{autoplay:true,storageKey:'oe-spotlight:'+String(S.projectId||S.eventName||'event')});
