@@ -356,7 +356,6 @@ export const catalogueBookStyle=`
 
 
 
-/* Product detail modal for 04 catalogue works. */
 .cb-work{position:relative;cursor:pointer}
 .cb-detail{position:fixed;inset:0;z-index:120;display:grid;place-items:center;padding:20px;background:#1b1240cc}
 .cb-detail[hidden]{display:none}

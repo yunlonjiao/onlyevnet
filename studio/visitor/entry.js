@@ -1,5 +1,4 @@
 import {paintDirectory} from '../renderer/directory-view.js';
-import {mountVisitorFeatures} from './features.js';
 import {isInlineVisitorTemplate,isGuestHomeTemplate} from './template-runtime.js';
 import {showBoothDetail} from '../renderer/booth-detail.js';
 import {refreshPublication} from '../renderer/publication.js';
@@ -29,7 +28,13 @@ export function mountVisitor(options={}){
       const imageLightbox=(createImageLightbox)({id:'oeImagePreview'});
       cleanups.push(()=>imageLightbox.destroy());
       const mods=S.modules||{},standalone=["booths","activities","guests","guide",...(S.customPages||[]).map(p=>"custom-"+p.id)],fixed=new Set(["tickets","map"]);
-      const {escV,measureType}=mountVisitorFeatures({doc,$,S,eventStatus,cleanups,addListener});
+      const escV=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+// Optional features are a separate chunk for split builds; the inline IIFE
+// embeds them and starts them on the next microtask.
+void import('./features.js').then(({mountVisitorFeatures})=>{
+  if(destroyed)return null;
+  return mountVisitorFeatures({doc,$,S,eventStatus,cleanups,addListener,isActive:()=>!destroyed});
+}).then(result=>{if(!destroyed)result?.measureType?.();}).catch(error=>console.error('[OnlyEvent visitor features]',error));
       const homeSections=[["tickets","tickets"],["map-home","map"],["participation","activities"],["schedule-home","activities"],["community","community"],["sponsors","sponsors"]];
       if(isInlineVisitorTemplate(doc.documentElement.dataset.oeTemplate)){
         standalone.splice(standalone.indexOf("activities"),1);
@@ -186,7 +191,6 @@ export function mountVisitor(options={}){
       const initial=(location.hash||"#home").slice(1);
       if(homeSections.some(([id])=>id===initial))goHomeSection(initial);
       else show(standalone.includes(initial)?initial:"home");
-      measureType();
 
   return {destroy(){
     if(destroyed)return;

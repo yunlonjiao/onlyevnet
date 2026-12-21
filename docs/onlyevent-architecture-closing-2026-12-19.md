@@ -469,3 +469,25 @@
   尚未把构建产物真正拆成 visitor-core / visitor-features / template-runtime / editor-bridge**，
   也尚未改为按需动态加载。editor bridge 仍是 `studio/renderer/editor-events.js`，不被 visitor bundle 导入。
 - 验证：全量浏览器回归 **387 通过**（103/110/90/84，24.0 分钟，0 失败）；全部静态门禁与 unit 172 项通过。
+## 25. 第二阶段 · 拆分包与按需 feature chunk（2026-12-21）
+
+- `build-visitor-runtime.mjs` 现在产出两套：① `visitor-runtime.generated.js` 单文件 IIFE（76,869 字节，
+  17 个源模块，供正式导出内联）；② `studio/visitor/generated/` 的 ESM split 构建：
+  `visitor-core.js` 21,889 字节 + 7 个 `visitor-features-<hash>.js` chunk + `manifest.json`。
+  `--check` 同时校验两套；esbuild 加 `absWorkingDir` 修复从 quality 目录运行 check 时 chunk hash 漂移。
+- `entry.js` 改为异步 `import('./features.js')`，并传 `isActive` 防止 destroy 后继续挂载；features.js 内改成
+  按 DOM mount target 的 conditional dynamic imports：地图轮播、catalogue-book、product-spotlight、
+  hero-carousel、street-spotlight、product-tiles 各自成 chunk，只有对应目标存在时才请求。
+  注：features 入口小 chunk 每个页面仍会加载，但重 chunk（如 32KB 的 catalogue）按需加载。
+- `/preview` 现在不再注入单文件 IIFE 到 srcdoc；它把导出 HTML 中的内联 runtime script 替换为
+  `<script type="module">import {mountVisitor} from "/studio/visitor/generated/visitor-core.js" ...` 并用 split
+  ESM 构建挂载，因此预览实际走按需 chunk。旧测试的 `OE_EXPORT_HTML` 回包桥改回返回**原始单文件导出 HTML**
+  （供测试当正式发布 HTML 用）；修复了 `String.replace` 把 bundle 内 `$&` 展开造成脚本损坏的 bug（改用函数式 replacement）。
+- 因动态 import namespace 会保留导出的 CSS 字符串，移除了 catalogue-book 的 CSS block comment（否则导出
+  注释测试检测到 `/*`）；`tsconfig.json` 和 template-boundary 计数排除 `studio/visitor/generated/**`。
+- 验证：全量浏览器回归 **387 通过**（103/110/90/84，24.3 分钟，0 失败）；全部静态门禁、unit 172、cloud 71 通过。
+  体积（同基线脚本重测）：八套模板导出 HTML 合计 2,345,116 → 2,302,671 字节（-2%）；最大内联脚本
+  93,562 → 88,255 等约 -6%；导出 DOM 节点/正文长度不变。
+- 仍未完成：template-runtime 仍静态进入 core chunk（不是独立构建产物）、editor-bridge 仍是现有
+  `studio/renderer/editor-events.js`（未单独产物化）；live editor iframe 的 OE_SET_MODE preview / embedPreview
+  仍是旧路径；首屏性能专项对比、视觉/动画专项回归仍未做。

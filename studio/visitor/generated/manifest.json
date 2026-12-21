@@ -1,0 +1,14 @@
+{
+  "generatedBy": "cloud/scripts/build-visitor-runtime.mjs",
+  "entry": "visitor-core.js",
+  "chunks": [
+    "visitor-features-5CLWUJNL.js",
+    "visitor-features-66PXAS6L.js",
+    "visitor-features-7IRYGAC3.js",
+    "visitor-features-M2HLIM5W.js",
+    "visitor-features-MENPZAN2.js",
+    "visitor-features-SNVI7XRR.js",
+    "visitor-features-YPAYV7UE.js"
+  ],
+  "note": "ESM split build. visitor-core statically imports only the shared chunk; feature chunks are conditional dynamic imports from studio/visitor/features.js."
+}

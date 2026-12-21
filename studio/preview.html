@@ -121,10 +121,28 @@ body.embed .pv-bar{display:none}
         frame.contentWindow.postMessage({type: 'OE_EXPORT_HTML'}, location.origin);
       });
       if (!html) throw new Error('empty export');
-      // Tests still ask the preview iframe for the current export snapshot. A
-      // preview-only bridge answers with the visitor DOM as it stands.
-      const bridge = '<script>(()=>{addEventListener("message",event=>{if(event.source===parent&&event.data?.type==="OE_EXPORT_HTML")parent.postMessage({type:"OE_EXPORT_HTML_RESULT",html:"<!doctype html>"+document.documentElement.outerHTML},event.origin)})})()<\/script>';
-      const next = html.includes('</body>') ? html.replace('</body>', bridge + '</body>') : html + bridge;
+      // Preview uses the split ESM build so a template fetches only its own
+      // feature chunks. Exported standalone HTML keeps the single inline IIFE.
+      const first = html.indexOf('<script>');
+      const firstEnd = html.indexOf('<\/script>', first + 8);
+      if (first < 0 || firstEnd < 0) throw new Error('export runtime script not found');
+      const script = html.slice(first + 8, firstEnd);
+      const marker = 'OnlyEventVisitor.mountVisitor({root:document,document:';
+      const mountAt = script.lastIndexOf(marker);
+      const statusAt = script.lastIndexOf(',eventStatus:');
+      if (mountAt < 0 || statusAt < mountAt) throw new Error('export mount call not found');
+      const stateJson = script.slice(mountAt + marker.length, statusAt);
+      const statusTail = script.slice(statusAt + ',eventStatus:'.length).trim();
+      if (!statusTail.endsWith('});')) throw new Error('unexpected export mount tail');
+      const moduleScript = '<script type="module">import {mountVisitor} from "/studio/visitor/generated/visitor-core.js";mountVisitor({root:document,document:' + stateJson + ',eventStatus:' + statusTail + '<\/script>';
+      const previewHtml = html.slice(0, first) + moduleScript + html.slice(firstEnd + '<\/script>'.length);
+      // Tests still ask the preview iframe for the current export snapshot. The
+      // bridge returns the original standalone export HTML, not the ESM DOM.
+      const stored = JSON.stringify(html).replace(/</g, '\\u003c');
+      const bridge = '<script>window.__oePreviewExportHtml=' + stored + ';addEventListener("message",event=>{if(event.source===parent&&event.data?.type==="OE_EXPORT_HTML")parent.postMessage({type:"OE_EXPORT_HTML_RESULT",html:window.__oePreviewExportHtml},event.origin)})<\/script>';
+      // A function replacement avoids expanding `$&`/`$`` patterns that occur
+      // inside the minified bundle stored in the bridge script.
+      const next = previewHtml.includes('</body>') ? previewHtml.replace('</body>', () => bridge + '</body>') : previewHtml + bridge;
       await new Promise((resolve) => {
         frame.addEventListener('load', resolve, {once: true});
         frame.srcdoc = next;

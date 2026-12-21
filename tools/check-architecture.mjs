@@ -82,7 +82,7 @@ if (genericSelectors.length < BASELINE_GENERIC_INSPECTOR) warnings.push(`generic
 const TEMPLATE_IDS = ['01-ip-only','02-scrapbook','03-creator-market','04-creator-catalogue','05-live-poster','06-band-live','07-tea-party','08-birthday'];
 const templateBaseline = JSON.parse(read(join(ROOT, 'tools/template-boundary-baseline.json')));
 const templateLiterals = {};
-for (const path of files.filter((file) => /\.js$/.test(file) && !rel(file).startsWith('studio/templates/') && rel(file) !== 'studio/shared/contracts.js' && rel(file) !== 'studio/visitor/visitor-runtime.generated.js')) {
+for (const path of files.filter((file) => /\.js$/.test(file) && !rel(file).startsWith('studio/templates/') && rel(file) !== 'studio/shared/contracts.js' && rel(file) !== 'studio/visitor/visitor-runtime.generated.js' && !rel(file).startsWith('studio/visitor/generated/'))) {
   const text = read(path);
   let count = 0;
   for (const id of TEMPLATE_IDS) count += text.split(id).length - 1;
