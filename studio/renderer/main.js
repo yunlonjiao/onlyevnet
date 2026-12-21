@@ -375,7 +375,6 @@ async function handleMessage(m){
     runtime.initRuntime();
     router.showPage(router.getCurrentPage(),false);
     requestAnimationFrame(setupHomeMotion);
-    if(m.visitorPreview)document.documentElement.style.visibility='hidden';
     send({type:'OE_INIT_ACK',session:m.session});
   }
   if(m.type==='OE_PATCH_FIELD'){
@@ -418,6 +417,7 @@ async function handleMessage(m){
   if(m.type==='OE_PREVIEW_ENTRY')previewEntry({play:!!m.play});
   if(m.type==='OE_HIDE_ENTRY_PREVIEW')hideEntryPreview();
   if(m.type==='OE_SHOW_PAGE'){router.showPage(m.page||'home');requestAnimationFrame(setupHomeMotion)}
+  if(m.type==='OE_VISITOR_SNAPSHOT')send({type:'OE_VISITOR_SNAPSHOT_RESULT',state,eventStatus:resolveLifecycleStatus(state),session:m.session});
   if(m.type==='OE_EXPORT_HTML')buildStandaloneHtml().then(html=>send({type:'OE_EXPORT_HTML_RESULT',html})).catch(err=>console.error('[OnlyEvent export]',err));
  if(m.type==='OE_BLUR'){try{if(document.activeElement instanceof HTMLElement)document.activeElement.blur()}catch(e){console.warn('[OnlyEvent]',e)}}
  if(m.type==='OE_SAVE_SELECTION'){try{const s=getSelection();if(s&&s.rangeCount&&!s.isCollapsed){window.__oeSel=s.getRangeAt(0).cloneRange()}}catch(e){console.warn('[OnlyEvent]',e)}}

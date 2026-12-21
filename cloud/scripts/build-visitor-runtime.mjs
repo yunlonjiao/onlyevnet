@@ -72,7 +72,24 @@ export async function buildVisitorRuntime({check = false} = {}) {
     chunkNames: 'visitor-features-[hash]',
     write: false,
     metafile: true,
-    logLevel: 'warning'
+    logLevel: 'warning',
+    plugins: [{
+      name: 'reuse-renderer-modules',
+      setup(builder) {
+        // Preview mounts in the same document as the legacy renderer. Keeping
+        // canonical /studio/... URLs reuses its already-loaded module map.
+        builder.onResolve({filter: /\.js$/}, args => {
+          if (args.kind === 'entry-point') return;
+          const target = path.resolve(args.resolveDir, args.path);
+          for (const dir of ['studio/renderer', 'studio/shared']) {
+            const base = path.join(repo, dir);
+            if (target.startsWith(base + path.sep)) {
+              return {path: '/studio/' + path.relative(path.join(repo, 'studio'), target).split(path.sep).join('/'), external: true};
+            }
+          }
+        });
+      }
+    }]
   });
   const files = split.outputFiles.map(file => ({path: file.path, text: file.text}));
   const expected = new Map(files.map(file => [path.basename(file.path), file.text]));

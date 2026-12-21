@@ -74,7 +74,7 @@ body.embed .pv-bar{display:none}
   setTimeout(() => { const small = loadingEl?.querySelector('small'); if (small && loadingEl && !loadingEl.hidden) small.textContent = '模板较大，仍在加载…'; }, 3000);
 
   const session = (crypto.randomUUID?.() || (Date.now().toString(36) + Math.random().toString(36).slice(2)));
-  let acked = false, attempts = 0, retryTimer = 0, upgrading = false, pendingExport = null;
+  let acked = false, attempts = 0, retryTimer = 0, upgrading = false, pendingSnapshot = null;
   const timer = setTimeout(() => { if (!acked) { hideLoading(); fail.style.display = 'block'; } }, 12000);
 
   const postState = () => {
@@ -92,10 +92,10 @@ body.embed .pv-bar{display:none}
   window.addEventListener('message', (event) => {
     if (event.source !== frame.contentWindow) return;
     const m = event.data || {};
-    if (m.type === 'OE_EXPORT_HTML_RESULT' && pendingExport) {
-      const done = pendingExport;
-      pendingExport = null;
-      done(m.html || '');
+    if (m.type === 'OE_VISITOR_SNAPSHOT_RESULT' && pendingSnapshot) {
+      const done = pendingSnapshot;
+      pendingSnapshot = null;
+      done(m);
       return;
     }
     if (m.type === 'OE_INIT_ACK' && (!m.session || m.session === session)) {
@@ -109,46 +109,46 @@ body.embed .pv-bar{display:none}
     if (m.type !== 'OE_READY') return;
     sendState();
   });
-  // The visitor preview is the same exported HTML a visitor receives: one
-  // built runtime, not the editor renderer's preview-only bindings.
+  // Keep the already rendered document and replace only the legacy listeners.
+  // Replacing the document loses the browser module map (and forces a second
+  // download of the renderer modules), so the visitor runtime mounts in place.
   async function upgradeToVisitor() {
     if (upgrading) return;
     upgrading = true;
     try {
-      const html = await new Promise((resolve, reject) => {
-        const exportTimer = setTimeout(() => { pendingExport = null; reject(new Error('export timeout')); }, 15000);
-        pendingExport = (value) => { clearTimeout(exportTimer); resolve(value); };
-        frame.contentWindow.postMessage({type: 'OE_EXPORT_HTML'}, location.origin);
+      const snapshot = await new Promise((resolve, reject) => {
+        const snapshotTimer = setTimeout(() => { pendingSnapshot = null; reject(new Error('snapshot timeout')); }, 15000);
+        pendingSnapshot = (value) => { clearTimeout(snapshotTimer); resolve(value); };
+        frame.contentWindow.postMessage({type: 'OE_VISITOR_SNAPSHOT'}, location.origin);
       });
-      if (!html) throw new Error('empty export');
-      // Preview uses the split ESM build so a template fetches only its own
-      // feature chunks. Exported standalone HTML keeps the single inline IIFE.
-      const first = html.indexOf('<script>');
-      const firstEnd = html.indexOf('<\/script>', first + 8);
-      if (first < 0 || firstEnd < 0) throw new Error('export runtime script not found');
-      const script = html.slice(first + 8, firstEnd);
-      const marker = 'OnlyEventVisitor.mountVisitor({root:document,document:';
-      const mountAt = script.lastIndexOf(marker);
-      const statusAt = script.lastIndexOf(',eventStatus:');
-      if (mountAt < 0 || statusAt < mountAt) throw new Error('export mount call not found');
-      const stateJson = script.slice(mountAt + marker.length, statusAt);
-      const statusTail = script.slice(statusAt + ',eventStatus:'.length).trim();
-      if (!statusTail.endsWith('});')) throw new Error('unexpected export mount tail');
-      const moduleScript = '<script type="module">import {mountVisitor} from "/studio/visitor/generated/visitor-core.js";mountVisitor({root:document,document:' + stateJson + ',eventStatus:' + statusTail + '<\/script>';
-      const previewHtml = html.slice(0, first) + moduleScript + html.slice(firstEnd + '<\/script>'.length);
-      // Tests still ask the preview iframe for the current export snapshot. The
-      // bridge returns the original standalone export HTML, not the ESM DOM.
-      const stored = JSON.stringify(html).replace(/</g, '\\u003c');
-      const bridge = '<script>window.__oePreviewExportHtml=' + stored + ';addEventListener("message",event=>{if(event.source===parent&&event.data?.type==="OE_EXPORT_HTML")parent.postMessage({type:"OE_EXPORT_HTML_RESULT",html:window.__oePreviewExportHtml},event.origin)})<\/script>';
-      // A function replacement avoids expanding `$&`/`$`` patterns that occur
-      // inside the minified bundle stored in the bridge script.
-      const next = previewHtml.includes('</body>') ? previewHtml.replace('</body>', () => bridge + '</body>') : previewHtml + bridge;
-      await new Promise((resolve) => {
-        frame.addEventListener('load', resolve, {once: true});
-        frame.srcdoc = next;
+      if (!snapshot?.state) throw new Error('empty visitor snapshot');
+      const win = frame.contentWindow;
+      const recorded = win.__oeRecordedListeners || [];
+      win.__oeRestoreListenerCapture?.();
+      for (const [target, type, listener, options] of recorded) {
+        // Keep only the legacy message bridge for the preview export query.
+        if (target === win && type === 'message') continue;
+        try { target.removeEventListener(type, listener, options); } catch (error) {}
+      }
+      win.__oeRecordedListeners = null;
+      const doc = win.document;
+      const script = doc.createElement('script');
+      script.type = 'module';
+      script.textContent = 'import {mountVisitor} from "/studio/visitor/generated/visitor-core.js";' +
+        'window.__oePreviewRuntime=mountVisitor({root:document,document:' + JSON.stringify(snapshot.state) + ',eventStatus:' + JSON.stringify(snapshot.eventStatus) + '});';
+      (doc.head || doc.documentElement).appendChild(script);
+      await new Promise((resolve, reject) => {
+        const deadline = Date.now() + 20000;
+        const check = () => {
+          try {
+            if (win.document.documentElement.dataset.oeVisitorReady === '1') resolve();
+            else if (Date.now() > deadline) reject(new Error('visitor runtime timeout'));
+            else setTimeout(check, 20);
+          } catch (error) { reject(error); }
+        };
+        check();
       });
-      const viewer=frame.contentDocument;
-      if(viewer?.body)viewer.body.dataset.oeReady='1';
+      if (doc.body) doc.body.dataset.oeReady = '1';
       hideLoading();
     } catch (error) {
       console.warn('[OnlyEvent preview]', error);
@@ -156,7 +156,7 @@ body.embed .pv-bar{display:none}
       fail.style.display = 'block';
     }
   }
-  frame.src = '/studio/render.html?template=' + encodeURIComponent(template) + '&project=' + encodeURIComponent(project);
+  frame.src = '/studio/render.html?template=' + encodeURIComponent(template) + '&project=' + encodeURIComponent(project) + '&visitorPreview=1';
 </script>
 </body>
 </html>

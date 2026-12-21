@@ -15,6 +15,9 @@ export function mountVisitor(options={}){
   const root=options.root||globalThis.document;
   const doc=root?.ownerDocument||root||globalThis.document;
   const eventStatus=options.eventStatus||resolveLifecycleStatus(state);
+  // Export bodies strip these CTAs for ended events; preview keeps the shared
+  // DOM, so the visitor runtime removes the same nodes to stay at parity.
+  if(eventStatus==='ended')doc.querySelectorAll('.ticket-purchase-link,.nav>.wrap>.btn').forEach(el=>el.remove());
   const cleanups=[];
   let destroyed=false;
   const listen=(type,fn,opts)=>{doc.addEventListener(type,fn,opts);cleanups.push(()=>doc.removeEventListener(type,fn,opts));};
@@ -34,7 +37,7 @@ export function mountVisitor(options={}){
 void import('./features.js').then(({mountVisitorFeatures})=>{
   if(destroyed)return null;
   return mountVisitorFeatures({doc,$,S,eventStatus,cleanups,addListener,isActive:()=>!destroyed});
-}).then(result=>{if(!destroyed)result?.measureType?.();}).catch(error=>console.error('[OnlyEvent visitor features]',error));
+}).then(result=>{if(!destroyed){result?.measureType?.();document.documentElement.dataset.oeVisitorReady='1';}}).catch(error=>console.error('[OnlyEvent visitor features]',error));
       const homeSections=[["tickets","tickets"],["map-home","map"],["participation","activities"],["schedule-home","activities"],["community","community"],["sponsors","sponsors"]];
       if(isInlineVisitorTemplate(doc.documentElement.dataset.oeTemplate)){
         standalone.splice(standalone.indexOf("activities"),1);

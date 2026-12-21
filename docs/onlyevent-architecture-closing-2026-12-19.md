@@ -523,3 +523,22 @@
   但由于 srcdoc 新文档模块表清空，反而变成 1026 次响应、avg loading 630ms；已撤销，不保留该方案。
 - 结论：**用户要求的“首屏加载性能不出现明显退化”尚未满足**。下一步应把 preview 改为同一文档内渲染后
   直接挂 visitor runtime（或提供不加载旧 renderer 的轻量预览入口），避免双加载后再复测。
+## 28. 第二阶段 · 同文档挂载 visitor runtime，消除双文档加载（2026-12-21）
+
+- `render.html?visitorPreview=1` 在 import main.js 前记录所有 `addEventListener`；preview ACK 后向 renderer 请求
+  `OE_VISITOR_SNAPSHOT`（新增，main 返回 state + eventStatus），恢复 `EventTarget.prototype.addEventListener`，
+  移除记录到的旧 listeners（保留 window 的 message listener 供 `OE_EXPORT_HTML` 询问），再在**原 document**
+  注入 module script，从 `/studio/visitor/generated/visitor-core.js` 调 mountVisitor。这样就地接管 DOM，
+  不再 `srcdoc` 换文档，浏览器 module map 可复用。
+- split ESM 构建对 renderer/shared 依赖使用 canonical `/studio/renderer/...` external URL（esbuild plugin），
+  同文档预览因此直接复用旧 main 已加载的模块；核心产物从 21,028 缩至 `visitor-core.js=13,813`、
+  features 动态入口 `2,617`（总响应请求只 +3、字节 +2.4%）。`entry.js` 在 features 完成后写
+  `data-oe-visitor-ready="1"`，preview 等它才写回 body[data-oe-ready] 并隐藏 loading。
+- 修复 ended 状态 preview/export 差异：visitor runtime 在 eventStatus===ended 时移除了
+  `.ticket-purchase-link,.nav>.wrap>.btn`，让同文档预览与导出 DOM 一致（production-features 用例）。
+- 验证：全量浏览器回归 **387 通过**（103/110/90/84，25.4 分钟，0 失败）；全部静态门禁、unit 172、
+  cloud 71、cloud npm test 通过。
+- 性能复测（同脚本、最终代码）：平均 loading 358 → 437 ms（+22%）、ready 383 → 457 ms（+19%）、
+  script 请求 111 → 114、script 字节 499,632 → 511,928（+2.4%）。同一代码前一次复测为 478/499 ms，
+  仍有波动。字节量已基本回到基线，但时间仍高于改造前；**“无明显退化”尚未完全达成**，需继续核对旧 main
+  已做的挂载工作与 visitor feature 二次挂载/measuring 成本。

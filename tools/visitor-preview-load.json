@@ -219,8 +219,8 @@
     }
   },
   "after": {
-    "capturedAt": "2026-12-21T14:59:15.970Z",
-    "sourceRoot": "commit 92be6804 after visitor runtime",
+    "capturedAt": "2026-12-21T15:39:34.091Z",
+    "sourceRoot": "commit 8500fe8a plus same-document preview mount in working tree",
     "viewport": {
       "width": 1440,
       "height": 900
@@ -228,210 +228,210 @@
     "note": "Local headless Chromium preview tab; 3 runs, median. loadingMs = until #pvLoading hidden; readyMs = until visitor body[data-oe-ready] attached.",
     "templates": {
       "01-ip-only": {
-        "loadingMsMedian": 425,
-        "readyMsMedian": 457,
-        "scriptResponses": 114,
-        "scriptBytes": 529384,
+        "loadingMsMedian": 463,
+        "readyMsMedian": 480,
+        "scriptResponses": 106,
+        "scriptBytes": 430259,
         "runs": [
           {
-            "loadingMs": 509,
-            "readyMs": 550,
-            "scriptResponses": 114,
-            "scriptBytes": 529384
+            "loadingMs": 488,
+            "readyMs": 510,
+            "scriptResponses": 106,
+            "scriptBytes": 430259
           },
           {
-            "loadingMs": 425,
-            "readyMs": 457,
-            "scriptResponses": 114,
-            "scriptBytes": 529384
+            "loadingMs": 463,
+            "readyMs": 480,
+            "scriptResponses": 106,
+            "scriptBytes": 430259
           },
           {
-            "loadingMs": 402,
-            "readyMs": 434,
-            "scriptResponses": 114,
-            "scriptBytes": 529384
+            "loadingMs": 449,
+            "readyMs": 479,
+            "scriptResponses": 106,
+            "scriptBytes": 430259
           }
         ]
       },
       "02-scrapbook": {
-        "loadingMsMedian": 969,
-        "readyMsMedian": 1016,
-        "scriptResponses": 122,
-        "scriptBytes": 716173,
+        "loadingMsMedian": 475,
+        "readyMsMedian": 499,
+        "scriptResponses": 114,
+        "scriptBytes": 617048,
         "runs": [
           {
-            "loadingMs": 969,
-            "readyMs": 1016,
-            "scriptResponses": 122,
-            "scriptBytes": 716173
+            "loadingMs": 496,
+            "readyMs": 521,
+            "scriptResponses": 114,
+            "scriptBytes": 617048
           },
           {
-            "loadingMs": 581,
-            "readyMs": 630,
-            "scriptResponses": 122,
-            "scriptBytes": 716173
+            "loadingMs": 474,
+            "readyMs": 491,
+            "scriptResponses": 114,
+            "scriptBytes": 617048
           },
           {
-            "loadingMs": 1009,
-            "readyMs": 1052,
-            "scriptResponses": 122,
-            "scriptBytes": 716173
+            "loadingMs": 475,
+            "readyMs": 499,
+            "scriptResponses": 114,
+            "scriptBytes": 617048
           }
         ]
       },
       "03-creator-market": {
-        "loadingMsMedian": 391,
-        "readyMsMedian": 430,
-        "scriptResponses": 121,
-        "scriptBytes": 612435,
+        "loadingMsMedian": 417,
+        "readyMsMedian": 438,
+        "scriptResponses": 111,
+        "scriptBytes": 504897,
         "runs": [
           {
-            "loadingMs": 391,
-            "readyMs": 430,
-            "scriptResponses": 121,
-            "scriptBytes": 612435
+            "loadingMs": 417,
+            "readyMs": 438,
+            "scriptResponses": 111,
+            "scriptBytes": 504897
           },
           {
-            "loadingMs": 485,
-            "readyMs": 523,
-            "scriptResponses": 122,
-            "scriptBytes": 618373
+            "loadingMs": 412,
+            "readyMs": 432,
+            "scriptResponses": 111,
+            "scriptBytes": 504897
           },
           {
-            "loadingMs": 374,
-            "readyMs": 410,
-            "scriptResponses": 121,
-            "scriptBytes": 612435
+            "loadingMs": 444,
+            "readyMs": 463,
+            "scriptResponses": 111,
+            "scriptBytes": 504897
           }
         ]
       },
       "04-creator-catalogue": {
-        "loadingMsMedian": 416,
-        "readyMsMedian": 451,
-        "scriptResponses": 121,
-        "scriptBytes": 649706,
+        "loadingMsMedian": 436,
+        "readyMsMedian": 452,
+        "scriptResponses": 112,
+        "scriptBytes": 518154,
         "runs": [
           {
-            "loadingMs": 432,
-            "readyMs": 492,
-            "scriptResponses": 121,
-            "scriptBytes": 649706
+            "loadingMs": 449,
+            "readyMs": 467,
+            "scriptResponses": 112,
+            "scriptBytes": 518154
           },
           {
-            "loadingMs": 416,
-            "readyMs": 451,
-            "scriptResponses": 121,
-            "scriptBytes": 649706
+            "loadingMs": 436,
+            "readyMs": 452,
+            "scriptResponses": 112,
+            "scriptBytes": 518154
           },
           {
-            "loadingMs": 381,
-            "readyMs": 414,
-            "scriptResponses": 121,
-            "scriptBytes": 649706
+            "loadingMs": 343,
+            "readyMs": 358,
+            "scriptResponses": 112,
+            "scriptBytes": 518154
           }
         ]
       },
       "05-live-poster": {
-        "loadingMsMedian": 501,
-        "readyMsMedian": 547,
-        "scriptResponses": 124,
-        "scriptBytes": 607931,
+        "loadingMsMedian": 430,
+        "readyMsMedian": 447,
+        "scriptResponses": 116,
+        "scriptBytes": 508806,
         "runs": [
           {
-            "loadingMs": 529,
-            "readyMs": 557,
-            "scriptResponses": 124,
-            "scriptBytes": 607931
+            "loadingMs": 430,
+            "readyMs": 447,
+            "scriptResponses": 116,
+            "scriptBytes": 508806
           },
           {
-            "loadingMs": 470,
-            "readyMs": 530,
-            "scriptResponses": 124,
-            "scriptBytes": 607931
+            "loadingMs": 429,
+            "readyMs": 444,
+            "scriptResponses": 116,
+            "scriptBytes": 508806
           },
           {
-            "loadingMs": 501,
-            "readyMs": 547,
-            "scriptResponses": 124,
-            "scriptBytes": 607931
+            "loadingMs": 494,
+            "readyMs": 513,
+            "scriptResponses": 116,
+            "scriptBytes": 508806
           }
         ]
       },
       "06-band-live": {
-        "loadingMsMedian": 416,
-        "readyMsMedian": 460,
-        "scriptResponses": 128,
-        "scriptBytes": 602351,
+        "loadingMsMedian": 436,
+        "readyMsMedian": 454,
+        "scriptResponses": 120,
+        "scriptBytes": 503226,
         "runs": [
           {
-            "loadingMs": 1097,
-            "readyMs": 1137,
-            "scriptResponses": 128,
-            "scriptBytes": 602351
+            "loadingMs": 436,
+            "readyMs": 454,
+            "scriptResponses": 120,
+            "scriptBytes": 503226
           },
           {
-            "loadingMs": 409,
-            "readyMs": 447,
-            "scriptResponses": 128,
-            "scriptBytes": 602351
+            "loadingMs": 439,
+            "readyMs": 458,
+            "scriptResponses": 120,
+            "scriptBytes": 503226
           },
           {
-            "loadingMs": 416,
-            "readyMs": 460,
-            "scriptResponses": 128,
-            "scriptBytes": 602351
+            "loadingMs": 411,
+            "readyMs": 431,
+            "scriptResponses": 120,
+            "scriptBytes": 503226
           }
         ]
       },
       "07-tea-party": {
-        "loadingMsMedian": 459,
-        "readyMsMedian": 492,
-        "scriptResponses": 123,
-        "scriptBytes": 602372,
+        "loadingMsMedian": 403,
+        "readyMsMedian": 424,
+        "scriptResponses": 115,
+        "scriptBytes": 503247,
         "runs": [
           {
-            "loadingMs": 459,
-            "readyMs": 489,
-            "scriptResponses": 123,
-            "scriptBytes": 602372
+            "loadingMs": 411,
+            "readyMs": 431,
+            "scriptResponses": 115,
+            "scriptBytes": 503247
           },
           {
-            "loadingMs": 451,
-            "readyMs": 492,
-            "scriptResponses": 123,
-            "scriptBytes": 602372
+            "loadingMs": 403,
+            "readyMs": 424,
+            "scriptResponses": 115,
+            "scriptBytes": 503247
           },
           {
-            "loadingMs": 463,
-            "readyMs": 495,
-            "scriptResponses": 123,
-            "scriptBytes": 602372
+            "loadingMs": 325,
+            "readyMs": 341,
+            "scriptResponses": 115,
+            "scriptBytes": 503247
           }
         ]
       },
       "08-birthday": {
-        "loadingMsMedian": 455,
-        "readyMsMedian": 492,
-        "scriptResponses": 124,
-        "scriptBytes": 608909,
+        "loadingMsMedian": 439,
+        "readyMsMedian": 458,
+        "scriptResponses": 116,
+        "scriptBytes": 509784,
         "runs": [
           {
-            "loadingMs": 432,
-            "readyMs": 462,
-            "scriptResponses": 124,
-            "scriptBytes": 608909
+            "loadingMs": 431,
+            "readyMs": 451,
+            "scriptResponses": 116,
+            "scriptBytes": 509784
           },
           {
-            "loadingMs": 992,
-            "readyMs": 1027,
-            "scriptResponses": 124,
-            "scriptBytes": 608909
+            "loadingMs": 526,
+            "readyMs": 559,
+            "scriptResponses": 116,
+            "scriptBytes": 509784
           },
           {
-            "loadingMs": 455,
-            "readyMs": 492,
-            "scriptResponses": 124,
-            "scriptBytes": 608909
+            "loadingMs": 439,
+            "readyMs": 458,
+            "scriptResponses": 116,
+            "scriptBytes": 509784
           }
         ]
       }
@@ -440,19 +440,22 @@
   "summary": {
     "loadingMsMedian": [
       358,
-      504
+      437
     ],
     "readyMsMedian": [
       383,
-      543
+      457
     ],
     "scriptResponses": [
       111,
-      122
+      114
     ],
     "scriptBytes": [
       499632,
-      616158
+      511928
     ]
+  },
+  "previousAttempt": {
+    "note": "srcdoc replace: +41% loading; externalized modules across new document made it worse; same-document mount replaced that attempt."
   }
 }
