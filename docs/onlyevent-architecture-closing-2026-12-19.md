@@ -457,3 +457,15 @@
 - 仍未完成：live editor iframe 的 `OE_SET_MODE preview` / `embed=preview` 仍走旧 preview bindings；
   preview 页面首次 DOM 仍由旧 main renderer 生成后替换；bundle 还没有拆 core/features/template；
   视觉/动画/首屏性能专项对照未做。
+## 24. 第二阶段 · 运行时源边界拆分（2026-12-21）
+
+- 把可选特性的挂载从 `entry.js` 抽到 `studio/visitor/features.js`：地图轮播、readable-type 观察器、
+  画册、product spotlight、hero 轮播、street spotlights、product tiles、换一换监听与 hero 预加载探针；
+  清理函数仍登记在同一个 destroy 列表。`entry.js` 只保留核心导航、心愿单、目录、活动筛选、轻箱与发布刷新。
+- 模板专属路由抽到 `studio/visitor/template-runtime.js`：05/06 的内联 activities 判定、02 的
+  guests→home 判定；entry 不再包含模板 ID 字面量。模板 ID 字面量基线 165→164（entry 5 -> template-runtime 3）。
+- 源边界结果：entry 198 行 / 10 条 import（was 218 行 / 15 条 import, 旧单文件），features 46 行，
+  template-runtime 9 行。bundle 仍为单 IIFE（17 个源模块、62,077 字节 minified）；**本轮只是源文件边界，
+  尚未把构建产物真正拆成 visitor-core / visitor-features / template-runtime / editor-bridge**，
+  也尚未改为按需动态加载。editor bridge 仍是 `studio/renderer/editor-events.js`，不被 visitor bundle 导入。
+- 验证：全量浏览器回归 **387 通过**（103/110/90/84，24.0 分钟，0 失败）；全部静态门禁与 unit 172 项通过。
