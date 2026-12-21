@@ -554,3 +554,17 @@
   visitor 重测后为 10px（`.trip-event-fact` 的 VENUE 行高度 85→83px）；与 readable-type 类/重测有关，
   需在后续修复。**未达到“八套模板视觉表现保持”的完全验证**。
 - 未覆盖：动画时序、loader 表现的逐帧/录屏对照；真实手机设备；产出截图放在 ignored test-results，不提交大图片。
+## 30. 第二阶段 · 修复 02 手机端 readable-type 视觉回归（2026-12-22）
+
+- 根因：同文档接管只移除了 listener；旧 main 的 watchReadableType MutationObserver 与延时 timer 仍存活，
+  在 visitor 重测之后又跑一次，把 `.trip-event-fact span` 的 `oe-readable-floor/type` 类清掉
+  （12px → 10px；VENUE 行 85→83px）。仅在 reducedMotion 下稳定复现。
+- render.html 的 visitorPreview 记录器现在同时包装 `MutationObserver.prototype.observe` 与
+  `window.setTimeout/setInterval`。preview 升级时先恢复这三个原型/全局，disconnect 记录到的 observer，
+  clear 记录到的 timeout/interval，然后才注入 visitor module 并挂载。
+- 复测：02-scrapbook 390 下 span 在 0/100/200/400ms 均为 12px 且类保持；重拍 16 张截图（存在 temp 目录）
+  与 before 对比只剩 01 和 03 的差异，而这两套在 before↔before2/after↔after2 也会不同，是随机 spotlight/street。
+  `tools/visitor-preview-visual.json` 已加入 `afterObserverTimerCleanup` 字段记录 4 个随机差异项。
+- 回归：全量浏览器 **387 通过**（103/110/90/84，23.8 分钟，0 失败）；静态门禁/unit/cloud 通过（见提交）。
+- 性能之后复测（最新一次）：loading 358→456ms，ready 383→476ms；同修复后另一次为 435/455ms，波动较大。
+  仍高于改造前 baseline，但字节差 2.4% 不变；首屏性能目标仍未完全满足。

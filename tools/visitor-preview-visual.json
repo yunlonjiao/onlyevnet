@@ -196,5 +196,92 @@
         "maxDiff": 0
       }
     }
+  },
+  "afterObserverTimerCleanup": {
+    "capturedAt": "2026-12-21",
+    "sourceRoot": "working tree after clearing legacy observers/timers",
+    "diffFromBefore": {
+      "01-ip-only-1440.png": {
+        "changedGt3": 3716,
+        "ratio": 0.00287,
+        "maxDiff": 128
+      },
+      "01-ip-only-390.png": {
+        "changedGt3": 1682,
+        "ratio": 0.00511,
+        "maxDiff": 105
+      },
+      "02-scrapbook-1440.png": {
+        "changedGt3": 0,
+        "ratio": 0.0,
+        "maxDiff": 0
+      },
+      "02-scrapbook-390.png": {
+        "changedGt3": 0,
+        "ratio": 0.0,
+        "maxDiff": 0
+      },
+      "03-creator-market-1440.png": {
+        "changedGt3": 6596,
+        "ratio": 0.00509,
+        "maxDiff": 231
+      },
+      "03-creator-market-390.png": {
+        "changedGt3": 1909,
+        "ratio": 0.0058,
+        "maxDiff": 159
+      },
+      "04-creator-catalogue-1440.png": {
+        "changedGt3": 0,
+        "ratio": 0.0,
+        "maxDiff": 0
+      },
+      "04-creator-catalogue-390.png": {
+        "changedGt3": 0,
+        "ratio": 0.0,
+        "maxDiff": 0
+      },
+      "05-live-poster-1440.png": {
+        "changedGt3": 0,
+        "ratio": 0.0,
+        "maxDiff": 0
+      },
+      "05-live-poster-390.png": {
+        "changedGt3": 0,
+        "ratio": 0.0,
+        "maxDiff": 0
+      },
+      "06-band-live-1440.png": {
+        "changedGt3": 0,
+        "ratio": 0.0,
+        "maxDiff": 0
+      },
+      "06-band-live-390.png": {
+        "changedGt3": 0,
+        "ratio": 0.0,
+        "maxDiff": 0
+      },
+      "07-tea-party-1440.png": {
+        "changedGt3": 0,
+        "ratio": 0.0,
+        "maxDiff": 0
+      },
+      "07-tea-party-390.png": {
+        "changedGt3": 0,
+        "ratio": 0.0,
+        "maxDiff": 0
+      },
+      "08-birthday-1440.png": {
+        "changedGt3": 0,
+        "ratio": 0.0,
+        "maxDiff": 0
+      },
+      "08-birthday-390.png": {
+        "changedGt3": 0,
+        "ratio": 0.0,
+        "maxDiff": 0
+      }
+    },
+    "note": "02-scrapbook-390 deterministic diff disappeared; remaining 01/03 differences also vary between two captures of the same version (random spotlight/street content)."
   }
 }

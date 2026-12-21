@@ -130,6 +130,14 @@ body.embed .pv-bar{display:none}
         if (target === win && type === 'message') continue;
         try { target.removeEventListener(type, listener, options); } catch (error) {}
       }
+      win.__oeRestoreObserverCapture?.();
+      win.__oeRestoreTimerCapture?.();
+      for (const observer of win.__oeRecordedObservers || []) { try { observer.disconnect(); } catch (error) {} }
+      for (const id of win.__oeRecordedTimeouts || []) { try { win.clearTimeout(id); } catch (error) {} }
+      for (const id of win.__oeRecordedIntervals || []) { try { win.clearInterval(id); } catch (error) {} }
+      win.__oeRecordedObservers = null;
+      win.__oeRecordedTimeouts = null;
+      win.__oeRecordedIntervals = null;
       win.__oeRecordedListeners = null;
       const doc = win.document;
       const script = doc.createElement('script');
