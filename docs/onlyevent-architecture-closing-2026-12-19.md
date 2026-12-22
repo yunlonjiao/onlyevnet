@@ -1480,3 +1480,10 @@
 - 重建 visitor runtime：full **79,064B**, 21 source modules；trimmed 31,774 / 32,824 / 45,688 / 64,101B；split core 14,570B。
 - 验证：animation frames/video + lifecycle + export trims **16 通过**；unit **215**；cloud **71** + budgets OK。
 - 24A 剩余：navigation / directory / activities / media 仍主要由 entry 协调。
+## 102. 24A · visitor activities 模块拆分（2026-12-23）
+
+- 新增 `studio/visitor/activities.js:createVisitorActivities({doc,qa})`：封装 setView / applyFilters / revealScheduleRow / resetFilters
+  （活动日 tab 初始化、applyActivityFilters、平滑滚动 reveal）。entry 中活动相关调用点改为经该模块。
+- visitor runtime rebuild：full **79,256B**，23 source modules；trimmed 31,963 / 33,013 / 45,877 / 64,289B；split core 14,759B。
+- 验证：unit **215**；activity-days-mobile + template-03-unified + lifecycle **13 通过**；cloud **71** + budgets OK。
+- 24A 剩余：navigation / directory / media；activities 已拆出。

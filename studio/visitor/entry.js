@@ -2,12 +2,12 @@ import {paintDirectory} from '../renderer/directory-view.js';
 import {hasInlineNavigationCapability,hasGuestHomeCapability} from './template-runtime.js';
 import {showBoothDetail} from '../renderer/booth-detail.js';
 import {refreshPublication} from '../renderer/publication.js';
-import {applyActivityFilters,setActivityView} from '../renderer/activity-filters.js';
 import {resolveLifecycleStatus} from '../renderer/lifecycle.js';
 import {createImageLightbox} from '../renderer/image-lightbox.js';
 import {paintMapPop} from '../renderer/runtime.js';
 import {createVisitorWishlist} from './wishlist.js';
 import {mountVisitorEntryAnimation} from './entry-animation.js';
+import {createVisitorActivities} from './activities.js';
 import {visibleDirectoryPage,visitorBoothDetailHtml,visitorDirectorySearch} from '../renderer/visitor-state.js';
 
 // Visitor runtime for exported pages and independent previews. Built by
@@ -62,16 +62,9 @@ void import('./features.js').then(({mountVisitorFeatures})=>{
       const on=k=>String(k).startsWith("custom-")?standalone.includes(k):fixed.has(k)?true:mods[k]!==false&&hasContent(k);
       const wishlist=createVisitorWishlist({doc,S,onChange:()=>applyDirectory()});
       const readWish=wishlist.read,paintWish=wishlist.paint,toggleWish=wishlist.toggle;
-      function revealScheduleRow(row){
-        if(!row)return;
-        setActivityView("timeline");
-        applyActivityFilters(row);
-        row.scrollIntoView({behavior:"smooth",block:"start"});
-      }
-      function resetActivityFilters(){
-        qa("#activities .activity-day-tabs [data-activity-day]").forEach((x,i)=>x.classList.toggle("active",i===0));
-        applyActivityFilters();
-      }
+      const visitorActivities=createVisitorActivities({doc,qa});
+      const revealScheduleRow=visitorActivities.revealScheduleRow,resetActivityFilters=visitorActivities.resetFilters;
+
       function applyDirectory(){
         const box=$("#booths .booth-directory-rich");
         if(box)paintDirectory(box,readWish(),visibleDirectory,searchText);
@@ -101,9 +94,9 @@ void import('./features.js').then(({mountVisitorFeatures})=>{
         nextFrame(()=>$("#"+id)?.scrollIntoView({behavior:"smooth",block:"start"}));
       }
 
-      listen("change",e=>{if(e.target.closest("[data-activity-area-filter]"))applyActivityFilters()});
+      listen("change",e=>{if(e.target.closest("[data-activity-area-filter]"))visitorActivities.applyFilters()});
       listen("input",e=>{const d=e.target.closest("[data-directory-search]");if(d){const box=$("#booths .booth-directory-rich");if(box){box.dataset.directoryPage="1";applyDirectory()}return}const booth=e.target.closest("[data-booth-search]");if(booth){const q=booth.value.trim().toLowerCase(),savedOnly=$('[data-booth-filter="saved"]')?.classList.contains("active"),fav=readWish(),bs=new Set(fav.booths),ps=new Set(fav.products);let shown=0;qa(".booth-rich").forEach(card=>{const matches=!q||String(card.dataset.search||"").includes(q),saved=bs.has(card.dataset.boothId)||[...card.querySelectorAll("[data-product-id]")].some(p=>ps.has(p.dataset.productId)),on=matches&&(!savedOnly||saved);card.hidden=!on;if(on)shown++});const empty=$(".booth-no-result");if(empty)empty.hidden=shown>0}const map=e.target.closest("[data-map-search-input]");if(map){const q=map.value.trim().toLowerCase();qa(".map-search-result").forEach(b=>b.hidden=!!q&&!String(b.dataset.mapSearch||"").includes(q))}});
-      paintWish();applyDirectory();setActivityView("timeline");resetActivityFilters();
+      paintWish();applyDirectory();visitorActivities.setView("timeline");resetActivityFilters();
       const applyPublishSchedule=(refreshPublication);
       applyPublishSchedule();const publicationTimer=setInterval(applyPublishSchedule,30000);cleanups.push(()=>clearInterval(publicationTimer));
       const openBoothDetail=card=>(showBoothDetail)(card,S,escV,boothDetailHtml);
@@ -115,8 +108,8 @@ void import('./features.js').then(({mountVisitorFeatures})=>{
       }
         const boothCard=e.target.closest("[data-directory-card][data-kind='booth']");
         if(boothCard&&!e.target.closest("button,a,[data-product-lightbox],[data-oe-field]")){e.preventDefault();openBoothDetail(boothCard);return}
-        const activityView=e.target.closest("[data-activity-view]");if(activityView){e.preventDefault();setActivityView(activityView.dataset.activityView);return}
-        const activityDay=e.target.closest("#activities .activity-day-tabs [data-activity-day]");if(activityDay){e.preventDefault();applyActivityFilters(activityDay);return}
+        const activityView=e.target.closest("[data-activity-view]");if(activityView){e.preventDefault();visitorActivities.setView(activityView.dataset.activityView);return}
+        const activityDay=e.target.closest("#activities .activity-day-tabs [data-activity-day]");if(activityDay){e.preventDefault();visitorActivities.applyFilters(activityDay);return}
         const v=e.target.closest("[data-directory-view-btn]");if(v){e.preventDefault();const box=$("#booths .booth-directory-rich");if(box){const next=v.dataset.directoryViewBtn==="products"?"products":"booths";box.dataset.directoryView=next;box.dataset.directoryPage="1";box.dataset.directorySaved="0";box.dataset.directoryBoothFilter="";box.dataset.directoryBoothLabel="";const input=box.querySelector("[data-directory-search]");if(input)input.value=next==="products"?(box.dataset.productQuery||""):(box.dataset.boothQuery||"");box.querySelector("[data-directory-saved]")?.classList.remove("active");applyDirectory()}return}
         const viewProducts=e.target.closest("[data-view-booth-products]");if(viewProducts){e.preventDefault();const box=$("#booths .booth-directory-rich");if(box){box.dataset.directoryView="products";box.dataset.directoryPage="1";box.dataset.directorySaved="0";box.dataset.directoryBoothFilter=viewProducts.dataset.viewBoothProducts||"";box.dataset.directoryBoothLabel=viewProducts.dataset.boothLabel||"";box.dataset.productQuery="";const input=box.querySelector("[data-directory-search]");if(input)input.value="";box.querySelector("[data-directory-saved]")?.classList.remove("active");applyDirectory()}return}
         const clearBooth=e.target.closest("[data-clear-booth-filter]");if(clearBooth){e.preventDefault();const box=$("#booths .booth-directory-rich");if(box){box.dataset.directoryBoothFilter="";box.dataset.directoryBoothLabel="";box.dataset.directoryPage="1";applyDirectory()}return}
