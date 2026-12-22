@@ -1567,3 +1567,9 @@
 - 尝试 `playwright install firefox webkit`，Firefox 104MiB 下载后解压阶段超 10 分钟未产出 firefox.exe；重试 Firefox-only 仍 stall，已取消两个安装 job。
 - 已写 [cross-browser-verification-2026-12-23.md](cross-browser-verification-2026-12-23.md) 记录未验证边界；不声称 Safari/iPhone 或 Firefox/WebKit 通过。
 - 下一步需在网络可用环境准备浏览器二进制并添加 engine projects 跑 organizer/visitor/export + 模板视觉；当前 421 项 Chromium 回归通过（见第111节）。
+## 113. 30A · 当前架构权威索引（2026-12-23）
+
+- 新增 `docs/onlyevent-architecture-current-2026-12-23.md`：集中列出当前数据/Visitor Runtime/模板 CSS 边界、权威文件、验证命令与已记录未验证边界；
+  旧收口日志继续 append-only 作为证据档案。
+- 该页明确：检查数采用最新 full check（unit 216 / browser 421 / cloud 73）；mode switch 大项目 fallback；24A 拆分模块清单；CSS fix 57 rules。
+- 30A 只是权威说明整理第一步；30B 最终复审需在剩余 23A/25B/26B/27B/28B-C/29A-B 收口后更新完成度。
