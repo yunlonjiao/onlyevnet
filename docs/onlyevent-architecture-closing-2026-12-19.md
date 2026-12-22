@@ -1520,3 +1520,11 @@
 - 新增 cloud api-test：连续 6 个版本后，注入 `trimHistory` SELECT 抛错，断言 PUT 发布仍 200/ok 且新 HTML 已可访问。
 - cloud npm test：**72 通过**（+1；post-commit history trim failure test），budgets/config/check OK。
 - 28A 仍待补：cache purge 失败路径、并发发布/删除、连续发布、历史恢复、图片资源引用的专项验证；本轮只修提交后历史整理语义。
+## 107. 28A · 缓存清理失败语义与云端回归盘点（2026-12-23）
+
+- 新增 cloud api-test：post-commit `purgeSiteCache` 同步抛错时，已提交发布仍 200/ok，新 HTML 可访问；日志 `[publish] cache purge failed after commit`。
+- cloud npm test **73 通过**（新增 1），budgets/config/check OK。
+- 现有 cloud 回归已覆盖并通过：failed publication batch 保持旧页/历史、post-commit history trim、post-commit cache purge、staged reveal、
+  concurrent publish/rename/title-only/rollback/recycle-bin、重复请求幂等、历史恢复与媒体引用（archived page media / reused media / rollback）；
+  未增加自动重试/补偿/清理。
+- 28A 本轮可记录为发布提交前后责任与专项回归完成；28B 图片生命周期并发、28C 多设备同步仍待继续审计。

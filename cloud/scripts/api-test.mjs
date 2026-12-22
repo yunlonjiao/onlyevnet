@@ -751,6 +751,25 @@ test('a post-commit history trim failure does not turn a committed publish into 
   assert.match(await call(env,'/',{host:'post-commit-demo.onlyevent.cn'}).then(r=>r.data),/edition 6 committed/);
 });
 
+test('a post-commit cache purge failure does not report a committed publish as failed',async()=>{
+  const env=createEnv(), {token}=await signUp(env,'publish-post-commit-cache');
+  const project=await newProject(env,token,'提交后缓存');
+  const request=(path,method,body)=>call(env,path,{token,project,method,body});
+  const created=await request('/api/sites','POST',{slug:'post-commit-cache-demo',html:'before cache failure'});
+  assert.equal(created.status,201);
+  const site='/api/sites/'+created.data.site.id;
+  const descriptor=Object.getOwnPropertyDescriptor(globalThis,'caches');
+  Object.defineProperty(globalThis,'caches',{configurable:true,writable:true,value:{get default(){throw new Error('simulated post-commit cache purge failure')}}});
+  let result;
+  try { result=await request(site,'PUT',{html:'after cache failure',stages:[]}); }
+  finally {
+    if(descriptor)Object.defineProperty(globalThis,'caches',descriptor);else delete globalThis.caches;
+  }
+  assert.equal(result.status,200);
+  assert.equal(result.data.ok,true);
+  assert.match(await call(env,'/',{host:'post-commit-cache-demo.onlyevent.cn'}).then(r=>r.data),/after cache failure/);
+});
+
 test('concurrent imports share one project per local id and organizer',async()=>{
   const env=createEnv(), {token}=await signUp(env,'local-import');
   const create=()=>call(env,'/api/projects',{method:'POST',token,body:{name:'Import',localProjectId:'same'}});
