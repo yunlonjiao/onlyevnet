@@ -1,37 +1,15 @@
 {
   "generatedBy": "quality/scripts/measure-mode-switch.mjs",
-  "capturedAt": "2026-12-22T22:30:58.979Z",
+  "capturedAt": "2026-12-22T22:31:51.055Z",
   "environment": "Local headless Chromium, 390x844 mobile viewport, template01 default project, 3 runs",
   "method": "wall time from OE_SET_MODE postMessage to preview runtime ready / edit body ready; handoff bytes captured at sessionStorage.setItem",
-  "toPreviewMsMedian": 93,
-  "toEditMsMedian": 66,
-  "handoffBytesMedian": 11701,
+  "toPreviewMsMedian": 110,
+  "toEditMsMedian": 69,
+  "handoffBytesMedian": 11651,
   "runs": [
     {
-      "toPreviewMs": 93,
-      "toEditMs": 67,
-      "handoffs": [
-        {
-          "bytes": 11704,
-          "mode": "preview",
-          "page": "home",
-          "scrollY": 0,
-          "stateKeys": 54,
-          "hasEditContext": true
-        },
-        {
-          "bytes": 11701,
-          "mode": "edit",
-          "page": "home",
-          "scrollY": 0,
-          "stateKeys": 54,
-          "hasEditContext": true
-        }
-      ]
-    },
-    {
-      "toPreviewMs": 93,
-      "toEditMs": 66,
+      "toPreviewMs": 110,
+      "toEditMs": 69,
       "handoffs": [
         {
           "bytes": 11651,
@@ -52,8 +30,30 @@
       ]
     },
     {
-      "toPreviewMs": 83,
-      "toEditMs": 58,
+      "toPreviewMs": 92,
+      "toEditMs": 74,
+      "handoffs": [
+        {
+          "bytes": 11651,
+          "mode": "preview",
+          "page": "home",
+          "scrollY": 0,
+          "stateKeys": 54,
+          "hasEditContext": false
+        },
+        {
+          "bytes": 11648,
+          "mode": "edit",
+          "page": "home",
+          "scrollY": 0,
+          "stateKeys": 54,
+          "hasEditContext": false
+        }
+      ]
+    },
+    {
+      "toPreviewMs": 110,
+      "toEditMs": 67,
       "handoffs": [
         {
           "bytes": 11704,
@@ -75,18 +75,22 @@
     }
   ],
   "largeProject": {
-    "ok": false,
-    "toPreviewMs": 30020,
-    "error": "page.waitForFunction: Timeout 30000ms exceeded.",
+    "ok": true,
+    "toPreviewMs": 800,
+    "toEditMs": 601,
     "handoffs": [
       {
         "bytes": 6525435
+      },
+      {
+        "bytes": 6525432
       }
     ],
     "storedSessionChars": 0,
     "stillEdit": true,
     "warnings": [
-      "[OnlyEvent] QuotaExceededError: Failed to execute 'setItem' on 'Storage': Setting the value of 'oe-frame-mode-switch-v1' exceeded the quota.\n    at Storage.setItem (<anonymous>:6:23)\n    at switchFrameMode (http://127.0.0.1:51025/studio/renderer/main.js:258:20)\n    at handleMessage (http://127.0.0.1"
+      "[OnlyEvent] QuotaExceededError: Failed to execute 'setItem' on 'Storage': Setting the value of 'oe-frame-mode-switch-v1' exceeded the quota.\n    at Storage.setItem (<anonymous>:6:23)\n    at switchFrameMode (http://127.0.0.1:62928/studio/renderer/main.js:261:22)\n    at handleMessage (http://127.0.0.1",
+      "[OnlyEvent] QuotaExceededError: Failed to execute 'setItem' on 'Storage': Setting the value of 'oe-frame-mode-switch-v1' exceeded the quota.\n    at Storage.setItem (<anonymous>:6:23)\n    at switchFrameMode (http://127.0.0.1:62928/studio/renderer/main.js:261:22)\n    at handleMessage (http://127.0.0.1"
     ],
     "stateChars": 6477101,
     "stateSource": "indexeddb"

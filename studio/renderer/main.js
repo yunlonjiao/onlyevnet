@@ -255,8 +255,18 @@ function switchFrameMode(nextMode){
       const rawEdit=sessionStorage.getItem(EDIT_CONTEXT_KEY);
       if(rawEdit){editContext=JSON.parse(rawEdit);sessionStorage.removeItem(EDIT_CONTEXT_KEY)}
     }
-    sessionStorage.setItem(MODE_SWITCH_KEY,JSON.stringify({state,mode:nextMode,page,scrollY,entryHidden:false,editContext}));
   }catch(error){console.warn('[OnlyEvent]',error);return}
+  const handoff={state,mode:nextMode,page,scrollY,entryHidden:false,editContext};
+  let stored=false;
+  try{sessionStorage.setItem(MODE_SWITCH_KEY,JSON.stringify(handoff));stored=true}
+  catch(error){
+    console.warn('[OnlyEvent]',error);
+    // 25B fallback: same-origin editor parent keeps the handoff in memory for
+    // quota-exceeded large IndexedDB projects. Normal projects keep the
+    // sessionStorage path unchanged.
+    try{if(window.parent!==window){window.parent.__oeModeHandoff=handoff;stored=true}}catch(memoryError){console.warn('[OnlyEvent]',memoryError)}
+  }
+  if(!stored)return;
   const url=new URL(location.href);
   if(nextMode==='preview')url.searchParams.set('visitorPreview','1');else url.searchParams.delete('visitorPreview');
   if(page&&page!=='home')url.hash='#'+page;else url.hash='';
@@ -321,11 +331,15 @@ function restoreFocusContext(context){
   }catch(error){console.warn('[OnlyEvent]',error)}
 }
 try{
+  let handoff=null;
   const raw=sessionStorage.getItem(MODE_SWITCH_KEY);
   if(raw){
     sessionStorage.removeItem(MODE_SWITCH_KEY);
-    const handoff=JSON.parse(raw);
-    if(handoff?.state){
+    handoff=JSON.parse(raw);
+  }else{
+    try{const owner=window.parent!==window?window.parent:null;if(owner?.__oeModeHandoff){handoff=owner.__oeModeHandoff;delete owner.__oeModeHandoff}}catch(memoryError){console.warn('[OnlyEvent]',memoryError)}
+  }
+  if(handoff?.state){
       messageQueue=messageQueue.then(()=>handleMessage({type:'OE_INIT_STATE',state:handoff.state,mode:handoff.mode||'preview',page:handoff.page||'home'})).then(async()=>{
         if(handoff.mode==='preview'&&visitorOnly){
           const {mountVisitor}=await import('/studio/visitor/generated/visitor-core.js');
@@ -342,7 +356,6 @@ try{
           if(handoff.mode==='edit'&&handoff.editContext)restoreFocusContext(handoff.editContext);
         }));
       }).catch(error=>console.error('[OnlyEvent renderer]',error));
-    }
   }
 }catch(error){console.warn('[OnlyEvent]',error)}
 

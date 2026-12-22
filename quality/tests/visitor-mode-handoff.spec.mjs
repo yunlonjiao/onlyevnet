@@ -55,3 +55,22 @@ test('mode handoff restores the focused field and its selection after preview', 
   expect(restored.start).toBe(1);
   expect(restored.end).toBeGreaterThan(restored.start);
 });
+
+test('mode handoff falls back to parent memory when sessionStorage quota is exceeded', async ({page}) => {
+  await page.addInitScript(()=>{
+    const original=Storage.prototype.setItem;
+    Storage.prototype.setItem=function(key,value){
+      if(key==='oe-frame-mode-switch-v1')throw new DOMException('quota','QuotaExceededError');
+      return original.call(this,key,value);
+    };
+  });
+  await page.goto('/studio/?template=01-ip-only&project=mode-handoff-memory-fallback');
+  const frame=page.frameLocator('#liveFrame');
+  await expect(frame.locator('.hero')).toBeVisible();
+  await page.locator('#liveFrame').evaluate(iframe=>iframe.contentWindow.postMessage({type:'OE_SET_MODE',mode:'preview'},location.origin));
+  await expect(frame.locator('html')).toHaveClass(/oe-preview/);
+  await expect.poll(()=>frame.locator('body').evaluate(()=>window.__oePreviewRuntime?.ready instanceof Promise)).toBe(true);
+  expect(await page.evaluate(()=>window.__oeModeHandoff)).toBeUndefined();
+  await page.locator('#liveFrame').evaluate(iframe=>iframe.contentWindow.postMessage({type:'OE_SET_MODE',mode:'edit'},location.origin));
+  await expect(frame.locator('html')).toHaveClass(/oe-edit/);
+});

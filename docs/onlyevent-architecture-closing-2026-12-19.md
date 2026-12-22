@@ -1455,3 +1455,12 @@
   30s 后仍为 `oe-edit`、sessionStorage 无该项 → **大项目 IndexedDB 草稿无法完成当前模式切换**（当前基线事实，非本轮引入）。
 - 正常默认项目 median：edit→preview 93ms，preview→edit 66ms，handoff 11,701 bytes。
 - 25B 原地/替代 handoff 原型必须以解决该容量边界为验收项之一；本轮仅测量并记录，不改生产切换路径。
+## 99. 25B（容量边界先行）· 大项目 parent-memory handoff fallback（2026-12-23）
+
+- 不改变正常项目路径（仍 sessionStorage）；仅当 `sessionStorage.setItem(MODE_SWITCH_KEY)` 抛错时，renderer 把同一个 handoff 对象
+  暂放在同源 `window.parent.__oeModeHandoff` 内存；新 iframe 载入宿主时优先消费并删除该对象，再走原来的 INIT_STATE / visitor mount / 滚动恢复流程。
+- 保留原 3 轮正常基线；large IndexedDB 项目（6,477,101 chars，handoff 6.5MB）现在 edit→preview **800ms**、preview→edit **601ms**，
+  `stillEdit:true`，两次均仅触发 QuotaExceeded warning 后成功切换（原先 30s 超时仍 edit）。报告见 `tools/visitor-mode-switch-cost.json`。
+- 新增 `visitor-mode-handoff.spec.mjs` 用例：强制 sessionStorage key 抛 QuotaExceededError，仍能 preview→edit 并消费 parent memory。
+- 验证：mode-handoff + lifecycle **6 通过**。
+- 25B 仍非“同文档原地切换”的完整原型：本轮先修复 reload 方案的容量失败边界；同文档切换仍需独立原型+对比后再决定是否替换。

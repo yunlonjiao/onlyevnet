@@ -108,6 +108,10 @@ try{
     await largePage.locator('#liveFrame').evaluate(iframe=>iframe.contentWindow.postMessage({type:'OE_SET_MODE',mode:'preview'},location.origin));
     await ready(largePage,'preview');
     largeResult={ok:true,toPreviewMs:Math.round(performance.now()-largeStart)};
+    const backStart=performance.now();
+    await largePage.locator('#liveFrame').evaluate(iframe=>iframe.contentWindow.postMessage({type:'OE_SET_MODE',mode:'edit'},location.origin));
+    await ready(largePage,'edit');
+    largeResult.toEditMs=Math.round(performance.now()-backStart);
   }catch(error){
     largeResult={ok:false,toPreviewMs:Math.round(performance.now()-largeStart),error:String(error?.message||error)};
   }
