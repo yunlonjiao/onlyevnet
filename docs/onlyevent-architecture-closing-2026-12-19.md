@@ -1582,3 +1582,10 @@
 - 重跑：新 spec **1 passed**；visual-baseline **16 passed**（53 screenshots 全部通过）；unit **216**；
   css baseline 重新捕获（14 个 runtimeStyleBytes 更新，fresh check OK；snapshot 的 computed 字段未变）。
 - 29B 剩余：其它模板特有动画（carousel、catalogue、spotlight、street、map 等）逐帧/录屏验证尚需补齐；本轮完成 reduced-motion 可访问性全模板审计和修复。
+## 115. 29B · 动画验收证据盘点（2026-12-23）
+
+- 新增 `docs/animation-audit-2026-12-23.md`：逐项映射 loader、02 home motion、八模板 reduced-motion、03 carousel、04 catalogue、
+  image layout shift、05–08 motion、导航进场到现有测试/明确缺口。
+- 已直接有帧/录屏证据：01 loader、02 home motion、reduced-motion 全8（`.sticker` 修复见114）；
+  03 只有 manual/auto advance 状态断言，04及05–08 缺少逐帧/录屏，CLS 与导航重播探针缺失。
+- 本轮只补充审计，不改动画/视觉；29B 未完成。
