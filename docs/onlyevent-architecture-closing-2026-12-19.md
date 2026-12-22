@@ -1348,3 +1348,12 @@
 - `quality/package.json` 的 `check` 链新增 `npm run css:baseline:check`（位于 css:ratchet 之后、dup:check 之前）。
 - 以后统一检查会在架构、重要声明基线之后，再验证 16 份 computed-style baseline；防止 CSS 源迁移/清理改变真实样式。
 - 验证：package.json 可解析，check 串包含该 guard；architecture OK（0 literals，app 271/68）。
+## 88. 20B 阶段验收 · 全套静态/契约/CSS/unit 门禁复核（2026-12-22）
+
+- 在最新 18A/B bootstrap、17C message builders、19B registries、17A dynamic contract、16C duplicate cleanup 全部提交后，逐项运行：
+  architecture OK（template literal 0/0，app 271/68）；css:ratchet OK；css:baseline:check OK（16 snapshots/15 layers）；
+  dup:check OK；typecheck / typecheck:editor / typecheck:cloud / typecheck:shared / typecheck:admin / typecheck:public 全 OK；
+  contract OK；unit **203** all pass。
+- 之前完整浏览器回归 400 通过、visual-baseline 16 tests 通过、cloud npm test 71 通过；之后新增的 18A desktop bootstrap、
+  17C UI message builders 均已有 targeted browser tests（30 通过、8 通过、5 通过等）。
+- 尚待最后整包 `npm run check` 再跑（包含最新全量 smoke）与 final architecture inventory 更新；未把整体 15C–20B 目标标记 complete。
