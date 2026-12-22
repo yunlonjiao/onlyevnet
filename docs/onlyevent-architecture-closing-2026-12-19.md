@@ -1110,3 +1110,14 @@
 - 模板能力测试增补 6 个断言；visitor runtime rebuilt (78,536B)，export 分析更新；CSS baseline hash 不变。
 - 验证：unit **189**；typecheck/architecture（literals 57→45）；cloud npm test **71** + budgets；
   **全量浏览器回归 399 通过（103/110/90/96），20.2 分钟，0 失败**。
+## 64. 20A 验证 · 历史项目迁移矩阵与幂等回归测试（2026-12-22）
+
+- 新增 `quality/tests/project-state-migration.test.mjs`（2 tests）：
+  - 旧草稿 `ribbon1..4` → ribbonItems；`modules.stage`→activities；passport flag 清理；
+    旧 guide 占位文字 → 模板默认；customPages 旧 preset/多余空行规范化；guest socialUrl→socialLinks；
+    participation meta→area/meta；venueMap 旧 target/停用 COS 链接过滤；未知用户字段完整保留；
+  - 已规范化状态重复迁移保持幂等（ribbon/guide/custom page text/area/meta/socialLinks 不重写）。
+- 同时把 `studio/editor/studio-constants.js` 对 `CUSTOM_PAGE_LAYOUTS` 的导出改为相对路径（浏览器解析相同），
+  使 Node unit 可使用真实常量和真实模板 defaults 做迁移回归。
+- 新增 `docs/legacy-project-migration-matrix.md` 旧字段→新字段与保留规则矩阵。
+- 验证：unit **191 通过**（+2）；typecheck 通过。
