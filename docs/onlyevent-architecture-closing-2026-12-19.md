@@ -1262,3 +1262,13 @@
 - 这样编辑态实际会写入的 presentation/schema 字段不再落入 extras（未知新字段仍保留在 extras，不丢失）。
 - `project-state-contract.test.mjs` 增加动态字段分组 + extras 保留 + split/assemble 无损断言；unit **199 通过**；typecheck。
 - 17A 仍待：typed six-group contracts in shared/contracts.js / storage 仍写 flat object；其余动态字段按用途逐项审计。
+## 78. 17A/17B · shared contracts 新增六类 typedef（2026-12-22）
+
+- `studio/shared/contracts.js` 增加 JSDoc 类型契约：
+  - `ProjectDocument`（内容/业务字段）
+  - `Presentation`（模板/主题/首屏/SEO/动效）
+  - `EditorSession`、`SyncState`、`Publication`、`VisitorState`
+  - `VisitorSnapshot`（state + eventStatus）
+- 原扁平 `ProjectState` typedef 标记 `@deprecated`，仍保留给 storage/export 既有调用方（非破坏迁移）。
+- 验证：typecheck、typecheck:shared 通过；unit **199 通过**。
+- 未变：runtime 字段归属由 `project-state-contract.js` 维持；存储仍写 flat object，17A 的持久化拆分尚未实施。

@@ -8,6 +8,8 @@
  * The editable project document kept by the organizer and Studio.
  * Only the fields shared by the publishing and export paths are listed here;
  * template-specific keys remain open.
+ * @deprecated New code should consume the six group contracts below. This flat
+ * shape remains for existing storage/export callers during the 17A migration.
  * @typedef {{
  *   templateId?: string,
  *   eventName?: string,
@@ -29,6 +31,66 @@
  *   modules?: Record<string, boolean>
  * }} ProjectState
  */
+
+/**
+ * 17A: content and business data, owned by the project document.
+ * `project-state-contract.js` is the runtime field ownership source of truth.
+ * @typedef {Record<string, any> & {
+ *   projectId?: string,
+ *   eventName?: string,
+ *   tagline?: string,
+ *   date?: string,
+ *   location?: string,
+ *   edition?: string,
+ *   navigationUrl?: string,
+ *   eventStatusMode?: string,
+ *   eventStatus?: string,
+ *   eventStartDateTime?: string,
+ *   eventEndDateTime?: string,
+ *   modules?: Record<string, boolean>,
+ *   booths?: Array<Record<string, any>>,
+ *   guests?: Array<Record<string, any>>,
+ *   tickets?: Array<Record<string, any>>,
+ *   participation?: Array<Record<string, any>>,
+ *   schedule?: Array<Record<string, any>>,
+ *   updates?: Array<Record<string, any>>,
+ *   socialLinks?: Array<Record<string, any>>,
+ *   sponsors?: Array<Record<string, any>>,
+ *   customPages?: Array<Record<string, any>>,
+ *   featuredActivities?: Array<Record<string, any>>,
+ *   venueMap?: Record<string, any>
+ * }} ProjectDocument
+ */
+
+/**
+ * 17A: visual/template presentation choices, separate from content.
+ * @typedef {Record<string, any> & {
+ *   templateId?: string,
+ *   theme?: string,
+ *   paletteColor?: string,
+ *   heroImage?: string,
+ *   mobileHeroImage?: string,
+ *   heroFocalDesktop?: unknown,
+ *   heroFocalMobile?: unknown,
+ *   heroTitle1?: string,
+ *   heroTitle2?: string,
+ *   heroTitle3?: string,
+ *   heroTitleColor?: string,
+ *   heroTitleAccentColor?: string,
+ *   heroTitleSize?: number | string,
+ *   heroDisplayMode?: string,
+ *   entryAnimation?: Record<string, any>,
+ *   presentationProfile?: Record<string, any>,
+ *   seo?: Record<string, any>,
+ *   templateAppearance?: Record<string, any>
+ * }} Presentation
+ */
+
+/** @typedef {Record<string, any> & { projectId?: string, activePage?: string, mode?: string, preview?: boolean }} EditorSession */
+/** @typedef {Record<string, any> & { cloudAvailable?: boolean, revision?: string | number, remoteRevision?: string | number, dirty?: boolean }} SyncState */
+/** @typedef {Record<string, any> & { publishedAt?: string | null, slug?: string, url?: string, status?: string }} Publication */
+/** @typedef {Record<string, any> & { wishlist?: { booths: string[], products: string[] } }} VisitorState */
+/** @typedef {{ state: ProjectState | Record<string, any>, eventStatus: string }} VisitorSnapshot */
 
 /**
  * Snapshot written together with a successful publication.
