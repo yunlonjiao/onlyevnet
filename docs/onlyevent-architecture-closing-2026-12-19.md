@@ -1061,3 +1061,10 @@
   `replaceStateCommand` 46 + `patchFieldCommand` 10 = **56 个发送点、15 个文件**；原始两种 message 文本 0 残留。
 - 验证：unit **189**；typecheck；editability-parity/custom-page-nav/visitor-mode-handoff **14 通过**；cloud npm test **71** + budgets。
 - 这是对第 56 节“已完成 35 个”的纠正：当时并非全量；本轮后两种状态消息发送端才真正全量迁移。
+## 60. 19A 清理 · 移除 export 文档中已无用的 template-id 参数（2026-12-22）
+
+- 19A 能力迁移后 `visitorDocument` 已不再使用 `oeTpl`：从参数解构移除，`export.js` 调用同步不传；
+  `export.js` 也不再解构/读取 `oeTemplate` dataset（`guideLabel` 继续读取 `oeGuideLabel`）。
+- 这是能力声明清理的收尾：导出 DOM 仍从 `state.templateId` 写入 `data-oe-template`，但不再用 template-id 分支决定 entry preview/body attrs。
+- 验证：unit **189**；typecheck；architecture（67/67）；exported-runtime-contract + visitor-export-trims **9 通过**；
+  cloud npm test **71** + budgets。

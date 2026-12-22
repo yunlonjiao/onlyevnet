@@ -1,4 +1,4 @@
-export function visitorDocument({state,clone,oeTpl,eventStatus,guideLabel,previewStyle,runtimeExtraStyle,runtime,esc}){
+export function visitorDocument({state,clone,eventStatus,guideLabel,previewStyle,runtimeExtraStyle,runtime,esc}){
     const entryEnabled=state.entryAnimation?.enabled!==false;
     const entryClass=entryEnabled&&state.presentationProfile?.exportEntryPreview!==false&&clone.querySelector('#loader')?' oe-entry-preview':'';
     const seo=state.seo||{};
