@@ -1,6 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {quickMarkup,mapLinkMarkup,communityMarkup,sponsorMarkup,updateMarkup,guideMarkup,boothMarkup,productMarkup,ticketMarkup,guestMarkup} from '../../studio/templates/ip-only-component-adapters.js';
+import {readFileSync} from 'node:fs';
+import {quickMarkup,mapLinkMarkup,communityMarkup,sponsorMarkup,updateMarkup,guideMarkup,boothMarkup,productMarkup,ticketMarkup,guestMarkup,scheduleMarkup,activityMarkup} from '../../studio/templates/ip-only-component-adapters.js';
 import {quickMarkupRegistry,quickMarkupAdapterFor} from '../../studio/templates/component-adapters/quick-markup-registry.js';
 import {mapLinkRegistry,mapLinkAdapterFor} from '../../studio/templates/component-adapters/map-link-registry.js';
 import {communityMarkupRegistry,communityMarkupAdapterFor} from '../../studio/templates/component-adapters/community-markup-registry.js';
@@ -11,6 +12,8 @@ import {boothMarkupRegistry,boothMarkupAdapterFor} from '../../studio/templates/
 import {productMarkupRegistry,productMarkupAdapterFor} from '../../studio/templates/component-adapters/product-markup-registry.js';
 import {ticketMarkupRegistry,ticketMarkupAdapterFor} from '../../studio/templates/component-adapters/ticket-markup-registry.js';
 import {guestMarkupRegistry,guestMarkupAdapterFor} from '../../studio/templates/component-adapters/guest-markup-registry.js';
+import {scheduleMarkupRegistry,scheduleMarkupAdapterFor} from '../../studio/templates/component-adapters/schedule-markup-registry.js';
+import {activityMarkupRegistry,activityMarkupAdapterFor} from '../../studio/templates/component-adapters/activity-markup-registry.js';
 
 test('quick-access and map-link adapters are selected from frozen template registries', () => {
   assert.equal(Object.isFrozen(quickMarkupRegistry),true);
@@ -105,4 +108,24 @@ test('ticket and guest component branches are registered per template', () => {
   assert.match(guest,/bl-band-no">02/);
   const fallback=guestMarkup({state:{templateId:'legacy-variant'},g:{id:'g1',name:'嘉宾'},i:0,field,esc,img:'',related:'',worksBlock:'',introBlock:'',social:'',guestType:'person'});
   assert.match(fallback,/^<article class="kimetsu-person guest-type-person"/);
+});
+
+test('schedule and activity component branches are registered per template', () => {
+  assert.equal(Object.isFrozen(scheduleMarkupRegistry),true);
+  assert.equal(Object.isFrozen(activityMarkupRegistry),true);
+  assert.equal(Object.keys(scheduleMarkupRegistry).length,8);
+  assert.equal(Object.keys(activityMarkupRegistry).length,8);
+  assert.equal(scheduleMarkupAdapterFor('01-ip-only'),null);
+  assert.equal(activityMarkupAdapterFor('01-ip-only'),null);
+  const esc=s=>s,field=(_p,v)=>v;
+  const schedule=scheduleMarkup({state:{templateId:'06-band-live',participation:[]},x:{id:'s1',title:'演出',time:'12:00',endTime:'13:00',setlist:'《A》'},i:1,field,esc,day:'DAY 1',area:'MAIN',endTime:'13:00',guestHtml:'',planLink:'',reg:''});
+  assert.match(schedule,/^<article class="bl-set"/);
+  assert.match(schedule,/bl-setlist/);
+  const activity=activityMarkup({state:{templateId:'05-live-poster'},x:{id:'a1',title:'活动',time:'12:00',setlist:'《A》'},i:0,field,esc,image:'<img>',scheduleInfo:'',venueInfo:'',guestHtml:'',action:'',modules:[],type:'general',typeLabel:'活动'});
+  assert.match(activity,/^<article class="live-activity"/);
+  assert.ok(activity.includes('《A》'));
+  const fallback=activityMarkup({state:{templateId:'legacy-variant'},x:{id:'a1',title:'活动'},i:0,field,esc,image:'',scheduleInfo:'',venueInfo:'',guestHtml:'',action:'',modules:[],type:'general',typeLabel:'活动'});
+  assert.match(fallback,/^<article class="kimetsu-activity"/);
+  const adapterSource=readFileSync(new URL('../../studio/templates/ip-only-component-adapters.js',import.meta.url),'utf8');
+  assert.ok(!adapterSource.includes('if(id==='),'all component branches should dispatch via registries');
 });

@@ -8,6 +8,8 @@ import {boothMarkupAdapterFor} from './component-adapters/booth-markup-registry.
 import {productMarkupAdapterFor} from './component-adapters/product-markup-registry.js';
 import {ticketMarkupAdapterFor} from './component-adapters/ticket-markup-registry.js';
 import {guestMarkupAdapterFor} from './component-adapters/guest-markup-registry.js';
+import {scheduleMarkupAdapterFor} from './component-adapters/schedule-markup-registry.js';
+import {activityMarkupAdapterFor} from './component-adapters/activity-markup-registry.js';
 
 // Templates whose art is pure CSS over the Template 01 component markup.
 const BASE_MARKUP_TEMPLATES=new Set(['01-ip-only']);
@@ -47,17 +49,10 @@ export function scheduleMarkup({state,x,i,field,esc,day,area,endTime,guestHtml,p
   const range=[x.time,endTime].filter(Boolean),time=range[0]||'时间待定',end=range[1]||'';
   const common=' id="schedule-'+esc(x.id||String(i))+'" data-activity-index="'+i+'" data-activity-day="'+esc(day)+'" data-activity-area="'+esc(area)+'" data-oe-item="schedule" data-oe-index="'+i+'"';
   const title=field('schedule.'+i+'.title',x.title,'b'),detail=field('schedule.'+i+'.detail',x.detail||'','p','oe-secondary-copy'),stage=field('schedule.'+i+'.stage',area,'span');
-  if(id===BL){const _sets=state.participation||[];const _hit=_sets.find(p=>(p.guestIds||[]).some(g=>(x.guestIds||[]).includes(g))||(p.time&&p.time===time));const _src=(id==='06-band-live'&&(x.setlist||'').trim())?x:_hit;const _sl=(id==='06-band-live'&&_src&&_src.setlist)?'<div class="bl-setlist" data-oe-field="'+(_src===x?'schedule.'+i+'.setlist':'participation.'+((state.participation||[]).indexOf(_src))+'.setlist')+'">'+String(_src.setlist).split(/(?=《)|[\/、,，\n]+/).map(t=>t.trim()).filter(Boolean).map(t=>'<span>'+esc(t)+'</span>').join('')+'</div>':'';return '<article class="bl-set"'+common+'><div class="bl-set-time">'+field('schedule.'+i+'.time',time,'strong')+(end?'<small>'+field('schedule.'+i+'.endTime',end,'span')+'</small>':'')+'</div><div class="bl-set-body"><span>'+esc(day)+(area?' / ':'')+stage+'</span>'+title+detail+guestHtml+_sl+planLink+reg+'</div></article>'};
-  if(id===BD)return '<article class="bd-step"'+common+'><span class="bd-step-no">'+num(i)+'</span><div class="bd-step-time">'+field('schedule.'+i+'.time',time,'strong')+(end?'<small>'+field('schedule.'+i+'.endTime',end,'span')+'</small>':'')+'</div><div class="bd-step-body"><small>'+esc(day)+(area?' · ':'')+stage+'</small>'+title+detail+guestHtml+planLink+reg+'</div></article>';
-  if(id===TP)return '<article class="tp-agenda"'+common+'><time>'+field('schedule.'+i+'.time',time,'strong')+(end?'<small>'+field('schedule.'+i+'.endTime',end,'span')+'</small>':'')+'</time><div class="tp-agenda-body"><span>'+esc(day)+(area?' · ':'')+stage+'</span>'+title+detail+guestHtml+planLink+reg+'</div></article>';
-  if(id==='02-scrapbook')return '<article class="scrap-itinerary"'+common+'><span class="scrap-itinerary-no">'+num(i)+'</span><time>'+field('schedule.'+i+'.time',time,'strong')+(end?' – '+field('schedule.'+i+'.endTime',end,'small'):'')+'</time><div><small>'+esc(day)+' / '+stage+'</small>'+title+detail+guestHtml+(planLink||reg?'<footer>'+planLink+reg+'</footer>':'')+'</div></article>';
-  if(id==='03-school-festival')return '<article class="school-timetable"'+common+'><div class="school-time">'+field('schedule.'+i+'.time',time,'strong')+(end?'<small>'+field('schedule.'+i+'.endTime',end,'span')+'</small>':'')+'</div><div class="school-period">'+num(i)+'</div><div><span>'+esc(day)+' · '+stage+'</span>'+title+detail+guestHtml+planLink+reg+'</div></article>';
-  if(id==='04-museum-editorial')return '<article class="museum-program-row"'+common+'><span>'+num(i)+'</span><time>'+field('schedule.'+i+'.time',time,'strong')+(end?' — '+field('schedule.'+i+'.endTime',end,'small'):'')+'</time><div>'+title+detail+'</div><aside>'+stage+guestHtml+planLink+reg+'</aside></article>';
-  if(id==='05-live-poster')return '<article class="live-running-order"'+common+'><div class="live-running-no">'+num(i)+'</div><time>'+field('schedule.'+i+'.time',time,'strong')+(end?'<small>→ '+field('schedule.'+i+'.endTime',end,'span')+'</small>':'')+'</time><div><span>'+stage+'</span>'+title+detail+guestHtml+'</div><aside>'+planLink+reg+'</aside></article>';
-  if(id==='06-expo-catalogue')return '<article class="expo-program-row"'+common+'><span>P-'+num(i)+'</span><time>'+field('schedule.'+i+'.time',time,'strong')+(end?' / '+field('schedule.'+i+'.endTime',end,'small'):'')+'</time><div>'+title+detail+'</div><div>'+stage+'</div><div>'+guestHtml+planLink+reg+'</div></article>';
+  const adapter=scheduleMarkupAdapterFor(id);
+  if(adapter)return adapter({id,state,x,i,field,esc,day,area,endTime,guestHtml,planLink,reg,time,end,common,title,detail,stage,num});
   return '<article class="kimetsu-program"'+common+'><span class="kimetsu-program-mark">'+num(i)+'</span><time>'+field('schedule.'+i+'.time',time,'strong')+(end?'　'+field('schedule.'+i+'.endTime',end,'small'):'')+'</time><div><small>'+esc(day)+'　'+stage+'</small>'+title+detail+guestHtml+planLink+reg+'</div></article>';
 }
-
 export function updateMarkup({state,u,i,field,esc,target,mode}){
   const id=tid(state); if(usesBase(id))return '';
   const common=' href="#'+esc(target)+'" data-target-mode="'+mode+'" data-page-link="'+esc(target)+'" data-oe-item="updates" data-oe-index="'+i+'"';
@@ -104,24 +99,10 @@ export function activityMarkup({state,x,i,field,esc,image,scheduleInfo,venueInfo
   const summary=String(x.text||'').trim()?field('participation.'+i+'.text',x.text,'p','oe-secondary-copy'):'';
   const body=modules.length?'<div class="oe-activity-modules">'+modules.join('')+'</div>':'';
   const meta=type==='venue'?venueInfo:scheduleInfo;
-  if(id===BL)return '<article class="bl-activity"'+common+'><header><span>'+num(i)+'</span>'+typeLabel+'</header><div class="bl-activity-body"><div class="bl-activity-visual">'+image+'</div><div class="bl-activity-copy">'+title+summary+meta+guestHtml+body+action+'</div></div></article>';
-  if(id===BD)return '<article class="bd-activity"'+common+'><div class="bd-activity-visual">'+image+'</div><div class="bd-activity-copy"><span class="bd-tag">'+typeLabel+'</span>'+title+summary+meta+guestHtml+body+action+'</div></article>';
-  if(id===TP)return '<article class="tp-activity"'+common+'><div class="tp-activity-visual">'+image+'</div><div class="tp-activity-copy"><span class="tp-activity-tag">'+typeLabel+'</span>'+title+summary+meta+guestHtml+body+action+'</div></article>';
-  if(id==='02-scrapbook')return '<article class="scrap-activity"'+common+'><div class="scrap-activity-photo">'+image+'</div><div class="scrap-activity-note"><span>MEMORY PLAN '+num(i)+'</span>'+title+'<small>'+typeLabel+'</small>'+summary+meta+guestHtml+action+body+'</div></article>';
-  if(id==='03-school-festival')return '<article class="school-activity"'+common+'><header><span>'+num(i)+'</span><b>'+typeLabel+'</b></header><div class="school-activity-main">'+image+'<div>'+title+summary+meta+guestHtml+action+body+'</div></div></article>';
-  if(id==='04-museum-editorial')return '<article class="museum-activity"'+common+'><aside><span>PROGRAM '+num(i)+'</span><small>'+typeLabel+'</small></aside><div class="museum-activity-copy">'+title+summary+meta+guestHtml+body+action+'</div>'+image+'</article>';
-  if(id==='05-live-poster'){
-    // 05 现场活动 is a home-page programme list: time + title + a setlist line, no detail modules.
-    const time=String(x.time||'').trim();
-    const setlist=String(x.setlist||'').split(/\n+/).map(s=>s.trim()).filter(Boolean).join(' / ');
-    const head=time?'<div class="live-activity-head">'+field('participation.'+i+'.time',time,'time','live-activity-time')+'<span class="live-activity-type">'+esc(typeLabel)+'</span></div>':'<div class="live-activity-head"><span class="live-activity-type">'+esc(typeLabel)+'</span></div>';
-    const programme=setlist?field('participation.'+i+'.setlist',setlist,'p','live-activity-setlist'):'';
-    return '<article class="live-activity"'+common+'><div class="live-activity-visual">'+(image||'<span>PROGRAMME</span>')+'</div><div class="live-activity-copy">'+head+title+programme+summary+action+'</div></article>';
-  }
-  if(id==='06-expo-catalogue')return '<article class="expo-activity-row"'+common+'><span>A-'+num(i)+'</span><div>'+typeLabel+'</div><div>'+title+summary+'</div><div>'+meta+guestHtml+'</div><div>'+action+body+'</div>'+image+'</article>';
+  const adapter=activityMarkupAdapterFor(id);
+  if(adapter)return adapter({id,state,x,i,field,esc,image,scheduleInfo,venueInfo,guestHtml,action,modules,type,typeLabel,common,title,summary,body,meta,num});
   return '<article class="kimetsu-activity"'+common+'><div class="kimetsu-activity-mark">'+num(i)+'</div>'+image+'<div class="kimetsu-activity-copy"><span>'+typeLabel+'</span>'+title+summary+meta+guestHtml+body+action+'</div></article>';
 }
-
 export function guideMarkup({state,x,i,field,esc,image,navigation,preset,kindLabel,scope}){
   const id=tid(state);if(usesBase(id))return '';
   const common=' id="guide-'+scope+'-'+esc(x.id||String(i))+'" data-oe-item="guide" data-oe-index="'+i+'"';

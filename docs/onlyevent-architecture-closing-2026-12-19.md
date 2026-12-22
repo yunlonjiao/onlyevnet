@@ -1218,3 +1218,14 @@
 - 验证：typecheck；component-adapters / template-component-systems / template-parity / live-and-tea **41 通过**；
   cloud npm test **71** + budgets。
 - 19B 进度：12 个组件函数中的 10 个已注册化；仅剩 schedule / activity 两个较大的组件分支。
+## 74. 19B 里程碑 · schedule / activity 注册化，12 个组件全部完成注册表分发（2026-12-22）
+
+- 机械从原分支表达式生成两个模板层冻结注册表（保留代码/输出，不改写 markup）：
+  - `component-adapters/schedule-markup-registry.js`（8 renderer + fallback）
+  - `component-adapters/activity-markup-registry.js`（8 renderer + fallback，含多行 05 现场活动分支）
+- `scheduleMarkup` / `activityMarkup` 改为 registry dispatch，原参数/field/common 准备逻辑与 fallback 保持不变。
+- `component-adapter-registry.test.mjs` 增加 2 表键数/冻结/06 排期/05 活动/legacy fallback 断言，并断言
+  `ip-only-component-adapters.js` 不再含 `if(id===` 分支（组件文件缩到 ~11.5KB，仅 dispatch + helpers）。
+- 验证：unit **198 通过**；typecheck；component-adapters / template-component-systems / template-parity / live-and-tea /
+  activity-days-mobile **42 通过**；cloud npm test **71** + budgets。
+- 19B 组件注册化完成：12/12（ticket/guest/schedule/update/sponsor/booth/product/activity/guide/community/quick/mapLink）。
