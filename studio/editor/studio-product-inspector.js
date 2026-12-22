@@ -1,3 +1,4 @@
+import {patchFieldCommand,replaceStateCommand} from '../shared/project-commands.js';
 import {productInspectorHtml} from './studio-product-inspector-html.js';
 import {boothProductsHtml} from './studio-booth-products-html.js';
 
@@ -28,7 +29,7 @@ export function createProductInspector({
           h.value = [...list.querySelectorAll('.chip')].map((c) => /** @type {HTMLElement} */ (c).dataset.v).join('\n');
           h.dispatchEvent(new Event('input', {bubbles: true})); h.dispatchEvent(new Event('change', {bubbles: true}));
           h.blur && h.blur();
-          try { save(); send({type: 'OE_REPLACE_STATE', state}); } catch (e) { console.warn('[chips sync]', e); }
+          try { save(); send(replaceStateCommand(state)); } catch (e) { console.warn('[chips sync]', e); }
         };
         const add = (v) => {
           if (!v) return;
@@ -61,13 +62,13 @@ export function createProductInspector({
       input.addEventListener('input', (e) => {
         if (!started) { checkpoint(); started = true; }
         const key = e.target.dataset.directProductKey;
-        item[key] = e.target.value; save(); send({type: 'OE_REPLACE_STATE', state});
+        item[key] = e.target.value; save(); send(replaceStateCommand(state));
         if (e.target.tagName === 'TEXTAREA') fitTextarea(e.target);
       });
       input.addEventListener('blur', (e) => {
         const key = e.target.dataset.directProductKey, cleaned = cleanValue(e.target.value);
         if (cleaned !== e.target.value) {
-          e.target.value = cleaned; item[key] = cleaned; save(); send({type: 'OE_REPLACE_STATE', state});
+          e.target.value = cleaned; item[key] = cleaned; save(); send(replaceStateCommand(state));
           if (e.target.tagName === 'TEXTAREA') fitTextarea(e.target);
         }
       });
@@ -82,10 +83,10 @@ export function createProductInspector({
     inspector.querySelector('[data-direct-product-image]')?.addEventListener('click', choose);
     inspector.querySelector('[data-direct-product-crop]')?.addEventListener('click', () => openImageCropper(item.image, path + '.image', 'product:' + boothIndex, String(productIndex)));
     inspector.querySelector('[data-direct-product-remove-image]')?.addEventListener('click', () => {
-      checkpoint(); item.image = ''; save(); send({type: 'OE_REPLACE_STATE', state}); product(boothIndex, productIndex);
+      checkpoint(); item.image = ''; save(); send(replaceStateCommand(state)); product(boothIndex, productIndex);
     });
     inspector.querySelector('[data-direct-product-delete]')?.addEventListener('click', () => {
-      checkpoint(); booth.products.splice(productIndex, 1); save(); send({type: 'OE_REPLACE_STATE', state}); openBoothProductManager(boothIndex);
+      checkpoint(); booth.products.splice(productIndex, 1); save(); send(replaceStateCommand(state)); openBoothProductManager(boothIndex);
     });
     if (focusImage) requestAnimationFrame(() => inspector.querySelector('[data-direct-product-image]')?.focus());
   }

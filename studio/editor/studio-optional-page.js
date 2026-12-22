@@ -1,3 +1,4 @@
+import {patchFieldCommand,replaceStateCommand} from '../shared/project-commands.js';
 import {optionalPageHtml} from './studio-optional-page-html.js';
 
 export function createOptionalPageInspector({$, getState, setInspector, inspector, esc, bindInspectorStateInput, checkpoint, setDeep, send}) {
@@ -12,7 +13,7 @@ export function createOptionalPageInspector({$, getState, setInspector, inspecto
     inspector.querySelector('[data-optional-image-remove]')?.addEventListener('click', () => {
       checkpoint();
       setDeep(key + '.image', '');
-      send({type: 'OE_REPLACE_STATE', state: getState()});
+      send(replaceStateCommand(getState()));
       open(key);
     });
   }

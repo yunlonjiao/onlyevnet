@@ -1,3 +1,4 @@
+import {patchFieldCommand,replaceStateCommand} from '../shared/project-commands.js';
 import { setDeepState, getDeepState } from './studio-state-paths.js';
 
 /**
@@ -14,8 +15,8 @@ export function createProjectStore({
 }) {
   function commit({ structural = true, patch = null } = {}) {
     save();
-    if (patch) send({ type: 'OE_PATCH_FIELD', path: patch.path, value: patch.value });
-    else send({ type: 'OE_REPLACE_STATE', state: getState() });
+    if (patch) send(patchFieldCommand(patch.path,patch.value));
+    else send(replaceStateCommand(getState()));
     if (structural) syncContentCounts();
   }
 

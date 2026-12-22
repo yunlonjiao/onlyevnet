@@ -1052,3 +1052,12 @@
   - CSS baseline hash 仍 `B857A267…`；unit **189**；typecheck；cloud npm test **71** + budgets；
   - `template-style-sources.test.mjs` 增加 6 个 wrapper 占位符必须解析、不得泄漏 `@@` 的断言。
 - 临时 worktree 已清理；本轮无业务行为/模板美术变更。
+## 59. 17C 修正 · 补全 whitespace 变体状态消息（2026-12-22）
+
+- 复核发现第 56 节的静态守卫只匹配 `type:'OE_...'` 无空格格式，漏掉 `type: 'OE_...'` 的 21 个发送点（9 个文件）：
+  entry-animation / field-inspector / image-inspector / optional-page / page-inspectors / product-inspector /
+  project-store / share-dialog / simple-inspectors。
+- 已全部迁移并补齐 guard 正则（允许 `send({` 后与 `type:` 后空白）。当前 editor 目录：
+  `replaceStateCommand` 46 + `patchFieldCommand` 10 = **56 个发送点、15 个文件**；原始两种 message 文本 0 残留。
+- 验证：unit **189**；typecheck；editability-parity/custom-page-nav/visitor-mode-handoff **14 通过**；cloud npm test **71** + budgets。
+- 这是对第 56 节“已完成 35 个”的纠正：当时并非全量；本轮后两种状态消息发送端才真正全量迁移。

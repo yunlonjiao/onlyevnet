@@ -1,3 +1,4 @@
+import {patchFieldCommand,replaceStateCommand} from '../shared/project-commands.js';
 import {taglineEditorHtml, fieldEditorHtml} from './studio-field-inspector-html.js';
 import {editorContractFor} from './studio-template-editor.js';
 
@@ -33,7 +34,7 @@ export function createFieldInspector({
         input.addEventListener('input', (e) => {
           if (!started) { checkpoint(); started = true; }
           setDeep('tagline', e.target.value);
-          send({type: 'OE_PATCH_FIELD', path: 'tagline', value: e.target.value});
+          send(patchFieldCommand('tagline',e.target.value));
           fitTextarea(e.target);
         });
         input.addEventListener('blur', () => save());
@@ -49,7 +50,7 @@ export function createFieldInspector({
       input.addEventListener('input', (e) => {
         if (!started) { checkpoint(); started = true; }
         setDeep(path, e.target.value);
-        send({type: 'OE_PATCH_FIELD', path, value: e.target.value});
+      send(patchFieldCommand(path,e.target.value));
         fitTextarea(e.target);
       });
       input.addEventListener('blur', (e) => {
@@ -57,7 +58,7 @@ export function createFieldInspector({
         if (cleaned !== e.target.value) {
           e.target.value = cleaned;
           setDeep(path, cleaned);
-          send({type: 'OE_PATCH_FIELD', path, value: cleaned});
+      send(patchFieldCommand(path,cleaned));
           fitTextarea(e.target);
         }
       });

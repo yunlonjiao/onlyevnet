@@ -1,3 +1,4 @@
+import {patchFieldCommand,replaceStateCommand} from '../shared/project-commands.js';
 import {bannerInspectorHtml, trafficInspectorHtml} from './studio-page-inspector-html.js';
 
 export function createBannerInspector({$, getState, setInspector, inspector, esc, checkpoint, setDeep, save, send}) {
@@ -13,7 +14,7 @@ export function createBannerInspector({$, getState, setInspector, inspector, esc
       setDeep('heroImage', '');
       setDeep('mobileHeroImage', '');
       save();
-      send({type: 'OE_REPLACE_STATE', state: getState()});
+      send(replaceStateCommand(getState()));
       open();
     }));
   }
@@ -32,7 +33,7 @@ export function createTrafficInspector({$, getState, setInspector, inspector, es
       checkpoint();
       getState().venueMap.transitImage = '';
       save();
-      send({type: 'OE_PATCH_FIELD', path: 'venueMap.transitImage', value: ''});
+      send(patchFieldCommand('venueMap.transitImage',''));
       open();
     });
     const nav = $('#trafficNavInput');
@@ -45,7 +46,7 @@ export function createTrafficInspector({$, getState, setInspector, inspector, es
       if (nav.value !== value) nav.value = value;
       getState().navigationUrl = value;
       save();
-      send({type: 'OE_REPLACE_STATE', state: getState()});
+      send(replaceStateCommand(getState()));
       navStarted = false;
     };
     nav?.addEventListener('input', () => {

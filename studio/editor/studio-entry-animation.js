@@ -1,3 +1,4 @@
+import {patchFieldCommand,replaceStateCommand} from '../shared/project-commands.js';
 import {clearImageTwin} from './studio-image-variants.js';
 import {entryAnimationHtml, coverKvHtml} from './studio-entry-animation-html.js';
 import {editorContractFor} from './studio-template-editor.js';
@@ -30,7 +31,7 @@ export function createEntryAnimationInspector({$, getState, setInspector, inspec
       state.entryAnimation[key] = '';
       clearImageTwin(state, 'entryAnimation.' + key, old);
       save();
-      send({type: 'OE_REPLACE_STATE', state});
+      send(replaceStateCommand(state));
       open();
     }));
     inspector.querySelector('[data-entry-enabled]')?.addEventListener('change', (e) => {
@@ -38,7 +39,7 @@ export function createEntryAnimationInspector({$, getState, setInspector, inspec
       checkpoint();
       state.entryAnimation.enabled = enabled;
       save();
-      send({type: 'OE_REPLACE_STATE', state});
+      send(replaceStateCommand(state));
       send(enabled ? {type: 'OE_PREVIEW_ENTRY', play: false} : {type: 'OE_HIDE_ENTRY_PREVIEW'});
     });
   }

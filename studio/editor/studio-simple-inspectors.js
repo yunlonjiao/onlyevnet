@@ -1,3 +1,4 @@
+import {patchFieldCommand,replaceStateCommand} from '../shared/project-commands.js';
 import {heroTitleInspectorHtml} from './studio-hero-title-inspector-html.js';
 import {lifecycleInspectorHtml} from './studio-lifecycle-inspector-html.js';
 import {addressInspectorHtml} from './studio-address-inspector-html.js';
@@ -21,7 +22,7 @@ export function createSimpleInspectors({
       checkpoint();
       setDeep(btn.dataset.heroImageRemove, '');
       save();
-      send({type: 'OE_PATCH_FIELD', path: btn.dataset.heroImageRemove, value: ''});
+      send(patchFieldCommand(btn.dataset.heroImageRemove,''));
       hero();
     }));
   }

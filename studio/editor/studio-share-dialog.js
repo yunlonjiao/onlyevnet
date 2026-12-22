@@ -1,3 +1,4 @@
+import {patchFieldCommand,replaceStateCommand} from '../shared/project-commands.js';
 import {shareDialogHtml} from './studio-share-dialog-html.js';
 
 export function createShareDialog({
@@ -46,7 +47,7 @@ export function createShareDialog({
       checkpoint();
       state.seo.ogImage = '';
       save();
-      send({type: 'OE_REPLACE_STATE', state});
+      send(replaceStateCommand(state));
       render();
     });
   }
