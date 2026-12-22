@@ -1,5 +1,7 @@
 import {quickMarkupAdapterFor} from './component-adapters/quick-markup-registry.js';
 import {mapLinkAdapterFor} from './component-adapters/map-link-registry.js';
+import {communityMarkupAdapterFor} from './component-adapters/community-markup-registry.js';
+import {sponsorMarkupAdapterFor} from './component-adapters/sponsor-markup-registry.js';
 
 // Templates whose art is pure CSS over the Template 01 component markup.
 const BASE_MARKUP_TEMPLATES=new Set(['01-ip-only']);
@@ -84,14 +86,8 @@ export function sponsorMarkup({state,x,i,field,esc,logo,action}){
   const id=tid(state); if(usesBase(id))return '';
   const name=field('sponsors.'+i+'.name',x.name||'','b'),level=field('sponsors.'+i+'.level',x.level||'','small');
   const common=' data-oe-item="sponsors" data-oe-index="'+i+'"';
-  if(id==='05-live-poster')return '<article class="sponsor-card ls-sponsor"'+common+'>'+logo+name+action+'</article>';
-  if(id===BL)return '<article class="sponsor-card bl-sponsor"'+common+'>'+logo+name+level+action+'</article>';
-  if(id===TP)return '<article class="sponsor-card tp-sponsor"'+common+'>'+logo+'<div>'+name+level+'</div>'+action+'<span class="tp-sponsor-mark">♡</span></article>';
-  if(id===BD)return '<article class="sponsor-card bd-sponsor"'+common+'>'+logo+name+'<div class="bd-sponsor-tag">'+level+'</div>'+action+'</article>';
-  if(id===CM)return '<article class="sponsor-card cm-sponsor"'+common+'>'+logo+'<div>'+name+level+'</div>'+action+'</article>';
-  if(id==='04-museum-editorial')return '<article class="sponsor-card museum-sponsor"'+common+'><span>'+level+'</span>'+logo+'<div>'+name+action+'</div></article>';
-  if(id==='06-expo-catalogue')return '<article class="sponsor-card expo-sponsor"'+common+'><span>S-'+num(i)+'</span>'+logo+'<div>'+name+level+'</div>'+action+'</article>';
-  if(id==='07-immersive-character')return '<article class="sponsor-card kimetsu-sponsor"'+common+'>'+logo+'<div>'+level+name+'</div>'+action+'</article>';
+  const adapter=sponsorMarkupAdapterFor(id);
+  if(adapter)return adapter({common,logo,name,level,action,n:num(i)});
   return '<article class="sponsor-card variant-sponsor '+id+'"'+common+'>'+logo+'<div>'+name+level+'</div>'+action+'</article>';
 }
 
@@ -171,18 +167,10 @@ export function communityMarkup({state,x,i,field,esc,img,action}){
   const id=tid(state);if(usesBase(id))return '';
   const common=' data-oe-item="socialLinks" data-oe-index="'+i+'"';
   const label=field('socialLinks.'+i+'.label',x.label,'b'),note=field('socialLinks.'+i+'.note',x.note||'','p');
-  if(id===CM)return '<article class="cm-social"'+common+'><div class="cm-social-avatar">'+img+'</div><div class="cm-social-text">'+label+note+'</div>'+action+'</article>';
-  if(id===BL)return '<article class="bl-follow"'+common+'><span class="bl-follow-no">'+num(i)+'</span><div class="bl-follow-text">'+label+note+'</div><div class="bl-follow-qr">'+img+'</div>'+action+'</article>';
-  if(id===TP)return '<article class="tp-seat"'+common+'><div class="tp-seat-face">'+img+'</div>'+label+note+action+'</article>';
-  if(id===BD)return '<article class="bd-bubble"'+common+'><div class="bd-bubble-text">'+label+note+'</div><div class="bd-bubble-face">'+img+'</div>'+action+'</article>';
-  if(id==='02-scrapbook')return '<article class="scrap-social"'+common+'><div class="scrap-social-face">'+img+'</div><div class="scrap-social-caption">'+label+note+action+'</div></article>';
-  if(id==='03-school-festival')return '<article class="school-social"'+common+'><span>'+num(i)+'</span>'+img+'<div>'+label+note+action+'</div></article>';
-  if(id==='04-museum-editorial')return '<article class="museum-social"'+common+'><span>COMMUNITY '+num(i)+'</span><div>'+label+note+action+'</div>'+img+'</article>';
-  if(id==='05-live-poster')return '<article class="live-social'+(img?' has-image':'')+'"'+common+'>'+img+'<div><span>FOLLOW / JOIN</span>'+label+note+action+'</div></article>';
-  if(id==='06-expo-catalogue')return '<article class="expo-social"'+common+'><span>C-'+num(i)+'</span>'+img+'<div>'+label+note+'</div>'+action+'</article>';
+  const adapter=communityMarkupAdapterFor(id);
+  if(adapter)return adapter({common,img,label,note,action,n:num(i)});
   return '<article class="kimetsu-social"'+common+'>'+img+'<div>'+label+note+action+'</div></article>';
 }
-
 
 export function quickMarkup({state,x,i,esc}) {
   const id=tid(state);if(usesBase(id))return '';

@@ -1174,3 +1174,14 @@
 - 验证：typecheck；component-adapters / template-component-systems / template-parity / template-03-unified **19 通过**；
   cloud npm test **71** + budgets。
 - 19B 剩余：适配器模块其余 10 个组件函数仍含模板分支；本轮的 2 个组件已完成真正的按模板 registry 分发。
+## 70. 19B（继续）· community / sponsor 组件注册化（2026-12-22）
+
+- 新增模板层冻结注册表：
+  - `component-adapters/community-markup-registry.js`（9 renderer + shared fallback）
+  - `component-adapters/sponsor-markup-registry.js`（8 renderer + shared fallback）
+- `communityMarkup` / `sponsorMarkup` 去除 if-id 链，统一公共 attrs/field 后通过 `*AdapterFor(id)` 分发；
+  未注册模板仍走原 kimetsu / variant-sponsor fallback。`quickMarkup`/`mapLinkMarkup` 上一轮已注册。
+- `component-adapter-registry.test.mjs` 新增注册键数/冻结/示例输出与 fallback 断言；unit **194 通过**。
+- 验证：typecheck；component-adapters / template-component-systems / template-parity / live-and-tea **41 通过**；
+  cloud npm test **71** + budgets。
+- 19B 进度：12 个组件函数中的 quick/mapLink/community/sponsor 4 个已注册化；其余 8 个仍含模板分支。
