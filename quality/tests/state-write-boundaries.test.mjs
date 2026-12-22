@@ -7,7 +7,7 @@ import {fileURLToPath} from 'node:url';
 const editorDir = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../../studio/editor');
 // Boot-time resolution is allowed to assemble the initial state. Studio-boot.js
 // is the extracted state loading/normalisation phase of that same exception.
-const bootstrapOnly = new Set(['studio-boot.js', 'studio-state-migration.js', 'studio-startup-state.js', 'studio-chrome.js']);
+const bootstrapOnly = new Set(['studio-boot.js', 'studio-state-migration.js', 'studio-startup-state.js', 'studio-chrome.js', 'history-compat.js']);
 
 test('runtime editor modules never assign state directly', () => {
   const violations = [];

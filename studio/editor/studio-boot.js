@@ -6,7 +6,7 @@ import {bookmarkedDraft} from '/studio/editor/studio-admin-cache.js';
 import {loadPublishRecord} from '/studio/editor/studio-publish-record.js';
 import {resolveCloudProject,loadSwitchedDraft} from '/studio/editor/studio-cloud-bootstrap.js';
 import {uid} from '/studio/editor/studio-text-utils.js';
-import {openTemplateDraft,normalizeTemplateState,migrateDeviceImageTwins,migrateProjectState,migrateDemoEventName} from '/studio/editor/history-compat.js';
+import {openTemplateDraft,applyLoadedProjectCompatibility} from '/studio/editor/history-compat.js';
 import {GUIDE_OLD_PLACEHOLDER_TEXT,CUSTOM_PAGE_LAYOUTS} from '/studio/editor/studio-constants.js';
 import {markBoot} from '/studio/editor/boot-state.js';
 
@@ -98,14 +98,9 @@ export async function loadStudioBoot(){
     if(bookmark||remoteTemplateId===activeTemplate.id)next.searchParams.set('template',activeTemplate.id);
     if(next.href!==location.href)history.replaceState(null,'',next.href);
   }
-  state=normalizeTemplateState(state,{activeTemplate,projectId,hasSavedProject,initialProjectName,migrateDemoEventName});
-  if(migrateDeviceImageTwins(state)&&!storagePending){if(!cloudBoot.error)markLocalDirty();if(!writeJson(STORAGE,state))console.warn('[OnlyEvent]','project state not saved')}
+  state=applyLoadedProjectCompatibility(state,{activeTemplate,projectId,hasSavedProject,initialProjectName,storagePending,cloudBoot,markLocalDirty,writeJson,STORAGE,uid,customPageLayouts:CUSTOM_PAGE_LAYOUTS,guideOldPlaceholderText:GUIDE_OLD_PLACEHOLDER_TEXT});
   publishRecord=loadPublishRecord(PUBLISH_STORAGE);
-  state=migrateProjectState({state,template:activeTemplate,storageKey:STORAGE,writeJson:storagePending?()=>false:writeJson,uid,customPageLayouts:CUSTOM_PAGE_LAYOUTS,guideOldPlaceholderText:GUIDE_OLD_PLACEHOLDER_TEXT});
   markBoot('state-ready');
-  (state.guests||[]).forEach(guest=>{delete guest.attendanceNote});
-  // Older editors use this marker to identify migrated projects.
-  if(Number(state.customPagesReset || 0)<1)state.customPagesReset=1;
   return {
     activeTemplate,projectId,embedPreview,STORAGE,PUBLISH_STORAGE,ORIGIN,state,publishRecord,
     hasSavedProject,storagePending,cloudBoot,

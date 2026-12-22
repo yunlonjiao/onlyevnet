@@ -1121,3 +1121,14 @@
   使 Node unit 可使用真实常量和真实模板 defaults 做迁移回归。
 - 新增 `docs/legacy-project-migration-matrix.md` 旧字段→新字段与保留规则矩阵。
 - 验证：unit **191 通过**（+2）；typecheck 通过。
+## 65. 20A（继续）· loaded-project 兼容迁移顺序收敛进 history-compat（2026-12-22）
+
+- `history-compat.js` 新增 `applyLoadedProjectCompatibility(state, deps)`，固定顺序执行：
+  `normalizeTemplateState` → `migrateDeviceImageTwins`（有变化且非 storagePending 时由 boot 回调标记 dirty/writeJson）
+  → `migrateProjectState` → 删除 guest.attendanceNote → 写 customPagesReset marker。
+- `studio-boot.js` 不再逐个 import/编排 4 个 legacy 步骤；只调用该单一函数并传入原有 storage callbacks，消息/失败语义保持。
+- `state-write-boundaries.test` 把 history-compat 列入 boot-time assembly allowlist（这是 oracle 的 boot-time 迁移边界，不是运行期 controller）。
+- 新增 history-compat 测试：确认固定顺序函数保留 profile override、行旧公告→ribbonItems、清理 attendanceNote、customPagesReset 写入；
+  unit **192 通过**（+1）。
+- 验证：typecheck；浏览器 boot-state/cloud-boot-timeout/first-run **7 通过**；cloud npm test **71** + budgets。
+- 20A 仍剩：`openTemplateDraft` 在 parse 阶段的调用仍由 boot/cloud-bootstrap 保留（已统一从 history-compat 导入），大迁移函数内部更多版本步骤未拆表。
