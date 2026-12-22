@@ -1,3 +1,4 @@
+import {templateAdapterOverride} from './template-extension.js';
 // Per-template community/social card adapters.
 export const communityMarkupRegistry=Object.freeze({
   '03-creator-market':({common,img,label,note,action})=>'<article class="cm-social"'+common+'><div class="cm-social-avatar">'+img+'</div><div class="cm-social-text">'+label+note+'</div>'+action+'</article>',
@@ -12,5 +13,7 @@ export const communityMarkupRegistry=Object.freeze({
 });
 
 export function communityMarkupAdapterFor(id){
+  const override=templateAdapterOverride(id,'communityMarkup');
+  if(override)return override;
   return Object.hasOwn(communityMarkupRegistry,id)?communityMarkupRegistry[id]:null;
 }

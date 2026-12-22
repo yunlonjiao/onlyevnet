@@ -1,3 +1,4 @@
+import {templateAdapterOverride} from './template-extension.js';
 // Per-template guest adapters.
 export const guestMarkupRegistry=Object.freeze({
   "06-band-live":({common,img,guestType,role,name,worksBlock,introBlock,social,related,i,num})=>'<article class="bl-band guest-type-'+guestType+'"'+common+'><div class="bl-band-no">'+num(i)+'</div><div class="bl-band-photo">'+img+'</div><div class="bl-band-copy">'+role+name+worksBlock+introBlock+social+related+'</div></article>',
@@ -11,5 +12,7 @@ export const guestMarkupRegistry=Object.freeze({
 });
 
 export function guestMarkupAdapterFor(id){
+  const override=templateAdapterOverride(id,'guestMarkup');
+  if(override)return override;
   return Object.hasOwn(guestMarkupRegistry,id)?guestMarkupRegistry[id]:null;
 }

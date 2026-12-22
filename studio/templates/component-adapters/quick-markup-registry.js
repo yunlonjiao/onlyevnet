@@ -1,3 +1,4 @@
+import {templateAdapterOverride} from './template-extension.js';
 // Per-template quick-access adapters. The shared dispatcher provides the
 // common link attributes and only asks this registry for a template renderer.
 export const quickMarkupRegistry=Object.freeze({
@@ -12,5 +13,7 @@ export const quickMarkupRegistry=Object.freeze({
 });
 
 export function quickMarkupAdapterFor(id){
+  const override=templateAdapterOverride(id,'quickMarkup');
+  if(override)return override;
   return Object.hasOwn(quickMarkupRegistry,id)?quickMarkupRegistry[id]:null;
 }

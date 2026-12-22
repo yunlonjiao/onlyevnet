@@ -1,3 +1,4 @@
+import {templateAdapterOverride} from './template-extension.js';
 // Per-template directory product card adapters.
 export const productMarkupRegistry=Object.freeze({
   '03-creator-market':({common,img,name,bNo,bName,tag,wish})=>'<article class="cm-product"'+common+'><div class="cm-product-thumb">'+img+'</div><div class="cm-product-meta">'+name+'<small>'+bNo+' · '+bName+'</small><footer>'+tag+wish+'</footer></div></article>',
@@ -9,5 +10,7 @@ export const productMarkupRegistry=Object.freeze({
 });
 
 export function productMarkupAdapterFor(id){
+  const override=templateAdapterOverride(id,'productMarkup');
+  if(override)return override;
   return Object.hasOwn(productMarkupRegistry,id)?productMarkupRegistry[id]:null;
 }

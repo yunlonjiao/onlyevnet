@@ -1,3 +1,4 @@
+import {templateAdapterOverride} from './template-extension.js';
 // Per-template booth directory card adapters.
 export const boothMarkupRegistry=Object.freeze({
   '03-creator-market':({common,logo,name,no,type,intro,buttons})=>'<article class="cm-booth"'+common+'><div class="cm-booth-face">'+logo+'</div><div class="cm-booth-body"><div class="cm-booth-top">'+name+no+'</div>'+type+intro+'<footer>'+buttons+'</footer></div></article>',
@@ -9,5 +10,7 @@ export const boothMarkupRegistry=Object.freeze({
 });
 
 export function boothMarkupAdapterFor(id){
+  const override=templateAdapterOverride(id,'boothMarkup');
+  if(override)return override;
   return Object.hasOwn(boothMarkupRegistry,id)?boothMarkupRegistry[id]:null;
 }

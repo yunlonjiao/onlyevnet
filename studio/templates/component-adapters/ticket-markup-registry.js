@@ -1,3 +1,4 @@
+import {templateAdapterOverride} from './template-extension.js';
 // Per-template ticket adapters.
 export const ticketMarkupRegistry=Object.freeze({
   "03-creator-market":({common,name,price,gift,note,image,i,num})=>'<article class="ticket cm-ticket"'+common+'><span class="cm-ticket-badge">入场</span><div class="cm-ticket-body">'+name+gift+note+'</div>'+(image||'')+'</article>',
@@ -12,5 +13,7 @@ export const ticketMarkupRegistry=Object.freeze({
 });
 
 export function ticketMarkupAdapterFor(id){
+  const override=templateAdapterOverride(id,'ticketMarkup');
+  if(override)return override;
   return Object.hasOwn(ticketMarkupRegistry,id)?ticketMarkupRegistry[id]:null;
 }

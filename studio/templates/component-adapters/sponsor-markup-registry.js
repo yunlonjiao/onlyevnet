@@ -1,3 +1,4 @@
+import {templateAdapterOverride} from './template-extension.js';
 // Per-template sponsor card adapters. Unknown variants keep the shared fallback.
 export const sponsorMarkupRegistry=Object.freeze({
   '05-live-poster':({common,logo,name,action})=>'<article class="sponsor-card ls-sponsor"'+common+'>'+logo+name+action+'</article>',
@@ -11,5 +12,7 @@ export const sponsorMarkupRegistry=Object.freeze({
 });
 
 export function sponsorMarkupAdapterFor(id){
+  const override=templateAdapterOverride(id,'sponsorMarkup');
+  if(override)return override;
   return Object.hasOwn(sponsorMarkupRegistry,id)?sponsorMarkupRegistry[id]:null;
 }

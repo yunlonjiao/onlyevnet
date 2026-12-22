@@ -1,3 +1,4 @@
+import {templateAdapterOverride} from './template-extension.js';
 // Per-template activity adapters.
 export const activityMarkupRegistry=Object.freeze({
   "06-band-live":({id,state,x,i,field,esc,image,scheduleInfo,venueInfo,guestHtml,action,modules,type,typeLabel,common,title,summary,body,meta,num}) => {
@@ -34,5 +35,7 @@ export const activityMarkupRegistry=Object.freeze({
 });
 
 export function activityMarkupAdapterFor(id){
+  const override=templateAdapterOverride(id,'activityMarkup');
+  if(override)return override;
   return Object.hasOwn(activityMarkupRegistry,id)?activityMarkupRegistry[id]:null;
 }

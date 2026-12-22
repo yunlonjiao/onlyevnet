@@ -1543,3 +1543,11 @@
   fixes05 20 rules，fixes06 30 rules，mobile-fixes-tea 5 rules，mobile-fixes 2 rules。
 - 每 rule 记录 context、selector、declarations、exactOwnerFiles；未找到 exact owner 的规则列为人工级联/组件审查候选，**不视为可删除**。
 - 未改任何 CSS/模板/视觉，只建立 27A 审计基线；27B 逐条回填组件与视觉验证后再删除。
+## 110. 26A（扩展钩子）· 第九模板可自带组件 adapter 覆盖（2026-12-23）
+
+- 新增 `studio/templates/component-adapters/template-extension.js`：
+  `defineTemplateAdapters(templateId,adapters)` 冻结贡献；`registerTemplateAdapters`；`templateAdapterOverride(id,name)`；测试用 reset。
+- 12 个 component registry 的 `*AdapterFor(id)` 在查官方 frozen registry 前先查该模板显式贡献的 adapter；官方8模板表不变，fallback 不变。
+- 新增 unit：注册独立 `09-extension-test` 的 guestMarkup 覆盖，`guestMarkup` 直接产出新模板 markup，不影响 01-ip-only fallback；reset 后覆盖移除。
+- 验证：unit **216**；component-adapters + template-component-systems **8 通过**；architecture OK。
+- 26A 仅为扩展钩子第一片：现有12类的官方 entries 仍集中公共 registry；26B 的完整第九模板（注册/切换/共享数据/预览/导出）尚未完成。

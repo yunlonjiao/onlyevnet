@@ -1,3 +1,4 @@
+import {templateAdapterOverride} from './template-extension.js';
 // Per-template guide card adapters.
 export const guideMarkupRegistry=Object.freeze({
   '03-creator-market':({common,n,label,title,text,navigation,image})=>'<article class="cm-guide"'+common+'><div class="cm-guide-icon">'+n+'</div><div class="cm-guide-body"><small>'+label+'</small><h3>'+title+'</h3>'+text+navigation+'</div>'+image+'</article>',
@@ -13,5 +14,7 @@ export const guideMarkupRegistry=Object.freeze({
 });
 
 export function guideMarkupAdapterFor(id){
+  const override=templateAdapterOverride(id,'guideMarkup');
+  if(override)return override;
   return Object.hasOwn(guideMarkupRegistry,id)?guideMarkupRegistry[id]:null;
 }

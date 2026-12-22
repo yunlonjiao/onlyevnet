@@ -1,3 +1,4 @@
+import {templateAdapterOverride} from './template-extension.js';
 // Per-template update/announcement row adapters.
 export const updateMarkupRegistry=Object.freeze({
   '03-creator-market':({common,date,title})=>'<a class="cm-update"'+common+'><span class="cm-update-tag">公告</span>'+title+'<time>'+date+'</time></a>',
@@ -12,5 +13,7 @@ export const updateMarkupRegistry=Object.freeze({
 });
 
 export function updateMarkupAdapterFor(id){
+  const override=templateAdapterOverride(id,'updateMarkup');
+  if(override)return override;
   return Object.hasOwn(updateMarkupRegistry,id)?updateMarkupRegistry[id]:null;
 }

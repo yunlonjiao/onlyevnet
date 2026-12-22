@@ -1,3 +1,4 @@
+import {templateAdapterOverride} from './template-extension.js';
 // Per-template schedule adapters.
 export const scheduleMarkupRegistry=Object.freeze({
   "06-band-live":({id,state,x,i,field,esc,day,area,endTime,guestHtml,planLink,reg,time,end,common,title,detail,stage,num}) => {
@@ -27,5 +28,7 @@ export const scheduleMarkupRegistry=Object.freeze({
 });
 
 export function scheduleMarkupAdapterFor(id){
+  const override=templateAdapterOverride(id,'scheduleMarkup');
+  if(override)return override;
   return Object.hasOwn(scheduleMarkupRegistry,id)?scheduleMarkupRegistry[id]:null;
 }

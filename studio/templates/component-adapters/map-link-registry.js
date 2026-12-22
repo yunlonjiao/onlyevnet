@@ -1,3 +1,4 @@
+import {templateAdapterOverride} from './template-extension.js';
 // Per-template venue-map link adapters. The shared dispatcher owns link/item
 // attributes and falls back to the original kimetsu markup when unregistered.
 export const mapLinkRegistry=Object.freeze({
@@ -13,5 +14,7 @@ export const mapLinkRegistry=Object.freeze({
 });
 
 export function mapLinkAdapterFor(id){
+  const override=templateAdapterOverride(id,'mapLink');
+  if(override)return override;
   return Object.hasOwn(mapLinkRegistry,id)?mapLinkRegistry[id]:null;
 }
