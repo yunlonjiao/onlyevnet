@@ -1,0 +1,462 @@
+{
+  "generatedBy": "quality/scripts/audit-css-patch-layers.mjs",
+  "note": "Exact selector ownership inventory only. A missing exact owner is a candidate for manual cascade/component review, not proof the rule is dead.",
+  "layers": {
+    "studio/renderer/runtime-style/fixes05-runtime-fixes.css": {
+      "ruleCount": 20,
+      "declarations": 74,
+      "exactOwnerRefs": 2,
+      "rules": [
+        {
+          "context": "",
+          "selector": "html[data-oe-template=\"05-live-poster\"] #home-guide .guide-detail-grid,html[data-oe-template=\"06-band-live\"] #home-guide .guide-detail-grid",
+          "body": "display:grid;grid-template-columns:1fr;gap:14px",
+          "declarations": 3,
+          "exactOwnerFiles": []
+        },
+        {
+          "context": "",
+          "selector": "html[data-oe-template=\"05-live-poster\"] .guest-related-note",
+          "body": "display:block",
+          "declarations": 1,
+          "exactOwnerFiles": []
+        },
+        {
+          "context": "",
+          "selector": "html[data-oe-template=\"05-live-poster\"] .guest-related-note,html[data-oe-template=\"06-band-live\"] .guest-related-note,.guest-note.guest-related-note",
+          "body": "background:#f7eddc;border:1px solid #e3d1b8;border-radius:10px;color:#3a2b22;margin-top:10px",
+          "declarations": 5,
+          "exactOwnerFiles": []
+        },
+        {
+          "context": "",
+          "selector": "html[data-oe-template=\"05-live-poster\"] .guest-related-note *,html[data-oe-template=\"06-band-live\"] .guest-related-note *",
+          "body": "color:#3a2b22",
+          "declarations": 1,
+          "exactOwnerFiles": []
+        },
+        {
+          "context": "",
+          "selector": "html[data-oe-template=\"05-live-poster\"] .guest-related-note,html[data-oe-template=\"06-band-live\"] .guest-related-note",
+          "body": "padding:10px 12px;font-size:11px;line-height:1.45;max-width:none",
+          "declarations": 4,
+          "exactOwnerFiles": [
+            "studio/templates/05-live-poster/styles/warmStage.css"
+          ]
+        },
+        {
+          "context": "",
+          "selector": "html[data-oe-template=\"05-live-poster\"] .guest-related-note b,html[data-oe-template=\"06-band-live\"] .guest-related-note b",
+          "body": "font-size:10px;letter-spacing:.06em;display:block;margin-bottom:6px;font-weight:800",
+          "declarations": 5,
+          "exactOwnerFiles": []
+        },
+        {
+          "context": "",
+          "selector": "html[data-oe-template=\"05-live-poster\"] .guest-related-note a,html[data-oe-template=\"06-band-live\"] .guest-related-note a",
+          "body": "display:inline-flex;align-items:center;padding:4px 8px;margin:0 6px 6px 0;border:1px solid #e3d1b8;border-radius:999px;background:#fffaf0;font-size:10px;line-height:1;color:#3a2b22;max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis",
+          "declarations": 14,
+          "exactOwnerFiles": []
+        },
+        {
+          "context": "",
+          "selector": "html[data-oe-template=\"05-live-poster\"] .guest-related-links,html[data-oe-template=\"06-band-live\"] .guest-related-links",
+          "body": "display:flex;flex-wrap:wrap;gap:6px",
+          "declarations": 3,
+          "exactOwnerFiles": []
+        },
+        {
+          "context": "",
+          "selector": "html[data-oe-template=\"05-live-poster\"] #home-guide .guide-detail-content,html[data-oe-template=\"06-band-live\"] #home-guide .guide-detail-content",
+          "body": "display:block;grid-template-columns:1fr",
+          "declarations": 2,
+          "exactOwnerFiles": []
+        },
+        {
+          "context": "",
+          "selector": "html[data-oe-template=\"05-live-poster\"] #home-guide .guide-card,html[data-oe-template=\"06-band-live\"] #home-guide .guide-card",
+          "body": "width:100%;max-width:none;margin:0 0 14px",
+          "declarations": 3,
+          "exactOwnerFiles": [
+            "studio/templates/05-live-poster/styles/warmStage.css"
+          ]
+        },
+        {
+          "context": "",
+          "selector": "html[data-oe-template=\"05-live-poster\"] #home-guide .guide-card, html[data-oe-template=\"06-band-live\"] #home-guide .guide-card",
+          "body": "display:flex;flex-direction:column;gap:10px",
+          "declarations": 3,
+          "exactOwnerFiles": []
+        },
+        {
+          "context": "",
+          "selector": "html[data-oe-template=\"05-live-poster\"] #home-guide .guide-access-media, html[data-oe-template=\"06-band-live\"] #home-guide .guide-access-media",
+          "body": "order:-1;width:100%;margin:0",
+          "declarations": 3,
+          "exactOwnerFiles": []
+        },
+        {
+          "context": "",
+          "selector": "html[data-oe-template=\"05-live-poster\"] #home-guide .guide-access-media img, html[data-oe-template=\"06-band-live\"] #home-guide .guide-access-media img",
+          "body": "width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;border-radius:12px;display:block",
+          "declarations": 6,
+          "exactOwnerFiles": []
+        },
+        {
+          "context": "",
+          "selector": "html[data-oe-template=\"05-live-poster\"] #home-guide .guide-access-media-empty, html[data-oe-template=\"06-band-live\"] .guide-access-media-empty",
+          "body": "display:none",
+          "declarations": 1,
+          "exactOwnerFiles": []
+        },
+        {
+          "context": "",
+          "selector": "html[data-oe-template=\"05-live-poster\"] #home-guide .guide-venue-nav, html[data-oe-template=\"06-band-live\"] #home-guide .guide-venue-nav",
+          "body": "align-self:flex-start;margin-top:2px",
+          "declarations": 2,
+          "exactOwnerFiles": []
+        },
+        {
+          "context": "",
+          "selector": "html[data-oe-template=\"05-live-poster\"] .live-pass .ticket-gift-image, html[data-oe-template=\"06-band-live\"] .live-pass .ticket-gift-image",
+          "body": "width:120px;max-width:120px;align-self:center;margin:0 18px 0 0",
+          "declarations": 4,
+          "exactOwnerFiles": []
+        },
+        {
+          "context": "",
+          "selector": "html[data-oe-template=\"05-live-poster\"] .live-pass .ticket-gift-image img, html[data-oe-template=\"06-band-live\"] .live-pass .ticket-gift-image img",
+          "body": "width:120px;height:90px;aspect-ratio:4/3;object-fit:cover;border-radius:8px",
+          "declarations": 5,
+          "exactOwnerFiles": []
+        },
+        {
+          "context": "",
+          "selector": "html[data-oe-template=\"05-live-poster\"] #tickets [data-ticket-settings], html[data-oe-template=\"06-band-live\"] #tickets [data-ticket-settings]",
+          "body": "margin-top:20px",
+          "declarations": 1,
+          "exactOwnerFiles": []
+        },
+        {
+          "context": "",
+          "selector": "html[data-oe-template=\"05-live-poster\"] #home-guests .guest-image, html[data-oe-template=\"06-band-live\"] #home-guests .guest-image",
+          "body": "width:100%;max-width:180px;aspect-ratio:3/4;overflow:hidden;border-radius:12px",
+          "declarations": 5,
+          "exactOwnerFiles": []
+        },
+        {
+          "context": "",
+          "selector": "html[data-oe-template=\"05-live-poster\"] #home-guests .guest-image img, html[data-oe-template=\"06-band-live\"] #home-guests .guest-image img",
+          "body": "width:100%;height:100%;object-fit:cover",
+          "declarations": 3,
+          "exactOwnerFiles": []
+        }
+      ]
+    },
+    "studio/renderer/runtime-style/fixes06-runtime-fixes.css": {
+      "ruleCount": 30,
+      "declarations": 67,
+      "exactOwnerRefs": 2,
+      "rules": [
+        {
+          "context": "",
+          "selector": "html[data-oe-template=\"06-band-live\"] .guest-related-note",
+          "body": "display:none",
+          "declarations": 1,
+          "exactOwnerFiles": [
+            "studio/templates/06-band-live/styles/bandPalettes.css"
+          ]
+        },
+        {
+          "context": "",
+          "selector": "html[data-oe-template=\"06-band-live\"] #map-home,html[data-oe-template=\"06-band-live\"] .bl-map",
+          "body": "border:0",
+          "declarations": 1,
+          "exactOwnerFiles": []
+        },
+        {
+          "context": "",
+          "selector": "html[data-oe-template=\"06-band-live\"] .hero-art .kv",
+          "body": "filter:none",
+          "declarations": 1,
+          "exactOwnerFiles": [
+            "studio/renderer/runtime-style/fix-mobile.css"
+          ]
+        },
+        {
+          "context": "",
+          "selector": "html[data-oe-template=\"06-band-live\"] .ticket",
+          "body": "display:flex;align-items:center;gap:18px",
+          "declarations": 3,
+          "exactOwnerFiles": []
+        },
+        {
+          "context": "",
+          "selector": "html[data-oe-template=\"06-band-live\"] .ticket .live-pass-copy,html[data-oe-template=\"06-band-live\"] .ticket>div:first-child",
+          "body": "order:1",
+          "declarations": 1,
+          "exactOwnerFiles": []
+        },
+        {
+          "context": "",
+          "selector": "html[data-oe-template=\"06-band-live\"] .ticket .ticket-gift-image",
+          "body": "order:8;margin-left:auto",
+          "declarations": 2,
+          "exactOwnerFiles": []
+        },
+        {
+          "context": "",
+          "selector": "html[data-oe-template=\"06-band-live\"] .bl-set",
+          "body": "display:grid;grid-template-columns:120px minmax(0,1fr);gap:18px;padding:18px 0;border-bottom:1px solid #17171c",
+          "declarations": 5,
+          "exactOwnerFiles": []
+        },
+        {
+          "context": "",
+          "selector": "html[data-oe-template=\"06-band-live\"] .bl-set-time strong",
+          "body": "font-size:28px;font-weight:900",
+          "declarations": 2,
+          "exactOwnerFiles": []
+        },
+        {
+          "context": "",
+          "selector": "html[data-oe-template=\"06-band-live\"] .bl-set-body b",
+          "body": "font-size:22px",
+          "declarations": 1,
+          "exactOwnerFiles": []
+        },
+        {
+          "context": "",
+          "selector": "html[data-oe-template=\"06-band-live\"] .bl-ticket",
+          "body": "display:flex;align-items:center;gap:22px",
+          "declarations": 3,
+          "exactOwnerFiles": []
+        },
+        {
+          "context": "",
+          "selector": "html[data-oe-template=\"06-band-live\"] .bl-ticket-tag",
+          "body": "order:0;min-width:96px",
+          "declarations": 2,
+          "exactOwnerFiles": []
+        },
+        {
+          "context": "",
+          "selector": "html[data-oe-template=\"06-band-live\"] .bl-ticket-main",
+          "body": "order:1;flex:1 1 auto;min-width:0",
+          "declarations": 3,
+          "exactOwnerFiles": []
+        },
+        {
+          "context": "",
+          "selector": "html[data-oe-template=\"06-band-live\"] .bl-ticket .ticket-gift-image",
+          "body": "order:2;margin:0",
+          "declarations": 2,
+          "exactOwnerFiles": []
+        },
+        {
+          "context": "",
+          "selector": "html[data-oe-template=\"06-band-live\"] .bl-ticket-price",
+          "body": "order:3;margin-left:0;min-width:120px;text-align:right",
+          "declarations": 4,
+          "exactOwnerFiles": []
+        },
+        {
+          "context": "",
+          "selector": "html[data-oe-template=\"06-band-live\"] .bl-map",
+          "body": "grid-template-columns:1fr;border:0",
+          "declarations": 2,
+          "exactOwnerFiles": []
+        },
+        {
+          "context": "",
+          "selector": "html[data-oe-template=\"06-band-live\"] .bl-map-frame",
+          "body": "border:0;margin:0",
+          "declarations": 2,
+          "exactOwnerFiles": []
+        },
+        {
+          "context": "",
+          "selector": "html[data-oe-template=\"06-band-live\"] .bl-map-links,html[data-oe-template=\"06-band-live\"] .bl-map-routes,html[data-oe-template=\"06-band-live\"] .bl-routes",
+          "body": "display:none",
+          "declarations": 1,
+          "exactOwnerFiles": []
+        },
+        {
+          "context": "",
+          "selector": "html[data-oe-template=\"06-band-live\"] #activities",
+          "body": "display:block;height:auto",
+          "declarations": 2,
+          "exactOwnerFiles": []
+        },
+        {
+          "context": "",
+          "selector": "html[data-oe-template=\"06-band-live\"] #activities .section-back",
+          "body": "display:none",
+          "declarations": 1,
+          "exactOwnerFiles": []
+        },
+        {
+          "context": "",
+          "selector": "html[data-oe-template=\"06-band-live\"] .bl-setlist",
+          "body": "display:grid;gap:4px;margin-top:8px",
+          "declarations": 3,
+          "exactOwnerFiles": []
+        },
+        {
+          "context": "",
+          "selector": "html[data-oe-template=\"06-band-live\"] .bl-setlist span",
+          "body": "display:block;font-size:13px;font-weight:700;color:#3a2b22;line-height:1.5",
+          "declarations": 5,
+          "exactOwnerFiles": []
+        },
+        {
+          "context": "@media(min-width:761px)",
+          "selector": "html[data-oe-template=\"06-band-live\"] .hero",
+          "body": "padding-top:0;margin-top:0",
+          "declarations": 2,
+          "exactOwnerFiles": []
+        },
+        {
+          "context": "@media(min-width:761px)",
+          "selector": "html[data-oe-template=\"06-band-live\"] .hero-grid",
+          "body": "align-items:start",
+          "declarations": 1,
+          "exactOwnerFiles": []
+        },
+        {
+          "context": "@media(min-width:761px)",
+          "selector": "html[data-oe-template=\"06-band-live\"] .hero-art",
+          "body": "margin-top:0;align-self:start",
+          "declarations": 2,
+          "exactOwnerFiles": []
+        },
+        {
+          "context": "@media(min-width:761px)",
+          "selector": "html[data-oe-template=\"06-band-live\"] .hero-art::before",
+          "body": "display:none",
+          "declarations": 1,
+          "exactOwnerFiles": []
+        },
+        {
+          "context": "",
+          "selector": "html[data-oe-template=\"06-band-live\"] .hero-art,html[data-oe-template=\"06-band-live\"] .hero-art .kv",
+          "body": "aspect-ratio:4/5;height:auto;max-height:none",
+          "declarations": 3,
+          "exactOwnerFiles": []
+        },
+        {
+          "context": "@media(min-width:1001px)",
+          "selector": "html[data-oe-template=\"06-band-live\"] body",
+          "body": "overflow:hidden",
+          "declarations": 1,
+          "exactOwnerFiles": []
+        },
+        {
+          "context": "@media(min-width:1001px)",
+          "selector": "html[data-oe-template=\"06-band-live\"] .bl-split",
+          "body": "height:100vh;overflow:hidden",
+          "declarations": 2,
+          "exactOwnerFiles": []
+        },
+        {
+          "context": "@media(min-width:1001px)",
+          "selector": "html[data-oe-template=\"06-band-live\"] .bl-bill",
+          "body": "position:static;height:100vh;overflow:auto;align-self:start",
+          "declarations": 4,
+          "exactOwnerFiles": []
+        },
+        {
+          "context": "@media(min-width:1001px)",
+          "selector": "html[data-oe-template=\"06-band-live\"] .bl-sheet",
+          "body": "height:100vh;overflow-y:auto;overscroll-behavior:contain;scrollbar-gutter:stable",
+          "declarations": 4,
+          "exactOwnerFiles": []
+        }
+      ]
+    },
+    "studio/renderer/runtime-style/mobile-fixes-tea.css": {
+      "ruleCount": 5,
+      "declarations": 33,
+      "exactOwnerRefs": 5,
+      "rules": [
+        {
+          "context": "@media(max-width:820px)",
+          "selector": ".tp-site .nav",
+          "body": "height:auto;padding:14px 0 0;background:#fffdf8;border-bottom:3px solid var(--tp-brown)",
+          "declarations": 4,
+          "exactOwnerFiles": [
+            "studio/templates/07-tea-party/styles/referenceStyle.css",
+            "studio/templates/07-tea-party/styles/style.css"
+          ]
+        },
+        {
+          "context": "@media(max-width:820px)",
+          "selector": ".tp-site .nav .wrap",
+          "body": "display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:8px 18px;height:auto",
+          "declarations": 6,
+          "exactOwnerFiles": [
+            "studio/templates/07-tea-party/styles/menuStyle.css",
+            "studio/templates/07-tea-party/styles/referenceStyle.css",
+            "studio/templates/07-tea-party/styles/style.css"
+          ]
+        },
+        {
+          "context": "@media(max-width:820px)",
+          "selector": ".tp-site .nav .brand",
+          "body": "margin:0 auto;flex:0 0 auto;max-width:72%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap",
+          "declarations": 6,
+          "exactOwnerFiles": [
+            "studio/templates/07-tea-party/styles/menuStyle.css"
+          ]
+        },
+        {
+          "context": "@media(max-width:820px)",
+          "selector": ".tp-site .nav .links",
+          "body": "position:static;left:auto;transform:none;order:3;flex:1 1 100%;width:100%;display:flex;justify-content:center;gap:0;margin:0;white-space:normal;overflow:auto;border-top:1px solid var(--tp-line);border-radius:0;padding:0",
+          "declarations": 15,
+          "exactOwnerFiles": [
+            "studio/templates/07-tea-party/styles/menuStyle.css",
+            "studio/templates/07-tea-party/styles/referenceStyle.css",
+            "studio/templates/07-tea-party/styles/style.css"
+          ]
+        },
+        {
+          "context": "@media(max-width:820px)",
+          "selector": ".tp-site .nav .links a",
+          "body": "padding:12px 16px;font-size:12px",
+          "declarations": 2,
+          "exactOwnerFiles": [
+            "studio/templates/07-tea-party/styles/referenceStyle.css",
+            "studio/templates/07-tea-party/styles/style.css"
+          ]
+        }
+      ]
+    },
+    "studio/renderer/runtime-style/mobile-fixes.css": {
+      "ruleCount": 2,
+      "declarations": 2,
+      "exactOwnerRefs": 0,
+      "rules": [
+        {
+          "context": "@media(max-width:720px)",
+          "selector": "html[data-oe-template] :is(#booths .booth-grid,.booth-directory-grid,.product-directory-grid,.lineup-grid,.sponsor-grid)",
+          "body": "grid-template-columns:var(--oe-mobile-grid-columns,repeat(2,minmax(0,1fr)))",
+          "declarations": 1,
+          "exactOwnerFiles": []
+        },
+        {
+          "context": "@media(max-width:820px), (pointer:coarse)",
+          "selector": "html[data-oe-template] .mobile-dock a",
+          "body": "min-width:44px",
+          "declarations": 1,
+          "exactOwnerFiles": []
+        }
+      ]
+    }
+  },
+  "totals": {
+    "rules": 57,
+    "declarations": 176,
+    "exactOwnerRefs": 9
+  }
+}

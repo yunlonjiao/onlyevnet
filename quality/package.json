@@ -21,6 +21,7 @@
     "css:baseline:check": "node ./scripts/capture-css-baseline.mjs --check",
     "audit:state-fields": "node ./scripts/audit-project-state-fields.mjs",
     "measure:mode-switch": "node ./scripts/measure-mode-switch.mjs",
+    "css:patch-audit": "node ./scripts/audit-css-patch-layers.mjs",
     "dup:check": "node ../tools/check-duplication.mjs",
     "architecture": "node ../tools/check-architecture.mjs",
     "build:visitor": "node ../cloud/scripts/build-visitor-runtime.mjs",

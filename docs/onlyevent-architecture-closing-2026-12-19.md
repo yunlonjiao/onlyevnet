@@ -1536,3 +1536,10 @@
 - 审计明确两个仍未显式覆盖的场景：trash→restore→media retention 完整矩阵；表单上传后放弃提交→保留→释放完整矩阵。
 - 现有 cloud 回归（73 通过）使用 node:sqlite + 内存 R2 double；不能当作生产真实并发/故障证明。
 - 28B 因此是“现有证据审计+缺口标注”，未标 complete；后续补两个显式矩阵用例与 28C 多设备同步。
+## 109. 27A · CSS 历史修复层逐规则审计（2026-12-23）
+
+- 新增 `quality/scripts/audit-css-patch-layers.mjs` + `npm run css:patch-audit`，输出 `tools/css-patch-layer-audit.json`。
+- 审计范围：4 个 canonical fix CSS 文件，共 **57 rules / 176 declarations / 9 rules 有完全同名选择器 owner**：
+  fixes05 20 rules，fixes06 30 rules，mobile-fixes-tea 5 rules，mobile-fixes 2 rules。
+- 每 rule 记录 context、selector、declarations、exactOwnerFiles；未找到 exact owner 的规则列为人工级联/组件审查候选，**不视为可删除**。
+- 未改任何 CSS/模板/视觉，只建立 27A 审计基线；27B 逐条回填组件与视觉验证后再删除。
