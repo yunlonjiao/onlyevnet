@@ -1375,3 +1375,11 @@
 - 实测两个视频约 125KB/128KB（test-results 产物，不提交）。
 - 验证：新 spec **2 passed (5.8s)**；这是对第 39 节“未录视频”边界的补齐（其它模板专属动画仍未录）。
 - 目前 smoke 总数为 418（旧 416 + 这 2 项）；上一次完整 `npm run check` 416 通过，新增后仅单独跑新 spec 通过。
+
+## 91. 最终验收 · 含录屏的完整 `npm run check` 通过（2026-12-22）
+
+- 重新运行 `quality: npm run check`（含最新 WebM 录屏 spec）exit 0：
+  - architecture / css:ratchet / css:baseline:check / dup:check / 6×typecheck / contract / unit **203** 全部通过；
+  - 分片浏览器 smoke **418 passed**（105/108/107/98），16.0 分钟，包含 visual-baseline + 2 个 WebM 录屏测试。
+- cloud npm test 71（上一次同一运行时代码，最终验证轮无生产代码改动）。
+- 至此 15C–20B 路线全部实施并验收；保留边界见最终评审文档（Chromium 本地视觉、仅 01/02 动画录屏、flat 持久化兼容形态等）。

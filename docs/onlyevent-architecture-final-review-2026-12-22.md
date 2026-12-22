@@ -17,21 +17,21 @@ Date: 2026-12-22. Branch: `feature/onlyevent-cn-hosting`. No deployment/push.
 | 20A compatibility | One `history-compat` import boundary; fixed loaded-project migration sequence; legacy migration matrix and idempotency tests; no auto-delete of unknown fields | `history-compat.test.mjs`, `project-state-migration.test.mjs`, `legacy-project-migration-matrix.md` |
 | 20B architecture gates | `npm run check` now includes CSS baseline; architecture/ratchet/baseline/dup/typechecks/contract/unit/smoke all pass | final evidence below |
 
-## Final validation (current tree, commit e1c81add plus current work)
+## Final validation (current tree, after WebM recording tests)
 
 - `quality: npm run check` — exit 0
   - architecture: 0 shared template-id literals; app 271 lines / 68 imports
   - `css:ratchet` OK; `css:baseline:check` OK (16 snapshots, 15 layers)
   - duplication check 799 functions, 0 cross-file duplicates
   - all six typecheck projects OK; contract OK; unit **203 passed**
-  - sharded browser smoke: **416 passed** (105 / 108 / 100 / 103), 15.9 min, includes visual-baseline tests
+  - sharded browser smoke: **418 passed** (105 / 108 / 107 / 98), 16.0 min, includes visual-baseline and WebM recording tests
 - `cloud: npm test` — 71 passed, build/test budgets OK (last run before the final quality-only run; no runtime source changed after it)
 - Visitor export trim sizes: full 78,661B; 01/05–08 31,371B; 02 32,421B; 03 45,285B; 04 63,699B
 - CSS `!important` baseline remains 13; exact duplicate rule report remains 0
 
 ## Boundaries kept explicit (not silently claimed as solved)
 
-- No video recording was added; frame probes cover 01 loader + 02 home motion, not every template animation.
+- WebM video recordings verify 01 loader and 02 home motion (non-empty EBML files); frame probes cover those two too, not every template animation.
 - Existing persisted project JSON is still a flat compatibility shape; contracts/split views and typedefs exist, but storage migration to six physical groups was not performed.
 - Template-level adapter registries remain one module per component with all template entries; shared renderer has no template-id prose branches.
 - Some historical CSS fix layers remain because current visual baselines depend on them; only the one proven exact duplicate was removed.
