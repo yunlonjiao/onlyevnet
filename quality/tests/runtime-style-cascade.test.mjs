@@ -44,9 +44,11 @@ test('all migrated runtime-style chunks come from their canonical CSS files',()=
     guideAccessChunk:'guide-access.css', guideCardsChunk:'guide-cards.css', guideEditorialChunk:'guide-editorial.css',
     guideChunk:'guide.css', teaPartyMobileFixes:'mobile-fixes-tea.css', mobileFixesStyle:'mobile-fixes.css',
     standalonePagesChunk:'standalone-pages.css', activityLayoutFixStyle:'activity-layout-fix.css',
-    catalogueBookStyle:'catalogue-book-style.css', mapCarouselStyle:'map-carousel-style.css'
+    catalogueBookStyle:'catalogue-book-style.css', mapCarouselStyle:'map-carousel-style.css',
+    READABLE_TYPE_STYLE_TEMPLATE:'readable-type.css'
   };
   for(const [name,file] of Object.entries(files)){
     assert.equal(defaults[name],readFileSync(new URL('../../studio/renderer/runtime-style/'+file,import.meta.url),'utf8'),name+' != '+file);
   }
+  assert.equal(READABLE_TYPE_STYLE,defaults.READABLE_TYPE_STYLE_TEMPLATE.replaceAll('__READABLE_TARGET__',':where(html:not([data-oe-measuring-type])) .oe-readable-floor:where(:not([data-oe-measuring-type]))'));
 });

@@ -1,0 +1,13 @@
+
+@layer readability {
+  :where(html[data-oe-template] small) {
+    --oe-reading-size:var(--oe-small-size,clamp(12px,.75em,15px));
+  }
+  __READABLE_TARGET__ { --oe-reading-size:clamp(12px,1vw,14px) }
+  @media(min-width:821px) {
+    __READABLE_TARGET__.oe-readable-type { --oe-reading-size:clamp(14px,1.15vw,16px) }
+  }
+  :where(html[data-oe-template] small), __READABLE_TARGET__ {
+    font-size:var(--oe-reading-size)!important;
+  }
+}

@@ -101,7 +101,8 @@ const cssSources=[
   ['standalonePagesChunk','standalone-pages.css'],
   ['activityLayoutFixStyle','activity-layout-fix.css'],
   ['catalogueBookStyle','catalogue-book-style.css'],
-  ['mapCarouselStyle','map-carousel-style.css']
+  ['mapCarouselStyle','map-carousel-style.css'],
+  ['READABLE_TYPE_STYLE_TEMPLATE','readable-type.css']
 ];
 const defaultsPath=new URL('cascade-defaults.js',outDir);
 const defaultsSource=header+cssSources.map(([name,file])=>{

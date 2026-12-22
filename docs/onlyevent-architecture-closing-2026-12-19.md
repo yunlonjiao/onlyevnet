@@ -920,3 +920,13 @@
 - 验证：CSS baseline hash 仍 `B857A267…`；unit **180**；typecheck；三个生成检查（runtime bundle/runtime css/template style）
   通过；cloud npm test **71** + preview 预算通过（preview 大小与上一轮相同，02 仍 220,954B 待核实）。
 - 16B 剩余：`runtime-style-cascade.js` 的 `READABLE_TYPE_STYLE` 动态 CSS 片段；16C 历史补丁清理未开始。
+## 48. 16B 收口 · READABLE_TYPE_STYLE 动态 CSS 模板外置（2026-12-22）
+
+- 将 `runtime-style-cascade.js` 最后的内嵌 CSS 字符串写入 `runtime-style/readable-type.css`，使用
+  `__READABLE_TARGET__` 占位；`generate-runtime-css.mjs` 生成 `READABLE_TYPE_STYLE_TEMPLATE`。
+- `READABLE_TYPE_STYLE = READABLE_TYPE_STYLE_TEMPLATE.replaceAll('__READABLE_TARGET__', READABLE_TARGET)`，
+  实际输出保持 674 chars 原值；`runtime-style-cascade.test.mjs` 增补模板替换后进行对账。
+- 审计结果：studio JS 源中不再有静态 CSS 字符串 export（剩余 `*.generated.js` 与 `styles.js` 的 join/composition 是生成物/组合逻辑）。
+- 验证：CSS baseline hash 仍 `B857A267…`；unit **180**；`generate-runtime-css --check`、runtime bundle check 通过；
+  cloud npm test 71 + budgets 通过。
+- 16B 完成；16C 历史补丁层清理尚未开始（fixes05/06/mobile-fixes 等 CSS 文件现已可直接编辑清理）。

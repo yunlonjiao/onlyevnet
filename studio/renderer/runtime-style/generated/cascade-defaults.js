@@ -3013,3 +3013,17 @@ export const mapCarouselStyle=`
 .map-carousel-controls{position:absolute;left:50%;bottom:14px;transform:translateX(-50%);display:flex;align-items:center;gap:10px;padding:5px 8px;border-radius:999px;background:#000000a0;color:#fff;font-size:12px;font-weight:800;z-index:2}
 .map-carousel-controls button{width:28px;height:28px;border:0;border-radius:50%;background:#ffffff30;color:#fff;font-size:18px;line-height:1;cursor:pointer}
 `;
+export const READABLE_TYPE_STYLE_TEMPLATE=`
+@layer readability {
+  :where(html[data-oe-template] small) {
+    --oe-reading-size:var(--oe-small-size,clamp(12px,.75em,15px));
+  }
+  __READABLE_TARGET__ { --oe-reading-size:clamp(12px,1vw,14px) }
+  @media(min-width:821px) {
+    __READABLE_TARGET__.oe-readable-type { --oe-reading-size:clamp(14px,1.15vw,16px) }
+  }
+  :where(html[data-oe-template] small), __READABLE_TARGET__ {
+    font-size:var(--oe-reading-size)!important;
+  }
+}
+`;

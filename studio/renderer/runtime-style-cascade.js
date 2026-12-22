@@ -2,7 +2,7 @@
    Only this ordered list decides which layer wins; templates provide the values
    for templateStyle / catalogueStyle / mobileTemplateStyle plus the ownership
    table in template-style-plan.js (shared core, activity, runtime fixes). */
-import {SETLIST_LAYOUT_STYLE,META_PILL_STYLE} from './runtime-style/generated/cascade-defaults.js';
+import {SETLIST_LAYOUT_STYLE,META_PILL_STYLE,READABLE_TYPE_STYLE_TEMPLATE} from './runtime-style/generated/cascade-defaults.js';
 export {SETLIST_LAYOUT_STYLE,META_PILL_STYLE};
 export const RUNTIME_STYLE_LAYERS=Object.freeze([
   'previewStyle','sharedStyle','guestStyle','activityStyle','tailStyle',
@@ -13,20 +13,7 @@ export const RUNTIME_STYLE_LAYERS=Object.freeze([
 
 // The reading-size floor takes precedence over unlayered template typography.
 const READABLE_TARGET=':where(html:not([data-oe-measuring-type])) .oe-readable-floor:where(:not([data-oe-measuring-type]))';
-export const READABLE_TYPE_STYLE = `
-@layer readability {
-  :where(html[data-oe-template] small) {
-    --oe-reading-size:var(--oe-small-size,clamp(12px,.75em,15px));
-  }
-  ${READABLE_TARGET} { --oe-reading-size:clamp(12px,1vw,14px) }
-  @media(min-width:821px) {
-    ${READABLE_TARGET}.oe-readable-type { --oe-reading-size:clamp(14px,1.15vw,16px) }
-  }
-  :where(html[data-oe-template] small), ${READABLE_TARGET} {
-    font-size:var(--oe-reading-size)!important;
-  }
-}
-`;
+export const READABLE_TYPE_STYLE = READABLE_TYPE_STYLE_TEMPLATE.replaceAll('__READABLE_TARGET__', READABLE_TARGET);
 
 export function composeRuntimeStyles(slots={}){
   const values={
