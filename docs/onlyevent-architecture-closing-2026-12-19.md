@@ -1139,3 +1139,14 @@
   `previewFallbackTemplateId:'08-birthday'`，app 从 activeTemplate 读取；避免为常量新增 import（app 仍 284 行/70 imports at ceiling）。
 - architecture shared template-id literals **45 → 43**，基线已下调。当前剩余 43：component adapters 35 + template-style-plan 8。
 - 验证：unit **192**；typecheck/architecture；template-02-scrapbook + template-switch **44 通过**；cloud npm test **71** + budgets。
+## 67. 19B（起步）· 模板专属组件适配器移出共享 renderer（2026-12-22）
+
+- 将包含 35 个 template-id 分支的 `studio/renderer/ip-only-component-adapters.js` 移到
+  `studio/templates/ip-only-component-adapters.js`（模板层负责专属组件 markup，不再计入 shared code）。
+- `studio/renderer/ip-only-component-adapters-lazy.js` 动态 import 改走 `/studio/templates/ip-only-component-adapters.js`；
+  旧 renderer 路径保留薄 re-export 兼容（`export * from '../templates/ip-only-component-adapters.js'`）。
+- architecture shared template-id literals **43 → 8**，现仅剩 `studio/renderer/template-style-plan.js` 的 8 个
+  resource-ownership key；基线已下调 warning-free。
+- 验证：unit **192**；typecheck/architecture；component-adapters / template-component-systems / template-parity **11 通过**；
+  cloud npm test **71** + budgets。
+- 19B 仍是起步：适配器仍是一个含多模板分支的模板层模块，尚未拆成每模板注册/按组件注册表。

@@ -1,7 +1,7 @@
 let adapters = null;
 
 export async function loadComponentAdapters() {
-  const load=()=>import('/studio/renderer/ip-only-component-adapters.js');
+  const load=()=>import('/studio/templates/ip-only-component-adapters.js');
   if (!adapters) adapters = await load().catch(()=>load());
   return adapters;
 }

@@ -1,7 +1,6 @@
 {
-  "total": 43,
+  "total": 8,
   "files": {
-    "studio/renderer/ip-only-component-adapters.js": 35,
     "studio/renderer/template-style-plan.js": 8
   }
 }
