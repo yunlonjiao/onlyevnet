@@ -1495,3 +1495,12 @@
 - 重建：full **79,479B**，24 source modules；trimmed 32,181 / 33,231 / 46,095 / 64,517B；split core 14,975B。
 - 验证：unit **215**；booth-navigation / visitor-page-scroll / mode-handoff / lifecycle **19 通过**；cloud **71** + budgets OK。
 - 24A 剩余：directory / media（wishlist、entry-animation、activities、navigation 已拆出）。
+## 104. 24A · visitor directory 模块拆分（2026-12-23）
+
+- 新增 `studio/visitor/directory.js:createVisitorDirectory({$,readWish,visibleDirectory,searchText})`：
+  `apply()` 调用 paintDirectory；`handleClick(event)` 统一处理 directory view tab、view booth products、clear booth filter、
+  reset、search clear、saved toggle、pagination + smooth scroll；entry click 里只保留一个 `if(visitorDirectory.handleClick(e))return`。
+- entry 的 wishlist onChange 改为绑定 visitorDirectory.apply；搜索 input 仍调用 applyDirectory；活动模块绑定在提取后保留并验证。
+- 重建：full **79,471B**，24 source modules；trimmed 32,196 / 33,246 / 46,110 / 64,504B；split core 14,988B。
+- 验证：unit **215**；booth-navigation + lifecycle **16 通过**；checklist-complete + content-stress **28 通过**；cloud **71** + budgets OK。
+- 24A 剩余：media（图片/地图交互）；wishlist / entry-animation / activities / navigation / directory 已拆出。

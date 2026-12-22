@@ -1,4 +1,3 @@
-import {paintDirectory} from '../renderer/directory-view.js';
 import {hasInlineNavigationCapability} from './template-runtime.js';
 import {createVisitorNavigation} from './navigation.js';
 import {showBoothDetail} from '../renderer/booth-detail.js';
@@ -9,6 +8,7 @@ import {paintMapPop} from '../renderer/runtime.js';
 import {createVisitorWishlist} from './wishlist.js';
 import {mountVisitorEntryAnimation} from './entry-animation.js';
 import {createVisitorActivities} from './activities.js';
+import {createVisitorDirectory} from './directory.js';
 import {visibleDirectoryPage,visitorBoothDetailHtml,visitorDirectorySearch} from '../renderer/visitor-state.js';
 
 // Visitor runtime for exported pages and independent previews. Built by
@@ -61,15 +61,14 @@ void import('./features.js').then(({mountVisitorFeatures})=>{
       }
       const hasContent=k=>k==="booths"?(S.booths||[]).length>0:k==="activities"?(S.participation||[]).length>0||(S.schedule||[]).length>0:k==="guests"?(S.guests||[]).length>0:k==="guide"?(S.guide?.items||[]).length>0:k==="community"?(S.socialLinks||[]).some(x=>String(x?.label||"").trim()||String(x?.note||"").trim()||String(x?.url||"").trim()||String(x?.image||"").trim()):k==="ribbon"?(S.ribbonItems||[]).some(x=>String(x?.text||"").trim()):k==="sponsors"?(S.sponsors||[]).some(x=>String(x?.name||"").trim()||String(x?.logo||"").trim()||String(x?.url||"").trim()):true;
       const on=k=>String(k).startsWith("custom-")?standalone.includes(k):fixed.has(k)?true:mods[k]!==false&&hasContent(k);
+      let applyDirectory=()=>{};
       const wishlist=createVisitorWishlist({doc,S,onChange:()=>applyDirectory()});
       const readWish=wishlist.read,paintWish=wishlist.paint,toggleWish=wishlist.toggle;
+      const visitorDirectory=createVisitorDirectory({$,readWish,visibleDirectory,searchText});
+      applyDirectory=visitorDirectory.apply;
       const visitorActivities=createVisitorActivities({doc,qa});
       const revealScheduleRow=visitorActivities.revealScheduleRow,resetActivityFilters=visitorActivities.resetFilters;
 
-      function applyDirectory(){
-        const box=$("#booths .booth-directory-rich");
-        if(box)paintDirectory(box,readWish(),visibleDirectory,searchText);
-      }
       let focusTimer=0;
       function focusPoint(id){const pin=doc.querySelector('.map-pin[data-point-id="'+CSS.escape(id)+'"]');if(!pin)return;clearTimeout(focusTimer);timers.delete(focusTimer);qa(".map-pin.focused").forEach(x=>x.classList.remove("focused"));pin.classList.add("focused");paintMapPop($("#mapPop"),pin);focusTimer=after(()=>{pin.classList.remove("focused");focusTimer=0},1800)}
 
@@ -93,13 +92,7 @@ void import('./features.js').then(({mountVisitorFeatures})=>{
         if(boothCard&&!e.target.closest("button,a,[data-product-lightbox],[data-oe-field]")){e.preventDefault();openBoothDetail(boothCard);return}
         const activityView=e.target.closest("[data-activity-view]");if(activityView){e.preventDefault();visitorActivities.setView(activityView.dataset.activityView);return}
         const activityDay=e.target.closest("#activities .activity-day-tabs [data-activity-day]");if(activityDay){e.preventDefault();visitorActivities.applyFilters(activityDay);return}
-        const v=e.target.closest("[data-directory-view-btn]");if(v){e.preventDefault();const box=$("#booths .booth-directory-rich");if(box){const next=v.dataset.directoryViewBtn==="products"?"products":"booths";box.dataset.directoryView=next;box.dataset.directoryPage="1";box.dataset.directorySaved="0";box.dataset.directoryBoothFilter="";box.dataset.directoryBoothLabel="";const input=box.querySelector("[data-directory-search]");if(input)input.value=next==="products"?(box.dataset.productQuery||""):(box.dataset.boothQuery||"");box.querySelector("[data-directory-saved]")?.classList.remove("active");applyDirectory()}return}
-        const viewProducts=e.target.closest("[data-view-booth-products]");if(viewProducts){e.preventDefault();const box=$("#booths .booth-directory-rich");if(box){box.dataset.directoryView="products";box.dataset.directoryPage="1";box.dataset.directorySaved="0";box.dataset.directoryBoothFilter=viewProducts.dataset.viewBoothProducts||"";box.dataset.directoryBoothLabel=viewProducts.dataset.boothLabel||"";box.dataset.productQuery="";const input=box.querySelector("[data-directory-search]");if(input)input.value="";box.querySelector("[data-directory-saved]")?.classList.remove("active");applyDirectory()}return}
-        const clearBooth=e.target.closest("[data-clear-booth-filter]");if(clearBooth){e.preventDefault();const box=$("#booths .booth-directory-rich");if(box){box.dataset.directoryBoothFilter="";box.dataset.directoryBoothLabel="";box.dataset.directoryPage="1";applyDirectory()}return}
-        const resetDir=e.target.closest("[data-directory-reset]");if(resetDir){e.preventDefault();const box=$("#booths .booth-directory-rich");if(box){box.dataset.directorySaved="0";box.dataset.directoryBoothFilter="";box.dataset.directoryBoothLabel="";box.dataset.directoryPage="1";if(box.dataset.directoryView==="products")box.dataset.productQuery="";else box.dataset.boothQuery="";const input=box.querySelector("[data-directory-search]");if(input)input.value="";box.querySelector("[data-directory-saved]")?.classList.remove("active");applyDirectory()}return}
-        const clearSearch=e.target.closest("[data-directory-search-clear]");if(clearSearch){e.preventDefault();const box=$("#booths .booth-directory-rich"),input=box?.querySelector("[data-directory-search]");if(input){input.value="";box.dataset.directoryPage="1";applyDirectory();input.focus({preventScroll:true})}return}
-        const s=e.target.closest("button[data-directory-saved]");if(s){e.preventDefault();const box=$("#booths .booth-directory-rich");if(box){box.dataset.directorySaved=box.dataset.directorySaved==="1"?"0":"1";box.dataset.directoryPage="1";s.classList.toggle("active",box.dataset.directorySaved==="1");applyDirectory()}return}
-        const p=e.target.closest("button[data-directory-page]");if(p&&!p.disabled){e.preventDefault();const box=$("#booths .booth-directory-rich");if(box){box.dataset.directoryPage=p.dataset.directoryPage;applyDirectory();box.scrollIntoView({behavior:"smooth",block:"start"})}return}
+        if(visitorDirectory.handleClick(e))return;
         const mapLocate=e.target.closest("[data-map-locate]");if(mapLocate&&mapLocate.dataset.mapLocate){e.preventDefault();goHomeSection("map-home");nextFrame(()=>focusPoint(mapLocate.dataset.mapLocate));return}
         const boothFav=e.target.closest("[data-favorite-booth]");if(boothFav){e.preventDefault();toggleWish("booth",boothFav.dataset.favoriteBooth);return}
         const productFav=e.target.closest("[data-wishlist-product]");if(productFav){e.preventDefault();toggleWish("product",productFav.dataset.wishlistProduct);return}
