@@ -1637,3 +1637,12 @@
   css baseline 捕获后 computed snapshot 未变，仅 `07` runtimeStyleBytes 165,059→165,228（源分层变化）。
 - CSS patch audit 更新：57→**52 rules**，176→**143 declarations**，9→4 exactOwnerRefs；mobile-fixes-tea 现为 0 rules。
 - 验证：unit **220**；cloud **74** + budgets OK；其余 3 个历史 fix 文件（fixes05/fixes06/mobile-fixes）待逐条处理，27B 未完成。
+
+## 123. 27B · generic mobile-fixes 2 条规则归还 base 层（2026-12-23）
+
+- 将 `mobile-fixes.css` 的 2 条移动端基础规则（720px grid 列数 / 820px+coarse dock 44px）原样迁到 `studio/renderer/runtime-style/base.css` 末尾；
+  `mobile-fixes.css` 只留说明注释；无 selector/declaration 变化，未改 HIG 尺寸/用户限制。
+- 重新生成 runtime/template CSS + visitor runtime，visual-baseline **16 passed（53 screenshots）**；CSS baseline 重新捕获
+  （8 模板 runtimeStyleBytes 各 +81 左右，computed snapshot 不变/视觉回归通过）；css baseline check OK。
+- CSS patch audit 更新：52→**50 rules**，143→**141 declarations**；mobile-fixes 0 rules；只剩 fixes05 (20) / fixes06 (30)。
+- 验证：unit **220**；cloud **74** + budgets OK。27B 仍待处理 50 条 template-specific runtime fixes。
