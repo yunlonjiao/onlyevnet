@@ -1615,3 +1615,10 @@
   分片浏览器 **422 通过**（106/108/107/101），16.4 分钟（含 visual-baseline、WebM、export parity、八模板 reduced-motion spec）。
 - cloud npm test 最近一次 **74 通过** + budgets/config/check OK。
 - 此时未完成：23A 独立生成、25B 同文档原地切换、26B 完整第九模板、27B 历史 CSS 实际整理、28C 跨标签页/真实多端、29A 非Chromium、29B 其余动画逐帧、30B 最终复审。
+## 120. 26B（注册/加载部分）· 内部第九模板 extension 注册（2026-12-23）
+
+- `studio/templates/lazy-registry.js` 新增 `registerTemplateExtension(template)` / `unregisterTemplateExtension(id)`：动态扩展 id 可被 ensureTemplate 加载并出现在 listTemplates；
+  `templateIds` 官方 switch 清单保持 8 项不变；extension 加载不需要先载入默认官方模板。
+- 新增 unit：内部 `09-internal-extension` 注册/加载/get/list 后 unregister 清除；官方 templateIds 不受影响。
+- 验证：unit **219**；template-switch + template-library **28 通过**。
+- 26B 仍非完整第九模板验收：尚未把 extension 走完整编辑器切换/共享数据/独立预览/导出/重开恢复；当前完成的是注册与懒加载入口基础。
