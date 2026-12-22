@@ -822,3 +822,21 @@
 - 静态门禁全通过；unit **175**；cloud **71** + `npm test --prefix cloud`；`build-visitor-runtime --check`。
 - 最新 preview 性能沿用上一轮测量 (loading 272ms / ready 283ms)；本轮改动主要在 handoff 与导出，不触及普通 preview 首屏路径。
 - 视觉/性能 JSON 已在第 38 节更新；本轮未重新拍 16 张图（导出裁剪只影响 inline 导出大小）。
+## 40. 16A · CSS 视觉 / 计算样式基线与级联顺序冻结（2026-12-22）
+
+- 新增 `quality/scripts/capture-css-baseline.mjs`，用 preview embed=1（reducedMotion=reduce）逐一加载 8 套模板 × 1440/390 两宽度，
+  在 `tools/css-baseline.json` 记录 16 个快照（196,588 bytes）：
+  - 12 个代表性角色（root/body/hero/heroTitle/primaryNav/navLink/section/sectionHeading/ticket/ticketTitle/button/footer）
+    各自实际命中的 selector、tag、computed style（字体/颜色/背景/边框/圆角/阴影/间距/布局）和相对视口的 rect；
+  - runtimeStyleBytes、domNodes、root tokens（`--oe-reading-size`）、body scrollWidth；
+  - 重复运行两次文件 hash 完全一致（B857A267…）。
+- 冻结 `RUNTIME_STYLE_LAYERS` 实际 15 层顺序（`runtime-style-cascade.js`）：
+  `previewStyle > sharedStyle > guestStyle > activityStyle > tailStyle > templateStyle > suffixStyle >
+  activityLayoutFixStyle > mapCarouselStyle > catalogueStyle > mobileFixesStyle > mobileTemplateStyle >
+  setlistLayoutStyle > metaPillStyle > readableTypeStyle`。
+  其中只有 `readableTypeStyle` 位于 `@layer readability`；其余为级联尾部（tail/mobile/fix）按顺序覆盖。
+- 新增 `quality/tests/css-baseline.test.mjs` 守卫：16 个 key 齐全、每份必有 root/body/hero/heroTitle/ticket 且 computed fontFamily 存在、
+  runtimeStyleBytes > 1000、domNodes > 50、层顺序与源码导出完全一致。unit 从 175 → **176**。
+- 现有 53 张 `visual-baseline.spec.mjs` 截图 golden 保持未改；本轮未修改任何 CSS 规则/美术。
+- 16B 下一步：为当前 JS 字符串样式建立稳定文件入口（按层映射 owner），优先从无模板特判的小层
+  （setlistLayout / metaPill / 共享 runtime 补丁）开始渐迁，避免一次性把未分层样式塞进 @layer 造成优先级翻转。
