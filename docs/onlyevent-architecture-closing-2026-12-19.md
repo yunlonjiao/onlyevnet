@@ -1272,3 +1272,9 @@
 - 原扁平 `ProjectState` typedef 标记 `@deprecated`，仍保留给 storage/export 既有调用方（非破坏迁移）。
 - 验证：typecheck、typecheck:shared 通过；unit **199 通过**。
 - 未变：runtime 字段归属由 `project-state-contract.js` 维持；存储仍写 flat object，17A 的持久化拆分尚未实施。
+## 79. 视觉回归守卫 · 新增 visitor 页面切换滚动复位专项（2026-12-22）
+
+- 新增 `quality/tests/visitor-page-scroll.spec.mjs`：在 01-ip-only preview 中先滚到 sponsors（>500px），点击 booths 导航，
+  断言 `oeCurrentPage='booths'` 且 scrollY < 2；再滚到 800px 点击 activities，同样回到顶部。
+- 这是第 76 节修复（visitor runtime show 的 rAF scrollTo）的独立浏览器回归守卫，不依赖整页截图即可发现 scroll anchoring 回归。
+- 验证：该新测试 **1 通过**（2.5s）。unit 仍 **199**（新增为 browser spec，不在 unit 数内）。
