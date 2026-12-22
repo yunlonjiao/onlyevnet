@@ -998,3 +998,15 @@
 - architecture template-id literals **76 → 70**，基线下调；unit **186**；typecheck；cloud npm test **71** + budgets 通过。
 - 浏览器回归：template-02-scrapbook / live-and-tea / exported-runtime-contract / visitor-export-trims **65 通过**。
 - 19A 剩余：router quick-access、main init streets/heroDisplay、export document entryClass 等少量 template-id 历史分支仍在，未强行归为现有能力。
+## 55. 17C（起步）· 项目变更命令统一入口 `project-commands.js`（2026-12-22）
+
+- 新增 `studio/shared/project-commands.js`：
+  - `PROJECT_COMMAND_TYPES` 统一 `OE_PATCH_FIELD` / `OE_REPLACE_STATE` 消息名；
+  - `patchFieldCommand(path,value)`、`replaceStateCommand(state)` 构造器；
+  - `setProjectField(state,path,value)` / `applyProjectCommand(state,command)` 单一应用入口（支持数组/嵌套路径，自动建中间对象，非法空路径抛 TypeError，未知命令不改变 state）。
+- `renderer/main.js` 删除直接 `getByPath/setByPath` 命令处理：字段 patch 与整状态 replace 都经 `applyProjectCommand`，
+  `setDeep`（fields/编排调用）也改走 `setProjectField`；保存原有 message 外部协议名不变。
+- 新增 `quality/tests/project-commands.test.mjs`：嵌套字段/数组路径、自动中间对象、replace、未知命令、非法路径、renderer 两分支均走命令入口。
+- 验证：unit **188 通过**；typecheck/architecture 通过；浏览器 editability-parity + visitor-mode-handoff **9 通过**；
+  cloud npm test **71 通过**，预算通过。
+- 17C 剩余：editor 端仍大量直接发原始 message（未全部改用构造器）；其它业务命令（条目增删/模板切换/发布记录等）未纳入统一 command 表。

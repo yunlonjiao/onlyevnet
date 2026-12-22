@@ -8,7 +8,8 @@ document.documentElement.dataset.oeGuideLabel = guideLabelFor(document.documentE
 import {renderRecap} from '/studio/renderer/recap.js';
 import {DEFAULT_TEMPLATE_ID} from '../templates/template-meta.js';
 import {getTemplatePreview,loadTemplatePreview} from '/studio/templates/preview-registry.js';
-import {qs as $,qsa as qa,escapeHtml as esc,getByPath,setByPath} from '/studio/renderer/utils.js';
+import {qs as $,qsa as qa,escapeHtml as esc} from '/studio/renderer/utils.js';
+import {applyProjectCommand,setProjectField} from '/studio/shared/project-commands.js';
 import {runtimeGuestStyle,runtimeTailStyle,runtimeSuffixStyle,templateRuntimeStyle,templateActivityStyle,templateSharedStyle} from '/studio/renderer/runtime-style.js';
 import {guideLabelFor,entryDefaultsFor,needsCatalogueBook,needsComponentAdapters,needsMobileTemplateCss} from '/studio/renderer/template-style-plan.js';
 import {loadComponentAdapters} from '/studio/renderer/ip-only-component-adapters-lazy.js';
@@ -53,8 +54,7 @@ function setupHomeMotion(){
 const pageRenderer=createPageRenderer({visitorOnly});
 // Wait for OE_INIT_STATE before mounting any template. Rendering the default here
 // flashes Template 01 before the Studio sends the chosen Template 02.
-const getDeep=path=>getByPath(state,path);
-const setDeep=(path,value)=>setByPath(state,path,value);
+const setDeep=(path,value)=>setProjectField(state,path,value);
 
 /** @type {import('./context.js').RendererContext} */
 const rendererContext=validateRendererContext({
@@ -175,7 +175,7 @@ async function handleMessage(m){
     send({type:'OE_INIT_ACK',session:m.session,...(snapshot?snapshot:{})});
   }
   if(m.type==='OE_PATCH_FIELD'){
-    setDeep(m.path,m.value);
+    state=applyProjectCommand(state,m);
     fields.applyField(m.path,m.value);
     if(__setlistLive)__setlistLive(m.path,m.value);
     if(m.path!=='heroImage'&&m.path!=='mobileHeroImage')applyEntryState();
@@ -189,7 +189,7 @@ async function handleMessage(m){
   }
   if(m.type==='OE_REPLACE_STATE'){
     await pageRenderer.mountTemplate(m.state?.templateId||DEFAULT_TEMPLATE_ID);
-    state=m.state||{};
+    state=applyProjectCommand(state,m);
     applyState(state);
     if(!visitorOnly)runtime.initRuntime();
     requestAnimationFrame(setupHomeMotion);
