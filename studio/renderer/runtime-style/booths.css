@@ -1,0 +1,101 @@
+/* v8.33.43 booths — visually separate booth directory from product catalog */
+#booths .booth-directory-card{
+  padding:15px;
+  gap:12px;
+}#booths .booth-logo{
+  width:48px;
+  height:48px;
+}#booths .booth-logo-empty{
+  display:grid;
+  place-items:center;
+  border:1px solid var(--page-line,#ddd5da);
+  background:#f6f2f4;
+  font-size:10px;
+  font-weight:950;
+  color:#8b8187;
+}#booths .booth-directory-card>p{
+  min-height:34px;
+  margin:0;
+  font-size:10px;
+  line-height:1.65;
+}#booths .booth-card-foot{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:8px;
+  margin-top:auto;
+  padding-top:10px;
+  border-top:1px solid var(--page-line,#ddd5da);
+}#booths .booth-products-link{
+  border:0;
+  background:transparent;
+  padding:0;
+  color:var(--primary);
+  font-size:9px;
+  font-weight:950;
+  cursor:pointer;
+}#booths .booth-products-link:disabled{
+  color:#aaa1a7;
+  cursor:default;
+}#booths .product-directory-grid{
+  grid-template-columns:repeat(5,minmax(0,1fr));
+}#booths .directory-product-card{
+  padding:9px;
+}#booths .directory-context{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:12px;
+  margin:-4px 0 14px;
+  padding:10px 12px;
+  border:1px solid var(--page-line,#ddd5da);
+  border-radius:12px;
+  background:#fff;
+}#booths .directory-context[hidden]{display:none}#booths .directory-context span{
+  font-size:10px;
+  font-weight:900;
+}#booths .directory-context button{
+  border:0;
+  background:transparent;
+  color:var(--primary);
+  font-size:9px;
+  font-weight:950;
+  cursor:pointer;
+}@media(max-width:980px){#booths .product-directory-grid{grid-template-columns:repeat(4,minmax(0,1fr))}}@media(max-width:700px){#booths .product-directory-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}/* Booth and product tabs share the same visibility rules. */
+#booths .booth-directory-grid:not([hidden]),
+#booths .product-directory-grid:not([hidden]){
+  display:grid;
+}/* v8.33.50 product tags */
+#booths .product-tag{
+  display:block;
+  margin-top:4px;
+  font-style:normal;
+  font-size:8px;
+  line-height:1.4;
+  color:#8a8087;
+  white-space:nowrap;
+  overflow:hidden;
+  text-overflow:ellipsis;
+}/* v8.33.54 booth empty-state recovery */
+#booths .booth-no-result{
+  display:grid;
+  gap:7px;
+  justify-items:center;
+  min-height:0;
+  padding:34px 18px;
+  border:0;
+  border-radius:0;
+  background:transparent;
+}#booths .booth-no-result[hidden]{display:none}#booths .booth-no-result b{font-size:12px}#booths .booth-no-result span{font-size:9px;color:#8b8288}#booths .booth-no-result button{
+  margin-top:4px;
+  border:1px solid var(--page-line,#ddd5da);
+  border-radius:999px;
+  background:#fff;
+  padding:7px 10px;
+  font-size:9px;
+  font-weight:900;
+  cursor:pointer;
+}
+/* v8.33.64 directory search: explicit clear button,no browser-native cancel conflicts */
+#booths .booth-search{grid-template-columns:auto minmax(0,1fr) auto}#booths .booth-search .booth-search-icon{display:flex;align-items:center;justify-content:center;width:14px;height:14px;color:#6f686d}#booths .booth-search .booth-search-icon svg{width:13px;height:13px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round}#booths .booth-search input::-webkit-search-cancel-button{-webkit-appearance:none;appearance:none}#booths .directory-search-clear{display:inline-grid;place-items:center;width:18px;height:24px;padding:0;border:0;border-radius:0;background:transparent;color:#6f686d;font-size:18px;line-height:1;cursor:pointer}#booths .directory-search-clear[hidden]{display:none}/* v8.33.69: product inline fields are selectable even while optional values are empty */
+#booths .directory-product-copy [data-oe-field]{min-height:1.2em}html:not(.oe-preview) #booths .directory-product-copy [data-oe-field$=".tag"]:empty::before{content:"添加 Tag";color:#aaa1a7;font-style:normal;pointer-events:none}html:not(.oe-preview) #booths .directory-product-copy [data-oe-field$=".price"]:empty::before{content:"填写价格";color:#aaa1a7;pointer-events:none}

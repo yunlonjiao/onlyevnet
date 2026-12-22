@@ -860,3 +860,14 @@
   也证明 computed style 未受迁移影响。
 - 验证：`generate-runtime-css.mjs --check` 通过；`runtime-style-cascade.test.mjs` 的“CSS 文件=导出常量”守卫覆盖 11 个常量；unit **177**；typecheck 通过。
 - 16B 剩余：`base.js`(29KB)、`guide*/activities*`、模板专属 style、`fixes05/06`、`mobile-fixes*` 仍为 JS 字符串；16C 历史补丁清理未开始。
+## 43. 16B · runtime-style 全部 chunk 迁为 .css 源文件（2026-12-22）
+
+- 其余 16 个 runtime-style JS 字符串模块全部抽出 canonical CSS：
+  activities-consolidated/detail/overview/program、activities.css + shared-activities.css、base.css、booths.css、
+  fixes05/06-runtime-fixes.css、guide-access/cards/editorial/guide.css、mobile-fixes.css、mobile-fixes-tea.css、
+  standalone-pages.css。`runtime-style/*.js` 现在是统一的薄 re-export（`generated/cascade-defaults.js`）。
+- `generate-runtime-css.mjs` 不再 import base/activities JS 字符串（避免循环/双源），改为直接从 CSS 读基线；
+  生成 base-deduped / activities-deduped 以及 cascade-defaults；`--check` 通过。
+- 验证：重跑 CSS baseline 仍为原始 hash `B857A267…`（16/16 快照完全一致，runtimeStyleBytes 保持）；unit **178**（新增 17 个迁移常量与源 CSS 对账守卫）；typecheck 通过。
+- 尚未迁移：`studio/templates/*/styles/*.js` 模板专属样式与 `studio/renderer/ip-only-component-adapters*` 等
+  仍含风格字符串；`core.css` 仍为唯一直接静态 CSS。16C 历史补丁清理未开始。
