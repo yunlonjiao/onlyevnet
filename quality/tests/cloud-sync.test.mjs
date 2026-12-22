@@ -132,3 +132,31 @@ test('two devices sharing one revision: the second stale device pauses instead o
   second.cloud.schedule();
   assert.match(second.status.textContent,/暂停同步.*本机/);
 });
+
+test('an offline device keeps its revision and succeeds after reconnecting without a conflict',async()=>{
+  let online=false,attempts=0;
+  const status={textContent:''};
+  const cloud=createCloudSync({
+    getState:()=>({eventName:'offline draft'}),getTemplate:()=>({id:'01-ip-only'}),getProjectId:()=>'offline-project',
+    readCloudSession:()=>({token:'t'}),ensureCloudProjectFor:async()=>'offline-cloud',
+    initialVersion:'v1',
+    saveCloudConfig:async ({config})=>{
+      attempts++;
+      if(!online)throw new Error('offline');
+      return {version:'v2',config};
+    },
+    syncAdminProject:()=>{},saveStateEl:status,getRevision:()=>1,isLocalSaved:()=>true
+  });
+  assert.equal(cloud.snapshot().revision,'v1');
+  await cloud.sync();
+  assert.equal(attempts,1);
+  assert.equal(cloud.snapshot().revision,'v1');
+  assert.equal(cloud.hasConflict(),false);
+  assert.match(status.textContent,/云端同步失败/);
+  online=true;
+  const saved=await cloud.sync();
+  assert.equal(attempts,2);
+  assert.equal(saved.version,'v2');
+  assert.deepEqual(cloud.snapshot(),{cloudAvailable:true,revision:'v2',conflicted:false,syncing:false});
+  assert.match(status.textContent,/云端已同步/);
+});

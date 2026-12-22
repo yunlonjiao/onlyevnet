@@ -1603,3 +1603,9 @@
   restore/cleanup 清除 `media_release.unreferenced_at` 且 project_media / R2 对象保留。
 - cloud npm test **74 通过**（+1），budgets/config/check OK；无删除/保留时限变化。
 - 28B 八个评审场景均有本地回归证据（SQL/R2 double），文档已更新；生产真实并发仍是明确未证明边界。
+## 118. 28C · 离线重连同步语义测试（2026-12-23）
+
+- 新增 cloud-sync unit：device initial revision v1，offline 保存失败后 revision 保持 v1、无 conflict、状态云端同步失败；
+  网络恢复后再次 sync 成功推进到 v2，状态云端已同步，snapshot 一致。
+- unit **218 通过**（新增1）；未改同步算法/冲突策略。
+- 28C 仍待跨标签页、真实云端多端演练；本地测试只证明 client controller 的 revision/冲突/重试语义。
