@@ -55,14 +55,16 @@ runtime.destroy();
 
 1. 手机编辑器隐藏界面的 `OE_SET_MODE preview` 现在通过 sessionStorage handoff + iframe 重载切换到
    visitor-only 文档，由 Visitor Runtime 接管；返回 `edit` 也重载回 main + Editor Bridge。
-   焦点/选区等瞬时 DOM 状态不保存在 handoff 中（state/page/scroll 保存）。
+   state/page/scrollY 之外，活动元素的焦点路径与 contenteditable / input 选区偏移保存在
+   `oe-frame-edit-context-v1`，返回 edit 后恢复；未保存滚动容器内部 offset、浮层等其它瞬时状态。
 2. 纯渲染已拆出 `renderer/page-renderer.js`（模板/CSS/DOM/图片优化）与
    `renderer/page-state-renderer.js`（快照/生命周期/entry DOM 状态）；main 只保留消息与模式编排。
    `interactive:false` 仍用于 collections/booth-directory/participation 的交互绑定开关。
-3. 已有 `quality/tests/visitor-animation-frames.spec.mjs` 对 01 loader 做 requestAnimationFrame
-   逐帧采样（>30 帧、playing→hidden、opacity 下落）；非 loader 动画仍无逐帧/录屏。
-4. `quality/scripts/analyze-visitor-export.mjs` + `tools/visitor-export-analysis.json` 已记录真实
-   inline IIFE 字节归因与各模板潜在裁剪空间（当前 IIFE 仍包含全部可选特性，未执行裁剪）。
+3. `quality/tests/visitor-animation-frames.spec.mjs` 对 01 loader 与 02 home scroll reveal 做
+   requestAnimationFrame 逐帧采样；仍未录视频，其它模板专属动画未逐一帧级覆盖。
+4. 已实现单 HTML 按模板裁剪：`VISITOR_RUNTIME_SOURCES` 为 01/05–08 31,288B、02 32,338B、
+   03 45,202B、04 63,611B（full 78,574B）；`tools/visitor-export-analysis.json` 记录实际值。
+   map-carousel 因 state 依赖保留在所有变体，未知模板用完整 fallback。
 5. `tools/check-architecture.mjs` 的模板特殊分支仍以基线锁住；未完成所有模板能力声明化。
 
 完整回归与每一步的证据会继续记录在

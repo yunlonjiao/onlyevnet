@@ -774,3 +774,51 @@
   afterModeHandoffAndRendererExtraction 记录）。
 - 未验证边界：模式切换现在重载 iframe，焦点/选区等瞬时 DOM 状态不在 handoff 中（state/page/scroll
   已保存）；非 loader 动画没有逐帧/录屏；单 HTML 裁剪仅分析未实施。
+## 39. 余下三项边界闭环（2026-12-22，Round 2）
+
+> 本节完成后，第 38 节中“焦点/选区未保存、未做非 loader 动画逐帧、单 HTML 仅分析未裁剪”的说法以本节为准。
+
+### 模式切换瞬时状态：焦点 / 选区
+
+- `renderer/main.js` 在 edit→preview handoff 时额外捕获 `document.activeElement`：
+  - 路径优先 `data-oe-field` → id → `body > tag:nth-of-type(...)`；
+  - contenteditable 保存相对 element 文本的 Range 起止偏移；input/textarea 保存 selectionStart/End/Direction；
+  - 以 sessionStorage `oe-frame-edit-context-v1` 跨 preview 文档保存，在返回 edit 重载后、scroll 恢复的 rAF 中重新 focus 并恢复选区和 selection。
+- 新测试 `quality/tests/visitor-mode-handoff.spec.mjs`：编辑态 focus 某个可编辑字段并把选区设到偏移 1..N，发 `OE_SET_MODE preview` 再 `edit`，重载后 activeElement 回到该字段且选区偏移一致。通过。
+- 仍未保存焦点以外的瞬时 DOM 状态（如滚动容器内部 offset、展开浮层）；state/page 已经 handoff。
+- 说明：实测模板 01 的编辑 iframe 根文档 overflow 为 clip，`window.scrollY` 无法在编辑态实际滚动；因此该测试不把 window scroll 作为 edit 恢复断言，scroll 恢复在 preview 页上执行且在有滚动条的模板/设备上有效。
+
+### 动画：增加 02 home motion 帧级断言
+
+- `visitor-animation-frames.spec.mjs` 增加第 2 例：在 preview 中把 `.trip-map-copy` 滚进视口，
+  逐 requestAnimationFrame 采样 `oe-motion-visible`；断言滚动前 false、>20 帧、首次出现 visible
+  在第 5 帧之后且之后持续 visible。通过。
+- 已有 loader 帧级测试（139 帧 / 97 playing / 42 hidden 的 probe）仍在。未录 webm 视频；
+  其它模板专属动画仍未逐一做帧级覆盖。
+
+### 单 HTML 按模板裁剪的 IIFE：已实现
+
+- `cloud/scripts/build-visitor-runtime.mjs` 为 8 套官方模板各构建一份 inline IIFE：
+  - 纯渲染/核心模块保留；
+  - 按模板固定挂载点，把不需要的 optional features 替换为 esbuild 虚拟 stub：
+    - 02 保留 home-motion；
+    - 03 保留 hero-carousel、street-spotlight、product-spotlight（street 的 product tiles 依赖 spotlightItems）；
+    - 04 保留 catalogue-book；
+    - 01/05/06/07/08 全部 optional features stub；
+    - map-carousel 因任何带地图的模板都可能随 state 渲染多图画廊而保留。
+  - 生成 `VISITOR_RUNTIME_SOURCES`（8 个模板）与完整 `VISITOR_RUNTIME_SOURCE` fallback；
+    `export-runtime.js` 按 `state.templateId` 选择源，未知模板继续用完整 fallback。
+- 实际 trimmed inline 字节：01/05/06/07/08 31,288（-60.2%），02 32,338（-58.8%），03 45,202（-42.5%），04 63,611（-19.0%）；full 78,574（最终构建同量级）。
+- `quality/scripts/analyze-visitor-export.mjs` 改为读取真实 `VISITOR_RUNTIME_SOURCES`，并修正依赖：
+  street 需要 product-spotlight；map-carousel 不计可裁剪；`tools/visitor-export-analysis.json` 记录实际 trimmed 值。
+- 新 `quality/tests/visitor-export-trims.spec.mjs` 逐模板打开 trim 后的导出 HTML，断言 01-08 页面/模板关键 DOM 可挂载且无 pageerror；全 8 通过。
+- `visitor-runtime-bundle.test.mjs` 新增 trimmed source 结构断言（8 keys、均小于 full、catalogue 只在 04 等）。
+- 已知边界：stub 使用 no-op exports，若未来某模板动态生成某 optional feature 的挂载点却不在 required mapping，
+  可能需同步更新 mapping；目前由 `visitor-export-trims` 与全量回归覆盖默认八套模板。
+
+### 本轮验证
+
+- 全量浏览器回归 **399 通过**（103 / 110 / 90 / 96），21.7 分钟，0 失败。
+- 静态门禁全通过；unit **175**；cloud **71** + `npm test --prefix cloud`；`build-visitor-runtime --check`。
+- 最新 preview 性能沿用上一轮测量 (loading 272ms / ready 283ms)；本轮改动主要在 handoff 与导出，不触及普通 preview 首屏路径。
+- 视觉/性能 JSON 已在第 38 节更新；本轮未重新拍 16 张图（导出裁剪只影响 inline 导出大小）。

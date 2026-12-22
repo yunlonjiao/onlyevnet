@@ -44,3 +44,37 @@ test('visitor preview loader produces a per-frame playing → hidden sequence', 
   expect(samples.slice(firstHidden).every(sample => sample.hide && !sample.playing)).toBe(true);
   expect(samples.slice(firstHidden).some(sample => sample.opacity < 1)).toBe(true);
 });
+
+test('template 02 home motion reveals on a later animation frame after scroll', async ({page}) => {
+  await page.emulateMedia({reducedMotion: 'no-preference'});
+  await page.setViewportSize({width: 1440, height: 900});
+  await page.goto('/studio/render.html');
+  await page.evaluate(() => {
+    localStorage.setItem('oe-preview-state:02-scrapbook:animation-motion-frames',
+      JSON.stringify({entryAnimation: {enabled: false}}));
+  });
+  await page.goto('/studio/preview.html?template=02-scrapbook&project=animation-motion-frames');
+  await expect(page.locator('#pvLoading')).toBeHidden({timeout: 15000});
+  const frame = page.frameLocator('#previewFrame');
+  const result = await frame.locator('body').evaluate(async () => {
+    const target = document.querySelector('.trip-map-copy');
+    const before = target.classList.contains('oe-motion-visible');
+    target.scrollIntoView({block: 'center'});
+    const frames = [];
+    const start = performance.now();
+    requestAnimationFrame(function sample() {
+      frames.push({
+        t: Math.round(performance.now() - start),
+        visible: target.classList.contains('oe-motion-visible')
+      });
+      if (performance.now() - start < 1200) requestAnimationFrame(sample);
+    });
+    await new Promise(resolve => setTimeout(resolve, 1300));
+    return {before, frames};
+  });
+  expect(result.before).toBe(false);
+  expect(result.frames.length).toBeGreaterThan(20);
+  const firstVisible = result.frames.findIndex(sample => sample.visible);
+  expect(firstVisible).toBeGreaterThan(5);
+  expect(result.frames.slice(firstVisible).every(sample => sample.visible)).toBe(true);
+});

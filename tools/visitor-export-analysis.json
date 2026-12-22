@@ -29,21 +29,23 @@
     "hero-carousel": 1885,
     "home-motion": 1136
   },
-  "note": "current inline IIFE always contains every optional feature; estimatedTrimmedInlineBytes assumes unused optional modules are removed from a per-template build",
+  "note": "actualTrimmedInlineBytes comes from VISITOR_RUNTIME_SOURCES (template-filtered inline IIFEs). map-carousel and product-spotlight dependencies of street features stay in every variant; trimmed builds keep the full fallback VISITOR_RUNTIME_SOURCE for unknown template ids.",
   "templates": {
     "01-ip-only": {
       "mounts": [],
-      "requiredFeatures": [],
+      "requiredFeatures": [
+        "map-carousel"
+      ],
       "unusedFeatures": [
         "catalogue-book",
         "street-spotlight",
         "product-spotlight",
-        "map-carousel",
         "hero-carousel",
         "home-motion"
       ],
-      "potentialTrimBytes": 50878,
-      "estimatedTrimmedInlineBytes": 27697
+      "actualTrimmedInlineBytes": 31288,
+      "savedBytes": 47287,
+      "savedPercent": 60.2
     },
     "02-scrapbook": {
       "mounts": [
@@ -65,17 +67,18 @@
         "updates"
       ],
       "requiredFeatures": [
+        "map-carousel",
         "home-motion"
       ],
       "unusedFeatures": [
         "catalogue-book",
         "street-spotlight",
         "product-spotlight",
-        "map-carousel",
         "hero-carousel"
       ],
-      "potentialTrimBytes": 49742,
-      "estimatedTrimmedInlineBytes": 28833
+      "actualTrimmedInlineBytes": 32338,
+      "savedBytes": 46237,
+      "savedPercent": 58.8
     },
     "03-creator-market": {
       "mounts": [
@@ -91,33 +94,35 @@
       ],
       "requiredFeatures": [
         "street-spotlight",
+        "product-spotlight",
+        "map-carousel",
         "hero-carousel"
       ],
       "unusedFeatures": [
         "catalogue-book",
-        "product-spotlight",
-        "map-carousel",
         "home-motion"
       ],
-      "potentialTrimBytes": 42414,
-      "estimatedTrimmedInlineBytes": 36161
+      "actualTrimmedInlineBytes": 45202,
+      "savedBytes": 33373,
+      "savedPercent": 42.5
     },
     "04-creator-catalogue": {
       "mounts": [
         "catalogue-book"
       ],
       "requiredFeatures": [
-        "catalogue-book"
+        "catalogue-book",
+        "map-carousel"
       ],
       "unusedFeatures": [
         "street-spotlight",
         "product-spotlight",
-        "map-carousel",
         "hero-carousel",
         "home-motion"
       ],
-      "potentialTrimBytes": 18460,
-      "estimatedTrimmedInlineBytes": 60115
+      "actualTrimmedInlineBytes": 63611,
+      "savedBytes": 14964,
+      "savedPercent": 19
     },
     "05-live-poster": {
       "mounts": [
@@ -133,17 +138,19 @@
         "tickets",
         "updates"
       ],
-      "requiredFeatures": [],
+      "requiredFeatures": [
+        "map-carousel"
+      ],
       "unusedFeatures": [
         "catalogue-book",
         "street-spotlight",
         "product-spotlight",
-        "map-carousel",
         "hero-carousel",
         "home-motion"
       ],
-      "potentialTrimBytes": 50878,
-      "estimatedTrimmedInlineBytes": 27697
+      "actualTrimmedInlineBytes": 31288,
+      "savedBytes": 47287,
+      "savedPercent": 60.2
     },
     "06-band-live": {
       "mounts": [
@@ -155,17 +162,19 @@
         "map-rail",
         "sponsors"
       ],
-      "requiredFeatures": [],
+      "requiredFeatures": [
+        "map-carousel"
+      ],
       "unusedFeatures": [
         "catalogue-book",
         "street-spotlight",
         "product-spotlight",
-        "map-carousel",
         "hero-carousel",
         "home-motion"
       ],
-      "potentialTrimBytes": 50878,
-      "estimatedTrimmedInlineBytes": 27697
+      "actualTrimmedInlineBytes": 31288,
+      "savedBytes": 47287,
+      "savedPercent": 60.2
     },
     "07-tea-party": {
       "mounts": [
@@ -176,17 +185,19 @@
         "nav-links",
         "sponsors"
       ],
-      "requiredFeatures": [],
+      "requiredFeatures": [
+        "map-carousel"
+      ],
       "unusedFeatures": [
         "catalogue-book",
         "street-spotlight",
         "product-spotlight",
-        "map-carousel",
         "hero-carousel",
         "home-motion"
       ],
-      "potentialTrimBytes": 50878,
-      "estimatedTrimmedInlineBytes": 27697
+      "actualTrimmedInlineBytes": 31288,
+      "savedBytes": 47287,
+      "savedPercent": 60.2
     },
     "08-birthday": {
       "mounts": [
@@ -197,17 +208,19 @@
         "nav-links",
         "sponsors"
       ],
-      "requiredFeatures": [],
+      "requiredFeatures": [
+        "map-carousel"
+      ],
       "unusedFeatures": [
         "catalogue-book",
         "street-spotlight",
         "product-spotlight",
-        "map-carousel",
         "hero-carousel",
         "home-motion"
       ],
-      "potentialTrimBytes": 50878,
-      "estimatedTrimmedInlineBytes": 27697
+      "actualTrimmedInlineBytes": 31288,
+      "savedBytes": 47287,
+      "savedPercent": 60.2
     }
   }
 }

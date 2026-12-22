@@ -16,6 +16,7 @@ test('export runtime consumes the visitor bundle instead of serializing helpers'
   }
   const runtime = readFileSync(new URL('../../studio/renderer/export-runtime.js', import.meta.url), 'utf8');
   assert.match(runtime, /VISITOR_RUNTIME_SOURCE/);
+  assert.match(runtime, /VISITOR_RUNTIME_SOURCES/);
   assert.match(runtime, /OnlyEventVisitor\.mountVisitor\(/);
 });
 
@@ -55,4 +56,20 @@ test('visitor preview mounts directly without native API capture or takeover pol
   assert.match(embed, /mountVisitorPreview\(frame/);
   assert.match(mount, /oe-visitor-ready/);
   assert.match(main, /visitorOnly\?\{state,eventStatus:resolveLifecycleStatus\(state\)\}:\{\}/);
+});
+
+test('single HTML export uses template-filtered inline visitor bundles', async () => {
+  const generated = await import(new URL('../../studio/visitor/visitor-runtime.generated.js', import.meta.url));
+  const ids = ['01-ip-only','02-scrapbook','03-creator-market','04-creator-catalogue','05-live-poster','06-band-live','07-tea-party','08-birthday'];
+  assert.deepEqual(Object.keys(generated.VISITOR_RUNTIME_SOURCES).sort(), [...ids].sort());
+  const full = generated.VISITOR_RUNTIME_SOURCE.length;
+  for (const id of ids) {
+    const trimmed = generated.VISITOR_RUNTIME_SOURCES[id];
+    assert.match(trimmed, /^var OnlyEventVisitor=/);
+    assert.ok(trimmed.length < full, id + ' should be smaller than the full inline bundle');
+  }
+  assert.ok(generated.VISITOR_RUNTIME_SOURCES['04-creator-catalogue'].length > generated.VISITOR_RUNTIME_SOURCES['01-ip-only'].length);
+  assert.ok(generated.VISITOR_RUNTIME_SOURCES['03-creator-market'].length > generated.VISITOR_RUNTIME_SOURCES['02-scrapbook'].length);
+  assert.equal(generated.VISITOR_RUNTIME_SOURCES['01-ip-only'].includes('cb-backcover'), false);
+  assert.equal(generated.VISITOR_RUNTIME_SOURCES['04-creator-catalogue'].includes('cb-backcover'), true);
 });
