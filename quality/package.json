@@ -19,6 +19,7 @@
     "css:audit": "node ../tools/audit-css-important.mjs",
     "css:ratchet": "node ../tools/check-important-baseline.mjs",
     "css:baseline:check": "node ./scripts/capture-css-baseline.mjs --check",
+    "audit:state-fields": "node ./scripts/audit-project-state-fields.mjs",
     "dup:check": "node ../tools/check-duplication.mjs",
     "architecture": "node ../tools/check-architecture.mjs",
     "build:visitor": "node ../cloud/scripts/build-visitor-runtime.mjs",

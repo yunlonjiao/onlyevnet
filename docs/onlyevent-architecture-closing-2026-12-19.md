@@ -1383,3 +1383,18 @@
   - 分片浏览器 smoke **418 passed**（105/108/107/98），16.0 分钟，包含 visual-baseline + 2 个 WebM 录屏测试。
 - cloud npm test 71（上一次同一运行时代码，最终验证轮无生产代码改动）。
 - 至此 15C–20B 路线全部实施并验收；保留边界见最终评审文档（Chromium 本地视觉、仅 01/02 动画录屏、flat 持久化兼容形态等）。
+
+## 92. 第三阶段 21A–21B · 字段归属审计与 VisitorSnapshot 公共边界（2026-12-23）
+
+- 新增 `quality/scripts/audit-project-state-fields.mjs` + `tools/project-state-field-audit.json`：
+  62 个顶层字段，每个记录 owner、类型、模板使用、持久化/云端/游客/历史兼容标识、状态读写引用位置。
+- 8 模板 defaults 46 个 key 全部有归属；把实际动态读取的 `streets`、`streetOrder`、`highlights` 归入
+  ProjectDocument；`ribbon1`..`ribbon4` 明确归入 **legacy** 组（不是 extras）。
+- `splitProjectState` 增加 `legacy` 组；`assembleProjectState` 完整保留 legacy+extras；
+  **`visitorSnapshot` 改用 `assembleVisitorState`，只合并 projectDocument+presentation**。
+  legacy 与 extras 不再自动进入游客快照；当前模板 defaults 的 46 字段快照前后完全一致。
+- 未实现：editorSession/syncState/publication/visitorState 四组仍不由 `splitProjectState(flat)` 填充，
+  归入下一阶段 21C；持久化/云端 schema 未改，模板/CSS 未改。
+- 验证：unit **207**；targeted browser 33；typecheck/architecture/cloud 71；完整 `npm run check` 通过
+  （browser **418** = 105/108/107/98，16.1 min；含 visual 与 WebM）。
+- 待审核文档：`docs/project-state-visitor-snapshot-audit-2026-12-23.md`。

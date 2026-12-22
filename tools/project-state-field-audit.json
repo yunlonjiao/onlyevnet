@@ -1,0 +1,2271 @@
+{
+  "generatedBy": "quality/scripts/audit-project-state-fields.mjs",
+  "scope": "top-level project state fields (nested collection records remain opaque template/domain records)",
+  "groups": {
+    "projectDocument": [
+      "activityPresetVersion",
+      "booths",
+      "customPages",
+      "customPagesReset",
+      "date",
+      "edition",
+      "eventEndDateTime",
+      "eventName",
+      "eventStartDateTime",
+      "eventStatus",
+      "eventStatusMode",
+      "featuredActivities",
+      "freewalk",
+      "guests",
+      "guide",
+      "itasha",
+      "location",
+      "modules",
+      "navigationUrl",
+      "participation",
+      "projectId",
+      "ribbonItems",
+      "schedule",
+      "socialLinks",
+      "sponsors",
+      "tagline",
+      "ticketLinkLabel",
+      "ticketUrl",
+      "tickets",
+      "updates",
+      "venueMap",
+      "guideSeedVersion",
+      "guestSeedVersion",
+      "guestTypeVersion",
+      "highlights",
+      "streetOrder",
+      "streets"
+    ],
+    "presentation": [
+      "entryAnimation",
+      "heroFocalDesktop",
+      "heroFocalMobile",
+      "heroImage",
+      "heroTitle1",
+      "heroTitle2",
+      "heroTitle3",
+      "heroDisplayMode",
+      "heroTitleAccentColor",
+      "heroTitleColor",
+      "heroTitleSize",
+      "mobileHeroImage",
+      "paletteColor",
+      "presentationProfile",
+      "seo",
+      "sticker1",
+      "sticker2",
+      "sticker3",
+      "templateAppearance",
+      "templateId",
+      "theme"
+    ],
+    "legacy": [
+      "ribbon1",
+      "ribbon2",
+      "ribbon3",
+      "ribbon4"
+    ],
+    "separate": [
+      "editorSession",
+      "syncState",
+      "publication",
+      "visitorState"
+    ],
+    "visitorPublic": [
+      "projectDocument",
+      "presentation"
+    ],
+    "extras": []
+  },
+  "templates": {
+    "01-ip-only": [
+      "eventName",
+      "eventStatusMode",
+      "eventStatus",
+      "eventStartDateTime",
+      "eventEndDateTime",
+      "date",
+      "location",
+      "edition",
+      "navigationUrl",
+      "heroTitle1",
+      "heroTitle2",
+      "heroTitle3",
+      "heroTitleSize",
+      "heroTitleColor",
+      "heroTitleAccentColor",
+      "heroImage",
+      "mobileHeroImage",
+      "heroFocalDesktop",
+      "heroFocalMobile",
+      "seo",
+      "tagline",
+      "entryAnimation",
+      "theme",
+      "sticker1",
+      "sticker2",
+      "sticker3",
+      "ribbonItems",
+      "ticketUrl",
+      "ticketLinkLabel",
+      "tickets",
+      "modules",
+      "participation",
+      "featuredActivities",
+      "venueMap",
+      "booths",
+      "schedule",
+      "guests",
+      "updates",
+      "socialLinks",
+      "sponsors",
+      "customPages",
+      "guide",
+      "freewalk",
+      "itasha",
+      "presentationProfile"
+    ],
+    "02-scrapbook": [
+      "eventName",
+      "eventStatusMode",
+      "eventStatus",
+      "eventStartDateTime",
+      "eventEndDateTime",
+      "date",
+      "location",
+      "edition",
+      "navigationUrl",
+      "heroTitle1",
+      "heroTitle2",
+      "heroTitle3",
+      "heroTitleSize",
+      "heroTitleColor",
+      "heroTitleAccentColor",
+      "heroImage",
+      "mobileHeroImage",
+      "heroFocalDesktop",
+      "heroFocalMobile",
+      "seo",
+      "tagline",
+      "entryAnimation",
+      "theme",
+      "sticker1",
+      "sticker2",
+      "sticker3",
+      "ribbonItems",
+      "ticketUrl",
+      "ticketLinkLabel",
+      "tickets",
+      "modules",
+      "participation",
+      "featuredActivities",
+      "venueMap",
+      "booths",
+      "schedule",
+      "guests",
+      "updates",
+      "socialLinks",
+      "sponsors",
+      "customPages",
+      "guide",
+      "freewalk",
+      "itasha",
+      "presentationProfile",
+      "templateId"
+    ],
+    "03-creator-market": [
+      "eventName",
+      "eventStatusMode",
+      "eventStatus",
+      "eventStartDateTime",
+      "eventEndDateTime",
+      "date",
+      "location",
+      "edition",
+      "navigationUrl",
+      "heroTitle1",
+      "heroTitle2",
+      "heroTitle3",
+      "heroTitleSize",
+      "heroTitleColor",
+      "heroTitleAccentColor",
+      "heroImage",
+      "mobileHeroImage",
+      "heroFocalDesktop",
+      "heroFocalMobile",
+      "seo",
+      "tagline",
+      "entryAnimation",
+      "theme",
+      "sticker1",
+      "sticker2",
+      "sticker3",
+      "ribbonItems",
+      "ticketUrl",
+      "ticketLinkLabel",
+      "tickets",
+      "modules",
+      "participation",
+      "featuredActivities",
+      "venueMap",
+      "booths",
+      "schedule",
+      "guests",
+      "updates",
+      "socialLinks",
+      "sponsors",
+      "customPages",
+      "guide",
+      "freewalk",
+      "itasha",
+      "presentationProfile",
+      "templateId"
+    ],
+    "04-creator-catalogue": [
+      "eventName",
+      "eventStatusMode",
+      "eventStatus",
+      "eventStartDateTime",
+      "eventEndDateTime",
+      "date",
+      "location",
+      "edition",
+      "navigationUrl",
+      "heroTitle1",
+      "heroTitle2",
+      "heroTitle3",
+      "heroTitleSize",
+      "heroTitleColor",
+      "heroTitleAccentColor",
+      "heroImage",
+      "mobileHeroImage",
+      "heroFocalDesktop",
+      "heroFocalMobile",
+      "seo",
+      "tagline",
+      "entryAnimation",
+      "theme",
+      "sticker1",
+      "sticker2",
+      "sticker3",
+      "ribbonItems",
+      "ticketUrl",
+      "ticketLinkLabel",
+      "tickets",
+      "modules",
+      "participation",
+      "featuredActivities",
+      "venueMap",
+      "booths",
+      "schedule",
+      "guests",
+      "updates",
+      "socialLinks",
+      "sponsors",
+      "customPages",
+      "guide",
+      "freewalk",
+      "itasha",
+      "presentationProfile",
+      "templateId"
+    ],
+    "05-live-poster": [
+      "eventName",
+      "eventStatusMode",
+      "eventStatus",
+      "eventStartDateTime",
+      "eventEndDateTime",
+      "date",
+      "location",
+      "edition",
+      "navigationUrl",
+      "heroTitle1",
+      "heroTitle2",
+      "heroTitle3",
+      "heroTitleSize",
+      "heroTitleColor",
+      "heroTitleAccentColor",
+      "heroImage",
+      "mobileHeroImage",
+      "heroFocalDesktop",
+      "heroFocalMobile",
+      "seo",
+      "tagline",
+      "entryAnimation",
+      "theme",
+      "sticker1",
+      "sticker2",
+      "sticker3",
+      "ribbonItems",
+      "ticketUrl",
+      "ticketLinkLabel",
+      "tickets",
+      "modules",
+      "participation",
+      "featuredActivities",
+      "venueMap",
+      "booths",
+      "schedule",
+      "guests",
+      "updates",
+      "socialLinks",
+      "sponsors",
+      "customPages",
+      "guide",
+      "freewalk",
+      "itasha",
+      "presentationProfile",
+      "templateId"
+    ],
+    "06-band-live": [
+      "eventName",
+      "eventStatusMode",
+      "eventStatus",
+      "eventStartDateTime",
+      "eventEndDateTime",
+      "date",
+      "location",
+      "edition",
+      "navigationUrl",
+      "heroTitle1",
+      "heroTitle2",
+      "heroTitle3",
+      "heroTitleSize",
+      "heroTitleColor",
+      "heroTitleAccentColor",
+      "heroImage",
+      "mobileHeroImage",
+      "heroFocalDesktop",
+      "heroFocalMobile",
+      "seo",
+      "tagline",
+      "entryAnimation",
+      "theme",
+      "sticker1",
+      "sticker2",
+      "sticker3",
+      "ribbonItems",
+      "ticketUrl",
+      "ticketLinkLabel",
+      "tickets",
+      "modules",
+      "participation",
+      "featuredActivities",
+      "venueMap",
+      "booths",
+      "schedule",
+      "guests",
+      "updates",
+      "socialLinks",
+      "sponsors",
+      "customPages",
+      "guide",
+      "freewalk",
+      "itasha",
+      "presentationProfile",
+      "templateId"
+    ],
+    "07-tea-party": [
+      "eventName",
+      "eventStatusMode",
+      "eventStatus",
+      "eventStartDateTime",
+      "eventEndDateTime",
+      "date",
+      "location",
+      "edition",
+      "navigationUrl",
+      "heroTitle1",
+      "heroTitle2",
+      "heroTitle3",
+      "heroTitleSize",
+      "heroTitleColor",
+      "heroTitleAccentColor",
+      "heroImage",
+      "mobileHeroImage",
+      "heroFocalDesktop",
+      "heroFocalMobile",
+      "seo",
+      "tagline",
+      "entryAnimation",
+      "theme",
+      "sticker1",
+      "sticker2",
+      "sticker3",
+      "ribbonItems",
+      "ticketUrl",
+      "ticketLinkLabel",
+      "tickets",
+      "modules",
+      "participation",
+      "featuredActivities",
+      "venueMap",
+      "booths",
+      "schedule",
+      "guests",
+      "updates",
+      "socialLinks",
+      "sponsors",
+      "customPages",
+      "guide",
+      "freewalk",
+      "itasha",
+      "presentationProfile",
+      "templateId"
+    ],
+    "08-birthday": [
+      "eventName",
+      "eventStatusMode",
+      "eventStatus",
+      "eventStartDateTime",
+      "eventEndDateTime",
+      "date",
+      "location",
+      "edition",
+      "navigationUrl",
+      "heroTitle1",
+      "heroTitle2",
+      "heroTitle3",
+      "heroTitleSize",
+      "heroTitleColor",
+      "heroTitleAccentColor",
+      "heroImage",
+      "mobileHeroImage",
+      "heroFocalDesktop",
+      "heroFocalMobile",
+      "seo",
+      "tagline",
+      "entryAnimation",
+      "theme",
+      "sticker1",
+      "sticker2",
+      "sticker3",
+      "ribbonItems",
+      "ticketUrl",
+      "ticketLinkLabel",
+      "tickets",
+      "modules",
+      "participation",
+      "featuredActivities",
+      "venueMap",
+      "booths",
+      "schedule",
+      "guests",
+      "updates",
+      "socialLinks",
+      "sponsors",
+      "customPages",
+      "guide",
+      "freewalk",
+      "itasha",
+      "presentationProfile",
+      "templateId"
+    ]
+  },
+  "fields": {
+    "activityPresetVersion": {
+      "owner": "projectDocument",
+      "types": [],
+      "templateUsage": [],
+      "localPersisted": true,
+      "cloudSynced": true,
+      "visitorPublic": true,
+      "historyCompatible": true,
+      "readSites": [
+        "studio/editor/studio-state-migration.js:105",
+        "studio/editor/studio-state-migration.js:109"
+      ],
+      "writeSites": [
+        "studio/editor/studio-state-migration.js:109"
+      ]
+    },
+    "booths": {
+      "owner": "projectDocument",
+      "types": [
+        "array"
+      ],
+      "templateUsage": [
+        "01-ip-only",
+        "02-scrapbook",
+        "03-creator-market",
+        "04-creator-catalogue",
+        "05-live-poster",
+        "06-band-live",
+        "07-tea-party",
+        "08-birthday"
+      ],
+      "localPersisted": true,
+      "cloudSynced": true,
+      "visitorPublic": true,
+      "historyCompatible": false,
+      "readSites": [
+        "studio/editor/publish-checks.js:22",
+        "studio/editor/studio-collection-media-actions.js:42",
+        "studio/editor/studio-collection-media-actions.js:53",
+        "studio/editor/studio-product-inspector.js:12",
+        "studio/editor/studio-product-inspector.js:96",
+        "studio/editor/studio-state-migration.js:160",
+        "studio/editor/studio-street-manager-html.js:36",
+        "studio/editor/studio-street-manager.js:11",
+        "studio/renderer/booth-detail.js:3",
+        "studio/renderer/booth-directory.js:36",
+        "studio/renderer/booth-directory.js:44",
+        "studio/renderer/booth-directory.js:132",
+        "studio/renderer/catalogue-book.js:7",
+        "studio/renderer/collections.js:297",
+        "studio/renderer/collections.js:422",
+        "studio/renderer/collections.js:437",
+        "studio/renderer/collections.js:439",
+        "studio/renderer/editor-events.js:49",
+        "studio/renderer/hero-carousel.js:12",
+        "studio/renderer/main.js:159",
+        "studio/renderer/product-spotlight.js:5",
+        "studio/renderer/router.js:22",
+        "studio/renderer/street-spotlight.js:6",
+        "studio/renderer/visitor-state.js:8",
+        "studio/renderer/visitor-state.js:9",
+        "studio/visitor/entry.js:58",
+        "studio/visitor/entry.js:112"
+      ],
+      "writeSites": [
+        "studio/editor/studio-state-migration.js:160"
+      ]
+    },
+    "customPages": {
+      "owner": "projectDocument",
+      "types": [
+        "array"
+      ],
+      "templateUsage": [
+        "01-ip-only",
+        "02-scrapbook",
+        "03-creator-market",
+        "04-creator-catalogue",
+        "05-live-poster",
+        "06-band-live",
+        "07-tea-party",
+        "08-birthday"
+      ],
+      "localPersisted": true,
+      "cloudSynced": true,
+      "visitorPublic": true,
+      "historyCompatible": false,
+      "readSites": [
+        "studio/app.js:139",
+        "studio/app.js:140",
+        "studio/app.js:141",
+        "studio/editor/studio-custom-pages.js:6",
+        "studio/editor/studio-custom-pages.js:20",
+        "studio/editor/studio-custom-pages.js:30",
+        "studio/editor/studio-custom-pages.js:34",
+        "studio/editor/studio-custom-pages.js:37",
+        "studio/editor/studio-custom-pages.js:44",
+        "studio/editor/studio-custom-pages.js:56",
+        "studio/editor/studio-custom-pages.js:63",
+        "studio/editor/studio-custom-pages.js:77",
+        "studio/editor/studio-extra-inspector.js:41",
+        "studio/editor/studio-image-slot-config.js:30",
+        "studio/editor/studio-state-migration.js:62",
+        "studio/editor/studio-state-migration.js:64",
+        "studio/editor/studio-state-migration.js:91",
+        "studio/renderer/collections.js:189",
+        "studio/renderer/collections.js:312",
+        "studio/renderer/custom-pages.js:18",
+        "studio/renderer/router.js:13",
+        "studio/renderer/router.js:73",
+        "studio/visitor/entry.js:40"
+      ],
+      "writeSites": [
+        "studio/editor/studio-state-migration.js:62",
+        "studio/editor/studio-state-migration.js:64"
+      ]
+    },
+    "customPagesReset": {
+      "owner": "projectDocument",
+      "types": [],
+      "templateUsage": [],
+      "localPersisted": true,
+      "cloudSynced": true,
+      "visitorPublic": true,
+      "historyCompatible": true,
+      "readSites": [
+        "studio/editor/history-compat.js:25"
+      ],
+      "writeSites": [
+        "studio/editor/history-compat.js:25"
+      ]
+    },
+    "date": {
+      "owner": "projectDocument",
+      "types": [
+        "string"
+      ],
+      "templateUsage": [
+        "01-ip-only",
+        "02-scrapbook",
+        "03-creator-market",
+        "04-creator-catalogue",
+        "05-live-poster",
+        "06-band-live",
+        "07-tea-party",
+        "08-birthday"
+      ],
+      "localPersisted": true,
+      "cloudSynced": true,
+      "visitorPublic": true,
+      "historyCompatible": false,
+      "readSites": [
+        "studio/editor/publish-checks.js:11",
+        "studio/editor/studio-address-inspector-html.js:7",
+        "studio/editor/studio-publish-ui.js:11",
+        "studio/editor/studio-share-text.js:2",
+        "studio/renderer/catalogue-book.js:12",
+        "studio/renderer/collections.js:306",
+        "studio/renderer/page-state-renderer.js:40"
+      ],
+      "writeSites": []
+    },
+    "edition": {
+      "owner": "projectDocument",
+      "types": [
+        "string"
+      ],
+      "templateUsage": [
+        "01-ip-only",
+        "02-scrapbook",
+        "03-creator-market",
+        "04-creator-catalogue",
+        "05-live-poster",
+        "06-band-live",
+        "07-tea-party",
+        "08-birthday"
+      ],
+      "localPersisted": true,
+      "cloudSynced": true,
+      "visitorPublic": true,
+      "historyCompatible": false,
+      "readSites": [
+        "studio/editor/publish-checks.js:16",
+        "studio/editor/studio-address-inspector-html.js:9",
+        "studio/editor/studio-state-migration.js:14",
+        "studio/renderer/catalogue-book.js:12",
+        "studio/renderer/collections.js:306"
+      ],
+      "writeSites": [
+        "studio/editor/studio-state-migration.js:14"
+      ]
+    },
+    "entryAnimation": {
+      "owner": "presentation",
+      "types": [
+        "object"
+      ],
+      "templateUsage": [
+        "01-ip-only",
+        "02-scrapbook",
+        "03-creator-market",
+        "04-creator-catalogue",
+        "05-live-poster",
+        "06-band-live",
+        "07-tea-party",
+        "08-birthday"
+      ],
+      "localPersisted": true,
+      "cloudSynced": true,
+      "visitorPublic": true,
+      "historyCompatible": false,
+      "readSites": [
+        "studio/editor/studio-entry-animation-html.js:10",
+        "studio/editor/studio-entry-animation-html.js:11",
+        "studio/editor/studio-entry-animation.js:30",
+        "studio/editor/studio-entry-animation.js:31",
+        "studio/editor/studio-entry-animation.js:40",
+        "studio/editor/studio-page-navigation.js:75",
+        "studio/editor/studio-startup-state.js:16",
+        "studio/editor/studio-startup-state.js:17",
+        "studio/editor/studio-startup-state.js:18",
+        "studio/editor/studio-startup-state.js:27",
+        "studio/editor/studio-startup-state.js:29",
+        "studio/editor/studio-startup-state.js:30",
+        "studio/renderer/export-document.js:2",
+        "studio/renderer/main.js:102",
+        "studio/renderer/main.js:108",
+        "studio/renderer/main.js:170",
+        "studio/renderer/main.js:201",
+        "studio/renderer/page-state-renderer.js:37",
+        "studio/visitor/entry.js:183"
+      ],
+      "writeSites": [
+        "studio/editor/studio-startup-state.js:16",
+        "studio/editor/studio-startup-state.js:17",
+        "studio/editor/studio-startup-state.js:18",
+        "studio/editor/studio-startup-state.js:29",
+        "studio/editor/studio-startup-state.js:30"
+      ]
+    },
+    "eventEndDateTime": {
+      "owner": "projectDocument",
+      "types": [
+        "string"
+      ],
+      "templateUsage": [
+        "01-ip-only",
+        "02-scrapbook",
+        "03-creator-market",
+        "04-creator-catalogue",
+        "05-live-poster",
+        "06-band-live",
+        "07-tea-party",
+        "08-birthday"
+      ],
+      "localPersisted": true,
+      "cloudSynced": true,
+      "visitorPublic": true,
+      "historyCompatible": false,
+      "readSites": [
+        "studio/editor/publish-checks.js:15",
+        "studio/editor/studio-address-inspector-html.js:6",
+        "studio/editor/studio-startup-state.js:11",
+        "studio/renderer/lifecycle.js:3"
+      ],
+      "writeSites": [
+        "studio/editor/studio-startup-state.js:11"
+      ]
+    },
+    "eventName": {
+      "owner": "projectDocument",
+      "types": [
+        "string"
+      ],
+      "templateUsage": [
+        "01-ip-only",
+        "02-scrapbook",
+        "03-creator-market",
+        "04-creator-catalogue",
+        "05-live-poster",
+        "06-band-live",
+        "07-tea-party",
+        "08-birthday"
+      ],
+      "localPersisted": true,
+      "cloudSynced": true,
+      "visitorPublic": true,
+      "historyCompatible": false,
+      "readSites": [
+        "studio/app.js:90",
+        "studio/app.js:92",
+        "studio/app.js:119",
+        "studio/editor/publish-checks.js:10",
+        "studio/editor/studio-cloud-sync.js:38",
+        "studio/editor/studio-hero-title-inspector-html.js:21",
+        "studio/editor/studio-publish-record-controller.js:58",
+        "studio/editor/studio-publish-share.js:3",
+        "studio/editor/studio-publish-ui.js:11",
+        "studio/editor/studio-publishing.js:66",
+        "studio/editor/studio-share-dialog-html.js:6",
+        "studio/editor/studio-share-dialog.js:20",
+        "studio/editor/studio-share-dialog.js:30",
+        "studio/editor/studio-share-text.js:3",
+        "studio/editor/studio-startup-state.js:3",
+        "studio/editor/studio-state-migration.js:5",
+        "studio/editor/studio-state-migration.js:7",
+        "studio/renderer/catalogue-book.js:12",
+        "studio/renderer/collections.js:306",
+        "studio/renderer/collections.js:332",
+        "studio/renderer/collections.js:373",
+        "studio/renderer/editor-events.js:48",
+        "studio/renderer/export-document.js:5",
+        "studio/renderer/hero-carousel.js:5",
+        "studio/renderer/hero-carousel.js:27",
+        "studio/renderer/page-state-renderer.js:39",
+        "studio/renderer/visitor-state.js:4",
+        "studio/visitor/entry.js:188",
+        "studio/visitor/features.js:30",
+        "studio/visitor/features.js:38",
+        "studio/visitor/features.js:62",
+        "studio/visitor/features.js:66",
+        "studio/visitor/features.js:69"
+      ],
+      "writeSites": [
+        "studio/editor/studio-startup-state.js:3",
+        "studio/editor/studio-state-migration.js:7"
+      ]
+    },
+    "eventStartDateTime": {
+      "owner": "projectDocument",
+      "types": [
+        "string"
+      ],
+      "templateUsage": [
+        "01-ip-only",
+        "02-scrapbook",
+        "03-creator-market",
+        "04-creator-catalogue",
+        "05-live-poster",
+        "06-band-live",
+        "07-tea-party",
+        "08-birthday"
+      ],
+      "localPersisted": true,
+      "cloudSynced": true,
+      "visitorPublic": true,
+      "historyCompatible": false,
+      "readSites": [
+        "studio/editor/publish-checks.js:15",
+        "studio/editor/studio-address-inspector-html.js:5",
+        "studio/editor/studio-startup-state.js:10",
+        "studio/renderer/lifecycle.js:3"
+      ],
+      "writeSites": [
+        "studio/editor/studio-startup-state.js:10"
+      ]
+    },
+    "eventStatus": {
+      "owner": "projectDocument",
+      "types": [
+        "string"
+      ],
+      "templateUsage": [
+        "01-ip-only",
+        "02-scrapbook",
+        "03-creator-market",
+        "04-creator-catalogue",
+        "05-live-poster",
+        "06-band-live",
+        "07-tea-party",
+        "08-birthday"
+      ],
+      "localPersisted": true,
+      "cloudSynced": true,
+      "visitorPublic": true,
+      "historyCompatible": false,
+      "readSites": [
+        "studio/editor/studio-lifecycle-inspector-html.js:2",
+        "studio/editor/studio-startup-state.js:9",
+        "studio/renderer/lifecycle.js:2"
+      ],
+      "writeSites": [
+        "studio/editor/studio-startup-state.js:9"
+      ]
+    },
+    "eventStatusMode": {
+      "owner": "projectDocument",
+      "types": [
+        "string"
+      ],
+      "templateUsage": [
+        "01-ip-only",
+        "02-scrapbook",
+        "03-creator-market",
+        "04-creator-catalogue",
+        "05-live-poster",
+        "06-band-live",
+        "07-tea-party",
+        "08-birthday"
+      ],
+      "localPersisted": true,
+      "cloudSynced": true,
+      "visitorPublic": true,
+      "historyCompatible": false,
+      "readSites": [
+        "studio/editor/studio-lifecycle-inspector-html.js:2",
+        "studio/editor/studio-startup-state.js:8",
+        "studio/renderer/lifecycle.js:2"
+      ],
+      "writeSites": [
+        "studio/editor/studio-startup-state.js:8"
+      ]
+    },
+    "featuredActivities": {
+      "owner": "projectDocument",
+      "types": [
+        "array"
+      ],
+      "templateUsage": [
+        "01-ip-only",
+        "02-scrapbook",
+        "03-creator-market",
+        "04-creator-catalogue",
+        "05-live-poster",
+        "06-band-live",
+        "07-tea-party",
+        "08-birthday"
+      ],
+      "localPersisted": true,
+      "cloudSynced": true,
+      "visitorPublic": true,
+      "historyCompatible": false,
+      "readSites": [
+        "studio/editor/studio-reference-cleanup.js:5",
+        "studio/editor/studio-state-migration.js:107",
+        "studio/editor/studio-state-migration.js:138",
+        "studio/editor/studio-state-migration.js:142",
+        "studio/editor/studio-state-migration.js:144",
+        "studio/renderer/participation.js:17"
+      ],
+      "writeSites": [
+        "studio/editor/studio-state-migration.js:107",
+        "studio/editor/studio-state-migration.js:142",
+        "studio/editor/studio-state-migration.js:144"
+      ]
+    },
+    "freewalk": {
+      "owner": "projectDocument",
+      "types": [
+        "object"
+      ],
+      "templateUsage": [
+        "01-ip-only",
+        "02-scrapbook",
+        "03-creator-market",
+        "04-creator-catalogue",
+        "05-live-poster",
+        "06-band-live",
+        "07-tea-party",
+        "08-birthday"
+      ],
+      "localPersisted": true,
+      "cloudSynced": true,
+      "visitorPublic": true,
+      "historyCompatible": false,
+      "readSites": [],
+      "writeSites": []
+    },
+    "guestSeedVersion": {
+      "owner": "projectDocument",
+      "types": [],
+      "templateUsage": [],
+      "localPersisted": true,
+      "cloudSynced": true,
+      "visitorPublic": true,
+      "historyCompatible": true,
+      "readSites": [
+        "studio/editor/studio-state-migration.js:42",
+        "studio/editor/studio-state-migration.js:45"
+      ],
+      "writeSites": [
+        "studio/editor/studio-state-migration.js:45"
+      ]
+    },
+    "guestTypeVersion": {
+      "owner": "projectDocument",
+      "types": [],
+      "templateUsage": [],
+      "localPersisted": true,
+      "cloudSynced": true,
+      "visitorPublic": true,
+      "historyCompatible": true,
+      "readSites": [
+        "studio/editor/studio-state-migration.js:47",
+        "studio/editor/studio-state-migration.js:52"
+      ],
+      "writeSites": [
+        "studio/editor/studio-state-migration.js:52"
+      ]
+    },
+    "guests": {
+      "owner": "projectDocument",
+      "types": [
+        "array"
+      ],
+      "templateUsage": [
+        "01-ip-only",
+        "02-scrapbook",
+        "03-creator-market",
+        "04-creator-catalogue",
+        "05-live-poster",
+        "06-band-live",
+        "07-tea-party",
+        "08-birthday"
+      ],
+      "localPersisted": true,
+      "cloudSynced": true,
+      "visitorPublic": true,
+      "historyCompatible": false,
+      "readSites": [
+        "studio/editor/history-compat.js:23",
+        "studio/editor/publish-checks.js:21",
+        "studio/editor/studio-extra-inspector.js:21",
+        "studio/editor/studio-extra-inspector.js:46",
+        "studio/editor/studio-state-migration.js:41",
+        "studio/editor/studio-state-migration.js:49",
+        "studio/editor/studio-state-migration.js:50",
+        "studio/editor/studio-state-migration.js:51",
+        "studio/editor/studio-state-migration.js:55",
+        "studio/editor/studio-state-migration.js:161",
+        "studio/renderer/collections.js:97",
+        "studio/renderer/collections.js:223",
+        "studio/renderer/collections.js:241",
+        "studio/renderer/collections.js:299",
+        "studio/renderer/collections.js:393",
+        "studio/renderer/participation.js:32",
+        "studio/renderer/participation.js:43",
+        "studio/renderer/router.js:24",
+        "studio/visitor/entry.js:58"
+      ],
+      "writeSites": [
+        "studio/editor/studio-state-migration.js:41",
+        "studio/editor/studio-state-migration.js:50",
+        "studio/editor/studio-state-migration.js:51",
+        "studio/editor/studio-state-migration.js:55",
+        "studio/editor/studio-state-migration.js:161"
+      ]
+    },
+    "guide": {
+      "owner": "projectDocument",
+      "types": [
+        "object"
+      ],
+      "templateUsage": [
+        "01-ip-only",
+        "02-scrapbook",
+        "03-creator-market",
+        "04-creator-catalogue",
+        "05-live-poster",
+        "06-band-live",
+        "07-tea-party",
+        "08-birthday"
+      ],
+      "localPersisted": true,
+      "cloudSynced": true,
+      "visitorPublic": true,
+      "historyCompatible": false,
+      "readSites": [
+        "studio/editor/publish-checks.js:23",
+        "studio/editor/studio-collection.js:2",
+        "studio/editor/studio-image-inspector.js:25",
+        "studio/editor/studio-image-slot-config.js:23",
+        "studio/editor/studio-state-migration.js:17",
+        "studio/editor/studio-state-migration.js:19",
+        "studio/renderer/catalogue-book.js:14",
+        "studio/renderer/catalogue-book.js:15",
+        "studio/renderer/collections.js:152",
+        "studio/renderer/collections.js:300",
+        "studio/renderer/router.js:25",
+        "studio/visitor/entry.js:58"
+      ],
+      "writeSites": [
+        "studio/editor/studio-state-migration.js:17"
+      ]
+    },
+    "guideSeedVersion": {
+      "owner": "projectDocument",
+      "types": [],
+      "templateUsage": [],
+      "localPersisted": true,
+      "cloudSynced": true,
+      "visitorPublic": true,
+      "historyCompatible": true,
+      "readSites": [
+        "studio/editor/studio-state-migration.js:18",
+        "studio/editor/studio-state-migration.js:30"
+      ],
+      "writeSites": [
+        "studio/editor/studio-state-migration.js:30"
+      ]
+    },
+    "heroDisplayMode": {
+      "owner": "presentation",
+      "types": [],
+      "templateUsage": [],
+      "localPersisted": true,
+      "cloudSynced": true,
+      "visitorPublic": true,
+      "historyCompatible": false,
+      "readSites": [
+        "studio/editor/studio-startup-state.js:13",
+        "studio/renderer/main.js:161"
+      ],
+      "writeSites": [
+        "studio/editor/studio-startup-state.js:13",
+        "studio/renderer/main.js:161"
+      ]
+    },
+    "heroFocalDesktop": {
+      "owner": "presentation",
+      "types": [
+        "string"
+      ],
+      "templateUsage": [
+        "01-ip-only",
+        "02-scrapbook",
+        "03-creator-market",
+        "04-creator-catalogue",
+        "05-live-poster",
+        "06-band-live",
+        "07-tea-party",
+        "08-birthday"
+      ],
+      "localPersisted": true,
+      "cloudSynced": true,
+      "visitorPublic": true,
+      "historyCompatible": false,
+      "readSites": [
+        "studio/renderer/fields.js:33",
+        "studio/renderer/fields.js:34"
+      ],
+      "writeSites": []
+    },
+    "heroFocalMobile": {
+      "owner": "presentation",
+      "types": [
+        "string"
+      ],
+      "templateUsage": [
+        "01-ip-only",
+        "02-scrapbook",
+        "03-creator-market",
+        "04-creator-catalogue",
+        "05-live-poster",
+        "06-band-live",
+        "07-tea-party",
+        "08-birthday"
+      ],
+      "localPersisted": true,
+      "cloudSynced": true,
+      "visitorPublic": true,
+      "historyCompatible": false,
+      "readSites": [
+        "studio/renderer/fields.js:34"
+      ],
+      "writeSites": []
+    },
+    "heroImage": {
+      "owner": "presentation",
+      "types": [
+        "string"
+      ],
+      "templateUsage": [
+        "01-ip-only",
+        "02-scrapbook",
+        "03-creator-market",
+        "04-creator-catalogue",
+        "05-live-poster",
+        "06-band-live",
+        "07-tea-party",
+        "08-birthday"
+      ],
+      "localPersisted": true,
+      "cloudSynced": true,
+      "visitorPublic": true,
+      "historyCompatible": false,
+      "readSites": [
+        "studio/editor/publish-checks.js:17",
+        "studio/editor/studio-entry-animation-html.js:4",
+        "studio/editor/studio-hero-title-inspector-html.js:5",
+        "studio/editor/studio-publish-share.js:3",
+        "studio/editor/studio-share-dialog-html.js:6",
+        "studio/editor/studio-startup-state.js:12",
+        "studio/renderer/catalogue-book.js:13",
+        "studio/renderer/export-document.js:10",
+        "studio/renderer/fields.js:28",
+        "studio/renderer/hero-carousel.js:3",
+        "studio/renderer/page-state-renderer.js:60",
+        "studio/visitor/features.js:16"
+      ],
+      "writeSites": [
+        "studio/editor/studio-startup-state.js:12"
+      ]
+    },
+    "heroTitle1": {
+      "owner": "presentation",
+      "types": [
+        "string"
+      ],
+      "templateUsage": [
+        "01-ip-only",
+        "02-scrapbook",
+        "03-creator-market",
+        "04-creator-catalogue",
+        "05-live-poster",
+        "06-band-live",
+        "07-tea-party",
+        "08-birthday"
+      ],
+      "localPersisted": true,
+      "cloudSynced": true,
+      "visitorPublic": true,
+      "historyCompatible": false,
+      "readSites": [
+        "studio/editor/studio-hero-title-inspector-html.js:17",
+        "studio/editor/studio-state-migration.js:8"
+      ],
+      "writeSites": []
+    },
+    "heroTitle2": {
+      "owner": "presentation",
+      "types": [
+        "string"
+      ],
+      "templateUsage": [
+        "01-ip-only",
+        "02-scrapbook",
+        "03-creator-market",
+        "04-creator-catalogue",
+        "05-live-poster",
+        "06-band-live",
+        "07-tea-party",
+        "08-birthday"
+      ],
+      "localPersisted": true,
+      "cloudSynced": true,
+      "visitorPublic": true,
+      "historyCompatible": false,
+      "readSites": [
+        "studio/editor/studio-hero-title-inspector-html.js:18",
+        "studio/editor/studio-state-migration.js:8"
+      ],
+      "writeSites": [
+        "studio/editor/studio-state-migration.js:8"
+      ]
+    },
+    "heroTitle3": {
+      "owner": "presentation",
+      "types": [
+        "string"
+      ],
+      "templateUsage": [
+        "01-ip-only",
+        "02-scrapbook",
+        "03-creator-market",
+        "04-creator-catalogue",
+        "05-live-poster",
+        "06-band-live",
+        "07-tea-party",
+        "08-birthday"
+      ],
+      "localPersisted": true,
+      "cloudSynced": true,
+      "visitorPublic": true,
+      "historyCompatible": false,
+      "readSites": [
+        "studio/editor/studio-hero-title-inspector-html.js:19",
+        "studio/editor/studio-state-migration.js:8"
+      ],
+      "writeSites": []
+    },
+    "heroTitleAccentColor": {
+      "owner": "presentation",
+      "types": [
+        "string"
+      ],
+      "templateUsage": [
+        "01-ip-only",
+        "02-scrapbook",
+        "03-creator-market",
+        "04-creator-catalogue",
+        "05-live-poster",
+        "06-band-live",
+        "07-tea-party",
+        "08-birthday"
+      ],
+      "localPersisted": true,
+      "cloudSynced": true,
+      "visitorPublic": true,
+      "historyCompatible": false,
+      "readSites": [],
+      "writeSites": []
+    },
+    "heroTitleColor": {
+      "owner": "presentation",
+      "types": [
+        "string"
+      ],
+      "templateUsage": [
+        "01-ip-only",
+        "02-scrapbook",
+        "03-creator-market",
+        "04-creator-catalogue",
+        "05-live-poster",
+        "06-band-live",
+        "07-tea-party",
+        "08-birthday"
+      ],
+      "localPersisted": true,
+      "cloudSynced": true,
+      "visitorPublic": true,
+      "historyCompatible": false,
+      "readSites": [],
+      "writeSites": []
+    },
+    "heroTitleSize": {
+      "owner": "presentation",
+      "types": [
+        "number"
+      ],
+      "templateUsage": [
+        "01-ip-only",
+        "02-scrapbook",
+        "03-creator-market",
+        "04-creator-catalogue",
+        "05-live-poster",
+        "06-band-live",
+        "07-tea-party",
+        "08-birthday"
+      ],
+      "localPersisted": true,
+      "cloudSynced": true,
+      "visitorPublic": true,
+      "historyCompatible": false,
+      "readSites": [],
+      "writeSites": []
+    },
+    "highlights": {
+      "owner": "projectDocument",
+      "types": [],
+      "templateUsage": [],
+      "localPersisted": true,
+      "cloudSynced": true,
+      "visitorPublic": true,
+      "historyCompatible": false,
+      "readSites": [
+        "studio/renderer/collections.js:94"
+      ],
+      "writeSites": []
+    },
+    "itasha": {
+      "owner": "projectDocument",
+      "types": [
+        "object"
+      ],
+      "templateUsage": [
+        "01-ip-only",
+        "02-scrapbook",
+        "03-creator-market",
+        "04-creator-catalogue",
+        "05-live-poster",
+        "06-band-live",
+        "07-tea-party",
+        "08-birthday"
+      ],
+      "localPersisted": true,
+      "cloudSynced": true,
+      "visitorPublic": true,
+      "historyCompatible": false,
+      "readSites": [],
+      "writeSites": []
+    },
+    "location": {
+      "owner": "projectDocument",
+      "types": [
+        "string"
+      ],
+      "templateUsage": [
+        "01-ip-only",
+        "02-scrapbook",
+        "03-creator-market",
+        "04-creator-catalogue",
+        "05-live-poster",
+        "06-band-live",
+        "07-tea-party",
+        "08-birthday"
+      ],
+      "localPersisted": true,
+      "cloudSynced": true,
+      "visitorPublic": true,
+      "historyCompatible": false,
+      "readSites": [
+        "studio/editor/publish-checks.js:16",
+        "studio/editor/studio-address-inspector-html.js:8",
+        "studio/editor/studio-share-text.js:2",
+        "studio/renderer/catalogue-book.js:12",
+        "studio/renderer/collections.js:306",
+        "studio/renderer/page-state-renderer.js:41"
+      ],
+      "writeSites": []
+    },
+    "mobileHeroImage": {
+      "owner": "presentation",
+      "types": [
+        "string"
+      ],
+      "templateUsage": [
+        "01-ip-only",
+        "02-scrapbook",
+        "03-creator-market",
+        "04-creator-catalogue",
+        "05-live-poster",
+        "06-band-live",
+        "07-tea-party",
+        "08-birthday"
+      ],
+      "localPersisted": true,
+      "cloudSynced": true,
+      "visitorPublic": true,
+      "historyCompatible": false,
+      "readSites": [
+        "studio/editor/publish-checks.js:17",
+        "studio/editor/studio-hero-title-inspector-html.js:5",
+        "studio/editor/studio-publish-share.js:3",
+        "studio/editor/studio-share-dialog-html.js:6",
+        "studio/editor/studio-startup-state.js:14",
+        "studio/renderer/catalogue-book.js:13",
+        "studio/renderer/export-document.js:10",
+        "studio/renderer/fields.js:29",
+        "studio/renderer/hero-carousel.js:3",
+        "studio/visitor/features.js:16"
+      ],
+      "writeSites": [
+        "studio/editor/studio-startup-state.js:14"
+      ]
+    },
+    "modules": {
+      "owner": "projectDocument",
+      "types": [
+        "object"
+      ],
+      "templateUsage": [
+        "01-ip-only",
+        "02-scrapbook",
+        "03-creator-market",
+        "04-creator-catalogue",
+        "05-live-poster",
+        "06-band-live",
+        "07-tea-party",
+        "08-birthday"
+      ],
+      "localPersisted": true,
+      "cloudSynced": true,
+      "visitorPublic": true,
+      "historyCompatible": false,
+      "readSites": [
+        "studio/editor/publish-checks.js:4",
+        "studio/editor/studio-module-controls.js:29",
+        "studio/editor/studio-module-controls.js:31",
+        "studio/editor/studio-page-navigation.js:88",
+        "studio/editor/studio-page-navigation.js:89",
+        "studio/editor/studio-stage-export.js:12",
+        "studio/editor/studio-state-migration.js:16",
+        "studio/editor/studio-state-migration.js:39",
+        "studio/editor/studio-state-migration.js:146",
+        "studio/editor/studio-state-migration.js:148",
+        "studio/renderer/collections.js:192",
+        "studio/renderer/collections.js:295",
+        "studio/renderer/collections.js:390",
+        "studio/renderer/router.js:36",
+        "studio/visitor/entry.js:40"
+      ],
+      "writeSites": [
+        "studio/editor/studio-state-migration.js:16",
+        "studio/editor/studio-state-migration.js:39"
+      ]
+    },
+    "navigationUrl": {
+      "owner": "projectDocument",
+      "types": [
+        "string"
+      ],
+      "templateUsage": [
+        "01-ip-only",
+        "02-scrapbook",
+        "03-creator-market",
+        "04-creator-catalogue",
+        "05-live-poster",
+        "06-band-live",
+        "07-tea-party",
+        "08-birthday"
+      ],
+      "localPersisted": true,
+      "cloudSynced": true,
+      "visitorPublic": true,
+      "historyCompatible": false,
+      "readSites": [
+        "studio/editor/studio-address-inspector-html.js:10",
+        "studio/editor/studio-page-inspector-html.js:12",
+        "studio/editor/studio-page-inspectors.js:47",
+        "studio/editor/studio-simple-inspectors.js:84",
+        "studio/editor/studio-state-migration.js:15",
+        "studio/renderer/catalogue-book.js:19",
+        "studio/renderer/collections.js:160"
+      ],
+      "writeSites": [
+        "studio/editor/studio-page-inspectors.js:47",
+        "studio/editor/studio-state-migration.js:15"
+      ]
+    },
+    "paletteColor": {
+      "owner": "presentation",
+      "types": [],
+      "templateUsage": [],
+      "localPersisted": true,
+      "cloudSynced": true,
+      "visitorPublic": true,
+      "historyCompatible": false,
+      "readSites": [
+        "studio/editor/studio-simple-inspectors.js:55",
+        "studio/editor/studio-simple-inspectors.js:60",
+        "studio/renderer/main.js:83",
+        "studio/renderer/page-state-renderer.js:103"
+      ],
+      "writeSites": []
+    },
+    "participation": {
+      "owner": "projectDocument",
+      "types": [
+        "array"
+      ],
+      "templateUsage": [
+        "01-ip-only",
+        "02-scrapbook",
+        "03-creator-market",
+        "04-creator-catalogue",
+        "05-live-poster",
+        "06-band-live",
+        "07-tea-party",
+        "08-birthday"
+      ],
+      "localPersisted": true,
+      "cloudSynced": true,
+      "visitorPublic": true,
+      "historyCompatible": false,
+      "readSites": [
+        "studio/editor/publish-checks.js:20",
+        "studio/editor/studio-content-manager.js:6",
+        "studio/editor/studio-extra-inspector.js:14",
+        "studio/editor/studio-extra-inspector.js:15",
+        "studio/editor/studio-extra-inspector.js:21",
+        "studio/editor/studio-extra-inspector.js:26",
+        "studio/editor/studio-item-inspector.js:76",
+        "studio/editor/studio-reference-cleanup.js:10",
+        "studio/editor/studio-state-migration.js:40",
+        "studio/editor/studio-state-migration.js:106",
+        "studio/editor/studio-state-migration.js:112",
+        "studio/editor/studio-state-migration.js:139",
+        "studio/editor/studio-state-migration.js:140",
+        "studio/renderer/collections.js:108",
+        "studio/renderer/collections.js:224",
+        "studio/renderer/collections.js:298",
+        "studio/renderer/participation.js:13",
+        "studio/renderer/router.js:23",
+        "studio/templates/component-adapters/schedule-markup-registry.js:4",
+        "studio/visitor/entry.js:58"
+      ],
+      "writeSites": [
+        "studio/editor/studio-state-migration.js:40",
+        "studio/editor/studio-state-migration.js:106",
+        "studio/editor/studio-state-migration.js:112"
+      ]
+    },
+    "presentationProfile": {
+      "owner": "presentation",
+      "types": [
+        "object"
+      ],
+      "templateUsage": [
+        "01-ip-only",
+        "02-scrapbook",
+        "03-creator-market",
+        "04-creator-catalogue",
+        "05-live-poster",
+        "06-band-live",
+        "07-tea-party",
+        "08-birthday"
+      ],
+      "localPersisted": true,
+      "cloudSynced": true,
+      "visitorPublic": true,
+      "historyCompatible": false,
+      "readSites": [
+        "studio/app.js:160",
+        "studio/app.js:172",
+        "studio/app.js:245",
+        "studio/editor/studio-startup-state.js:7",
+        "studio/renderer/booth-detail.js:15",
+        "studio/renderer/booth-directory.js:46",
+        "studio/renderer/collections.js:29",
+        "studio/renderer/collections.js:77",
+        "studio/renderer/collections.js:256",
+        "studio/renderer/collections.js:267",
+        "studio/renderer/collections.js:286",
+        "studio/renderer/collections.js:357",
+        "studio/renderer/collections.js:372",
+        "studio/renderer/editor-events.js:125",
+        "studio/renderer/export-document.js:3",
+        "studio/renderer/export-document.js:21",
+        "studio/renderer/export.js:11",
+        "studio/renderer/main.js:50",
+        "studio/renderer/main.js:157",
+        "studio/renderer/main.js:161",
+        "studio/renderer/page-state-renderer.js:59",
+        "studio/renderer/page-state-renderer.js:86",
+        "studio/renderer/participation.js:17",
+        "studio/renderer/participation.js:32",
+        "studio/renderer/participation.js:40",
+        "studio/renderer/router.js:35",
+        "studio/renderer/router.js:51",
+        "studio/renderer/router.js:108",
+        "studio/renderer/router.js:111",
+        "studio/visitor/entry.js:54",
+        "studio/visitor/entry.js:84",
+        "studio/visitor/entry.js:174",
+        "studio/visitor/features.js:9",
+        "studio/visitor/features.js:27",
+        "studio/visitor/features.js:35"
+      ],
+      "writeSites": [
+        "studio/editor/studio-startup-state.js:7"
+      ]
+    },
+    "projectId": {
+      "owner": "projectDocument",
+      "types": [],
+      "templateUsage": [],
+      "localPersisted": true,
+      "cloudSynced": true,
+      "visitorPublic": true,
+      "historyCompatible": false,
+      "readSites": [
+        "studio/editor/studio-preview-tab.js:4",
+        "studio/editor/studio-startup-state.js:6",
+        "studio/renderer/collections.js:332",
+        "studio/renderer/collections.js:373",
+        "studio/renderer/page-state-renderer.js:46",
+        "studio/visitor/entry.js:188",
+        "studio/visitor/features.js:30",
+        "studio/visitor/features.js:38",
+        "studio/visitor/features.js:62",
+        "studio/visitor/features.js:66",
+        "studio/visitor/features.js:69"
+      ],
+      "writeSites": [
+        "studio/editor/studio-startup-state.js:6"
+      ]
+    },
+    "ribbon1": {
+      "owner": "legacy",
+      "types": [],
+      "templateUsage": [],
+      "localPersisted": true,
+      "cloudSynced": true,
+      "visitorPublic": false,
+      "historyCompatible": true,
+      "readSites": [
+        "studio/editor/studio-state-migration.js:35",
+        "studio/editor/studio-state-migration.js:38"
+      ],
+      "writeSites": [
+        "studio/editor/studio-state-migration.js:38"
+      ]
+    },
+    "ribbon2": {
+      "owner": "legacy",
+      "types": [],
+      "templateUsage": [],
+      "localPersisted": true,
+      "cloudSynced": true,
+      "visitorPublic": false,
+      "historyCompatible": true,
+      "readSites": [
+        "studio/editor/studio-state-migration.js:35",
+        "studio/editor/studio-state-migration.js:38"
+      ],
+      "writeSites": [
+        "studio/editor/studio-state-migration.js:38"
+      ]
+    },
+    "ribbon3": {
+      "owner": "legacy",
+      "types": [],
+      "templateUsage": [],
+      "localPersisted": true,
+      "cloudSynced": true,
+      "visitorPublic": false,
+      "historyCompatible": true,
+      "readSites": [
+        "studio/editor/studio-state-migration.js:35",
+        "studio/editor/studio-state-migration.js:38"
+      ],
+      "writeSites": [
+        "studio/editor/studio-state-migration.js:38"
+      ]
+    },
+    "ribbon4": {
+      "owner": "legacy",
+      "types": [],
+      "templateUsage": [],
+      "localPersisted": true,
+      "cloudSynced": true,
+      "visitorPublic": false,
+      "historyCompatible": true,
+      "readSites": [
+        "studio/editor/studio-state-migration.js:35",
+        "studio/editor/studio-state-migration.js:38"
+      ],
+      "writeSites": [
+        "studio/editor/studio-state-migration.js:38"
+      ]
+    },
+    "ribbonItems": {
+      "owner": "projectDocument",
+      "types": [
+        "array"
+      ],
+      "templateUsage": [
+        "01-ip-only",
+        "02-scrapbook",
+        "03-creator-market",
+        "04-creator-catalogue",
+        "05-live-poster",
+        "06-band-live",
+        "07-tea-party",
+        "08-birthday"
+      ],
+      "localPersisted": true,
+      "cloudSynced": true,
+      "visitorPublic": true,
+      "historyCompatible": false,
+      "readSites": [
+        "studio/editor/studio-state-migration.js:34",
+        "studio/editor/studio-state-migration.js:36",
+        "studio/renderer/collections.js:48",
+        "studio/renderer/router.js:27",
+        "studio/visitor/entry.js:58"
+      ],
+      "writeSites": [
+        "studio/editor/studio-state-migration.js:36"
+      ]
+    },
+    "schedule": {
+      "owner": "projectDocument",
+      "types": [
+        "array"
+      ],
+      "templateUsage": [
+        "01-ip-only",
+        "02-scrapbook",
+        "03-creator-market",
+        "04-creator-catalogue",
+        "05-live-poster",
+        "06-band-live",
+        "07-tea-party",
+        "08-birthday"
+      ],
+      "localPersisted": true,
+      "cloudSynced": true,
+      "visitorPublic": true,
+      "historyCompatible": false,
+      "readSites": [
+        "studio/editor/publish-checks.js:20",
+        "studio/editor/studio-extra-inspector.js:27",
+        "studio/editor/studio-extra-inspector.js:46",
+        "studio/editor/studio-item-inspector.js:83",
+        "studio/editor/studio-reference-cleanup.js:4",
+        "studio/editor/studio-reference-cleanup.js:11",
+        "studio/editor/studio-state-migration.js:108",
+        "studio/editor/studio-state-migration.js:162",
+        "studio/renderer/collections.js:106",
+        "studio/renderer/collections.js:225",
+        "studio/renderer/collections.js:298",
+        "studio/renderer/collections.js:402",
+        "studio/renderer/editor-events.js:66",
+        "studio/renderer/participation.js:13",
+        "studio/renderer/router.js:23",
+        "studio/visitor/entry.js:58"
+      ],
+      "writeSites": [
+        "studio/editor/studio-state-migration.js:108",
+        "studio/editor/studio-state-migration.js:162"
+      ]
+    },
+    "seo": {
+      "owner": "presentation",
+      "types": [
+        "object"
+      ],
+      "templateUsage": [
+        "01-ip-only",
+        "02-scrapbook",
+        "03-creator-market",
+        "04-creator-catalogue",
+        "05-live-poster",
+        "06-band-live",
+        "07-tea-party",
+        "08-birthday"
+      ],
+      "localPersisted": true,
+      "cloudSynced": true,
+      "visitorPublic": true,
+      "historyCompatible": false,
+      "readSites": [
+        "studio/editor/studio-publish-share.js:2",
+        "studio/editor/studio-share-dialog-html.js:4",
+        "studio/editor/studio-share-dialog-html.js:5",
+        "studio/editor/studio-share-dialog.js:10",
+        "studio/editor/studio-share-dialog.js:11",
+        "studio/editor/studio-share-dialog.js:28",
+        "studio/editor/studio-share-dialog.js:48",
+        "studio/editor/studio-startup-state.js:15",
+        "studio/renderer/export-document.js:4"
+      ],
+      "writeSites": [
+        "studio/editor/studio-startup-state.js:15"
+      ]
+    },
+    "socialLinks": {
+      "owner": "projectDocument",
+      "types": [
+        "array"
+      ],
+      "templateUsage": [
+        "01-ip-only",
+        "02-scrapbook",
+        "03-creator-market",
+        "04-creator-catalogue",
+        "05-live-poster",
+        "06-band-live",
+        "07-tea-party",
+        "08-birthday"
+      ],
+      "localPersisted": true,
+      "cloudSynced": true,
+      "visitorPublic": true,
+      "historyCompatible": false,
+      "readSites": [
+        "studio/editor/studio-state-migration.js:154",
+        "studio/renderer/catalogue-book.js:27",
+        "studio/shared/community-links.js:13",
+        "studio/visitor/entry.js:58"
+      ],
+      "writeSites": [
+        "studio/editor/studio-state-migration.js:154"
+      ]
+    },
+    "sponsors": {
+      "owner": "projectDocument",
+      "types": [
+        "array"
+      ],
+      "templateUsage": [
+        "01-ip-only",
+        "02-scrapbook",
+        "03-creator-market",
+        "04-creator-catalogue",
+        "05-live-poster",
+        "06-band-live",
+        "07-tea-party",
+        "08-birthday"
+      ],
+      "localPersisted": true,
+      "cloudSynced": true,
+      "visitorPublic": true,
+      "historyCompatible": false,
+      "readSites": [
+        "studio/editor/studio-state-migration.js:155",
+        "studio/editor/studio-state-migration.js:156",
+        "studio/editor/studio-state-migration.js:157",
+        "studio/editor/studio-state-migration.js:158",
+        "studio/renderer/catalogue-book.js:28",
+        "studio/renderer/collections.js:279",
+        "studio/renderer/router.js:18",
+        "studio/visitor/entry.js:58"
+      ],
+      "writeSites": [
+        "studio/editor/studio-state-migration.js:155",
+        "studio/editor/studio-state-migration.js:158"
+      ]
+    },
+    "sticker1": {
+      "owner": "presentation",
+      "types": [
+        "string"
+      ],
+      "templateUsage": [
+        "01-ip-only",
+        "02-scrapbook",
+        "03-creator-market",
+        "04-creator-catalogue",
+        "05-live-poster",
+        "06-band-live",
+        "07-tea-party",
+        "08-birthday"
+      ],
+      "localPersisted": true,
+      "cloudSynced": true,
+      "visitorPublic": true,
+      "historyCompatible": false,
+      "readSites": [],
+      "writeSites": []
+    },
+    "sticker2": {
+      "owner": "presentation",
+      "types": [
+        "string"
+      ],
+      "templateUsage": [
+        "01-ip-only",
+        "02-scrapbook",
+        "03-creator-market",
+        "04-creator-catalogue",
+        "05-live-poster",
+        "06-band-live",
+        "07-tea-party",
+        "08-birthday"
+      ],
+      "localPersisted": true,
+      "cloudSynced": true,
+      "visitorPublic": true,
+      "historyCompatible": false,
+      "readSites": [],
+      "writeSites": []
+    },
+    "sticker3": {
+      "owner": "presentation",
+      "types": [
+        "string"
+      ],
+      "templateUsage": [
+        "01-ip-only",
+        "02-scrapbook",
+        "03-creator-market",
+        "04-creator-catalogue",
+        "05-live-poster",
+        "06-band-live",
+        "07-tea-party",
+        "08-birthday"
+      ],
+      "localPersisted": true,
+      "cloudSynced": true,
+      "visitorPublic": true,
+      "historyCompatible": false,
+      "readSites": [],
+      "writeSites": []
+    },
+    "streetOrder": {
+      "owner": "projectDocument",
+      "types": [],
+      "templateUsage": [],
+      "localPersisted": true,
+      "cloudSynced": true,
+      "visitorPublic": true,
+      "historyCompatible": false,
+      "readSites": [
+        "studio/renderer/street-spotlight.js:7"
+      ],
+      "writeSites": []
+    },
+    "streets": {
+      "owner": "projectDocument",
+      "types": [],
+      "templateUsage": [],
+      "localPersisted": true,
+      "cloudSynced": true,
+      "visitorPublic": true,
+      "historyCompatible": false,
+      "readSites": [
+        "studio/editor/studio-street-manager-html.js:9",
+        "studio/editor/studio-street-manager-html.js:33",
+        "studio/editor/studio-street-manager.js:10",
+        "studio/editor/studio-street-manager.js:87",
+        "studio/editor/studio-street-manager.js:95",
+        "studio/renderer/main.js:158",
+        "studio/renderer/street-spotlight.js:42",
+        "studio/renderer/street-spotlight.js:46",
+        "studio/renderer/street-spotlight.js:114"
+      ],
+      "writeSites": [
+        "studio/renderer/main.js:158"
+      ]
+    },
+    "tagline": {
+      "owner": "projectDocument",
+      "types": [
+        "string"
+      ],
+      "templateUsage": [
+        "01-ip-only",
+        "02-scrapbook",
+        "03-creator-market",
+        "04-creator-catalogue",
+        "05-live-poster",
+        "06-band-live",
+        "07-tea-party",
+        "08-birthday"
+      ],
+      "localPersisted": true,
+      "cloudSynced": true,
+      "visitorPublic": true,
+      "historyCompatible": false,
+      "readSites": [
+        "studio/editor/studio-field-inspector.js:30",
+        "studio/editor/studio-publish-share.js:3",
+        "studio/editor/studio-share-dialog-html.js:6",
+        "studio/editor/studio-share-dialog.js:31",
+        "studio/renderer/catalogue-book.js:13",
+        "studio/renderer/export-document.js:6"
+      ],
+      "writeSites": []
+    },
+    "templateAppearance": {
+      "owner": "presentation",
+      "types": [],
+      "templateUsage": [],
+      "localPersisted": true,
+      "cloudSynced": true,
+      "visitorPublic": true,
+      "historyCompatible": false,
+      "readSites": [
+        "studio/editor/template-draft.js:8"
+      ],
+      "writeSites": []
+    },
+    "templateId": {
+      "owner": "presentation",
+      "types": [
+        "string"
+      ],
+      "templateUsage": [
+        "02-scrapbook",
+        "03-creator-market",
+        "04-creator-catalogue",
+        "05-live-poster",
+        "06-band-live",
+        "07-tea-party",
+        "08-birthday"
+      ],
+      "localPersisted": true,
+      "cloudSynced": true,
+      "visitorPublic": true,
+      "historyCompatible": false,
+      "readSites": [
+        "studio/app.js:268",
+        "studio/editor/studio-collection-panel.js:43",
+        "studio/editor/studio-collection-panel.js:44",
+        "studio/editor/studio-collection-panel.js:49",
+        "studio/editor/studio-content-counts.js:13",
+        "studio/editor/studio-entry-animation-html.js:14",
+        "studio/editor/studio-entry-animation.js:9",
+        "studio/editor/studio-extra-inspector.js:64",
+        "studio/editor/studio-field-inspector.js:14",
+        "studio/editor/studio-field-inspector.js:29",
+        "studio/editor/studio-image-cropper.js:163",
+        "studio/editor/studio-image-cropper.js:165",
+        "studio/editor/studio-image-cropper.js:169",
+        "studio/editor/studio-image-cropper.js:193",
+        "studio/editor/studio-image-inspector.js:18",
+        "studio/editor/studio-image-inspector.js:28",
+        "studio/editor/studio-image-slot-controller.js:49",
+        "studio/editor/studio-image-slot-controller.js:95",
+        "studio/editor/studio-item-inspector.js:11",
+        "studio/editor/studio-item-mutations.js:10",
+        "studio/editor/studio-preview-tab.js:5",
+        "studio/editor/studio-publish-record-controller.js:57",
+        "studio/editor/studio-startup-state.js:5",
+        "studio/renderer/export-document.js:21",
+        "studio/renderer/export-document.js:22",
+        "studio/renderer/export-runtime.js:10",
+        "studio/renderer/main.js:93",
+        "studio/renderer/main.js:102",
+        "studio/renderer/main.js:121",
+        "studio/renderer/main.js:154",
+        "studio/renderer/main.js:165",
+        "studio/renderer/main.js:191",
+        "studio/renderer/page-state-renderer.js:69",
+        "studio/shared/community-links.js:10"
+      ],
+      "writeSites": [
+        "studio/editor/studio-startup-state.js:5"
+      ]
+    },
+    "theme": {
+      "owner": "presentation",
+      "types": [
+        "string"
+      ],
+      "templateUsage": [
+        "01-ip-only",
+        "02-scrapbook",
+        "03-creator-market",
+        "04-creator-catalogue",
+        "05-live-poster",
+        "06-band-live",
+        "07-tea-party",
+        "08-birthday"
+      ],
+      "localPersisted": true,
+      "cloudSynced": true,
+      "visitorPublic": true,
+      "historyCompatible": false,
+      "readSites": [
+        "studio/renderer/page-state-renderer.js:53"
+      ],
+      "writeSites": []
+    },
+    "ticketLinkLabel": {
+      "owner": "projectDocument",
+      "types": [
+        "string"
+      ],
+      "templateUsage": [
+        "01-ip-only",
+        "02-scrapbook",
+        "03-creator-market",
+        "04-creator-catalogue",
+        "05-live-poster",
+        "06-band-live",
+        "07-tea-party",
+        "08-birthday"
+      ],
+      "localPersisted": true,
+      "cloudSynced": true,
+      "visitorPublic": true,
+      "historyCompatible": false,
+      "readSites": [
+        "studio/editor/studio-state-migration.js:33",
+        "studio/editor/studio-ticket-inspector-html.js:5",
+        "studio/renderer/catalogue-book.js:26",
+        "studio/renderer/collections.js:79"
+      ],
+      "writeSites": [
+        "studio/editor/studio-state-migration.js:33"
+      ]
+    },
+    "ticketUrl": {
+      "owner": "projectDocument",
+      "types": [
+        "string"
+      ],
+      "templateUsage": [
+        "01-ip-only",
+        "02-scrapbook",
+        "03-creator-market",
+        "04-creator-catalogue",
+        "05-live-poster",
+        "06-band-live",
+        "07-tea-party",
+        "08-birthday"
+      ],
+      "localPersisted": true,
+      "cloudSynced": true,
+      "visitorPublic": true,
+      "historyCompatible": false,
+      "readSites": [
+        "studio/editor/publish-checks.js:18",
+        "studio/editor/studio-simple-inspectors.js:96",
+        "studio/editor/studio-state-migration.js:32",
+        "studio/editor/studio-ticket-inspector-html.js:6",
+        "studio/renderer/catalogue-book.js:25",
+        "studio/renderer/collections.js:79"
+      ],
+      "writeSites": [
+        "studio/editor/studio-state-migration.js:32"
+      ]
+    },
+    "tickets": {
+      "owner": "projectDocument",
+      "types": [
+        "array"
+      ],
+      "templateUsage": [
+        "01-ip-only",
+        "02-scrapbook",
+        "03-creator-market",
+        "04-creator-catalogue",
+        "05-live-poster",
+        "06-band-live",
+        "07-tea-party",
+        "08-birthday"
+      ],
+      "localPersisted": true,
+      "cloudSynced": true,
+      "visitorPublic": true,
+      "historyCompatible": false,
+      "readSites": [
+        "studio/editor/publish-checks.js:18",
+        "studio/editor/studio-state-migration.js:31",
+        "studio/renderer/catalogue-book.js:23",
+        "studio/renderer/collections.js:71",
+        "studio/renderer/editor-events.js:111"
+      ],
+      "writeSites": [
+        "studio/editor/studio-state-migration.js:31"
+      ]
+    },
+    "updates": {
+      "owner": "projectDocument",
+      "types": [
+        "array"
+      ],
+      "templateUsage": [
+        "01-ip-only",
+        "02-scrapbook",
+        "03-creator-market",
+        "04-creator-catalogue",
+        "05-live-poster",
+        "06-band-live",
+        "07-tea-party",
+        "08-birthday"
+      ],
+      "localPersisted": true,
+      "cloudSynced": true,
+      "visitorPublic": true,
+      "historyCompatible": false,
+      "readSites": [
+        "studio/editor/studio-state-migration.js:151",
+        "studio/editor/studio-state-migration.js:152",
+        "studio/renderer/catalogue-book.js:22",
+        "studio/renderer/collections.js:254",
+        "studio/renderer/collections.js:268"
+      ],
+      "writeSites": [
+        "studio/editor/studio-state-migration.js:151",
+        "studio/editor/studio-state-migration.js:152"
+      ]
+    },
+    "venueMap": {
+      "owner": "projectDocument",
+      "types": [
+        "object"
+      ],
+      "templateUsage": [
+        "01-ip-only",
+        "02-scrapbook",
+        "03-creator-market",
+        "04-creator-catalogue",
+        "05-live-poster",
+        "06-band-live",
+        "07-tea-party",
+        "08-birthday"
+      ],
+      "localPersisted": true,
+      "cloudSynced": true,
+      "visitorPublic": true,
+      "historyCompatible": false,
+      "readSites": [
+        "studio/editor/publish-checks.js:19",
+        "studio/editor/studio-collection-media-actions.js:64",
+        "studio/editor/studio-collection-media-actions.js:81",
+        "studio/editor/studio-collection-media-actions.js:107",
+        "studio/editor/studio-collection-media-actions.js:117",
+        "studio/editor/studio-collection-media-actions.js:118",
+        "studio/editor/studio-collection-media-actions.js:121",
+        "studio/editor/studio-collection.js:3",
+        "studio/editor/studio-custom-pages.js:38",
+        "studio/editor/studio-custom-pages.js:82",
+        "studio/editor/studio-image-inspector.js:32",
+        "studio/editor/studio-image-inspector.js:41",
+        "studio/editor/studio-page-inspector-html.js:11",
+        "studio/editor/studio-page-inspectors.js:34",
+        "studio/editor/studio-state-migration.js:89",
+        "studio/editor/studio-state-migration.js:90",
+        "studio/editor/studio-state-migration.js:92",
+        "studio/editor/studio-state-migration.js:103",
+        "studio/editor/studio-state-migration.js:150",
+        "studio/renderer/catalogue-book.js:9",
+        "studio/renderer/catalogue-book.js:10",
+        "studio/renderer/catalogue-book.js:16",
+        "studio/renderer/collections.js:183",
+        "studio/renderer/page-state-renderer.js:95"
+      ],
+      "writeSites": [
+        "studio/editor/studio-state-migration.js:89",
+        "studio/editor/studio-state-migration.js:103",
+        "studio/editor/studio-state-migration.js:150"
+      ]
+    }
+  }
+}

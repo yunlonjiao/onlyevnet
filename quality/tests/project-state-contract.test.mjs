@@ -1,6 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {PROJECT_DOCUMENT_KEYS,PRESENTATION_KEYS,splitProjectState,assembleProjectState} from '../../studio/shared/project-state-contract.js';
+import {readFileSync} from 'node:fs';
+import {PROJECT_DOCUMENT_KEYS,PRESENTATION_KEYS,LEGACY_PROJECT_KEYS,splitProjectState,assembleProjectState} from '../../studio/shared/project-state-contract.js';
 
 const ids=['01-ip-only','02-scrapbook','03-creator-market','04-creator-catalogue','05-live-poster','06-band-live','07-tea-party','08-birthday'];
 
@@ -42,4 +43,30 @@ test('dynamically written presentation fields and persisted schema markers have 
   ]);
   assert.deepEqual(groups.extras,{futureField:'kept'});
   assert.deepEqual(assembleProjectState(groups),state);
+});
+
+test('optional street/highlight content is owned and legacy ribbon aliases are separate from extras', () => {
+  const state={streets:[{name:'A街'}],streetOrder:['A街'],highlights:[{stamp:'SPECIAL'}],
+    ribbon1:'旧公告一',ribbon3:'旧公告二',futureField:'kept'};
+  const groups=splitProjectState(state);
+  assert.deepEqual(Object.keys(groups.projectDocument).sort(),['highlights','streetOrder','streets']);
+  assert.deepEqual(Object.keys(groups.legacy).sort(),['ribbon1','ribbon3']);
+  assert.equal(LEGACY_PROJECT_KEYS.length,4);
+  assert.deepEqual(groups.extras,{futureField:'kept'});
+  assert.deepEqual(assembleProjectState(groups),state);
+  assert.equal(Object.values(groups).reduce((count,group)=>count+Object.keys(group).length,0),Object.keys(state).length);
+});
+
+test('top-level field audit covers every contract/default key with explicit visibility and ownership', () => {
+  const audit=JSON.parse(readFileSync(new URL('../../tools/project-state-field-audit.json',import.meta.url),'utf8'));
+  assert.equal(Object.keys(audit.fields).length,62);
+  assert.deepEqual(audit.groups.extras,[]);
+  assert.deepEqual(audit.groups.legacy,[...LEGACY_PROJECT_KEYS]);
+  for(const [key,field] of Object.entries(audit.fields)){
+    const groups=splitProjectState({[key]:1});
+    const actual=Object.keys(groups).find(name=>name!=='extras'&&Object.hasOwn(groups[name],key))||'extras';
+    assert.equal(field.owner,actual,key+' owner');
+    assert.equal(field.visitorPublic,field.owner==='projectDocument'||field.owner==='presentation',key+' visibility');
+    if(field.owner==='legacy')assert.equal(field.visitorPublic,false,key+' legacy visibility');
+  }
 });
