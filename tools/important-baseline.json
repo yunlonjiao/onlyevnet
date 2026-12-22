@@ -1,7 +1,7 @@
 {
   "admin/styles.css": 1,
-  "studio/renderer/runtime-style-cascade.js": 1,
-  "studio/renderer/runtime-style/shared.js": 1,
-  "studio/templates/shared/image-failed.js": 8,
-  "studio/templates/shared/reduced-motion.js": 2
+  "studio/renderer/runtime-style/hidden-rule.css": 1,
+  "studio/renderer/runtime-style/readable-type.css": 1,
+  "studio/templates/shared/image-failed.css": 8,
+  "studio/templates/shared/reduced-motion.css": 2
 }

@@ -179,12 +179,6 @@
         "export": "spaceStyle",
         "css": "spaceStyle.css",
         "bytes": 1476
-      },
-      {
-        "module": "visual-core.js",
-        "export": "visualCoreStyle",
-        "css": "visual-core.css",
-        "bytes": 25726
       }
     ],
     "04-creator-catalogue": [
@@ -241,12 +235,6 @@
         "export": "shapeStyle",
         "css": "shapeStyle.css",
         "bytes": 476
-      },
-      {
-        "module": "visual-core.js",
-        "export": "visualCoreStyle",
-        "css": "visual-core.css",
-        "bytes": 25726
       }
     ],
     "05-live-poster": [
@@ -279,12 +267,6 @@
         "export": "visualBody",
         "css": "visual-body.css",
         "bytes": 10236
-      },
-      {
-        "module": "visual-core.js",
-        "export": "visualCoreStyle",
-        "css": "visual-core.css",
-        "bytes": 25726
       },
       {
         "module": "warmStage.js",
@@ -353,12 +335,6 @@
         "export": "visualBody",
         "css": "visual-body.css",
         "bytes": 10236
-      },
-      {
-        "module": "visual-core.js",
-        "export": "visualCoreStyle",
-        "css": "visual-core.css",
-        "bytes": 25726
       }
     ],
     "07-tea-party": [
@@ -421,12 +397,6 @@
         "export": "visualBody",
         "css": "visual-body.css",
         "bytes": 10236
-      },
-      {
-        "module": "visual-core.js",
-        "export": "visualCoreStyle",
-        "css": "visual-core.css",
-        "bytes": 25726
       }
     ],
     "08-birthday": [
@@ -477,12 +447,6 @@
         "export": "visualBody",
         "css": "visual-body.css",
         "bytes": 10236
-      },
-      {
-        "module": "visual-core.js",
-        "export": "visualCoreStyle",
-        "css": "visual-core.css",
-        "bytes": 25726
       }
     ]
   },
@@ -513,9 +477,9 @@
     },
     {
       "module": "visual-core.js",
-      "export": "visualCoreStyle",
-      "css": "visual-core.css",
-      "bytes": 25726
+      "export": "visualCoreTemplate",
+      "css": "visual-core-template.css",
+      "bytes": 18023
     }
   ]
 }

@@ -958,3 +958,18 @@
 - architecture：template-id literals **82 → 76**，`tools/template-boundary-baseline.json` 下调并 warning-free。
 - visitor runtime 大小：full 78,522B；trimmed 01/05-08 31,232B、02 32,282B、03 45,146B、04 63,560B（`tools/visitor-export-analysis.json` 已更新）。
 - 19A 仍是起步：其余模板 ID 特判（style plan、export document、component adapters 等）尚未迁到能力声明/注册表。
+## 51. 16C 前哨 · 修复 visual-core 源迁移重复与 important 基线（2026-12-22）
+
+- 审计 `css:ratchet` 发现：上轮迁移把 `templates/shared/visual-coreStyle` 的**最终拼接串**写成了 CSS，
+  同时 03-08 的 `styles/visual-core.js` 本来只是 re-export 共享 visual-core；结果 important 文本重复（每个 10）且基线路径失效。
+- 修正：
+  - 03-08 的 `styles/visual-core.js` 恢复为 `export {visualCoreStyle} from '../../shared/visual-core.js'`，删除 6 个重复 `visual-core.css`；
+  - 共享 `visual-core-template.css` 只保留自身 CSS 字面量（18,019B，2 个占位标记）；
+    `shared/visual-core.js` 运行时按 foundation + template(replace reduced/image) 组合出原 25,700 chars；
+  - `template-style-sources.json` 的模板模块由 78 去掉 6 个重复项（72 + shared5 = 77）；
+  - `check-important-baseline.mjs` 跳过生成物 `generated.js`（与 generated 目录同规则），避免 CSS 文本与生成副本双计；
+    `tools/important-baseline.json` 路径改到 canonical CSS（hidden-rule.css、readable-type.css、shared/image-failed.css、
+    shared/reduced-motion.css），总数仍 13（admin 1 + 12）无新增。
+- 验证：css:ratchet 通过（!important baseline OK）；CSS computed baseline hash 仍 `B857A267…`；unit **184**；typecheck；
+  cloud npm test 71 + budgets 通过。03-08 preview bundle 因运行时组合增加约 153B（cloud 输出：85755/60003/81459/73158/80641/87387）。
+- 02-scrapbook 的 220,954B preview 边界仍未解释；仍待 16C 历史补丁清理和后续性能核实。
