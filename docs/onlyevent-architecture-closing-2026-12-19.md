@@ -1329,3 +1329,11 @@
   cloud npm test **71** + budgets。
 - 18A/18B 进度：mobile runtime 与 desktop preview/device controls 都已有独立 bootstrap，共享状态/业务回调通过注入；
   其它 desktop 域装配仍未全部拆出。
+## 85. 18A/18B 守卫 · desktop/mobile bootstrap 边界测试（2026-12-22）
+
+- 新增 `quality/tests/editor-bootstrap-boundaries.test.mjs`：静态断言
+  - app 仅 import `studio-mobile-bootstrap.js` / `studio-desktop-bootstrap.js`，不得直接 import mobile runtime / desktop device；
+  - mobile bootstrap 只 import `studio-mobile-runtime.js`、不 import app；
+  - desktop bootstrap 只 import device/preview-tab 等 desktop controls，不 import mobile runtime；
+  - `studio/mobile/mobile-native.js` 经共享 `editor-messages.js` 发 setMode，不再内联 OE_SET_MODE。
+- unit **203 通过**（+1）。
