@@ -1317,3 +1317,15 @@
 - 全量浏览器回归（包含新增 visitor-page-scroll 专项，OE_SKIP_VISUAL=1）：**400 通过**（103/110/90/97），20.5 分钟，0 失败。
 - 前一轮完整 visual-baseline 16 tests 通过、云端测试 71 与 budgets 保持通过。
 - 16C 现状：精确重复规则已清零；其余 `fixes05/06`、mobile-fixes 等历史补丁仍被现网模板依赖，未做无证据删除。
+## 84. 18A（继续）· desktop preview/device controls 独立 bootstrap（2026-12-22）
+
+- 新增 `studio/editor/studio-desktop-bootstrap.js`：
+  - 独立 import/装配 desktop controls：`initDeviceControls`、`setStudioDevice`、`setStudioPreviewChrome`、`openStudioPreviewTab`
+  - 负责 #previewBtn click、embedPreview chrome、Escape 关闭提示与新标签预览调用
+  - 业务依赖仍由 app 注入（getState / writeProjectState / toast / getFallbackTemplateId）
+- `app.js` 去掉 3 个直接 import（70 → 68），删除本地 preview 状态/preview 点击逻辑，改用 `desktopControls`；
+  行数 280 → **271**；`APP_LINE_BASELINE` / `APP_IMPORT_BASELINE` 同步降到 271/68。
+- 验证：unit **202**；typecheck/architecture；first-run + template-02-scrapbook + desktop-topbar **30 通过**；
+  cloud npm test **71** + budgets。
+- 18A/18B 进度：mobile runtime 与 desktop preview/device controls 都已有独立 bootstrap，共享状态/业务回调通过注入；
+  其它 desktop 域装配仍未全部拆出。

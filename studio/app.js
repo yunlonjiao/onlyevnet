@@ -1,7 +1,6 @@
 import {createCanvasActions} from '/studio/editor/studio-canvas-actions.js';
 import {bindHistoryRestore} from '/studio/editor/studio-history-restore.js';
 import {socialPlatformName as guestPlatformName} from '/studio/shared/social-platform.js';
-import {setStudioDevice,setStudioPreviewChrome} from '/studio/editor/studio-controls.js';
 import {createProjectStore} from '/studio/editor/studio-project-store.js';
 import {loadStudioCropper,createStudioCropper} from '/studio/editor/studio-crop.js';
 import {createCropperController} from '/studio/editor/studio-cropper-controller.js';
@@ -36,7 +35,6 @@ import {collectionMeta} from '/studio/editor/studio-collection-meta.js';
 import {participationInspectorFields} from '/studio/editor/studio-participation-fields.js';
 import {qrSvg} from '/studio/editor/studio-qr.js';
 import {cleanupDeletedReferencesIn} from '/studio/editor/studio-reference-cleanup.js';
-import {initDeviceControls} from '/studio/editor/studio-device.js';
 import {createBannerInspector,createTrafficInspector} from '/studio/editor/studio-page-inspectors.js';
 import {createOptionalPageInspector} from '/studio/editor/studio-optional-page.js';
 import {createFieldInspector} from '/studio/editor/studio-field-inspector.js';
@@ -48,7 +46,7 @@ import {createEntryAnimationInspector} from '/studio/editor/studio-entry-animati
 import {createImageInspector} from '/studio/editor/studio-image-inspector.js';
 import {bindStudioScale} from '/studio/editor/studio-scale.js';
 import {loadStudioBoot} from '/studio/editor/studio-boot.js';
-import {openStudioPreviewTab} from '/studio/editor/studio-preview-tab.js';
+import {startDesktopEditorControls} from '/studio/editor/studio-desktop-bootstrap.js';
 import {createInspectorStateInput} from '/studio/editor/studio-inspector-input.js';
 import {bindLegacyPanelCleanup} from '/studio/editor/studio-legacy-panels.js';
 import {createCanvasSelection} from '/studio/editor/studio-canvas-selection.js';
@@ -87,7 +85,7 @@ const boot=await loadStudioBoot();
 const {activeTemplate,projectId,embedPreview,STORAGE,ORIGIN,hasSavedProject,storagePending,cloudBoot}=boot;
 let state=boot.state;
 let publishRecord=boot.publishRecord;
-let preview=embedPreview,currentPage='home';
+let currentPage='home';
 const toast=createToast(toastEl);
 function syncStudioIdentity(){renderStudioIdentity(activeTemplate,state.eventName)}
 function syncAdminProject(extra={}){
@@ -181,7 +179,7 @@ bindRendererMessages({
  markReady:()=>{previewFrame.markReady();markBoot('renderer-ready')},
  getState:()=>state,
  send,
- getPreview:()=>preview,
+ getPreview:()=>desktopControls?.getPreview?.()??embedPreview,
  getPage:()=>currentPage,
  toast,
  ...createCanvasActions({
@@ -217,15 +215,8 @@ const cropperController=createCropperController({$,getState:()=>state,send,setDe
 const openImageCropper=cropperController.open;
 
 cropperController.warm();
-initDeviceControls({$,canvas,setStudioDevice});
-function setPreview(next){
- if(next){openStudioPreviewTab({window,getState:()=>state,writeProjectState,toast,fallbackTemplateId:activeTemplate.previewFallbackTemplateId});return}
- toast('预览已在新标签打开；关闭预览标签页即可回到编辑');
-}
-$('#previewBtn').onclick=()=>setPreview(!preview);
-if(embedPreview)setStudioPreviewChrome(true);
+const desktopControls=startDesktopEditorControls({$,window,document,canvas,embedPreview,getState:()=>state,writeProjectState,toast,getFallbackTemplateId:()=>activeTemplate.previewFallbackTemplateId});
 $('#createCustomPageBtn').onclick=openCustomPageCreator;
-document.addEventListener('keydown',e=>{if(e.key==='Escape'&&preview)setPreview(false)});
 $('.page-nav')?.addEventListener('click',e=>{
  const b=e.target.closest('[data-page]');if(!b)return;
  setWorkspace('pages');setStudioPage(b.dataset.page);
