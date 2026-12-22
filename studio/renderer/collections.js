@@ -26,7 +26,7 @@ export function createCollections({qs:$,qsa:qa,escapeHtml:esc,getState,getMode,s
       if(img.dataset.oeImageGuard==='1')return;
       img.dataset.oeImageGuard='1';
       // 所有内容图片都能点开放大（和 01/02 一样）
-      if(!img.closest('[data-product-lightbox]')&&!img.closest('.spotlight-feature-art')&&!img.closest('.spotlight-tile-art')&&!img.closest('.cm-tile-art')&&!img.closest('#loader')&&!img.closest('.inspector')&&!img.closest('.sidebar')&&!(getState()?.templateId==='03-creator-market'&&img.closest('[data-directory-card][data-kind="product"]'))){
+      if(!img.closest('[data-product-lightbox]')&&!img.closest('.spotlight-feature-art')&&!img.closest('.spotlight-tile-art')&&!img.closest('.cm-tile-art')&&!img.closest('#loader')&&!img.closest('.inspector')&&!img.closest('.sidebar')&&!(getState()?.presentationProfile?.productDirectoryLightbox===false&&img.closest('[data-directory-card][data-kind="product"]'))){
         img.dataset.productLightbox=img.currentSrc||img.getAttribute('src')||'';
         img.style.cursor='zoom-in';
       }
@@ -74,7 +74,7 @@ export function createCollections({qs:$,qsa:qa,escapeHtml:esc,getState,getMode,s
       if(adapted)return adapted;
       return '<article class="ticket cut-ticket reveal in" data-oe-item="tickets" data-oe-index="'+i+'"><div class="ticket-top"><div class="ticket-copy">'+field('tickets.'+i+'.name',x.name,'h3')+'<div class="price" data-oe-field="tickets.'+i+'.price" contenteditable="'+(getMode()==='edit')+'" spellcheck="false">'+esc(x.price)+'</div></div>'+image+'</div><div class="gift"><b>包含 / 特典</b>\n'+field('tickets.'+i+'.gift',x.gift,'span')+'</div>'+field('tickets.'+i+'.note',x.note||'','small')+'</article>';
     }).join('');
-    if(state.templateId==='03-creator-market')box.querySelectorAll('.price').forEach(el=>el.remove());
+    if(state.presentationProfile?.hideBaseTicketPrice===true)box.querySelectorAll('.price').forEach(el=>el.remove());
     requestAnimationFrame(()=>equalizeTicketCards(box));
     const raw=String(state.ticketUrl||'').trim(),href=externalHref(raw),valid=!!href,label=String(state.ticketLinkLabel||'前往官方售票平台').trim()||'前往官方售票平台';
     const ticketWrap=mount('ticket-actions','#tickets .ticket-actions');
@@ -253,7 +253,7 @@ export function createCollections({qs:$,qsa:qa,escapeHtml:esc,getState,getMode,s
     const state=getState(),box=mount('updates','#updates .updates-list');if(!box)return;
     const items=state.updates||[];
     // Keep pending items in order so the standalone page can reveal them on schedule.
-    const limit=state.templateId==='02-scrapbook'?Infinity:3;
+    const limit=state.presentationProfile?.updatesUnlimited===true?Infinity:3;
     box.dataset.updateLimit=String(limit);
     let end=items.length;
     if(Number.isFinite(limit)){
@@ -264,7 +264,7 @@ export function createCollections({qs:$,qsa:qa,escapeHtml:esc,getState,getMode,s
         if(permanent===limit){end=i+1;break}
       }
     }
-    box.innerHTML=items.slice(0,end).map((u,i)=>{const raw=u.target||'';let target=({passport:'activities','guide-home':'guide','schedule-home':'activities'}[raw]||raw||'top');let mode=['booths','activities','guests','guide'].includes(target)||String(target).startsWith('custom-')?'page':'home';if(state.templateId==='05-live-poster'||state.templateId==='06-band-live'){if(raw==='guests'){target='home-guests';mode='home';}else if(raw==='guide'){target='home-guide';mode='home';}else if(raw==='activities'||raw==='schedule-home'){target='activities';mode='home';}}const adapted=updateMarkup({state,u,i,field,esc,target,mode});return adapted||'<a class="update-item" href="#'+esc(target)+'" data-target-mode="'+mode+'" data-page-link="'+esc(target)+'" data-oe-item="updates" data-oe-index="'+i+'"><time>'+esc(u.date||'')+'</time>'+field('updates.'+i+'.title',u.title||'','b')+'<span>→</span></a>'}).join('');
+    box.innerHTML=items.slice(0,end).map((u,i)=>{const raw=u.target||'';let target=({passport:'activities','guide-home':'guide','schedule-home':'activities'}[raw]||raw||'top');let mode=['booths','activities','guests','guide'].includes(target)||String(target).startsWith('custom-')?'page':'home';if(state.presentationProfile?.inlineNavigation===true){if(raw==='guests'){target='home-guests';mode='home';}else if(raw==='guide'){target='home-guide';mode='home';}else if(raw==='activities'||raw==='schedule-home'){target='activities';mode='home';}}const adapted=updateMarkup({state,u,i,field,esc,target,mode});return adapted||'<a class="update-item" href="#'+esc(target)+'" data-target-mode="'+mode+'" data-page-link="'+esc(target)+'" data-oe-item="updates" data-oe-index="'+i+'"><time>'+esc(u.date||'')+'</time>'+field('updates.'+i+'.title',u.title||'','b')+'<span>→</span></a>'}).join('');
     applyPublishSchedule(box,state.updates);
     refreshPublication(getMode()==='edit');
   }
@@ -283,7 +283,7 @@ export function createCollections({qs:$,qsa:qa,escapeHtml:esc,getState,getMode,s
       const level=field('sponsors.'+i+'.level',x.level||'','small');
       const href=externalHref(x.url),action=href?'<a class="sponsor-link" href="'+esc(href)+'" target="_blank" rel="noopener">访问 ↗</a>':'';
       const adapted=sponsorMarkup({state,x,i,field,esc,logo,action});
-      const sponsorClass = state.templateId==='03-creator-market'?'sponsor-card cm-sponsor':'sponsor-card';
+      const sponsorClass = state.presentationProfile?.compactSponsorCard===true?'sponsor-card cm-sponsor':'sponsor-card';
       return adapted||'<article class="'+sponsorClass+'" data-oe-item="sponsors" data-oe-index="'+i+'">'+logo+'<div class="sponsor-copy">'+name+level+'</div>'+action+'</article>';
     }).join('');
     const sponsorsSection=$('#sponsors');

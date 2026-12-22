@@ -95,7 +95,7 @@ function syncAdminProject(extra={}){
 }
 const collectionMedia=createCollectionMediaActions({
  getState:()=>state,checkpoint,commit:(...args)=>projectStore.commit(...args),uid,getItemMutations:()=>itemMutations,
- openProduct:openProductInspector,openBoothProducts:openBoothProductManager,getImageInspectorUi:()=>imageInspectorUi,openHeroTitleInspector,isTitleInspectorPath:path=>path==='heroImage'&&activeTemplate.id!=='04-creator-catalogue'&&!activeTemplate.editor?.bannerOnly,
+ openProduct:openProductInspector,openBoothProducts:openBoothProductManager,getImageInspectorUi:()=>imageInspectorUi,openHeroTitleInspector,isTitleInspectorPath:path=>path==='heroImage'&&activeTemplate.presentationProfile?.heroTitleInspector!==false&&!activeTemplate.editor?.bannerOnly,
  inspector,$,setDeep,cleanupDeletedReferencesIn,escapeHtml:esc,guideLabelText,customPageKey,guestPlatformName,collectionArrayFor,collectionPathFor,extraInspectorHtml
 });
 const collectionArray=collectionMedia.collectionArray;
@@ -251,7 +251,7 @@ const imageInspectorUi=createImageInspector({$,getState:()=>state,getDeep,setIns
 const entryAnimationUi=createEntryAnimationInspector({$,getState:()=>state,setInspector,inspector,esc,checkpoint,save,send,setDeep});
 const streetUi=createStreetManager({$,getState:()=>state,setInspector,inspector,esc,checkpoint,projectStore});
 const itemMutations=createItemMutations({getState:()=>state,collectionArray,checkpoint,cleanupDeletedReferences,projectStore,openCollectionManager,openItemInspector,showInspectorEmpty,uid,syncModuleControls:()=>syncModuleControls(),toast});
-const visibleCollectionMeta=(state.templateId==='01-ip-only'||state.templateId==='02-scrapbook')?{...collectionMeta,booths:{...collectionMeta.booths,fields:collectionMeta.booths.fields.filter(([key])=>key!=='street')}}:collectionMeta;
+const visibleCollectionMeta=state.presentationProfile?.boothStreetField===false?{...collectionMeta,booths:{...collectionMeta.booths,fields:collectionMeta.booths.fields.filter(([key])=>key!=='street')}}:collectionMeta;
 const ensureSelectionInspectors=lazyInspector(inspectorChunks.selection,mod=>{
   const productUi=mod.createProductInspector({$,getState:()=>state,setInspector,inspector,esc,fitTextarea,checkpoint,save,send,cleanValue,openBoothProductManager,openImageCropper,openItemInspector,moveBoothProduct,addBoothProduct});
   const itemInspectorUi=mod.createItemInspector({$,getState:()=>state,setLast:historyRestore.select,collectionMeta:visibleCollectionMeta,collectionArray,isItemLongField,participationInspectorFields,itemMediaPanels,contentManagerMeta,itemActionsHtml,setInspector,esc,itemInspectorHeadHtml,itemFieldsHtml,extraInspector,fitTextarea,inspector,send,checkpoint,save,collectionPath,cleanValue,setDeep,openCollectionManager,setPageContentActive,mutateItem,addBoothProduct,openBoothProductManager,uid,guestPlatformName});

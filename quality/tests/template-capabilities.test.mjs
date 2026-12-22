@@ -26,6 +26,12 @@ test('visitor navigation/motion behavior is declared as template capabilities', 
     assert.equal(profile.featuredSetlistMeta===true,id==='06-band-live',id+' featuredSetlistMeta');
     assert.equal(profile.topScrollUsesSheet===true,id==='06-band-live',id+' topScrollUsesSheet');
     assert.equal(profile.featuredLimit===12,id==='08-birthday',id+' featuredLimit');
+    assert.equal(profile.clearLegacyBoothStreets===true,['01-ip-only','02-scrapbook','04-creator-catalogue'].includes(id),id+' clearLegacyBoothStreets');
+    assert.equal(profile.boothStreetField===false,['01-ip-only','02-scrapbook'].includes(id),id+' boothStreetField');
+    assert.equal(profile.updatesUnlimited===true,id==='02-scrapbook',id+' updatesUnlimited');
+    assert.equal(profile.hideBaseTicketPrice===true,id==='03-creator-market',id+' hideBaseTicketPrice');
+    assert.equal(profile.compactSponsorCard===true,id==='03-creator-market',id+' compactSponsorCard');
+    assert.equal(profile.heroTitleInspector===false,id==='04-creator-catalogue',id+' heroTitleInspector');
   }
   const runtime=readFileSync(new URL('../../studio/visitor/template-runtime.js',import.meta.url),'utf8');
   assert.doesNotMatch(runtime,/0[1-8]-[a-z]/);

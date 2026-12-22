@@ -1096,3 +1096,17 @@
 - `renderer-export.test` fixture 补齐真实模板默认 presentationProfile（此前测试 state 仅含 templateId 最小字段；现与实际 normalize 后状态一致），未放松断言。
 - 模板能力测试增补断言；visitor runtime rebuilt (full 78,536B)，export 分析更新（trimmed 01/05-08 31,246B、02 32,296B、03 45,160B、04 63,574B）。
 - 验证：unit **189**；typecheck/architecture（literals 63→57）；template-03-unified / live-and-tea / production-features / exported-runtime-contract **45 通过**；cloud npm test **71** + budgets。
+## 63. 19A（继续）· street/updates/ticket/sponsor 能力迁移 + template01 profile 生效修正（2026-12-22）
+
+- 新增 capability 声明：
+  - 01: `clearLegacyBoothStreets:true`, `boothStreetField:false`
+  - 02: `clearLegacyBoothStreets:true`, `boothStreetField:false`, `updatesUnlimited:true`
+  - 03: `hideBaseTicketPrice:true`, `compactSponsorCard:true`
+  - 04: `clearLegacyBoothStreets:true`, `heroTitleInspector:false`
+- 迁移：`main.js` INIT 清除旧 streets；`collections.js` 产品 lightbox/价格清理/更新上限/inline update target/sponsor class；
+  `app.js` hero title inspector 判定与 booth street field 隐藏。
+- 修正：template01 使用 `initialDefaults`，原工厂未给其 `defaults.presentationProfile` 写入 resolved profile，导致新能力在真实 state 不生效；
+  工厂现在对所有模板都合并 defaults.presentationProfile 并保留已有覆盖（不只 initialDefaults 分支）。
+- 模板能力测试增补 6 个断言；visitor runtime rebuilt (78,536B)，export 分析更新；CSS baseline hash 不变。
+- 验证：unit **189**；typecheck/architecture（literals 57→45）；cloud npm test **71** + budgets；
+  **全量浏览器回归 399 通过（103/110/90/96），20.2 分钟，0 失败**。

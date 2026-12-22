@@ -8,7 +8,7 @@ export const template03=makeIpOnlyTemplate({
  ...TEMPLATE_INFO['03-creator-market'],
   structureProfile:'catalogue',artDirection:'creator-portal',motionProfile:'portal',
  theme:'#00aeec',heroTitleColor:'#18191c',heroTitleAccentColor:'#00aeec',
-  presentationProfile:{entryAnimation:true,quickAccess:false,ribbon:false,mobileDock:false,scrollProgress:false,floatingStickers:false,passportProgress:false,decorativeSectionOrbits:false,productSpotlight:true,streetSpotlight:true,entryImageKvOnly:true,entryAutoSkip:true,boothDetailHidePrice:true,productDirectoryLightbox:false},
+  presentationProfile:{entryAnimation:true,quickAccess:false,ribbon:false,mobileDock:false,scrollProgress:false,floatingStickers:false,passportProgress:false,decorativeSectionOrbits:false,productSpotlight:true,streetSpotlight:true,entryImageKvOnly:true,entryAutoSkip:true,boothDetailHidePrice:true,productDirectoryLightbox:false,hideBaseTicketPrice:true,compactSponsorCard:true},
  studioPages:{hidden:['activities','guests'],locked:['booths'],hiddenContent:['ribbonItems','featuredActivities'],customPages:false},
   editor,
  design:{hero:'portal-carousel+grid',motif:'feed'},

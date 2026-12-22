@@ -7,10 +7,10 @@ export function makeIpOnlyTemplate({
   studioPages={hidden:[],customPages:true},editor={},group,design,recommendedFor,defaults:initialDefaults,configureStarter
 }){
   const defaults=initialDefaults ?? createIpOnlyDefaults();
-  const resolvedPresentation={...DEFAULT_IP_ONLY_PRESENTATION_PROFILE,...presentationProfile};
+  const resolvedPresentation={...DEFAULT_IP_ONLY_PRESENTATION_PROFILE,...presentationProfile,...(defaults.presentationProfile||{})};
+  defaults.presentationProfile=resolvedPresentation;
   if (!initialDefaults) {
     defaults.templateId=id;
-    defaults.presentationProfile=resolvedPresentation;
     if(defaults.entryAnimation)defaults.entryAnimation.enabled=!!resolvedPresentation.entryAnimation;
     defaults.modules={...(defaults.modules||{}),ribbon:!!resolvedPresentation.ribbon};
     if(theme)defaults.theme=theme;

@@ -10,6 +10,6 @@ export const template01 = makeIpOnlyTemplate({
   artDirection:'international-festival',
   motionProfile:'energetic',
   recommendedFor:['单 IP ONLY','角色主题活动','同好综合活动','几百至几千人活动'],
-  presentationProfile:{entryAnimation:true,ribbon:true,quickAccess:true,mobileDock:true,scrollProgress:true,floatingStickers:true,passportProgress:true,decorativeSectionOrbits:true},
+  presentationProfile:{entryAnimation:true,ribbon:true,quickAccess:true,mobileDock:true,scrollProgress:true,floatingStickers:true,passportProgress:true,decorativeSectionOrbits:true,clearLegacyBoothStreets:true,boothStreetField:false},
   defaults:{...createIpOnlyDefaults(),heroTitle1:'BILI',heroTitle2:'BILI',heroTitle3:'ONLY'}
 });

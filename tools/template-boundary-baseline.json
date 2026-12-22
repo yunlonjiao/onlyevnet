@@ -1,10 +1,8 @@
 {
-  "total": 57,
+  "total": 45,
   "files": {
-    "studio/app.js": 5,
-    "studio/renderer/collections.js": 6,
+    "studio/app.js": 2,
     "studio/renderer/ip-only-component-adapters.js": 35,
-    "studio/renderer/main.js": 3,
     "studio/renderer/template-style-plan.js": 8
   }
 }

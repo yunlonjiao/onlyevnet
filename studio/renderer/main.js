@@ -154,7 +154,7 @@ async function handleMessage(m){
     const id=m.state?.templateId||DEFAULT_TEMPLATE_ID;
     await loadTemplatePreview(id);
     // postMessage gives the renderer its own copy, independent of editable content.
-    if(m.state&&['01-ip-only','02-scrapbook','04-creator-catalogue'].includes(id)){
+    if(m.state&&m.state.presentationProfile?.clearLegacyBoothStreets===true){
       m.state.streets=[];
       for(const booth of m.state.booths||[])delete booth.street;
     }
