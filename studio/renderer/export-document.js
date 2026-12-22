@@ -18,6 +18,6 @@ export function visitorDocument({state,clone,eventStatus,guideLabel,previewStyle
       ogImage?'<meta property="og:image" content="'+esc(ogImage)+'">':'',
       canonical?'<meta property="og:url" content="'+esc(canonical)+'">':''
     ].join('');
-    const bodyAttrs=state.presentationProfile?.guestHome===true?' data-oe-template="02-scrapbook" data-oe-hero-mode="wide"':'';
+    const bodyAttrs=state.presentationProfile?.guestHome===true?' data-oe-template="'+esc(state.templateId||'')+'" data-oe-hero-mode="wide"':'';
     return '<!doctype html><html lang="zh-CN" class="event-status-'+eventStatus+entryClass+'" data-oe-template="'+esc(state.templateId||'')+'" data-oe-guide-label="'+esc(guideLabel)+'"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">'+meta+'<style>'+(previewStyle+runtimeExtraStyle).replace(/\/\*[\s\S]*?\*\//g,'')+'</style></head><body class="event-status-'+eventStatus+'"'+bodyAttrs+'>'+clone.innerHTML+'<script>'+runtime+'</script><script>'+"if('serviceWorker' in navigator&&location.protocol==='https:'&&/\\.onlyevent\\.cn$/.test(location.hostname))addEventListener('load',()=>navigator.serviceWorker.register('/sw.js').catch(()=>{}));"+'</script></body></html>';
 }

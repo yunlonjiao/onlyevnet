@@ -18,6 +18,8 @@ test('visitor navigation/motion behavior is declared as template capabilities', 
     assert.equal(profile.wideHero===true,id==='02-scrapbook',id+' wideHero');
     assert.equal(profile.quickAccessHideTickets===true,id==='02-scrapbook',id+' quickAccessHideTickets');
     assert.equal(profile.exportEntryPreview===false,id==='04-creator-catalogue',id+' exportEntryPreview');
+    assert.equal(profile.entryImageKvOnly===true,id==='03-creator-market',id+' entryImageKvOnly');
+    assert.equal(profile.entryAutoSkip===true,id==='03-creator-market',id+' entryAutoSkip');
   }
   const runtime=readFileSync(new URL('../../studio/visitor/template-runtime.js',import.meta.url),'utf8');
   assert.doesNotMatch(runtime,/0[1-8]-[a-z]/);

@@ -1068,3 +1068,15 @@
 - 这是能力声明清理的收尾：导出 DOM 仍从 `state.templateId` 写入 `data-oe-template`，但不再用 template-id 分支决定 entry preview/body attrs。
 - 验证：unit **189**；typecheck；architecture（67/67）；exported-runtime-contract + visitor-export-trims **9 通过**；
   cloud npm test **71** + budgets。
+## 61. 19A（继续）· template03 entry 能力与导出 attribute 去硬编码（2026-12-22）
+
+- template03 presentationProfile 新增 `entryImageKvOnly:true`、`entryAutoSkip:true`；
+  `renderer/page-state-renderer.js` 3 处 template-id 判断改为能力：
+  - linked hero fallback 关闭、entry photo 使用 kvDesktop/kvMobile；
+  - visitor preview 的 auto-skip 计时器启用。
+- `renderer/export-document.js` guestHome branch 的 `data-oe-template="02-scrapbook"` 改为从 `state.templateId` 转义输出，
+  不再硬编码；导出结果对当前模板保持相同。
+- `template-capabilities.test.mjs` 增补两个 03 能力断言。
+- 验证：unit **189**；typecheck/architecture；template-03-unified / template-03-carousel / exported-runtime-contract **11 通过**；
+  cloud npm test **71** + budgets。
+- architecture template-id literals **67 → 63**，基线已下调。

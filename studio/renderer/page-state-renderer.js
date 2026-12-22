@@ -56,10 +56,11 @@ export function createPageStateRenderer({getState,setState,getMode,fields,collec
     const photo=$('.entry-photo');
     if(photo){
       const custom=String(a.image||'').trim();
-      const linked=state.templateId==='03-creator-market'?'':String(state.heroImage||'').trim();
+      const entryImageKvOnly=state.presentationProfile?.entryImageKvOnly===true;
+      const linked=entryImageKvOnly?'':String(state.heroImage||'').trim();
       const kvDesktop=String(a.kvDesktop||'').trim();
       const kvMobile=String(a.kvMobile||'').trim();
-      const src=state.templateId==='03-creator-market'?(kvDesktop||kvMobile):(kvDesktop||kvMobile||((a.imageMode==='custom'&&custom)?custom:(a.imageMode==='linked'?linked:custom)));
+      const src=entryImageKvOnly?(kvDesktop||kvMobile):(kvDesktop||kvMobile||((a.imageMode==='custom'&&custom)?custom:(a.imageMode==='linked'?linked:custom)));
       const mobileSrc=kvMobile||src;
       const splashSrc=(mobileSrc&&typeof matchMedia==='function'&&matchMedia('(max-width:560px)').matches)?mobileSrc:src;
       photo.style.backgroundImage=splashSrc?'url("'+splashSrc.replace(/"/g,'%22')+'")':'';
@@ -82,7 +83,7 @@ export function createPageStateRenderer({getState,setState,getMode,fields,collec
     show('.stub-barcode',a.showBarcode!==false);
     show('.stub-code',a.showTicketNumber!==false);
     const skip=$('#skip');if(skip)skip.hidden=a.showSkip===false;
-    if(!visitorOnly&&state.templateId==='03-creator-market'&&!document.documentElement.classList.contains('oe-edit')){
+    if(!visitorOnly&&state.presentationProfile?.entryAutoSkip===true&&!document.documentElement.classList.contains('oe-edit')){
       clearTimeout(window.__oe03EntryTimer);
       const delay=Number(a.autoSkipMs)||2000;
       window.__oe03EntryTimer=setTimeout(()=>{if(document.documentElement.classList.contains('oe-edit'))return;document.querySelector('#loader')?.classList.add('hide')},delay);
