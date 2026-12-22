@@ -1299,3 +1299,12 @@
   cloud npm test **71** + budgets。
 - 17C 剩余：mobile-native 直接 postMessage 的 OE_SET_MODE、渲染器→editor 的反向消息与其他动态消息未纳入该构造器集合；
   业务语义命令仍主要经 projectStore 的 set/update 路径。
+## 82. 17C（继续）· mobile-native 与 mobile-runtime 直发消息收口（2026-12-22）
+
+- `editor-messages.js` 增加 `SET_MODE:'OE_SET_MODE'` 与 `setModeCommand(mode)`。
+- `studio/mobile/mobile-native.js` iframe `postMessage({type:'OE_SET_MODE',mode}, origin)` 改用 `setModeCommand(mode)`；
+  import 相对共享编辑器消息模块。
+- `studio-mobile-runtime.js` 的 `window.frames[0].postMessage({type:'OE_BLUR'}, '*')` 改用已导入 `blurCommand()`；
+  保留原 targetOrigin `'*'` 语义。
+- `editor-messages.test.mjs` 增补 setModeCommand 断言与 mobile-native 静态 guard；unit **201**。
+- 验证：typecheck；mobile-boot + visitor-mode-handoff **5 通过**；cloud npm test **71** + budgets。

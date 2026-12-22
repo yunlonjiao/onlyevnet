@@ -1,4 +1,5 @@
 import {fitMobileInspectorTextareas as autoGrowTextareas} from '../editor/studio-text-utils.js';
+import {setModeCommand} from '../shared/editor-messages.js';
 /* Mobile-native editor shell: live site + swipeable editor drawer. */
 (function () {
   const isPhone = () => innerWidth <= 820 || (matchMedia('(pointer:coarse)').matches && innerHeight <= 560);
@@ -152,7 +153,7 @@ import {fitMobileInspectorTextareas as autoGrowTextareas} from '../editor/studio
       if (frameMode === mode) return;
       frameMode = mode;
       const frame = /** @type {HTMLIFrameElement} */ (document.querySelector('#liveFrame'));
-      frame?.contentWindow?.postMessage({ type: 'OE_SET_MODE', mode }, location.origin);
+    frame?.contentWindow?.postMessage(setModeCommand(mode), location.origin);
     }
     function revealMobileItem(){
       requestAnimationFrame(()=>{

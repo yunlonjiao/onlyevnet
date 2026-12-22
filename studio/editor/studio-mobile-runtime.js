@@ -122,7 +122,7 @@ export function createMobileRuntime({
           console.warn('[OnlyEvent]', error);
         }
         try {
-          window.frames[0].postMessage({type: 'OE_BLUR'}, '*');
+          window.frames[0].postMessage(blurCommand(), '*');
         } catch (error) {
           console.warn('[OnlyEvent]', error);
         }
