@@ -2,6 +2,8 @@
    Only this ordered list decides which layer wins; templates provide the values
    for templateStyle / catalogueStyle / mobileTemplateStyle plus the ownership
    table in template-style-plan.js (shared core, activity, runtime fixes). */
+import {SETLIST_LAYOUT_STYLE,META_PILL_STYLE} from './runtime-style/generated/cascade-defaults.js';
+export {SETLIST_LAYOUT_STYLE,META_PILL_STYLE};
 export const RUNTIME_STYLE_LAYERS=Object.freeze([
   'previewStyle','sharedStyle','guestStyle','activityStyle','tailStyle',
   'templateStyle','suffixStyle','activityLayoutFixStyle','mapCarouselStyle',
@@ -9,8 +11,6 @@ export const RUNTIME_STYLE_LAYERS=Object.freeze([
   'setlistLayoutStyle','metaPillStyle','readableTypeStyle'
 ]);
 
-export const SETLIST_LAYOUT_STYLE='.timetable-main .bl-setlist{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}.timetable-main .bl-setlist span{font-size:13px;font-weight:700;line-height:1.5}';
-export const META_PILL_STYLE='.meta .pill,.meta .pill.venue-nav{display:inline-flex;align-items:center;justify-content:center;line-height:1.2}.hero .meta .event-status-badge{margin-bottom:0}';
 // The reading-size floor takes precedence over unlayered template typography.
 const READABLE_TARGET=':where(html:not([data-oe-measuring-type])) .oe-readable-floor:where(:not([data-oe-measuring-type]))';
 export const READABLE_TYPE_STYLE = `

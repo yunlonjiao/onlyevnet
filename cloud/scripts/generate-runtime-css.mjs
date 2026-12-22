@@ -64,3 +64,22 @@ for(const [file,name,css] of bundles){
     fs.writeFileSync(target,source);
   }
 }
+
+/* 16B: small trailing compatibility layers now live as real CSS source files.
+   Their generated JS modules keep the current runtime/export string cascade
+   synchronous; the CSS files are the source of truth. */
+const cssSources=[
+  ['SETLIST_LAYOUT_STYLE','setlist-layout.css'],
+  ['META_PILL_STYLE','meta-pill.css']
+];
+const cssBase=new URL('../../studio/renderer/runtime-style/',import.meta.url);
+const defaultsPath=new URL('cascade-defaults.js',outDir);
+const defaultsSource=header+cssSources.map(([name,file])=>{
+  const css=fs.readFileSync(new URL(file,cssBase),'utf8').trim();
+  return 'export const '+name+'='+JSON.stringify(css)+';\n';
+}).join('');
+if(check){
+  if(fs.readFileSync(defaultsPath,'utf8')!==defaultsSource)throw new Error('cascade-defaults.js is stale');
+}else{
+  fs.writeFileSync(defaultsPath,defaultsSource);
+}

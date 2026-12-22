@@ -840,3 +840,11 @@
 - 现有 53 张 `visual-baseline.spec.mjs` 截图 golden 保持未改；本轮未修改任何 CSS 规则/美术。
 - 16B 下一步：为当前 JS 字符串样式建立稳定文件入口（按层映射 owner），优先从无模板特判的小层
   （setlistLayout / metaPill / 共享 runtime 补丁）开始渐迁，避免一次性把未分层样式塞进 @layer 造成优先级翻转。
+## 41. 16B（起步）· 两个尾部兼容层迁为真实 CSS 源文件（2026-12-22）
+
+- 新增 `studio/renderer/runtime-style/setlist-layout.css` 与 `meta-pill.css`，原 `SETLIST_LAYOUT_STYLE`、`META_PILL_STYLE` 字符串移出 JS 源文件。
+- `cloud/scripts/generate-runtime-css.mjs` 扩展：读取这两个 CSS 并生成 `studio/renderer/runtime-style/generated/cascade-defaults.js`；`--check` 可校验 staleness。
+- `runtime-style-cascade.js` 改为 import 并 re-export 生成常量，`composeRuntimeStyles` 层顺序/输出保持不变。
+- 验证：`generate-runtime-css.mjs --check` 通过；重跑 `capture-css-baseline.mjs` 的 JSON hash 与迁移前完全相同（B857A267…）；
+  `runtime-style-cascade.test.mjs` 新增 CSS 源文件=生成常量的守卫；unit **177 通过**。
+- 尚未迁移的大头仍是 JS 字符串层：shared/guest/activity/tail/template/suffix/…；16B 完整文件入口与 16C 历史补丁清理仍在进行中。
