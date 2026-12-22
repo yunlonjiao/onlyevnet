@@ -930,3 +930,15 @@
 - 验证：CSS baseline hash 仍 `B857A267…`；unit **180**；`generate-runtime-css --check`、runtime bundle check 通过；
   cloud npm test 71 + budgets 通过。
 - 16B 完成；16C 历史补丁层清理尚未开始（fixes05/06/mobile-fixes 等 CSS 文件现已可直接编辑清理）。
+## 49. 17A · 项目状态字段归属契约（2026-12-22）
+
+- 新增 `studio/shared/project-state-contract.js`：
+  - `PROJECT_DOCUMENT_KEYS`（29 个内容/业务字段，含 projectId）与 `PRESENTATION_KEYS`（18 个模板/主题/首屏/动效/SEO 字段）；
+  - `SEPARATE_STATE_GROUPS` 明确 editorSession / syncState / publication / visitorState 是独立状态组，不混入持久化项目字段；
+  - `splitProjectState(state)` 返回六类 + extras，`assembleProjectState(groups)` 无损拼回（未知字段进 extras，不丢弃）。
+- `visitorSnapshot` 现在通过 split/assemble 生成公共快照，再执行 socialLinks 归一化；仍不改源状态。
+- 新增 `quality/tests/project-state-contract.test.mjs`：
+  - 8 套模板 defaults 的全部键都被归属，两组无重叠，当前 union 覆盖 44 个模板键 + projectId；
+  - split/assemble 保持内容、extras 零丢失；四个独立组当前为空对象。
+- 验证：unit **182 通过**；typecheck / architecture / contract 通过；preview/export 三个 spec（lifecycle、production-features、checklist-complete）**19 通过**。
+- 17A 现状：字段归属与无损视图已建立，但状态目前仍由一个 flat object 持有（存储/编辑命令仍未按六类全面迁移）；17C 命令入口也尚未建立独立 command 模块。
