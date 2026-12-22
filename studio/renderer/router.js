@@ -105,10 +105,10 @@ export function createRouter({qs:$,qsa:qa,getState,getMode,renderParticipation,o
     });
   }
   function showPage(page,updateHash=true){
-    const guestHome=getState().templateId==='02-scrapbook'&&page==='guests';
+    const guestHome=getState().presentationProfile?.guestHome===true&&page==='guests';
     if(guestHome)page='home';
     if(page!=='home'&&!isStandalonePage(page))page='home';
-    const inlineActivities=['05-live-poster','06-band-live'].includes(getState().templateId);
+    const inlineActivities=getState().presentationProfile?.inlineNavigation===true;
     if(inlineActivities&&page==='activities')page='home';
     // element to show. Never blank the single page by "navigating" to an absent page.
     if(page!=='home'&&!document.getElementById(page))page='home';

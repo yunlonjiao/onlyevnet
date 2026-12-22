@@ -8,7 +8,7 @@ export function createStandaloneExporter({getState,previewStyle,runtimeExtraStyl
     const state=getState();
     const eventStatus=resolveLifecycleStatus(state);
     const {oeTemplate:oeTpl='',oeGuideLabel:guideLabel=''}=document.documentElement.dataset;
-    const clone=visitorBody(document,oeTpl,eventStatus);
+    const clone=visitorBody(document,eventStatus,state.presentationProfile||{});
     const runtime=visitorRuntime(state,eventStatus);
     return visitorDocument({state,clone,oeTpl,eventStatus,guideLabel,previewStyle,runtimeExtraStyle,runtime,esc});
   };

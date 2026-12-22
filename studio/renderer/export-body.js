@@ -1,9 +1,9 @@
 // Clean a detached copy. The editor keeps its selection, search and page.
-export function visitorBody(document,oeTpl,eventStatus){
+export function visitorBody(document,eventStatus,presentationProfile={}){
     const clone=document.body.cloneNode(true);
     clone.querySelector('#giftLightbox')?.remove();
     // single-page templates (05/06) must not ship their hidden page views
-    if(['05-live-poster','06-band-live'].includes(oeTpl)){
+    if(presentationProfile.inlineNavigation===true){
       clone.querySelector('#activities')?.classList.remove('oe-page-view','oe-page-hidden');
       clone.querySelectorAll('.oe-page-view,.mobile-dock,.ls-pills').forEach(n=>n.remove());
     }

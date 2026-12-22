@@ -988,3 +988,13 @@
 - `OE_SKIP_VISUAL=1 OE_SHARDS=4 node quality/scripts/run-smoke-shards.mjs`：**399 通过**（103/110/90/96），20.4 分钟，0 失败。
 - 覆盖此前全部 CSS 源迁移、visitor capability 声明与 history-compat 边界改动；静态门禁/typecheck/contract/重要 CSS 基线/unit 186/cloud 71 同轮通过。
 - 仍未做的最终视觉截图复拍与录屏验证按前文保留为边界；本守卫轮不改变模板美术、脚本断言或业务超时。
+## 54. 19A（继续）· 路由与导出路径复用 visitor 能力声明（2026-12-22）
+
+- `renderer/router.js` 的 guest-home 路由与 inline-activities 分支改用 `presentationProfile.guestHome/inlineNavigation`；
+  quick-access 仍保留 template02 的独立历史排除（未冒充同一能力）。
+- `renderer/export-document.js` 的 template02 body attrs 改用 `guestHome` 能力；
+  `renderer/export-body.js` 的 visitorBody 改为接收 `presentationProfile`，用 `inlineNavigation` 决定单页 DOM 裁剪；
+  `renderer/export.js` 传入 state.presentationProfile（旧 `oeTpl` 参数从 visitorBody 移除，唯一调用点已更新）。
+- architecture template-id literals **76 → 70**，基线下调；unit **186**；typecheck；cloud npm test **71** + budgets 通过。
+- 浏览器回归：template-02-scrapbook / live-and-tea / exported-runtime-contract / visitor-export-trims **65 通过**。
+- 19A 剩余：router quick-access、main init streets/heroDisplay、export document entryClass 等少量 template-id 历史分支仍在，未强行归为现有能力。
