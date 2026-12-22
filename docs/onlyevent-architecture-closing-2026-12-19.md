@@ -1464,3 +1464,11 @@
 - 新增 `visitor-mode-handoff.spec.mjs` 用例：强制 sessionStorage key 抛 QuotaExceededError，仍能 preview→edit 并消费 parent memory。
 - 验证：mode-handoff + lifecycle **6 通过**。
 - 25B 仍非“同文档原地切换”的完整原型：本轮先修复 reload 方案的容量失败边界；同文档切换仍需独立原型+对比后再决定是否替换。
+## 100. 24A · 游客收藏/偏好从 entry 拆到独立 wishlist 模块（2026-12-23）
+
+- 新增 `studio/visitor/wishlist.js:createVisitorWishlist({doc,S,onChange})`：封装 localStorage wishlist 读取/规范化/写回、
+  收藏按钮与心愿按钮 class/aria/text 更新、数量徽标与 toggle；entry 只保留 `readWish/paintWish/toggleWish` 薄绑定。
+- 新增 `quality/tests/visitor-wishlist.test.mjs` 覆盖读取、绘制、toggle、持久化和回调；unit **215**。
+- 重建 visitor runtime：full **78,963B**, trimmed 31,664 / 32,714 / 45,578 / 64,001B（20 source modules）；analysis JSON 已更新。
+- 验证：lifecycle/handoff/export-trims **14 通过**；architecture OK；cloud **71** + budgets OK。
+- 24A 剩余：navigation / directory / activities / media / entry-animation 仍主要在 entry；本轮提取的是第一个业务域。

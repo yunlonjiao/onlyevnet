@@ -1,0 +1,36 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {createVisitorWishlist} from '../../studio/visitor/wishlist.js';
+
+test('visitor wishlist factory reads, paints and persists its owned state', t=>{
+  const previous=globalThis.localStorage;
+  const values=new Map();
+  globalThis.localStorage={getItem:key=>values.get(key)??null,setItem:(key,value)=>values.set(key,value)};
+  t.after(()=>{if(previous===undefined)delete globalThis.localStorage;else globalThis.localStorage=previous});
+  const state={eventName:'Only Event',booths:[{id:'b1',products:[{id:'p1'}]}]};
+  const classList=()=>{const set=new Set();return {toggle:(name,on)=>on?set.add(name):set.delete(name),contains:name=>set.has(name)}};
+  const boothAttrs={},productAttrs={};
+  const boothButton={dataset:{favoriteBooth:'b1'},classList:classList(),textContent:'',setAttribute(k,v){boothAttrs[k]=v}};
+  const productButton={dataset:{wishlistProduct:'p1'},classList:classList(),textContent:'',setAttribute(k,v){productAttrs[k]=v}};
+  const count={textContent:''};
+  const doc={querySelectorAll:selector=>selector.includes('favorite-booth')?[boothButton]:selector.includes('wishlist-product')?[productButton]:selector.includes('wishlist-count')?[count]:[]};
+  let changes=0;
+  const wishlist=createVisitorWishlist({doc,S:state,onChange:()=>changes++});
+  assert.deepEqual(wishlist.read(),{booths:[],products:[]});
+  wishlist.paint();
+  assert.equal(boothButton.textContent,'♡ 收藏社团');
+  assert.equal(count.textContent,'0');
+  wishlist.toggle('booth','b1');
+  assert.equal(boothButton.classList.contains('active'),true);
+  assert.equal(boothButton.textContent,'♥ 已收藏');
+  assert.equal(boothAttrs['aria-pressed'],'true');
+  assert.equal(count.textContent,'1');
+  wishlist.toggle('product','p1');
+  assert.equal(productButton.textContent,'★ 已加入');
+  assert.equal(count.textContent,'2');
+  assert.equal(changes,2);
+  assert.deepEqual(JSON.parse(values.get('oe-wishlist:only-event')),{booths:['b1'],products:['p1']});
+  wishlist.toggle('booth','b1');
+  assert.equal(boothButton.textContent,'♡ 收藏社团');
+  assert.equal(count.textContent,'1');
+});

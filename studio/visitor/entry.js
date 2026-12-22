@@ -6,7 +6,8 @@ import {applyActivityFilters,setActivityView} from '../renderer/activity-filters
 import {resolveLifecycleStatus} from '../renderer/lifecycle.js';
 import {createImageLightbox} from '../renderer/image-lightbox.js';
 import {paintMapPop} from '../renderer/runtime.js';
-import {visitorWishlistKey,normalizeVisitorWishlist,visibleDirectoryPage,visitorBoothDetailHtml,visitorDirectorySearch} from '../renderer/visitor-state.js';
+import {createVisitorWishlist} from './wishlist.js';
+import {visibleDirectoryPage,visitorBoothDetailHtml,visitorDirectorySearch} from '../renderer/visitor-state.js';
 
 // Visitor runtime for exported pages and independent previews. Built by
 // cloud/scripts/build-visitor-runtime.mjs; never serialise functions into HTML.
@@ -33,8 +34,6 @@ export function mountVisitor(options={}){
   const listen=(type,fn,opts)=>{doc.addEventListener(type,fn,opts);cleanups.push(()=>doc.removeEventListener(type,fn,opts));};
   const addListener=(target,type,fn,opts)=>{if(!target)return;target.addEventListener(type,fn,opts);cleanups.push(()=>target.removeEventListener(type,fn,opts));};
       const $=s=>doc.querySelector(s),qa=s=>[...doc.querySelectorAll(s)],S=state;
-      const visitWishlistKey=visitorWishlistKey;
-      const normaliseWish=normalizeVisitorWishlist;
       const visibleDirectory=visibleDirectoryPage;
       const boothDetailHtml=visitorBoothDetailHtml;
       const searchText=visitorDirectorySearch;
@@ -60,11 +59,8 @@ void import('./features.js').then(({mountVisitorFeatures})=>{
       }
       const hasContent=k=>k==="booths"?(S.booths||[]).length>0:k==="activities"?(S.participation||[]).length>0||(S.schedule||[]).length>0:k==="guests"?(S.guests||[]).length>0:k==="guide"?(S.guide?.items||[]).length>0:k==="community"?(S.socialLinks||[]).some(x=>String(x?.label||"").trim()||String(x?.note||"").trim()||String(x?.url||"").trim()||String(x?.image||"").trim()):k==="ribbon"?(S.ribbonItems||[]).some(x=>String(x?.text||"").trim()):k==="sponsors"?(S.sponsors||[]).some(x=>String(x?.name||"").trim()||String(x?.logo||"").trim()||String(x?.url||"").trim()):true;
       const on=k=>String(k).startsWith("custom-")?standalone.includes(k):fixed.has(k)?true:mods[k]!==false&&hasContent(k);
-      const wishKey=()=>visitWishlistKey(S);
-      const readWish=()=>{try{const x=JSON.parse(localStorage.getItem(wishKey())||"{}"),r=normaliseWish(x,S);if(r.changed)localStorage.setItem(wishKey(),JSON.stringify(r.wish));return r.wish}catch{return{booths:[],products:[]}}};
-      const writeWish=x=>localStorage.setItem(wishKey(),JSON.stringify(x));
-      function paintWish(){const x=readWish(),bs=new Set(x.booths),ps=new Set(x.products);qa("[data-favorite-booth]").forEach(b=>{const on=bs.has(b.dataset.favoriteBooth);b.classList.toggle("active",on);b.setAttribute("aria-pressed",String(on));b.textContent=on?"♥ 已收藏":"♡ 收藏社团"});qa("[data-wishlist-product]").forEach(b=>{const on=ps.has(b.dataset.wishlistProduct);b.classList.toggle("active",on);b.setAttribute("aria-pressed",String(on));b.textContent=on?"★ 已加入":"☆ 心愿"});qa("[data-wishlist-count]").forEach(el=>el.textContent=String(new Set([...x.booths,...x.products]).size))}
-      function toggleWish(kind,id){const x=readWish(),key=kind==="booth"?"booths":"products",set=new Set(x[key]);set.has(id)?set.delete(id):set.add(id);x[key]=[...set];writeWish(x);paintWish();applyDirectory()}
+      const wishlist=createVisitorWishlist({doc,S,onChange:()=>applyDirectory()});
+      const readWish=wishlist.read,paintWish=wishlist.paint,toggleWish=wishlist.toggle;
       function revealScheduleRow(row){
         if(!row)return;
         setActivityView("timeline");
