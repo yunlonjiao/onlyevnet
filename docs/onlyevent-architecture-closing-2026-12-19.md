@@ -909,3 +909,14 @@
 - 验证：CSS baseline hash 仍 `B857A267…`；unit **180**；`generate-runtime-css --check` / `generate-template-style-sources --check`；cloud npm test 71 + budgets 通过。
 - 仍剩：`runtime-style-cascade.js` 的 `READABLE_TYPE_STYLE` 还含内嵌动态 CSS；16C 历史补丁清理与 @layer 完整迁移待做。
 - 观察：模板 02 的云端 preview bundle 现为 220,954B（仍低于 220KiB 预算但比早先记录 195,146B 大）；需要后续核实是否由 generated.js tree-shaking/版面变化造成，暂作为待审边界。
+## 47. 16B · 模板 shared 样式迁为 CSS 源文件（2026-12-22）
+
+- 将 `studio/templates/shared` 的 5 个 CSS 字符串导出迁出 JS：
+  `imageFailedStyle` (487B)、`reducedMotionStyle` (142B)、`sponsorSlotStyle` (989B)、
+  `foundationStyle` (7,098B)、`visualCoreStyle` (25,700B)；`visual-body.js` 是 HTML 不走此步。
+- 扩展 `template-style-sources.json` 的 `shared` 段与 `generate-template-style-sources.mjs`，生成
+  `studio/templates/shared/generated.js`；5 个原模块改为薄 re-export，导出名/调用点不变。
+- `template-style-sources.test.mjs` 守卫扩大到 83 个模块（78 template + 5 shared），逐条与 canonical CSS 对账。
+- 验证：CSS baseline hash 仍 `B857A267…`；unit **180**；typecheck；三个生成检查（runtime bundle/runtime css/template style）
+  通过；cloud npm test **71** + preview 预算通过（preview 大小与上一轮相同，02 仍 220,954B 待核实）。
+- 16B 剩余：`runtime-style-cascade.js` 的 `READABLE_TYPE_STYLE` 动态 CSS 片段；16C 历史补丁清理未开始。

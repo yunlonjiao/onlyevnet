@@ -1,1 +1,2 @@
-export const reducedMotionStyle = `@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}}`;
+// CSS text source: ./reduced-motion.css (generated into ./generated.js).
+export {reducedMotionStyle} from './generated.js';

@@ -15,7 +15,16 @@ test('template CSS files are canonical for every generated style export',async()
       exports++;
     }
   }
+  if(manifest.shared?.length){
+    const generated=await import(new URL('../../studio/templates/shared/generated.js',import.meta.url));
+    for(const entry of manifest.shared){
+      modules++;
+      const css=readFileSync(new URL('../../studio/templates/shared/'+entry.css,import.meta.url),'utf8');
+      assert.equal(generated[entry.export],css,'shared/'+entry.module+' != '+entry.css);
+      exports++;
+    }
+  }
   assert.equal(Object.keys(manifest.templates).length,8);
-  assert.equal(modules,78);
-  assert.equal(exports,78);
+  assert.equal(modules,83);
+  assert.equal(exports,83);
 });

@@ -485,5 +485,37 @@
         "bytes": 25726
       }
     ]
-  }
+  },
+  "shared": [
+    {
+      "module": "image-failed.js",
+      "export": "imageFailedStyle",
+      "css": "image-failed.css",
+      "bytes": 499
+    },
+    {
+      "module": "reduced-motion.js",
+      "export": "reducedMotionStyle",
+      "css": "reduced-motion.css",
+      "bytes": 142
+    },
+    {
+      "module": "sponsor-slot-style.js",
+      "export": "sponsorSlotStyle",
+      "css": "sponsor-slot-style.css",
+      "bytes": 989
+    },
+    {
+      "module": "visual-foundation.js",
+      "export": "foundationStyle",
+      "css": "visual-foundation.css",
+      "bytes": 7108
+    },
+    {
+      "module": "visual-core.js",
+      "export": "visualCoreStyle",
+      "css": "visual-core.css",
+      "bytes": 25726
+    }
+  ]
 }
