@@ -1418,3 +1418,15 @@
   `projectStore.view()` 返回深只读视图，修改尝试抛 TypeError，原项目状态不受影响。
 - 验证：unit **214**；typecheck/editor/shared 通过；publisher/overview/field-focus/studio-save **15 通过**。
 - 22A 仍为渐进状态：动态 data-* 字段、item mutator、street mutator 仍使用通用 setDeep/update；本阶段新增的具名命令只是首批高频单元。
+## 95. 23A–23B · 导出跨编辑器状态一致性测试与首页规范化修复（2026-12-23）
+
+- 新增 `quality/tests/export-editor-state-parity.spec.mjs`：同一 template01 项目依次在首页、嘉宾页、摊位搜索无结果、标题选区/焦点、
+  inspector 打开、390px 手机视口状态下触发 OE_EXPORT_HTML，逐字节比较导出的 HTML。
+- 测试先暴露两个真实导出泄漏：
+  1. 编辑器不在首页时，导出 clone 仍带 `oe-page-hidden` 等导航状态（hero/quick/ribbon/home sections 被隐藏，guest page 保持显示）；
+  2. 摊位搜索结果把 clear 按钮 / `.booth-no-result` 的 hidden 状态带进导出。
+- 修复 `export-body.js`：非 inlineNavigation 导出总是规范化到首页可见性（仅移除非 `oe-module-off` 的 page-hidden，
+  保留模块关闭与 ribbon 配置；所有 `.oe-page-view` 加回 hidden）；重置 directory search input value、clear button hidden、
+  no-result hidden（已有 dataset/cards/directory tab 重置继续保留）。`export.js` 传入完整 state 供 ribbon/module 判断。
+- 23B 初步验收通过：新增 parity spec 1 passed；export-related 7 specs **82 通过**；unit **214**。
+- 23A 的彻底“独立生成、移除 DOM clone”尚未实施：目前仍是 DOM clone + 规范化；本轮的测试和泄漏修复为后续解耦先建立行为保护。

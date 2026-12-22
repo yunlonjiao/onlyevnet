@@ -1,11 +1,24 @@
 // Clean a detached copy. The editor keeps its selection, search and page.
-export function visitorBody(document,eventStatus,presentationProfile={}){
+export function visitorBody(document,eventStatus,presentationProfile={},state={}){
     const clone=document.body.cloneNode(true);
     clone.querySelector('#giftLightbox')?.remove();
     // single-page templates (05/06) must not ship their hidden page views
     if(presentationProfile.inlineNavigation===true){
       clone.querySelector('#activities')?.classList.remove('oe-page-view','oe-page-hidden');
       clone.querySelectorAll('.oe-page-view,.mobile-dock,.ls-pills').forEach(n=>n.remove());
+    }else{
+      // Exported HTML always starts on home. Undo a non-home editor page's
+      // visibility toggles (router.showPage) without re-rendering the DOM.
+      clone.querySelectorAll('.oe-page-view').forEach(el=>el.classList.add('oe-page-hidden'));
+      clone.querySelectorAll('.hero,.quick,.ribbon,.trip-event-facts,.oe-home-only').forEach(el=>{
+        if(el.classList.contains('oe-module-off'))return;
+        if(el.classList.contains('ribbon')&&(state.modules?.ribbon===false||presentationProfile.ribbon===false))return;
+        el.classList.remove('oe-page-hidden');
+      });
+      for(const id of ['tickets','map-home','participation','schedule-home','community','sponsors','home-guests']){
+        const el=clone.querySelector('#'+id);
+        if(el&&!el.classList.contains('oe-module-off'))el.classList.remove('oe-page-hidden');
+      }
     }
     clone.querySelectorAll('.custom-page-empty,.guide-access-media-empty,.optional-page-image.empty,.social-image.empty,.sponsor-logo.empty').forEach(el=>el.remove());
     clone.querySelectorAll('.guest-image.empty,.directory-product-image.empty').forEach(el=>{el.textContent='';el.removeAttribute('data-oe-image');el.setAttribute('aria-hidden','true')});
@@ -48,6 +61,10 @@ export function visitorBody(document,eventStatus,presentationProfile={}){
       directory.querySelectorAll('[data-directory-card]').forEach(card=>{
         card.hidden=false;
       });
+      const search=directory.querySelector('[data-directory-search]');
+      if(search)search.value='';
+      directory.querySelector('[data-directory-search-clear]')?.setAttribute('hidden','');
+      directory.querySelector('.booth-no-result')?.setAttribute('hidden','');
     }
     return clone;
 }
