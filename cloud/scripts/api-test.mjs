@@ -1128,6 +1128,28 @@ test('draft image reuse restarts the release period and trash expires after 30 d
   assert.equal((await call(env,path+'/restore',{token,method:'POST'})).status,404);
 });
 
+test('trash then restore keeps a referenced draft image before any later purge',async()=>{
+  const env=createEnv(),{token}=await signUp(env,'restore-media-owner'),project=await newProject(env,token,'Restore media');
+  const key='uploads/'+project+'/restore.png';
+  await env.SITES.put(key,'image');
+  await env.DB.prepare('INSERT INTO project_media(project_id,object_key,created_at) VALUES(?,?,?)').bind(project,key,'2026-01-01').run();
+  await env.DB.prepare('UPDATE projects SET config_json=? WHERE id=?').bind(JSON.stringify({logo:'/media/'+key}),project).run();
+  const path='/api/projects/'+project;
+  const request=(url,method='GET')=>call(env,url,{method,token,project});
+  await cleanupInactiveSites(env);
+  assert.ok(env.SITES.objects.has(key));
+  assert.ok(await env.DB.prepare('SELECT 1 AS x FROM project_media WHERE object_key=?').bind(key).first());
+  assert.equal((await request(path,'DELETE')).status,200);
+  await cleanupInactiveSites(env);
+  assert.ok(env.SITES.objects.has(key),'trashed project media stays during retention');
+  assert.equal((await request(path+'/restore','POST')).status,200);
+  await cleanupInactiveSites(env);
+  const release=await env.DB.prepare('SELECT unreferenced_at FROM media_release WHERE object_key=?').bind(key).first();
+  assert.equal(release?.unreferenced_at??null,null,'restored live reference clears release');
+  assert.ok(await env.DB.prepare('SELECT 1 AS x FROM project_media WHERE object_key=?').bind(key).first());
+  assert.ok(env.SITES.objects.has(key));
+});
+
 test('publishing cannot revive a project moved to the recycle bin mid-flight',async()=>{
   const env=createEnv(),{token}=await signUp(env,'publish-trash-race');
   const project=await newProject(env,token,'Publish race');

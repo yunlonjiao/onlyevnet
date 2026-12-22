@@ -1595,3 +1595,11 @@
   验证远端保持 A 的配置、version 仍 v2、B 进入 conflicted、状态显示云端有更新且不自动重试覆盖。
 - unit **217 通过**（新增1）；未修改同步算法/冲突策略/时限。
 - 28C 仍只完成客户端两设备冲突语义一项：离线重连、跨标签页、服务端合并策略、真实云端多端演练尚无专门证据。
+## 117. 28B 收尾 · trash→restore→media retention 显式矩阵（2026-12-23）
+
+- 重跑 cloud suite 发现 abandoned collect upload 已有显式测试（`abandoned collect uploads are released after the grace period but submitted ones are kept`）；
+  立即删除本轮重复添加的同类测试，纠正审计文档，不保留冗余。
+- 新增 `trash then restore keeps a referenced draft image before any later purge`：图片引用项目 → cleanup 保持 → 项目 trash/cleanup 保留 →
+  restore/cleanup 清除 `media_release.unreferenced_at` 且 project_media / R2 对象保留。
+- cloud npm test **74 通过**（+1），budgets/config/check OK；无删除/保留时限变化。
+- 28B 八个评审场景均有本地回归证据（SQL/R2 double），文档已更新；生产真实并发仍是明确未证明边界。
