@@ -1622,3 +1622,9 @@
 - 新增 unit：内部 `09-internal-extension` 注册/加载/get/list 后 unregister 清除；官方 templateIds 不受影响。
 - 验证：unit **219**；template-switch + template-library **28 通过**。
 - 26B 仍非完整第九模板验收：尚未把 extension 走完整编辑器切换/共享数据/独立预览/导出/重开恢复；当前完成的是注册与懒加载入口基础。
+## 121. 28C · 冲突后 adopt newer revision 再同步测试（2026-12-23）
+
+- 新增 cloud-sync unit：device 初始 v1，保存收到 409 CONFIG_CONFLICT，reconcile 回调接受远端 v2；conflict 清除、snapshot revision v2；
+  再次 sync 以 baseVersion v2 保存成功，得到 v3，状态云端已同步。
+- unit **220 通过**（新增1）；未改冲突/合并算法。
+- 28C 剩余同类边界：真实多标签页/跨设备云端演练、离线期间远端变更的组合。

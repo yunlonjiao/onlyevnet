@@ -160,3 +160,29 @@ test('an offline device keeps its revision and succeeds after reconnecting witho
   assert.deepEqual(cloud.snapshot(),{cloudAvailable:true,revision:'v2',conflicted:false,syncing:false});
   assert.match(status.textContent,/云端已同步/);
 });
+
+test('a conflict can adopt the newer revision through reconcile and then sync the local draft',async()=>{
+  let remoteVersion='v2',attempts=0,reconciled=null;
+  const status={textContent:''};
+  const cloud=createCloudSync({
+    getState:()=>({eventName:'local change'}),getTemplate:()=>({id:'01-ip-only'}),getProjectId:()=>'reconcile-project',
+    readCloudSession:()=>({token:'t'}),ensureCloudProjectFor:async()=>'reconcile-cloud',
+    initialVersion:'v1',
+    saveCloudConfig:async ({config,baseVersion})=>{
+      attempts++;
+      if(baseVersion==='v1')throw Object.assign(new Error('conflict'),{status:409,data:{code:'CONFIG_CONFLICT'}});
+      return {version:'v3',config};
+    },
+    reconcile:async(_projectId,oldVersion,acceptVersion)=>{reconciled={oldVersion,newVersion:'v2'};acceptVersion('v2')},
+    syncAdminProject:()=>{},saveStateEl:status,getRevision:()=>1,isLocalSaved:()=>true
+  });
+  await cloud.sync();
+  assert.deepEqual(reconciled,{oldVersion:'v1',newVersion:'v2'});
+  assert.equal(cloud.hasConflict(),false,'reconcile accepted the newer baseline');
+  assert.equal(cloud.snapshot().revision,'v2');
+  const saved=await cloud.sync();
+  assert.equal(attempts,2);
+  assert.equal(saved.version,'v3');
+  assert.deepEqual(cloud.snapshot(),{cloudAvailable:true,revision:'v3',conflicted:false,syncing:false});
+  assert.match(status.textContent,/云端已同步/);
+});
