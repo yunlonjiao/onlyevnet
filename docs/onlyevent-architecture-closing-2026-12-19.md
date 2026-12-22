@@ -1561,3 +1561,9 @@
   - 6×typecheck + contract + unit **216** 全通过
   - 分片浏览器 **421 通过**（106/108/107/100），16.3 分钟，包含 visual-baseline、WebM 动画录屏和新增 export parity spec。
 - cloud npm test 本轮前为 **73 通过** + budgets OK；25B/24A/26A/27A/23B 的增量均已包含（cloud 测试不受这些 renderer 修复影响）。
+## 112. 29A · 跨浏览器进度（环境边界，2026-12-23）
+
+- 当前本机仅有 Chromium 可执行；Firefox / WebKit Playwright binary 未安装（executablePath 缺失）。
+- 尝试 `playwright install firefox webkit`，Firefox 104MiB 下载后解压阶段超 10 分钟未产出 firefox.exe；重试 Firefox-only 仍 stall，已取消两个安装 job。
+- 已写 [cross-browser-verification-2026-12-23.md](cross-browser-verification-2026-12-23.md) 记录未验证边界；不声称 Safari/iPhone 或 Firefox/WebKit 通过。
+- 下一步需在网络可用环境准备浏览器二进制并添加 engine projects 跑 organizer/visitor/export + 模板视觉；当前 421 项 Chromium 回归通过（见第111节）。
