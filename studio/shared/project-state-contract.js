@@ -44,3 +44,15 @@ export function assembleVisitorState(groups={}){
   for(const name of VISITOR_PUBLIC_GROUPS)Object.assign(state,groups[name]||{});
   return state;
 }
+
+export function readonlyProjectStateView(groups={}){
+  const clone=structuredClone(groups);
+  const freeze=value=>{
+    if(value&&typeof value==='object'&&!Object.isFrozen(value)){
+      Object.freeze(value);
+      for(const child of Object.values(value))freeze(child);
+    }
+    return value;
+  };
+  return freeze(clone);
+}

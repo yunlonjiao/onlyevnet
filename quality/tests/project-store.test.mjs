@@ -65,4 +65,9 @@ test('view exposes six owned groups without allowing runtime state into persiste
   assert.deepEqual(view.publication,{url:'https://example.test/site',status:'live'});
   assert.deepEqual(view.visitorState,{wishlist:{booths:['b1'],products:['p1']}});
   assert.deepEqual(view.extras,{});
+  assert.equal(Object.isFrozen(view),true);
+  assert.equal(Object.isFrozen(view.projectDocument),true);
+  assert.equal(Object.isFrozen(view.visitorState.wishlist.booths),true);
+  assert.throws(()=>{view.projectDocument.eventName='HACKED'},TypeError);
+  assert.equal(store.get('eventName'),'OLD');
 });

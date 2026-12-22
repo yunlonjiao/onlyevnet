@@ -1,4 +1,5 @@
 import {patchFieldCommand,replaceStateCommand} from '../shared/project-commands.js';
+import {setEventStatusAuto,setEventStatusManual,setPaletteColor,clearPaletteColor} from '../shared/project-business-commands.js';
 import {heroTitleInspectorHtml} from './studio-hero-title-inspector-html.js';
 import {lifecycleInspectorHtml} from './studio-lifecycle-inspector-html.js';
 import {addressInspectorHtml} from './studio-address-inspector-html.js';
@@ -32,15 +33,12 @@ export function createSimpleInspectors({
     setInspector('活动状态', '生命周期', lifecycleInspectorHtml(state, esc));
     inspector.querySelector('[data-event-status-mode="auto"]')?.addEventListener('click', () => {
       checkpoint();
-      projectStore.update((next) => { next.eventStatusMode = 'auto'; }, {structural: false});
+      projectStore.update(setEventStatusAuto, {structural: false});
       lifecycle();
     });
     inspector.querySelectorAll('[data-event-status]').forEach((btn) => btn.addEventListener('click', () => {
       checkpoint();
-      projectStore.update((next) => {
-        next.eventStatusMode = 'manual';
-        next.eventStatus = btn.dataset.eventStatus;
-      }, {structural: false});
+      projectStore.update(next => setEventStatusManual(next,btn.dataset.eventStatus), {structural: false});
       lifecycle();
     }));
   }
@@ -67,12 +65,12 @@ export function createSimpleInspectors({
       const reset = inspector.querySelector('[data-palette-reset]');
       input?.addEventListener('change', () => {
         checkpoint();
-        projectStore.update((next) => { next.paletteColor = input.value; }, {structural: false});
+        projectStore.update(next => setPaletteColor(next,input.value), {structural: false});
         value.textContent = input.value;
       });
       reset?.addEventListener('click', () => {
         checkpoint();
-        projectStore.update((next) => { delete next.paletteColor; }, {structural: false});
+        projectStore.update(clearPaletteColor, {structural: false});
         if (input) input.value = fallback;
         value.textContent = '原色';
       });

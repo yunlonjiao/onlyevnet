@@ -1,5 +1,5 @@
 import {patchFieldCommand,replaceStateCommand} from '../shared/project-commands.js';
-import {splitProjectState} from '../shared/project-state-contract.js';
+import {splitProjectState,readonlyProjectStateView} from '../shared/project-state-contract.js';
 import {editorSessionView,syncStateView,publicationView,visitorStateFromStorage} from '../shared/project-state-views.js';
 import { setDeepState, getDeepState } from './studio-state-paths.js';
 
@@ -28,12 +28,12 @@ export function createProjectStore({
 
   return {
     view() {
-      return splitProjectState(getState(),{
+      return readonlyProjectStateView(splitProjectState(getState(),{
         editorSession:editorSessionView(getEditorSession()),
         syncState:syncStateView(getSyncState()),
         publication:publicationView(getPublication()),
         visitorState:getVisitorState?getVisitorState():visitorStateFromStorage(getState())
-      });
+      }));
     },
     get(path) {
       return getDeepState(getState(), path);

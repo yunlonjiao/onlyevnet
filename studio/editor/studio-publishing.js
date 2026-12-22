@@ -1,4 +1,5 @@
 import {exportHtmlCommand} from '../shared/editor-messages.js';
+import {resetShareMetadata} from '../shared/project-business-commands.js';
 import {publishChecks} from './publish-checks.js';
 import {downloadStudioHtml,publishStudioSite,hasLiveSite} from './studio-publish.js';
 import {createPublishRecordController} from './studio-publish-record-controller.js';
@@ -28,7 +29,7 @@ export function createStudioPublishing({
   let renamingSite=false;
   // Sharing starts from defaults (event name, intro, key visual); the organizer only decides whether to change them.
   $('#publishShareEdit').onclick=()=>openShareDialog();
-  $('#publishShareReset').onclick=()=>{checkpoint();projectStore.update(s=>{s.seo??={};s.seo.ogTitle='';s.seo.ogDescription='';s.seo.ogImage=''},{structural:false});renderPublishShare(getState())};
+  $('#publishShareReset').onclick=()=>{checkpoint();projectStore.update(resetShareMetadata,{structural:false});renderPublishShare(getState())};
   $('#shareDialog').addEventListener('close',()=>renderPublishShare(getState()));
   $('#shareDialog').addEventListener('input',e=>{if(e.target.closest?.('[data-seo-field]'))renderPublishShare(getState())});
   $('#publishRecap').onclick=()=>{publishDialog.close();openRecapDialog()};

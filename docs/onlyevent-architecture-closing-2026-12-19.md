@@ -1410,3 +1410,11 @@
 - cloud-sync 暴露 snapshot()（revision/conflicted/syncing/cloudAvailable），draft-session 透传 getSyncState；inspector-shell 暴露 getWorkspace。
 - app.js 保持 271 行/68 imports（architecture ceiling 通过）。
 - 验证：unit **212**；boot/cloud-sync/save/publisher/mobile 6 specs **25 通过**；typecheck/typecheck:editor/typecheck:shared 通过。
+## 94. 22A–22B · 具名业务命令与只读项目视图（2026-12-23）
+
+- 新增 `studio/shared/project-business-commands.js`：`setEventStatusAuto`、`setEventStatusManual`、`setPaletteColor`、`clearPaletteColor`、`resetShareMetadata`；
+  已替换 simple-inspectors 的状态/配色内联 mutation 与 publishing 的分享元数据重置内联 mutation（仍经 projectStore.update，保持保存/预览/计数语义）。
+- `studio/shared/project-state-contract.js` 新增 `readonlyProjectStateView`：structuredClone 后递归 Object.freeze；
+  `projectStore.view()` 返回深只读视图，修改尝试抛 TypeError，原项目状态不受影响。
+- 验证：unit **214**；typecheck/editor/shared 通过；publisher/overview/field-focus/studio-save **15 通过**。
+- 22A 仍为渐进状态：动态 data-* 字段、item mutator、street mutator 仍使用通用 setDeep/update；本阶段新增的具名命令只是首批高频单元。
