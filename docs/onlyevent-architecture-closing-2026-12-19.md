@@ -1343,3 +1343,8 @@
   与已提交 `tools/css-baseline.json` 按完整 JSON 比较，不改写文件；不一致 exit 1 并报 `CSS baseline differs`。
 - `quality/package.json` 新增 `css:baseline:check`；运行结果：`CSS baseline OK: 16 snapshots, 15 layers`（exit 0）。
 - unit **203 通过**。此命令可作为 16C CSS 清理 / 16B 源迁移后的回归入口（包含 runtimeStyleBytes、字体、颜色、布局、层顺序）。
+## 87. 统一质量入口加入 CSS baseline 检查（2026-12-22）
+
+- `quality/package.json` 的 `check` 链新增 `npm run css:baseline:check`（位于 css:ratchet 之后、dup:check 之前）。
+- 以后统一检查会在架构、重要声明基线之后，再验证 16 份 computed-style baseline；防止 CSS 源迁移/清理改变真实样式。
+- 验证：package.json 可解析，check 串包含该 guard；architecture OK（0 literals，app 271/68）。
