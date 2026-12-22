@@ -1551,3 +1551,13 @@
 - 新增 unit：注册独立 `09-extension-test` 的 guestMarkup 覆盖，`guestMarkup` 直接产出新模板 markup，不影响 01-ip-only fallback；reset 后覆盖移除。
 - 验证：unit **216**；component-adapters + template-component-systems **8 通过**；architecture OK。
 - 26A 仅为扩展钩子第一片：现有12类的官方 entries 仍集中公共 registry；26B 的完整第九模板（注册/切换/共享数据/预览/导出）尚未完成。
+## 111. 全量回归复核 · 第三阶段累计改动后统一 check 通过（2026-12-23）
+
+- 首次 full check 暴露 25B parent-memory handoff 的 TypeScript 类型缺口（window.parent.__oeModeHandoff）；
+  已用 JSDoc `any` cast 修正，正常/异常路径行为不变。
+- 重新运行 quality `npm run check` 当前树 **exit 0**：
+  - architecture OK、css:ratchet OK、css:baseline:check OK（16 snapshots/15 layers）
+  - dup:check OK（822 functions, 0 cross-file duplicates）
+  - 6×typecheck + contract + unit **216** 全通过
+  - 分片浏览器 **421 通过**（106/108/107/100），16.3 分钟，包含 visual-baseline、WebM 动画录屏和新增 export parity spec。
+- cloud npm test 本轮前为 **73 通过** + budgets OK；25B/24A/26A/27A/23B 的增量均已包含（cloud 测试不受这些 renderer 修复影响）。

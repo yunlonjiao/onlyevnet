@@ -264,7 +264,7 @@ function switchFrameMode(nextMode){
     // 25B fallback: same-origin editor parent keeps the handoff in memory for
     // quota-exceeded large IndexedDB projects. Normal projects keep the
     // sessionStorage path unchanged.
-    try{if(window.parent!==window){window.parent.__oeModeHandoff=handoff;stored=true}}catch(memoryError){console.warn('[OnlyEvent]',memoryError)}
+    try{if(window.parent!==window){/** @type {any} */(window.parent).__oeModeHandoff=handoff;stored=true}}catch(memoryError){console.warn('[OnlyEvent]',memoryError)}
   }
   if(!stored)return;
   const url=new URL(location.href);
@@ -337,7 +337,7 @@ try{
     sessionStorage.removeItem(MODE_SWITCH_KEY);
     handoff=JSON.parse(raw);
   }else{
-    try{const owner=window.parent!==window?window.parent:null;if(owner?.__oeModeHandoff){handoff=owner.__oeModeHandoff;delete owner.__oeModeHandoff}}catch(memoryError){console.warn('[OnlyEvent]',memoryError)}
+    try{const owner=window.parent!==window?/** @type {any} */(window.parent):null;if(owner?.__oeModeHandoff){handoff=owner.__oeModeHandoff;delete owner.__oeModeHandoff}}catch(memoryError){console.warn('[OnlyEvent]',memoryError)}
   }
   if(handoff?.state){
       messageQueue=messageQueue.then(()=>handleMessage({type:'OE_INIT_STATE',state:handoff.state,mode:handoff.mode||'preview',page:handoff.page||'home'})).then(async()=>{
