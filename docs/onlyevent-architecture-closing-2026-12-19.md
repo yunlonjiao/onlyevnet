@@ -942,3 +942,19 @@
   - split/assemble 保持内容、extras 零丢失；四个独立组当前为空对象。
 - 验证：unit **182 通过**；typecheck / architecture / contract 通过；preview/export 三个 spec（lifecycle、production-features、checklist-complete）**19 通过**。
 - 17A 现状：字段归属与无损视图已建立，但状态目前仍由一个 flat object 持有（存储/编辑命令仍未按六类全面迁移）；17C 命令入口也尚未建立独立 command 模块。
+## 50. 19A（起步）· visitor 导航/动效能力由模板声明（2026-12-22）
+
+- 在模板 `presentationProfile` 中声明 visitor 能力：
+  - 02-scrapbook: `guestHome:true`
+  - 05-live-poster / 06-band-live: `inlineNavigation:true`
+- `visitor/template-runtime.js` 不再含 template-id 列表，改为 `hasGuestHomeCapability(profile)` /
+  `hasInlineNavigationCapability(profile)`；`entry.js` 两处、`features.js`、`renderer/main.js` setupHomeMotion、
+  `app.js` guestsPage 都改为读取 `state.presentationProfile` 能力。
+- 老项目迁移：`normalizeTemplateState` 现在把 `activeTemplate.defaults.presentationProfile` 与已保存 profile 浅合并，
+  旧草稿缺少新字段时继承默认能力，已有用户覆盖（如 inlineNavigation:false）保留。
+- 新增 `template-capabilities.test.mjs`：逐模板校验两个能力标志、runtime 无 template-id 字面量、旧 saved 状态继承/覆盖。
+- 验证：unit **184**；preview/export 相关 4 个 spec **65 通过**（02-scrapbook、live-and-tea、lifecycle、production-features）；
+  cloud npm test **71** + budgets；typecheck/contract 通过。
+- architecture：template-id literals **82 → 76**，`tools/template-boundary-baseline.json` 下调并 warning-free。
+- visitor runtime 大小：full 78,522B；trimmed 01/05-08 31,232B、02 32,282B、03 45,146B、04 63,560B（`tools/visitor-export-analysis.json` 已更新）。
+- 19A 仍是起步：其余模板 ID 特判（style plan、export document、component adapters 等）尚未迁到能力声明/注册表。

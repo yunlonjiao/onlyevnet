@@ -1,5 +1,5 @@
 import {paintDirectory} from '../renderer/directory-view.js';
-import {isInlineVisitorTemplate,isGuestHomeTemplate} from './template-runtime.js';
+import {hasInlineNavigationCapability,hasGuestHomeCapability} from './template-runtime.js';
 import {showBoothDetail} from '../renderer/booth-detail.js';
 import {refreshPublication} from '../renderer/publication.js';
 import {applyActivityFilters,setActivityView} from '../renderer/activity-filters.js';
@@ -51,7 +51,7 @@ void import('./features.js').then(({mountVisitorFeatures})=>{
   settleReady();
 }).catch(error=>{console.error('[OnlyEvent visitor features]',error);settleReady(error);});
       const homeSections=[["tickets","tickets"],["map-home","map"],["participation","activities"],["schedule-home","activities"],["community","community"],["sponsors","sponsors"]];
-      if(isInlineVisitorTemplate(doc.documentElement.dataset.oeTemplate)){
+      if(hasInlineNavigationCapability(S.presentationProfile)){
         standalone.splice(standalone.indexOf("activities"),1);
         homeSections.push(["activities","activities"]);
       }
@@ -80,7 +80,7 @@ void import('./features.js').then(({mountVisitorFeatures})=>{
 
 
       function show(page){
-        const guestHome=isGuestHomeTemplate(S.templateId)&&page==="guests";
+        const guestHome=hasGuestHomeCapability(S.presentationProfile)&&page==="guests";
         if(guestHome)page="home";
         if(page!=="home"&&!standalone.includes(page))page="home";
         if(page!=="home"&&!on(page))page="home";
@@ -169,7 +169,7 @@ void import('./features.js').then(({mountVisitorFeatures})=>{
         }
 
         const target=a.dataset.pageLink||a.getAttribute("href").slice(1)||"home";
-        if(isInlineVisitorTemplate(doc.documentElement.dataset.oeTemplate||"")){
+        if(hasInlineNavigationCapability(S.presentationProfile)){
           if(target==="top"){const sheet=doc.querySelector(".bl-sheet");if(sheet&&sheet.scrollHeight>sheet.clientHeight+1)sheet.scrollTo({top:0,behavior:"smooth"});else window.scrollTo({top:0,behavior:"smooth"});return;}
           if(["home-guests","activities","home-guide"].includes(target)){doc.getElementById(target)?.scrollIntoView({behavior:"smooth",block:"start"});return;}
         }

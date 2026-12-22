@@ -6,8 +6,8 @@
     "visitor-core.js"
   ],
   "chunks": [
-    "visitor-features-PJRA4U7A.js",
-    "visitor-features-SQYWDPTJ.js"
+    "visitor-features-2I4PRPXD.js",
+    "visitor-features-AFTPILO4.js"
   ],
   "note": "ESM split build. Entry artifacts: visitor-core, template-runtime, editor-bridge. Shared chunks are imported by entries; feature chunks are conditional dynamic imports from studio/visitor/features.js."
 }

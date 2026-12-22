@@ -1,9 +1,9 @@
-// Template-specific rules live behind this boundary instead of being spread
-// across the common page-navigation switch.
-export function isInlineVisitorTemplate(templateId){
-  return ['05-live-poster','06-band-live'].includes(templateId);
+// Visitor behavior is declared by the template's presentationProfile, so the
+// runtime never branches on template ids.
+export function hasInlineNavigationCapability(profile={}){
+  return profile?.inlineNavigation===true;
 }
 
-export function isGuestHomeTemplate(templateId){
-  return templateId==='02-scrapbook';
+export function hasGuestHomeCapability(profile={}){
+  return profile?.guestHome===true;
 }

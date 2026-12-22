@@ -1,8 +1,8 @@
 {
   "generatedBy": "quality/scripts/analyze-visitor-export.mjs",
-  "bundleBytes": 78600,
+  "bundleBytes": 78523,
   "sourceInputBytes": {
-    "studio/visitor/template-runtime.js": 125,
+    "studio/visitor/template-runtime.js": 110,
     "studio/renderer/lifecycle.js": 351,
     "studio/renderer/readable-type.js": 1842,
     "studio/renderer/home-motion.js": 1135,
@@ -12,8 +12,8 @@
     "studio/renderer/product-spotlight.js": 5956,
     "studio/renderer/hero-carousel.js": 1884,
     "studio/renderer/street-spotlight.js": 6578,
-    "studio/visitor/features.js": 2691,
-    "studio/visitor/entry.js": 13298,
+    "studio/visitor/features.js": 2654,
+    "studio/visitor/entry.js": 13273,
     "studio/renderer/directory-view.js": 1686,
     "studio/renderer/booth-detail.js": 640,
     "studio/renderer/publication.js": 618,
@@ -44,7 +44,7 @@
         "hero-carousel",
         "home-motion"
       ],
-      "actualTrimmedInlineBytes": 31309,
+      "actualTrimmedInlineBytes": 31232,
       "savedBytes": 47291,
       "savedPercent": 60.2
     },
@@ -77,9 +77,9 @@
         "product-spotlight",
         "hero-carousel"
       ],
-      "actualTrimmedInlineBytes": 32359,
+      "actualTrimmedInlineBytes": 32282,
       "savedBytes": 46241,
-      "savedPercent": 58.8
+      "savedPercent": 58.9
     },
     "03-creator-market": {
       "mounts": [
@@ -103,7 +103,7 @@
         "catalogue-book",
         "home-motion"
       ],
-      "actualTrimmedInlineBytes": 45223,
+      "actualTrimmedInlineBytes": 45146,
       "savedBytes": 33377,
       "savedPercent": 42.5
     },
@@ -121,9 +121,9 @@
         "hero-carousel",
         "home-motion"
       ],
-      "actualTrimmedInlineBytes": 63637,
+      "actualTrimmedInlineBytes": 63560,
       "savedBytes": 14963,
-      "savedPercent": 19
+      "savedPercent": 19.1
     },
     "05-live-poster": {
       "mounts": [
@@ -149,7 +149,7 @@
         "hero-carousel",
         "home-motion"
       ],
-      "actualTrimmedInlineBytes": 31309,
+      "actualTrimmedInlineBytes": 31232,
       "savedBytes": 47291,
       "savedPercent": 60.2
     },
@@ -173,7 +173,7 @@
         "hero-carousel",
         "home-motion"
       ],
-      "actualTrimmedInlineBytes": 31309,
+      "actualTrimmedInlineBytes": 31232,
       "savedBytes": 47291,
       "savedPercent": 60.2
     },
@@ -196,7 +196,7 @@
         "hero-carousel",
         "home-motion"
       ],
-      "actualTrimmedInlineBytes": 31309,
+      "actualTrimmedInlineBytes": 31232,
       "savedBytes": 47291,
       "savedPercent": 60.2
     },
@@ -219,7 +219,7 @@
         "hero-carousel",
         "home-motion"
       ],
-      "actualTrimmedInlineBytes": 31309,
+      "actualTrimmedInlineBytes": 31232,
       "savedBytes": 47291,
       "savedPercent": 60.2
     }

@@ -4,6 +4,7 @@ if(!hasSavedProject&&initialProjectName)state.eventName=initialProjectName;
 migrateDemoEventName(state,projectId);
 state.templateId=activeTemplate.id;
 state.projectId=projectId;
+state.presentationProfile={...structuredClone(activeTemplate.defaults.presentationProfile||{}),...(state.presentationProfile||{})};
 if(state.eventStatusMode===undefined)state.eventStatusMode=activeTemplate.defaults.eventStatusMode||'auto';
 if(state.eventStatus===undefined)state.eventStatus=activeTemplate.defaults.eventStatus||'upcoming';
 if(state.eventStartDateTime===undefined)state.eventStartDateTime=activeTemplate.defaults.eventStartDateTime||'';

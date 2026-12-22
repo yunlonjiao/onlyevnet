@@ -46,7 +46,7 @@ runtimeWindow.__oeRenderLoadId=(runtimeWindow.__oeRenderLoadId||0)+1;
 let oeMotionObserver=null;
 function setupHomeMotion(){
   if(visitorOnly)return;
-  if(pageRenderer.getCurrentTemplateId()!=='02-scrapbook')return;
+  if(state?.presentationProfile?.guestHome!==true)return;
   if(oeMotionObserver)oeMotionObserver.disconnect();
   oeMotionObserver=createHomeMotion(document);
 }

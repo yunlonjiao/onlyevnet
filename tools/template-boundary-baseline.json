@@ -1,8 +1,7 @@
 {
-  "total": 82,
+  "total": 76,
   "files": {
-    "studio/app.js": 6,
-    "studio/renderer/activity-layout-fix.js": 1,
+    "studio/app.js": 5,
     "studio/renderer/booth-detail.js": 1,
     "studio/renderer/booth-directory.js": 1,
     "studio/renderer/collections.js": 6,
@@ -10,11 +9,10 @@
     "studio/renderer/export-body.js": 2,
     "studio/renderer/export-document.js": 3,
     "studio/renderer/ip-only-component-adapters.js": 35,
-    "studio/renderer/main.js": 5,
+    "studio/renderer/main.js": 4,
     "studio/renderer/page-state-renderer.js": 3,
     "studio/renderer/participation.js": 3,
     "studio/renderer/router.js": 4,
-    "studio/renderer/template-style-plan.js": 8,
-    "studio/visitor/template-runtime.js": 3
+    "studio/renderer/template-style-plan.js": 8
   }
 }

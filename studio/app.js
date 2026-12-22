@@ -171,7 +171,7 @@ const syncCanvasSelection=createCanvasSelection({
  syncStudioPageUI,
  setPageContentActive,
  collectionStudioPage,
- guestsPage:()=>state.templateId==='02-scrapbook'?'home':'guests'
+ guestsPage:()=>state.presentationProfile?.guestHome===true?'home':'guests'
 });
 
 bindRendererMessages({

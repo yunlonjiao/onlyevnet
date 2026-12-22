@@ -7,7 +7,7 @@ export const template06=makeIpOnlyTemplate({
  ...TEMPLATE_INFO['06-band-live'],
   structureProfile:'lineup',artDirection:'band-live',motionProfile:'energetic',
  theme:'#ffd500',heroTitleColor:'#ffffff',heroTitleAccentColor:'#ffd500',
- presentationProfile:{ribbon:true,entryAnimation:false,mobileDock:false},
+  presentationProfile:{ribbon:true,entryAnimation:false,mobileDock:false,inlineNavigation:true},
  studioPages:{hidden:['booths','animation','activities','guests','guide'],hiddenContent:['featuredActivities','explore'],customPages:false},
   editor,
  design:{hero:'split-tilted-photo',motif:'photocopy-tape'},

@@ -7,7 +7,7 @@ export const template05=makeIpOnlyTemplate({
  ...TEMPLATE_INFO['05-live-poster'],
   structureProfile:'lineup',artDirection:'live-stage',motionProfile:'energetic',
  theme:'#ff3d8b',heroTitleColor:'#ffffff',heroTitleAccentColor:'#35e3ff',
- presentationProfile:{entryAnimation:false,mobileDock:false},
+  presentationProfile:{entryAnimation:false,mobileDock:false,inlineNavigation:true},
  studioPages:{hidden:['booths','animation','activities','guests','guide'],hiddenContent:['ribbonItems','featuredActivities','explore'],customPages:false},
   editor,
  design:{hero:'fullbleed-centered',motif:'stage-beams'},
