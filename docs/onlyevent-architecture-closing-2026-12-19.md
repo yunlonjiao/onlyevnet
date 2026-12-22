@@ -1528,3 +1528,11 @@
   concurrent publish/rename/title-only/rollback/recycle-bin、重复请求幂等、历史恢复与媒体引用（archived page media / reused media / rollback）；
   未增加自动重试/补偿/清理。
 - 28A 本轮可记录为发布提交前后责任与专项回归完成；28B 图片生命周期并发、28C 多设备同步仍待继续审计。
+## 108. 28B · 图片引用生命周期专项审计（2026-12-23）
+
+- 新增 [media-lifecycle-audit-2026-12-23.md](media-lifecycle-audit-2026-12-23.md)：逐项映射评审的 8 类场景到现有 cloud API 回归
+  （多项目/多页引用、历史版本、清理竞态、归档、账号删除、history trim、collect 引用）；
+  不新增删除规则、不改变保留期限、不改生产数据。
+- 审计明确两个仍未显式覆盖的场景：trash→restore→media retention 完整矩阵；表单上传后放弃提交→保留→释放完整矩阵。
+- 现有 cloud 回归（73 通过）使用 node:sqlite + 内存 R2 double；不能当作生产真实并发/故障证明。
+- 28B 因此是“现有证据审计+缺口标注”，未标 complete；后续补两个显式矩阵用例与 28C 多设备同步。
