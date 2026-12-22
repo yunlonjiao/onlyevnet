@@ -1609,3 +1609,9 @@
   网络恢复后再次 sync 成功推进到 v2，状态云端已同步，snapshot 一致。
 - unit **218 通过**（新增1）；未改同步算法/冲突策略。
 - 28C 仍待跨标签页、真实云端多端演练；本地测试只证明 client controller 的 revision/冲突/重试语义。
+## 119. 全量回归复核 · 29B reduced-motion / 28B-C 后统一 check（2026-12-23）
+
+- 当前树 `quality npm run check` exit 0：architecture/css ratchet/css baseline(16 snapshots/15 layers)/dup(822 functions, 0 cross-file) + 6×typecheck + contract + unit **218**；
+  分片浏览器 **422 通过**（106/108/107/101），16.4 分钟（含 visual-baseline、WebM、export parity、八模板 reduced-motion spec）。
+- cloud npm test 最近一次 **74 通过** + budgets/config/check OK。
+- 此时未完成：23A 独立生成、25B 同文档原地切换、26B 完整第九模板、27B 历史 CSS 实际整理、28C 跨标签页/真实多端、29A 非Chromium、29B 其余动画逐帧、30B 最终复审。
