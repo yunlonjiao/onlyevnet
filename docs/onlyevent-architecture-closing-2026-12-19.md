@@ -1240,3 +1240,17 @@
 - 验证：unit **198**；typecheck/architecture（0 literal，280/70）；mobile-boot + phone-layout + template-switch **58 通过**；
   cloud npm test **71** + budgets。
 - 18B 仍是起步：desktop 与 mobile 仍共用业务状态/命令层，但 mobile interaction 的装配入口已独立；桌面+手机全部 UI 拆分未完成。
+## 76. 视觉验收修复 · visitor runtime page switch scroll reset（2026-12-22）
+
+- 首次真实运行全部 `visual-baseline.spec.mjs` 发现 2 个失败（01-ip-only 390/1440 的 page-booths 截图）：
+  visitor runtime 接管页面后 `show(page)` 没有恢复滚动位置；从 sponsors 滚到约 4494px 再点 booths 时浏览器
+  scroll anchoring 保留 ~237px，booths 页滚动偏移，旧 baseline 是页面顶部。
+- 修复：`visitor/entry.js` 的 `show(page)` 记录 previous page，发生页面切换后 rAF 调用
+  `doc.defaultView.scrollTo({top:0,left:0,behavior:'auto'})`；home section / anchor reveal 的后续
+  scrollIntoView 仍按原顺序执行。非页面切换的原地导航不变。
+- 重建 visitor runtime：full 78,661B；trimmed 01/05-08 31,371B、02 32,421B、03 45,285B、04 63,699B；
+  `tools/visitor-export-analysis.json` 更新。
+- 验证：
+  - template01 单独复跑视觉：2 tests 全部通过（截图断言恢复）；完整 `visual-baseline.spec.mjs` **16 test cases 全部通过**
+    （覆盖 8 模板 × 390/1440 及其 53 张截图断言）；
+  - unit **198**；typecheck；cloud npm test **71** + budgets 通过。

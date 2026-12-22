@@ -1,6 +1,6 @@
 {
   "generatedBy": "quality/scripts/analyze-visitor-export.mjs",
-  "bundleBytes": 78537,
+  "bundleBytes": 78662,
   "sourceInputBytes": {
     "studio/visitor/template-runtime.js": 110,
     "studio/renderer/lifecycle.js": 351,
@@ -13,7 +13,7 @@
     "studio/renderer/hero-carousel.js": 1884,
     "studio/renderer/street-spotlight.js": 6578,
     "studio/visitor/features.js": 2654,
-    "studio/visitor/entry.js": 13273,
+    "studio/visitor/entry.js": 13398,
     "studio/renderer/directory-view.js": 1686,
     "studio/renderer/booth-detail.js": 654,
     "studio/renderer/publication.js": 618,
@@ -44,9 +44,9 @@
         "hero-carousel",
         "home-motion"
       ],
-      "actualTrimmedInlineBytes": 31246,
+      "actualTrimmedInlineBytes": 31371,
       "savedBytes": 47291,
-      "savedPercent": 60.2
+      "savedPercent": 60.1
     },
     "02-scrapbook": {
       "mounts": [
@@ -77,9 +77,9 @@
         "product-spotlight",
         "hero-carousel"
       ],
-      "actualTrimmedInlineBytes": 32296,
+      "actualTrimmedInlineBytes": 32421,
       "savedBytes": 46241,
-      "savedPercent": 58.9
+      "savedPercent": 58.8
     },
     "03-creator-market": {
       "mounts": [
@@ -103,9 +103,9 @@
         "catalogue-book",
         "home-motion"
       ],
-      "actualTrimmedInlineBytes": 45160,
+      "actualTrimmedInlineBytes": 45285,
       "savedBytes": 33377,
-      "savedPercent": 42.5
+      "savedPercent": 42.4
     },
     "04-creator-catalogue": {
       "mounts": [
@@ -121,9 +121,9 @@
         "hero-carousel",
         "home-motion"
       ],
-      "actualTrimmedInlineBytes": 63574,
+      "actualTrimmedInlineBytes": 63699,
       "savedBytes": 14963,
-      "savedPercent": 19.1
+      "savedPercent": 19
     },
     "05-live-poster": {
       "mounts": [
@@ -149,9 +149,9 @@
         "hero-carousel",
         "home-motion"
       ],
-      "actualTrimmedInlineBytes": 31246,
+      "actualTrimmedInlineBytes": 31371,
       "savedBytes": 47291,
-      "savedPercent": 60.2
+      "savedPercent": 60.1
     },
     "06-band-live": {
       "mounts": [
@@ -173,9 +173,9 @@
         "hero-carousel",
         "home-motion"
       ],
-      "actualTrimmedInlineBytes": 31246,
+      "actualTrimmedInlineBytes": 31371,
       "savedBytes": 47291,
-      "savedPercent": 60.2
+      "savedPercent": 60.1
     },
     "07-tea-party": {
       "mounts": [
@@ -196,9 +196,9 @@
         "hero-carousel",
         "home-motion"
       ],
-      "actualTrimmedInlineBytes": 31246,
+      "actualTrimmedInlineBytes": 31371,
       "savedBytes": 47291,
-      "savedPercent": 60.2
+      "savedPercent": 60.1
     },
     "08-birthday": {
       "mounts": [
@@ -219,9 +219,9 @@
         "hero-carousel",
         "home-motion"
       ],
-      "actualTrimmedInlineBytes": 31246,
+      "actualTrimmedInlineBytes": 31371,
       "savedBytes": 47291,
-      "savedPercent": 60.2
+      "savedPercent": 60.1
     }
   }
 }

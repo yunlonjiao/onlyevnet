@@ -80,11 +80,13 @@ void import('./features.js').then(({mountVisitorFeatures})=>{
 
 
       function show(page){
+        const previousPage=doc.body.dataset.oeCurrentPage||'';
         const guestHome=hasGuestHomeCapability(S.presentationProfile)&&page==="guests";
         if(guestHome)page="home";
         if(page!=="home"&&!standalone.includes(page))page="home";
         if(page!=="home"&&!on(page))page="home";
         doc.body.dataset.oeCurrentPage=page;
+        if(previousPage!==page)requestAnimationFrame(()=>doc.defaultView?.scrollTo({top:0,left:0,behavior:"auto"}));
         [$(".hero"),$(".quick"),...qa(".oe-home-only")].filter(Boolean).forEach(el=>el.classList.toggle("oe-page-hidden",page!=="home"));
         $(".ribbon")?.classList.toggle("oe-page-hidden",page!=="home"||!on("ribbon"));
         homeSections.forEach(([id,key])=>$("#"+id)?.classList.toggle("oe-page-hidden",page!=="home"||!on(key)));
