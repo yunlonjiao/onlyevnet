@@ -1150,3 +1150,15 @@
 - 验证：unit **192**；typecheck/architecture；component-adapters / template-component-systems / template-parity **11 通过**；
   cloud npm test **71** + budgets。
 - 19B 仍是起步：适配器仍是一个含多模板分支的模板层模块，尚未拆成每模板注册/按组件注册表。
+## 68. 19A 里程碑 · shared studio code template-id literal 基线为 0（2026-12-22）
+
+- 将模板资源归属表 `studio/renderer/template-style-plan.js` 移到 `studio/templates/template-style-plan.js`
+  （模板层负责共享/活动/运行时修复样式的 ownership plan）；其中动态 loader 的 `./runtime-style/` 路径改为
+  `../renderer/runtime-style/`。
+- 旧 renderer 路径保留薄 re-export 兼容（`export * from '../templates/template-style-plan.js'`）。
+- `tools/template-boundary-baseline.json` 由 8 → **0**；architecture output：
+  `template-id literals in shared studio code: 0 (baseline 0)` + OK。
+- 验证：unit **192**；typecheck/architecture；template-03-unified + checklist-complete **18 通过**；
+  cloud npm test **71** + budgets（动态 style chunk 构建正常）。
+- 备注：此里程碑只说明 shared studio code 不再直接硬编码 template id；template 层仍有
+  ip-only-component-adapters（35 分支）与 template-style-plan（8 keys）的多模板模块，19B 注册化/按模板拆分仍待做。
