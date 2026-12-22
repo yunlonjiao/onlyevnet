@@ -848,3 +848,15 @@
 - 验证：`generate-runtime-css.mjs --check` 通过；重跑 `capture-css-baseline.mjs` 的 JSON hash 与迁移前完全相同（B857A267…）；
   `runtime-style-cascade.test.mjs` 新增 CSS 源文件=生成常量的守卫；unit **177 通过**。
 - 尚未迁移的大头仍是 JS 字符串层：shared/guest/activity/tail/template/suffix/…；16B 完整文件入口与 16C 历史补丁清理仍在进行中。
+## 42. 16B（继续）· 共享 runtime CSS 层迁为 .css 源文件（2026-12-22）
+
+- 将 4 个共享 runtime CSS 字符串模块迁出 JS：`guests.js`(guests-chunk.css 4167B)、`late.js`(late-chunk.css 5537 chars)、
+  `responsive.js`(responsive-chunk.css 1872)、`shared.js` 的 6 个常量（fix-mobile / h-clip / scrollbars / hidden-rule /
+  lightbox-style / social-shared）。这些 .css 文件现在就是 canonical CSS text。
+- `cloud/scripts/generate-runtime-css.mjs` 从这些 CSS 生成 `runtime-style/generated/cascade-defaults.js`；
+  `guests.js` 等 4 个 JS 文件改为薄 re-export，保持所有现有 import 路径/导出名不变。
+- 迁移时发现 generator 用 `.trim()` 会删掉原作者字符串中的 3 个首尾空白字符，导致 runtimeStyleBytes 少 3；
+  改为原样读取 CSS 后 baseline snapshot 与迁移前 **16/16 模板/视口逐字段完全一致**（runtimeStyleBytes 132903 等恢复），
+  也证明 computed style 未受迁移影响。
+- 验证：`generate-runtime-css.mjs --check` 通过；`runtime-style-cascade.test.mjs` 的“CSS 文件=导出常量”守卫覆盖 11 个常量；unit **177**；typecheck 通过。
+- 16B 剩余：`base.js`(29KB)、`guide*/activities*`、模板专属 style、`fixes05/06`、`mobile-fixes*` 仍为 JS 字符串；16C 历史补丁清理未开始。

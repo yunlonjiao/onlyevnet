@@ -70,12 +70,21 @@ for(const [file,name,css] of bundles){
    synchronous; the CSS files are the source of truth. */
 const cssSources=[
   ['SETLIST_LAYOUT_STYLE','setlist-layout.css'],
-  ['META_PILL_STYLE','meta-pill.css']
+  ['META_PILL_STYLE','meta-pill.css'],
+  ['guestsChunk','guests-chunk.css'],
+  ['lateChunk','late-chunk.css'],
+  ['responsiveChunk','responsive-chunk.css'],
+  ['__fixMobile','fix-mobile.css'],
+  ['__hClip','h-clip.css'],
+  ['__scrollbars','scrollbars.css'],
+  ['__hiddenRule','hidden-rule.css'],
+  ['__lightboxStyle','lightbox-style.css'],
+  ['__socialShared','social-shared.css']
 ];
 const cssBase=new URL('../../studio/renderer/runtime-style/',import.meta.url);
 const defaultsPath=new URL('cascade-defaults.js',outDir);
 const defaultsSource=header+cssSources.map(([name,file])=>{
-  const css=fs.readFileSync(new URL(file,cssBase),'utf8').trim();
+  const css=fs.readFileSync(new URL(file,cssBase),'utf8');
   return 'export const '+name+'='+JSON.stringify(css)+';\n';
 }).join('');
 if(check){

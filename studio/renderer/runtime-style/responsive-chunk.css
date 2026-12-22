@@ -1,0 +1,26 @@
+/* v8.34.41 activities without artwork use full-width copy */
+@media(min-width:850px){
+  #activities .activity-feature.no-media{grid-template-columns:1fr}
+  #activities .activity-feature.no-media .activity-feature-copy{grid-column:1;max-width:none}
+}/* v8.34.45 narrow-mobile conflict hardening */
+@media(max-width:430px){
+  .mobile-dock{overflow-x:auto;overscroll-behavior-x:contain}
+  #booths .booth-directory-tools{grid-template-columns:1fr;gap:7px;top:64px}
+  #booths .directory-tabs{grid-column:1;max-width:100%;overflow-x:auto;justify-self:start}
+  #booths .booth-search{grid-column:1;min-width:0;width:100%}
+  #booths .booth-directory-tools>[data-directory-saved]{grid-column:1;justify-self:start}
+  #booths .booth-directory-grid,#booths .product-directory-grid{grid-template-columns:1fr}
+  #activities .activity-switch-row{gap:10px}
+  #activities .activity-day-tabs:not([hidden]){display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+  #activities .activity-day-tabs button{width:100%}
+  .custom-page-view .custom-page-grid{grid-template-columns:1fr}
+}/* v8.34.58 entry animation editor + guest typography */
+html.oe-entry-preview .loader:not(.cc-entry){display:grid}/* v8.34.61 guest label/value hierarchy swap */
+#guests .guest-poster-name{color:#17151b;font-weight:800}#guests .guest-unified-meta b,#guests .guest-info-block b{color:#17151b;font-size:13px;font-weight:800;letter-spacing:-.01em}#guests .guest-unified-meta span,#guests .guest-works-block span,#guests .guest-intro-block p{color:#8f8a8e;font-size:11px;font-weight:500;line-height:1.55}
+#guests .guest-poster .guest-unified-meta span,#guests .guest-poster .guest-works-block span,#guests .guest-poster .guest-intro-block p{
+  color:#726d71;
+  font-size:10px;
+  line-height:1.55;
+  font-weight:500;
+  letter-spacing:normal;
+}#guests .guest-poster .guest-intro-block p{line-height:1.7}
