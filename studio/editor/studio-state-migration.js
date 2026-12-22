@@ -1,3 +1,15 @@
+/* Upgrade earlier sample titles only for unscoped demo templates. User-created
+   project names are never rewritten. */
+export function migrateDemoEventName(state,projectId){
+if(projectId!=='default'||!state)return state;
+const old=String(state.eventName||'');
+if(old==='STARDUST ONLY 2026'||old==='同人创作展'){
+ state.eventName='STARDUST ONLY';
+ if(old==='STARDUST ONLY 2026'&&state.heroTitle1==='STAR'&&state.heroTitle2==='BEAT'&&state.heroTitle3==='ONLY')state.heroTitle2='DUST';
+}
+return state;
+}
+
 export function migrateProjectState({state,template,storageKey,writeJson,uid,customPageLayouts,guideOldPlaceholderText}){
 if(state.edition===undefined||state.edition==='首届')state.edition=template.defaults.edition;
 if(state.navigationUrl===undefined)state.navigationUrl=template.defaults.navigationUrl;

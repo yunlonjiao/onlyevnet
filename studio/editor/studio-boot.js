@@ -1,16 +1,12 @@
 import {DEFAULT_TEMPLATE_ID,getTemplate,ensureTemplate} from '/studio/templates/lazy-registry.js';
 import {studioKeys,activeTemplateKey,sharedStateKey} from '/studio/editor/project-keys.js';
 import {readCloudSession,loadCloudConfig,listCloudProjects} from '/studio/publisher.js';
-import {openTemplateDraft} from '/studio/templates/open-draft.js';
 import {markPendingLocal,clearPendingDraft,pendingDraft,writeProjectState,writeJson,removeKey,loadStudioProjectAsync,readText,writeText} from '/studio/editor/studio-storage.js';
 import {bookmarkedDraft} from '/studio/editor/studio-admin-cache.js';
 import {loadPublishRecord} from '/studio/editor/studio-publish-record.js';
 import {resolveCloudProject,loadSwitchedDraft} from '/studio/editor/studio-cloud-bootstrap.js';
-import {normalizeTemplateState} from '/studio/editor/studio-startup-state.js';
-import {migrateDeviceImageTwins} from '/studio/editor/studio-image-variants.js';
-import {migrateProjectState} from '/studio/editor/studio-state-migration.js';
 import {uid} from '/studio/editor/studio-text-utils.js';
-import {migrateDemoEventName} from '/studio/editor/studio-chrome.js';
+import {openTemplateDraft,normalizeTemplateState,migrateDeviceImageTwins,migrateProjectState,migrateDemoEventName} from '/studio/editor/history-compat.js';
 import {GUIDE_OLD_PLACEHOLDER_TEXT,CUSTOM_PAGE_LAYOUTS} from '/studio/editor/studio-constants.js';
 import {markBoot} from '/studio/editor/boot-state.js';
 

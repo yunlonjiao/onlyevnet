@@ -973,3 +973,13 @@
 - 验证：css:ratchet 通过（!important baseline OK）；CSS computed baseline hash 仍 `B857A267…`；unit **184**；typecheck；
   cloud npm test 71 + budgets 通过。03-08 preview bundle 因运行时组合增加约 153B（cloud 输出：85755/60003/81459/73158/80641/87387）。
 - 02-scrapbook 的 220,954B preview 边界仍未解释；仍待 16C 历史补丁清理和后续性能核实。
+## 52. 20A（起步）· 历史兼容迁移统一入口 `history-compat.js`（2026-12-22）
+
+- 新增 `studio/editor/history-compat.js` 作为历史项目兼容的单一 import 边界：
+  openTemplateDraft / normalizeTemplateState / migrateDeviceImageTwins / migrateProjectState / migrateDemoEventName。
+- 将 `migrateDemoEventName` 从 UI 模块 `studio-chrome.js` 移入 `studio-state-migration.js`（既有 boot-time migration 文件），
+  仍只重写 default 示例项目且保留用户创建项目名；`history-compat` 只做重导出。
+- `studio-boot.js` 与 `studio-cloud-bootstrap.js` 的 legacy 导入统一改走该边界；新增 `history-compat.test.mjs` 校验：
+  demo/default 范围、boot 不再直接 import startup/image-variants/state-migration/open-draft、cloud bootstrap 不再直接 import open-draft。
+- 验证：unit **186 通过**（新增 2）；typecheck、architecture OK；CSS baseline 仍 `B857A267…`（未改 CSS）。
+- 20A 仍是起步：各迁移函数内部历史分支（guide/ticket/venueMap/activity/customPages 等）仍在大函数内，尚未拆成独立迁移表/版本化步骤。
