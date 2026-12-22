@@ -1278,3 +1278,13 @@
   断言 `oeCurrentPage='booths'` 且 scrollY < 2；再滚到 800px 点击 activities，同样回到顶部。
 - 这是第 76 节修复（visitor runtime show 的 rAF scrollTo）的独立浏览器回归守卫，不依赖整页截图即可发现 scroll anchoring 回归。
 - 验证：该新测试 **1 通过**（2.5s）。unit 仍 **199**（新增为 browser spec，不在 unit 数内）。
+## 80. 16C 起步 · template05 去除重复 active-tab CSS 规则（2026-12-22）
+
+- 对 8 模板实际运行时组合 CSS 做完整规则审计：仅发现 1 条精确重复规则：
+  `.ls-site .activity-view-tabs button.active,.ls-site .activity-day-tabs button.active{background:var(--ls-pink);border-color:var(--ls-pink)}`
+  在同一 template05 `style.css` 出现两次（原第 108/195 行，同一顶层上下文，后一条完全相同）。
+- 删除较早的第 108 行；较晚的相同规则保留，因此级联结果不变。
+- 重新生成 `templates/05-live-poster/styles/generated.js`；CSS computed baseline 重新采集，仅 template05 两个宽度的
+  `runtimeStyleBytes` 从 169142 → 169003（-139），其余 computed style 字段逐项一致。
+- 验证：unit **199**；**完整 visual-baseline 16 tests 通过**；cloud npm test **71** + budgets；css:ratchet OK。
+- 这是 16C 清理的第一项实际规则删除；其它历史补丁层仍被现网模板依赖，需逐层视觉/行为证据后再删。
