@@ -1628,3 +1628,12 @@
   再次 sync 以 baseVersion v2 保存成功，得到 v3，状态云端已同步。
 - unit **220 通过**（新增1）；未改冲突/合并算法。
 - 28C 剩余同类边界：真实多标签页/跨设备云端演练、离线期间远端变更的组合。
+
+## 122. 27B 首条渐进整理 · tea mobile nav fix 归还 template07 最终样式层（2026-12-23）
+
+- 将 `mobile-fixes-tea.css` 的 5 条规则（33 declarations：nav/wrap/brand/links/links-a 在 max-width:820px）原样迁到
+  `studio/templates/07-tea-party/styles/navFix.css`（template07 最后样式层），mobile-fixes-tea.css 仅留说明注释；未改任何 declaration 值/选择器。
+- 重新生成 runtime/template CSS、visitor runtime；visual-baseline **16 passed（53 screenshots）**，证明 390/1440 八模板视觉无变化；
+  css baseline 捕获后 computed snapshot 未变，仅 `07` runtimeStyleBytes 165,059→165,228（源分层变化）。
+- CSS patch audit 更新：57→**52 rules**，176→**143 declarations**，9→4 exactOwnerRefs；mobile-fixes-tea 现为 0 rules。
+- 验证：unit **220**；cloud **74** + budgets OK；其余 3 个历史 fix 文件（fixes05/fixes06/mobile-fixes）待逐条处理，27B 未完成。

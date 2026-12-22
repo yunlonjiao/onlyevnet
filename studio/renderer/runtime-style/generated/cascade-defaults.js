@@ -2636,7 +2636,8 @@ html:is([data-oe-template="01-ip-only"],[data-oe-template="02-scrapbook"]) #guid
 @media(max-width:760px){#guide .guide-detail-content>.guide-access{padding:18px}}
 html[data-oe-template="01-ip-only"] #guide .guide-detail-content>.guide-access{padding:24px;gap:34px}
 @media(max-width:900px){html[data-oe-template="01-ip-only"] #guide .guide-detail-content>.guide-access{padding:18px;gap:20px}}`;
-export const teaPartyMobileFixes=`@media(max-width:820px){.tp-site .nav{height:auto;padding:14px 0 0;background:#fffdf8;border-bottom:3px solid var(--tp-brown)}.tp-site .nav .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:8px 18px;height:auto}.tp-site .nav .brand{margin:0 auto;flex:0 0 auto;max-width:72%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.tp-site .nav .links{position:static;left:auto;transform:none;order:3;flex:1 1 100%;width:100%;display:flex;justify-content:center;gap:0;margin:0;white-space:normal;overflow:auto;border-top:1px solid var(--tp-line);border-radius:0;padding:0}.tp-site .nav .links a{padding:12px 16px;font-size:12px}}`;
+export const teaPartyMobileFixes=`/* 27B: tea mobile nav rules were relocated into template07 styles/navFix.css. */
+`;
 export const mobileFixesStyle=`
 @media(max-width:720px){html[data-oe-template] :is(#booths .booth-grid,.booth-directory-grid,.product-directory-grid,.lineup-grid,.sponsor-grid){grid-template-columns:var(--oe-mobile-grid-columns,repeat(2,minmax(0,1fr)))}}
 @media(max-width:820px), (pointer:coarse) {

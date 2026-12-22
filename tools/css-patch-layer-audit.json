@@ -375,62 +375,10 @@
       ]
     },
     "studio/renderer/runtime-style/mobile-fixes-tea.css": {
-      "ruleCount": 5,
-      "declarations": 33,
-      "exactOwnerRefs": 5,
-      "rules": [
-        {
-          "context": "@media(max-width:820px)",
-          "selector": ".tp-site .nav",
-          "body": "height:auto;padding:14px 0 0;background:#fffdf8;border-bottom:3px solid var(--tp-brown)",
-          "declarations": 4,
-          "exactOwnerFiles": [
-            "studio/templates/07-tea-party/styles/referenceStyle.css",
-            "studio/templates/07-tea-party/styles/style.css"
-          ]
-        },
-        {
-          "context": "@media(max-width:820px)",
-          "selector": ".tp-site .nav .wrap",
-          "body": "display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:8px 18px;height:auto",
-          "declarations": 6,
-          "exactOwnerFiles": [
-            "studio/templates/07-tea-party/styles/menuStyle.css",
-            "studio/templates/07-tea-party/styles/referenceStyle.css",
-            "studio/templates/07-tea-party/styles/style.css"
-          ]
-        },
-        {
-          "context": "@media(max-width:820px)",
-          "selector": ".tp-site .nav .brand",
-          "body": "margin:0 auto;flex:0 0 auto;max-width:72%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap",
-          "declarations": 6,
-          "exactOwnerFiles": [
-            "studio/templates/07-tea-party/styles/menuStyle.css"
-          ]
-        },
-        {
-          "context": "@media(max-width:820px)",
-          "selector": ".tp-site .nav .links",
-          "body": "position:static;left:auto;transform:none;order:3;flex:1 1 100%;width:100%;display:flex;justify-content:center;gap:0;margin:0;white-space:normal;overflow:auto;border-top:1px solid var(--tp-line);border-radius:0;padding:0",
-          "declarations": 15,
-          "exactOwnerFiles": [
-            "studio/templates/07-tea-party/styles/menuStyle.css",
-            "studio/templates/07-tea-party/styles/referenceStyle.css",
-            "studio/templates/07-tea-party/styles/style.css"
-          ]
-        },
-        {
-          "context": "@media(max-width:820px)",
-          "selector": ".tp-site .nav .links a",
-          "body": "padding:12px 16px;font-size:12px",
-          "declarations": 2,
-          "exactOwnerFiles": [
-            "studio/templates/07-tea-party/styles/referenceStyle.css",
-            "studio/templates/07-tea-party/styles/style.css"
-          ]
-        }
-      ]
+      "ruleCount": 0,
+      "declarations": 0,
+      "exactOwnerRefs": 0,
+      "rules": []
     },
     "studio/renderer/runtime-style/mobile-fixes.css": {
       "ruleCount": 2,
@@ -455,8 +403,8 @@
     }
   },
   "totals": {
-    "rules": 57,
-    "declarations": 176,
-    "exactOwnerRefs": 9
+    "rules": 52,
+    "declarations": 143,
+    "exactOwnerRefs": 4
   }
 }

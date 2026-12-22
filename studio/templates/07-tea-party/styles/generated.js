@@ -132,7 +132,9 @@ export const navFix=`@media(max-width:820px){.tp-site .nav .links a,.tp-site .na
 .tp-site.tp-nav-last .nav .brand{grid-area:brand;justify-self:center;margin:0;flex:none;max-width:none;overflow:visible;text-overflow:clip;white-space:normal}
 .tp-site.tp-nav-last .nav .links{grid-area:links;position:static;left:auto;transform:none;order:0;flex:none;width:100%;display:flex;justify-content:center;gap:0;margin:0;padding:0;border-top:1px solid var(--tp-line);border-radius:0;white-space:normal;overflow:visible}
 html body .tp-site .nav .links{justify-content:center;margin-left:0;margin-right:0}
-`;
+
+/* mobile-fixes-tea relocation: same rules now owned by template07 final nav layer */
+@media(max-width:820px){.tp-site .nav{height:auto;padding:14px 0 0;background:#fffdf8;border-bottom:3px solid var(--tp-brown)}.tp-site .nav .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:8px 18px;height:auto}.tp-site .nav .brand{margin:0 auto;flex:0 0 auto;max-width:72%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.tp-site .nav .links{position:static;left:auto;transform:none;order:3;flex:1 1 100%;width:100%;display:flex;justify-content:center;gap:0;margin:0;white-space:normal;overflow:auto;border-top:1px solid var(--tp-line);border-radius:0;padding:0}.tp-site .nav .links a{padding:12px 16px;font-size:12px}}`;
 export const ownStyle=`
 
 .tp-map-box{position:relative;min-height:220px;display:flex;align-items:center;justify-content:center}
