@@ -983,3 +983,8 @@
   demo/default 范围、boot 不再直接 import startup/image-variants/state-migration/open-draft、cloud bootstrap 不再直接 import open-draft。
 - 验证：unit **186 通过**（新增 2）；typecheck、architecture OK；CSS baseline 仍 `B857A267…`（未改 CSS）。
 - 20A 仍是起步：各迁移函数内部历史分支（guide/ticket/venueMap/activity/customPages 等）仍在大函数内，尚未拆成独立迁移表/版本化步骤。
+## 53. 全量回归验证 · CSS/能力/历史边界改动之后（2026-12-22）
+
+- `OE_SKIP_VISUAL=1 OE_SHARDS=4 node quality/scripts/run-smoke-shards.mjs`：**399 通过**（103/110/90/96），20.4 分钟，0 失败。
+- 覆盖此前全部 CSS 源迁移、visitor capability 声明与 history-compat 边界改动；静态门禁/typecheck/contract/重要 CSS 基线/unit 186/cloud 71 同轮通过。
+- 仍未做的最终视觉截图复拍与录屏验证按前文保留为边界；本守卫轮不改变模板美术、脚本断言或业务超时。
