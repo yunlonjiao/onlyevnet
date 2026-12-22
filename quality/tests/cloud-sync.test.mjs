@@ -98,3 +98,37 @@ test('missing draft baseline must not authorize replacing an existing cloud draf
   assert.equal(saved.length,0);
   assert.equal(cloud.hasConflict(),true);
 });
+
+test('two devices sharing one revision: the second stale device pauses instead of overwriting the newer cloud draft',async()=>{
+  let remote={version:'v1',project:{createdAt:'v1'},config:{eventName:'base'}};
+  let next=2;
+  const makeDevice=name=>{
+    const status={textContent:''},toasts=[];
+    const cloud=createCloudSync({
+      getState:()=>({eventName:name}),getTemplate:()=>({id:'01-ip-only'}),getProjectId:()=>'shared-project',
+      readCloudSession:()=>({token:'t'}),ensureCloudProjectFor:async()=>'shared-cloud',
+      loadCloudConfig:async()=>remote,initialVersion:'v1',
+      saveCloudConfig:async ({config,baseVersion})=>{
+        if(baseVersion!==remote.version)throw Object.assign(new Error('conflict'),{status:409,data:{code:'CONFIG_CONFLICT'}});
+        remote={...remote,version:'v'+(next++),config};
+        return {version:remote.version,config};
+      },
+      syncAdminProject:()=>{},saveStateEl:status,getRevision:()=>1,isLocalSaved:()=>true,
+      toast:message=>toasts.push(message)
+    });
+    return {cloud,status,toasts};
+  };
+  const first=makeDevice('device-A'),second=makeDevice('device-B');
+  await first.cloud.sync();
+  assert.equal(remote.version,'v2');
+  assert.equal(remote.config.eventName,'device-A');
+  await second.cloud.sync();
+  assert.equal(remote.version,'v2','stale device must not write');
+  assert.equal(remote.config.eventName,'device-A');
+  assert.equal(second.cloud.hasConflict(),true);
+  assert.equal(second.cloud.snapshot().conflicted,true);
+  assert.match(second.status.textContent,/云端有更新/);
+  assert.ok(second.toasts.some(message=>/云端有更新/.test(message)));
+  second.cloud.schedule();
+  assert.match(second.status.textContent,/暂停同步.*本机/);
+});

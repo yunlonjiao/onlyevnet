@@ -1589,3 +1589,9 @@
 - 已直接有帧/录屏证据：01 loader、02 home motion、reduced-motion 全8（`.sticker` 修复见114）；
   03 只有 manual/auto advance 状态断言，04及05–08 缺少逐帧/录屏，CLS 与导航重播探针缺失。
 - 本轮只补充审计，不改动画/视觉；29B 未完成。
+## 116. 28C · 两设备共享 revision 冲突行为测试（2026-12-23）
+
+- 新增 cloud-sync unit：设备A/B从同一 v1 baseline 开始；A 发布到 v2 后，B 用 stale baseVersion 保存收到 409 CONFIG_CONFLICT；
+  验证远端保持 A 的配置、version 仍 v2、B 进入 conflicted、状态显示云端有更新且不自动重试覆盖。
+- unit **217 通过**（新增1）；未修改同步算法/冲突策略/时限。
+- 28C 仍只完成客户端两设备冲突语义一项：离线重连、跨标签页、服务端合并策略、真实云端多端演练尚无专门证据。
