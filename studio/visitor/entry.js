@@ -1,5 +1,6 @@
 import {paintDirectory} from '../renderer/directory-view.js';
-import {hasInlineNavigationCapability,hasGuestHomeCapability} from './template-runtime.js';
+import {hasInlineNavigationCapability} from './template-runtime.js';
+import {createVisitorNavigation} from './navigation.js';
 import {showBoothDetail} from '../renderer/booth-detail.js';
 import {refreshPublication} from '../renderer/publication.js';
 import {resolveLifecycleStatus} from '../renderer/lifecycle.js';
@@ -73,26 +74,8 @@ void import('./features.js').then(({mountVisitorFeatures})=>{
       function focusPoint(id){const pin=doc.querySelector('.map-pin[data-point-id="'+CSS.escape(id)+'"]');if(!pin)return;clearTimeout(focusTimer);timers.delete(focusTimer);qa(".map-pin.focused").forEach(x=>x.classList.remove("focused"));pin.classList.add("focused");paintMapPop($("#mapPop"),pin);focusTimer=after(()=>{pin.classList.remove("focused");focusTimer=0},1800)}
 
 
-      function show(page){
-        const previousPage=doc.body.dataset.oeCurrentPage||'';
-        const guestHome=hasGuestHomeCapability(S.presentationProfile)&&page==="guests";
-        if(guestHome)page="home";
-        if(page!=="home"&&!standalone.includes(page))page="home";
-        if(page!=="home"&&!on(page))page="home";
-        doc.body.dataset.oeCurrentPage=page;
-        if(previousPage!==page)nextFrame(()=>doc.defaultView?.scrollTo({top:0,left:0,behavior:"auto"}));
-        [$(".hero"),$(".quick"),...qa(".oe-home-only")].filter(Boolean).forEach(el=>el.classList.toggle("oe-page-hidden",page!=="home"));
-        $(".ribbon")?.classList.toggle("oe-page-hidden",page!=="home"||!on("ribbon"));
-        homeSections.forEach(([id,key])=>$("#"+id)?.classList.toggle("oe-page-hidden",page!=="home"||!on(key)));
-        standalone.forEach(id=>$("#"+id)?.classList.toggle("oe-page-hidden",page!==id||!on(id)));
-        $(".footer")?.classList.remove("oe-page-hidden");
-        if(guestHome)nextFrame(()=>$("#home-guests")?.scrollIntoView({behavior:"smooth",block:"start"}));
-      }
-
-      function goHomeSection(id){
-        show("home");
-        nextFrame(()=>$("#"+id)?.scrollIntoView({behavior:"smooth",block:"start"}));
-      }
+      const visitorNavigation=createVisitorNavigation({doc,$,qa,S,standalone,homeSections,on,nextFrame});
+      const show=visitorNavigation.show,goHomeSection=visitorNavigation.goHomeSection;
 
       listen("change",e=>{if(e.target.closest("[data-activity-area-filter]"))visitorActivities.applyFilters()});
       listen("input",e=>{const d=e.target.closest("[data-directory-search]");if(d){const box=$("#booths .booth-directory-rich");if(box){box.dataset.directoryPage="1";applyDirectory()}return}const booth=e.target.closest("[data-booth-search]");if(booth){const q=booth.value.trim().toLowerCase(),savedOnly=$('[data-booth-filter="saved"]')?.classList.contains("active"),fav=readWish(),bs=new Set(fav.booths),ps=new Set(fav.products);let shown=0;qa(".booth-rich").forEach(card=>{const matches=!q||String(card.dataset.search||"").includes(q),saved=bs.has(card.dataset.boothId)||[...card.querySelectorAll("[data-product-id]")].some(p=>ps.has(p.dataset.productId)),on=matches&&(!savedOnly||saved);card.hidden=!on;if(on)shown++});const empty=$(".booth-no-result");if(empty)empty.hidden=shown>0}const map=e.target.closest("[data-map-search-input]");if(map){const q=map.value.trim().toLowerCase();qa(".map-search-result").forEach(b=>b.hidden=!!q&&!String(b.dataset.mapSearch||"").includes(q))}});

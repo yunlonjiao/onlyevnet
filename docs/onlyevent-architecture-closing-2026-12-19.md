@@ -1487,3 +1487,11 @@
 - visitor runtime rebuild：full **79,256B**，23 source modules；trimmed 31,963 / 33,013 / 45,877 / 64,289B；split core 14,759B。
 - 验证：unit **215**；activity-days-mobile + template-03-unified + lifecycle **13 通过**；cloud **71** + budgets OK。
 - 24A 剩余：navigation / directory / media；activities 已拆出。
+## 103. 24A · visitor navigation 模块拆分（2026-12-23）
+
+- 新增 `studio/visitor/navigation.js:createVisitorNavigation({doc,$,qa,S,standalone,homeSections,on,nextFrame})`：
+  统一封装 show 页面显隐/guestHome/页面重置滚动、goHomeSection 的滚动定位；`nextFrame` 仍由 entry lifecycle 提供，destroy 可取消。
+- entry 删除本地 show/goHomeSection 实现与 hasGuestHomeCapability import，改为绑定 navigation 模块。
+- 重建：full **79,479B**，24 source modules；trimmed 32,181 / 33,231 / 46,095 / 64,517B；split core 14,975B。
+- 验证：unit **215**；booth-navigation / visitor-page-scroll / mode-handoff / lifecycle **19 通过**；cloud **71** + budgets OK。
+- 24A 剩余：directory / media（wishlist、entry-animation、activities、navigation 已拆出）。
