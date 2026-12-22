@@ -4,6 +4,8 @@ import {communityMarkupAdapterFor} from './component-adapters/community-markup-r
 import {sponsorMarkupAdapterFor} from './component-adapters/sponsor-markup-registry.js';
 import {updateMarkupAdapterFor} from './component-adapters/update-markup-registry.js';
 import {guideMarkupAdapterFor} from './component-adapters/guide-markup-registry.js';
+import {boothMarkupAdapterFor} from './component-adapters/booth-markup-registry.js';
+import {productMarkupAdapterFor} from './component-adapters/product-markup-registry.js';
 
 // Templates whose art is pure CSS over the Template 01 component markup.
 const BASE_MARKUP_TEMPLATES=new Set(['01-ip-only']);
@@ -92,12 +94,8 @@ export function boothMarkup({state,b,i,field,esc,logo,fav,search,productCount}){
   const common=' id="booth-'+esc(b.id)+'" data-directory-card data-kind="booth" data-booth-id="'+esc(b.id)+'" data-search="'+esc(search)+'" data-oe-item="booths" data-oe-index="'+i+'"';
   const name=field('booths.'+i+'.name',b.name||'','h3'),no=field('booths.'+i+'.no',b.no||'','span','booth-no'),type=field('booths.'+i+'.type',b.type||'','small'),intro=field('booths.'+i+'.intro',b.intro||'','p');
   const buttons='<button class="booth-products-link" type="button" data-view-booth-products="'+esc(b.id)+'" data-booth-label="'+esc((b.no?b.no+' · ':'')+(b.name||'摊位'))+'">'+(productCount?productCount+' 件制品 ↗':'暂无制品')+'</button><button class="favorite-booth'+(fav?' active':'')+'" type="button" data-favorite-booth="'+esc(b.id)+'" aria-pressed="'+fav+'">'+(fav?'♥ 已收藏':'♡ 收藏社团')+'</button>';
-  if(id===CM)return '<article class="cm-booth"'+common+'><div class="cm-booth-face">'+logo+'</div><div class="cm-booth-body"><div class="cm-booth-top">'+name+no+'</div>'+type+intro+'<footer>'+buttons+'</footer></div></article>';
-  if(id===CC)return '<article class="cc-booth"'+common+'><span class="cc-booth-space">'+no+'</span><div class="cc-booth-cut">'+logo+'</div><div class="cc-booth-info">'+name+type+intro+'</div><footer>'+buttons+'</footer></article>';
-  if(id==='02-scrapbook')return '<article class="scrap-booth"'+common+'><div class="scrap-booth-pin">'+no+'</div>'+logo+'<div>'+type+name+intro+'<footer>'+buttons+'</footer></div></article>';
-  if(id==='03-school-festival')return '<article class="school-booth"'+common+'><div class="school-booth-no">'+no+'</div>'+logo+'<div><span>CIRCLE FILE</span>'+name+type+intro+'</div><footer>'+buttons+'</footer></article>';
-  if(id==='04-museum-editorial')return '<article class="museum-booth"'+common+'><header>'+no+type+'</header><div>'+logo+'</div><section>'+name+intro+'</section><footer>'+buttons+'</footer></article>';
-  if(id==='06-expo-catalogue')return '<article class="expo-booth-row"'+common+'><span>'+no+'</span>'+logo+'<div>'+name+intro+'</div><div>'+type+'</div><footer>'+buttons+'</footer></article>';
+  const adapter=boothMarkupAdapterFor(id);
+  if(adapter)return adapter({common,logo,name,no,type,intro,buttons});
   return '<article class="kimetsu-booth"'+common+'><span>'+no+'</span>'+logo+'<div>'+name+type+intro+'</div><footer>'+buttons+'</footer></article>';
 }
 
@@ -106,15 +104,11 @@ export function productMarkup({state,b,p,i,j,field,esc,img,wished,search}){
   const common=' data-directory-card data-kind="product" data-product-id="'+esc(p.id)+'" data-booth-id="'+esc(b.id)+'" data-product-edit-booth="'+i+'" data-product-edit-index="'+j+'" data-search="'+esc(search)+'"';
   const name=field('booths.'+i+'.products.'+j+'.name',p.name||'','b'),tag=field('booths.'+i+'.products.'+j+'.tag',p.tag||'','em','product-tag'),price=field('booths.'+i+'.products.'+j+'.price',p.price||'','span');
   const wish='<button class="wishlist-product'+(wished?' active':'')+'" type="button" data-wishlist-product="'+esc(p.id)+'" data-booth-id="'+esc(b.id)+'" aria-pressed="'+wished+'">'+(wished?'★ 已加入':'☆ 心愿')+'</button>';
-  if(id===CM)return '<article class="cm-product"'+common+'><div class="cm-product-thumb">'+img+'</div><div class="cm-product-meta">'+name+'<small>'+esc(b.no||'')+' · '+esc(b.name||'')+'</small><footer>'+tag+wish+'</footer></div></article>';
-  if(id===CC)return '<article class="cc-product"'+common+'><div class="cc-product-art">'+img+'<span class="cc-new">NEW!</span></div><div class="cc-product-info">'+name+'<small>'+esc(b.no||'')+' / '+esc(b.name||'')+'</small>'+tag+'</div><footer>'+price+wish+'</footer></article>';
-  if(id==='02-scrapbook')return '<article class="scrap-product"'+common+'>'+img+'<div>'+tag+name+'<small>'+esc(b.no||'')+' / '+esc(b.name||'')+'</small><footer>'+price+wish+'</footer></div></article>';
-  if(id==='03-school-festival')return '<article class="school-product"'+common+'><span class="school-product-label">GOODS</span>'+img+'<div>'+name+tag+'<small>'+esc(b.no||'')+' · '+esc(b.name||'')+'</small></div><footer>'+price+wish+'</footer></article>';
-  if(id==='04-museum-editorial')return '<article class="museum-product"'+common+'>'+img+'<div><span>'+esc(b.no||'')+'</span>'+name+tag+'<small>'+esc(b.name||'')+'</small></div><footer>'+price+wish+'</footer></article>';
-  if(id==='06-expo-catalogue')return '<article class="expo-product-row"'+common+'><span>G-'+num(j)+'</span>'+img+'<div>'+name+'<small>'+esc(b.no||'')+' / '+esc(b.name||'')+'</small></div><div>'+tag+'</div><footer>'+price+wish+'</footer></article>';
-  return '<article class="kimetsu-product"'+common+'>'+img+'<div>'+tag+name+'<small>'+esc(b.no||'')+' · '+esc(b.name||'')+'</small></div><footer>'+price+wish+'</footer></article>';
+  const bNo=esc(b.no||''),bName=esc(b.name||'');
+  const adapter=productMarkupAdapterFor(id);
+  if(adapter)return adapter({common,img,name,bNo,bName,tag,price,wish,n:num(j)});
+  return '<article class="kimetsu-product"'+common+'>'+img+'<div>'+tag+name+'<small>'+bNo+' · '+bName+'</small></div><footer>'+price+wish+'</footer></article>';
 }
-
 
 export function activityMarkup({state,x,i,field,esc,image,scheduleInfo,venueInfo,guestHtml,action,modules,type,typeLabel}){
   const id=tid(state);if(usesBase(id))return '';

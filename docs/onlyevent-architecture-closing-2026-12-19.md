@@ -1196,3 +1196,14 @@
 - 验证：typecheck；component-adapters / template-component-systems / template-parity / live-and-tea **41 通过**；
   cloud npm test **71** + budgets。
 - 19B 进度：12 个组件函数中的 6 个已注册化（quick / mapLink / community / sponsor / update / guide）。
+## 72. 19B（继续）· booth / product 组件注册化（2026-12-22）
+
+- 新增模板层冻结注册表：
+  - `component-adapters/booth-markup-registry.js`（6 renderer + fallback）
+  - `component-adapters/product-markup-registry.js`（6 renderer + fallback）
+- `boothMarkup` / `productMarkup` 改为 registry dispatch，保留 `usesBase` / `OWN_NO_DIRECTORY` 的前置空串、
+  原有 field/attrs/wishlist/buttons 生成与 kimetsu fallback 不变。
+- `component-adapter-registry.test.mjs` 增补注册表冻结/键数/示例/fallback/base 断言；unit **196 通过**。
+- 验证：typecheck；component-adapters / template-component-systems / template-parity / booth-navigation **23 通过**；
+  cloud npm test **71** + budgets。
+- 19B 进度：12 个组件函数中的 8 个已注册化（quick / mapLink / community / sponsor / update / guide / booth / product）。

@@ -1,12 +1,14 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {quickMarkup,mapLinkMarkup,communityMarkup,sponsorMarkup,updateMarkup,guideMarkup} from '../../studio/templates/ip-only-component-adapters.js';
+import {quickMarkup,mapLinkMarkup,communityMarkup,sponsorMarkup,updateMarkup,guideMarkup,boothMarkup,productMarkup} from '../../studio/templates/ip-only-component-adapters.js';
 import {quickMarkupRegistry,quickMarkupAdapterFor} from '../../studio/templates/component-adapters/quick-markup-registry.js';
 import {mapLinkRegistry,mapLinkAdapterFor} from '../../studio/templates/component-adapters/map-link-registry.js';
 import {communityMarkupRegistry,communityMarkupAdapterFor} from '../../studio/templates/component-adapters/community-markup-registry.js';
 import {sponsorMarkupRegistry,sponsorMarkupAdapterFor} from '../../studio/templates/component-adapters/sponsor-markup-registry.js';
 import {updateMarkupRegistry,updateMarkupAdapterFor} from '../../studio/templates/component-adapters/update-markup-registry.js';
 import {guideMarkupRegistry,guideMarkupAdapterFor} from '../../studio/templates/component-adapters/guide-markup-registry.js';
+import {boothMarkupRegistry,boothMarkupAdapterFor} from '../../studio/templates/component-adapters/booth-markup-registry.js';
+import {productMarkupRegistry,productMarkupAdapterFor} from '../../studio/templates/component-adapters/product-markup-registry.js';
 
 test('quick-access and map-link adapters are selected from frozen template registries', () => {
   assert.equal(Object.isFrozen(quickMarkupRegistry),true);
@@ -63,4 +65,21 @@ test('update and guide component branches are registered per template', () => {
   assert.match(guide,/<div class="cm-guide-icon">02<\/div>/);
   const legacy=guideMarkup({state:{templateId:'legacy-variant'},x:{title:'规则',text:'说明'},i:1,field:(_p,v)=>v,esc,image:'<img>',navigation:'<nav>',preset:'traffic',kindLabel:{traffic:'交通'},scope:'home'});
   assert.match(legacy,/^<article class="kimetsu-guide"/);
+});
+
+test('booth and product component branches are registered per template', () => {
+  assert.equal(Object.isFrozen(boothMarkupRegistry),true);
+  assert.equal(Object.isFrozen(productMarkupRegistry),true);
+  assert.equal(Object.keys(boothMarkupRegistry).length,6);
+  assert.equal(Object.keys(productMarkupRegistry).length,6);
+  assert.equal(boothMarkupAdapterFor('01-ip-only'),null);
+  assert.equal(productMarkupAdapterFor('01-ip-only'),null);
+  const booth=boothMarkup({state:{templateId:'03-creator-market'},b:{id:'b1',name:'社团',no:'A01',type:'插画',intro:'介绍'},i:0,field:(_p,v)=>v,esc:s=>s,logo:'<img>',fav:false,search:'社团',productCount:2});
+  assert.match(booth,/^<article class="cm-booth"/);
+  assert.match(booth,/data-view-booth-products="b1"/);
+  const product=productMarkup({state:{templateId:'06-expo-catalogue'},b:{id:'b1',no:'A01',name:'社团'},p:{id:'p1',name:'制品',tag:'新品',price:'¥10'},i:0,j:2,field:(_p,v)=>v,esc:s=>s,img:'<img>',wished:false,search:'制品'});
+  assert.match(product,/^<article class="expo-product-row"/);
+  assert.match(product,/<span>G-03<\/span>/);
+  const base=boothMarkup({state:{templateId:'01-ip-only'},b:{id:'b1',name:'社团'},i:0,field:(_p,v)=>v,esc:s=>s,logo:'',fav:false,search:'',productCount:0});
+  assert.equal(base,'');
 });
