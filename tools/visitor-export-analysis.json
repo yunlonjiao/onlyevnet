@@ -1,19 +1,19 @@
 {
   "generatedBy": "quality/scripts/analyze-visitor-export.mjs",
-  "bundleBytes": 78964,
+  "bundleBytes": 79065,
   "sourceInputBytes": {
-    "studio/visitor/template-runtime.js": 111,
-    "studio/renderer/lifecycle.js": 352,
-    "studio/renderer/readable-type.js": 1843,
-    "studio/renderer/home-motion.js": 1136,
-    "studio/renderer/runtime-style/generated/cascade-defaults.js": 12117,
-    "studio/renderer/map-carousel.js": 1926,
-    "studio/renderer/catalogue-book.js": 21305,
-    "studio/renderer/product-spotlight.js": 5957,
-    "studio/renderer/hero-carousel.js": 1885,
-    "studio/renderer/street-spotlight.js": 6579,
-    "studio/visitor/features.js": 2655,
-    "studio/visitor/entry.js": 12653,
+    "studio/visitor/template-runtime.js": 110,
+    "studio/renderer/lifecycle.js": 351,
+    "studio/renderer/readable-type.js": 1842,
+    "studio/renderer/home-motion.js": 1135,
+    "studio/renderer/runtime-style/generated/cascade-defaults.js": 12116,
+    "studio/renderer/map-carousel.js": 1925,
+    "studio/renderer/catalogue-book.js": 21304,
+    "studio/renderer/product-spotlight.js": 5956,
+    "studio/renderer/hero-carousel.js": 1884,
+    "studio/renderer/street-spotlight.js": 6578,
+    "studio/visitor/features.js": 2654,
+    "studio/visitor/entry.js": 11673,
     "studio/renderer/directory-view.js": 1686,
     "studio/renderer/booth-detail.js": 654,
     "studio/renderer/publication.js": 618,
@@ -21,15 +21,16 @@
     "studio/renderer/image-lightbox.js": 2615,
     "studio/renderer/runtime.js": 444,
     "studio/renderer/visitor-state.js": 1943,
-    "studio/visitor/wishlist.js": 1035
+    "studio/visitor/wishlist.js": 1035,
+    "studio/visitor/entry-animation.js": 1093
   },
   "optionalFeatureBytes": {
-    "catalogue-book": 21305,
-    "street-spotlight": 6579,
-    "product-spotlight": 5957,
-    "map-carousel": 1926,
-    "hero-carousel": 1885,
-    "home-motion": 1136
+    "catalogue-book": 21304,
+    "street-spotlight": 6578,
+    "product-spotlight": 5956,
+    "map-carousel": 1925,
+    "hero-carousel": 1884,
+    "home-motion": 1135
   },
   "note": "actualTrimmedInlineBytes comes from VISITOR_RUNTIME_SOURCES (template-filtered inline IIFEs). map-carousel and product-spotlight dependencies of street features stay in every variant; trimmed builds keep the full fallback VISITOR_RUNTIME_SOURCE for unknown template ids.",
   "templates": {
@@ -45,9 +46,9 @@
         "hero-carousel",
         "home-motion"
       ],
-      "actualTrimmedInlineBytes": 31664,
-      "savedBytes": 47300,
-      "savedPercent": 59.9
+      "actualTrimmedInlineBytes": 31774,
+      "savedBytes": 47291,
+      "savedPercent": 59.8
     },
     "02-scrapbook": {
       "mounts": [
@@ -78,9 +79,9 @@
         "product-spotlight",
         "hero-carousel"
       ],
-      "actualTrimmedInlineBytes": 32714,
-      "savedBytes": 46250,
-      "savedPercent": 58.6
+      "actualTrimmedInlineBytes": 32824,
+      "savedBytes": 46241,
+      "savedPercent": 58.5
     },
     "03-creator-market": {
       "mounts": [
@@ -104,9 +105,9 @@
         "catalogue-book",
         "home-motion"
       ],
-      "actualTrimmedInlineBytes": 45578,
-      "savedBytes": 33386,
-      "savedPercent": 42.3
+      "actualTrimmedInlineBytes": 45688,
+      "savedBytes": 33377,
+      "savedPercent": 42.2
     },
     "04-creator-catalogue": {
       "mounts": [
@@ -122,8 +123,8 @@
         "hero-carousel",
         "home-motion"
       ],
-      "actualTrimmedInlineBytes": 64001,
-      "savedBytes": 14963,
+      "actualTrimmedInlineBytes": 64101,
+      "savedBytes": 14964,
       "savedPercent": 18.9
     },
     "05-live-poster": {
@@ -150,9 +151,9 @@
         "hero-carousel",
         "home-motion"
       ],
-      "actualTrimmedInlineBytes": 31664,
-      "savedBytes": 47300,
-      "savedPercent": 59.9
+      "actualTrimmedInlineBytes": 31774,
+      "savedBytes": 47291,
+      "savedPercent": 59.8
     },
     "06-band-live": {
       "mounts": [
@@ -174,9 +175,9 @@
         "hero-carousel",
         "home-motion"
       ],
-      "actualTrimmedInlineBytes": 31664,
-      "savedBytes": 47300,
-      "savedPercent": 59.9
+      "actualTrimmedInlineBytes": 31774,
+      "savedBytes": 47291,
+      "savedPercent": 59.8
     },
     "07-tea-party": {
       "mounts": [
@@ -197,9 +198,9 @@
         "hero-carousel",
         "home-motion"
       ],
-      "actualTrimmedInlineBytes": 31664,
-      "savedBytes": 47300,
-      "savedPercent": 59.9
+      "actualTrimmedInlineBytes": 31774,
+      "savedBytes": 47291,
+      "savedPercent": 59.8
     },
     "08-birthday": {
       "mounts": [
@@ -220,9 +221,9 @@
         "hero-carousel",
         "home-motion"
       ],
-      "actualTrimmedInlineBytes": 31664,
-      "savedBytes": 47300,
-      "savedPercent": 59.9
+      "actualTrimmedInlineBytes": 31774,
+      "savedBytes": 47291,
+      "savedPercent": 59.8
     }
   }
 }

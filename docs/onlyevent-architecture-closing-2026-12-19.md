@@ -1472,3 +1472,11 @@
 - 重建 visitor runtime：full **78,963B**, trimmed 31,664 / 32,714 / 45,578 / 64,001B（20 source modules）；analysis JSON 已更新。
 - 验证：lifecycle/handoff/export-trims **14 通过**；architecture OK；cloud **71** + budgets OK。
 - 24A 剩余：navigation / directory / activities / media / entry-animation 仍主要在 entry；本轮提取的是第一个业务域。
+## 101. 24A · entry-animation 拆为独立游客模块（2026-12-23）
+
+- 新增 `studio/visitor/entry-animation.js:mountVisitorEntryAnimation({doc,$,S,addListener,after})`，接管 loader 配置、票号持久化、
+  gate 点击/键盘、skip 显隐与 hide 定时（定时仍走 entry 的 lifecycle-tracked after，destroy 可取消）。
+- `entry.js` 删除该内联块，仅调用模块；无关行为/文案/时长保持不变。
+- 重建 visitor runtime：full **79,064B**, 21 source modules；trimmed 31,774 / 32,824 / 45,688 / 64,101B；split core 14,570B。
+- 验证：animation frames/video + lifecycle + export trims **16 通过**；unit **215**；cloud **71** + budgets OK。
+- 24A 剩余：navigation / directory / activities / media 仍主要由 entry 协调。

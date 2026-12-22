@@ -7,6 +7,7 @@ import {resolveLifecycleStatus} from '../renderer/lifecycle.js';
 import {createImageLightbox} from '../renderer/image-lightbox.js';
 import {paintMapPop} from '../renderer/runtime.js';
 import {createVisitorWishlist} from './wishlist.js';
+import {mountVisitorEntryAnimation} from './entry-animation.js';
 import {visibleDirectoryPage,visitorBoothDetailHtml,visitorDirectorySearch} from '../renderer/visitor-state.js';
 
 // Visitor runtime for exported pages and independent previews. Built by
@@ -180,30 +181,7 @@ void import('./features.js').then(({mountVisitorFeatures})=>{
         else show("home");
       });
 
-      const entry=S.entryAnimation||{},loader=$("#loader");
-      if(loader){
-        if(entry.enabled===false){loader.remove()}
-        else{
-          if(!loader.classList.contains("cc-entry"))doc.documentElement.classList.add("oe-entry-preview");
-          const key="oe-memorial-ticket:"+String(S.projectId||S.eventName||"default");
-          let no="";
-          try{no=localStorage.getItem(key)||""}catch(error){console.warn('[OnlyEvent]',error)}
-          if(no.length!==6){
-            no=String(Math.floor(Math.random()*1000000)).padStart(6,"0");
-            try{localStorage.setItem(key,no)}catch(error){console.warn('[OnlyEvent]',error)}
-          }
-          const serial=$(".entry-serial");if(serial)serial.textContent=String(entry.ticketPrefix||"NO.")+" "+no;
-          loader.classList.remove("hide","entry-playing");
-          const play=()=>{
-            if(loader.classList.contains("entry-playing"))return;
-            void loader.offsetWidth;loader.classList.add("entry-playing");
-            after(()=>{loader.classList.remove("entry-playing");loader.classList.add("hide")},Math.max(1100,Number(entry.duration)||1800)+500);
-          };
-          addListener($(".gate"),"click",play);
-          addListener($(".gate"),"keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();play()}});
-          const skip=$("#skip");if(skip){skip.hidden=entry.showSkip===false;addListener(skip,"click",e=>{e.stopPropagation();loader.classList.add("hide")})}
-        }
-      }
+      mountVisitorEntryAnimation({doc,$,S,addListener,after});
 
       addListener($(".brand"),"click",e=>{e.preventDefault();show("home")});
       const initial=(location.hash||"#home").slice(1);
