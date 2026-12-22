@@ -1357,3 +1357,12 @@
 - 之前完整浏览器回归 400 通过、visual-baseline 16 tests 通过、cloud npm test 71 通过；之后新增的 18A desktop bootstrap、
   17C UI message builders 均已有 targeted browser tests（30 通过、8 通过、5 通过等）。
 - 尚待最后整包 `npm run check` 再跑（包含最新全量 smoke）与 final architecture inventory 更新；未把整体 15C–20B 目标标记 complete。
+## 89. 20B 最终验收 · 统一 `npm run check` 通过（2026-12-22）
+
+- `quality: npm run check` 在当前树完整通过（exit 0）：
+  - architecture OK（shared template-id literal 0；app 271 lines / 68 imports）
+  - css:ratchet OK；css:baseline:check OK（16 snapshots / 15 layers）；dup:check OK（799 functions, 0 cross-file dup）
+  - 6 个 typecheck + contract + unit **203** 全通过
+  - 分片浏览器测试 **416 通过**（105/108/100/103），15.9 分钟，包含 visual-baseline tests
+- 另见 `docs/onlyevent-architecture-final-review-2026-12-22.md` 的 15C–20B 完成矩阵、证据和明确保留边界。
+- 本轮的完整统一检查是整体目标收口证据；未部署/未 push。保留边界（无视频、持久化仍 flat、部分历史 CSS 层仍保留、仅 Chromium 本地视觉等）已如实列明。
