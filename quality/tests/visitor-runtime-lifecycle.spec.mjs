@@ -102,6 +102,49 @@ test('destroy clears catalogue hooks and a second mount restores them', async ({
   expect(errors).toEqual([]);
 });
 
+test('destroy cancels pending entry and page-transition timers', async ({page, browser}) => {
+  await page.goto('/studio/?template=01-ip-only&project=visitor-lifecycle-timers');
+  await expect(page.frameLocator('#liveFrame').locator('.hero')).toBeVisible();
+  const exported = await page.evaluate(() => new Promise((resolve) => {
+    addEventListener('message', (event) => {
+      if (event.data?.type === 'OE_EXPORT_HTML_RESULT') resolve(event.data.html);
+    });
+    document.querySelector('#liveFrame').contentWindow.postMessage({type: 'OE_EXPORT_HTML'}, location.origin);
+  }));
+  const {html, state} = manualExport(exported);
+  const visitor = await browser.newPage({viewport: {width: 1440, height: 900}});
+  const errors = [];
+  visitor.on('pageerror', error => errors.push(error.message));
+  try {
+    await visitor.route('**/exported-lifecycle-timers.html', route => route.fulfill({status: 200, contentType: 'text/html; charset=utf-8', body: html}));
+    await visitor.goto(new URL('/exported-lifecycle-timers.html', page.url()).href, {waitUntil: 'domcontentloaded'});
+    await visitor.evaluate((snapshot) => {
+      window.__oeLifecycleRuntime = window.OnlyEventVisitor.mountVisitor({root: document, document: snapshot, eventStatus: 'upcoming'});
+      window.scrollTo(0, 500);
+      document.querySelector('.gate')?.click();
+      document.querySelector('.quick [data-page-link="booths"]')?.click();
+      window.__oeLifecycleRuntime.destroy();
+    }, state);
+    await visitor.waitForTimeout(1900);
+    const result = await visitor.evaluate(() => {
+      const loader=document.querySelector('#loader');
+      return {
+        playing:loader?.classList.contains('entry-playing'),
+        hide:loader?.classList.contains('hide'),
+        scrollY:window.scrollY,
+        page:document.body.dataset.oeCurrentPage
+      };
+    });
+    expect(result.playing).toBe(true);
+    expect(result.hide).toBe(false);
+    expect(result.scrollY).toBeGreaterThan(0);
+    expect(result.page).toBe('booths');
+  } finally {
+    await visitor.close();
+  }
+  expect(errors).toEqual([]);
+});
+
 test('independent preview exposes a ready promise and has no legacy capture globals', async ({page}) => {
   await page.goto('/studio/preview.html?template=01-ip-only&project=visitor-ready-contract');
   await expect(page.locator('#pvLoading')).toBeHidden({timeout:15000});

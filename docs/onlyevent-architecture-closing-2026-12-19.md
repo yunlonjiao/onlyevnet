@@ -1430,3 +1430,13 @@
   no-result hidden（已有 dataset/cards/directory tab 重置继续保留）。`export.js` 传入完整 state 供 ribbon/module 判断。
 - 23B 初步验收通过：新增 parity spec 1 passed；export-related 7 specs **82 通过**；unit **214**。
 - 23A 的彻底“独立生成、移除 DOM clone”尚未实施：目前仍是 DOM clone + 规范化；本轮的测试和泄漏修复为后续解耦先建立行为保护。
+## 96. 24B · 游客运行时 entry 的 timer / rAF 生命周期（2026-12-23）
+
+- `studio/visitor/entry.js` 内统一新增 `after()` / `nextFrame()`：所有 9 处 rAF 回调与 map focus 1.8s timer、入口动画 hide timer 均登记到 `timers`/`frames`；
+  `destroy()` 显式 clearTimeout/cancelAnimationFrame 并清空集合，回调触发时也跳过 destroyed 的 mount。
+- 连续调用 focusPoint 时先取消上一个 focus timer，避免旧高亮定时器影响新定位。
+- 新增 `visitor-runtime-lifecycle.spec.mjs` 用例：click gate + click booths 后立即 destroy，等 1.9s 后断言 loader 未进入 hide、scrollY 未被旧 rAF 重置。
+- 重建 visitor runtime：full **78,819B**（原 78,661）；trimmed 01/05–08 31,525B、02 32,575B、03 45,438B、04 63,857B；
+  `tools/visitor-export-analysis.json` 已更新。
+- 验证：lifecycle spec 4 通过；animation/video/trim/page-scroll 四 specs 13 通过；cloud 71 + budgets 通过（build budgets OK）。
+- 24A 仍是未完成：entry 内导航/搜索/收藏/地图等业务职责尚未拆成 navigation/directory/activities/media 模块；本轮只完成 24B 的 entry 延迟任务清理。
