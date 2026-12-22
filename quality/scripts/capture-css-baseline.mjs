@@ -2,7 +2,7 @@
 // templates at desktop and phone widths, and record the runtime CSS layer order.
 import path from 'node:path';
 import {fileURLToPath} from 'node:url';
-import {writeFileSync} from 'node:fs';
+import {existsSync,readFileSync,writeFileSync} from 'node:fs';
 import {chromium} from '@playwright/test';
 import {createStaticServer} from './static-server.mjs';
 import {OFFICIAL_TEMPLATE_IDS} from '../../studio/templates/template-manifest.js';
@@ -85,6 +85,17 @@ try {
   server.closeAllConnections();
   server.close();
 }
-writeFileSync(path.join(repo, 'tools/css-baseline.json'), JSON.stringify(result, null, 2) + '\n', 'utf8');
-console.log('css baseline: ' + Object.keys(result.templates).length + ' template/viewport snapshots; ' +
-  result.cascade.layers.length + ' ordered layers');
+const target=path.join(repo, 'tools/css-baseline.json');
+const serialized=JSON.stringify(result, null, 2) + '\n';
+if(process.argv.includes('--check')){
+  if(!existsSync(target)||readFileSync(target,'utf8')!==serialized){
+    console.error('CSS baseline differs from tools/css-baseline.json');
+    process.exitCode=1;
+  }else{
+    console.log('CSS baseline OK: ' + Object.keys(result.templates).length + ' snapshots, ' + result.cascade.layers.length + ' layers');
+  }
+}else{
+  writeFileSync(target,serialized,'utf8');
+  console.log('css baseline: ' + Object.keys(result.templates).length + ' template/viewport snapshots; ' +
+    result.cascade.layers.length + ' ordered layers');
+}

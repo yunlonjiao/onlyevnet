@@ -1337,3 +1337,9 @@
   - desktop bootstrap 只 import device/preview-tab 等 desktop controls，不 import mobile runtime；
   - `studio/mobile/mobile-native.js` 经共享 `editor-messages.js` 发 setMode，不再内联 OE_SET_MODE。
 - unit **203 通过**（+1）。
+## 86. CSS baseline 检查模式（2026-12-22）
+
+- `quality/scripts/capture-css-baseline.mjs` 新增 `--check`：重新采集 16 份 computed-style snapshot（8 模板×1440/390）后
+  与已提交 `tools/css-baseline.json` 按完整 JSON 比较，不改写文件；不一致 exit 1 并报 `CSS baseline differs`。
+- `quality/package.json` 新增 `css:baseline:check`；运行结果：`CSS baseline OK: 16 snapshots, 15 layers`（exit 0）。
+- unit **203 通过**。此命令可作为 16C CSS 清理 / 16B 源迁移后的回归入口（包含 runtimeStyleBytes、字体、颜色、布局、层顺序）。

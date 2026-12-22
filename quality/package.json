@@ -18,6 +18,7 @@
     "typecheck:public": "tsc -p ./tsconfig.public.json",
     "css:audit": "node ../tools/audit-css-important.mjs",
     "css:ratchet": "node ../tools/check-important-baseline.mjs",
+    "css:baseline:check": "node ./scripts/capture-css-baseline.mjs --check",
     "dup:check": "node ../tools/check-duplication.mjs",
     "architecture": "node ../tools/check-architecture.mjs",
     "build:visitor": "node ../cloud/scripts/build-visitor-runtime.mjs",
