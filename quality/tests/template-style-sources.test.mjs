@@ -34,4 +34,9 @@ test('template CSS files are canonical for every generated style export',async()
   const shared=await import(new URL('../../studio/templates/shared/visual-core.js',import.meta.url));
   assert.equal(shared.visualCoreStyle.length,25700);
   assert.ok(!shared.visualCoreStyle.includes('__REDUCED_MOTION_STYLE__'));
+  for(const [name,file] of [['baseStyle','base.js'],['componentsStyle','components.js'],['featuresStyle','features.js'],['homepageStyle','homepage.js'],['pagesStyle','pages.js'],['ticketArtStyle','ticket-art.js']]){
+    const mod=await import(new URL('../../studio/templates/02-scrapbook/styles/'+file,import.meta.url));
+    assert.ok(mod[name].length>3000,name+' must resolve interpolation');
+    assert.ok(!mod[name].includes('@@'),name+' placeholder leaked');
+  }
 });

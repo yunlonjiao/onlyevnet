@@ -1039,3 +1039,16 @@
   cloud npm test **71** + budgets。
 - architecture template-id literals **70 → 67**，基线已下调。
 - 02 preview 220,954B 边界仍待解释；创建旧 commit 临时 worktree 构建因依赖链接不可用未得到可比结果，已清理临时 worktree。
+## 58. 性能修复 · template02 preview bundle 边界闭合（2026-12-22）
+
+- 已定位此前 02-scrapbook preview 从 195,146B 涨到 220,954B 的根因：
+  - 旧 `02-scrapbook/styles/*.js` 有 6 个模块使用 `${scope}`（或 `illustratedPass`）模板插值，bundle 中只写一次 scope 常量；
+  - 迁移到 CSS 时把插值**展开**成最终字符串，导致 248/212/132/119/40/13 处重复 scope 文本，字符串载荷 +25.8KB。
+- 修复：6 个 CSS 源文件改用短占位符 `@@`，对应 JS 薄包装仍保留原 `const scope`/`illustratedPass` 并运行时
+  `template.replaceAll('@@', scope|illustratedPass)`；值、选择器及 computed style 完全不变。
+- 验证：
+  - 用旧 commit 876d0d4f 临时 worktree（仅复制 esbuild 最小依赖）实际构建得旧 preview 02 = **195,146B**，确认此前记录真实；
+  - 修复后 cloud build preview 02 = **193,728B**，比修复前 **-27,226B**，比旧版还小 **1,418B**；
+  - CSS baseline hash 仍 `B857A267…`；unit **189**；typecheck；cloud npm test **71** + budgets；
+  - `template-style-sources.test.mjs` 增加 6 个 wrapper 占位符必须解析、不得泄漏 `@@` 的断言。
+- 临时 worktree 已清理；本轮无业务行为/模板美术变更。

@@ -1,2 +1,3 @@
-// CSS text source: ./pages.css (generated into ./generated.js).
-export {pagesStyle} from './generated.js';
+import {pagesStyle as template} from './generated.js';
+const scope = 'html[data-oe-template="02-scrapbook"]';
+export const pagesStyle = template.replaceAll('@@', scope);

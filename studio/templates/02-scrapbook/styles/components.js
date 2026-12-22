@@ -1,2 +1,3 @@
-// CSS text source: ./components.css (generated into ./generated.js).
-export {componentsStyle} from './generated.js';
+import {componentsStyle as template} from './generated.js';
+const scope = 'html[data-oe-template="02-scrapbook"]';
+export const componentsStyle = template.replaceAll('@@', scope);
