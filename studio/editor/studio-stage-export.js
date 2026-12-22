@@ -1,3 +1,4 @@
+import {exportHtmlCommand} from '../shared/editor-messages.js';
 import {patchFieldCommand,replaceStateCommand} from '../shared/project-commands.js';
 import {revealStages,stateAtStage} from './studio-stage-state.js';
 
@@ -14,7 +15,7 @@ export function createStageExport({getState,getTemplate,getGuideLabel,send,publi
     return new Promise(resolve=>{
       exportWaiters.push(resolve);
       send(replaceStateCommand(state));
-      send({type:'OE_EXPORT_HTML'});
+      send(exportHtmlCommand());
     });
   }
   async function exportStagedSite(snapshot){

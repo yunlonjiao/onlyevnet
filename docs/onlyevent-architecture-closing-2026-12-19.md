@@ -1288,3 +1288,14 @@
   `runtimeStyleBytes` 从 169142 → 169003（-139），其余 computed style 字段逐项一致。
 - 验证：unit **199**；**完整 visual-baseline 16 tests 通过**；cloud npm test **71** + budgets；css:ratchet OK。
 - 这是 16C 清理的第一项实际规则删除；其它历史补丁层仍被现网模板依赖，需逐层视觉/行为证据后再删。
+## 81. 17C（继续）· editor UI/session message builders 集中（2026-12-22）
+
+- 新增 `studio/shared/editor-messages.js`：冻结 `EDITOR_MESSAGE_TYPES`（CROP_ACTIVE/BLUR/SHOW_PAGE/HIDE_ENTRY_PREVIEW/EXPORT_HTML/INIT_STATE）
+  及 `cropActiveCommand / blurCommand / showPageCommand / hideEntryPreviewCommand / exportHtmlCommand / initStateCommand`。
+- 6 个 editor 模块的原始 UI/session message 发送改为构造器：
+  image-cropper (2)、mobile-runtime、page-navigation (3)、publishing、renderer-messages、stage-export。
+- 新增 `editor-messages.test.mjs`：builder 输出/冻结断言 + 静态守卫 editor 目录不再直接构造 raw `OE_*` UI message。
+- 验证：unit **201 通过**（+2）；typecheck；media-roundtrip + visitor-mode-handoff + mobile-boot **8 通过**；
+  cloud npm test **71** + budgets。
+- 17C 剩余：mobile-native 直接 postMessage 的 OE_SET_MODE、渲染器→editor 的反向消息与其他动态消息未纳入该构造器集合；
+  业务语义命令仍主要经 projectStore 的 set/update 路径。

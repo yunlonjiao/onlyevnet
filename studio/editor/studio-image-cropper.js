@@ -1,3 +1,4 @@
+import {cropActiveCommand} from '../shared/editor-messages.js';
 import {patchFieldCommand,replaceStateCommand} from '../shared/project-commands.js';
 import {readStatePath,imageTwinPath} from './studio-image-variants.js';
 import {editorContractFor} from './studio-template-editor.js';
@@ -104,7 +105,7 @@ async function open(src,path,returnCollection='',returnIndex='',ownedUrl=''){
  $('#cropRatioLabel').textContent=cfg.ratioLabel;
  img.src=src;
  dlg.showModal();
- send({type:'OE_CROP_ACTIVE',active:true});
+ send(cropActiveCommand(true));
  stage.classList.add('loading');
  try{
    if(activeCropper?.destroy)activeCropper.destroy();
@@ -131,7 +132,7 @@ function close(){
  const ownedUrl=cropContext?.ownedUrl||'';
  cropContext=null;
  if(ownedUrl)URL.revokeObjectURL(ownedUrl);
- send({type:'OE_CROP_ACTIVE',active:false});
+ send(cropActiveCommand(false));
  const dlg=$('#imageCropDialog');if(dlg.open)dlg.close();
 }
 async function apply(){

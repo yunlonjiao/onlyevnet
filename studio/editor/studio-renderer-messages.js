@@ -1,3 +1,4 @@
+import {initStateCommand} from '../shared/editor-messages.js';
 export function bindRendererMessages({
   origin,
   getFrame,
@@ -27,7 +28,7 @@ export function bindRendererMessages({
       case 'OE_READY':
         if (isReady()) return;
         markReady();
-        send({type: 'OE_INIT_STATE', state: getState(), mode: getPreview() ? 'preview' : 'edit', page: getPage()});
+        send(initStateCommand({state:getState(),mode:getPreview()?'preview':'edit',page:getPage()}));
         return;
       case 'OE_RENDER_ERROR':
         toast(message.stage === 'fallback' ? '预览加载失败' : '模块加载异常，已自动切换安全渲染');

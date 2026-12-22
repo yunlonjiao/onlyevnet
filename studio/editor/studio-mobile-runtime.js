@@ -1,3 +1,4 @@
+import {blurCommand} from '../shared/editor-messages.js';
 export function createMobileRuntime({
   getState,
   send,
@@ -126,7 +127,7 @@ export function createMobileRuntime({
           console.warn('[OnlyEvent]', error);
         }
         try {
-          send({type: 'OE_BLUR'});
+          send(blurCommand());
         } catch (error) {
           console.warn('[OnlyEvent]', error);
         }

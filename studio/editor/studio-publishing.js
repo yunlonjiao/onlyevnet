@@ -1,3 +1,4 @@
+import {exportHtmlCommand} from '../shared/editor-messages.js';
 import {publishChecks} from './publish-checks.js';
 import {downloadStudioHtml,publishStudioSite,hasLiveSite} from './studio-publish.js';
 import {createPublishRecordController} from './studio-publish-record-controller.js';
@@ -76,7 +77,7 @@ export function createStudioPublishing({
    if(!snapshot){setPublishBusy(false,'草稿尚未同步，请确认保存状态后重试。');return}
    await exportStagedSite(snapshot);
   };
-  const __dlBtn=$('#publishDownload');if(__dlBtn)__dlBtn.onclick=()=>{downloadPending=true;send({type:'OE_EXPORT_HTML'})};
+  const __dlBtn=$('#publishDownload');if(__dlBtn)__dlBtn.onclick=()=>{downloadPending=true;send(exportHtmlCommand())};
   $('#publishOpen').onclick=()=>{if(getRecord()?.url)window.open(getRecord().url,'_blank','noopener')};
   $('#shareBtn').onclick=openShareDialog;$('#shareClose').onclick=()=>$('#shareDialog').close();$('#publishShare').onclick=()=>{publishDialog.close?.();openShareDialog()};
   $('#publishCopy').onclick=async()=>{if(!getRecord()?.url)return;try{await navigator.clipboard.writeText(getRecord().url);toast('链接已复制')}catch{toast('复制失败')}};
