@@ -1,0 +1,213 @@
+{
+  "generatedBy": "quality/scripts/analyze-visitor-export.mjs",
+  "bundleBytes": 78575,
+  "sourceInputBytes": {
+    "studio/visitor/template-runtime.js": 126,
+    "studio/renderer/lifecycle.js": 352,
+    "studio/renderer/readable-type.js": 1843,
+    "studio/renderer/home-motion.js": 1136,
+    "studio/renderer/map-carousel.js": 2903,
+    "studio/renderer/catalogue-book.js": 32418,
+    "studio/renderer/product-spotlight.js": 5957,
+    "studio/renderer/hero-carousel.js": 1885,
+    "studio/renderer/street-spotlight.js": 6579,
+    "studio/visitor/features.js": 2692,
+    "studio/visitor/entry.js": 13288,
+    "studio/renderer/directory-view.js": 1686,
+    "studio/renderer/booth-detail.js": 640,
+    "studio/renderer/publication.js": 618,
+    "studio/renderer/activity-filters.js": 888,
+    "studio/renderer/image-lightbox.js": 2615,
+    "studio/renderer/runtime.js": 444,
+    "studio/renderer/visitor-state.js": 1943
+  },
+  "optionalFeatureBytes": {
+    "catalogue-book": 32418,
+    "street-spotlight": 6579,
+    "product-spotlight": 5957,
+    "map-carousel": 2903,
+    "hero-carousel": 1885,
+    "home-motion": 1136
+  },
+  "note": "current inline IIFE always contains every optional feature; estimatedTrimmedInlineBytes assumes unused optional modules are removed from a per-template build",
+  "templates": {
+    "01-ip-only": {
+      "mounts": [],
+      "requiredFeatures": [],
+      "unusedFeatures": [
+        "catalogue-book",
+        "street-spotlight",
+        "product-spotlight",
+        "map-carousel",
+        "hero-carousel",
+        "home-motion"
+      ],
+      "potentialTrimBytes": 50878,
+      "estimatedTrimmedInlineBytes": 27697
+    },
+    "02-scrapbook": {
+      "mounts": [
+        "activity-days",
+        "activity-projects",
+        "booths",
+        "community",
+        "featured-activities",
+        "guests",
+        "guide-detail",
+        "map",
+        "map-links",
+        "mobile-nav",
+        "quick",
+        "schedule",
+        "sponsors",
+        "ticket-actions",
+        "tickets",
+        "updates"
+      ],
+      "requiredFeatures": [
+        "home-motion"
+      ],
+      "unusedFeatures": [
+        "catalogue-book",
+        "street-spotlight",
+        "product-spotlight",
+        "map-carousel",
+        "hero-carousel"
+      ],
+      "potentialTrimBytes": 49742,
+      "estimatedTrimmedInlineBytes": 28833
+    },
+    "03-creator-market": {
+      "mounts": [
+        "guide-detail",
+        "guide-rules",
+        "guide-traffic",
+        "hero-carousel",
+        "product-tiles",
+        "street-banners",
+        "street-card",
+        "street-filter",
+        "street-legend"
+      ],
+      "requiredFeatures": [
+        "street-spotlight",
+        "hero-carousel"
+      ],
+      "unusedFeatures": [
+        "catalogue-book",
+        "product-spotlight",
+        "map-carousel",
+        "home-motion"
+      ],
+      "potentialTrimBytes": 42414,
+      "estimatedTrimmedInlineBytes": 36161
+    },
+    "04-creator-catalogue": {
+      "mounts": [
+        "catalogue-book"
+      ],
+      "requiredFeatures": [
+        "catalogue-book"
+      ],
+      "unusedFeatures": [
+        "street-spotlight",
+        "product-spotlight",
+        "map-carousel",
+        "hero-carousel",
+        "home-motion"
+      ],
+      "potentialTrimBytes": 18460,
+      "estimatedTrimmedInlineBytes": 60115
+    },
+    "05-live-poster": {
+      "mounts": [
+        "activity-projects",
+        "community",
+        "guests",
+        "guide-detail",
+        "map",
+        "map-links",
+        "map-rail",
+        "sponsors",
+        "ticket-actions",
+        "tickets",
+        "updates"
+      ],
+      "requiredFeatures": [],
+      "unusedFeatures": [
+        "catalogue-book",
+        "street-spotlight",
+        "product-spotlight",
+        "map-carousel",
+        "hero-carousel",
+        "home-motion"
+      ],
+      "potentialTrimBytes": 50878,
+      "estimatedTrimmedInlineBytes": 27697
+    },
+    "06-band-live": {
+      "mounts": [
+        "community",
+        "guests",
+        "guide-detail",
+        "map",
+        "map-links",
+        "map-rail",
+        "sponsors"
+      ],
+      "requiredFeatures": [],
+      "unusedFeatures": [
+        "catalogue-book",
+        "street-spotlight",
+        "product-spotlight",
+        "map-carousel",
+        "hero-carousel",
+        "home-motion"
+      ],
+      "potentialTrimBytes": 50878,
+      "estimatedTrimmedInlineBytes": 27697
+    },
+    "07-tea-party": {
+      "mounts": [
+        "community",
+        "map",
+        "map-links",
+        "map-rail",
+        "nav-links",
+        "sponsors"
+      ],
+      "requiredFeatures": [],
+      "unusedFeatures": [
+        "catalogue-book",
+        "street-spotlight",
+        "product-spotlight",
+        "map-carousel",
+        "hero-carousel",
+        "home-motion"
+      ],
+      "potentialTrimBytes": 50878,
+      "estimatedTrimmedInlineBytes": 27697
+    },
+    "08-birthday": {
+      "mounts": [
+        "community",
+        "map",
+        "map-links",
+        "map-rail",
+        "nav-links",
+        "sponsors"
+      ],
+      "requiredFeatures": [],
+      "unusedFeatures": [
+        "catalogue-book",
+        "street-spotlight",
+        "product-spotlight",
+        "map-carousel",
+        "hero-carousel",
+        "home-motion"
+      ],
+      "potentialTrimBytes": 50878,
+      "estimatedTrimmedInlineBytes": 27697
+    }
+  }
+}

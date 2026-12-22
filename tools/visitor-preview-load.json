@@ -219,7 +219,7 @@
     }
   },
   "after": {
-    "capturedAt": "2026-12-22T00:21:49.949Z",
+    "capturedAt": "2026-12-22T01:54:13.925Z",
     "sourceRoot": "C:\\Users\\32224\\Documents\\GitHub\\onlyevnet",
     "viewport": {
       "width": 1440,
@@ -228,210 +228,210 @@
     "note": "Local headless Chromium preview tab; 3 runs, median. loadingMs = until #pvLoading hidden; readyMs = until visitor body[data-oe-ready] attached.",
     "templates": {
       "01-ip-only": {
-        "loadingMsMedian": 313,
-        "readyMsMedian": 330,
-        "scriptResponses": 108,
-        "scriptBytes": 433762,
-        "runs": [
-          {
-            "loadingMs": 362,
-            "readyMs": 372,
-            "scriptResponses": 108,
-            "scriptBytes": 433762
-          },
-          {
-            "loadingMs": 313,
-            "readyMs": 330,
-            "scriptResponses": 108,
-            "scriptBytes": 433762
-          },
-          {
-            "loadingMs": 310,
-            "readyMs": 326,
-            "scriptResponses": 108,
-            "scriptBytes": 433762
-          }
-        ]
-      },
-      "02-scrapbook": {
-        "loadingMsMedian": 400,
-        "readyMsMedian": 413,
-        "scriptResponses": 116,
-        "scriptBytes": 620551,
-        "runs": [
-          {
-            "loadingMs": 353,
-            "readyMs": 365,
-            "scriptResponses": 116,
-            "scriptBytes": 620551
-          },
-          {
-            "loadingMs": 429,
-            "readyMs": 453,
-            "scriptResponses": 116,
-            "scriptBytes": 620551
-          },
-          {
-            "loadingMs": 400,
-            "readyMs": 413,
-            "scriptResponses": 116,
-            "scriptBytes": 620551
-          }
-        ]
-      },
-      "03-creator-market": {
-        "loadingMsMedian": 286,
-        "readyMsMedian": 296,
-        "scriptResponses": 113,
-        "scriptBytes": 508400,
+        "loadingMsMedian": 295,
+        "readyMsMedian": 305,
+        "scriptResponses": 110,
+        "scriptBytes": 438485,
         "runs": [
           {
             "loadingMs": 340,
             "readyMs": 350,
-            "scriptResponses": 113,
-            "scriptBytes": 508400
+            "scriptResponses": 110,
+            "scriptBytes": 438485
+          },
+          {
+            "loadingMs": 294,
+            "readyMs": 305,
+            "scriptResponses": 110,
+            "scriptBytes": 438485
+          },
+          {
+            "loadingMs": 295,
+            "readyMs": 305,
+            "scriptResponses": 110,
+            "scriptBytes": 438485
+          }
+        ]
+      },
+      "02-scrapbook": {
+        "loadingMsMedian": 291,
+        "readyMsMedian": 302,
+        "scriptResponses": 118,
+        "scriptBytes": 625274,
+        "runs": [
+          {
+            "loadingMs": 288,
+            "readyMs": 299,
+            "scriptResponses": 118,
+            "scriptBytes": 625274
+          },
+          {
+            "loadingMs": 291,
+            "readyMs": 302,
+            "scriptResponses": 118,
+            "scriptBytes": 625274
+          },
+          {
+            "loadingMs": 312,
+            "readyMs": 322,
+            "scriptResponses": 118,
+            "scriptBytes": 625274
+          }
+        ]
+      },
+      "03-creator-market": {
+        "loadingMsMedian": 261,
+        "readyMsMedian": 271,
+        "scriptResponses": 115,
+        "scriptBytes": 513123,
+        "runs": [
+          {
+            "loadingMs": 261,
+            "readyMs": 271,
+            "scriptResponses": 115,
+            "scriptBytes": 513123
+          },
+          {
+            "loadingMs": 256,
+            "readyMs": 265,
+            "scriptResponses": 115,
+            "scriptBytes": 513123
           },
           {
             "loadingMs": 270,
-            "readyMs": 282,
-            "scriptResponses": 113,
-            "scriptBytes": 508400
-          },
-          {
-            "loadingMs": 286,
-            "readyMs": 296,
-            "scriptResponses": 113,
-            "scriptBytes": 508400
+            "readyMs": 279,
+            "scriptResponses": 115,
+            "scriptBytes": 513123
           }
         ]
       },
       "04-creator-catalogue": {
-        "loadingMsMedian": 158,
-        "readyMsMedian": 171,
-        "scriptResponses": 114,
-        "scriptBytes": 521657,
+        "loadingMsMedian": 155,
+        "readyMsMedian": 166,
+        "scriptResponses": 116,
+        "scriptBytes": 526380,
         "runs": [
           {
-            "loadingMs": 182,
-            "readyMs": 197,
-            "scriptResponses": 114,
-            "scriptBytes": 521657
+            "loadingMs": 176,
+            "readyMs": 188,
+            "scriptResponses": 116,
+            "scriptBytes": 526380
           },
           {
-            "loadingMs": 158,
-            "readyMs": 171,
-            "scriptResponses": 114,
-            "scriptBytes": 521657
+            "loadingMs": 155,
+            "readyMs": 166,
+            "scriptResponses": 116,
+            "scriptBytes": 526380
           },
           {
-            "loadingMs": 153,
-            "readyMs": 171,
-            "scriptResponses": 114,
-            "scriptBytes": 521657
+            "loadingMs": 147,
+            "readyMs": 159,
+            "scriptResponses": 116,
+            "scriptBytes": 526380
           }
         ]
       },
       "05-live-poster": {
-        "loadingMsMedian": 362,
-        "readyMsMedian": 372,
-        "scriptResponses": 118,
-        "scriptBytes": 512309,
+        "loadingMsMedian": 304,
+        "readyMsMedian": 314,
+        "scriptResponses": 120,
+        "scriptBytes": 517032,
         "runs": [
           {
-            "loadingMs": 335,
-            "readyMs": 345,
-            "scriptResponses": 118,
-            "scriptBytes": 512309
+            "loadingMs": 301,
+            "readyMs": 310,
+            "scriptResponses": 120,
+            "scriptBytes": 517032
           },
           {
-            "loadingMs": 414,
-            "readyMs": 433,
-            "scriptResponses": 118,
-            "scriptBytes": 512309
+            "loadingMs": 304,
+            "readyMs": 314,
+            "scriptResponses": 120,
+            "scriptBytes": 517032
           },
           {
-            "loadingMs": 362,
-            "readyMs": 372,
-            "scriptResponses": 118,
-            "scriptBytes": 512309
+            "loadingMs": 308,
+            "readyMs": 317,
+            "scriptResponses": 120,
+            "scriptBytes": 517032
           }
         ]
       },
       "06-band-live": {
-        "loadingMsMedian": 321,
-        "readyMsMedian": 333,
-        "scriptResponses": 122,
-        "scriptBytes": 506729,
+        "loadingMsMedian": 299,
+        "readyMsMedian": 309,
+        "scriptResponses": 124,
+        "scriptBytes": 511452,
         "runs": [
           {
-            "loadingMs": 308,
-            "readyMs": 323,
-            "scriptResponses": 122,
-            "scriptBytes": 506729
+            "loadingMs": 309,
+            "readyMs": 320,
+            "scriptResponses": 124,
+            "scriptBytes": 511452
           },
           {
-            "loadingMs": 324,
-            "readyMs": 339,
-            "scriptResponses": 122,
-            "scriptBytes": 506729
+            "loadingMs": 282,
+            "readyMs": 291,
+            "scriptResponses": 124,
+            "scriptBytes": 511452
           },
           {
-            "loadingMs": 321,
-            "readyMs": 333,
-            "scriptResponses": 122,
-            "scriptBytes": 506729
+            "loadingMs": 299,
+            "readyMs": 309,
+            "scriptResponses": 124,
+            "scriptBytes": 511452
           }
         ]
       },
       "07-tea-party": {
-        "loadingMsMedian": 289,
-        "readyMsMedian": 298,
-        "scriptResponses": 117,
-        "scriptBytes": 506750,
+        "loadingMsMedian": 273,
+        "readyMsMedian": 282,
+        "scriptResponses": 119,
+        "scriptBytes": 511473,
         "runs": [
           {
-            "loadingMs": 281,
-            "readyMs": 290,
-            "scriptResponses": 117,
-            "scriptBytes": 506750
+            "loadingMs": 273,
+            "readyMs": 282,
+            "scriptResponses": 119,
+            "scriptBytes": 511473
           },
           {
-            "loadingMs": 322,
-            "readyMs": 333,
-            "scriptResponses": 117,
-            "scriptBytes": 506750
+            "loadingMs": 273,
+            "readyMs": 283,
+            "scriptResponses": 119,
+            "scriptBytes": 511473
           },
           {
-            "loadingMs": 289,
-            "readyMs": 298,
-            "scriptResponses": 117,
-            "scriptBytes": 506750
+            "loadingMs": 271,
+            "readyMs": 281,
+            "scriptResponses": 119,
+            "scriptBytes": 511473
           }
         ]
       },
       "08-birthday": {
-        "loadingMsMedian": 398,
-        "readyMsMedian": 409,
-        "scriptResponses": 118,
-        "scriptBytes": 513287,
+        "loadingMsMedian": 300,
+        "readyMsMedian": 312,
+        "scriptResponses": 120,
+        "scriptBytes": 518010,
         "runs": [
           {
-            "loadingMs": 398,
-            "readyMs": 409,
-            "scriptResponses": 118,
-            "scriptBytes": 513287
+            "loadingMs": 303,
+            "readyMs": 312,
+            "scriptResponses": 120,
+            "scriptBytes": 518010
           },
           {
-            "loadingMs": 416,
-            "readyMs": 430,
-            "scriptResponses": 118,
-            "scriptBytes": 513287
+            "loadingMs": 291,
+            "readyMs": 301,
+            "scriptResponses": 120,
+            "scriptBytes": 518010
           },
           {
-            "loadingMs": 316,
-            "readyMs": 333,
-            "scriptResponses": 118,
-            "scriptBytes": 513287
+            "loadingMs": 300,
+            "readyMs": 316,
+            "scriptResponses": 120,
+            "scriptBytes": 518010
           }
         ]
       }
@@ -440,19 +440,19 @@
   "summary": {
     "loadingMsMedian": [
       358,
-      316
+      272
     ],
     "readyMsMedian": [
       383,
-      328
+      283
     ],
     "scriptResponses": [
       111,
-      116
+      118
     ],
     "scriptBytes": [
       499632,
-      515431
+      520154
     ]
   },
   "previousAttempt": {
@@ -676,22 +676,22 @@
   "beforeRecheckSummary": {
     "loadingMsMedian": [
       340,
-      316
+      272
     ],
     "readyMsMedian": [
       360,
-      328
+      283
     ],
     "scriptResponses": [
       111,
-      116
+      118
     ],
     "scriptBytes": [
       499632,
-      515431
+      520154
     ]
   },
   "preloadNote": "After early module preload + legacy observer/timer cleanup; same-session baseline recheck included.",
   "pollingNote": "Readiness poll interval reduced 20ms -> 2ms.",
-  "renderOnlyNote": "After 15C-15D: renderer renders DOM only; Visitor Runtime mounts directly once; no native API capture; runtime.ready event instead of polling."
+  "renderOnlyNote": "After 15C-15D + mode handoff/page-renderer extraction: renderer renders DOM only; Visitor Runtime mounts directly once; runtime.ready event instead of polling."
 }

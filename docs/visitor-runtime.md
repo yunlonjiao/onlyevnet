@@ -51,14 +51,19 @@ runtime.destroy();
   `OE_INIT_ACK` 携带 state/eventStatus，`mountVisitorPreview()` 在同一 document 直接注入
   visitor runtime，并以 `runtime.ready` 事件作为唯一就绪契约。
 
-## 仍未完成（不得当作已完成）
+## 最新边界状态（15C–15D 收尾后）
 
-1. 手机编辑器隐藏界面的 `OE_SET_MODE preview` 仍是旧 preview binding；本次仅统一了 `/preview`
-   与 `embed=preview`。编辑模式 live iframe 仍使用旧 main + editor bridge。
-2. renderer 的 render-only 通过 `interactive:false` 在 collections / booth-directory /
-   participation 跳过绑定；纯渲染模块尚未完全从 main.js 拆成独立文件。
-3. 动画/loader 只由既有浏览器测试和截图对比覆盖，未做逐帧/录屏对照。
-4. `tools/check-architecture.mjs` 的模板特殊分支仍以基线锁住；未完成所有模板能力声明化。
+1. 手机编辑器隐藏界面的 `OE_SET_MODE preview` 现在通过 sessionStorage handoff + iframe 重载切换到
+   visitor-only 文档，由 Visitor Runtime 接管；返回 `edit` 也重载回 main + Editor Bridge。
+   焦点/选区等瞬时 DOM 状态不保存在 handoff 中（state/page/scroll 保存）。
+2. 纯渲染已拆出 `renderer/page-renderer.js`（模板/CSS/DOM/图片优化）与
+   `renderer/page-state-renderer.js`（快照/生命周期/entry DOM 状态）；main 只保留消息与模式编排。
+   `interactive:false` 仍用于 collections/booth-directory/participation 的交互绑定开关。
+3. 已有 `quality/tests/visitor-animation-frames.spec.mjs` 对 01 loader 做 requestAnimationFrame
+   逐帧采样（>30 帧、playing→hidden、opacity 下落）；非 loader 动画仍无逐帧/录屏。
+4. `quality/scripts/analyze-visitor-export.mjs` + `tools/visitor-export-analysis.json` 已记录真实
+   inline IIFE 字节归因与各模板潜在裁剪空间（当前 IIFE 仍包含全部可选特性，未执行裁剪）。
+5. `tools/check-architecture.mjs` 的模板特殊分支仍以基线锁住；未完成所有模板能力声明化。
 
 完整回归与每一步的证据会继续记录在
 `docs/onlyevent-architecture-closing-2026-12-19.md`。

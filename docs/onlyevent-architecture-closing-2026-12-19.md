@@ -719,3 +719,58 @@
 - 纯渲染部分仍在 main.js 内，多用 interactive 条件分支；尚未抽出单独 renderer entry 文件。
 - 动画/loader 只有既有浏览器测试与截图覆盖，无逐帧/录屏专项。
 - `OE_INLINE_VISITOR` 拆包仍由 earlier 结构守卫约束；本轮未增加单 HTML 按模板裁剪的产物分析。
+
+## 38. 收尾边界修复 · 手机模式切换、渲染拆分、逐帧验证、导出分析（2026-12-22）
+
+### 手机 OE_SET_MODE preview → 单一 Visitor Runtime
+
+- `renderer/main.js` 的 `OE_SET_MODE` 在编辑页收到 `preview` 时调用 `switchFrameMode('preview')`：
+  将 `{state, mode, page, scrollY, entryHidden}` 暂存到 sessionStorage `oe-frame-mode-switch-v1`，
+  URL 加上 `visitorPreview=1`（保留 page hash），`setTimeout(…,0)` 后 `location.replace` 重载 iframe。
+  延迟一拍使同批 postMessage（如 `OE_HIDE_ENTRY_PREVIEW`）仍先被旧 main 处理并写入 handoff。
+- 重载后的 visitorOnly main 从 sessionStorage 读取 handoff，自动执行一次 `OE_INIT_STATE`，
+  再动态 import visitor-core、`mountVisitor`、等待 `runtime.ready`，恢复 scrollY；
+  若 old page 已隐藏 entry 也恢复隐藏。反向收到 `OE_SET_MODE edit` 时同样重载回普通 main，
+  状态/page/scroll 与当前编辑上下文保持。手机隐藏编辑界面不再走旧 preview binding。
+- 这消除了“编辑模式 → 隐藏界面预览”二次绑定的旧路径；正常编辑 live iframe 仍是有意的
+  main + Editor Bridge，而游客预览模式使用 Visitor Runtime（按模式二选一）。
+
+### 纯渲染代码拆分
+
+- 新增 `renderer/page-renderer.js`（98 行）：模板选择、样式级联、模板 DOM body 挂载、图片 loading 优化；
+  退出 main 的 runtimeStyle/customPaletteStyle/核心 CSS/mountTemplate 等。
+- 新增 `renderer/page-state-renderer.js`（117 行）：快照应用（字段、entry 状态、lifecycle DOM、
+  collections/participation/recap 重建、page 可见性、readable 状态）；它是纯渲染时不再包含消息处理。
+- `renderer/main.js` 从 451 行降到 267 行，只剩渲染器装配、消息队列/模式切换、旧编辑预览 entry
+  绑定与就绪握手。模板 ID 基线由 main 8 → main 5 + page-state-renderer 3（total 仍 164）。
+- `interactive` 选项保留在 collections/booth-directory/participation：render-only 时跳过旧交互绑定；
+  Visitor Runtime features 负责可选特性 DOM/定时器/observer（含 02 home-motion 的 cleanup）。
+
+### 动画/loader 逐帧验证
+
+- 新增 `quality/tests/visitor-animation-frames.spec.mjs`：真实 preview 中点击 gate 后逐
+  requestAnimationFrame 采样 loader 的 class/display/opacity；断言 >30 帧、>20 帧 playing、
+  first hidden t>1000ms、之后 hide 且不再 playing、opacity 降到 <1。单独运行通过；
+  之前的 probe 记录 139 帧 / 97 playing / 42 hidden。未录制视频或做其它模板的非 loader 动画逐帧。
+
+### 单 HTML 导出按模板产物分析
+
+- 新增 `quality/scripts/analyze-visitor-export.mjs`，用与 exporter 相同的 esbuild 配置生成
+  metafile，把 inline IIFE（当前 78,575 bytes）字节归因到 source modules，并加载 8 套模板的
+  preview DOM 检查实际 `data-oe-mount`；结果写入 `tools/visitor-export-analysis.json`。
+- 可选模块字节：catalogue-book 32,418、street-spotlight 6,579、product-spotlight 5,957、
+  map-carousel 2,903、hero-carousel 1,885、home-motion 1,136。
+  各模板未使用的潜在可裁字节：01/05/06/07/08 = 50,878，02 = 49,742，03 = 42,414，04 = 18,460；
+  估计裁剪后 27,697–60,115 bytes（仅分析估计，当前 inline IIFE 仍包含全部特性；ESM split 已按需）。
+  本轮未实现真正的单 HTML 按模板 IIFE 裁剪，只完成“真实产物分析”。
+
+### 验证
+
+- 全量浏览器回归 **389 通过**（103 / 110 / 90 / 86），19.9 分钟，0 失败。
+- 静态门禁全通过；unit **174**；cloud **71** + cloud npm test；build-visitor-runtime --check。
+- 性能（最新）：loading 358→272ms（-24%），ready 383→283ms（-26%）；同会话 baseline 340/360
+  仍更快；script 请求 111→118，字节 499,632→520,154（+4.1%）。
+- 截图复测：16 张仅 01/03 的 4 张随机 spotlight/street 差异，其余 12 张一致（新增
+  afterModeHandoffAndRendererExtraction 记录）。
+- 未验证边界：模式切换现在重载 iframe，焦点/选区等瞬时 DOM 状态不在 handoff 中（state/page/scroll
+  已保存）；非 loader 动画没有逐帧/录屏；单 HTML 裁剪仅分析未实施。
