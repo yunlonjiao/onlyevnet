@@ -1,0 +1,38 @@
+{
+  "generatedBy": "quality/scripts/audit-css-duplicates.mjs",
+  "templates": {
+    "01-ip-only": {
+      "rules": 1184,
+      "duplicates": []
+    },
+    "02-scrapbook": {
+      "rules": 2307,
+      "duplicates": []
+    },
+    "03-creator-market": {
+      "rules": 1716,
+      "duplicates": []
+    },
+    "04-creator-catalogue": {
+      "rules": 1604,
+      "duplicates": []
+    },
+    "05-live-poster": {
+      "rules": 1536,
+      "duplicates": []
+    },
+    "06-band-live": {
+      "rules": 1519,
+      "duplicates": []
+    },
+    "07-tea-party": {
+      "rules": 1534,
+      "duplicates": []
+    },
+    "08-birthday": {
+      "rules": 1560,
+      "duplicates": []
+    }
+  },
+  "totalDuplicates": 0
+}

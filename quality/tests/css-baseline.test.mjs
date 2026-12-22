@@ -24,3 +24,13 @@ test('CSS baseline records every template at both widths and the exact runtime l
     }
   }
 });
+
+test('composed runtime CSS has no exact duplicate rules left in the eight current templates', () => {
+  const report=JSON.parse(readFileSync(new URL('../../tools/css-duplicate-report.json',import.meta.url),'utf8'));
+  assert.equal(report.totalDuplicates,0);
+  assert.deepEqual(Object.keys(report.templates).sort(),[...OFFICIAL_TEMPLATE_IDS].sort());
+  for(const [id,entry] of Object.entries(report.templates)){
+    assert.ok(entry.rules>500,id);
+    assert.deepEqual(entry.duplicates,[]);
+  }
+});

@@ -1308,3 +1308,12 @@
   保留原 targetOrigin `'*'` 语义。
 - `editor-messages.test.mjs` 增补 setModeCommand 断言与 mobile-native 静态 guard；unit **201**。
 - 验证：typecheck；mobile-boot + visitor-mode-handoff **5 通过**；cloud npm test **71** + budgets。
+## 83. 16C 守卫 + 全量回归 · CSS 重复审计工具与 400 项回归（2026-12-22）
+
+- 新增 `quality/scripts/audit-css-duplicates.mjs`：用 preview 实际取 8 模板 `style[data-oe-runtime]` 文本，解析每模板规则并报告
+  精确重复（context+selector+body）。输出 `tools/css-duplicate-report.json`：`totalDuplicates:0`（8 模板均无重复）。
+- `css-baseline.test.mjs` 增加报告守卫：totalDuplicates=0、8 模板 key 齐全、每模板规则数>500、duplicates 为空；
+  unit **202 通过**。
+- 全量浏览器回归（包含新增 visitor-page-scroll 专项，OE_SKIP_VISUAL=1）：**400 通过**（103/110/90/97），20.5 分钟，0 失败。
+- 前一轮完整 visual-baseline 16 tests 通过、云端测试 71 与 budgets 保持通过。
+- 16C 现状：精确重复规则已清零；其余 `fixes05/06`、mobile-fixes 等历史补丁仍被现网模板依赖，未做无证据删除。
