@@ -13,7 +13,7 @@ import {createInspectorShell} from '/studio/editor/studio-inspector-shell.js';
 import {createShareRecap} from '/studio/editor/studio-share-recap.js';
 import {createCollectionMediaActions} from '/studio/editor/studio-collection-media-actions.js';
 import {createPageNavigation} from '/studio/editor/studio-page-navigation.js';
-import {createMobileRuntime} from '/studio/editor/studio-mobile-runtime.js';
+import {startMobileEditorRuntime} from '/studio/editor/studio-mobile-bootstrap.js';
 import {bindRendererMessages} from '/studio/editor/studio-renderer-messages.js';
 import {renderInspector,syncStudioIdentity as renderStudioIdentity} from '/studio/editor/studio-chrome.js';
 import {ensureCloudProjectFor,uploadCloudImage,PROMO_CHANNELS} from '/studio/publisher.js';
@@ -276,8 +276,4 @@ restorePublishFromCloud();
 
 bindLegacyPanelCleanup(document,()=>state.templateId);
 
-const mobileRuntime=createMobileRuntime({
- getState:()=>state,send,openCollectionManager,refreshPublishChecks,stageRowRefresh,
- shouldDropAnimationPage:current=>/^0[78]/.test(String(current.templateId||''))
-});
-mobileRuntime.start();
+startMobileEditorRuntime({getState:()=>state,send,openCollectionManager,refreshPublishChecks,stageRowRefresh});

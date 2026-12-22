@@ -54,7 +54,7 @@ if (/\bsave\s*\(\s*\)\s*;\s*send\s*\(/.test(appSource)) {
 }
 // The composition entry may keep its wiring, but new behaviour should land in a
 // named editor module. Keep both numbers flat while extracting (ratchet).
-const APP_LINE_BASELINE = 284;
+const APP_LINE_BASELINE = 280;
 const APP_IMPORT_BASELINE = 70;
 const appLines = appSource.split('\n').length;
 const appImports = (appSource.match(/^\s*import\s/gm) || []).length;

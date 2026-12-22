@@ -7,7 +7,7 @@ export const template07=makeIpOnlyTemplate({
  ...TEMPLATE_INFO['07-tea-party'],
   structureProfile:'invitation',artDirection:'tea-party',motionProfile:'gentle',
  theme:'#f08fa8',heroTitleColor:'#5a3d3a',heroTitleAccentColor:'#f08fa8',
- presentationProfile:{entryAnimation:false,mobileDock:true},
+ presentationProfile:{entryAnimation:false,mobileDock:true,animationPage:false},
  studioPages:{hidden:['booths','animation'],hiddenContent:['explore','ribbonItems'],customPages:false},
   editor,
  design:{hero:'invitation-card+round-photo',motif:'lace-dots'},

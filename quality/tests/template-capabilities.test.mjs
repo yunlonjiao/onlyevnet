@@ -26,6 +26,7 @@ test('visitor navigation/motion behavior is declared as template capabilities', 
     assert.equal(profile.featuredSetlistMeta===true,id==='06-band-live',id+' featuredSetlistMeta');
     assert.equal(profile.topScrollUsesSheet===true,id==='06-band-live',id+' topScrollUsesSheet');
     assert.equal(profile.featuredLimit===12,id==='08-birthday',id+' featuredLimit');
+    assert.equal(profile.animationPage===false,['07-tea-party','08-birthday'].includes(id),id+' animationPage');
     assert.equal(profile.clearLegacyBoothStreets===true,['01-ip-only','02-scrapbook','04-creator-catalogue'].includes(id),id+' clearLegacyBoothStreets');
     assert.equal(profile.boothStreetField===false,['01-ip-only','02-scrapbook'].includes(id),id+' boothStreetField');
     assert.equal(profile.updatesUnlimited===true,id==='02-scrapbook',id+' updatesUnlimited');

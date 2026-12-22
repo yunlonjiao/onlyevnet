@@ -1229,3 +1229,14 @@
 - 验证：unit **198 通过**；typecheck；component-adapters / template-component-systems / template-parity / live-and-tea /
   activity-days-mobile **42 通过**；cloud npm test **71** + budgets。
 - 19B 组件注册化完成：12/12（ticket/guest/schedule/update/sponsor/booth/product/activity/guide/community/quick/mapLink）。
+## 75. 18B（起步）· mobile editor runtime 独立 bootstrap 装配（2026-12-22）
+
+- 新增 `studio/editor/studio-mobile-bootstrap.js`：独立装配 mobile interaction runtime，接收注入的业务回调
+  （getState/send/openCollectionManager/refreshPublishChecks/stageRowRefresh），不 import `app.js`。
+- `app.js` 不再直接 import/构造 `createMobileRuntime` / 调用 `.start()`，改为一行 `startMobileEditorRuntime(...)`；
+  行数 284 → **280**，imports 保持 70；`APP_LINE_BASELINE` 降到 280。
+- `shouldDropAnimationPage` 从 app 的 `/^0[78]/` template-id regex 改为 `presentationProfile.animationPage===false`：
+  template07/08 profile 增加 `animationPage:false`；template capability 测试增补断言。
+- 验证：unit **198**；typecheck/architecture（0 literal，280/70）；mobile-boot + phone-layout + template-switch **58 通过**；
+  cloud npm test **71** + budgets。
+- 18B 仍是起步：desktop 与 mobile 仍共用业务状态/命令层，但 mobile interaction 的装配入口已独立；桌面+手机全部 UI 拆分未完成。
