@@ -32,10 +32,13 @@ const runtime = OnlyEventVisitor.mountVisitor({
   eventStatus: 'upcoming', // upcoming / live / ended
   services: {}             // 预留给需要外部依赖的能力；目前运行时尚未依赖任何 service
 });
+await runtime.ready; // resolves after optional feature modules have mounted
 runtime.destroy();
 ```
 
-- `mountVisitor` 在挂载时读取同一份项目快照并绑定游客交互，返回 `{destroy}`。
+- `mountVisitor` 在挂载时读取同一份项目快照并绑定游客交互，返回 `{destroy, ready}`。
+  `ready` 在 feature 模块挂载并完成 readable-type measure 后 resolve；preview 不再轮询
+  `data-oe-visitor-ready`。
 - `destroy` 目前会移除入口自身绑定的 document/target 监听器、停止发布时间刷新定时器，
   并调用已经具备清理返回的 helper：地图轮播、readable-type 观察器、hero 轮播定时器、
   product spotlight/tiles、图片灯箱，以及画册 `mountCatalogueBook`（AbortController
@@ -43,22 +46,19 @@ runtime.destroy();
   `visitor-runtime-lifecycle.spec.mjs` 验证销毁后再次挂载不会重复触发收藏切换，并验证
   画册全局钩子在 destroy 后消失、再次挂载恢复。
 - 导出 HTML 内不再依赖任何编辑器模块或外部脚本；独立 HTML 仍可离线打开。
-- 从编辑器「预览」打开的新标签页（`/preview`）现在先用旧 renderer 生成导出 HTML，随后把 iframe
-  替换为同一次导出的 visitor HTML（带一个仅在预览页存在的 `OE_EXPORT_HTML` 回包桥）。测试看到的
-  收藏、目录、轮播、画册、排版和页面路由都在 built visitor runtime 上运行。
+- 15C–15D 后，`/preview` 与 `embed=preview` 的 iframe 以 `visitorPreview=1` 加载 render.html：
+  renderer 只生成 DOM（`interactive:false`），不再绑定旧交互，也不再用浏览器 API 捕获来清理。
+  `OE_INIT_ACK` 携带 state/eventStatus，`mountVisitorPreview()` 在同一 document 直接注入
+  visitor runtime，并以 `runtime.ready` 事件作为唯一就绪契约。
 
 ## 仍未完成（不得当作已完成）
 
-1. 编辑器内 live iframe 的 `mode === 'preview'` 路径（`OE_SET_MODE preview` / `embed=preview`）
-   仍走 `main.js` 的旧 preview bindings；`/preview` 新标签页虽然已经切换到导出的 visitor HTML，
-   但首次 DOM 仍借旧 renderer 生成后再导出替换。尚未做到渲染完全独立于旧预览链路。
-2. 还没有拆成 `visitor-core` / `visitor-features` / `template-runtime` / `editor-bridge`
-   四个构建产物；当前单 bundle 约 60 KB（minified），包含画册、轮播等可选特性。
-3. destroy/remount 行为测试目前覆盖收藏切换与画册全局钩子，还没有逐个 helper 的独立计时器/
-   观察器数量断言。
-4. 模板专属交互仍留在统一入口里（05/06 的分支及模板 helper）。
-5. 首屏性能与八套模板的视觉/动画专项目标值还没有专项对比报告；导出体积已在基线 JSON 与
-   closing 文档中记录了第一轮改造后的结果。
+1. 手机编辑器隐藏界面的 `OE_SET_MODE preview` 仍是旧 preview binding；本次仅统一了 `/preview`
+   与 `embed=preview`。编辑模式 live iframe 仍使用旧 main + editor bridge。
+2. renderer 的 render-only 通过 `interactive:false` 在 collections / booth-directory /
+   participation 跳过绑定；纯渲染模块尚未完全从 main.js 拆成独立文件。
+3. 动画/loader 只由既有浏览器测试和截图对比覆盖，未做逐帧/录屏对照。
+4. `tools/check-architecture.mjs` 的模板特殊分支仍以基线锁住；未完成所有模板能力声明化。
 
 完整回归与每一步的证据会继续记录在
 `docs/onlyevent-architecture-closing-2026-12-19.md`。

@@ -24,11 +24,13 @@ import {bindEditorEvents} from '/studio/visitor/generated/editor-bridge.js';
 import {validateRendererContext} from '/studio/renderer/context.js';
 import {mapCarouselStyle} from '/studio/renderer/map-carousel.js';
 import {mobileFixesStyle} from '/studio/renderer/runtime-style/mobile-fixes.js';
+import {setupHomeMotion as createHomeMotion} from '/studio/renderer/home-motion.js';
 
 try{history.scrollRestoration='manual'}catch(error){console.warn('[OnlyEvent]',error)}
 
 
 const ORIGIN=location.origin;
+const visitorOnly=new URLSearchParams(location.search).get('visitorPreview')==='1';
 let state={},mode='edit',entryPreviewTimer=0;
 const send=m=>parent.postMessage(m,ORIGIN);
 const runtimeWindow=/** @type {Window & typeof globalThis & {__oeRenderLoadId?:number}} */(window);
@@ -38,32 +40,10 @@ runtimeWindow.__oeRenderLoadId=(runtimeWindow.__oeRenderLoadId||0)+1;
    Replaces legacy conflicting CSS view-timeline rules. */
 let oeMotionObserver=null;
 function setupHomeMotion(){
-  if(currentTemplateId!=='02-scrapbook'||!('IntersectionObserver' in window))return;
-  const root=document.querySelector('.trip-site');
-  if(!root)return;
+  if(visitorOnly)return;
+  if(currentTemplateId!=='02-scrapbook')return;
   if(oeMotionObserver)oeMotionObserver.disconnect();
-  const reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const selectors=[
-    '.trip-intro>aside','.trip-intro-copy','.trip-news>header','.trip-news .updates-list',
-    '.trip-index>header','.trip-index .quick-grid','.trip-feature>header',
-    '.trip-feature .featured-activity-grid','.trip-ticket-cover','.trip-ticket-list',
-    '.trip-map-copy','.trip-map-paper','.trip-community>header','.trip-community .community'
-  ];
-  root.querySelectorAll(selectors.join(',')).forEach(el=>{
-    el.classList.add('oe-motion-target');
-    if(reduce){el.classList.add('oe-motion-visible');return;}
-    const bounds=el.getBoundingClientRect();
-    if(bounds.top<window.innerHeight*.8 && bounds.bottom>0)el.classList.add('oe-motion-visible');
-  });
-  if(reduce)return;
-  oeMotionObserver=new IntersectionObserver(entries=>{
-    entries.forEach(entry=>{
-      if(!entry.isIntersecting)return;
-      entry.target.classList.add('oe-motion-visible');
-      oeMotionObserver?.unobserve(entry.target);
-    });
-  },{threshold:0.08,rootMargin:'0px 0px -8% 0px'});
-  root.querySelectorAll('.oe-motion-target:not(.oe-motion-visible)').forEach(el=>oeMotionObserver.observe(el));
+  oeMotionObserver=createHomeMotion(document);
 }
 const runtimeStyle=document.createElement('style');
 runtimeStyle.dataset.oeRuntime='1';
@@ -98,6 +78,7 @@ function optimizeImages(root=document.body){
   });
 }
 function watchImages(){
+  if(visitorOnly)return;
   if(imageObserver)return;
   imageObserver=new MutationObserver(()=>{
     cancelAnimationFrame(imageRaf);
@@ -158,14 +139,14 @@ const rendererContext=validateRendererContext({
   getMode:()=>mode
 });
 
-setInterval(()=>{if(mode==='preview')refreshPublication()},30000);
-const collections=createCollections({...rendererContext,send});
-const participation=createParticipation({...rendererContext,send});
+if(!visitorOnly)setInterval(()=>{if(mode==='preview')refreshPublication()},30000);
+const collections=createCollections({...rendererContext,send,interactive:!visitorOnly});
+const participation=createParticipation({...rendererContext,send,interactive:!visitorOnly});
 const router=createRouter({...rendererContext,renderParticipation:participation.renderParticipation,onPageNavigate:page=>{scheduleReadableType();send({type:'OE_PAGE_NAVIGATED',page})}});
   try{window.__oeRouter=router}catch(error){console.warn('[OnlyEvent]',error)}
 const fields=createFields({...rendererContext,setModeState:next=>{mode=next},setDeep,renderTickets:collections.renderTickets});
 const runtime=createRuntime(rendererContext);
-const scheduleReadableType=watchReadableType(applyReadableType);
+const scheduleReadableType=visitorOnly?()=>{}:watchReadableType(applyReadableType);
 async function buildStandaloneHtml(){
   applyReadableType();
   const core=await loadCoreCss();
@@ -257,7 +238,7 @@ function applyEntryState(){
   show('.stub-barcode',a.showBarcode!==false);
   show('.stub-code',a.showTicketNumber!==false);
   const skip=$('#skip');if(skip)skip.hidden=a.showSkip===false;
-  if(state.templateId==='03-creator-market'&&!document.documentElement.classList.contains('oe-edit')){
+  if(!visitorOnly&&state.templateId==='03-creator-market'&&!document.documentElement.classList.contains('oe-edit')){
     clearTimeout(window.__oe03EntryTimer);
     const delay=Number(a.autoSkipMs)||2000;
     window.__oe03EntryTimer=setTimeout(()=>{if(document.documentElement.classList.contains('oe-edit'))return;document.querySelector('#loader')?.classList.add('hide')},delay);
@@ -330,7 +311,7 @@ function applyState(next){
   paintTransitImage();
   participation.renderParticipation();
   renderRecap(state);
-  bindEntryTicket();
+  if(!visitorOnly)bindEntryTicket();
   fields.markEditable();
   router.applyModules();
   router.showPage(router.getCurrentPage(),false);
@@ -340,7 +321,7 @@ function applyState(next){
   if(mode!=='preview')document.body.dataset.oeReady='1';
 }
 
-bindEditorEvents({
+if(!visitorOnly)bindEditorEvents({
   getMode:()=>mode,getState:()=>state,setDeep,send,router,
   openGiftLightbox:collections.openGiftLightbox,qsa:qa
 });
@@ -371,11 +352,11 @@ async function handleMessage(m){
     fields.setMode(m.mode||'edit');
     applyState(m.state||{});
     collections.renderBooths();collections.syncCatalogueEditing?.();collections.renderCatalogueBook?.();
-    if(m.mode==='preview'&&state.entryAnimation?.enabled!==false)previewEntry({play:false});
-    runtime.initRuntime();
+    if(!visitorOnly&&m.mode==='preview'&&state.entryAnimation?.enabled!==false)previewEntry({play:false});
+    if(!visitorOnly)runtime.initRuntime();
     router.showPage(router.getCurrentPage(),false);
     requestAnimationFrame(setupHomeMotion);
-    send({type:'OE_INIT_ACK',session:m.session});
+    send({type:'OE_INIT_ACK',session:m.session,...(visitorOnly?{state,eventStatus:resolveLifecycleStatus(state)}:{})});
   }
   if(m.type==='OE_PATCH_FIELD'){
     setDeep(m.path,m.value);
@@ -394,7 +375,7 @@ async function handleMessage(m){
     await mountTemplate(m.state?.templateId||DEFAULT_TEMPLATE_ID);
     state=m.state||{};
     applyState(state);
-    runtime.initRuntime();
+    if(!visitorOnly)runtime.initRuntime();
     requestAnimationFrame(setupHomeMotion);
   }
   if(m.type==='OE_SET_MODE'){
@@ -417,14 +398,13 @@ async function handleMessage(m){
   if(m.type==='OE_PREVIEW_ENTRY')previewEntry({play:!!m.play});
   if(m.type==='OE_HIDE_ENTRY_PREVIEW')hideEntryPreview();
   if(m.type==='OE_SHOW_PAGE'){router.showPage(m.page||'home');requestAnimationFrame(setupHomeMotion)}
-  if(m.type==='OE_VISITOR_SNAPSHOT')send({type:'OE_VISITOR_SNAPSHOT_RESULT',state,eventStatus:resolveLifecycleStatus(state),session:m.session});
   if(m.type==='OE_EXPORT_HTML')buildStandaloneHtml().then(html=>send({type:'OE_EXPORT_HTML_RESULT',html})).catch(err=>console.error('[OnlyEvent export]',err));
  if(m.type==='OE_BLUR'){try{if(document.activeElement instanceof HTMLElement)document.activeElement.blur()}catch(e){console.warn('[OnlyEvent]',e)}}
  if(m.type==='OE_SAVE_SELECTION'){try{const s=getSelection();if(s&&s.rangeCount&&!s.isCollapsed){window.__oeSel=s.getRangeAt(0).cloneRange()}}catch(e){console.warn('[OnlyEvent]',e)}}
  if(m.type==='OE_RESTORE_SELECTION'){try{const r=window.__oeSel;if(!r)return;const node=r.commonAncestorContainer;const host=node instanceof Element?node:node.parentElement;const ed=host?.closest('[contenteditable="true"]');if(ed instanceof HTMLElement)ed.focus({preventScroll:true});const s=getSelection();s.removeAllRanges();s.addRange(r)}catch(e){console.warn('[OnlyEvent]',e)}}
 }
 // Synchronize native browser Back/Forward with the in-page router.
-window.addEventListener('popstate',()=>{
+if(!visitorOnly)window.addEventListener('popstate',()=>{
   const requested=decodeURIComponent((location.hash||'#home').slice(1)||'home');
   const page=requested==='home'||router.isStandalonePage(requested)?requested:'home';
   router.showPage(page,false);
@@ -444,5 +424,5 @@ sendReady();
 /* PAGE TOP and #top links must scroll the preview iframe, not the outer editor */
 try{
  const __oeTopScroll=e=>{const a=e.target&&e.target.closest&&e.target.closest('a[href="#top"],.bd-top');if(!a)return;e.preventDefault();window.scrollTo({top:0,left:0,behavior:'auto'});try{history.replaceState(null,'',location.pathname+location.search)}catch(err){console.warn('[OnlyEvent]',err)}};
- document.addEventListener('click',__oeTopScroll,true);
+ if(!visitorOnly)document.addEventListener('click',__oeTopScroll,true);
 }catch(e){console.warn('[OnlyEvent]',e)}

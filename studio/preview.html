@@ -39,6 +39,7 @@ body.embed .pv-bar{display:none}
 <script type="module">
   import {getTemplate} from "/studio/templates/registry.js";
   import {readProjectSnapshot} from "/studio/editor/studio-storage.js";
+  import {mountVisitorPreview} from "/studio/visitor/preview-mount.js";
   const query = new URLSearchParams(location.search);
   if (query.get('embed') === '1') document.body.classList.add('embed');
   const template = query.get('template') || '08-birthday';
@@ -74,7 +75,7 @@ body.embed .pv-bar{display:none}
   setTimeout(() => { const small = loadingEl?.querySelector('small'); if (small && loadingEl && !loadingEl.hidden) small.textContent = '模板较大，仍在加载…'; }, 3000);
 
   const session = (crypto.randomUUID?.() || (Date.now().toString(36) + Math.random().toString(36).slice(2)));
-  let acked = false, attempts = 0, retryTimer = 0, upgrading = false, pendingSnapshot = null, visitorPreloaded = false;
+  let acked = false, attempts = 0, retryTimer = 0, upgrading = false, visitorPreloaded = false;
   const timer = setTimeout(() => { if (!acked) { hideLoading(); fail.style.display = 'block'; } }, 12000);
 
   const postState = () => {
@@ -103,18 +104,12 @@ body.embed .pv-bar{display:none}
   window.addEventListener('message', (event) => {
     if (event.source !== frame.contentWindow) return;
     const m = event.data || {};
-    if (m.type === 'OE_VISITOR_SNAPSHOT_RESULT' && pendingSnapshot) {
-      const done = pendingSnapshot;
-      pendingSnapshot = null;
-      done(m);
-      return;
-    }
     if (m.type === 'OE_INIT_ACK' && (!m.session || m.session === session)) {
       acked = true;
       clearTimeout(retryTimer);
       clearTimeout(timer);
       fail.style.display = 'none';
-      upgradeToVisitor();
+      upgradeToVisitor(m);
       return;
     }
     if (m.type !== 'OE_READY') return;
@@ -123,54 +118,14 @@ body.embed .pv-bar{display:none}
     preloadVisitor();
     sendState();
   });
-  // Keep the already rendered document and replace only the legacy listeners.
-  // Replacing the document loses the browser module map (and forces a second
-  // download of the renderer modules), so the visitor runtime mounts in place.
-  async function upgradeToVisitor() {
+  // The renderer runs in render-only mode, so this is the single interaction
+  // system for the preview: no legacy listeners need to be removed.
+  async function upgradeToVisitor(ack) {
     if (upgrading) return;
     upgrading = true;
     try {
-      const snapshot = await new Promise((resolve, reject) => {
-        const snapshotTimer = setTimeout(() => { pendingSnapshot = null; reject(new Error('snapshot timeout')); }, 15000);
-        pendingSnapshot = (value) => { clearTimeout(snapshotTimer); resolve(value); };
-        frame.contentWindow.postMessage({type: 'OE_VISITOR_SNAPSHOT'}, location.origin);
-      });
-      if (!snapshot?.state) throw new Error('empty visitor snapshot');
-      const win = frame.contentWindow;
-      const recorded = win.__oeRecordedListeners || [];
-      win.__oeRestoreListenerCapture?.();
-      for (const [target, type, listener, options] of recorded) {
-        // Keep only the legacy message bridge for the preview export query.
-        if (target === win && type === 'message') continue;
-        try { target.removeEventListener(type, listener, options); } catch (error) {}
-      }
-      win.__oeRestoreObserverCapture?.();
-      win.__oeRestoreTimerCapture?.();
-      for (const observer of win.__oeRecordedObservers || []) { try { observer.disconnect(); } catch (error) {} }
-      for (const id of win.__oeRecordedTimeouts || []) { try { win.clearTimeout(id); } catch (error) {} }
-      for (const id of win.__oeRecordedIntervals || []) { try { win.clearInterval(id); } catch (error) {} }
-      win.__oeRecordedObservers = null;
-      win.__oeRecordedTimeouts = null;
-      win.__oeRecordedIntervals = null;
-      win.__oeRecordedListeners = null;
-      const doc = win.document;
-      const script = doc.createElement('script');
-      script.type = 'module';
-      script.textContent = 'import {mountVisitor} from "/studio/visitor/generated/visitor-core.js";' +
-        'window.__oePreviewRuntime=mountVisitor({root:document,document:' + JSON.stringify(snapshot.state) + ',eventStatus:' + JSON.stringify(snapshot.eventStatus) + '});';
-      (doc.head || doc.documentElement).appendChild(script);
-      await new Promise((resolve, reject) => {
-        const deadline = Date.now() + 20000;
-        const check = () => {
-          try {
-            if (win.document.documentElement.dataset.oeVisitorReady === '1') resolve();
-            else if (Date.now() > deadline) reject(new Error('visitor runtime timeout'));
-            else setTimeout(check, 2);
-          } catch (error) { reject(error); }
-        };
-        check();
-      });
-      if (doc.body) doc.body.dataset.oeReady = '1';
+      if (!ack?.state) throw new Error('empty visitor state');
+      await mountVisitorPreview(frame, {state: ack.state, eventStatus: ack.eventStatus});
       hideLoading();
     } catch (error) {
       console.warn('[OnlyEvent preview]', error);

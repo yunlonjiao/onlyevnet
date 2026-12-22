@@ -13,9 +13,9 @@ import {venueMapList,mapCarouselMarkup,bindMapCarousels} from '/studio/renderer/
 import {catalogueBookData,mountCatalogueBook} from '/studio/renderer/catalogue-book-lazy.js';
 import {ticketMarkup,guestMarkup,scheduleMarkup,updateMarkup,sponsorMarkup,guideMarkup,communityMarkup,mapLinkMarkup} from '/studio/renderer/ip-only-component-adapters-lazy.js';
 import {createImageLightbox} from '/studio/renderer/image-lightbox.js';
-export function createCollections({qs:$,qsa:qa,escapeHtml:esc,getState,getMode,send}){
+export function createCollections({qs:$,qsa:qa,escapeHtml:esc,getState,getMode,send,interactive=true}){
   const mount=(name,fallback)=>$('[data-oe-mount="'+name+'"]')||(fallback?$(fallback):null);
-  const renderBooths=createBoothDirectory({getState,getMode,mount,field,esc,send,enhanceImages,bindStreetFilter});
+  const renderBooths=createBoothDirectory({getState,getMode,mount,field,esc,send,enhanceImages,bindStreetFilter,interactive});
   const {renderCustomPages,renderOptionalPages}=createCustomPageRenderer({getState,getMode,$,qa,esc,field,externalHref});
 
   function enhanceImages(){
@@ -134,7 +134,7 @@ export function createCollections({qs:$,qsa:qa,escapeHtml:esc,getState,getMode,s
           '<div class="timetable-main"><div class="timetable-kicker"><span>VENUE</span>'+field('schedule.'+i+'.stage',area,'span')+'</div>'+field('schedule.'+i+'.title',x.title,'b')+field('schedule.'+i+'.detail',x.detail||'','p','oe-secondary-copy')+guestHtml+setlistHtml+
           ((planLink||reg)?'<div class="timetable-links">'+planLink+reg+'</div>':'')+'</div></article>';
       }).join('');
-      detail.querySelectorAll('.timetable-row[data-oe-item="schedule"]').forEach(row=>row.addEventListener('click',e=>{
+      if(interactive)detail.querySelectorAll('.timetable-row[data-oe-item="schedule"]').forEach(row=>row.addEventListener('click',e=>{
         if(getMode()!=='edit'||e.target.closest?.('[data-oe-field],a,button,input,select,textarea,label'))return;
         e.preventDefault();e.stopPropagation();
         send?.({type:'OE_SELECT_ITEM',collection:'schedule',index:Number(row.dataset.oeIndex)});
@@ -242,7 +242,7 @@ export function createCollections({qs:$,qsa:qa,escapeHtml:esc,getState,getMode,s
     // Guest cards open the complete guest inspector. Keep independent link
     // controls navigable; image clicks select the guest rather than the generic
     // image field inspector, because photo editing is already in that panel.
-    box.querySelectorAll('[data-oe-item="guests"]').forEach(card=>card.addEventListener('click',e=>{
+    if(interactive)box.querySelectorAll('[data-oe-item="guests"]').forEach(card=>card.addEventListener('click',e=>{
       if(getMode()!=='edit'||e.target.closest?.('[data-oe-field],.guest-appearances a,.guest-related-links a,.guest-platforms a'))return;
       e.preventDefault();e.stopPropagation();
       send?.({type:'OE_SELECT_ITEM',collection:'guests',index:Number(card.dataset.oeIndex)});
@@ -325,6 +325,7 @@ export function createCollections({qs:$,qsa:qa,escapeHtml:esc,getState,getMode,s
     }
   }
   function renderProductSpotlight(){
+    if(!interactive)return;
     const state=getState();
     const heroCarousel=mount('hero-carousel');
     if(heroCarousel)mountHeroCarousel(heroCarousel,state,{autoplay:getMode()!=='edit',esc});
@@ -366,6 +367,7 @@ export function createCollections({qs:$,qsa:qa,escapeHtml:esc,getState,getMode,s
     },true);
   }
   function renderCatalogueBook(){
+    if(!interactive)return;
     const state=getState(),box=mount('catalogue-book');if(!box)return;
     if(state.presentationProfile?.catalogueBook===false){box.innerHTML='';return}
     mountCatalogueBook(box,{...catalogueBookData(state),editable:getMode()==='edit'},{storageKey:'oe-catalogue:'+String(state.projectId||state.eventName||'event')});
@@ -445,7 +447,7 @@ export function createCollections({qs:$,qsa:qa,escapeHtml:esc,getState,getMode,s
       if(no&&no.parentElement){no.parentElement.insertBefore(tag,no);}
       else{(card.querySelector('.booth-card-head')||card).prepend(tag);}
     });
-    if(window.__oeStreetBound!=='1'){
+    if(interactive&&window.__oeStreetBound!=='1'){
       window.__oeStreetBound='1';
       document.addEventListener('click',e=>{
         const pick=e.target.closest?.('[data-street-pick]');

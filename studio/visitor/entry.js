@@ -20,6 +20,13 @@ export function mountVisitor(options={}){
   if(eventStatus==='ended')doc.querySelectorAll('.ticket-purchase-link,.nav>.wrap>.btn').forEach(el=>el.remove());
   const cleanups=[];
   let destroyed=false;
+  let readySettled=false,resolveReady,rejectReady;
+  const ready=new Promise((resolve,reject)=>{resolveReady=resolve;rejectReady=reject});
+  const settleReady=error=>{
+    if(readySettled)return;
+    readySettled=true;
+    if(error)rejectReady(error);else resolveReady();
+  };
   const listen=(type,fn,opts)=>{doc.addEventListener(type,fn,opts);cleanups.push(()=>doc.removeEventListener(type,fn,opts));};
   const addListener=(target,type,fn,opts)=>{if(!target)return;target.addEventListener(type,fn,opts);cleanups.push(()=>target.removeEventListener(type,fn,opts));};
       const $=s=>doc.querySelector(s),qa=s=>[...doc.querySelectorAll(s)],S=state;
@@ -37,7 +44,12 @@ export function mountVisitor(options={}){
 void import('./features.js').then(({mountVisitorFeatures})=>{
   if(destroyed)return null;
   return mountVisitorFeatures({doc,$,S,eventStatus,cleanups,addListener,isActive:()=>!destroyed});
-}).then(result=>{if(!destroyed){result?.measureType?.();document.documentElement.dataset.oeVisitorReady='1';}}).catch(error=>console.error('[OnlyEvent visitor features]',error));
+}).then(result=>{
+  if(destroyed){settleReady();return;}
+  result?.measureType?.();
+  document.documentElement.dataset.oeVisitorReady='1';
+  settleReady();
+}).catch(error=>{console.error('[OnlyEvent visitor features]',error);settleReady(error);});
       const homeSections=[["tickets","tickets"],["map-home","map"],["participation","activities"],["schedule-home","activities"],["community","community"],["sponsors","sponsors"]];
       if(isInlineVisitorTemplate(doc.documentElement.dataset.oeTemplate)){
         standalone.splice(standalone.indexOf("activities"),1);
@@ -170,6 +182,7 @@ void import('./features.js').then(({mountVisitorFeatures})=>{
       if(loader){
         if(entry.enabled===false){loader.remove()}
         else{
+          if(!loader.classList.contains("cc-entry"))doc.documentElement.classList.add("oe-entry-preview");
           const key="oe-memorial-ticket:"+String(S.projectId||S.eventName||"default");
           let no="";
           try{no=localStorage.getItem(key)||""}catch(error){console.warn('[OnlyEvent]',error)}
@@ -201,5 +214,6 @@ void import('./features.js').then(({mountVisitorFeatures})=>{
     for(const off of cleanups.splice(0).reverse()){
       try{off()}catch(error){console.warn('[OnlyEvent]',error)}
     }
-  }};
+    settleReady();
+  },ready};
 }

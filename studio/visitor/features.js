@@ -1,10 +1,19 @@
 import {watchReadableType,applyReadableType} from '../renderer/readable-type.js';
+import {isGuestHomeTemplate} from './template-runtime.js';
 
 // Optional visitor features. Each renderer module is imported only when its
 // mount target is present, so a template without the catalogue never fetches
 // the catalogue chunk in split builds.
 export async function mountVisitorFeatures({doc,$,S,eventStatus,cleanups,addListener,isActive=()=>true}){
   const escV=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const homeMotionTemplate=doc.documentElement.dataset.oeTemplate||S.templateId||'';
+  if(isGuestHomeTemplate(homeMotionTemplate)){
+    const {setupHomeMotion}=await import('../renderer/home-motion.js');
+    if(isActive()){
+      const motionObserver=setupHomeMotion(doc);
+      if(motionObserver)cleanups.push(()=>motionObserver.disconnect());
+    }
+  }
   const heroSrc=(matchMedia('(max-width:560px)').matches?(S.mobileHeroImage||S.heroImage):(S.heroImage||S.mobileHeroImage))||'';
   if(doc.querySelector('[data-map-carousel]')){
     const {bindMapCarousels}=await import('../renderer/map-carousel.js');

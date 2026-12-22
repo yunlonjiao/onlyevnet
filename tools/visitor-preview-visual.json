@@ -369,5 +369,91 @@
         "maxDiff": 0
       }
     }
+  },
+  "afterRenderOnlyVisitorPreview": {
+    "capturedAt": "2026-12-22",
+    "note": "15C-15D render-only renderer + direct Visitor Runtime; only 01/03 random spotlight/street differences remain.",
+    "diffFromBefore": {
+      "01-ip-only-1440.png": {
+        "changedGt3": 3716,
+        "ratio": 0.00287,
+        "maxDiff": 128
+      },
+      "01-ip-only-390.png": {
+        "changedGt3": 1578,
+        "ratio": 0.00479,
+        "maxDiff": 58
+      },
+      "02-scrapbook-1440.png": {
+        "changedGt3": 0,
+        "ratio": 0.0,
+        "maxDiff": 0
+      },
+      "02-scrapbook-390.png": {
+        "changedGt3": 0,
+        "ratio": 0.0,
+        "maxDiff": 0
+      },
+      "03-creator-market-1440.png": {
+        "changedGt3": 7376,
+        "ratio": 0.00569,
+        "maxDiff": 231
+      },
+      "03-creator-market-390.png": {
+        "changedGt3": 1441,
+        "ratio": 0.00438,
+        "maxDiff": 159
+      },
+      "04-creator-catalogue-1440.png": {
+        "changedGt3": 0,
+        "ratio": 0.0,
+        "maxDiff": 0
+      },
+      "04-creator-catalogue-390.png": {
+        "changedGt3": 0,
+        "ratio": 0.0,
+        "maxDiff": 0
+      },
+      "05-live-poster-1440.png": {
+        "changedGt3": 0,
+        "ratio": 0.0,
+        "maxDiff": 0
+      },
+      "05-live-poster-390.png": {
+        "changedGt3": 0,
+        "ratio": 0.0,
+        "maxDiff": 0
+      },
+      "06-band-live-1440.png": {
+        "changedGt3": 0,
+        "ratio": 0.0,
+        "maxDiff": 0
+      },
+      "06-band-live-390.png": {
+        "changedGt3": 0,
+        "ratio": 0.0,
+        "maxDiff": 0
+      },
+      "07-tea-party-1440.png": {
+        "changedGt3": 0,
+        "ratio": 0.0,
+        "maxDiff": 0
+      },
+      "07-tea-party-390.png": {
+        "changedGt3": 0,
+        "ratio": 0.0,
+        "maxDiff": 0
+      },
+      "08-birthday-1440.png": {
+        "changedGt3": 0,
+        "ratio": 0.0,
+        "maxDiff": 0
+      },
+      "08-birthday-390.png": {
+        "changedGt3": 0,
+        "ratio": 0.0,
+        "maxDiff": 0
+      }
+    }
   }
 }

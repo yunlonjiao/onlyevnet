@@ -34,3 +34,25 @@ test('split ESM artifacts keep optional feature code out of the visitor core chu
   }
   assert.ok(core.includes('/studio/renderer/directory-view.js'), 'shared renderer modules must keep their canonical URL');
 });
+
+test('visitor preview mounts directly without native API capture or takeover polling', () => {
+  const render = readFileSync(new URL('../../studio/render.html', import.meta.url), 'utf8');
+  const preview = readFileSync(new URL('../../studio/preview.html', import.meta.url), 'utf8');
+  const embed = readFileSync(new URL('../../studio/editor/studio-embed-visitor.js', import.meta.url), 'utf8');
+  const mount = readFileSync(new URL('../../studio/visitor/preview-mount.js', import.meta.url), 'utf8');
+  const main = readFileSync(new URL('../../studio/renderer/main.js', import.meta.url), 'utf8');
+  for (const token of ['__oeRecordedListeners', '__oeRecordedObservers', '__oeRecordedTimeouts',
+    '__oeRestoreListenerCapture', '__oeRestoreObserverCapture', '__oeRestoreTimerCapture',
+    'EventTarget.prototype.addEventListener=function', 'MutationObserver.prototype.observe=function']) {
+    assert.equal(render.includes(token), false, 'render.html still captures ' + token);
+  }
+  for (const source of [preview, embed]) {
+    assert.equal(source.includes('__oeRestoreListenerCapture'), false);
+    assert.equal(source.includes('__oeRecordedObservers'), false);
+    assert.equal(source.includes('OE_VISITOR_SNAPSHOT'), false);
+  }
+  assert.match(preview, /mountVisitorPreview\(frame/);
+  assert.match(embed, /mountVisitorPreview\(frame/);
+  assert.match(mount, /oe-visitor-ready/);
+  assert.match(main, /visitorOnly\?\{state,eventStatus:resolveLifecycleStatus\(state\)\}:\{\}/);
+});

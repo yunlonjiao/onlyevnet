@@ -219,7 +219,7 @@
     }
   },
   "after": {
-    "capturedAt": "2026-12-21T16:40:04.739Z",
+    "capturedAt": "2026-12-22T00:21:49.949Z",
     "sourceRoot": "C:\\Users\\32224\\Documents\\GitHub\\onlyevnet",
     "viewport": {
       "width": 1440,
@@ -228,210 +228,210 @@
     "note": "Local headless Chromium preview tab; 3 runs, median. loadingMs = until #pvLoading hidden; readyMs = until visitor body[data-oe-ready] attached.",
     "templates": {
       "01-ip-only": {
-        "loadingMsMedian": 409,
-        "readyMsMedian": 429,
-        "scriptResponses": 106,
-        "scriptBytes": 430259,
+        "loadingMsMedian": 313,
+        "readyMsMedian": 330,
+        "scriptResponses": 108,
+        "scriptBytes": 433762,
         "runs": [
           {
-            "loadingMs": 457,
-            "readyMs": 480,
-            "scriptResponses": 106,
-            "scriptBytes": 430259
+            "loadingMs": 362,
+            "readyMs": 372,
+            "scriptResponses": 108,
+            "scriptBytes": 433762
           },
           {
-            "loadingMs": 311,
-            "readyMs": 335,
-            "scriptResponses": 106,
-            "scriptBytes": 430259
+            "loadingMs": 313,
+            "readyMs": 330,
+            "scriptResponses": 108,
+            "scriptBytes": 433762
           },
           {
-            "loadingMs": 409,
-            "readyMs": 429,
-            "scriptResponses": 106,
-            "scriptBytes": 430259
+            "loadingMs": 310,
+            "readyMs": 326,
+            "scriptResponses": 108,
+            "scriptBytes": 433762
           }
         ]
       },
       "02-scrapbook": {
-        "loadingMsMedian": 439,
-        "readyMsMedian": 462,
-        "scriptResponses": 114,
-        "scriptBytes": 617048,
+        "loadingMsMedian": 400,
+        "readyMsMedian": 413,
+        "scriptResponses": 116,
+        "scriptBytes": 620551,
         "runs": [
           {
-            "loadingMs": 443,
-            "readyMs": 464,
-            "scriptResponses": 114,
-            "scriptBytes": 617048
+            "loadingMs": 353,
+            "readyMs": 365,
+            "scriptResponses": 116,
+            "scriptBytes": 620551
           },
           {
-            "loadingMs": 439,
-            "readyMs": 462,
-            "scriptResponses": 114,
-            "scriptBytes": 617048
+            "loadingMs": 429,
+            "readyMs": 453,
+            "scriptResponses": 116,
+            "scriptBytes": 620551
           },
           {
-            "loadingMs": 415,
-            "readyMs": 433,
-            "scriptResponses": 114,
-            "scriptBytes": 617048
+            "loadingMs": 400,
+            "readyMs": 413,
+            "scriptResponses": 116,
+            "scriptBytes": 620551
           }
         ]
       },
       "03-creator-market": {
-        "loadingMsMedian": 321,
-        "readyMsMedian": 337,
-        "scriptResponses": 111,
-        "scriptBytes": 504897,
+        "loadingMsMedian": 286,
+        "readyMsMedian": 296,
+        "scriptResponses": 113,
+        "scriptBytes": 508400,
         "runs": [
           {
-            "loadingMs": 373,
-            "readyMs": 394,
-            "scriptResponses": 111,
-            "scriptBytes": 504897
+            "loadingMs": 340,
+            "readyMs": 350,
+            "scriptResponses": 113,
+            "scriptBytes": 508400
           },
           {
-            "loadingMs": 304,
-            "readyMs": 322,
-            "scriptResponses": 111,
-            "scriptBytes": 504897
+            "loadingMs": 270,
+            "readyMs": 282,
+            "scriptResponses": 113,
+            "scriptBytes": 508400
           },
           {
-            "loadingMs": 321,
-            "readyMs": 337,
-            "scriptResponses": 111,
-            "scriptBytes": 504897
+            "loadingMs": 286,
+            "readyMs": 296,
+            "scriptResponses": 113,
+            "scriptBytes": 508400
           }
         ]
       },
       "04-creator-catalogue": {
-        "loadingMsMedian": 318,
-        "readyMsMedian": 334,
-        "scriptResponses": 112,
-        "scriptBytes": 518154,
+        "loadingMsMedian": 158,
+        "readyMsMedian": 171,
+        "scriptResponses": 114,
+        "scriptBytes": 521657,
         "runs": [
           {
-            "loadingMs": 303,
-            "readyMs": 321,
-            "scriptResponses": 112,
-            "scriptBytes": 518154
+            "loadingMs": 182,
+            "readyMs": 197,
+            "scriptResponses": 114,
+            "scriptBytes": 521657
           },
           {
-            "loadingMs": 351,
-            "readyMs": 367,
-            "scriptResponses": 112,
-            "scriptBytes": 518154
+            "loadingMs": 158,
+            "readyMs": 171,
+            "scriptResponses": 114,
+            "scriptBytes": 521657
           },
           {
-            "loadingMs": 318,
-            "readyMs": 334,
-            "scriptResponses": 112,
-            "scriptBytes": 518154
+            "loadingMs": 153,
+            "readyMs": 171,
+            "scriptResponses": 114,
+            "scriptBytes": 521657
           }
         ]
       },
       "05-live-poster": {
-        "loadingMsMedian": 410,
-        "readyMsMedian": 428,
-        "scriptResponses": 116,
-        "scriptBytes": 508806,
+        "loadingMsMedian": 362,
+        "readyMsMedian": 372,
+        "scriptResponses": 118,
+        "scriptBytes": 512309,
         "runs": [
           {
-            "loadingMs": 410,
-            "readyMs": 428,
-            "scriptResponses": 116,
-            "scriptBytes": 508806
+            "loadingMs": 335,
+            "readyMs": 345,
+            "scriptResponses": 118,
+            "scriptBytes": 512309
           },
           {
-            "loadingMs": 333,
-            "readyMs": 350,
-            "scriptResponses": 116,
-            "scriptBytes": 508806
+            "loadingMs": 414,
+            "readyMs": 433,
+            "scriptResponses": 118,
+            "scriptBytes": 512309
           },
           {
-            "loadingMs": 432,
-            "readyMs": 448,
-            "scriptResponses": 116,
-            "scriptBytes": 508806
+            "loadingMs": 362,
+            "readyMs": 372,
+            "scriptResponses": 118,
+            "scriptBytes": 512309
           }
         ]
       },
       "06-band-live": {
-        "loadingMsMedian": 423,
-        "readyMsMedian": 444,
-        "scriptResponses": 120,
-        "scriptBytes": 503226,
+        "loadingMsMedian": 321,
+        "readyMsMedian": 333,
+        "scriptResponses": 122,
+        "scriptBytes": 506729,
         "runs": [
           {
-            "loadingMs": 423,
-            "readyMs": 444,
-            "scriptResponses": 120,
-            "scriptBytes": 503226
+            "loadingMs": 308,
+            "readyMs": 323,
+            "scriptResponses": 122,
+            "scriptBytes": 506729
           },
           {
-            "loadingMs": 419,
-            "readyMs": 438,
-            "scriptResponses": 120,
-            "scriptBytes": 503226
+            "loadingMs": 324,
+            "readyMs": 339,
+            "scriptResponses": 122,
+            "scriptBytes": 506729
           },
           {
-            "loadingMs": 431,
-            "readyMs": 448,
-            "scriptResponses": 120,
-            "scriptBytes": 503226
+            "loadingMs": 321,
+            "readyMs": 333,
+            "scriptResponses": 122,
+            "scriptBytes": 506729
           }
         ]
       },
       "07-tea-party": {
-        "loadingMsMedian": 337,
-        "readyMsMedian": 351,
-        "scriptResponses": 115,
-        "scriptBytes": 503247,
+        "loadingMsMedian": 289,
+        "readyMsMedian": 298,
+        "scriptResponses": 117,
+        "scriptBytes": 506750,
         "runs": [
           {
-            "loadingMs": 307,
-            "readyMs": 322,
-            "scriptResponses": 115,
-            "scriptBytes": 503247
+            "loadingMs": 281,
+            "readyMs": 290,
+            "scriptResponses": 117,
+            "scriptBytes": 506750
           },
           {
-            "loadingMs": 361,
-            "readyMs": 378,
-            "scriptResponses": 115,
-            "scriptBytes": 503247
+            "loadingMs": 322,
+            "readyMs": 333,
+            "scriptResponses": 117,
+            "scriptBytes": 506750
           },
           {
-            "loadingMs": 337,
-            "readyMs": 351,
-            "scriptResponses": 115,
-            "scriptBytes": 503247
+            "loadingMs": 289,
+            "readyMs": 298,
+            "scriptResponses": 117,
+            "scriptBytes": 506750
           }
         ]
       },
       "08-birthday": {
-        "loadingMsMedian": 416,
-        "readyMsMedian": 433,
-        "scriptResponses": 116,
-        "scriptBytes": 509784,
+        "loadingMsMedian": 398,
+        "readyMsMedian": 409,
+        "scriptResponses": 118,
+        "scriptBytes": 513287,
         "runs": [
           {
-            "loadingMs": 409,
-            "readyMs": 427,
-            "scriptResponses": 116,
-            "scriptBytes": 509784
-          },
-          {
-            "loadingMs": 451,
-            "readyMs": 469,
-            "scriptResponses": 116,
-            "scriptBytes": 509784
+            "loadingMs": 398,
+            "readyMs": 409,
+            "scriptResponses": 118,
+            "scriptBytes": 513287
           },
           {
             "loadingMs": 416,
-            "readyMs": 433,
-            "scriptResponses": 116,
-            "scriptBytes": 509784
+            "readyMs": 430,
+            "scriptResponses": 118,
+            "scriptBytes": 513287
+          },
+          {
+            "loadingMs": 316,
+            "readyMs": 333,
+            "scriptResponses": 118,
+            "scriptBytes": 513287
           }
         ]
       }
@@ -440,19 +440,19 @@
   "summary": {
     "loadingMsMedian": [
       358,
-      384
+      316
     ],
     "readyMsMedian": [
       383,
-      402
+      328
     ],
     "scriptResponses": [
       111,
-      114
+      116
     ],
     "scriptBytes": [
       499632,
-      511928
+      515431
     ]
   },
   "previousAttempt": {
@@ -676,21 +676,22 @@
   "beforeRecheckSummary": {
     "loadingMsMedian": [
       340,
-      384
+      316
     ],
     "readyMsMedian": [
       360,
-      402
+      328
     ],
     "scriptResponses": [
       111,
-      114
+      116
     ],
     "scriptBytes": [
       499632,
-      511928
+      515431
     ]
   },
   "preloadNote": "After early module preload + legacy observer/timer cleanup; same-session baseline recheck included.",
-  "pollingNote": "Readiness poll interval reduced 20ms -> 2ms."
+  "pollingNote": "Readiness poll interval reduced 20ms -> 2ms.",
+  "renderOnlyNote": "After 15C-15D: renderer renders DOM only; Visitor Runtime mounts directly once; no native API capture; runtime.ready event instead of polling."
 }

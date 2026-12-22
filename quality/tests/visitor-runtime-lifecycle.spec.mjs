@@ -101,3 +101,25 @@ test('destroy clears catalogue hooks and a second mount restores them', async ({
   }
   expect(errors).toEqual([]);
 });
+
+test('independent preview exposes a ready promise and has no legacy capture globals', async ({page}) => {
+  await page.goto('/studio/preview.html?template=01-ip-only&project=visitor-ready-contract');
+  await expect(page.locator('#pvLoading')).toBeHidden({timeout:15000});
+  const result = await page.evaluate(async () => {
+    const win = document.querySelector('#previewFrame').contentWindow;
+    const doc = win.document;
+    const runtime = win.__oePreviewRuntime;
+    await runtime.ready;
+    return {
+      hasRuntime: !!runtime,
+      destroy: typeof runtime.destroy,
+      readyResolved: true,
+      visitorReady: doc.documentElement.dataset.oeVisitorReady,
+      bodyReady: doc.body.dataset.oeReady,
+      captureGlobals: typeof win.__oeRecordedListeners,
+      hasGateClass: doc.documentElement.classList.contains('oe-entry-preview')
+    };
+  });
+  expect(result).toEqual({hasRuntime: true, destroy: 'function', readyResolved: true,
+    visitorReady: '1', bodyReady: '1', captureGlobals: 'undefined', hasGateClass: true});
+});

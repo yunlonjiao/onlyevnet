@@ -1,5 +1,5 @@
 import {activityMarkup} from '/studio/renderer/ip-only-component-adapters-lazy.js';
-export function createParticipation({qs:$,escapeHtml:esc,getState,getMode,send}){
+export function createParticipation({qs:$,escapeHtml:esc,getState,getMode,send,interactive=true}){
   const mount=(name,fallback)=>document.querySelector('[data-oe-mount="'+name+'"]')||(fallback?$(fallback):null);
   const externalHref=value=>{const raw=String(value||'').trim();if(!raw)return '';if(/^https?:\/\//i.test(raw))return raw;if(/^www\./i.test(raw)||/^[\w.-]+\.[a-z]{2,}(?:[\/:?#]|$)/i.test(raw))return 'https://'+raw;return ''};
 
@@ -77,7 +77,7 @@ export function createParticipation({qs:$,escapeHtml:esc,getState,getMode,send})
         '</div>'+image+
       '</article>';
     }).join('');
-    page?.querySelectorAll('[data-oe-item="participation"]').forEach(card=>card.addEventListener('click',e=>{
+    if(interactive)page?.querySelectorAll('[data-oe-item="participation"]').forEach(card=>card.addEventListener('click',e=>{
       if(getMode()!=='edit'||e.target.closest?.('[data-oe-field],a[href],input,select,textarea,label'))return;
       e.preventDefault();e.stopPropagation();
       send?.({type:'OE_SELECT_ITEM',collection:'participation',index:Number(card.dataset.oeIndex)});

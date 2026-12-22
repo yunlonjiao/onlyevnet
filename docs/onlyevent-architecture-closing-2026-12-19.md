@@ -648,3 +648,74 @@
   - 首屏时间仍比同会话 baseline 高约 10–15%，残余主要来自旧 renderer 先渲染 + visitor features 二次挂载/measure。
   - 动画时序/loader 逐帧对照未单独做；已有入口动画相关浏览器测试通过。
   - 视觉截图 01/03 会因随机 spotlight/street 内容变化；02 回归已修复并消除。
+## 37. 第二阶段 15C–15D · 纯页面渲染 + 单一 Visitor Runtime（2026-12-22）
+
+### 改了什么
+
+- `renderer/main.js` 以 URL `visitorPreview=1` 识别 render-only 模式：
+  - 不启动旧 `refreshPublication` interval、`watchReadableType` observer、`watchImages` observer；
+  - 不调用 `bindEditorEvents`、`bindEntryTicket`、`runtime.initRuntime`、`previewEntry`；
+  - 不注册旧 `popstate` 与 `#top` scroll listener；
+  - `OE_INIT_ACK` 携带 `state + eventStatus`；删除不再使用的 `OE_VISITOR_SNAPSHOT` 协议。
+  - `visitorPreview` 仍调用 `fields.setMode('preview')`、renderCollections、router/可访问性 DOM 更新；
+    旧 visitor 交互不再绑定。
+- 渲染/交互边界参数化：
+  - `collections.js` 增加 `interactive`（默认 true）：render-only 时只负责 tickets/schedule/guests/
+    directory/… DOM；跳过 schedule/guests 点击监听、旧 street 文件事件；`renderProductSpotlight` 与
+    `renderCatalogueBook` 直接交给 Visitor features 挂载。
+  - `booth-directory.js` 增加 `interactive`：innerHTML 后只生成 street filter DOM 后返回，不再创建
+    AbortController/54 个监听器。
+  - `participation.js` 增加 `interactive`：render-only 不绑定编辑选中监听。
+- 动画生命周期：
+  - 新增 `renderer/home-motion.js`，`setupHomeMotion` 返回 IntersectionObserver，编辑路径由 main
+    持有，Visitor features 在 02 模板挂载时创建并在 destroy 中断开；模板能力判断使用既有
+    `isGuestHomeTemplate`，不新增共享模板字面量。
+- `visitor/entry.js`：
+  - 返回 `{destroy, ready}`；`ready` 在 feature 模块和 readable-type measure 后 resolve；
+  - loader 可见的 `oe-entry-preview` class 由 Visitor Runtime 自己设置（非 cc-entry loader），不再依赖
+    ｜旧 `previewEntry`。
+- 移除接管机制：
+  - `studio/render.html` 删除对 `EventTarget.prototype.addEventListener`、`MutationObserver.prototype.observe`、
+    `window.setTimeout/setInterval` 的全局捕获/还原。
+  - `studio/preview.html` 不再取 snapshot、不再移除旧 listeners/observers/timers、不再 2ms 轮询；
+    使用新 `studio/visitor/preview-mount.js` 的 ready 事件（并监听失败事件）。
+  - `studio/editor/studio-embed-visitor.js` 变成 ACK → `mountVisitorPreview()` 的薄桥；
+  - `preview-mount.js` 通过动态 import 注入 Visitor Runtime，避免 sync-web 把脚本字符串误判为
+    editor 首屏静态依赖（预算从 13 → 3）。
+- 测试/守卫：
+  - `visitor-runtime-bundle.test.mjs` 新增“无原生 API 捕获/无 snapshot takeover/有 ready 事件”守卫；
+  - `visitor-runtime-lifecycle.spec.mjs` 增加 preview `runtime.ready`、无 capture 全局断言；
+  - `check-renderer-contract.mjs` 允许 `createCollections({...rendererContext,send,interactive:!visitorOnly})`
+    的显式参数。
+
+### 旧监听器清单（改造前记录到的旧 main 绑定，供对照）
+
+- 01: 77 个 addEventListener：readable-type 1、editor-bridge 4、main 6、collections 8、
+  booth-directory 54、participation 4。
+- 02: 73；03: 85（street-spotlight 2）；04: 46（catalogue-book 34）；05–08: 18。
+- 另：main 的 `setInterval(refreshPublication)`、`watchReadableType` observer、`watchImages` observer、
+  `oeMotionObserver`、entry gate/skip listener、readyPing interval + 30s timeout 等；
+  runtime.initRuntime 的 reveal/stamp observers + pin click listeners。
+- 旧 `renderer/main.js` 在 preview 模式下两条路径曾先绑定再被这些方法清理；render-only 模式现在不创建它们。
+
+### 验收结果
+
+- 全量浏览器回归：**388 通过**（103 / 110 / 90 / 85；新增 1 个 lifecycle 测试），23.2 分钟，0 失败。
+- 静态门禁全通过（architecture/css ratchet/dup/typecheck 系列/contract）；unit **174 通过**；
+  `build-visitor-runtime.mjs --check`；cloud **71 通过** + cloud npm test。
+- 预览性能（`measure-preview-load.mjs`，3 次中位）：loading 358→316ms（**-12%**），
+  ready 383→328ms（**-14%**）；同会话 baseline recheck 340/360 → 316/328，仍优于 baseline。
+  script 请求 111→116、字节 499,632→515,431（+3.2%）。`tools/visitor-preview-load.json` 已更新。
+- 视觉：16 张截图对照仍只有 01/03 的 4 张随机 spotlight/street 内容差异，其他 12 张完全一致；
+  02 手机端 readable-type 回归保持修复。`tools/visitor-preview-visual.json` 增加
+  `afterRenderOnlyVisitorPreview`。
+- 本地静态服务 + 实时 preview/embed 交互均已手工 probe：`__oePreviewRuntime` 存在、`ready` resolve、
+  无 `__oeRecorded*`、`oe-entry-preview` class 存在且 gate 可用。
+
+### 仍未闭环（下一步 15E）
+
+- mobile hide 的 `OE_SET_MODE preview` 仍走旧 preview binding；仅 `/preview` 与 `embed=preview` 改成
+  直接挂载 Visitor Runtime。编辑器 live iframe 仍为旧 main + editor bridge。
+- 纯渲染部分仍在 main.js 内，多用 interactive 条件分支；尚未抽出单独 renderer entry 文件。
+- 动画/loader 只有既有浏览器测试与截图覆盖，无逐帧/录屏专项。
+- `OE_INLINE_VISITOR` 拆包仍由 earlier 结构守卫约束；本轮未增加单 HTML 按模板裁剪的产物分析。
