@@ -1162,3 +1162,15 @@
   cloud npm test **71** + budgets（动态 style chunk 构建正常）。
 - 备注：此里程碑只说明 shared studio code 不再直接硬编码 template id；template 层仍有
   ip-only-component-adapters（35 分支）与 template-style-plan（8 keys）的多模板模块，19B 注册化/按模板拆分仍待做。
+## 69. 19B（继续）· quick-access / map-link 组件改为模板注册表（2026-12-22）
+
+- 新增两个模板层注册表（内容冻结 `Object.freeze`）：
+  - `studio/templates/component-adapters/quick-markup-registry.js`（8 个模板/历史变体 renderer）
+  - `studio/templates/component-adapters/map-link-registry.js`（9 个 renderer）
+- `templates/ip-only-component-adapters.js` 的 `quickMarkup` / `mapLinkMarkup` 不再写 if-id 链：
+  统一拼公用 link/item attrs 后调用 `quickMarkupAdapterFor(id)` / `mapLinkAdapterFor(id)`，未注册时保留 kimetsu fallback；
+  base 模板继续返回空串，原输出逐分支保持。
+- 新增 `component-adapter-registry.test.mjs`：注册表冻结/键集/fallback/base 行为与输出，unit **193 通过**。
+- 验证：typecheck；component-adapters / template-component-systems / template-parity / template-03-unified **19 通过**；
+  cloud npm test **71** + budgets。
+- 19B 剩余：适配器模块其余 10 个组件函数仍含模板分支；本轮的 2 个组件已完成真正的按模板 registry 分发。
