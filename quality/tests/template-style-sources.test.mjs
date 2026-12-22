@@ -32,7 +32,7 @@ test('template CSS files are canonical for every generated style export',async()
     assert.match(source,/from '\.\.\/\.\.\/shared\/visual-core\.js'/,'shared visual core must not be duplicated for '+id);
   }
   const shared=await import(new URL('../../studio/templates/shared/visual-core.js',import.meta.url));
-  assert.equal(shared.visualCoreStyle.length,25700);
+  assert.equal(shared.visualCoreStyle.length,25765);
   assert.ok(!shared.visualCoreStyle.includes('__REDUCED_MOTION_STYLE__'));
   for(const [name,file] of [['baseStyle','base.js'],['componentsStyle','components.js'],['featuresStyle','features.js'],['homepageStyle','homepage.js'],['pagesStyle','pages.js'],['ticketArtStyle','ticket-art.js']]){
     const mod=await import(new URL('../../studio/templates/02-scrapbook/styles/'+file,import.meta.url));

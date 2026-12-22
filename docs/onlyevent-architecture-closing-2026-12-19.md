@@ -1573,3 +1573,12 @@
   旧收口日志继续 append-only 作为证据档案。
 - 该页明确：检查数采用最新 full check（unit 216 / browser 421 / cloud 73）；mode switch 大项目 fallback；24A 拆分模块清单；CSS fix 57 rules。
 - 30A 只是权威说明整理第一步；30B 最终复审需在剩余 23A/25B/26B/27B/28B-C/29A-B 收口后更新完成度。
+
+## 114. 29B · 八模板 reduced-motion 审计；修复 sticker float 动画（2026-12-23）
+
+- 新增 `quality/tests/visitor-reduced-motion-all.spec.mjs`：逐套 8 模板加载 preview，断言 prefers-reduced-motion: reduce、visitorReady、无 duration>100ms 的活跃 CSS animation。
+- 首次运行暴露 template01 的 `.sticker{animation:float 4.5s ... infinite}` 在 reduce 下仍运行；修复 `studio/templates/shared/visual-foundation.css`：
+  `@media(prefers-reduced-motion:reduce){.sticker{animation:none}}`，重新生成 shared/generated.js 与相关 CSS artifact。
+- 重跑：新 spec **1 passed**；visual-baseline **16 passed**（53 screenshots 全部通过）；unit **216**；
+  css baseline 重新捕获（14 个 runtimeStyleBytes 更新，fresh check OK；snapshot 的 computed 字段未变）。
+- 29B 剩余：其它模板特有动画（carousel、catalogue、spotlight、street、map 等）逐帧/录屏验证尚需补齐；本轮完成 reduced-motion 可访问性全模板审计和修复。

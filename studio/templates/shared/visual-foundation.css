@@ -305,6 +305,7 @@ a{
   box-shadow:7px 7px 0 var(--ink);
   animation:float 4.5s ease-in-out infinite;
 }
+@media(prefers-reduced-motion:reduce){.sticker{animation:none}}
 .s1{
   right:-8px;
   top:48px;
