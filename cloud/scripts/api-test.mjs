@@ -730,6 +730,27 @@ test('a failed publication batch leaves the previously served page and history i
   assert.deepEqual((await call(env,site+'/versions',{token,project})).data.versions,[]);
 });
 
+test('a post-commit history trim failure does not turn a committed publish into an error',async()=>{
+  const env=createEnv(), {token}=await signUp(env,'publish-post-commit');
+  const project=await newProject(env,token,'提交后维护');
+  const request=(path,method,body)=>call(env,path,{token,project,method,body});
+  const created=await request('/api/sites','POST',{slug:'post-commit-demo',html:'edition 0'});
+  assert.equal(created.status,201);
+  const site='/api/sites/'+created.data.site.id;
+  for(let n=1;n<=5;n++)assert.equal((await request(site,'PUT',{html:'edition '+n,stages:[]})).status,200);
+  const prepare=env.DB.prepare.bind(env.DB);
+  env.DB.prepare=sql=>{
+    if(String(sql).includes('LIMIT -1 OFFSET 5'))throw new Error('simulated post-commit history trim failure');
+    return prepare(sql);
+  };
+  let result;
+  try { result=await request(site,'PUT',{html:'edition 6 committed',stages:[]}); }
+  finally { env.DB.prepare=prepare; }
+  assert.equal(result.status,200);
+  assert.equal(result.data.ok,true);
+  assert.match(await call(env,'/',{host:'post-commit-demo.onlyevent.cn'}).then(r=>r.data),/edition 6 committed/);
+});
+
 test('concurrent imports share one project per local id and organizer',async()=>{
   const env=createEnv(), {token}=await signUp(env,'local-import');
   const create=()=>call(env,'/api/projects',{method:'POST',token,body:{name:'Import',localProjectId:'same'}});

@@ -1513,3 +1513,10 @@
 - 验证：unit **215**；booth-navigation + lifecycle + export-trims + animation-frames **26 通过**；cloud **71** + budgets OK。
 - 24A 业务域拆分完成：wishlist / entry-animation / activities / navigation / directory / media 均为独立模块；
   entry 仅保留装配、事件委托与共享 helper；features/lifecycle 仍由原有调用入口持有。
+## 106. 28A · 发布提交后的维护失败不再伪装成发布失败（2026-12-23）
+
+- `cloud/src/sites/publish.js`：D1 batch 已提交后，`trimHistory` 与 `purgeSiteCache` 分别 try/catch + console.warn，不再被外层 catch
+  当作发布失败返回；响应仍为已提交的 site 成功结果（未新增自动重试/补偿任务）。
+- 新增 cloud api-test：连续 6 个版本后，注入 `trimHistory` SELECT 抛错，断言 PUT 发布仍 200/ok 且新 HTML 已可访问。
+- cloud npm test：**72 通过**（+1；post-commit history trim failure test），budgets/config/check OK。
+- 28A 仍待补：cache purge 失败路径、并发发布/删除、连续发布、历史恢复、图片资源引用的专项验证；本轮只修提交后历史整理语义。

@@ -114,12 +114,19 @@ async function publish(req, env, siteId) {
       await releasePages(env,uploaded);
       return json({ok:false,code:'PROJECT_STATE_CHANGED',error:'项目刚刚被移入回收站或已发生变化，请刷新后重试。'},409);
     }
-    if (current) await trimHistory(env,targetId);
+    // The new page/version is already committed. History trimming and cache
+    // purging are post-commit maintenance and must not turn that success into
+    // a reported publish failure; log them for follow-up instead.
+    if (current) {
+      try { await trimHistory(env,targetId); }
+      catch (maintenanceError) { console.warn('[publish] history trim failed after commit',maintenanceError); }
+    }
     const names = new Set([saved.slug]);
     if (aliasIndex !== undefined) {
       for (const row of committed[aliasIndex].results) names.add(row.old_slug);
     }
-    await Promise.all([...names].map(name => purgeSiteCache(req,env,name)));
+    try { await Promise.all([...names].map(name => purgeSiteCache(req,env,name))); }
+    catch (maintenanceError) { console.warn('[publish] cache purge failed after commit',maintenanceError); }
     return json({ok:true,site:{
       id:targetId, project_id:project.id, ...saved, url:publicUrl(env,saved.slug,req)
     }},current ? 200 : 201);
