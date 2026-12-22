@@ -2,15 +2,15 @@
 // object; this module makes the ownership explicit so new fields cannot silently
 // join the wrong concern, and gives new code a split/assemble view to migrate to.
 export const PROJECT_DOCUMENT_KEYS=Object.freeze([
-  'booths','customPages','date','edition','eventEndDateTime','eventName','eventStartDateTime','eventStatus',
+  'activityPresetVersion','booths','customPages','customPagesReset','date','edition','eventEndDateTime','eventName','eventStartDateTime','eventStatus',
   'eventStatusMode','featuredActivities','freewalk','guests','guide','itasha','location','modules',
   'navigationUrl','participation','projectId','ribbonItems','schedule','socialLinks','sponsors','tagline',
-  'ticketLinkLabel','ticketUrl','tickets','updates','venueMap'
+  'ticketLinkLabel','ticketUrl','tickets','updates','venueMap','guideSeedVersion','guestSeedVersion','guestTypeVersion'
 ]);
 export const PRESENTATION_KEYS=Object.freeze([
   'entryAnimation','heroFocalDesktop','heroFocalMobile','heroImage','heroTitle1','heroTitle2','heroTitle3',
-  'heroTitleAccentColor','heroTitleColor','heroTitleSize','mobileHeroImage','presentationProfile','seo',
-  'sticker1','sticker2','sticker3','templateId','theme'
+  'heroDisplayMode','heroTitleAccentColor','heroTitleColor','heroTitleSize','mobileHeroImage','paletteColor',
+  'presentationProfile','seo','sticker1','sticker2','sticker3','templateAppearance','templateId','theme'
 ]);
 export const SEPARATE_STATE_GROUPS=Object.freeze(['editorSession','syncState','publication','visitorState']);
 

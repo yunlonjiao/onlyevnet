@@ -28,3 +28,18 @@ test('splitProjectState / assembleProjectState preserve a state without loss', a
   assert.deepEqual(groups.extras,{futureField:{x:1}});
   assert.deepEqual(assembleProjectState(groups),state);
 });
+
+test('dynamically written presentation fields and persisted schema markers have explicit owners', () => {
+  const state={
+    paletteColor:'#123456',heroDisplayMode:'wide',templateAppearance:{'01-ip-only':{theme:'#fff'}},
+    activityPresetVersion:2,customPagesReset:1,guideSeedVersion:1,guestSeedVersion:1,guestTypeVersion:1,
+    futureField:'kept'
+  };
+  const groups=splitProjectState(state);
+  assert.deepEqual(Object.keys(groups.presentation).sort(),['heroDisplayMode','paletteColor','templateAppearance']);
+  assert.deepEqual(Object.keys(groups.projectDocument).sort(),[
+    'activityPresetVersion','customPagesReset','guestSeedVersion','guestTypeVersion','guideSeedVersion'
+  ]);
+  assert.deepEqual(groups.extras,{futureField:'kept'});
+  assert.deepEqual(assembleProjectState(groups),state);
+});
