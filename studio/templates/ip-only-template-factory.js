@@ -35,6 +35,7 @@ export function makeIpOnlyTemplate({
     sponsorRenderer:'sponsor.'+(structureProfile==='catalogue'?'tiered':'logo-wall'),
     engine:'onlyevent-studio-v8',
     renderer:id,
+    previewFallbackTemplateId:'08-birthday',
     presentationProfile:resolvedPresentation,
     studioPages,
     editor,

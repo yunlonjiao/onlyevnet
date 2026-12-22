@@ -159,7 +159,7 @@ function openEntryAnimationInspector(){entryAnimationUi.open()}
 function openStreetManager(){streetUi.open()}
 function openPageTool(tool){pageTool(tool)}
 const pageNavigation=createPageNavigation({
- $,getState:()=>state,getCurrentPage:()=>currentPage,setCurrentPage:page=>{if(page!==currentPage)historyRestore.clear();currentPage=page},getTemplate:()=>activeTemplate,pageLabel,customPageByKey,pageContentItems,PAGE_CONTENT_CONFIG,pageNavHtml,customPageNavHtml,escapeHtml:esc,syncContentCounts,openCustomPageItemsManager,openCollectionManager,openPageTool,send,checkpoint,commit:projectStore.commit,syncModuleControls:()=>syncModuleControls(),guestPageFallsBackHome:()=>activeTemplate.id==='02-scrapbook'
+ $,getState:()=>state,getCurrentPage:()=>currentPage,setCurrentPage:page=>{if(page!==currentPage)historyRestore.clear();currentPage=page},getTemplate:()=>activeTemplate,pageLabel,customPageByKey,pageContentItems,PAGE_CONTENT_CONFIG,pageNavHtml,customPageNavHtml,escapeHtml:esc,syncContentCounts,openCustomPageItemsManager,openCollectionManager,openPageTool,send,checkpoint,commit:projectStore.commit,syncModuleControls:()=>syncModuleControls(),guestPageFallsBackHome:()=>state.presentationProfile?.guestHome===true
 });
 const renderPageContentNav=pageNavigation.renderPageContentNav;
 const syncStudioPageUI=pageNavigation.syncStudioPageUI;
@@ -219,7 +219,7 @@ const openImageCropper=cropperController.open;
 cropperController.warm();
 initDeviceControls({$,canvas,setStudioDevice});
 function setPreview(next){
- if(next){openStudioPreviewTab({window,getState:()=>state,writeProjectState,toast,fallbackTemplateId:'08-birthday'});return}
+ if(next){openStudioPreviewTab({window,getState:()=>state,writeProjectState,toast,fallbackTemplateId:activeTemplate.previewFallbackTemplateId});return}
  toast('预览已在新标签打开；关闭预览标签页即可回到编辑');
 }
 $('#previewBtn').onclick=()=>setPreview(!preview);

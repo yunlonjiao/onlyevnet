@@ -1132,3 +1132,10 @@
   unit **192 通过**（+1）。
 - 验证：typecheck；浏览器 boot-state/cloud-boot-timeout/first-run **7 通过**；cloud npm test **71** + budgets。
 - 20A 仍剩：`openTemplateDraft` 在 parse 阶段的调用仍由 boot/cloud-bootstrap 保留（已统一从 history-compat 导入），大迁移函数内部更多版本步骤未拆表。
+## 66. 19A 收尾 · app.js 最后两处 template-id 移除（2026-12-22）
+
+- `app.js` `guestPageFallsBackHome` 改读 `state.presentationProfile.guestHome`（与 visitor/router 能力一致）。
+- `openStudioPreviewTab` fallbackTemplateId 不再在 app 硬编码 `'08-birthday'`：模板工厂元数据提供
+  `previewFallbackTemplateId:'08-birthday'`，app 从 activeTemplate 读取；避免为常量新增 import（app 仍 284 行/70 imports at ceiling）。
+- architecture shared template-id literals **45 → 43**，基线已下调。当前剩余 43：component adapters 35 + template-style-plan 8。
+- 验证：unit **192**；typecheck/architecture；template-02-scrapbook + template-switch **44 通过**；cloud npm test **71** + budgets。
