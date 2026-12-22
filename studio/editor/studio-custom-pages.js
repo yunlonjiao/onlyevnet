@@ -1,3 +1,4 @@
+import {patchFieldCommand,replaceStateCommand} from '../shared/project-commands.js';
 export function createCustomPages(ctx){
   const { $, inspector, getState, getCurrentPage, customPageKey, customPageIndex, customPageFieldLabels, CUSTOM_PAGE_PRESETS, CUSTOM_PAGE_LAYOUTS, uid, checkpoint, save, send, setStudioPage, syncStudioPageUI, syncContentCounts, toast, showInspectorEmpty, bindInspectorStateInput, setInspector, esc, customPageRowsHtml, customPageSettingsHtml, customPageItemsPanelHtml, customPageItemInspectorHtml, escapeHtml } = ctx;
 function renderCustomPageRows(){
@@ -19,14 +20,14 @@ function moveCustomPage(pageId,dir){
  const pages=getState().customPages||[],index=customPageIndex(pageId),next=index+Number(dir||0);
  if(index<0||next<0||next>=pages.length||index===next)return;
  checkpoint();[pages[index],pages[next]]=[pages[next],pages[index]];
- save();renderCustomPageRows();send({type:'OE_REPLACE_STATE',state:getState()});
+ save();renderCustomPageRows();send(replaceStateCommand(getState()));
  syncStudioPageUI(getCurrentPage(),{openContent:false});
 }
 function createCustomPage(presetKey){
  const preset=CUSTOM_PAGE_PRESETS[presetKey]||CUSTOM_PAGE_PRESETS.custom;
  checkpoint();
  const page={id:uid('cp'),preset:presetKey,layout:CUSTOM_PAGE_LAYOUTS[presetKey]||'gallery',title:preset.title,eyebrow:preset.eyebrow,intro:'',ratio:preset.ratio||1.333333,items:[]};
- getState().customPages??=[];getState().customPages.push(page);save();renderCustomPageRows();send({type:'OE_REPLACE_STATE',state:getState()});
+ getState().customPages??=[];getState().customPages.push(page);save();renderCustomPageRows();send(replaceStateCommand(getState()));
  setStudioPage(customPageKey(page.id));
 }
 function removeCustomPage(pageId){
@@ -35,7 +36,7 @@ function removeCustomPage(pageId){
  const key=customPageKey(page.id);
  getState().customPages.splice(i,1);
  (getState().venueMap?.links||[]).forEach(link=>{if(link.target===key){link.target='activities';link.itemType='page';link.itemId=''}});
- save();renderCustomPageRows();send({type:'OE_REPLACE_STATE',state:getState()});syncContentCounts();
+ save();renderCustomPageRows();send(replaceStateCommand(getState()));syncContentCounts();
  if(getCurrentPage()===key)setStudioPage('home');
  toast('页面已删除，可使用撤销恢复');
 }
@@ -46,7 +47,7 @@ function openCustomPageSettings(pageId){
    let started=false;
    input.addEventListener('input',e=>{
      if(!started){checkpoint();started=true}
-     page[e.target.dataset.customPageField]=e.target.value;save();renderCustomPageRows();send({type:'OE_REPLACE_STATE',state:getState()});
+     page[e.target.dataset.customPageField]=e.target.value;save();renderCustomPageRows();send(replaceStateCommand(getState()));
      const title=document.querySelector('.canvas-title b');if(title&&getCurrentPage()===customPageKey(page.id))title.textContent=page.title||'专题页面';
    });
  });
@@ -64,13 +65,13 @@ function openCustomPageItemInspector(pageId,index){
  setInspector('专题内容',preset.itemTitle+' · '+(item.title||String(index+1)),customPageItemInspectorHtml(page,item,index,preset,esc));
  inspector.querySelectorAll('[data-custom-item-field]').forEach(input=>{
    let started=false;
-   input.addEventListener('input',e=>{if(!started){checkpoint();started=true}item[e.target.dataset.customItemField]=e.target.value;save();send({type:'OE_REPLACE_STATE',state:getState()});openCustomPageItemsManager(pageId,index)});
+   input.addEventListener('input',e=>{if(!started){checkpoint();started=true}item[e.target.dataset.customItemField]=e.target.value;save();send(replaceStateCommand(getState()));openCustomPageItemsManager(pageId,index)});
  });
  inspector.querySelectorAll('[data-custom-item-op]').forEach(btn=>btn.addEventListener('click',()=>mutateCustomPageItem(pageId,index,btn.dataset.customItemOp)));
  inspector.querySelector('[data-custom-item-image]')?.addEventListener('click',()=>{
    const input=$('#imageInput');input.dataset.path=path+'.image';input.dataset.returnCollection='custom:'+pageId;input.dataset.returnIndex=String(index);input.click();
  });
- inspector.querySelector('[data-custom-item-image-remove]')?.addEventListener('click',()=>{checkpoint();item.image='';save();send({type:'OE_REPLACE_STATE',state:getState()});openCustomPageItemInspector(pageId,index)});
+ inspector.querySelector('[data-custom-item-image-remove]')?.addEventListener('click',()=>{checkpoint();item.image='';save();send(replaceStateCommand(getState()));openCustomPageItemInspector(pageId,index)});
 }
 function mutateCustomPageItem(pageId,index,op){
  const page=getState().customPages?.[customPageIndex(pageId)];if(!page)return;page.items??=[];checkpoint();
@@ -82,7 +83,7 @@ function mutateCustomPageItem(pageId,index,op){
    page.items.splice(index,1);index=Math.min(index,page.items.length-1)
  }
  if(op==='add'){page.items.splice(index+1,0,{id:uid('ci'),title:'',meta:'',text:'',image:'',url:''});index++}
- save();send({type:'OE_REPLACE_STATE',state:getState()});openCustomPageItemsManager(pageId,index);
+ save();send(replaceStateCommand(getState()));openCustomPageItemsManager(pageId,index);
  if(index>=0&&page.items[index])openCustomPageItemInspector(pageId,index);else showInspectorEmpty();
 }
   return {renderCustomPageRows,openCustomPageCreator,moveCustomPage,createCustomPage,openCustomPageSettings,openCustomPageItemsManager,openCustomPageItemInspector,mutateCustomPageItem};

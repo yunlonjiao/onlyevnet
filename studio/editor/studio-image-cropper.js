@@ -1,3 +1,4 @@
+import {patchFieldCommand,replaceStateCommand} from '../shared/project-commands.js';
 import {readStatePath,imageTwinPath} from './studio-image-variants.js';
 import {editorContractFor} from './studio-template-editor.js';
 import {canvasToBlob} from './studio-canvas-download.js';
@@ -158,9 +159,9 @@ async function apply(){
      }catch(err){console.warn('[OnlyEvent twin crop]',err);setDeep(twinPath,data)}
    }
    const croppedHero=/^(?:heroImage|mobileHeroImage)$/.test(cropContext.path);
- if(croppedHero&&editorContractFor(getState().templateId).bannerOnly)send({type:'OE_REPLACE_STATE',state:getState()});
+ if(croppedHero&&editorContractFor(getState().templateId).bannerOnly)send(replaceStateCommand(getState()));
  const isTicketImage=/^tickets\.\d+\.image$/.test(cropContext.path);
- if(!croppedHero&&(!isTicketImage||editorContractFor(getState().templateId).entryAnimationMode==='book'))send({type:'OE_REPLACE_STATE',state:getState()});
+ if(!croppedHero&&(!isTicketImage||editorContractFor(getState().templateId).entryAnimationMode==='book'))send(replaceStateCommand(getState()));
    const c=cropContext.returnCollection,i=Number(cropContext.returnIndex),croppedPath=cropContext.path;
    if(await finishSave())toast('图片已应用');
    close();
@@ -191,7 +192,7 @@ $('#imageInput').addEventListener('change',async e=>{
  const contract=editorContractFor(getState().templateId);
  if(contract.bannerNoCrop&&/^(?:heroImage|mobileHeroImage)$/.test(path)){
   const data=await new Promise((resolve,reject)=>{const reader=new FileReader();reader.onload=()=>resolve(String(reader.result||''));reader.onerror=()=>reject(reader.error);reader.readAsDataURL(file)});
-  checkpoint();setDeep('heroImage',data);setDeep('mobileHeroImage',data);save();send({type:'OE_REPLACE_STATE',state:getState()});toast('横幅已更新');return;
+  checkpoint();setDeep('heroImage',data);setDeep('mobileHeroImage',data);save();send(replaceStateCommand(getState()));toast('横幅已更新');return;
  }
  const cfg=imageSlotConfig(path);
  try{

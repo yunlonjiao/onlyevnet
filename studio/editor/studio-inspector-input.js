@@ -1,3 +1,4 @@
+import {patchFieldCommand,replaceStateCommand} from '../shared/project-commands.js';
 import {bindStudioField} from '/studio/editor/studio-field.js';
 import {cleanValue} from '/studio/editor/studio-text-utils.js';
 
@@ -8,7 +9,7 @@ export function createInspectorStateInput({checkpoint,setDeep,send}){
       path,checkpoint,
       parseValue:number?Number:undefined,
       cleanValue:clean?cleanValue:undefined,
-      update:(field,value)=>{setDeep(field,value);send({type:'OE_PATCH_FIELD',path:field,value})}
+      update:(field,value)=>{setDeep(field,value);send(patchFieldCommand(field,value))}
     });
   };
 }

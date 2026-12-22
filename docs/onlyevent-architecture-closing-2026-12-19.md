@@ -1010,3 +1010,19 @@
 - 验证：unit **188 通过**；typecheck/architecture 通过；浏览器 editability-parity + visitor-mode-handoff **9 通过**；
   cloud npm test **71 通过**，预算通过。
 - 17C 剩余：editor 端仍大量直接发原始 message（未全部改用构造器）；其它业务命令（条目增删/模板切换/发布记录等）未纳入统一 command 表。
+## 56. 17C（继续）· editor 发送端统一使用项目命令构造器（2026-12-22）
+
+- 6 个 editor 模块的 **35 个**原始状态消息发送点全部迁移到 `project-commands.js` 构造器：
+  - `studio-collection-panel.js`
+  - `studio-custom-pages.js`
+  - `studio-image-cropper.js`
+  - `studio-inspector-input.js`
+  - `studio-item-inspector.js`
+  - `studio-stage-export.js`
+- 迁移类型：`OE_REPLACE_STATE` 31 处 → `replaceStateCommand(...)`；`OE_PATCH_FIELD` 4 处 → `patchFieldCommand(path,value)`。
+  6 个模块均使用相对 import `../shared/project-commands.js`（兼容浏览器与 Node unit 加载）。
+- 修正 item-inspector setlist 同步处理器排版（展开为可读多行）；`project-commands.test.mjs` 增加静态守卫：
+  editor 目录不得再直接 `send({type:'OE_REPLACE_STATE'|'OE_PATCH_FIELD'})`。
+- 验证：unit **189 通过**；typecheck；浏览器 editability-parity / custom-page-nav / visitor-mode-handoff **14 通过**；
+  cloud npm test **71 通过**，预算通过。
+- 17C 剩余：其它消息类型（mode 切换、裁剪、局部 UI 命令）未纳入；项目变更的业务语义命令（条目增删、模板切换、发布记录）仍由域函数直接改 state。

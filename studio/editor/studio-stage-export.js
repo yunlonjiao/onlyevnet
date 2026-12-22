@@ -1,3 +1,4 @@
+import {patchFieldCommand,replaceStateCommand} from '../shared/project-commands.js';
 import {revealStages,stateAtStage} from './studio-stage-state.js';
 
 /* Staged reveal: later versions of the site that go live at set times.
@@ -12,7 +13,7 @@ export function createStageExport({getState,getTemplate,getGuideLabel,send,publi
   function exportHtmlFor(state){
     return new Promise(resolve=>{
       exportWaiters.push(resolve);
-      send({type:'OE_REPLACE_STATE',state});
+      send(replaceStateCommand(state));
       send({type:'OE_EXPORT_HTML'});
     });
   }
@@ -21,7 +22,7 @@ export function createStageExport({getState,getTemplate,getGuideLabel,send,publi
     try{
       for(let index=0;index<=stages.length;index++)htmls.push(await exportHtmlFor(stateAtStage(snapshot.config,stages,index)));
     }finally{
-      send({type:'OE_REPLACE_STATE',state:getState()});
+      send(replaceStateCommand(getState()));
     }
     pendingStages=stages.map((stage,index)=>({at:new Date(stage.at).toISOString(),html:htmls[index+1]}));
     await publishHtml(htmls[0],snapshot);

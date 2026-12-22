@@ -24,3 +24,13 @@ test('renderer receives both legacy state message types through project-commands
   assert.match(source,/const setDeep=\(path,value\)=>setProjectField\(state,path,value\)/);
   assert.ok((source.match(/applyProjectCommand\(state,m\)/g)||[]).length>=2);
 });
+
+test('editor modules construct state replace/patch messages through shared command builders', async () => {
+  const {readdirSync}=await import('node:fs');
+  const offenders=[];
+  for(const file of readdirSync(new URL('../../studio/editor/',import.meta.url)).filter(name=>name.endsWith('.js'))){
+    const source=readFileSync(new URL('../../studio/editor/'+file,import.meta.url),'utf8');
+    if(/send\(\{type:'OE_(?:REPLACE_STATE|PATCH_FIELD)'/.test(source))offenders.push(file);
+  }
+  assert.deepEqual(offenders,[]);
+});

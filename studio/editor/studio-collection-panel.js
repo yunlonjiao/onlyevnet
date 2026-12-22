@@ -1,3 +1,4 @@
+import {patchFieldCommand,replaceStateCommand} from '../shared/project-commands.js';
 import {contentThumb} from './studio-content-thumb.js';
 import {presetEntriesForState} from './studio-preset-entries.js';
 import {renderStudioCollectionRows} from './studio-collections.js';
@@ -30,7 +31,7 @@ function addPresetItem(collection,key){
   };
  })():{};
  arr.push({id:uid(collection==='guide'?'gd':'pa'),...structuredClone(source),...extra});
- save();send({type:'OE_REPLACE_STATE',state:getState()});
+ save();send(replaceStateCommand(getState()));
  openCollectionManager(collection,arr.length-1);
 }
 
