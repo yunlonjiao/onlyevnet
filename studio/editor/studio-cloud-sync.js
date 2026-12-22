@@ -18,13 +18,13 @@ export function createCloudSync({
     if (conflicted) return showConflict();
     if (!available()) return;
     clearTimeout(timer);
-    timer = setTimeout(sync, 2500);
+    timer = setTimeout(() => { timer=0; sync(); }, 2500);
   }
 
   function sync() {
     if (conflicted) return;
     if (syncing) return syncing;
-    clearTimeout(timer);
+    clearTimeout(timer);timer=0;
     syncing = saveCurrent().finally(() => { syncing = null; });
     return syncing;
   }
@@ -82,5 +82,6 @@ export function createCloudSync({
     }
   }
 
-  return {available, schedule, sync, version:()=>sessionVersion, hasConflict: () => conflicted};
+  return {available, schedule, sync, version:()=>sessionVersion, hasConflict: () => conflicted,
+    snapshot:()=>({cloudAvailable:available(),revision:sessionVersion,conflicted,syncing:!!syncing})};
 }

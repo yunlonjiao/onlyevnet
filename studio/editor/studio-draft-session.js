@@ -36,5 +36,5 @@ export function createDraftSession({boot,$,getState,saveState,toast,syncContentC
     stateKey:STORAGE,publishKey:PUBLISH_STORAGE,updateAdmin:templateId=>syncAdminProject({templateId})
   });
   if(hasLocalDirty())scheduleCloudSync();
-  return {save:saveImpl,cloudSyncAvailable,syncToCloud};
+  return {save:saveImpl,cloudSyncAvailable,syncToCloud,getSyncState:()=>cloudSync.snapshot()};
 }

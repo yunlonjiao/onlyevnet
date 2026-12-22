@@ -1398,3 +1398,15 @@
 - 验证：unit **207**；targeted browser 33；typecheck/architecture/cloud 71；完整 `npm run check` 通过
   （browser **418** = 105/108/107/98，16.1 min；含 visual 与 WebM）。
 - 待审核文档：`docs/project-state-visitor-snapshot-audit-2026-12-23.md`。
+
+## 93. 21C · 运行时状态视图接入六类职责（2026-12-23）
+
+- `splitProjectState(state, runtimeGroups)` 现在只从显式 runtimeGroups 填充 editorSession/syncState/publication/visitorState；
+  不再根据扁平项目字段猜测，assembleProjectState 也不会把四类运行时状态写回持久化项目。
+- 新增 `studio/shared/project-state-views.js`：editorSessionView（当前页/workspace/preview）、syncStateView（cloudAvailable/revision/dirty/syncing/conflicted）、
+  publicationView（发布记录）、visitorStateView（wishlist booths/products、安全 storage 读取）。
+- `studio-project-store.js` 新增 `view()`：从 getState + 注入的 runtime getters 生成完整六组视图；
+  app.js 已注入实际 currentPage/workspace/desktop preview、cloud sync snapshot + boot dirty、publishRecord；visitorState 默认读取同源 localStorage 的 wishlist。
+- cloud-sync 暴露 snapshot()（revision/conflicted/syncing/cloudAvailable），draft-session 透传 getSyncState；inspector-shell 暴露 getWorkspace。
+- app.js 保持 271 行/68 imports（architecture ceiling 通过）。
+- 验证：unit **212**；boot/cloud-sync/save/publisher/mobile 6 specs **25 通过**；typecheck/typecheck:editor/typecheck:shared 通过。

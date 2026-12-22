@@ -2,7 +2,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { createProjectStore } from '../../studio/editor/studio-project-store.js';
 
-function harness() {
+function harness(overrides={}) {
   let state = { eventName: 'OLD', tickets: [{ name: 'A' }] };
   const calls = [];
   const store = createProjectStore({
@@ -10,7 +10,8 @@ function harness() {
     replaceState: (next) => { state = next; calls.push(['replaceState', next]); },
     save: () => calls.push(['save']),
     send: (message) => calls.push(['send', message]),
-    syncContentCounts: () => calls.push(['syncContentCounts'])
+    syncContentCounts: () => calls.push(['syncContentCounts']),
+    ...overrides
   });
   return { store, calls, state: () => state };
 }
@@ -49,3 +50,19 @@ test('update is the single-entry mutation path', () => {
   assert.equal(calls[1][1].type, 'OE_REPLACE_STATE');
 });
 
+test('view exposes six owned groups without allowing runtime state into persisted fields', () => {
+  const {store}=harness({
+    getEditorSession:()=>({projectId:'p1',activePage:'guests',workspace:'inspect',preview:true}),
+    getSyncState:()=>({cloudAvailable:true,revision:'rev-4',dirty:true,syncing:false,conflicted:false}),
+    getPublication:()=>({url:'https://example.test/site',status:'live'}),
+    getVisitorState:()=>({wishlist:{booths:['b1'],products:['p1']}})
+  });
+  const view=store.view();
+  assert.equal(view.projectDocument.eventName,'OLD');
+  assert.equal(view.presentation.templateId,undefined);
+  assert.deepEqual(view.editorSession,{projectId:'p1',activePage:'guests',workspace:'inspect',preview:true,embedPreview:false});
+  assert.deepEqual(view.syncState,{cloudAvailable:true,revision:'rev-4',dirty:true,syncing:false,conflicted:false});
+  assert.deepEqual(view.publication,{url:'https://example.test/site',status:'live'});
+  assert.deepEqual(view.visitorState,{wishlist:{booths:['b1'],products:['p1']}});
+  assert.deepEqual(view.extras,{});
+});

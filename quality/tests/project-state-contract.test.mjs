@@ -70,3 +70,21 @@ test('top-level field audit covers every contract/default key with explicit visi
     if(field.owner==='legacy')assert.equal(field.visitorPublic,false,key+' legacy visibility');
   }
 });
+
+test('runtime-owned groups are populated only from explicit runtime adapters', () => {
+  const runtime={
+    editorSession:{activePage:'guests',workspace:'inspect',preview:true},
+    syncState:{revision:'rev-4',dirty:true,conflicted:false},
+    publication:{url:'https://example.test/site',status:'live'},
+    visitorState:{wishlist:{booths:['b1'],products:['p1']}}
+  };
+  const state={eventName:'测试',futureField:'kept'};
+  const groups=splitProjectState(state,runtime);
+  assert.deepEqual(groups.editorSession,runtime.editorSession);
+  assert.deepEqual(groups.syncState,runtime.syncState);
+  assert.deepEqual(groups.publication,runtime.publication);
+  assert.deepEqual(groups.visitorState,runtime.visitorState);
+  assert.deepEqual(groups.extras,{futureField:'kept'});
+  assert.deepEqual(Object.keys(groups.projectDocument),['eventName']);
+  assert.deepEqual(assembleProjectState(groups),state,'separate runtime state never enters persisted flat state');
+});

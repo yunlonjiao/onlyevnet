@@ -39,6 +39,15 @@ test('a clean upload marks the project synced', async () => {
   assert.match(status.textContent, /云端已同步/);
 });
 
+test('sync state snapshot reports availability, revision and settled state', async () => {
+  const {cloud}=harness({storedVersion:'v9'});
+  assert.deepEqual(cloud.snapshot(),{cloudAvailable:true,revision:'v9',conflicted:false,syncing:false});
+  const pending=cloud.sync();
+  assert.equal(cloud.snapshot().syncing,true);
+  await pending;
+  assert.deepEqual(cloud.snapshot(),{cloudAvailable:true,revision:'v2',conflicted:false,syncing:false});
+});
+
 test('an edit during upload does not claim the project is synced', async () => {
   const { cloud, status } = harness({ bumpDuringUpload: true });
   await cloud.sync();

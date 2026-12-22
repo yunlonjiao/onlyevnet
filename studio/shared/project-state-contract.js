@@ -18,7 +18,7 @@ export const SEPARATE_STATE_GROUPS=Object.freeze(['editorSession','syncState','p
 export const LEGACY_PROJECT_KEYS=Object.freeze(['ribbon1','ribbon2','ribbon3','ribbon4']);
 export const VISITOR_PUBLIC_GROUPS=Object.freeze(['projectDocument','presentation']);
 
-export function splitProjectState(state={}){
+export function splitProjectState(state={},runtimeGroups={}){
   const documentKeys=new Set(PROJECT_DOCUMENT_KEYS),presentationKeys=new Set(PRESENTATION_KEYS);
   const legacyKeys=new Set(LEGACY_PROJECT_KEYS);
   const groups={projectDocument:{},presentation:{},editorSession:{},syncState:{},publication:{},visitorState:{},legacy:{},extras:{}};
@@ -28,6 +28,10 @@ export function splitProjectState(state={}){
     else if(legacyKeys.has(key))groups.legacy[key]=value;
     else groups.extras[key]=value;
   }
+  // 21C: these four groups are owned outside the persisted flat project JSON.
+  // They are populated only from their explicit runtime view, never inferred
+  // from unknown project-state fields.
+  for(const name of SEPARATE_STATE_GROUPS)groups[name]={...(runtimeGroups?.[name]||{})};
   return groups;
 }
 

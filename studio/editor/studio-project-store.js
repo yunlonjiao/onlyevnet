@@ -1,4 +1,6 @@
 import {patchFieldCommand,replaceStateCommand} from '../shared/project-commands.js';
+import {splitProjectState} from '../shared/project-state-contract.js';
+import {editorSessionView,syncStateView,publicationView,visitorStateFromStorage} from '../shared/project-state-views.js';
 import { setDeepState, getDeepState } from './studio-state-paths.js';
 
 /**
@@ -11,7 +13,11 @@ export function createProjectStore({
   replaceState,
   save,
   send,
-  syncContentCounts
+  syncContentCounts,
+  getEditorSession=()=>({}),
+  getSyncState=()=>({}),
+  getPublication=()=>({}),
+  getVisitorState=null
 }) {
   function commit({ structural = true, patch = null } = {}) {
     save();
@@ -21,6 +27,14 @@ export function createProjectStore({
   }
 
   return {
+    view() {
+      return splitProjectState(getState(),{
+        editorSession:editorSessionView(getEditorSession()),
+        syncState:syncStateView(getSyncState()),
+        publication:publicationView(getPublication()),
+        visitorState:getVisitorState?getVisitorState():visitorStateFromStorage(getState())
+      });
+    },
     get(path) {
       return getDeepState(getState(), path);
     },

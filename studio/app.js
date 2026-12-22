@@ -109,12 +109,12 @@ const openImageInspector=collectionMedia.openImageInspector;
 
 const syncContentCounts=createContentCounts({collectionArray,getState:()=>state});
 // Signed-in organizers also keep each project in the Worker (D1), so it follows them across devices.
-const {save:saveImpl,cloudSyncAvailable,syncToCloud}=createDraftSession({
+const {save:saveImpl,cloudSyncAvailable,syncToCloud,getSyncState:getCloudSyncState}=createDraftSession({
   boot,$,getState:()=>state,saveState,toast,syncContentCounts,syncStudioIdentity,syncAdminProject,
   apply:config=>{checkpoint();projectStore.replace(config);renderCustomPageRows();historyRestore.clear();setStudioPage('home')}
 });
 function save(){saveImpl()}
-const projectStore=createProjectStore({getState:()=>state,replaceState:next=>{state=next},save,send,syncContentCounts});
+const projectStore=createProjectStore({getState:()=>state,replaceState:next=>{state=next},save,send,syncContentCounts,getEditorSession:()=>({projectId,activePage:currentPage,workspace:inspectorShell.getWorkspace(),preview:!!(desktopControls?.getPreview?.()??embedPreview),embedPreview}),getSyncState:()=>({...getCloudSyncState(),dirty:boot.hasLocalDirty()}),getPublication:()=>publishRecord});
 const storeCroppedImageImpl=createCroppedImageStore({
   cloudAvailable:cloudSyncAvailable, getTemplateId:()=>activeTemplate.id, getProjectId:()=>projectId, getEventName:()=>state.eventName,
   ensureCloudProjectFor, uploadCloudImage, toast, blobToDataUrl

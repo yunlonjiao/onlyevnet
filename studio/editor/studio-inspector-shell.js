@@ -1,5 +1,6 @@
 import {stripMediaActions} from './media-action-cleanup.js';
 export function createInspectorShell({inspector, escapeHtml, fitMobileInspectorTextareas, renderInspector}) {
+  let workspace='pages';
 
   function setInspector(kicker, title, html) {
     const previousTitle=inspector?.dataset.oeInspectorTitle||'';
@@ -42,6 +43,7 @@ export function createInspectorShell({inspector, escapeHtml, fitMobileInspectorT
 
   function setWorkspace(name) {
     const target = document.querySelector('[data-workspace-panel="' + name + '"]') ? name : 'pages';
+    workspace=target;
     document.querySelectorAll('[data-workspace]').forEach(button => /** @type {HTMLElement} */ (button).classList.toggle('active', /** @type {HTMLElement} */ (button).dataset.workspace === target));
     document.querySelectorAll('[data-workspace-panel]').forEach(panel => {
       const el = /** @type {HTMLElement} */ (panel);
@@ -51,5 +53,5 @@ export function createInspectorShell({inspector, escapeHtml, fitMobileInspectorT
     });
   }
 
-  return {setInspector, showEmpty, setWorkspace};
+  return {setInspector, showEmpty, setWorkspace, getWorkspace:()=>workspace};
 }
