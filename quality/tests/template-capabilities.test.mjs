@@ -20,6 +20,12 @@ test('visitor navigation/motion behavior is declared as template capabilities', 
     assert.equal(profile.exportEntryPreview===false,id==='04-creator-catalogue',id+' exportEntryPreview');
     assert.equal(profile.entryImageKvOnly===true,id==='03-creator-market',id+' entryImageKvOnly');
     assert.equal(profile.entryAutoSkip===true,id==='03-creator-market',id+' entryAutoSkip');
+    assert.equal(profile.boothDetailHidePrice===true,id==='03-creator-market',id+' boothDetailHidePrice');
+    assert.equal(profile.productDirectoryLightbox===false,id==='03-creator-market',id+' productDirectoryLightbox');
+    assert.equal(profile.featuredSortByTime===true,id==='05-live-poster',id+' featuredSortByTime');
+    assert.equal(profile.featuredSetlistMeta===true,id==='06-band-live',id+' featuredSetlistMeta');
+    assert.equal(profile.topScrollUsesSheet===true,id==='06-band-live',id+' topScrollUsesSheet');
+    assert.equal(profile.featuredLimit===12,id==='08-birthday',id+' featuredLimit');
   }
   const runtime=readFileSync(new URL('../../studio/visitor/template-runtime.js',import.meta.url),'utf8');
   assert.doesNotMatch(runtime,/0[1-8]-[a-z]/);

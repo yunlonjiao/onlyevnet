@@ -1080,3 +1080,19 @@
 - 验证：unit **189**；typecheck/architecture；template-03-unified / template-03-carousel / exported-runtime-contract **11 通过**；
   cloud npm test **71** + budgets。
 - architecture template-id literals **67 → 63**，基线已下调。
+## 62. 19A（继续）· 精选活动 / 摊位制品 / 顶端滚动能力声明（2026-12-22）
+
+- 新增模板能力声明：
+  - 03: `boothDetailHidePrice:true`、`productDirectoryLightbox:false`
+  - 05: `featuredSortByTime:true`
+  - 06: `featuredSetlistMeta:true`、`topScrollUsesSheet:true`
+  - 08: `featuredLimit:12`
+- renderer 迁移：
+  - `participation.js`：精选活动数量上限/排序/06 setlist meta 改读能力（原 08=12、05 按时间、06 meta 展开展示不变）；
+  - `booth-detail.js`：visibleBoothDetail 的 hidePrice 参数改读 `boothDetailHidePrice`；
+  - `booth-directory.js`：03 的制品图是否可 lightbox 改读 `productDirectoryLightbox`；
+  - `editor-events.js`：顶端 roll-to-top 是否滚动 `.bl-sheet` 改读 `topScrollUsesSheet`。
+- 模板工厂 JSDoc 的 presentationProfile 类型扩为 `Record<string, boolean|number>`（容纳 08 的 featuredLimit，未改运行时限流）。
+- `renderer-export.test` fixture 补齐真实模板默认 presentationProfile（此前测试 state 仅含 templateId 最小字段；现与实际 normalize 后状态一致），未放松断言。
+- 模板能力测试增补断言；visitor runtime rebuilt (full 78,536B)，export 分析更新（trimmed 01/05-08 31,246B、02 32,296B、03 45,160B、04 63,574B）。
+- 验证：unit **189**；typecheck/architecture（literals 63→57）；template-03-unified / live-and-tea / production-features / exported-runtime-contract **45 通过**；cloud npm test **71** + budgets。

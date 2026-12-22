@@ -9,6 +9,10 @@ import {visibleDirectoryPage,visitorDirectorySearch,visitorBoothDetailHtml} from
 import {OFFICIAL_TEMPLATE_IDS} from '../../studio/templates/template-manifest.js';
 
 const esc=value=>String(value).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('"','&quot;');
+const templateProfiles=Object.fromEntries(await Promise.all(OFFICIAL_TEMPLATE_IDS.map(async id=>{
+  const module=await import('../../studio/templates/'+id+'.js');
+  return [id,structuredClone(Object.values(module)[0].defaults.presentationProfile||{})];
+})));
 function install(t,values){
   for(const [key,value] of Object.entries(values)){
     const descriptor=Object.getOwnPropertyDescriptor(globalThis,key);
@@ -18,6 +22,7 @@ function install(t,values){
 }
 function fixture(t,templateId){
   const state={templateId,eventName:'活动</script>',eventStatusMode:'manual',eventStatus:'live',
+    presentationProfile:templateProfiles[templateId],
     booths:[{id:'b',name:'社团',products:[{id:'p',name:'纪念票',price:'¥88'}]}]};
   const detail={};
   const dialog={querySelector:()=>detail,showModal(){this.open=true}};

@@ -12,6 +12,6 @@ export function showBoothDetail(card,state,esc,detailHtml){
     /** @type {HTMLButtonElement} */ (dialog.querySelector('.oe-booth-detail-close')).onclick=()=>dialog.close();
     dialog.addEventListener('click',event=>{if(event.target===dialog)dialog.close()});
   }
-  dialog.querySelector('.oe-booth-detail-body').innerHTML=detailHtml(booth,state,esc,state.templateId==='03-creator-market');
+  dialog.querySelector('.oe-booth-detail-body').innerHTML=detailHtml(booth,state,esc,state.presentationProfile?.boothDetailHidePrice===true);
   dialog.showModal();
 }

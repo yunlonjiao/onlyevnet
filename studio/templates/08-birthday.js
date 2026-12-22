@@ -7,7 +7,7 @@ export const template08=makeIpOnlyTemplate({
  ...TEMPLATE_INFO['08-birthday'],
   structureProfile:'invitation',artDirection:'birthday-card',motionProfile:'gentle',
  theme:'#ff8fb8',heroTitleColor:'#4a3358',heroTitleAccentColor:'#ff8fb8',
- presentationProfile:{entryAnimation:false,mobileDock:true},
+ presentationProfile:{entryAnimation:false,mobileDock:true,featuredLimit:12},
  studioPages:{hidden:['booths','animation'],hiddenContent:['ribbonItems','explore'],customPages:false},
   editor,
  design:{hero:'saturated-block+polaroid',motif:'confetti-scallop'},

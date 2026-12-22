@@ -122,7 +122,7 @@ export function bindEditorEvents({getMode,getState,setDeep,send,router,openGiftL
     const a=e.target.closest?.('a[href^="#"]');if(a){
       const target=(a.dataset.pageLink||a.getAttribute('href').slice(1)||'home');
       if(target==='top'){
-        if(document.documentElement.dataset.oeTemplate==='06-band-live'){
+        if(getState().presentationProfile?.topScrollUsesSheet===true){
           e.preventDefault();
           const sheet=document.querySelector('.bl-sheet');
           if(sheet&&sheet.scrollHeight>sheet.clientHeight+1)sheet.scrollTo({top:0,behavior:'smooth'});else window.scrollTo({top:0,behavior:'smooth'});

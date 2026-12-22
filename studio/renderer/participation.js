@@ -14,7 +14,7 @@ export function createParticipation({qs:$,escapeHtml:esc,getState,getMode,send,i
 
     const home=mount('featured-activities','#participation .featured-activity-grid');
     if(home){
-      const slots=Array.isArray(state.featuredActivities)?state.featuredActivities.slice(0,String(state.templateId)==='08-birthday'?12:3):[];
+      const slots=Array.isArray(state.featuredActivities)?state.featuredActivities.slice(0,Number(state.presentationProfile?.featuredLimit)||3):[];
       const fallback=items.slice(0,3).map((x,i)=>({id:'fa'+(i+1),participationId:x.id}));
       const allPicks=(slots.length?slots:fallback).map((slot,slotIndex)=>({
         slot,slotIndex,x:items.find(a=>a.id===slot.participationId)
@@ -29,7 +29,7 @@ export function createParticipation({qs:$,escapeHtml:esc,getState,getMode,send,i
         const meta=[activity.area,shortMeta(activity)].filter(Boolean).join(' · ');
         return '<a class="featured-activity-card reveal in" '+(!x?'data-featured-empty="1" ':'')+'href="#activities" data-target-mode="page" data-page-link="activities" data-activity-plan-id="'+esc(activity.id||'')+'" data-oe-item="featuredActivities" data-oe-index="'+slotIndex+'">'+
           image+'<div class="featured-activity-copy"><span class="featured-activity-kicker">'+(rank===0?'EDITOR\'S PICK':'FEATURED')+'</span>'+
-          '<h3>'+esc(activity.title||'选择精选活动')+'</h3>'+(meta?'<small>'+esc(meta)+'</small>':'')+((getState().templateId==='06-band-live')?'<small class="bl-set-meta">'+esc([activity.time,((getState().guests||[]).filter(g=>(activity.guestIds||[]).includes(g.id)).map(g=>g.name).join(' / ')),(()=>{const s=String(activity.setlist||'');const n=(s.match(/《[^》]+》/g)||[]).length||s.split(/[\/、,，]/).filter(Boolean).length;return n?'共 '+n+' 首':''})()].filter(Boolean).join(' · '))+'</small>':'')+
+          '<h3>'+esc(activity.title||'选择精选活动')+'</h3>'+(meta?'<small>'+esc(meta)+'</small>':'')+((getState().presentationProfile?.featuredSetlistMeta===true)?'<small class="bl-set-meta">'+esc([activity.time,((getState().guests||[]).filter(g=>(activity.guestIds||[]).includes(g.id)).map(g=>g.name).join(' / ')),(()=>{const s=String(activity.setlist||'');const n=(s.match(/《[^》]+》/g)||[]).length||s.split(/[\/、,，]/).filter(Boolean).length;return n?'共 '+n+' 首':''})()].filter(Boolean).join(' · '))+'</small>':'')+
           '<p>'+esc(activity.text||activity.detail||'')+'</p><span class="featured-activity-link">'+(activity.id?'查看活动详情 ↗':'点击设置活动')+'</span></div></a>';
       }).join('');
     }
@@ -37,7 +37,7 @@ export function createParticipation({qs:$,escapeHtml:esc,getState,getMode,send,i
     const page=mount('activity-projects','#activities .activity-project-list');
     // 05 现场活动 is a single-page programme list, so it is ordered by start time (other templates keep state order).
     const ordered=items.map((x,i)=>({x,i}));
-    if(state.templateId==='05-live-poster')ordered.sort((a,b)=>String(a.x.time||'99:99').localeCompare(String(b.x.time||'99:99')));
+    if(state.presentationProfile?.featuredSortByTime===true)ordered.sort((a,b)=>String(a.x.time||'99:99').localeCompare(String(b.x.time||'99:99')));
     if(page)page.innerHTML=ordered.map(({x,i})=>{
       const type=x.activityType||'general';
       const guests=(x.guestIds||[]).map(id=>(state.guests||[]).find(g=>g.id===id)).filter(Boolean);
