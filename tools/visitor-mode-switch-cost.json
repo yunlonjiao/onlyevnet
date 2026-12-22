@@ -1,0 +1,77 @@
+{
+  "generatedBy": "quality/scripts/measure-mode-switch.mjs",
+  "capturedAt": "2026-12-22T22:29:08.877Z",
+  "environment": "Local headless Chromium, 390x844 mobile viewport, template01 default project, 3 runs",
+  "method": "wall time from OE_SET_MODE postMessage to preview runtime ready / edit body ready; handoff bytes captured at sessionStorage.setItem",
+  "toPreviewMsMedian": 98,
+  "toEditMsMedian": 68,
+  "handoffBytesMedian": 11701,
+  "runs": [
+    {
+      "toPreviewMs": 101,
+      "toEditMs": 73,
+      "handoffs": [
+        {
+          "bytes": 11651,
+          "mode": "preview",
+          "page": "home",
+          "scrollY": 0,
+          "stateKeys": 54,
+          "hasEditContext": false
+        },
+        {
+          "bytes": 11648,
+          "mode": "edit",
+          "page": "home",
+          "scrollY": 0,
+          "stateKeys": 54,
+          "hasEditContext": false
+        }
+      ]
+    },
+    {
+      "toPreviewMs": 98,
+      "toEditMs": 68,
+      "handoffs": [
+        {
+          "bytes": 11704,
+          "mode": "preview",
+          "page": "home",
+          "scrollY": 0,
+          "stateKeys": 54,
+          "hasEditContext": true
+        },
+        {
+          "bytes": 11701,
+          "mode": "edit",
+          "page": "home",
+          "scrollY": 0,
+          "stateKeys": 54,
+          "hasEditContext": true
+        }
+      ]
+    },
+    {
+      "toPreviewMs": 95,
+      "toEditMs": 67,
+      "handoffs": [
+        {
+          "bytes": 11704,
+          "mode": "preview",
+          "page": "home",
+          "scrollY": 0,
+          "stateKeys": 54,
+          "hasEditContext": true
+        },
+        {
+          "bytes": 11701,
+          "mode": "edit",
+          "page": "home",
+          "scrollY": 0,
+          "stateKeys": 54,
+          "hasEditContext": true
+        }
+      ]
+    }
+  ]
+}

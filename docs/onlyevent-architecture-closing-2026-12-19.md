@@ -1440,3 +1440,11 @@
   `tools/visitor-export-analysis.json` 已更新。
 - 验证：lifecycle spec 4 通过；animation/video/trim/page-scroll 四 specs 13 通过；cloud 71 + budgets 通过（build budgets OK）。
 - 24A 仍是未完成：entry 内导航/搜索/收藏/地图等业务职责尚未拆成 navigation/directory/activities/media 模块；本轮只完成 24B 的 entry 延迟任务清理。
+## 97. 25A · 当前模式切换成本基线测量（2026-12-23）
+
+- 新增 `quality/scripts/measure-mode-switch.mjs` + `npm run measure:mode-switch`，输出 `tools/visitor-mode-switch-cost.json`。
+- 方法：本地 headless Chromium、390x844 手机视口、template01 默认项目、3 轮；
+  从 OE_SET_MODE postMessage 计时到预览 Visitor Runtime ready / 编辑 body ready；在 sessionStorage.setItem 捕获 handoff 字节数。
+- 结果：预览→编辑 median **98ms**，编辑→预览 median **68ms**，handoff median **11,701 bytes**（54 state keys；2/3 轮捕获到 focus context）。
+- 这是当前“写 sessionStorage + location.replace 重新加载 iframe”方案的真实基线；**未改生产切换路径**。
+- 25A 尚未完成：大项目 / IndexedDB 草稿、不同模板、模式切换闪烁/临时存储容量需继续量测；25B 原地切换原型未开始。
