@@ -2,6 +2,8 @@ import {quickMarkupAdapterFor} from './component-adapters/quick-markup-registry.
 import {mapLinkAdapterFor} from './component-adapters/map-link-registry.js';
 import {communityMarkupAdapterFor} from './component-adapters/community-markup-registry.js';
 import {sponsorMarkupAdapterFor} from './component-adapters/sponsor-markup-registry.js';
+import {updateMarkupAdapterFor} from './component-adapters/update-markup-registry.js';
+import {guideMarkupAdapterFor} from './component-adapters/guide-markup-registry.js';
 
 // Templates whose art is pure CSS over the Template 01 component markup.
 const BASE_MARKUP_TEMPLATES=new Set(['01-ip-only']);
@@ -70,16 +72,10 @@ export function scheduleMarkup({state,x,i,field,esc,day,area,endTime,guestHtml,p
 export function updateMarkup({state,u,i,field,esc,target,mode}){
   const id=tid(state); if(usesBase(id))return '';
   const common=' href="#'+esc(target)+'" data-target-mode="'+mode+'" data-page-link="'+esc(target)+'" data-oe-item="updates" data-oe-index="'+i+'"';
-  if(id===CM)return '<a class="cm-update"'+common+'><span class="cm-update-tag">公告</span>'+field('updates.'+i+'.title',u.title||'','b')+'<time>'+esc(u.date||'')+'</time></a>';
-  if(id===BL)return '<a class="bl-update"'+common+'><time>'+esc(u.date||'')+'</time>'+field('updates.'+i+'.title',u.title||'','b')+'<i aria-hidden="true">→</i></a>';
-  if(id===BD)return '<a class="bd-update"'+common+'><span class="bd-update-star" aria-hidden="true">★</span><time>'+esc(u.date||'')+'</time>'+field('updates.'+i+'.title',u.title||'','b')+'</a>';
-  if(id===TP)return '<a class="tp-update"'+common+'><span class="tp-update-heart" aria-hidden="true">♡</span><time>'+esc(u.date||'')+'</time>'+field('updates.'+i+'.title',u.title||'','b')+'</a>';
-  if(id==='02-scrapbook')return '<a class="scrap-update"'+common+'><time class="scrap-update-date">'+esc(u.date||'')+'</time><span class="scrap-update-type">INFO</span>'+field('updates.'+i+'.title',u.title||'','b')+'<span class="scrap-update-arrow" aria-hidden="true">↗</span></a>';
-  if(id==='03-school-festival')return '<a class="school-update"'+common+'><span>NEWS '+num(i)+'</span><time>'+esc(u.date||'')+'</time>'+field('updates.'+i+'.title',u.title||'','b')+'<i>→</i></a>';
-  if(id==='04-museum-editorial')return '<a class="museum-update"'+common+'><time>'+esc(u.date||'')+'</time><span>NEWS</span>'+field('updates.'+i+'.title',u.title||'','b')+'<i>VIEW</i></a>';
-  if(id==='05-live-poster')return '<a class="live-update"'+common+'><span>'+num(i)+'</span><time>'+esc(u.date||'')+'</time>'+field('updates.'+i+'.title',u.title||'','b')+'<i>↗</i></a>';
-  if(id==='06-expo-catalogue')return '<a class="expo-update"'+common+'><span>N-'+num(i)+'</span><time>'+esc(u.date||'')+'</time>'+field('updates.'+i+'.title',u.title||'','b')+'<i>→</i></a>';
-  return '<a class="kimetsu-update"'+common+'><span>'+num(i)+'</span><time>'+esc(u.date||'')+'</time>'+field('updates.'+i+'.title',u.title||'','b')+'<i>詳</i></a>';
+  const date=esc(u.date||''),title=field('updates.'+i+'.title',u.title||'','b');
+  const adapter=updateMarkupAdapterFor(id);
+  if(adapter)return adapter({common,date,title,n:num(i)});
+  return '<a class="kimetsu-update"'+common+'><span>'+num(i)+'</span><time>'+date+'</time>'+title+'<i>詳</i></a>';
 }
 
 export function sponsorMarkup({state,x,i,field,esc,logo,action}){
@@ -150,16 +146,8 @@ export function guideMarkup({state,x,i,field,esc,image,navigation,preset,kindLab
   const common=' id="guide-'+scope+'-'+esc(x.id||String(i))+'" data-oe-item="guide" data-oe-index="'+i+'"';
   const title=field('guide.items.'+i+'.title',x.title||'','span'),text=field('guide.items.'+i+'.text',x.text||'','p');
   const label=esc(x.label||kindLabel[preset]||'GUIDE');
-  if(id===CM)return '<article class="cm-guide"'+common+'><div class="cm-guide-icon">'+num(i)+'</div><div class="cm-guide-body"><small>'+label+'</small><h3>'+title+'</h3>'+text+navigation+'</div>'+image+'</article>';
-  if(id===CC)return '<article class="cc-guide"'+common+'><span class="cc-guide-no">注意事項 '+num(i)+'</span><div class="cc-guide-body"><small>'+label+'</small><h3>'+title+'</h3>'+text+navigation+'</div>'+image+'</article>';
-  if(id===BL)return '<article class="bl-note guide-card"'+common+'><div class="bl-note-no">'+num(i)+'</div><div class="bl-note-body"><small>'+label+'</small><h3>'+title+'</h3>'+text+navigation+'</div>'+image+'</article>';
-  if(id===TP)return '<article class="tp-rule"'+common+'><div class="tp-rule-card"><small>'+label+'</small><h3>'+title+'</h3>'+text+navigation+'</div>'+image+'</article>';
-  if(id===BD)return '<article class="bd-tip"'+common+'><span class="bd-tip-pin">'+num(i)+'</span><div><small>'+label+'</small><h3>'+title+'</h3>'+text+navigation+'</div>'+image+'</article>';
-  if(id==='02-scrapbook')return '<article class="scrap-guide"'+common+'><span>NOTE '+num(i)+'</span><div><small>'+label+'</small><h3>'+title+'</h3>'+text+navigation+'</div>'+image+'</article>';
-  if(id==='03-school-festival')return '<article class="school-guide"'+common+'><div class="school-guide-no">'+num(i)+'</div><div><span>'+label+'</span><h3>'+title+'</h3>'+text+navigation+'</div>'+image+'</article>';
-  if(id==='04-museum-editorial')return '<article class="museum-guide"'+common+'><aside>'+num(i)+' / '+label+'</aside><div><h3>'+title+'</h3>'+text+navigation+'</div>'+image+'</article>';
-  if(id==='05-live-poster')return '<article class="live-guide guide-card"'+common+'><span>'+num(i)+'</span><div><small>'+label+'</small><h3>'+title+'</h3>'+text+navigation+'</div>'+image+'</article>';
-  if(id==='06-expo-catalogue')return '<article class="expo-guide-row"'+common+'><span>G-'+num(i)+'</span><div>'+label+'</div><div><h3>'+title+'</h3>'+text+'</div><div>'+navigation+'</div>'+image+'</article>';
+  const adapter=guideMarkupAdapterFor(id);
+  if(adapter)return adapter({common,n:num(i),label,title,text,navigation,image});
   return '<article class="kimetsu-guide"'+common+'><span>'+num(i)+'</span><div><small>'+label+'</small><h3>'+title+'</h3>'+text+navigation+'</div>'+image+'</article>';
 }
 

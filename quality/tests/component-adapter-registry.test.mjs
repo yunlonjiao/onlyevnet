@@ -1,10 +1,12 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {quickMarkup,mapLinkMarkup,communityMarkup,sponsorMarkup} from '../../studio/templates/ip-only-component-adapters.js';
+import {quickMarkup,mapLinkMarkup,communityMarkup,sponsorMarkup,updateMarkup,guideMarkup} from '../../studio/templates/ip-only-component-adapters.js';
 import {quickMarkupRegistry,quickMarkupAdapterFor} from '../../studio/templates/component-adapters/quick-markup-registry.js';
 import {mapLinkRegistry,mapLinkAdapterFor} from '../../studio/templates/component-adapters/map-link-registry.js';
 import {communityMarkupRegistry,communityMarkupAdapterFor} from '../../studio/templates/component-adapters/community-markup-registry.js';
 import {sponsorMarkupRegistry,sponsorMarkupAdapterFor} from '../../studio/templates/component-adapters/sponsor-markup-registry.js';
+import {updateMarkupRegistry,updateMarkupAdapterFor} from '../../studio/templates/component-adapters/update-markup-registry.js';
+import {guideMarkupRegistry,guideMarkupAdapterFor} from '../../studio/templates/component-adapters/guide-markup-registry.js';
 
 test('quick-access and map-link adapters are selected from frozen template registries', () => {
   assert.equal(Object.isFrozen(quickMarkupRegistry),true);
@@ -43,4 +45,22 @@ test('community and sponsor component branches are registered per template', () 
   assert.match(sponsor,/^<article class="sponsor-card cm-sponsor"/);
   const fallback=sponsorMarkup({state:{templateId:'legacy-variant'},x:{name:'赞助'},i:0,field:(_p,v)=>v,esc:s=>s,logo:'',action:''});
   assert.match(fallback,/^<article class="sponsor-card variant-sponsor legacy-variant"/);
+});
+
+test('update and guide component branches are registered per template', () => {
+  assert.equal(Object.isFrozen(updateMarkupRegistry),true);
+  assert.equal(Object.isFrozen(guideMarkupRegistry),true);
+  assert.equal(Object.keys(updateMarkupRegistry).length,9);
+  assert.equal(Object.keys(guideMarkupRegistry).length,10);
+  assert.equal(updateMarkupAdapterFor('01-ip-only'),null);
+  assert.equal(guideMarkupAdapterFor('01-ip-only'),null);
+  const esc=s=>s;
+  const update=updateMarkup({state:{templateId:'05-live-poster'},u:{title:'公告',date:'12/22'},i:3,field:(_p,v)=>v,esc,target:'activities',mode:'page'});
+  assert.match(update,/^<a class="live-update"/);
+  assert.match(update,/<span>04<\/span>/);
+  const guide=guideMarkup({state:{templateId:'03-creator-market'},x:{title:'规则',text:'说明'},i:1,field:(_p,v)=>v,esc,image:'<img>',navigation:'<nav>',preset:'traffic',kindLabel:{traffic:'交通'},scope:'home'});
+  assert.match(guide,/^<article class="cm-guide"/);
+  assert.match(guide,/<div class="cm-guide-icon">02<\/div>/);
+  const legacy=guideMarkup({state:{templateId:'legacy-variant'},x:{title:'规则',text:'说明'},i:1,field:(_p,v)=>v,esc,image:'<img>',navigation:'<nav>',preset:'traffic',kindLabel:{traffic:'交通'},scope:'home'});
+  assert.match(legacy,/^<article class="kimetsu-guide"/);
 });

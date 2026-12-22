@@ -1185,3 +1185,14 @@
 - 验证：typecheck；component-adapters / template-component-systems / template-parity / live-and-tea **41 通过**；
   cloud npm test **71** + budgets。
 - 19B 进度：12 个组件函数中的 quick/mapLink/community/sponsor 4 个已注册化；其余 8 个仍含模板分支。
+## 71. 19B（继续）· update / guide 组件注册化（2026-12-22）
+
+- 新增模板层冻结注册表：
+  - `component-adapters/update-markup-registry.js`（9 renderer + fallback）
+  - `component-adapters/guide-markup-registry.js`（10 renderer + fallback）
+- `updateMarkup` / `guideMarkup` 去除 if-id 链，公用 href/attrs/field 后通过 `*AdapterFor(id)` 分发；
+  未注册变体仍走原 kimetsu fallback；base 模板返回空串。
+- `component-adapter-registry.test.mjs` 新增两个注册表的冻结/键数/输出/fallback 断言；unit **195 通过**。
+- 验证：typecheck；component-adapters / template-component-systems / template-parity / live-and-tea **41 通过**；
+  cloud npm test **71** + budgets。
+- 19B 进度：12 个组件函数中的 6 个已注册化（quick / mapLink / community / sponsor / update / guide）。
