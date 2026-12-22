@@ -1207,3 +1207,14 @@
 - 验证：typecheck；component-adapters / template-component-systems / template-parity / booth-navigation **23 通过**；
   cloud npm test **71** + budgets。
 - 19B 进度：12 个组件函数中的 8 个已注册化（quick / mapLink / community / sponsor / update / guide / booth / product）。
+## 73. 19B（继续）· ticket / guest 组件注册化（2026-12-22）
+
+- 新增模板层冻结注册表：
+  - `component-adapters/ticket-markup-registry.js`（9 renderer + fallback；含 02 SVG 票券分支）
+  - `component-adapters/guest-markup-registry.js`（8 renderer + fallback）
+- 两个注册表从原分支表达式机械提取（未重写 markup），`ticketMarkup` / `guestMarkup` 公用 field/common 后经
+  `ticketMarkupAdapterFor(id)` / `guestMarkupAdapterFor(id)` 分发；未注册变体继续 kimetsu fallback。
+- `component-adapter-registry.test.mjs` 增加冻结/键数/02 与 06 示例/legacy fallback/base 断言；unit **197 通过**。
+- 验证：typecheck；component-adapters / template-component-systems / template-parity / live-and-tea **41 通过**；
+  cloud npm test **71** + budgets。
+- 19B 进度：12 个组件函数中的 10 个已注册化；仅剩 schedule / activity 两个较大的组件分支。

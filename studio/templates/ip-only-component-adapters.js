@@ -6,6 +6,8 @@ import {updateMarkupAdapterFor} from './component-adapters/update-markup-registr
 import {guideMarkupAdapterFor} from './component-adapters/guide-markup-registry.js';
 import {boothMarkupAdapterFor} from './component-adapters/booth-markup-registry.js';
 import {productMarkupAdapterFor} from './component-adapters/product-markup-registry.js';
+import {ticketMarkupAdapterFor} from './component-adapters/ticket-markup-registry.js';
+import {guestMarkupAdapterFor} from './component-adapters/guest-markup-registry.js';
 
 // Templates whose art is pure CSS over the Template 01 component markup.
 const BASE_MARKUP_TEMPLATES=new Set(['01-ip-only']);
@@ -27,34 +29,19 @@ export function ticketMarkup({state,x,i,field,esc,image}){
   const gift=field('tickets.'+i+'.gift',x.gift||'','span','oe-ticket-gift');
   const note=field('tickets.'+i+'.note',x.note||'','small','oe-ticket-note');
   const common=' data-oe-item="tickets" data-oe-index="'+i+'"';
-  if(id===CM)return '<article class="ticket cm-ticket"'+common+'><span class="cm-ticket-badge">入场</span><div class="cm-ticket-body">'+name+gift+note+'</div>'+(image||'')+'</article>';
-  if(id===BL)return '<article class="ticket bl-ticket"'+common+'><div class="bl-ticket-tag">TICKET '+num(i)+'</div><div class="bl-ticket-main">'+name+gift+note+'</div><div class="bl-ticket-price">'+price+'</div>'+(image||'')+'</article>';
-  if(id===BD)return '<article class="ticket bd-gift"'+common+'><div class="bd-gift-ribbon">GIFT '+num(i)+'</div><div class="bd-gift-main">'+name+gift+note+'</div><div class="bd-gift-price">'+price+'</div>'+(image||'')+'</article>';
-  if(id===TP)return '<article class="ticket tp-ticket'+(image?' has-art':'')+'"'+common+'><div class="tp-ticket-main"><small>参加方式 '+num(i)+'</small>'+name+gift+note+'</div><div class="tp-ticket-price">'+price+'</div>'+(image||'')+'</article>';
-  if(id==='02-scrapbook')return '<article class="ticket scrap-pass"'+common+'><div class="scrap-pass-watermark" aria-hidden="true"><svg class="stamp-svg" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg"><defs><path id="journey-seal-ring-'+i+'" d="M100 100 m-73 0 a73 73 0 1 1 146 0 a73 73 0 1 1 -146 0"/></defs><circle cx="100" cy="100" r="88" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="100" cy="100" r="64" fill="none" stroke="currentColor" stroke-width="1.5"/><text fill="currentColor" font-family="Georgia,serif" font-size="12" letter-spacing="1.1" font-weight="bold"><textPath href="#journey-seal-ring-'+i+'" startOffset="50%" text-anchor="middle">YOUR SPECIAL JOURNEY • LUCKY DAY • OE</textPath></text><g transform="translate(100 103) rotate(-8)" fill="currentColor"><defs><path id="oe-clover-heart-'+i+'" d="M0 0 C-7 -8 -29 -22 -29 -39 C-29 -56 -7 -57 0 -42 C7 -57 29 -56 29 -39 C29 -22 7 -8 0 0 Z"/></defs><use href="#oe-clover-heart-'+i+'" transform="translate(0 -2) scale(.78)"/><use href="#oe-clover-heart-'+i+'" transform="rotate(90) translate(0 -2) scale(.78)"/><use href="#oe-clover-heart-'+i+'" transform="rotate(180) translate(0 -2) scale(.78)"/><use href="#oe-clover-heart-'+i+'" transform="rotate(270) translate(0 -2) scale(.78)"/><path d="M10 16 Q22 37 32 47" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round"/></g></svg></div><div class="scrap-pass-main"><span class="scrap-pass-label">入场凭证 / ADMISSION</span>'+name+gift+note+'</div><div class="scrap-pass-art">'+image+'</div><aside>'+price+'<span>入场票 / TICKET</span></aside></article>';
-  if(id==='03-school-festival')return '<article class="ticket school-ticket-card"'+common+'><div class="school-ticket-no">'+num(i)+'</div><div class="school-ticket-copy"><span>ADMISSION PASS</span>'+name+gift+note+'</div><div class="school-ticket-price">'+price+'</div>'+image+'</article>';
-  if(id==='04-museum-editorial')return '<article class="ticket museum-admission"'+common+'><header><span>ADMISSION '+num(i)+'</span>'+price+'</header><div class="museum-admission-body">'+name+gift+note+'</div>'+image+'</article>';
-  if(id==='05-live-poster')return '<article class="ticket live-pass'+(image?' has-art':'')+'"'+common+'><div class="live-pass-band">PASS '+num(i)+'</div><div class="live-pass-copy">'+name+gift+note+'</div><div class="live-pass-price">'+price+'</div>'+image+'</article>';
-  if(id==='06-expo-catalogue')return '<article class="ticket expo-ticket-row"'+common+'><span class="expo-ticket-index">T-'+num(i)+'</span><div>'+name+gift+note+'</div><div>'+price+'</div>'+image+'</article>';
+  const adapter=ticketMarkupAdapterFor(id);
+  if(adapter)return adapter({common,name,price,gift,note,image,i,num});
   return '<article class="ticket kimetsu-admission"'+common+'><div class="kimetsu-ticket-mark">'+num(i)+'</div><div class="kimetsu-ticket-copy">'+name+gift+note+'</div><div class="kimetsu-ticket-price">'+price+'</div>'+image+'</article>';
 }
-
 export function guestMarkup({state,g,i,field,esc,img,related,worksBlock,introBlock,social,guestType}){
   const id=tid(state); if(usesBase(id))return '';
   const name=field('guests.'+i+'.name',g.name||'','b','guest-poster-name');
   const role=field('guests.'+i+'.role',g.role||'GUEST','small');
   const common=' id="guest-'+esc(g.id)+'" data-oe-item="guests" data-oe-index="'+i+'"';
-  if(id===BL)return '<article class="bl-band guest-type-'+guestType+'"'+common+'><div class="bl-band-no">'+num(i)+'</div><div class="bl-band-photo">'+img+'</div><div class="bl-band-copy">'+role+name+worksBlock+introBlock+social+related+'</div></article>';
-  if(id===BD)return '<article class="bd-guest guest-type-'+guestType+'"'+common+'><div class="bd-guest-photo">'+img+'</div><div class="bd-guest-copy">'+role+name+worksBlock+introBlock+social+related+'</div></article>';
-  if(id===TP)return '<article class="tp-guest guest-type-'+guestType+'"'+common+'><div class="tp-guest-photo">'+img+'</div><div class="tp-guest-copy">'+role+name+worksBlock+introBlock+social+related+'</div></article>';
-  if(id==='02-scrapbook')return '<article class="scrap-guest guest-type-'+guestType+'"'+common+'><div class="scrap-polaroid">'+img+'<span>MEMORY '+num(i)+'</span></div><div class="scrap-guest-note"><div class="scrap-guest-identity"><small>'+role+'</small>'+name+worksBlock+'</div><div class="scrap-guest-detail">'+introBlock+social+related+'</div></div></article>';
-  if(id==='03-school-festival')return '<article class="school-profile guest-type-'+guestType+'"'+common+'><div class="school-profile-no">'+num(i)+'</div>'+img+'<div class="school-profile-copy"><span>GUEST PROFILE</span>'+name+role+worksBlock+introBlock+social+related+'</div></article>';
-  if(id==='04-museum-editorial')return '<article class="museum-portrait guest-type-'+guestType+'"'+common+'><figure>'+img+'<figcaption>PORTRAIT '+num(i)+'</figcaption></figure><div class="museum-portrait-copy"><div><span>'+role+'</span>'+name+'</div>'+worksBlock+introBlock+social+related+'</div></article>';
-  if(id==='05-live-poster')return '<article class="live-performer guest-type-'+guestType+'"'+common+'><div class="live-performer-no">'+num(i)+'</div>'+img+'<div class="live-performer-copy">'+role+name+worksBlock+introBlock+social+related+'</div></article>';
-  if(id==='06-expo-catalogue')return '<article class="expo-guest-row guest-type-'+guestType+'"'+common+'><span>G-'+num(i)+'</span>'+img+'<div>'+name+role+'</div><div>'+worksBlock+introBlock+social+related+'</div></article>';
+  const adapter=guestMarkupAdapterFor(id);
+  if(adapter)return adapter({common,img,guestType,role,name,worksBlock,introBlock,social,related,i,num});
   return '<article class="kimetsu-person guest-type-'+guestType+'"'+common+'><div class="kimetsu-person-number">'+num(i)+'</div><div class="kimetsu-person-image">'+img+'</div><div class="kimetsu-person-copy"><span>'+role+'</span>'+name+worksBlock+introBlock+social+related+'</div></article>';
 }
-
 export function scheduleMarkup({state,x,i,field,esc,day,area,endTime,guestHtml,planLink,reg}){
   const id=tid(state); if(usesBase(id))return '';
   const range=[x.time,endTime].filter(Boolean),time=range[0]||'时间待定',end=range[1]||'';

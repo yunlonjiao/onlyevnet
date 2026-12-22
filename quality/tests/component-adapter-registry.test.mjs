@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {quickMarkup,mapLinkMarkup,communityMarkup,sponsorMarkup,updateMarkup,guideMarkup,boothMarkup,productMarkup} from '../../studio/templates/ip-only-component-adapters.js';
+import {quickMarkup,mapLinkMarkup,communityMarkup,sponsorMarkup,updateMarkup,guideMarkup,boothMarkup,productMarkup,ticketMarkup,guestMarkup} from '../../studio/templates/ip-only-component-adapters.js';
 import {quickMarkupRegistry,quickMarkupAdapterFor} from '../../studio/templates/component-adapters/quick-markup-registry.js';
 import {mapLinkRegistry,mapLinkAdapterFor} from '../../studio/templates/component-adapters/map-link-registry.js';
 import {communityMarkupRegistry,communityMarkupAdapterFor} from '../../studio/templates/component-adapters/community-markup-registry.js';
@@ -9,6 +9,8 @@ import {updateMarkupRegistry,updateMarkupAdapterFor} from '../../studio/template
 import {guideMarkupRegistry,guideMarkupAdapterFor} from '../../studio/templates/component-adapters/guide-markup-registry.js';
 import {boothMarkupRegistry,boothMarkupAdapterFor} from '../../studio/templates/component-adapters/booth-markup-registry.js';
 import {productMarkupRegistry,productMarkupAdapterFor} from '../../studio/templates/component-adapters/product-markup-registry.js';
+import {ticketMarkupRegistry,ticketMarkupAdapterFor} from '../../studio/templates/component-adapters/ticket-markup-registry.js';
+import {guestMarkupRegistry,guestMarkupAdapterFor} from '../../studio/templates/component-adapters/guest-markup-registry.js';
 
 test('quick-access and map-link adapters are selected from frozen template registries', () => {
   assert.equal(Object.isFrozen(quickMarkupRegistry),true);
@@ -82,4 +84,25 @@ test('booth and product component branches are registered per template', () => {
   assert.match(product,/<span>G-03<\/span>/);
   const base=boothMarkup({state:{templateId:'01-ip-only'},b:{id:'b1',name:'社团'},i:0,field:(_p,v)=>v,esc:s=>s,logo:'',fav:false,search:'',productCount:0});
   assert.equal(base,'');
+});
+
+test('ticket and guest component branches are registered per template', () => {
+  assert.equal(Object.isFrozen(ticketMarkupRegistry),true);
+  assert.equal(Object.isFrozen(guestMarkupRegistry),true);
+  assert.equal(Object.keys(ticketMarkupRegistry).length,9);
+  assert.equal(Object.keys(guestMarkupRegistry).length,8);
+  assert.equal(ticketMarkupAdapterFor('01-ip-only'),null);
+  assert.equal(guestMarkupAdapterFor('01-ip-only'),null);
+  const esc=s=>s,field=(_p,v)=>v;
+  const ticket=ticketMarkup({state:{templateId:'03-creator-market'},x:{name:'入场票',price:'¥88',gift:'特典',note:'说明'},i:0,field,esc,image:'<img>'});
+  assert.match(ticket,/^<article class="ticket cm-ticket"/);
+  assert.match(ticket,/cm-ticket-badge/);
+  const scrap=ticketMarkup({state:{templateId:'02-scrapbook'},x:{name:'入场票',price:'¥88',gift:'特典',note:'说明'},i:2,field,esc,image:'<img>'});
+  assert.match(scrap,/^<article class="ticket scrap-pass"/);
+  assert.match(scrap,/journey-seal-ring-2/);
+  const guest=guestMarkup({state:{templateId:'06-band-live'},g:{id:'g1',name:'嘉宾',role:'主唱'},i:1,field,esc,img:'<img>',related:'',worksBlock:'',introBlock:'',social:'',guestType:'person'});
+  assert.match(guest,/^<article class="bl-band guest-type-person"/);
+  assert.match(guest,/bl-band-no">02/);
+  const fallback=guestMarkup({state:{templateId:'legacy-variant'},g:{id:'g1',name:'嘉宾'},i:0,field,esc,img:'',related:'',worksBlock:'',introBlock:'',social:'',guestType:'person'});
+  assert.match(fallback,/^<article class="kimetsu-person guest-type-person"/);
 });
