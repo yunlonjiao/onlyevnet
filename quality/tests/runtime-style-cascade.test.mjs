@@ -43,7 +43,8 @@ test('all migrated runtime-style chunks come from their canonical CSS files',()=
     boothsChunk:'booths.css', fixes05RuntimeFixes:'fixes05-runtime-fixes.css', fixes06RuntimeFixes:'fixes06-runtime-fixes.css',
     guideAccessChunk:'guide-access.css', guideCardsChunk:'guide-cards.css', guideEditorialChunk:'guide-editorial.css',
     guideChunk:'guide.css', teaPartyMobileFixes:'mobile-fixes-tea.css', mobileFixesStyle:'mobile-fixes.css',
-    standalonePagesChunk:'standalone-pages.css'
+    standalonePagesChunk:'standalone-pages.css', activityLayoutFixStyle:'activity-layout-fix.css',
+    catalogueBookStyle:'catalogue-book-style.css', mapCarouselStyle:'map-carousel-style.css'
   };
   for(const [name,file] of Object.entries(files)){
     assert.equal(defaults[name],readFileSync(new URL('../../studio/renderer/runtime-style/'+file,import.meta.url),'utf8'),name+' != '+file);

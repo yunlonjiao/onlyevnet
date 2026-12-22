@@ -1,0 +1,8 @@
+
+.map-carousel{position:relative;width:100%;height:100%;min-height:inherit}
+.map-track{display:flex;width:100%;height:100%;min-height:inherit;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch}
+.map-slide{flex:0 0 100%;margin:0;scroll-snap-align:start;position:relative;display:flex;flex-direction:column;min-height:inherit}
+.map-slide .map-image-view{flex:1;width:100%}
+.map-slide figcaption{position:absolute;left:14px;top:14px;padding:5px 10px;border-radius:999px;background:#000000a0;color:#fff;font-size:12px;font-weight:800}
+.map-carousel-controls{position:absolute;left:50%;bottom:14px;transform:translateX(-50%);display:flex;align-items:center;gap:10px;padding:5px 8px;border-radius:999px;background:#000000a0;color:#fff;font-size:12px;font-weight:800;z-index:2}
+.map-carousel-controls button{width:28px;height:28px;border:0;border-radius:50%;background:#ffffff30;color:#fff;font-size:18px;line-height:1;cursor:pointer}

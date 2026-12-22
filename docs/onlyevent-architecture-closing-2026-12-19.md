@@ -897,3 +897,15 @@
   cloud npm test 通过（71 tests，preview bundle 大小略降 ~40–180 bytes）；checklist-complete + layout-review **14 通过**。
 - 16B 状态：runtime-style 共享层与 8 套模板 styles 源文件已全部迁出 JS 字符串；剩余 IP-only component adapters 等的
   内嵌样式字符串与 16C 历史补丁清理待做。`@layer` 完整迁移尚未执行（保持既有未分层覆盖语义）。
+## 46. 16B · 剩余内嵌 style 字符串迁移（2026-12-22）
+
+- 将最后 3 个 JS 内 style 字符串迁出为 `.css`：
+  - `renderer/activity-layout-fix.js` → `runtime-style/activity-layout-fix.css`（1,250B）
+  - `renderer/catalogue-book.js` 的 `catalogueBookStyle` → `runtime-style/catalogue-book-style.css`（11,109B）
+  - `renderer/map-carousel.js` 的 `mapCarouselStyle` → `runtime-style/map-carousel-style.css`（973B）
+- `generate-runtime-css.mjs` 的 `cascade-defaults.js` 覆盖这些常量；三个模块改为从生成模块导出（原函数/导出名不变）。
+- 两个 style 生成器输出字符串改用模板字面量（安全转义 `\\`、反引号、`${`），避免每行转义膨胀。
+- 重建 visitor runtime：full 78,599B，trimmed 01/05-08 31,309B、02 32,359B、03 45,223B、04 63,637B；`tools/visitor-export-analysis.json` 更新。
+- 验证：CSS baseline hash 仍 `B857A267…`；unit **180**；`generate-runtime-css --check` / `generate-template-style-sources --check`；cloud npm test 71 + budgets 通过。
+- 仍剩：`runtime-style-cascade.js` 的 `READABLE_TYPE_STYLE` 还含内嵌动态 CSS；16C 历史补丁清理与 @layer 完整迁移待做。
+- 观察：模板 02 的云端 preview bundle 现为 220,954B（仍低于 220KiB 预算但比早先记录 195,146B 大）；需要后续核实是否由 generated.js tree-shaking/版面变化造成，暂作为待审边界。
