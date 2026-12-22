@@ -1366,3 +1366,12 @@
   - 分片浏览器测试 **416 通过**（105/108/100/103），15.9 分钟，包含 visual-baseline tests
 - 另见 `docs/onlyevent-architecture-final-review-2026-12-22.md` 的 15C–20B 完成矩阵、证据和明确保留边界。
 - 本轮的完整统一检查是整体目标收口证据；未部署/未 push。保留边界（无视频、持久化仍 flat、部分历史 CSS 层仍保留、仅 Chromium 本地视觉等）已如实列明。
+## 90. 15E/F 录屏验证补齐 · loader / 02 home motion WebM（2026-12-22）
+
+- 新增 `quality/tests/visitor-animation-video.spec.mjs`（2 browser tests，Playwright `video:'on'`）：
+  - template01 loader：真实 preview 加载 → gate click → 1.5s；捕获 WebM，关闭页面后等待视频写入，断言 size>5000 且 EBML
+    magic `1A 45 DF A3`；
+  - template02 home motion：reducedMotion=no-preference，关闭 entry，滚动 `.trip-map-copy` → 等 visible → 捕获 WebM，同样断言非空；
+- 实测两个视频约 125KB/128KB（test-results 产物，不提交）。
+- 验证：新 spec **2 passed (5.8s)**；这是对第 39 节“未录视频”边界的补齐（其它模板专属动画仍未录）。
+- 目前 smoke 总数为 418（旧 416 + 这 2 项）；上一次完整 `npm run check` 416 通过，新增后仅单独跑新 spec 通过。
