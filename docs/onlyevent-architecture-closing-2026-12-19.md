@@ -1447,4 +1447,11 @@
   从 OE_SET_MODE postMessage 计时到预览 Visitor Runtime ready / 编辑 body ready；在 sessionStorage.setItem 捕获 handoff 字节数。
 - 结果：预览→编辑 median **98ms**，编辑→预览 median **68ms**，handoff median **11,701 bytes**（54 state keys；2/3 轮捕获到 focus context）。
 - 这是当前“写 sessionStorage + location.replace 重新加载 iframe”方案的真实基线；**未改生产切换路径**。
-- 25A 尚未完成：大项目 / IndexedDB 草稿、不同模板、模式切换闪烁/临时存储容量需继续量测；25B 原地切换原型未开始。
+- 25A 尚未完成：大项目 / IndexedDB 草稿、不同模板、模式切换闪烁/临时存储容量需继续量测；25B 原地切换原型未开始。## 98. 25A · 大项目 / IndexedDB handoff 容量实测（2026-12-23）
+
+- `measure-mode-switch.mjs` 追加 largeProject：4000 个带 1500 字符 intro 的摊位（state JSON **6,477,101 chars**），通过 IndexedDB `onlyevent-studio/projects` 种子，
+  以 `project=mode-switch-large` 打开后尝试编辑→预览。
+- 结果：handoff 写入 **6,525,435 bytes** 时 `sessionStorage.setItem` 抛 `QuotaExceededError`，`switchFrameMode` catch 只 warning 并 return，
+  30s 后仍为 `oe-edit`、sessionStorage 无该项 → **大项目 IndexedDB 草稿无法完成当前模式切换**（当前基线事实，非本轮引入）。
+- 正常默认项目 median：edit→preview 93ms，preview→edit 66ms，handoff 11,701 bytes。
+- 25B 原地/替代 handoff 原型必须以解决该容量边界为验收项之一；本轮仅测量并记录，不改生产切换路径。

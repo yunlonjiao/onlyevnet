@@ -65,6 +65,62 @@ try{
     console.log('run',run+1,JSON.stringify(runs.at(-1)));
     await context.close();
   }
+  const template=Object.values(await import('../../studio/templates/01-ip-only.js'))[0];
+  const largeState=structuredClone(template.defaults);
+  for(let i=0;i<4000;i++)largeState.booths.push({
+    ...structuredClone(largeState.booths[i%Math.max(1,largeState.booths.length)]),
+    id:'large-booth-'+i,no:'L'+String(i).padStart(4,'0'),name:'Large Booth '+i,intro:'x'.repeat(1500),products:[]
+  });
+  const largeChars=JSON.stringify(largeState).length;
+  const largeContext=await browser.newContext({viewport:{width:390,height:844}});
+  await largeContext.addInitScript(()=>{
+    const original=Storage.prototype.setItem;
+    Storage.prototype.setItem=function(key,value){
+      if(key==='oe-frame-mode-switch-v1')parent.postMessage({type:'OE_MODE_SWITCH_HANDOFF',info:{bytes:new TextEncoder().encode(String(value)).length}},location.origin);
+      return original.call(this,key,value);
+    };
+  });
+  const largePage=await largeContext.newPage();
+  const largeWarnings=[];
+  largePage.on('console',message=>{
+    if((message.type()==='warning'||message.type()==='error')&&/OnlyEvent|Quota|quota/.test(message.text()))largeWarnings.push(message.text().slice(0,300));
+  });
+  const largeKey='onlyevent-studio-v8:01-ip-only:mode-switch-large:iframe';
+  await largePage.goto(origin+'/studio/render.html');
+  await largePage.evaluate(async ({key,state})=>{
+    await new Promise((resolve,reject)=>{
+      const request=indexedDB.open('onlyevent-studio',1);
+      request.onupgradeneeded=()=>{if(!request.result.objectStoreNames.contains('projects'))request.result.createObjectStore('projects')};
+      request.onsuccess=()=>{
+        const tx=request.result.transaction('projects','readwrite');
+        tx.objectStore('projects').put({value:state,savedAt:Date.now()},key);
+        tx.oncomplete=()=>resolve();tx.onerror=()=>reject(tx.error);
+      };
+      request.onerror=()=>reject(request.error);
+    });
+  },{key:largeKey,state:largeState});
+  await largePage.goto(origin+'/studio/?template=01-ip-only&project=mode-switch-large');
+  await largePage.frameLocator('#liveFrame').locator('.hero').waitFor({state:'visible',timeout:30000});
+  await largePage.evaluate(()=>{window.__oeModeMeasure=[];addEventListener('message',event=>{if(event.data?.type==='OE_MODE_SWITCH_HANDOFF')window.__oeModeMeasure.push(event.data.info)})});
+  const largeStart=performance.now();
+  let largeResult={ok:false};
+  try{
+    await largePage.locator('#liveFrame').evaluate(iframe=>iframe.contentWindow.postMessage({type:'OE_SET_MODE',mode:'preview'},location.origin));
+    await ready(largePage,'preview');
+    largeResult={ok:true,toPreviewMs:Math.round(performance.now()-largeStart)};
+  }catch(error){
+    largeResult={ok:false,toPreviewMs:Math.round(performance.now()-largeStart),error:String(error?.message||error)};
+  }
+  largeResult.handoffs=await largePage.evaluate(()=>window.__oeModeMeasure);
+  largeResult.storedSessionChars=await largePage.evaluate(()=>{
+    try{return sessionStorage.getItem('oe-frame-mode-switch-v1')?.length||0}catch{return -1}
+  });
+  largeResult.stillEdit=await largePage.frameLocator('#liveFrame').locator('html').evaluate(el=>el.classList.contains('oe-edit')).catch(()=>null);
+  largeResult.warnings=largeWarnings;
+  largeResult.stateChars=largeChars;
+  largeResult.stateSource='indexeddb';
+  console.log('large project',JSON.stringify(largeResult));
+  await largeContext.close();
   const result={
     generatedBy:'quality/scripts/measure-mode-switch.mjs',capturedAt:new Date().toISOString(),
     environment:'Local headless Chromium, 390x844 mobile viewport, template01 default project, 3 runs',
@@ -72,7 +128,7 @@ try{
     toPreviewMsMedian:median(runs.map(run=>run.toPreviewMs)),
     toEditMsMedian:median(runs.map(run=>run.toEditMs)),
     handoffBytesMedian:median(runs.flatMap(run=>run.handoffs.map(item=>item.bytes))),
-    runs
+    runs,largeProject:largeResult
   };
   writeFileSync(out,JSON.stringify(result,null,2)+'\n','utf8');
   console.log('mode switch median',result.toPreviewMsMedian,result.toEditMsMedian,'ms; handoff',result.handoffBytesMedian,'bytes');
