@@ -27,6 +27,7 @@ import {mobileFixesStyle} from '/studio/renderer/runtime-style/mobile-fixes.js';
 import {setupHomeMotion as createHomeMotion} from '/studio/renderer/home-motion.js';
 import {createPageRenderer} from './page-renderer.js';
 import {createPageStateRenderer} from './page-state-renderer.js';
+import {visitorSnapshot} from '/studio/shared/visitor-snapshot.js';
 
 try{history.scrollRestoration='manual'}catch(error){console.warn('[OnlyEvent]',error)}
 
@@ -170,7 +171,8 @@ async function handleMessage(m){
     if(!visitorOnly)runtime.initRuntime();
     router.showPage(router.getCurrentPage(),false);
     requestAnimationFrame(setupHomeMotion);
-    send({type:'OE_INIT_ACK',session:m.session,...(visitorOnly?{state,eventStatus:resolveLifecycleStatus(state)}:{})});
+    const snapshot=visitorOnly?visitorSnapshot(state,resolveLifecycleStatus(state)):null;
+    send({type:'OE_INIT_ACK',session:m.session,...(snapshot?snapshot:{})});
   }
   if(m.type==='OE_PATCH_FIELD'){
     setDeep(m.path,m.value);
@@ -328,7 +330,8 @@ try{
         if(handoff.mode==='preview'&&visitorOnly){
           const {mountVisitor}=await import('/studio/visitor/generated/visitor-core.js');
           const visitorWindow=/** @type {Window & typeof globalThis & {__oePreviewRuntime?: {ready: Promise<unknown>, destroy: () => void}}} */(window);
-          visitorWindow.__oePreviewRuntime=mountVisitor({root:document,document:state,eventStatus:resolveLifecycleStatus(state)});
+          const snapshot=visitorSnapshot(state,resolveLifecycleStatus(state));
+          visitorWindow.__oePreviewRuntime=mountVisitor({root:document,document:snapshot.state,eventStatus:snapshot.eventStatus});
           await visitorWindow.__oePreviewRuntime.ready;
           if(handoff.entryHidden)hideEntryPreview();
           document.body.dataset.oeReady='1';

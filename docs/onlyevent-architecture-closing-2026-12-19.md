@@ -871,3 +871,15 @@
 - 验证：重跑 CSS baseline 仍为原始 hash `B857A267…`（16/16 快照完全一致，runtimeStyleBytes 保持）；unit **178**（新增 17 个迁移常量与源 CSS 对账守卫）；typecheck 通过。
 - 尚未迁移：`studio/templates/*/styles/*.js` 模板专属样式与 `studio/renderer/ip-only-component-adapters*` 等
   仍含风格字符串；`core.css` 仍为唯一直接静态 CSS。16C 历史补丁清理未开始。
+## 44. 17C（提前最小版本）· 统一 VisitorSnapshot 公共状态入口（2026-12-22）
+
+- 新增 `studio/shared/visitor-snapshot.js`：`visitorSnapshot(state,eventStatus)` 复制 state 并统一
+  `socialLinks=communityLinks(state)`（按模板群组过滤公共社群），`eventStatus` 一并返回；不修改源 state。
+- `renderer/export-runtime.js`、`renderer/main.js` 的 visitorOnly ACK（preview/embed 快照）以及
+  `main` 的模式切换 self-mount 全部改用同一 helper；preview 不再收到未归一化的 socialLinks。
+- 新增 `quality/tests/visitor-snapshot.test.mjs`：05 stage 模板过滤 booth 类社群、03 market 保留全部、
+  源 state 不被修改、export/main 都引用 helper；并更新 `visitor-runtime-bundle.test.mjs` 的 ACK 结构守卫。
+- 验证：unit **179 通过**；typecheck 通过；preview/export 相关 4 个 spec（checklist、live-and-tea、
+  production-features、lifecycle）共 **49 通过**。
+- 这是 17C 的最小版本；17A 完整六类数据契约（ProjectDocument / Presentation / EditorSession /
+  SyncState / Publication / VisitorState）与项目命令入口尚未拆出。

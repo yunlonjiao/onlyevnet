@@ -55,7 +55,8 @@ test('visitor preview mounts directly without native API capture or takeover pol
   assert.match(preview, /mountVisitorPreview\(frame/);
   assert.match(embed, /mountVisitorPreview\(frame/);
   assert.match(mount, /oe-visitor-ready/);
-  assert.match(main, /visitorOnly\?\{state,eventStatus:resolveLifecycleStatus\(state\)\}:\{\}/);
+  assert.match(main, /visitorOnly\?visitorSnapshot\(state,resolveLifecycleStatus\(state\)\):null/);
+  assert.match(main, /send\(\{type:'OE_INIT_ACK',session:m\.session,\.\.\.\(snapshot\?snapshot:\{\}\)\}\)/);
 });
 
 test('single HTML export uses template-filtered inline visitor bundles', async () => {
