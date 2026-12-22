@@ -884,3 +884,16 @@
 - 这是 17C 的最小版本；17A 完整六类数据契约（ProjectDocument / Presentation / EditorSession /
   SyncState / Publication / VisitorState）与项目命令入口尚未拆出。
 - 备注：runtime-style 的生成字符串模块有 85 个模板 id literal，architecture 的 shared 字面量基线排除 studio/renderer/runtime-style/generated/（与 visitor/generated 同类）后，基线从 164 下调到 82；这是字符串从 JS 迁到 CSS 后的真实下降。
+
+## 45. 16B · 所有模板专属 style 字符串迁为 canonical .css（2026-12-22）
+
+- 8 套模板的 `studio/templates/<id>/styles/*.js` 共 78 个样式模块、678,149 bytes CSS 文本全部抽出为同目录同名 `.css`；
+  创建 `studio/templates/template-style-sources.json` 记录 module → export → css 映射。
+- 新增 `cloud/scripts/generate-template-style-sources.mjs`：读取 manifest+CSS，为每个模板生成 `styles/generated.js`
+  （导出原常量名）；78 个原 style 模块变为薄 re-export，所有旧 import 路径/常量名保持不变。
+  `cloud/scripts/sync-web.mjs` 在构建前自动运行该生成脚本；`--check` 通过。
+- 新增 `quality/tests/template-style-sources.test.mjs`：逐条校验 78 个导出与 canonical CSS 文本完全一致。
+- 验证：重跑 CSS baseline hash 仍为 `B857A267…`（16/16 快照一致）；unit **180 通过**；typecheck/architecture/contract 通过；
+  cloud npm test 通过（71 tests，preview bundle 大小略降 ~40–180 bytes）；checklist-complete + layout-review **14 通过**。
+- 16B 状态：runtime-style 共享层与 8 套模板 styles 源文件已全部迁出 JS 字符串；剩余 IP-only component adapters 等的
+  内嵌样式字符串与 16C 历史补丁清理待做。`@layer` 完整迁移尚未执行（保持既有未分层覆盖语义）。

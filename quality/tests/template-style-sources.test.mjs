@@ -1,0 +1,21 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {readFileSync} from 'node:fs';
+
+const manifest=JSON.parse(readFileSync(new URL('../../studio/templates/template-style-sources.json',import.meta.url),'utf8'));
+
+test('template CSS files are canonical for every generated style export',async()=>{
+  let modules=0, exports=0;
+  for(const [template,entries] of Object.entries(manifest.templates)){
+    const generated=await import(new URL('../../studio/templates/'+template+'/styles/generated.js',import.meta.url));
+    for(const entry of entries){
+      modules++;
+      const css=readFileSync(new URL('../../studio/templates/'+template+'/styles/'+entry.css,import.meta.url),'utf8');
+      assert.equal(generated[entry.export],css,template+'/'+entry.module+' != '+entry.css);
+      exports++;
+    }
+  }
+  assert.equal(Object.keys(manifest.templates).length,8);
+  assert.equal(modules,78);
+  assert.equal(exports,78);
+});

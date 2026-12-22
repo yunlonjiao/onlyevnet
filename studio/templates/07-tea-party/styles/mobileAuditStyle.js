@@ -1,1 +1,2 @@
-export const mobileAuditStyle = '.tp-site .mobile-dock a{min-width:44px}';
+// CSS text source: ./mobileAuditStyle.css (generated into ./generated.js).
+export {mobileAuditStyle} from './generated.js';

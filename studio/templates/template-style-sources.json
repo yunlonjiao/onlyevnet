@@ -1,0 +1,489 @@
+{
+  "generatedBy": "cloud/scripts/generate-template-style-sources.mjs",
+  "templates": {
+    "01-ip-only": [
+      {
+        "module": "base.js",
+        "export": "baseStyle",
+        "css": "base.css",
+        "bytes": 1837
+      },
+      {
+        "module": "entry.js",
+        "export": "entryStyle",
+        "css": "entry.css",
+        "bytes": 4226
+      },
+      {
+        "module": "home.js",
+        "export": "homeStyle",
+        "css": "home.css",
+        "bytes": 9390
+      },
+      {
+        "module": "pages.js",
+        "export": "pagesStyle",
+        "css": "pages.css",
+        "bytes": 5166
+      },
+      {
+        "module": "responsive.js",
+        "export": "responsiveStyle",
+        "css": "responsive.css",
+        "bytes": 6600
+      },
+      {
+        "module": "typography.js",
+        "export": "typographyStyle",
+        "css": "typography.css",
+        "bytes": 678
+      }
+    ],
+    "02-scrapbook": [
+      {
+        "module": "base.js",
+        "export": "baseStyle",
+        "css": "base.css",
+        "bytes": 26301
+      },
+      {
+        "module": "components.js",
+        "export": "componentsStyle",
+        "css": "components.css",
+        "bytes": 41547
+      },
+      {
+        "module": "entrance.js",
+        "export": "entranceStyle",
+        "css": "entrance.css",
+        "bytes": 9107
+      },
+      {
+        "module": "features.js",
+        "export": "featuresStyle",
+        "css": "features.css",
+        "bytes": 22505
+      },
+      {
+        "module": "homepage.js",
+        "export": "homepageStyle",
+        "css": "homepage.css",
+        "bytes": 19787
+      },
+      {
+        "module": "layout.js",
+        "export": "layoutStyle",
+        "css": "layout.css",
+        "bytes": 16018
+      },
+      {
+        "module": "motion.js",
+        "export": "motionStyle",
+        "css": "motion.css",
+        "bytes": 12962
+      },
+      {
+        "module": "pages.js",
+        "export": "pagesStyle",
+        "css": "pages.css",
+        "bytes": 44626
+      },
+      {
+        "module": "qa-base.js",
+        "export": "qaBaseStyle",
+        "css": "qa-base.css",
+        "bytes": 5799
+      },
+      {
+        "module": "qa-social.js",
+        "export": "qaSocialStyle",
+        "css": "qa-social.css",
+        "bytes": 2537
+      },
+      {
+        "module": "qa-tickets.js",
+        "export": "qaTicketsStyle",
+        "css": "qa-tickets.css",
+        "bytes": 652
+      },
+      {
+        "module": "sponsors.js",
+        "export": "sponsorsStyle",
+        "css": "sponsors.css",
+        "bytes": 2720
+      },
+      {
+        "module": "ticket-art.js",
+        "export": "ticketArtStyle",
+        "css": "ticket-art.css",
+        "bytes": 3804
+      },
+      {
+        "module": "ticket-cover.js",
+        "export": "ticketCoverStyle",
+        "css": "ticket-cover.css",
+        "bytes": 2832
+      }
+    ],
+    "03-creator-market": [
+      {
+        "module": "carouselStyle.js",
+        "export": "carouselStyle",
+        "css": "carouselStyle.css",
+        "bytes": 652
+      },
+      {
+        "module": "hotStyle.js",
+        "export": "hotStyle",
+        "css": "hotStyle.css",
+        "bytes": 59
+      },
+      {
+        "module": "layoutStyle.js",
+        "export": "layoutStyle",
+        "css": "layoutStyle.css",
+        "bytes": 13059
+      },
+      {
+        "module": "marketStyle.js",
+        "export": "marketStyle",
+        "css": "marketStyle.css",
+        "bytes": 22144
+      },
+      {
+        "module": "mobileAuditStyle.js",
+        "export": "mobileAuditStyle",
+        "css": "mobileAuditStyle.css",
+        "bytes": 668
+      },
+      {
+        "module": "overrideStyle.js",
+        "export": "overrideStyle",
+        "css": "overrideStyle.css",
+        "bytes": 12123
+      },
+      {
+        "module": "phoneFix.js",
+        "export": "phoneFix",
+        "css": "phoneFix.css",
+        "bytes": 186
+      },
+      {
+        "module": "referenceStyle.js",
+        "export": "referenceStyle",
+        "css": "referenceStyle.css",
+        "bytes": 5063
+      },
+      {
+        "module": "spaceStyle.js",
+        "export": "spaceStyle",
+        "css": "spaceStyle.css",
+        "bytes": 1476
+      },
+      {
+        "module": "visual-core.js",
+        "export": "visualCoreStyle",
+        "css": "visual-core.css",
+        "bytes": 25726
+      }
+    ],
+    "04-creator-catalogue": [
+      {
+        "module": "bookPagesStyle.js",
+        "export": "bookPagesStyle",
+        "css": "bookPagesStyle.css",
+        "bytes": 1511
+      },
+      {
+        "module": "catalogueStyle.js",
+        "export": "catalogueStyle",
+        "css": "catalogueStyle.css",
+        "bytes": 18403
+      },
+      {
+        "module": "fullBookStyle.js",
+        "export": "fullBookStyle",
+        "css": "fullBookStyle.css",
+        "bytes": 5651
+      },
+      {
+        "module": "heroStyle.js",
+        "export": "heroStyle",
+        "css": "heroStyle.css",
+        "bytes": 176
+      },
+      {
+        "module": "listStyle.js",
+        "export": "listStyle",
+        "css": "listStyle.css",
+        "bytes": 1380
+      },
+      {
+        "module": "mobileAuditStyle.js",
+        "export": "mobileAuditStyle",
+        "css": "mobileAuditStyle.css",
+        "bytes": 83
+      },
+      {
+        "module": "paperStyle.js",
+        "export": "paperStyle",
+        "css": "paperStyle.css",
+        "bytes": 4192
+      },
+      {
+        "module": "referenceStyle.js",
+        "export": "referenceStyle",
+        "css": "referenceStyle.css",
+        "bytes": 433
+      },
+      {
+        "module": "shapeStyle.js",
+        "export": "shapeStyle",
+        "css": "shapeStyle.css",
+        "bytes": 476
+      },
+      {
+        "module": "visual-core.js",
+        "export": "visualCoreStyle",
+        "css": "visual-core.css",
+        "bytes": 25726
+      }
+    ],
+    "05-live-poster": [
+      {
+        "module": "ownStyle.js",
+        "export": "ownStyle",
+        "css": "ownStyle.css",
+        "bytes": 2191
+      },
+      {
+        "module": "phoneFix.js",
+        "export": "phoneFix",
+        "css": "phoneFix.css",
+        "bytes": 405
+      },
+      {
+        "module": "referenceStyle.js",
+        "export": "referenceStyle",
+        "css": "referenceStyle.css",
+        "bytes": 4470
+      },
+      {
+        "module": "style.js",
+        "export": "style",
+        "css": "style.css",
+        "bytes": 28861
+      },
+      {
+        "module": "visual-body.js",
+        "export": "visualBody",
+        "css": "visual-body.css",
+        "bytes": 10236
+      },
+      {
+        "module": "visual-core.js",
+        "export": "visualCoreStyle",
+        "css": "visual-core.css",
+        "bytes": 25726
+      },
+      {
+        "module": "warmStage.js",
+        "export": "warmStage",
+        "css": "warmStage.css",
+        "bytes": 3889
+      }
+    ],
+    "06-band-live": [
+      {
+        "module": "bandPalettes.js",
+        "export": "bandPalettes",
+        "css": "bandPalettes.css",
+        "bytes": 1782
+      },
+      {
+        "module": "featuredFix.js",
+        "export": "featuredFix",
+        "css": "featuredFix.css",
+        "bytes": 2282
+      },
+      {
+        "module": "featuredShape.js",
+        "export": "featuredShape",
+        "css": "featuredShape.css",
+        "bytes": 251
+      },
+      {
+        "module": "heroStyle.js",
+        "export": "heroStyle",
+        "css": "heroStyle.css",
+        "bytes": 802
+      },
+      {
+        "module": "ownStyle.js",
+        "export": "ownStyle",
+        "css": "ownStyle.css",
+        "bytes": 3376
+      },
+      {
+        "module": "phoneFix.js",
+        "export": "phoneFix",
+        "css": "phoneFix.css",
+        "bytes": 324
+      },
+      {
+        "module": "referenceStyle.js",
+        "export": "referenceStyle",
+        "css": "referenceStyle.css",
+        "bytes": 4712
+      },
+      {
+        "module": "splitStyle.js",
+        "export": "splitStyle",
+        "css": "splitStyle.css",
+        "bytes": 1589
+      },
+      {
+        "module": "style.js",
+        "export": "style",
+        "css": "style.css",
+        "bytes": 16578
+      },
+      {
+        "module": "visual-body.js",
+        "export": "visualBody",
+        "css": "visual-body.css",
+        "bytes": 10236
+      },
+      {
+        "module": "visual-core.js",
+        "export": "visualCoreStyle",
+        "css": "visual-core.css",
+        "bytes": 25726
+      }
+    ],
+    "07-tea-party": [
+      {
+        "module": "featuredFix.js",
+        "export": "featuredFix",
+        "css": "featuredFix.css",
+        "bytes": 855
+      },
+      {
+        "module": "featuredShape.js",
+        "export": "featuredShape",
+        "css": "featuredShape.css",
+        "bytes": 1645
+      },
+      {
+        "module": "heroStyle.js",
+        "export": "heroStyle",
+        "css": "heroStyle.css",
+        "bytes": 408
+      },
+      {
+        "module": "menuStyle.js",
+        "export": "menuStyle",
+        "css": "menuStyle.css",
+        "bytes": 6787
+      },
+      {
+        "module": "mobileAuditStyle.js",
+        "export": "mobileAuditStyle",
+        "css": "mobileAuditStyle.css",
+        "bytes": 39
+      },
+      {
+        "module": "navFix.js",
+        "export": "navFix",
+        "css": "navFix.css",
+        "bytes": 836
+      },
+      {
+        "module": "ownStyle.js",
+        "export": "ownStyle",
+        "css": "ownStyle.css",
+        "bytes": 3221
+      },
+      {
+        "module": "referenceStyle.js",
+        "export": "referenceStyle",
+        "css": "referenceStyle.css",
+        "bytes": 5470
+      },
+      {
+        "module": "style.js",
+        "export": "style",
+        "css": "style.css",
+        "bytes": 20342
+      },
+      {
+        "module": "visual-body.js",
+        "export": "visualBody",
+        "css": "visual-body.css",
+        "bytes": 10236
+      },
+      {
+        "module": "visual-core.js",
+        "export": "visualCoreStyle",
+        "css": "visual-core.css",
+        "bytes": 25726
+      }
+    ],
+    "08-birthday": [
+      {
+        "module": "boardStyle.js",
+        "export": "boardStyle",
+        "css": "boardStyle.css",
+        "bytes": 1211
+      },
+      {
+        "module": "featuredFix.js",
+        "export": "featuredFix",
+        "css": "featuredFix.css",
+        "bytes": 858
+      },
+      {
+        "module": "featuredShape.js",
+        "export": "featuredShape",
+        "css": "featuredShape.css",
+        "bytes": 824
+      },
+      {
+        "module": "heroStyle.js",
+        "export": "heroStyle",
+        "css": "heroStyle.css",
+        "bytes": 1063
+      },
+      {
+        "module": "ownStyle.js",
+        "export": "ownStyle",
+        "css": "ownStyle.css",
+        "bytes": 3276
+      },
+      {
+        "module": "referenceStyle.js",
+        "export": "referenceStyle",
+        "css": "referenceStyle.css",
+        "bytes": 4601
+      },
+      {
+        "module": "style.js",
+        "export": "style",
+        "css": "style.css",
+        "bytes": 33072
+      },
+      {
+        "module": "visual-body.js",
+        "export": "visualBody",
+        "css": "visual-body.css",
+        "bytes": 10236
+      },
+      {
+        "module": "visual-core.js",
+        "export": "visualCoreStyle",
+        "css": "visual-core.css",
+        "bytes": 25726
+      }
+    ]
+  }
+}

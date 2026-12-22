@@ -1,2 +1,2 @@
-/* Neutral shared section markup; this template keeps its own entry point. */
-export {visualBody} from '../../shared/visual-body.js';
+// CSS text source: ./visual-body.css (generated into ./generated.js).
+export {visualBody} from './generated.js';

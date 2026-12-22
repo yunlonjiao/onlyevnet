@@ -1,0 +1,39 @@
+
+html[data-oe-template="05-live-poster"] #home-guide .guide-card,html[data-oe-template="06-band-live"] #home-guide .guide-card{color:var(--ls-soft,#33251c);background:#fffdf7;border:1px solid var(--ls-line,#e3d1b8);border-radius:14px;padding:16px 18px}
+html[data-oe-template="05-live-poster"] #home-guide .guide-card *,html[data-oe-template="06-band-live"] #home-guide .guide-card *{color:inherit}
+html[data-oe-template="05-live-poster"] #home-guide .guide-card h3,html[data-oe-template="06-band-live"] #home-guide .guide-card h3{color:#b23a22}
+html[data-oe-template="05-live-poster"] .guest-related-links a,html[data-oe-template="06-band-live"] .guest-related-links a{pointer-events:none;color:#8a6a52;text-decoration:none;border-color:#e3d1b8}
+html[data-oe-template="05-live-poster"] .guest-related-note,html[data-oe-template="06-band-live"] .guest-related-note{background:#f7eddc;color:#3a2b22}
+html[data-oe-template="05-live-poster"] #home-guide .section-back{display:none}
+/* The inline 观演秩序 section mounts its cards in .guide-detail-content; the shared renderer keeps
+   a 112px index rail column for Template 01's guide page, which this template does not use. */
+html[data-oe-template="05-live-poster"] #home-guide .guide-detail-content{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px}
+.ls-site #updates{padding-top:72px}.ls-site #updates .ls-news-head{margin-bottom:20px}
+.ls-site .live-pass-band{background:var(--ls-pink);color:#fff}
+.ls-site .live-pass-price{color:var(--ls-cyan)}
+.ls-site .live-pass{border-color:var(--ls-line);background:#fffdf7}
+.ls-site .ls-news-list .live-update{display:grid;grid-template-columns:44px 64px minmax(0,1fr) 20px;align-items:center;gap:12px;background:#fffdf7;border:1px solid var(--ls-line);border-radius:14px;padding:14px 16px;margin-bottom:10px}
+.ls-site .ls-news-list .live-update span{font-style:italic;font-weight:900;color:var(--ls-pink)}
+.ls-site .ls-news-list .live-update time{color:#8a6a52}
+.ls-site .ls-news-list .live-update b{color:var(--ls-soft);font-size:15px}
+html[data-oe-template="05-live-poster"] .footer{display:none}
+
+html[data-oe-template="05-live-poster"] #home-guests .section-back{display:none}
+/* 暖色浅背景舞台：嘉宾活动 / 舞台演出 / 乐队都能用，不做夜店霓虹 */
+.ls-site{--ls-bg:#fbf3e6;--ls-bg2:#f6e9d6;--ls-pink:#c8402a;--ls-cyan:#b97a25;--ls-yellow:#e0a13c;--ls-violet:#8a4a33;--ls-line:#d9c6ae;--ls-soft:#3a2b22;background:#fbf3e6;color:#33251c}
+.ls-site .ls-titlebar{background:linear-gradient(90deg,#b23a22,#d8452b 55%,#e8a33d);color:#fff}
+.ls-site .hero{background:radial-gradient(ellipse 70% 40% at 50% 0,#e8a33d33,transparent 72%),#fbf3e6}
+.ls-site .hero-art .kv{background-image:var(--oe-hero-image-desktop,none),var(--oe-poster-gradient,linear-gradient(150deg,#f3c68f,#e8a33d 55%,#d8452b));background-size:cover;background-position:var(--oe-hero-focal-desktop,50% 50%);background-repeat:no-repeat;box-shadow:0 22px 50px #b23a2233}
+.ls-site .hero h1{color:#2b1d15;text-shadow:none}
+.ls-site .hero-copy p{color:#5a4433}
+.ls-site .nav{background:#fdf7ec;border-color:#e3d1b8}
+.ls-site .nav .brand{color:#b23a22}
+.ls-site .ls-btn{background:#fffaf0;color:#3a2b22;border-color:#d9c6ae;box-shadow:0 4px 0 #0001}
+.ls-site .ls-btn.pink,.ls-site .ls-btn.yellow{background:#d8452b;color:#fff;box-shadow:0 4px 0 #0001}
+.ls-site .pill{background:#fffaf0;color:#8a4a33;border-color:#d9c6ae}.ls-site .pill,.ls-site .pill *{color:#8a4a33}.ls-site .event-status-badge{background:#fffaf0;color:#8a4a33;border:1px solid #d9c6ae}
+.ls-site .section{background:#fffdf7;border-color:#e3d1b8;box-shadow:0 10px 30px #b23a2210}
+.ls-site .section h2,.ls-site .section .eyebrow{color:#b23a22}
+.ls-site .timeline .row,.ls-site .timeline>*{border-color:#e3d1b8}
+.ls-site .ls-routes{display:none}
+
+/* 05 配色方案：暖阳（默认）/ 雾蓝 / 森绿 / 沙紫 */
