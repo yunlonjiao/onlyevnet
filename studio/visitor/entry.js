@@ -3,12 +3,11 @@ import {createVisitorNavigation} from './navigation.js';
 import {showBoothDetail} from '../renderer/booth-detail.js';
 import {refreshPublication} from '../renderer/publication.js';
 import {resolveLifecycleStatus} from '../renderer/lifecycle.js';
-import {createImageLightbox} from '../renderer/image-lightbox.js';
-import {paintMapPop} from '../renderer/runtime.js';
 import {createVisitorWishlist} from './wishlist.js';
 import {mountVisitorEntryAnimation} from './entry-animation.js';
 import {createVisitorActivities} from './activities.js';
 import {createVisitorDirectory} from './directory.js';
+import {createVisitorMedia} from './media.js';
 import {visibleDirectoryPage,visitorBoothDetailHtml,visitorDirectorySearch} from '../renderer/visitor-state.js';
 
 // Visitor runtime for exported pages and independent previews. Built by
@@ -26,6 +25,7 @@ export function mountVisitor(options={}){
   const timers=new Set(),frames=new Set();
   const after=(fn,ms)=>{if(destroyed)return 0;const id=setTimeout(()=>{timers.delete(id);if(!destroyed)fn()},ms);timers.add(id);return id};
   const nextFrame=fn=>{if(destroyed)return 0;const id=requestAnimationFrame(()=>{frames.delete(id);if(!destroyed)fn()});frames.add(id);return id};
+  const cancelAfter=id=>{if(!id)return;clearTimeout(id);timers.delete(id)};
   let readySettled=false,resolveReady,rejectReady;
   const ready=new Promise((resolve,reject)=>{resolveReady=resolve;rejectReady=reject});
   const settleReady=error=>{
@@ -39,8 +39,8 @@ export function mountVisitor(options={}){
       const visibleDirectory=visibleDirectoryPage;
       const boothDetailHtml=visitorBoothDetailHtml;
       const searchText=visitorDirectorySearch;
-      const imageLightbox=(createImageLightbox)({id:'oeImagePreview'});
-      cleanups.push(()=>imageLightbox.destroy());
+      const visitorMedia=createVisitorMedia({doc,$,qa,after,cancelAfter});
+      cleanups.push(()=>visitorMedia.destroy());
       const mods=S.modules||{},standalone=["booths","activities","guests","guide",...(S.customPages||[]).map(p=>"custom-"+p.id)],fixed=new Set(["tickets","map"]);
       const escV=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 // Optional features are a separate chunk for split builds; the inline IIFE
@@ -69,9 +69,7 @@ void import('./features.js').then(({mountVisitorFeatures})=>{
       const visitorActivities=createVisitorActivities({doc,qa});
       const revealScheduleRow=visitorActivities.revealScheduleRow,resetActivityFilters=visitorActivities.resetFilters;
 
-      let focusTimer=0;
-      function focusPoint(id){const pin=doc.querySelector('.map-pin[data-point-id="'+CSS.escape(id)+'"]');if(!pin)return;clearTimeout(focusTimer);timers.delete(focusTimer);qa(".map-pin.focused").forEach(x=>x.classList.remove("focused"));pin.classList.add("focused");paintMapPop($("#mapPop"),pin);focusTimer=after(()=>{pin.classList.remove("focused");focusTimer=0},1800)}
-
+      const focusPoint=visitorMedia.focusPoint;
 
       const visitorNavigation=createVisitorNavigation({doc,$,qa,S,standalone,homeSections,on,nextFrame});
       const show=visitorNavigation.show,goHomeSection=visitorNavigation.goHomeSection;
@@ -114,16 +112,9 @@ void import('./features.js').then(({mountVisitorFeatures})=>{
         const guestJump=e.target.closest('a[data-guest-id]');
         if(guestJump){e.preventDefault();show("guests");nextFrame(()=>$("#guest-"+CSS.escape(guestJump.dataset.guestId))?.scrollIntoView({behavior:"smooth",block:"start"}));return}
         const rich=e.target.closest("[data-product-lightbox]");
-        if(rich){
-          e.preventDefault();
-          const srcOf=node=>node.querySelector("img")?.currentSrc||node.querySelector("img")?.src||node.dataset.productLightbox;
-          const srcs=[...doc.querySelectorAll("[data-product-lightbox]")].filter(n=>n.getClientRects().length>0).map(srcOf).filter(Boolean);
-          const richSrc=srcOf(rich);
-          imageLightbox.open(richSrc,srcs);
-          return;
-        }
+        if(rich){e.preventDefault();visitorMedia.openLightbox(rich);return}
         const pin=e.target.closest(".pin");
-        if(pin){paintMapPop($("#mapPop"),pin);return}
+        if(pin){visitorMedia.openPin(pin);return}
 
         const a=e.target.closest('a[href^="#"]');
         if(!a)return;

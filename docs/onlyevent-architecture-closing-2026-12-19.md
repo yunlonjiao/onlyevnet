@@ -1504,3 +1504,12 @@
 - 重建：full **79,471B**，24 source modules；trimmed 32,196 / 33,246 / 46,110 / 64,504B；split core 14,988B。
 - 验证：unit **215**；booth-navigation + lifecycle **16 通过**；checklist-complete + content-stress **28 通过**；cloud **71** + budgets OK。
 - 24A 剩余：media（图片/地图交互）；wishlist / entry-animation / activities / navigation / directory 已拆出。
+## 105. 24A 收尾 · visitor media 模块拆分（2026-12-23）
+
+- 新增 `studio/visitor/media.js:createVisitorMedia({doc,$,qa,after,cancelAfter})`：
+  封装产品图片 lightbox（可见图集合与 fallback 源）、map pin popover、focusPoint 高亮 1.8s timer；destroy 统一清 timer + lightbox。
+- entry 删除 createImageLightbox/paintMapPop 直接 import、focusPoint 实现与 lightbox/pin 分支，仅保留 visitorMedia 绑定；entry 继续通过 lifecycle `after/cancelAfter`。
+- 重建：full **79,737B**，25 source modules；trimmed 32,463 / 33,513 / 46,375 / 64,776B；split core 15,258B。
+- 验证：unit **215**；booth-navigation + lifecycle + export-trims + animation-frames **26 通过**；cloud **71** + budgets OK。
+- 24A 业务域拆分完成：wishlist / entry-animation / activities / navigation / directory / media 均为独立模块；
+  entry 仅保留装配、事件委托与共享 helper；features/lifecycle 仍由原有调用入口持有。
