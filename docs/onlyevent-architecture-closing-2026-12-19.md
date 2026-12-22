@@ -1026,3 +1026,16 @@
 - 验证：unit **189 通过**；typecheck；浏览器 editability-parity / custom-page-nav / visitor-mode-handoff **14 通过**；
   cloud npm test **71 通过**，预算通过。
 - 17C 剩余：其它消息类型（mode 切换、裁剪、局部 UI 命令）未纳入；项目变更的业务语义命令（条目增删、模板切换、发布记录）仍由域函数直接改 state。
+## 57. 19A（继续）· 补充 quick-access / wideHero / exportEntryPreview 能力（2026-12-22）
+
+- template02 presentationProfile 新增 `wideHero:true`、`quickAccessHideTickets:true`；
+  template04 新增 `exportEntryPreview:false`。
+- 三处剩余 template-id 特判改为读取能力：
+  - `renderer/router.js` quick-access 隐藏 tickets；
+  - `renderer/main.js` INIT 设置 heroDisplayMode='wide'；
+  - `renderer/export-document.js` 导出 `oe-entry-preview` 类判断。
+- `template-capabilities.test.mjs` 增补 3 个能力断言；老状态仍由 normalizeTemplateState 的 presentationProfile 默认合并继承。
+- 验证：unit **189**；typecheck/architecture；template-02-scrapbook / template-04-catalogue / exported-runtime-contract **34 通过**；
+  cloud npm test **71** + budgets。
+- architecture template-id literals **70 → 67**，基线已下调。
+- 02 preview 220,954B 边界仍待解释；创建旧 commit 临时 worktree 构建因依赖链接不可用未得到可比结果，已清理临时 worktree。

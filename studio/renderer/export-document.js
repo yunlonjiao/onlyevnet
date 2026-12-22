@@ -1,6 +1,6 @@
 export function visitorDocument({state,clone,oeTpl,eventStatus,guideLabel,previewStyle,runtimeExtraStyle,runtime,esc}){
     const entryEnabled=state.entryAnimation?.enabled!==false;
-    const entryClass=entryEnabled&&oeTpl!=='04-creator-catalogue'&&clone.querySelector('#loader')?' oe-entry-preview':'';
+    const entryClass=entryEnabled&&state.presentationProfile?.exportEntryPreview!==false&&clone.querySelector('#loader')?' oe-entry-preview':'';
     const seo=state.seo||{};
     const title=String(seo.pageTitle||state.eventName||'OnlyEvent').trim();
     const description=String(seo.metaDescription||state.tagline||'').trim();

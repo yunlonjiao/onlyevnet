@@ -158,7 +158,7 @@ async function handleMessage(m){
       m.state.streets=[];
       for(const booth of m.state.booths||[])delete booth.street;
     }
-    if(m.state&&id==='02-scrapbook')m.state.heroDisplayMode='wide';
+    if(m.state&&m.state.presentationProfile?.wideHero===true)m.state.heroDisplayMode='wide';
   }
   if(m.type==='OE_INIT_STATE'){
     readyAck=true;clearInterval(readyPing);

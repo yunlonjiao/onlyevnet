@@ -15,6 +15,9 @@ test('visitor navigation/motion behavior is declared as template capabilities', 
     for(const flag of ['guestHome','inlineNavigation']){
       assert.equal(profile[flag]===true,flags[flag]===true,id+' '+flag);
     }
+    assert.equal(profile.wideHero===true,id==='02-scrapbook',id+' wideHero');
+    assert.equal(profile.quickAccessHideTickets===true,id==='02-scrapbook',id+' quickAccessHideTickets');
+    assert.equal(profile.exportEntryPreview===false,id==='04-creator-catalogue',id+' exportEntryPreview');
   }
   const runtime=readFileSync(new URL('../../studio/visitor/template-runtime.js',import.meta.url),'utf8');
   assert.doesNotMatch(runtime,/0[1-8]-[a-z]/);
