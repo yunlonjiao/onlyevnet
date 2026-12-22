@@ -883,3 +883,4 @@
   production-features、lifecycle）共 **49 通过**。
 - 这是 17C 的最小版本；17A 完整六类数据契约（ProjectDocument / Presentation / EditorSession /
   SyncState / Publication / VisitorState）与项目命令入口尚未拆出。
+- 备注：runtime-style 的生成字符串模块有 85 个模板 id literal，architecture 的 shared 字面量基线排除 studio/renderer/runtime-style/generated/（与 visitor/generated 同类）后，基线从 164 下调到 82；这是字符串从 JS 迁到 CSS 后的真实下降。
