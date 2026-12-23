@@ -105,5 +105,15 @@ test('a ninth template contributed guest component renders in the real preview',
   await page.goto('/studio/?template='+id+'&project=template-extension-guest');
   const frame=page.frameLocator('#liveFrame');
   await expect(page.locator('#workspaceTemplateName')).toContainText('第九模板贡献组件');
+  const contributed=frame.locator('article.ninth-guest').first();
+  await expect(contributed).toBeVisible({timeout:30000});
+  const editable=contributed.locator('b').first();
+  await expect(editable).toHaveAttribute('contenteditable','true');
+  await editable.fill('第九模板编辑保存者');
+  await expect(contributed).toContainText('第九模板编辑保存者');
+  await page.waitForTimeout(500);
+  await page.reload();
+  await expect(frame.locator('article.ninth-guest').first()).toContainText('第九模板编辑保存者',{timeout:30000});
+  await page.setViewportSize({width:390,height:844});
   await expect(frame.locator('article.ninth-guest').first()).toBeVisible({timeout:30000});
 });

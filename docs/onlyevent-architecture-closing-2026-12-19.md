@@ -1912,3 +1912,8 @@
 - 已确认：signup 字段 key 永久、编辑新问题发新key；提交存 fieldId/label/value+fields 快照；revision 防陈旧提交；admissionLimit/allowWaitlist 并发由 SQL guard；collect 300上限与审核状态；图片来源媒体释放测试。
 - D01–D15 对照：D05/D06/D07/D08/D11 有直接测试；D01/D02/D03/D04(D04 schema仅 label/required/long) 静态依据；D09/D10/D12/D13/D14/D15 属专项覆盖缺口，不断言为已确认bug。
 - 未改报名人数/候补/撤回权限等业务政策，未新增自动删除/发布阻断。后续可按审核优先级补 D09/D10/D12–D15 的回归。
+## 164. 第4项 · 第九模板贡献组件直接编辑/重开/手机视口验证（2026-12-23）
+
+- 扩展第九模板真实贡献组件测试：`.ninth-guest b[contenteditable=true]` fill 修改嘉宾姓名→原 frame 立即更新→等待保存→page.reload→新frame仍显示编辑后的姓名→设视口390x844仍可见。
+- `template-extension-flow.spec.mjs` 全部3项通过；覆盖 boot/preview/export/reopen、正式picker 01↔09、贡献组件编辑与重载、手机视口可见。
+- 仍为测试 harness 双 realm注入；真实扩展分发机制、正式01↔09往返后逐字段数据等价断言仍未完成。
