@@ -25,6 +25,7 @@
     "measure:mode-switch": "node ./scripts/measure-mode-switch.mjs",
     "measure:initial-cls": "node ./scripts/measure-initial-cls.mjs",
     "measure:readonly-view": "node ./scripts/measure-readonly-view.mjs",
+    "measure:edit-flow": "node ./scripts/measure-edit-flow.mjs",
     "css:patch-audit": "node ./scripts/audit-css-patch-layers.mjs",
     "css:patch-audit:check": "node ./scripts/audit-css-patch-layers.mjs --check",
     "dup:check": "node ../tools/check-duplication.mjs",

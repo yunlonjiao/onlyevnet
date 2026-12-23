@@ -1,0 +1,29 @@
+{
+  "generatedBy": "quality/scripts/measure-edit-flow.mjs",
+  "edit": "fill eventName once",
+  "storageWrites": [
+    {
+      "key": "onlyevent-studio-v8:01-ip-only:edit-flow-measure:iframe",
+      "bytes": 8093
+    },
+    {
+      "key": "onlyevent-admin-projects-v1",
+      "bytes": 110
+    },
+    {
+      "key": "onlyevent-studio-v8:01-ip-only:edit-flow-measure:iframe:dirty",
+      "bytes": 41
+    },
+    {
+      "key": "onlyevent-studio-v8:01-ip-only:edit-flow-measure:iframe:baseVersion",
+      "bytes": 0
+    }
+  ],
+  "messageCounts": {
+    "OE_FIELD_FOCUS": 1,
+    "OE_SELECT_FIELD": 1,
+    "OE_FIELD_CHANGE": 1
+  },
+  "primaryStateWrites": 1,
+  "note": "One primary project state write plus admin index/dirty/baseVersion metadata. No duplicate state-save or repeated preview patch observed in this sample."
+}

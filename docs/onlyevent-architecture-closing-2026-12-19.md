@@ -1934,3 +1934,9 @@
 - 42A：零静态inbound的 studio-selection-inspectors/studio-simple-inspectors 实际由 inspector-chunks 动态引用；常量/page-label/publish-record有真实消费者；多数薄文件是纯HTML builder/单责 helper，未确认应删的无意义包装；不按行数合并。
 - 43A：空catch分类为sessionStorage merge-base best-effort/浏览器API兼容/云端JSON损坏回退；权限/缓存/媒体校验保留；未机械删除。
 - 44A：projectStore update8/commit2/set1/replace1，app.js direct state assignment static0；save()出现约49处但多来自历史事件与commit，下一步用运行时事件计数确认是否重复保存，不凭数量删逻辑。
+## 168. 44B · 单次字段编辑的保存/渲染次数实测（2026-12-24）
+
+- 新增 `quality/scripts/measure-edit-flow.mjs` + `npm run measure:edit-flow`，输出 `tools/editor-edit-flow-cost.json`。
+- 在真实编辑器中 fill 一次 eventName 后800ms观测：localStorage 写入4项——主 state `:iframe` 1次、admin项目索引1、dirty标记1、baseVersion1；无重复主状态保存。
+- parent收到3条message：OE_FIELD_FOCUS 1、OE_SELECT_FIELD 1、OE_FIELD_CHANGE 1；本次编辑只产生1条字段更新，无重复preview patch。
+- 结论：本次样本未发现重复保存/重复渲染；不修改save或事件流。后续如需优化只关注 admin索引/dirty/baseVersion元数据写入成本，先不合并。
