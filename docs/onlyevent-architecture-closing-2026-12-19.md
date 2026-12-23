@@ -1816,3 +1816,8 @@
   这解释了恢复未识别 style 时的 cumulative shift。
 - 后续修复应在不延迟整页/不延长动画前提：为 product-tiles 在首绘前提供同尺寸骨架或首帧同步挂载，需结合无商品项目避免反向跳动。
 - 当前 CLS≈0.3005，未达<0.1；测试仍只覆盖 ready 后稳定，初始阶段完整测试仍待补。
+## 149. 32B · 初始加载完整阶段 CLS 可复现测量脚本（2026-12-23）
+
+- 新增 `quality/scripts/measure-initial-cls.mjs` + `npm run measure:initial-cls`，从导航开始通过 PerformanceObserver(buffered) 统计到 visitorReady 后800ms；输出 `tools/visitor-initial-cls.json`。
+- 390x844 基线：01/02/04/05/07/08 CLS=0，06=0.0002，03=**0.3005**；readyMs 约197–342ms。
+- 仍未达到03目标<0.1；脚本只测量基线，没有放宽/替代 ready 后 `visitor-animation-cls` 断言。
