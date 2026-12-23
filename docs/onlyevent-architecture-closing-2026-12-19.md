@@ -1748,3 +1748,9 @@
 - 重复运行 page-scroll **10 通过**；unit 220；再次完整 `quality npm run check` **exit 0**：
   architecture、css ratchet、css baseline 16/15、patch layer audit 0/0/0、dup 823/0、
   6×typecheck+contract+unit **220**、browser **440 通过**（112/108/117/103），17.5 分钟，全量含新 animation video/hero/CLS 测试。
+## 139. 30B · 第三阶段阶段性收口评审（2026-12-23）
+
+- 新增 `docs/onlyevent-architecture-review-2026-12-23.md`：汇总第三阶段落地项、最终证据和明确未声明边界。
+- 最终证据：full check 440 browser/220 unit/cloud74；未 push/deploy。
+- 未完成边界仍如实列出：26B 第九模板完整编辑/预览/导出流程、29A Firefox/WebKit、29B 03/04逐帧曲线与03初始CLS候选、28C真实多端；25B 原地切换是经测量的不替换决策。
+- 因这些验证边界尚未全部闭合，不把整体目标标 complete。
