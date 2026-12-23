@@ -504,11 +504,11 @@
       "visitorPublic": true,
       "historyCompatible": false,
       "readSites": [
+        "studio/editor/inspectors/product.js:12",
+        "studio/editor/inspectors/product.js:96",
         "studio/editor/publish-checks.js:22",
         "studio/editor/studio-collection-media-actions.js:42",
         "studio/editor/studio-collection-media-actions.js:53",
-        "studio/editor/studio-product-inspector.js:12",
-        "studio/editor/studio-product-inspector.js:96",
         "studio/editor/studio-state-migration.js:160",
         "studio/editor/studio-street-manager-html.js:36",
         "studio/editor/studio-street-manager.js:11",
@@ -529,8 +529,8 @@
         "studio/renderer/street-spotlight.js:6",
         "studio/renderer/visitor-state.js:8",
         "studio/renderer/visitor-state.js:9",
-        "studio/visitor/entry.js:58",
-        "studio/visitor/entry.js:112"
+        "studio/visitor/entry.js:62",
+        "studio/visitor/entry.js:86"
       ],
       "writeSites": [
         "studio/editor/studio-state-migration.js:160"
@@ -556,9 +556,10 @@
       "visitorPublic": true,
       "historyCompatible": false,
       "readSites": [
-        "studio/app.js:139",
-        "studio/app.js:140",
-        "studio/app.js:141",
+        "studio/app.js:132",
+        "studio/app.js:133",
+        "studio/app.js:134",
+        "studio/editor/inspectors/extra.js:41",
         "studio/editor/studio-custom-pages.js:6",
         "studio/editor/studio-custom-pages.js:20",
         "studio/editor/studio-custom-pages.js:30",
@@ -568,7 +569,6 @@
         "studio/editor/studio-custom-pages.js:56",
         "studio/editor/studio-custom-pages.js:63",
         "studio/editor/studio-custom-pages.js:77",
-        "studio/editor/studio-extra-inspector.js:41",
         "studio/editor/studio-image-slot-config.js:30",
         "studio/editor/studio-state-migration.js:62",
         "studio/editor/studio-state-migration.js:64",
@@ -578,7 +578,7 @@
         "studio/renderer/custom-pages.js:18",
         "studio/renderer/router.js:13",
         "studio/renderer/router.js:73",
-        "studio/visitor/entry.js:40"
+        "studio/visitor/entry.js:44"
       ],
       "writeSites": [
         "studio/editor/studio-state-migration.js:62",
@@ -620,8 +620,8 @@
       "visitorPublic": true,
       "historyCompatible": false,
       "readSites": [
+        "studio/editor/inspectors/address-html.js:7",
         "studio/editor/publish-checks.js:11",
-        "studio/editor/studio-address-inspector-html.js:7",
         "studio/editor/studio-publish-ui.js:11",
         "studio/editor/studio-share-text.js:2",
         "studio/renderer/catalogue-book.js:12",
@@ -650,8 +650,8 @@
       "visitorPublic": true,
       "historyCompatible": false,
       "readSites": [
+        "studio/editor/inspectors/address-html.js:9",
         "studio/editor/publish-checks.js:16",
-        "studio/editor/studio-address-inspector-html.js:9",
         "studio/editor/studio-state-migration.js:14",
         "studio/renderer/catalogue-book.js:12",
         "studio/renderer/collections.js:306"
@@ -698,7 +698,7 @@
         "studio/renderer/main.js:170",
         "studio/renderer/main.js:201",
         "studio/renderer/page-state-renderer.js:37",
-        "studio/visitor/entry.js:183"
+        "studio/visitor/entry-animation.js:4"
       ],
       "writeSites": [
         "studio/editor/studio-startup-state.js:16",
@@ -728,8 +728,8 @@
       "visitorPublic": true,
       "historyCompatible": false,
       "readSites": [
+        "studio/editor/inspectors/address-html.js:6",
         "studio/editor/publish-checks.js:15",
-        "studio/editor/studio-address-inspector-html.js:6",
         "studio/editor/studio-startup-state.js:11",
         "studio/renderer/lifecycle.js:3"
       ],
@@ -757,16 +757,16 @@
       "visitorPublic": true,
       "historyCompatible": false,
       "readSites": [
-        "studio/app.js:90",
-        "studio/app.js:92",
-        "studio/app.js:119",
+        "studio/app.js:83",
+        "studio/app.js:85",
+        "studio/app.js:112",
+        "studio/editor/inspectors/hero-title-html.js:21",
         "studio/editor/publish-checks.js:10",
         "studio/editor/studio-cloud-sync.js:38",
-        "studio/editor/studio-hero-title-inspector-html.js:21",
         "studio/editor/studio-publish-record-controller.js:58",
         "studio/editor/studio-publish-share.js:3",
         "studio/editor/studio-publish-ui.js:11",
-        "studio/editor/studio-publishing.js:66",
+        "studio/editor/studio-publishing.js:67",
         "studio/editor/studio-share-dialog-html.js:6",
         "studio/editor/studio-share-dialog.js:20",
         "studio/editor/studio-share-dialog.js:30",
@@ -784,7 +784,8 @@
         "studio/renderer/hero-carousel.js:27",
         "studio/renderer/page-state-renderer.js:39",
         "studio/renderer/visitor-state.js:4",
-        "studio/visitor/entry.js:188",
+        "studio/shared/project-state-views.js:25",
+        "studio/visitor/entry-animation.js:8",
         "studio/visitor/features.js:30",
         "studio/visitor/features.js:38",
         "studio/visitor/features.js:62",
@@ -816,8 +817,8 @@
       "visitorPublic": true,
       "historyCompatible": false,
       "readSites": [
+        "studio/editor/inspectors/address-html.js:5",
         "studio/editor/publish-checks.js:15",
-        "studio/editor/studio-address-inspector-html.js:5",
         "studio/editor/studio-startup-state.js:10",
         "studio/renderer/lifecycle.js:3"
       ],
@@ -845,12 +846,14 @@
       "visitorPublic": true,
       "historyCompatible": false,
       "readSites": [
-        "studio/editor/studio-lifecycle-inspector-html.js:2",
+        "studio/editor/inspectors/lifecycle-html.js:2",
         "studio/editor/studio-startup-state.js:9",
-        "studio/renderer/lifecycle.js:2"
+        "studio/renderer/lifecycle.js:2",
+        "studio/shared/project-business-commands.js:12"
       ],
       "writeSites": [
-        "studio/editor/studio-startup-state.js:9"
+        "studio/editor/studio-startup-state.js:9",
+        "studio/shared/project-business-commands.js:12"
       ]
     },
     "eventStatusMode": {
@@ -873,12 +876,16 @@
       "visitorPublic": true,
       "historyCompatible": false,
       "readSites": [
-        "studio/editor/studio-lifecycle-inspector-html.js:2",
+        "studio/editor/inspectors/lifecycle-html.js:2",
         "studio/editor/studio-startup-state.js:8",
-        "studio/renderer/lifecycle.js:2"
+        "studio/renderer/lifecycle.js:2",
+        "studio/shared/project-business-commands.js:6",
+        "studio/shared/project-business-commands.js:11"
       ],
       "writeSites": [
-        "studio/editor/studio-startup-state.js:8"
+        "studio/editor/studio-startup-state.js:8",
+        "studio/shared/project-business-commands.js:6",
+        "studio/shared/project-business-commands.js:11"
       ]
     },
     "featuredActivities": {
@@ -989,9 +996,9 @@
       "historyCompatible": false,
       "readSites": [
         "studio/editor/history-compat.js:23",
+        "studio/editor/inspectors/extra.js:21",
+        "studio/editor/inspectors/extra.js:46",
         "studio/editor/publish-checks.js:21",
-        "studio/editor/studio-extra-inspector.js:21",
-        "studio/editor/studio-extra-inspector.js:46",
         "studio/editor/studio-state-migration.js:41",
         "studio/editor/studio-state-migration.js:49",
         "studio/editor/studio-state-migration.js:50",
@@ -1006,7 +1013,7 @@
         "studio/renderer/participation.js:32",
         "studio/renderer/participation.js:43",
         "studio/renderer/router.js:24",
-        "studio/visitor/entry.js:58"
+        "studio/visitor/entry.js:62"
       ],
       "writeSites": [
         "studio/editor/studio-state-migration.js:41",
@@ -1036,9 +1043,9 @@
       "visitorPublic": true,
       "historyCompatible": false,
       "readSites": [
+        "studio/editor/inspectors/image.js:25",
         "studio/editor/publish-checks.js:23",
         "studio/editor/studio-collection.js:2",
-        "studio/editor/studio-image-inspector.js:25",
         "studio/editor/studio-image-slot-config.js:23",
         "studio/editor/studio-state-migration.js:17",
         "studio/editor/studio-state-migration.js:19",
@@ -1047,7 +1054,7 @@
         "studio/renderer/collections.js:152",
         "studio/renderer/collections.js:300",
         "studio/renderer/router.js:25",
-        "studio/visitor/entry.js:58"
+        "studio/visitor/entry.js:62"
       ],
       "writeSites": [
         "studio/editor/studio-state-migration.js:17"
@@ -1155,9 +1162,9 @@
       "visitorPublic": true,
       "historyCompatible": false,
       "readSites": [
+        "studio/editor/inspectors/hero-title-html.js:5",
         "studio/editor/publish-checks.js:17",
         "studio/editor/studio-entry-animation-html.js:4",
-        "studio/editor/studio-hero-title-inspector-html.js:5",
         "studio/editor/studio-publish-share.js:3",
         "studio/editor/studio-share-dialog-html.js:6",
         "studio/editor/studio-startup-state.js:12",
@@ -1192,7 +1199,7 @@
       "visitorPublic": true,
       "historyCompatible": false,
       "readSites": [
-        "studio/editor/studio-hero-title-inspector-html.js:17",
+        "studio/editor/inspectors/hero-title-html.js:17",
         "studio/editor/studio-state-migration.js:8"
       ],
       "writeSites": []
@@ -1217,7 +1224,7 @@
       "visitorPublic": true,
       "historyCompatible": false,
       "readSites": [
-        "studio/editor/studio-hero-title-inspector-html.js:18",
+        "studio/editor/inspectors/hero-title-html.js:18",
         "studio/editor/studio-state-migration.js:8"
       ],
       "writeSites": [
@@ -1244,7 +1251,7 @@
       "visitorPublic": true,
       "historyCompatible": false,
       "readSites": [
-        "studio/editor/studio-hero-title-inspector-html.js:19",
+        "studio/editor/inspectors/hero-title-html.js:19",
         "studio/editor/studio-state-migration.js:8"
       ],
       "writeSites": []
@@ -1370,8 +1377,8 @@
       "visitorPublic": true,
       "historyCompatible": false,
       "readSites": [
+        "studio/editor/inspectors/address-html.js:8",
         "studio/editor/publish-checks.js:16",
-        "studio/editor/studio-address-inspector-html.js:8",
         "studio/editor/studio-share-text.js:2",
         "studio/renderer/catalogue-book.js:12",
         "studio/renderer/collections.js:306",
@@ -1399,8 +1406,8 @@
       "visitorPublic": true,
       "historyCompatible": false,
       "readSites": [
+        "studio/editor/inspectors/hero-title-html.js:5",
         "studio/editor/publish-checks.js:17",
-        "studio/editor/studio-hero-title-inspector-html.js:5",
         "studio/editor/studio-publish-share.js:3",
         "studio/editor/studio-share-dialog-html.js:6",
         "studio/editor/studio-startup-state.js:14",
@@ -1447,8 +1454,9 @@
         "studio/renderer/collections.js:192",
         "studio/renderer/collections.js:295",
         "studio/renderer/collections.js:390",
+        "studio/renderer/export-body.js:15",
         "studio/renderer/router.js:36",
-        "studio/visitor/entry.js:40"
+        "studio/visitor/entry.js:44"
       ],
       "writeSites": [
         "studio/editor/studio-state-migration.js:16",
@@ -1475,16 +1483,16 @@
       "visitorPublic": true,
       "historyCompatible": false,
       "readSites": [
-        "studio/editor/studio-address-inspector-html.js:10",
-        "studio/editor/studio-page-inspector-html.js:12",
-        "studio/editor/studio-page-inspectors.js:47",
-        "studio/editor/studio-simple-inspectors.js:84",
+        "studio/editor/inspectors/address-html.js:10",
+        "studio/editor/inspectors/page-entry.js:82",
+        "studio/editor/inspectors/page-html.js:12",
+        "studio/editor/inspectors/page.js:47",
         "studio/editor/studio-state-migration.js:15",
         "studio/renderer/catalogue-book.js:19",
         "studio/renderer/collections.js:160"
       ],
       "writeSites": [
-        "studio/editor/studio-page-inspectors.js:47",
+        "studio/editor/inspectors/page.js:47",
         "studio/editor/studio-state-migration.js:15"
       ]
     },
@@ -1497,12 +1505,17 @@
       "visitorPublic": true,
       "historyCompatible": false,
       "readSites": [
-        "studio/editor/studio-simple-inspectors.js:55",
-        "studio/editor/studio-simple-inspectors.js:60",
+        "studio/editor/inspectors/page-entry.js:53",
+        "studio/editor/inspectors/page-entry.js:58",
         "studio/renderer/main.js:83",
-        "studio/renderer/page-state-renderer.js:103"
+        "studio/renderer/page-state-renderer.js:103",
+        "studio/shared/project-business-commands.js:17",
+        "studio/shared/project-business-commands.js:22"
       ],
-      "writeSites": []
+      "writeSites": [
+        "studio/shared/project-business-commands.js:17",
+        "studio/shared/project-business-commands.js:22"
+      ]
     },
     "participation": {
       "owner": "projectDocument",
@@ -1524,13 +1537,13 @@
       "visitorPublic": true,
       "historyCompatible": false,
       "readSites": [
+        "studio/editor/inspectors/extra.js:14",
+        "studio/editor/inspectors/extra.js:15",
+        "studio/editor/inspectors/extra.js:21",
+        "studio/editor/inspectors/extra.js:26",
+        "studio/editor/inspectors/item.js:76",
         "studio/editor/publish-checks.js:20",
         "studio/editor/studio-content-manager.js:6",
-        "studio/editor/studio-extra-inspector.js:14",
-        "studio/editor/studio-extra-inspector.js:15",
-        "studio/editor/studio-extra-inspector.js:21",
-        "studio/editor/studio-extra-inspector.js:26",
-        "studio/editor/studio-item-inspector.js:76",
         "studio/editor/studio-reference-cleanup.js:10",
         "studio/editor/studio-state-migration.js:40",
         "studio/editor/studio-state-migration.js:106",
@@ -1542,8 +1555,8 @@
         "studio/renderer/collections.js:298",
         "studio/renderer/participation.js:13",
         "studio/renderer/router.js:23",
-        "studio/templates/component-adapters/schedule-markup-registry.js:4",
-        "studio/visitor/entry.js:58"
+        "studio/templates/component-adapters/schedule-markup-registry.js:5",
+        "studio/visitor/entry.js:62"
       ],
       "writeSites": [
         "studio/editor/studio-state-migration.js:40",
@@ -1571,9 +1584,9 @@
       "visitorPublic": true,
       "historyCompatible": false,
       "readSites": [
-        "studio/app.js:160",
-        "studio/app.js:172",
-        "studio/app.js:245",
+        "studio/app.js:153",
+        "studio/app.js:165",
+        "studio/app.js:238",
         "studio/editor/studio-startup-state.js:7",
         "studio/renderer/booth-detail.js:15",
         "studio/renderer/booth-directory.js:46",
@@ -1600,12 +1613,12 @@
         "studio/renderer/router.js:51",
         "studio/renderer/router.js:108",
         "studio/renderer/router.js:111",
-        "studio/visitor/entry.js:54",
-        "studio/visitor/entry.js:84",
-        "studio/visitor/entry.js:174",
+        "studio/visitor/entry.js:58",
+        "studio/visitor/entry.js:135",
         "studio/visitor/features.js:9",
         "studio/visitor/features.js:27",
-        "studio/visitor/features.js:35"
+        "studio/visitor/features.js:35",
+        "studio/visitor/navigation.js:7"
       ],
       "writeSites": [
         "studio/editor/studio-startup-state.js:7"
@@ -1625,7 +1638,7 @@
         "studio/renderer/collections.js:332",
         "studio/renderer/collections.js:373",
         "studio/renderer/page-state-renderer.js:46",
-        "studio/visitor/entry.js:188",
+        "studio/visitor/entry-animation.js:8",
         "studio/visitor/features.js:30",
         "studio/visitor/features.js:38",
         "studio/visitor/features.js:62",
@@ -1724,7 +1737,7 @@
         "studio/editor/studio-state-migration.js:36",
         "studio/renderer/collections.js:48",
         "studio/renderer/router.js:27",
-        "studio/visitor/entry.js:58"
+        "studio/visitor/entry.js:62"
       ],
       "writeSites": [
         "studio/editor/studio-state-migration.js:36"
@@ -1750,10 +1763,10 @@
       "visitorPublic": true,
       "historyCompatible": false,
       "readSites": [
+        "studio/editor/inspectors/extra.js:27",
+        "studio/editor/inspectors/extra.js:46",
+        "studio/editor/inspectors/item.js:83",
         "studio/editor/publish-checks.js:20",
-        "studio/editor/studio-extra-inspector.js:27",
-        "studio/editor/studio-extra-inspector.js:46",
-        "studio/editor/studio-item-inspector.js:83",
         "studio/editor/studio-reference-cleanup.js:4",
         "studio/editor/studio-reference-cleanup.js:11",
         "studio/editor/studio-state-migration.js:108",
@@ -1765,7 +1778,7 @@
         "studio/renderer/editor-events.js:66",
         "studio/renderer/participation.js:13",
         "studio/renderer/router.js:23",
-        "studio/visitor/entry.js:58"
+        "studio/visitor/entry.js:62"
       ],
       "writeSites": [
         "studio/editor/studio-state-migration.js:108",
@@ -1800,10 +1813,15 @@
         "studio/editor/studio-share-dialog.js:28",
         "studio/editor/studio-share-dialog.js:48",
         "studio/editor/studio-startup-state.js:15",
-        "studio/renderer/export-document.js:4"
+        "studio/renderer/export-document.js:4",
+        "studio/shared/project-business-commands.js:27",
+        "studio/shared/project-business-commands.js:28",
+        "studio/shared/project-business-commands.js:29",
+        "studio/shared/project-business-commands.js:30"
       ],
       "writeSites": [
-        "studio/editor/studio-startup-state.js:15"
+        "studio/editor/studio-startup-state.js:15",
+        "studio/shared/project-business-commands.js:27"
       ]
     },
     "socialLinks": {
@@ -1829,7 +1847,7 @@
         "studio/editor/studio-state-migration.js:154",
         "studio/renderer/catalogue-book.js:27",
         "studio/shared/community-links.js:13",
-        "studio/visitor/entry.js:58"
+        "studio/visitor/entry.js:62"
       ],
       "writeSites": [
         "studio/editor/studio-state-migration.js:154"
@@ -1862,7 +1880,7 @@
         "studio/renderer/catalogue-book.js:28",
         "studio/renderer/collections.js:279",
         "studio/renderer/router.js:18",
-        "studio/visitor/entry.js:58"
+        "studio/visitor/entry.js:62"
       ],
       "writeSites": [
         "studio/editor/studio-state-migration.js:155",
@@ -1991,7 +2009,7 @@
       "visitorPublic": true,
       "historyCompatible": false,
       "readSites": [
-        "studio/editor/studio-field-inspector.js:30",
+        "studio/editor/inspectors/field.js:30",
         "studio/editor/studio-publish-share.js:3",
         "studio/editor/studio-share-dialog-html.js:6",
         "studio/editor/studio-share-dialog.js:31",
@@ -2032,25 +2050,25 @@
       "visitorPublic": true,
       "historyCompatible": false,
       "readSites": [
-        "studio/app.js:268",
+        "studio/app.js:261",
+        "studio/editor/inspectors/extra.js:64",
+        "studio/editor/inspectors/field.js:14",
+        "studio/editor/inspectors/field.js:29",
+        "studio/editor/inspectors/image.js:18",
+        "studio/editor/inspectors/image.js:28",
+        "studio/editor/inspectors/item.js:11",
         "studio/editor/studio-collection-panel.js:43",
         "studio/editor/studio-collection-panel.js:44",
         "studio/editor/studio-collection-panel.js:49",
         "studio/editor/studio-content-counts.js:13",
         "studio/editor/studio-entry-animation-html.js:14",
         "studio/editor/studio-entry-animation.js:9",
-        "studio/editor/studio-extra-inspector.js:64",
-        "studio/editor/studio-field-inspector.js:14",
-        "studio/editor/studio-field-inspector.js:29",
         "studio/editor/studio-image-cropper.js:163",
         "studio/editor/studio-image-cropper.js:165",
         "studio/editor/studio-image-cropper.js:169",
         "studio/editor/studio-image-cropper.js:193",
-        "studio/editor/studio-image-inspector.js:18",
-        "studio/editor/studio-image-inspector.js:28",
         "studio/editor/studio-image-slot-controller.js:49",
         "studio/editor/studio-image-slot-controller.js:95",
-        "studio/editor/studio-item-inspector.js:11",
         "studio/editor/studio-item-mutations.js:10",
         "studio/editor/studio-preview-tab.js:5",
         "studio/editor/studio-publish-record-controller.js:57",
@@ -2115,8 +2133,8 @@
       "visitorPublic": true,
       "historyCompatible": false,
       "readSites": [
+        "studio/editor/inspectors/ticket-html.js:5",
         "studio/editor/studio-state-migration.js:33",
-        "studio/editor/studio-ticket-inspector-html.js:5",
         "studio/renderer/catalogue-book.js:26",
         "studio/renderer/collections.js:79"
       ],
@@ -2144,10 +2162,10 @@
       "visitorPublic": true,
       "historyCompatible": false,
       "readSites": [
+        "studio/editor/inspectors/page-entry.js:94",
+        "studio/editor/inspectors/ticket-html.js:6",
         "studio/editor/publish-checks.js:18",
-        "studio/editor/studio-simple-inspectors.js:96",
         "studio/editor/studio-state-migration.js:32",
-        "studio/editor/studio-ticket-inspector-html.js:6",
         "studio/renderer/catalogue-book.js:25",
         "studio/renderer/collections.js:79"
       ],
@@ -2236,6 +2254,10 @@
       "visitorPublic": true,
       "historyCompatible": false,
       "readSites": [
+        "studio/editor/inspectors/image.js:32",
+        "studio/editor/inspectors/image.js:41",
+        "studio/editor/inspectors/page-html.js:11",
+        "studio/editor/inspectors/page.js:34",
         "studio/editor/publish-checks.js:19",
         "studio/editor/studio-collection-media-actions.js:64",
         "studio/editor/studio-collection-media-actions.js:81",
@@ -2246,10 +2268,6 @@
         "studio/editor/studio-collection.js:3",
         "studio/editor/studio-custom-pages.js:38",
         "studio/editor/studio-custom-pages.js:82",
-        "studio/editor/studio-image-inspector.js:32",
-        "studio/editor/studio-image-inspector.js:41",
-        "studio/editor/studio-page-inspector-html.js:11",
-        "studio/editor/studio-page-inspectors.js:34",
         "studio/editor/studio-state-migration.js:89",
         "studio/editor/studio-state-migration.js:90",
         "studio/editor/studio-state-migration.js:92",

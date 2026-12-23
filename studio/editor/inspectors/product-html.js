@@ -1,5 +1,5 @@
-import {mediaFieldHtml} from './media-field-html.js';
-import {fieldRow, fieldsBlock} from './studio-inspector-primitives.js';
+import {mediaFieldHtml} from '../media-field-html.js';
+import {fieldRow, fieldsBlock} from './primitives.js';
 
 export function productInspectorHtml(booth,product,escapeHtml){
   const head='<div class="product-direct-head"><div class="product-direct-context"><span>'+escapeHtml((booth.no?booth.no+' · ':'')+(booth.name||'所属摊位'))+'</span><b>'+escapeHtml(product.name||'未命名制品')+'</b></div><button type="button" class="ghost" data-direct-product-back>← 返回制品列表</button></div>';

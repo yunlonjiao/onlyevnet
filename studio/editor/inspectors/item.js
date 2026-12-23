@@ -1,5 +1,5 @@
-import {patchFieldCommand,replaceStateCommand} from '../shared/project-commands.js';
-import {usesCatalogueGuide} from '../templates/editor-policy.js';
+import {patchFieldCommand,replaceStateCommand} from '../../shared/project-commands.js';
+import {usesCatalogueGuide} from '../../templates/editor-policy.js';
 export function createItemInspector({ $, getState, setLast, collectionMeta, collectionArray, isItemLongField, participationInspectorFields, itemMediaPanels, contentManagerMeta, itemActionsHtml, setInspector, esc, itemInspectorHeadHtml, itemFieldsHtml, extraInspector, fitTextarea, inspector, send, checkpoint, save, collectionPath, cleanValue, setDeep, openCollectionManager, setPageContentActive, mutateItem, addBoothProduct, openBoothProductManager, uid, guestPlatformName }){
 function open(collection,index){
  const state=getState();

@@ -1,5 +1,5 @@
 import {mediaFieldHtml} from './media-field-html.js';
-import {fieldRow, fieldsBlock} from './studio-inspector-primitives.js';
+import {fieldRow, fieldsBlock} from './inspectors/primitives.js';
 
 export function optionalPageHtml(key,page,escapeHtml){
   const label=key==='freewalk'?'COS自由行':'痛车展示';

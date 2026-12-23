@@ -1,7 +1,7 @@
-import {patchFieldCommand,replaceStateCommand} from '../shared/project-commands.js';
-import {clearImageTwin} from './studio-image-variants.js';
-import {mediaFieldHtml} from './media-field-html.js';
-import {editorContractFor} from './studio-template-editor.js';
+import {patchFieldCommand,replaceStateCommand} from '../../shared/project-commands.js';
+import {clearImageTwin} from '../studio-image-variants.js';
+import {mediaFieldHtml} from '../media-field-html.js';
+import {editorContractFor} from '../studio-template-editor.js';
 
 export function createImageInspector({
   $, getState, getDeep, setInspector, inspector, esc, moreMapsMarkup, bindMoreMaps,

@@ -1,4 +1,4 @@
-import {inspectorChunks} from '../../studio/editor/inspector-chunks.js';
+import {inspectorChunks} from '../../studio/editor/inspectors/chunks.js';
 const inspectorPaths=new Set(Object.values(inspectorChunks).flatMap(({source,dist})=>[source,dist]));
 /* Builds cloud/web (the Worker's static assets) from the repo's front end:
    /admin/ (organizer platform) and /studio/ (Studio editor + renderer). cloud/web is generated

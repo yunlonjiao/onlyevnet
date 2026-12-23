@@ -1,4 +1,4 @@
-import {fieldRow, fieldsBlock} from './studio-inspector-primitives.js';
+import {fieldRow, fieldsBlock} from './inspectors/primitives.js';
 
 export function customPageSettingsHtml(page,preset,escapeHtml){
   const fields=fieldsBlock([

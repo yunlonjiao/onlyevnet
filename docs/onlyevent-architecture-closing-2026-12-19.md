@@ -1950,3 +1950,12 @@
 
 - 新增 `docs/architecture-aesthetics-final-review-2026-12-24.md`：结论为不以观感驱动大搬迁，保持行为；41A审计、42A/43A未确认可删、44B无重复保存、45A术语表、45B格式暂不全仓工具化、46A文档入口已完成。
 - 有意的未执行项：批量迁移/删除、全仓格式化、术语API/DB重命名、生产部署。上一阶段完整门禁保持 browser455/unit230/cloud75。本阶段仅新增审计/测量脚本/文档，无业务runtime改动。
+## 171. Round47A · Inspector 属性编辑面板模块组实际迁移（2026-12-24）
+
+- `git mv` 20 个 Inspector 相关模块到 `studio/editor/inspectors/`，去除 `studio-` 前缀/重复 inspector 命名；新增 `inspectors/index.js` 公共 facade，app 从 facade 导入13个公开API（只留1条 import，减少7条）。
+- 更新全部静态 import（app、4个外部 HTML builder、quality/cloud scripts、tests）；`inspectors/chunks.js` selection/page source 指向新入口，dist 路径保持 `/studio/dist/selection-inspectors.js`、`/studio/dist/page-inspectors.js`；module-graph 特殊路径同步更新。
+- 无旧文件兼容 re-export（全部引用已更新），旧文件名在代码/脚本/测试中 grep 无残留；历史 docs/tools 记录不改写。
+- app基线从271行/68 imports收紧到264/61；architecture OK无警告；check-editor-build 三组bundle/八编辑器/预览离线导出通过；typecheck & typecheck:editor通过；targeted browser 13 passed。
+- 完整 `quality npm run check` exit0：CSS baseline16/15、patch0/0/0、dup825/0、typecheck6组+contract、unit **230**、browser **455通过**（115/116/113/111），19.5分钟。
+- `cloud npm test` **75通过**，budgets/config/check OK。审计产物 `tools/architecture-layout-audit.json`、`tools/project-state-field-audit.json` 重新生成：studio/editor顶层115文件/4396行，inspectors21文件/816行，prefixStudio124→105。
+- 详细迁移报告：`docs/architecture-aesthetics-phase47a-inspector-migration-2026-12-24.md`。

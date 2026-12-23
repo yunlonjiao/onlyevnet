@@ -1,5 +1,5 @@
-import {patchFieldCommand,replaceStateCommand} from '../shared/project-commands.js';
-import {bannerInspectorHtml, trafficInspectorHtml} from './studio-page-inspector-html.js';
+import {patchFieldCommand,replaceStateCommand} from '../../shared/project-commands.js';
+import {bannerInspectorHtml, trafficInspectorHtml} from './page-html.js';
 
 export function createBannerInspector({$, getState, setInspector, inspector, esc, checkpoint, setDeep, save, send}) {
   function open() {

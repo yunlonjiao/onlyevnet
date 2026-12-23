@@ -1,7 +1,7 @@
 import {boothStreetName} from '/studio/shared/booth-street.js';
 import {streetGroups} from '/studio/renderer/street-spotlight.js';
 import {mediaFieldHtml} from './media-field-html.js';
-import {fieldRow, fieldsBlock} from './studio-inspector-primitives.js';
+import {fieldRow, fieldsBlock} from './inspectors/primitives.js';
 
 export function streetSummaries(state){
   const groups=streetGroups(state);

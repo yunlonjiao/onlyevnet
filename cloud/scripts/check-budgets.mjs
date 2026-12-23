@@ -1,4 +1,4 @@
-import {inspectorChunks} from '../../studio/editor/inspector-chunks.js';
+import {inspectorChunks} from '../../studio/editor/inspectors/chunks.js';
 /* Build-size and first-screen budgets for the production assets. Run after sync-web. */
 import fs from 'node:fs';
 import path from 'node:path';

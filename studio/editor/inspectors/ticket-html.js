@@ -1,4 +1,4 @@
-import {fieldRow, fieldsBlock} from './studio-inspector-primitives.js';
+import {fieldRow, fieldsBlock} from './primitives.js';
 
 export function ticketSettingsInspectorHtml(state,escapeHtml){
   const fields=fieldsBlock([

@@ -1,5 +1,5 @@
 import {mediaFieldHtml} from './media-field-html.js';
-import {fieldRow, fieldsBlock, itemHeadHtml, itemToolsHtml} from './studio-inspector-primitives.js';
+import {fieldRow, fieldsBlock, itemHeadHtml, itemToolsHtml} from './inspectors/primitives.js';
 
 export function customPageItemInspectorHtml(page,item,index,preset,escapeHtml){
   const head=itemHeadHtml(index,page.items.length,itemToolsHtml('data-custom-item-op="up"','data-custom-item-op="down"',index===0,index===page.items.length-1));

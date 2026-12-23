@@ -1,5 +1,5 @@
-import {mediaFieldHtml} from './media-field-html.js';
-import {fieldRow, fieldsBlock} from './studio-inspector-primitives.js';
+import {mediaFieldHtml} from '../media-field-html.js';
+import {fieldRow, fieldsBlock} from './primitives.js';
 
 export function heroTitleInspectorHtml(state,escapeHtml,template){
   const desktop=String(state.heroImage||'').trim(),mobile=String(state.mobileHeroImage||'').trim();

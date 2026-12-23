@@ -5,7 +5,7 @@ import {once} from 'node:events';
 import {fileURLToPath} from 'node:url';
 import assert from 'node:assert/strict';
 import {createStaticServer} from './static-server.mjs';
-import {inspectorChunks} from '../../studio/editor/inspector-chunks.js';
+import {inspectorChunks} from '../../studio/editor/inspectors/chunks.js';
 
 const server = createStaticServer(fileURLToPath(new URL('../../cloud/web', import.meta.url)));
 server.listen(0, '127.0.0.1');

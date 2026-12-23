@@ -1,6 +1,6 @@
-import {patchFieldCommand,replaceStateCommand} from '../shared/project-commands.js';
-import {productInspectorHtml} from './studio-product-inspector-html.js';
-import {boothProductsHtml} from './studio-booth-products-html.js';
+import {patchFieldCommand,replaceStateCommand} from '../../shared/project-commands.js';
+import {productInspectorHtml} from './product-html.js';
+import {boothProductsHtml} from '../studio-booth-products-html.js';
 
 export function createProductInspector({
   $, getState, setInspector, inspector, esc, fitTextarea, checkpoint, save, send,

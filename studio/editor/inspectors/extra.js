@@ -1,6 +1,6 @@
-import {communityKind} from '../shared/community-links.js';
-import {linkTargets} from '../templates/editor-policy.js';
-import {mediaFieldHtml} from './media-field-html.js';
+import {communityKind} from '../../shared/community-links.js';
+import {linkTargets} from '../../templates/editor-policy.js';
+import {mediaFieldHtml} from '../media-field-html.js';
 
 export function extraInspectorHtml(collection,index,item,state,{esc,guideLabelText,customPageKey,guestPlatformName}){
  if(collection==='socialLinks'){

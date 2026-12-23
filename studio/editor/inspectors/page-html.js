@@ -1,5 +1,5 @@
-import {mediaFieldHtml} from './media-field-html.js';
-import {fieldRow, fieldsBlock} from './studio-inspector-primitives.js';
+import {mediaFieldHtml} from '../media-field-html.js';
+import {fieldRow, fieldsBlock} from './primitives.js';
 
 export function bannerInspectorHtml(state,escapeHtml){
   const slot=(key)=>{const v=String(state[key]||'').trim();return mediaFieldHtml({label:'横幅',src:v,upload:'data-banner-image="'+key+'"',remove:'data-banner-remove="'+key+'"'});};

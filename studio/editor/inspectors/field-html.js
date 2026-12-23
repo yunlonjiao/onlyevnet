@@ -1,4 +1,4 @@
-import {fieldRow, fieldsBlock} from './studio-inspector-primitives.js';
+import {fieldRow, fieldsBlock} from './primitives.js';
 
 export function taglineEditorHtml(value,escapeHtml){
   return fieldsBlock([fieldRow('活动介绍','<textarea id="fieldInput" data-path="tagline">'+escapeHtml(value||'')+'</textarea>')]);

@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {inspectorChunks, lazyInspector} from '../../studio/editor/inspector-chunks.js';
+import {inspectorChunks, lazyInspector} from '../../studio/editor/inspectors/chunks.js';
 
 for (const [name, chunk] of Object.entries(inspectorChunks)) {
   test(name + ' loads once per editor and falls back to source when the bundle is unavailable', async () => {

@@ -1,8 +1,8 @@
 // Shared by Studio, the production bundler and the preload budget check.
 export const inspectorChunks = {
-  selection: {source:'/studio/editor/studio-selection-inspectors.js', dist:'/studio/dist/selection-inspectors.js'},
+  selection: {source:'/studio/editor/inspectors/selection-entry.js', dist:'/studio/dist/selection-inspectors.js'},
   custom: {source:'/studio/editor/studio-custom-pages-entry.js', dist:'/studio/dist/custom-pages.js'},
-  page: {source:'/studio/editor/studio-simple-inspectors.js', dist:'/studio/dist/page-inspectors.js'}
+  page: {source:'/studio/editor/inspectors/page-entry.js', dist:'/studio/dist/page-inspectors.js'}
 };
 
 export function lazyInspector(chunk, create, production, load = path => import(path)) {

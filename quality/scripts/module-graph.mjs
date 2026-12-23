@@ -1,6 +1,6 @@
 import ts from 'typescript';
 import {posix as path} from 'node:path';
-import {inspectorChunks} from '../../studio/editor/inspector-chunks.js';
+import {inspectorChunks} from '../../studio/editor/inspectors/chunks.js';
 import {TEMPLATE_PREVIEW_FILES} from '../../studio/templates/template-manifest.js';
 
 function forbidden(from, to) {
@@ -44,7 +44,7 @@ export function analyzeModules(sources) {
       } else if (ts.isCallExpression(node) && node.expression.kind === ts.SyntaxKind.ImportKeyword) {
         const arg = node.arguments[0];
         if (ts.isStringLiteralLike(arg)) add(arg.text);
-        else if (file === 'studio/editor/inspector-chunks.js' && arg.getText() === 'path')
+        else if (file === 'studio/editor/inspectors/chunks.js' && arg.getText() === 'path')
           Object.values(inspectorChunks).forEach(chunk => add(chunk.source));
         else if (file === 'studio/templates/preview-registry.js' && arg.getText().startsWith('TEMPLATE_PREVIEW_FILES['))
           Object.values(TEMPLATE_PREVIEW_FILES).forEach(add);

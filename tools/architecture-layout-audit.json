@@ -5,11 +5,15 @@
     "cloud/src",
     "quality/scripts"
   ],
-  "fileCount": 492,
+  "fileCount": 494,
   "directories": {
     "studio/editor": {
-      "files": 135,
-      "lines": 5202
+      "files": 115,
+      "lines": 4396
+    },
+    "studio/editor/inspectors": {
+      "files": 21,
+      "lines": 816
     },
     "studio/shared": {
       "files": 12,
@@ -17,16 +21,15 @@
     }
   },
   "editor": {
-    "files": 135,
-    "prefixStudio": 124,
-    "linesLe10": 33,
-    "linesLe25": 74,
-    "exportOnlyFiles": 4,
+    "files": 136,
+    "prefixStudio": 105,
+    "linesLe10": 34,
+    "linesLe25": 75,
+    "exportOnlyFiles": 5,
     "zeroInbound": 4
   },
   "candidates": {
     "prefixStudio": [
-      "studio/editor/studio-address-inspector-html.js",
       "studio/editor/studio-admin-cache.js",
       "studio/editor/studio-blob.js",
       "studio/editor/studio-boot.js",
@@ -67,31 +70,20 @@
       "studio/editor/studio-entry-animation-html.js",
       "studio/editor/studio-entry-animation.js",
       "studio/editor/studio-entry.js",
-      "studio/editor/studio-extra-inspector.js",
-      "studio/editor/studio-field-inspector-html.js",
-      "studio/editor/studio-field-inspector.js",
       "studio/editor/studio-field.js",
       "studio/editor/studio-format.js",
       "studio/editor/studio-guide-label.js",
-      "studio/editor/studio-hero-title-inspector-html.js",
       "studio/editor/studio-history-restore.js",
       "studio/editor/studio-history-ui.js",
       "studio/editor/studio-history.js",
       "studio/editor/studio-image-cropper.js",
-      "studio/editor/studio-image-inspector.js",
       "studio/editor/studio-image-slot-config.js",
       "studio/editor/studio-image-slot-controller.js",
       "studio/editor/studio-image-slot-resolve.js",
       "studio/editor/studio-image-variants.js",
-      "studio/editor/studio-inspector-input.js",
-      "studio/editor/studio-inspector-primitives.js",
-      "studio/editor/studio-inspector-shell.js",
-      "studio/editor/studio-item-inspector-html.js",
-      "studio/editor/studio-item-inspector.js",
       "studio/editor/studio-item-media-html.js",
       "studio/editor/studio-item-mutations.js",
       "studio/editor/studio-legacy-panels.js",
-      "studio/editor/studio-lifecycle-inspector-html.js",
       "studio/editor/studio-mobile-bootstrap.js",
       "studio/editor/studio-mobile-runtime.js",
       "studio/editor/studio-module-controls.js",
@@ -99,8 +91,6 @@
       "studio/editor/studio-optional-page.js",
       "studio/editor/studio-page-content-active.js",
       "studio/editor/studio-page-content.js",
-      "studio/editor/studio-page-inspector-html.js",
-      "studio/editor/studio-page-inspectors.js",
       "studio/editor/studio-page-label.js",
       "studio/editor/studio-page-nav-html.js",
       "studio/editor/studio-page-nav.js",
@@ -112,8 +102,6 @@
       "studio/editor/studio-presets.js",
       "studio/editor/studio-preview-frame.js",
       "studio/editor/studio-preview-tab.js",
-      "studio/editor/studio-product-inspector-html.js",
-      "studio/editor/studio-product-inspector.js",
       "studio/editor/studio-project-store.js",
       "studio/editor/studio-publish-flow.js",
       "studio/editor/studio-publish-record-controller.js",
@@ -130,12 +118,10 @@
       "studio/editor/studio-save.js",
       "studio/editor/studio-scale.js",
       "studio/editor/studio-search-field.js",
-      "studio/editor/studio-selection-inspectors.js",
       "studio/editor/studio-share-dialog-html.js",
       "studio/editor/studio-share-dialog.js",
       "studio/editor/studio-share-recap.js",
       "studio/editor/studio-share-text.js",
-      "studio/editor/studio-simple-inspectors.js",
       "studio/editor/studio-stage-export.js",
       "studio/editor/studio-stage-html.js",
       "studio/editor/studio-stage-state.js",
@@ -148,7 +134,6 @@
       "studio/editor/studio-street-manager.js",
       "studio/editor/studio-template-editor.js",
       "studio/editor/studio-text-utils.js",
-      "studio/editor/studio-ticket-inspector-html.js",
       "studio/editor/studio-toast.js"
     ],
     "thin": [
@@ -158,7 +143,7 @@
         "inbound": 4
       },
       {
-        "file": "studio/editor/studio-selection-inspectors.js",
+        "file": "studio/editor/inspectors/selection-entry.js",
         "lines": 2,
         "inbound": 0
       },
@@ -278,17 +263,22 @@
         "inbound": 1
       },
       {
+        "file": "studio/editor/inspectors/field-html.js",
+        "lines": 9,
+        "inbound": 1
+      },
+      {
+        "file": "studio/editor/inspectors/lifecycle-html.js",
+        "lines": 9,
+        "inbound": 1
+      },
+      {
+        "file": "studio/editor/inspectors/ticket-html.js",
+        "lines": 9,
+        "inbound": 1
+      },
+      {
         "file": "studio/editor/studio-device.js",
-        "lines": 9,
-        "inbound": 1
-      },
-      {
-        "file": "studio/editor/studio-field-inspector-html.js",
-        "lines": 9,
-        "inbound": 1
-      },
-      {
-        "file": "studio/editor/studio-lifecycle-inspector-html.js",
         "lines": 9,
         "inbound": 1
       },
@@ -308,8 +298,8 @@
         "inbound": 1
       },
       {
-        "file": "studio/editor/studio-ticket-inspector-html.js",
-        "lines": 9,
+        "file": "studio/editor/inspectors/index.js",
+        "lines": 10,
         "inbound": 1
       },
       {
@@ -817,6 +807,14 @@
       "prefixed": false
     },
     {
+      "file": "quality/scripts/measure-edit-flow.mjs",
+      "lines": 31,
+      "imports": 3,
+      "inbound": 0,
+      "exportOnly": false,
+      "prefixed": false
+    },
+    {
       "file": "quality/scripts/measure-initial-cls.mjs",
       "lines": 43,
       "imports": 4,
@@ -876,14 +874,14 @@
       "file": "quality/scripts/static-server.mjs",
       "lines": 88,
       "imports": 6,
-      "inbound": 10,
+      "inbound": 11,
       "exportOnly": false,
       "prefixed": false
     },
     {
       "file": "studio/app.js",
-      "lines": 270,
-      "imports": 68,
+      "lines": 263,
+      "imports": 61,
       "inbound": 1,
       "exportOnly": false,
       "prefixed": false
@@ -921,10 +919,170 @@
       "prefixed": false
     },
     {
-      "file": "studio/editor/inspector-chunks.js",
+      "file": "studio/editor/inspectors/address-html.js",
+      "lines": 13,
+      "imports": 1,
+      "inbound": 1,
+      "exportOnly": false,
+      "prefixed": false
+    },
+    {
+      "file": "studio/editor/inspectors/chunks.js",
       "lines": 17,
       "imports": 0,
       "inbound": 3,
+      "exportOnly": false,
+      "prefixed": false
+    },
+    {
+      "file": "studio/editor/inspectors/extra.js",
+      "lines": 68,
+      "imports": 3,
+      "inbound": 1,
+      "exportOnly": false,
+      "prefixed": false
+    },
+    {
+      "file": "studio/editor/inspectors/field-html.js",
+      "lines": 9,
+      "imports": 1,
+      "inbound": 1,
+      "exportOnly": false,
+      "prefixed": false
+    },
+    {
+      "file": "studio/editor/inspectors/field.js",
+      "lines": 67,
+      "imports": 3,
+      "inbound": 1,
+      "exportOnly": false,
+      "prefixed": false
+    },
+    {
+      "file": "studio/editor/inspectors/hero-title-html.js",
+      "lines": 23,
+      "imports": 2,
+      "inbound": 1,
+      "exportOnly": false,
+      "prefixed": false
+    },
+    {
+      "file": "studio/editor/inspectors/image.js",
+      "lines": 53,
+      "imports": 4,
+      "inbound": 1,
+      "exportOnly": false,
+      "prefixed": false
+    },
+    {
+      "file": "studio/editor/inspectors/index.js",
+      "lines": 10,
+      "imports": 8,
+      "inbound": 1,
+      "exportOnly": true,
+      "prefixed": false
+    },
+    {
+      "file": "studio/editor/inspectors/item-html.js",
+      "lines": 21,
+      "imports": 2,
+      "inbound": 1,
+      "exportOnly": false,
+      "prefixed": false
+    },
+    {
+      "file": "studio/editor/inspectors/item.js",
+      "lines": 121,
+      "imports": 2,
+      "inbound": 1,
+      "exportOnly": false,
+      "prefixed": false
+    },
+    {
+      "file": "studio/editor/inspectors/lifecycle-html.js",
+      "lines": 9,
+      "imports": 0,
+      "inbound": 1,
+      "exportOnly": false,
+      "prefixed": false
+    },
+    {
+      "file": "studio/editor/inspectors/page-entry.js",
+      "lines": 101,
+      "imports": 7,
+      "inbound": 0,
+      "exportOnly": false,
+      "prefixed": false
+    },
+    {
+      "file": "studio/editor/inspectors/page-html.js",
+      "lines": 17,
+      "imports": 2,
+      "inbound": 1,
+      "exportOnly": false,
+      "prefixed": false
+    },
+    {
+      "file": "studio/editor/inspectors/page.js",
+      "lines": 60,
+      "imports": 2,
+      "inbound": 1,
+      "exportOnly": false,
+      "prefixed": false
+    },
+    {
+      "file": "studio/editor/inspectors/primitives.js",
+      "lines": 21,
+      "imports": 1,
+      "inbound": 11,
+      "exportOnly": false,
+      "prefixed": false
+    },
+    {
+      "file": "studio/editor/inspectors/product-html.js",
+      "lines": 17,
+      "imports": 2,
+      "inbound": 1,
+      "exportOnly": false,
+      "prefixed": false
+    },
+    {
+      "file": "studio/editor/inspectors/product.js",
+      "lines": 106,
+      "imports": 3,
+      "inbound": 1,
+      "exportOnly": false,
+      "prefixed": false
+    },
+    {
+      "file": "studio/editor/inspectors/selection-entry.js",
+      "lines": 2,
+      "imports": 2,
+      "inbound": 0,
+      "exportOnly": true,
+      "prefixed": false
+    },
+    {
+      "file": "studio/editor/inspectors/shell.js",
+      "lines": 57,
+      "imports": 1,
+      "inbound": 1,
+      "exportOnly": false,
+      "prefixed": false
+    },
+    {
+      "file": "studio/editor/inspectors/state-input.js",
+      "lines": 15,
+      "imports": 3,
+      "inbound": 1,
+      "exportOnly": false,
+      "prefixed": false
+    },
+    {
+      "file": "studio/editor/inspectors/ticket-html.js",
+      "lines": 9,
+      "imports": 1,
+      "inbound": 1,
       "exportOnly": false,
       "prefixed": false
     },
@@ -959,14 +1117,6 @@
       "inbound": 1,
       "exportOnly": false,
       "prefixed": false
-    },
-    {
-      "file": "studio/editor/studio-address-inspector-html.js",
-      "lines": 13,
-      "imports": 1,
-      "inbound": 1,
-      "exportOnly": false,
-      "prefixed": true
     },
     {
       "file": "studio/editor/studio-admin-cache.js",
@@ -1289,30 +1439,6 @@
       "prefixed": true
     },
     {
-      "file": "studio/editor/studio-extra-inspector.js",
-      "lines": 68,
-      "imports": 3,
-      "inbound": 1,
-      "exportOnly": false,
-      "prefixed": true
-    },
-    {
-      "file": "studio/editor/studio-field-inspector-html.js",
-      "lines": 9,
-      "imports": 1,
-      "inbound": 1,
-      "exportOnly": false,
-      "prefixed": true
-    },
-    {
-      "file": "studio/editor/studio-field-inspector.js",
-      "lines": 67,
-      "imports": 3,
-      "inbound": 1,
-      "exportOnly": false,
-      "prefixed": true
-    },
-    {
       "file": "studio/editor/studio-field.js",
       "lines": 23,
       "imports": 0,
@@ -1332,14 +1458,6 @@
       "file": "studio/editor/studio-guide-label.js",
       "lines": 5,
       "imports": 1,
-      "inbound": 1,
-      "exportOnly": false,
-      "prefixed": true
-    },
-    {
-      "file": "studio/editor/studio-hero-title-inspector-html.js",
-      "lines": 23,
-      "imports": 2,
       "inbound": 1,
       "exportOnly": false,
       "prefixed": true
@@ -1377,14 +1495,6 @@
       "prefixed": true
     },
     {
-      "file": "studio/editor/studio-image-inspector.js",
-      "lines": 53,
-      "imports": 4,
-      "inbound": 1,
-      "exportOnly": false,
-      "prefixed": true
-    },
-    {
       "file": "studio/editor/studio-image-slot-config.js",
       "lines": 34,
       "imports": 2,
@@ -1417,46 +1527,6 @@
       "prefixed": true
     },
     {
-      "file": "studio/editor/studio-inspector-input.js",
-      "lines": 15,
-      "imports": 3,
-      "inbound": 1,
-      "exportOnly": false,
-      "prefixed": true
-    },
-    {
-      "file": "studio/editor/studio-inspector-primitives.js",
-      "lines": 21,
-      "imports": 1,
-      "inbound": 11,
-      "exportOnly": false,
-      "prefixed": true
-    },
-    {
-      "file": "studio/editor/studio-inspector-shell.js",
-      "lines": 57,
-      "imports": 1,
-      "inbound": 1,
-      "exportOnly": false,
-      "prefixed": true
-    },
-    {
-      "file": "studio/editor/studio-item-inspector-html.js",
-      "lines": 21,
-      "imports": 2,
-      "inbound": 1,
-      "exportOnly": false,
-      "prefixed": true
-    },
-    {
-      "file": "studio/editor/studio-item-inspector.js",
-      "lines": 121,
-      "imports": 2,
-      "inbound": 1,
-      "exportOnly": false,
-      "prefixed": true
-    },
-    {
       "file": "studio/editor/studio-item-media-html.js",
       "lines": 14,
       "imports": 1,
@@ -1475,14 +1545,6 @@
     {
       "file": "studio/editor/studio-legacy-panels.js",
       "lines": 15,
-      "imports": 0,
-      "inbound": 1,
-      "exportOnly": false,
-      "prefixed": true
-    },
-    {
-      "file": "studio/editor/studio-lifecycle-inspector-html.js",
-      "lines": 9,
       "imports": 0,
       "inbound": 1,
       "exportOnly": false,
@@ -1541,22 +1603,6 @@
       "lines": 26,
       "imports": 1,
       "inbound": 2,
-      "exportOnly": false,
-      "prefixed": true
-    },
-    {
-      "file": "studio/editor/studio-page-inspector-html.js",
-      "lines": 17,
-      "imports": 2,
-      "inbound": 1,
-      "exportOnly": false,
-      "prefixed": true
-    },
-    {
-      "file": "studio/editor/studio-page-inspectors.js",
-      "lines": 60,
-      "imports": 2,
-      "inbound": 1,
       "exportOnly": false,
       "prefixed": true
     },
@@ -1644,22 +1690,6 @@
       "file": "studio/editor/studio-preview-tab.js",
       "lines": 17,
       "imports": 0,
-      "inbound": 1,
-      "exportOnly": false,
-      "prefixed": true
-    },
-    {
-      "file": "studio/editor/studio-product-inspector-html.js",
-      "lines": 17,
-      "imports": 2,
-      "inbound": 1,
-      "exportOnly": false,
-      "prefixed": true
-    },
-    {
-      "file": "studio/editor/studio-product-inspector.js",
-      "lines": 106,
-      "imports": 3,
       "inbound": 1,
       "exportOnly": false,
       "prefixed": true
@@ -1793,14 +1823,6 @@
       "prefixed": true
     },
     {
-      "file": "studio/editor/studio-selection-inspectors.js",
-      "lines": 2,
-      "imports": 2,
-      "inbound": 0,
-      "exportOnly": true,
-      "prefixed": true
-    },
-    {
       "file": "studio/editor/studio-share-dialog-html.js",
       "lines": 19,
       "imports": 1,
@@ -1829,14 +1851,6 @@
       "lines": 4,
       "imports": 0,
       "inbound": 1,
-      "exportOnly": false,
-      "prefixed": true
-    },
-    {
-      "file": "studio/editor/studio-simple-inspectors.js",
-      "lines": 101,
-      "imports": 7,
-      "inbound": 0,
       "exportOnly": false,
       "prefixed": true
     },
@@ -1933,14 +1947,6 @@
       "lines": 34,
       "imports": 0,
       "inbound": 4,
-      "exportOnly": false,
-      "prefixed": true
-    },
-    {
-      "file": "studio/editor/studio-ticket-inspector-html.js",
-      "lines": 9,
-      "imports": 1,
-      "inbound": 1,
       "exportOnly": false,
       "prefixed": true
     },

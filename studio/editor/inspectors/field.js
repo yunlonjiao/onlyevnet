@@ -1,6 +1,6 @@
-import {patchFieldCommand,replaceStateCommand} from '../shared/project-commands.js';
-import {taglineEditorHtml, fieldEditorHtml} from './studio-field-inspector-html.js';
-import {editorContractFor} from './studio-template-editor.js';
+import {patchFieldCommand,replaceStateCommand} from '../../shared/project-commands.js';
+import {taglineEditorHtml, fieldEditorHtml} from './field-html.js';
+import {editorContractFor} from '../studio-template-editor.js';
 
 export function createFieldInspector({
   $, getState, setInspector, inspector, esc, setWorkspace, syncStudioPageUI,

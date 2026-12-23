@@ -212,7 +212,7 @@ test('desktop inspector keeps field, media and action spacing consistent',async(
 test('activity entry can reverse-select guests for every activity type',async({page})=>{
   await page.goto('/studio/?template=02-scrapbook&project=activity-guest-refs');
   const result=await page.evaluate(async()=>{
-    const {extraInspectorHtml}=await import('/studio/editor/studio-extra-inspector.js');
+    const {extraInspectorHtml}=await import('/studio/editor/inspectors/extra.js');
     const guest={id:'g1',name:'测试嘉宾'};
     const item={id:'pa1',preset:'cosplay',title:'COS活动',guestIds:['g1']};
     const state={guests:[guest],participation:[item],schedule:[],guides:[]};

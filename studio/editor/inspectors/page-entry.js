@@ -1,10 +1,10 @@
-import {patchFieldCommand,replaceStateCommand} from '../shared/project-commands.js';
-import {setEventStatusAuto,setEventStatusManual,setPaletteColor,clearPaletteColor} from '../shared/project-business-commands.js';
-import {heroTitleInspectorHtml} from './studio-hero-title-inspector-html.js';
-import {lifecycleInspectorHtml} from './studio-lifecycle-inspector-html.js';
-import {addressInspectorHtml} from './studio-address-inspector-html.js';
-import {ticketSettingsInspectorHtml} from './studio-ticket-inspector-html.js';
-import {PALETTE_DEFAULTS} from './studio-palettes.js';
+import {patchFieldCommand,replaceStateCommand} from '../../shared/project-commands.js';
+import {setEventStatusAuto,setEventStatusManual,setPaletteColor,clearPaletteColor} from '../../shared/project-business-commands.js';
+import {heroTitleInspectorHtml} from './hero-title-html.js';
+import {lifecycleInspectorHtml} from './lifecycle-html.js';
+import {addressInspectorHtml} from './address-html.js';
+import {ticketSettingsInspectorHtml} from './ticket-html.js';
+import {PALETTE_DEFAULTS} from '../studio-palettes.js';
 
 export function createSimpleInspectors({
   $, getState, getTemplate, setInspector, inspector, esc,

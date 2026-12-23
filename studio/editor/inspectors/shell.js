@@ -1,4 +1,4 @@
-import {stripMediaActions} from './media-action-cleanup.js';
+import {stripMediaActions} from '../media-action-cleanup.js';
 export function createInspectorShell({inspector, escapeHtml, fitMobileInspectorTextareas, renderInspector}) {
   let workspace='pages';
 

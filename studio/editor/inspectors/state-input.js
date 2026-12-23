@@ -1,4 +1,4 @@
-import {patchFieldCommand,replaceStateCommand} from '../shared/project-commands.js';
+import {patchFieldCommand,replaceStateCommand} from '../../shared/project-commands.js';
 import {bindStudioField} from '/studio/editor/studio-field.js';
 import {cleanValue} from '/studio/editor/studio-text-utils.js';
 
