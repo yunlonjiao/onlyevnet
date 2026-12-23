@@ -1906,3 +1906,9 @@
   多项目/多页面共享、历史版本、替换图片、下线网站、投稿采用/撤回/账号注销均有本地 SQL/R2 double 测试路径对应。
 - 失败顺序复核：R2 delete 成功但 media_release 删除失败时，deleteClaimedMedia 保留 recycle 临时副本，catch 打印 release failed + check recovery copy；重试仍见释放行。属可日志恢复路径，不是静默删除保证；真实 R2/D1 并发仍未验证。
 - 未改保留期、自动删除策略或数据表。
+## 163. 第8项 · 报名与征集业务专项独立复审（2026-12-23）
+
+- 新增 `docs/registration-collection-business-review-2026-12-23.md`：审查 signup/collect/submissions/questions 与本地 cloud API 测试。
+- 已确认：signup 字段 key 永久、编辑新问题发新key；提交存 fieldId/label/value+fields 快照；revision 防陈旧提交；admissionLimit/allowWaitlist 并发由 SQL guard；collect 300上限与审核状态；图片来源媒体释放测试。
+- D01–D15 对照：D05/D06/D07/D08/D11 有直接测试；D01/D02/D03/D04(D04 schema仅 label/required/long) 静态依据；D09/D10/D12/D13/D14/D15 属专项覆盖缺口，不断言为已确认bug。
+- 未改报名人数/候补/撤回权限等业务政策，未新增自动删除/发布阻断。后续可按审核优先级补 D09/D10/D12–D15 的回归。
