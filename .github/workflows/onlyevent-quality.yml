@@ -4,6 +4,7 @@ on:
   push:
     branches:
       - main
+      - 'feature/**'
       - 'preview/**'
       - 'redo/v8.40.1'
     paths:

@@ -36,6 +36,8 @@
 ## 部署
 
 - [Cloudflare Worker 部署说明](cloudflare-worker-deploy.md)
+- [GitHub delivery workflow](github-delivery-workflow-2026-12-24.md)
+- [Recovery baseline checkpoint](release-baseline-2026-12-24.md)
 
 ## History / Archive
 

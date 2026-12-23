@@ -1959,3 +1959,9 @@
 - 完整 `quality npm run check` exit0：CSS baseline16/15、patch0/0/0、dup825/0、typecheck6组+contract、unit **230**、browser **455通过**（115/116/113/111），19.5分钟。
 - `cloud npm test` **75通过**，budgets/config/check OK。审计产物 `tools/architecture-layout-audit.json`、`tools/project-state-field-audit.json` 重新生成：studio/editor顶层115文件/4396行，inspectors21文件/816行，prefixStudio124→105。
 - 详细迁移报告：`docs/architecture-aesthetics-phase47a-inspector-migration-2026-12-24.md`。
+## 172. 47A/47B · GitHub持续推送与恢复基线（2026-12-24）
+
+- 用户明确要求后首次推送：`git fetch origin --prune`；确认当前HEAD为origin/preview/guide-sakura-access快进后代(1513 ahead/0 behind)。
+- 推送 `feature/onlyevent-cn-hosting` 新远端分支并设upstream；快进 `preview/guide-sakura-access`，两者均指向已验证 `424dce720482a988be9390e8a998834e8b86ce31`。
+- `.github/workflows/onlyevent-quality.yml` 的 push branches 新增 `feature/**`，让功能分支每次有效提交可触发CI（仍需遵守path filter）。
+- 新增 `docs/github-delivery-workflow-2026-12-24.md`、`docs/release-baseline-2026-12-24.md`：分支角色、推送节奏、恢复步骤、数据库migration baseline 0012与未演练边界；未部署生产、未动D1。
