@@ -770,6 +770,29 @@ test('a post-commit cache purge failure does not report a committed publish as f
   assert.match(await call(env,'/',{host:'post-commit-cache-demo.onlyevent.cn'}).then(r=>r.data),/after cache failure/);
 });
 
+test('a cache.delete rejection is observable and still keeps the committed publish successful',async()=>{
+  const env=createEnv(), {token}=await signUp(env,'publish-cache-delete-reject');
+  const project=await newProject(env,token,'提交后缓存删除异常');
+  const request=(path,method,body)=>call(env,path,{token,project,method,body});
+  const created=await request('/api/sites','POST',{slug:'cache-delete-reject-demo',html:'before delete failure'});
+  assert.equal(created.status,201);
+  const site='/api/sites/'+created.data.site.id;
+  const descriptor=Object.getOwnPropertyDescriptor(globalThis,'caches');
+  const warnings=[];const originalWarn=console.warn;
+  console.warn=(...args)=>warnings.push(args.map(String).join(' '));
+  Object.defineProperty(globalThis,'caches',{configurable:true,writable:true,value:{default:{delete:async()=>{throw new Error('simulated cache.delete rejection')}}}});
+  let result;
+  try { result=await request(site,'PUT',{html:'after delete failure',stages:[]}); }
+  finally {
+    console.warn=originalWarn;
+    if(descriptor)Object.defineProperty(globalThis,'caches',descriptor);else delete globalThis.caches;
+  }
+  assert.equal(result.status,200);
+  assert.equal(result.data.ok,true);
+  assert.ok(warnings.some(line=>line.includes('cache purge failed after commit')&&line.includes('simulated cache.delete rejection')),'publish warning must preserve the cache.delete rejection');
+  assert.match(await call(env,'/',{host:'cache-delete-reject-demo.onlyevent.cn'}).then(r=>r.data),/after delete failure/);
+});
+
 test('concurrent imports share one project per local id and organizer',async()=>{
   const env=createEnv(), {token}=await signUp(env,'local-import');
   const create=()=>call(env,'/api/projects',{method:'POST',token,body:{name:'Import',localProjectId:'same'}});

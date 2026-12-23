@@ -1895,3 +1895,8 @@
   - 5MB（5,479,356B，7502 booths）：中位约71.6ms
   - 10MB（11,025,121B，15003 booths）：中位约145.0ms
 - 当前生产源码中未发现 `projectStore.view()` 实际调用（仅定义与单测）；风险主要在未来组件使用完整视图时。未引入不可变状态库；后续若消费增加，应考虑按对象局部视图/版本复用，但在测量前不优化。
+## 161. 第6项 · 缓存清理异常职责统一（2026-12-23）
+
+- `cloud/src/sites/cache.js` 去除 `cache.delete(...).catch(()=>{})` 吞错；直接 await，让拒绝交给 `publish.js` 已有 post-commit catch 记录 warn，同时已提交发布仍返回成功。
+- 新增 cloud API test：模拟 cache.delete 自身返回 rejected Promise（区别于原 caches.default getter throw），断言响应200/ok:true、warn 包含 `cache purge failed after commit` 与模拟错误、线上内容更新。
+- `cloud npm test`：**75 passed**（原74+1），budgets/config/check OK。前端未改；未重跑前端全量。

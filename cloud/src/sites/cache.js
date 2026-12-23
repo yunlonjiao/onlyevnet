@@ -6,5 +6,7 @@ export async function purgeSiteCache(req, env, slug) {
   const cache = stores?.default;
   if (!cache) return;
   const url = publicUrl(env, slug, req);
-  await cache.delete(new Request(url)).catch(() => {});
+  // Let rejection reach publish's post-commit catch so the already-committed
+  // publication stays successful but the maintenance failure is observable.
+  await cache.delete(new Request(url));
 }
