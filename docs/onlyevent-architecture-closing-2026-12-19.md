@@ -1830,3 +1830,10 @@
 - 实测 `quality/scripts/measure-initial-cls.mjs` 390x844：03 CLS 0.3005→**0**；全8模板：01/02/04/05/07/08=0，06≈0.0002，03=0。
 - 新增强制测试 `visitor-animation-cls-initial.spec.mjs`：8模板 from navigation through ready+800ms 初始 CLS <0.1，**8 passed**；原 ready 后 CLS 守护保留。
 - 验证：visual-baseline 16 passed（53 screenshots），CSS baseline recaptured（03 runtimeStyleBytes 变化、computed不变），unit221。新增初始CLS 8 tests后浏览器总数为449（未重跑全量）。
+## 151. Round31A–32B 收口证据 · full check 449 通过（2026-12-23）
+
+- 31A：198路径嵌套审计+visibility分类+WAITING-REVIEW边界文档；未改变游客公开内容/存储/DB。
+- 32A/32B：template03 CLS 0.3005→0（pre-paint tile skeleton + mobile street-card reserved），新增初始加载CLS<0.1测试8项，原ready后测试保留。
+- 最终完整 `quality npm run check` **exit 0**：CSS baseline16/15、patch audit0/0/0、dup824/0、typecheck+contract、unit221、browser **449通过**（115/112/110/112），16.8分钟；含visual、WebM、CLS初始+ready后、导出/导航/模板扩展。
+- `cloud npm test` **74通过** + budgets/config/check OK。
+- 未 push、未部署，工作区干净。

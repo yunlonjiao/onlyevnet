@@ -64,8 +64,9 @@ documents are append-only, not silently rewritten.
 - `quality: npm run check` includes architecture, CSS ratchet, CSS baseline,
   patch-layer audit guard, duplicate function check, six typechecks, contract,
   unit and 4-shard browser tests (including visual + WebM animation recordings
-  and all-template reduced-motion audit). Latest full passing baseline: unit
-  221, browser 441, ~17.6 min.
+  and all-template reduced-motion audit). Latest full passing baseline after
+  Round31A–32B: unit 221, browser 449, ~16.8 min; initial-load CLS <0.1 and
+  ready-after CLS both guarded.
 - `cloud: npm test`: 74 tests + budgets/config/check; quality unit suite 220
   includes stale-revision conflict, offline reconnect and reconcile recovery.
 - `quality: npm run css:patch-audit`, `measure:mode-switch`,

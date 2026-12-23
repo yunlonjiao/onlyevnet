@@ -36,7 +36,8 @@ Current short index: `onlyevent-architecture-current-2026-12-23.md`.
 
 - `quality: npm run check` exit 0: architecture, css ratchet, css baseline 16 snapshots/15 layers,
   patch audit 0/0/0, duplication 824 functions 0 dup, six typechecks, contract,
-  unit **221**, browser **441** (112/115/110/104), 17.6 min including visual and WebM.
+  unit **221**, browser **449** (115/112/110/112), 16.8 min including visual,
+  WebM and both initial-load and ready-after CLS guards.
 - `cloud: npm test`: **74 passed**, budgets/config/check OK.
 - no push/deploy; branch working tree clean.
 
