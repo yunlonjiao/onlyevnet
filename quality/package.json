@@ -21,6 +21,7 @@
     "css:baseline:check": "node ./scripts/capture-css-baseline.mjs --check",
     "audit:state-fields": "node ./scripts/audit-project-state-fields.mjs",
     "audit:visitor-nested-fields": "node ./scripts/audit-visitor-nested-fields.mjs",
+    "audit:architecture-layout": "node ./scripts/audit-architecture-layout.mjs",
     "measure:mode-switch": "node ./scripts/measure-mode-switch.mjs",
     "measure:initial-cls": "node ./scripts/measure-initial-cls.mjs",
     "measure:readonly-view": "node ./scripts/measure-readonly-view.mjs",

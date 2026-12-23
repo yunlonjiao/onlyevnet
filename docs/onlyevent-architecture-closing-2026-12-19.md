@@ -1922,3 +1922,9 @@
 - 完整 `quality npm run check` exit0：architecture、CSS baseline16/15、patch audit0/0/0、dup825/0、6×typecheck+contract、unit **230**、browser **455通过**（115/116/113/111），19.0分钟，含 Handoff Store、visitor对象契约/CLS矩阵、第九模板正式picker/贡献组件编辑持久化。
 - `cloud npm test` **75通过**（缓存delete rejection新增1）；budgets/config/check OK。
 - 已关闭：模式切换统一store；对象契约及裁剪；templateAppearance排除；CLS多条件；只读视图性能测量；cache异常观察；媒体生命周期复核；报名征集专项审计（列明剩余测试缺口）。第九模板双realm hook已测试通过但生产分发与完整逐字段往返仍为边界。
+## 166. 41A · 全仓库目录/命名/依赖审计（2026-12-24）
+
+- 新增 `quality/scripts/audit-architecture-layout.mjs` + `npm run audit:architecture-layout`，输出 `tools/architecture-layout-audit.json`（492 JS/MJS，排除node_modules/generated）。
+- 现状：studio/editor 135文件/5202行，124文件仍带studio-前缀；≤10行33个、≤25行74个；静态export-only4个；静态inbound0仅4个（入口/动态入口/需人工核，不判死代码）。
+- 新增 `docs/architecture-aesthetics-phase41-audit-2026-12-24.md`：给出建议目录归属与迁移前置条件，仅审计未移动任何文件。
+- 下一步优先 42A薄文件逐个确认、43A防御性代码、44A编辑器数据流；不以增测/增抽象为目标。

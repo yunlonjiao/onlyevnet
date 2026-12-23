@@ -1,0 +1,4260 @@
+{
+  "generatedBy": "quality/scripts/audit-architecture-layout.mjs",
+  "scope": [
+    "studio",
+    "cloud/src",
+    "quality/scripts"
+  ],
+  "fileCount": 492,
+  "directories": {
+    "studio/editor": {
+      "files": 135,
+      "lines": 5202
+    },
+    "studio/shared": {
+      "files": 12,
+      "lines": 464
+    }
+  },
+  "editor": {
+    "files": 135,
+    "prefixStudio": 124,
+    "linesLe10": 33,
+    "linesLe25": 74,
+    "exportOnlyFiles": 4,
+    "zeroInbound": 4
+  },
+  "candidates": {
+    "prefixStudio": [
+      "studio/editor/studio-address-inspector-html.js",
+      "studio/editor/studio-admin-cache.js",
+      "studio/editor/studio-blob.js",
+      "studio/editor/studio-boot.js",
+      "studio/editor/studio-booth-products-html.js",
+      "studio/editor/studio-canvas-actions.js",
+      "studio/editor/studio-canvas-download.js",
+      "studio/editor/studio-canvas-frame.js",
+      "studio/editor/studio-canvas-selection.js",
+      "studio/editor/studio-chrome.js",
+      "studio/editor/studio-cloud-bootstrap.js",
+      "studio/editor/studio-cloud-sync.js",
+      "studio/editor/studio-collection-media-actions.js",
+      "studio/editor/studio-collection-meta.js",
+      "studio/editor/studio-collection-page.js",
+      "studio/editor/studio-collection-panel.js",
+      "studio/editor/studio-collection.js",
+      "studio/editor/studio-collections.js",
+      "studio/editor/studio-constants.js",
+      "studio/editor/studio-content-counts.js",
+      "studio/editor/studio-content-manager.js",
+      "studio/editor/studio-content-thumb.js",
+      "studio/editor/studio-controls.js",
+      "studio/editor/studio-crop.js",
+      "studio/editor/studio-cropped-image.js",
+      "studio/editor/studio-cropper-controller.js",
+      "studio/editor/studio-custom-page-item-html.js",
+      "studio/editor/studio-custom-page-items-html.js",
+      "studio/editor/studio-custom-page-nav-html.js",
+      "studio/editor/studio-custom-page-rows.js",
+      "studio/editor/studio-custom-page-settings-html.js",
+      "studio/editor/studio-custom-page.js",
+      "studio/editor/studio-custom-pages-entry.js",
+      "studio/editor/studio-custom-pages.js",
+      "studio/editor/studio-desktop-bootstrap.js",
+      "studio/editor/studio-device.js",
+      "studio/editor/studio-draft-session.js",
+      "studio/editor/studio-embed-visitor.js",
+      "studio/editor/studio-entry-animation-html.js",
+      "studio/editor/studio-entry-animation.js",
+      "studio/editor/studio-entry.js",
+      "studio/editor/studio-extra-inspector.js",
+      "studio/editor/studio-field-inspector-html.js",
+      "studio/editor/studio-field-inspector.js",
+      "studio/editor/studio-field.js",
+      "studio/editor/studio-format.js",
+      "studio/editor/studio-guide-label.js",
+      "studio/editor/studio-hero-title-inspector-html.js",
+      "studio/editor/studio-history-restore.js",
+      "studio/editor/studio-history-ui.js",
+      "studio/editor/studio-history.js",
+      "studio/editor/studio-image-cropper.js",
+      "studio/editor/studio-image-inspector.js",
+      "studio/editor/studio-image-slot-config.js",
+      "studio/editor/studio-image-slot-controller.js",
+      "studio/editor/studio-image-slot-resolve.js",
+      "studio/editor/studio-image-variants.js",
+      "studio/editor/studio-inspector-input.js",
+      "studio/editor/studio-inspector-primitives.js",
+      "studio/editor/studio-inspector-shell.js",
+      "studio/editor/studio-item-inspector-html.js",
+      "studio/editor/studio-item-inspector.js",
+      "studio/editor/studio-item-media-html.js",
+      "studio/editor/studio-item-mutations.js",
+      "studio/editor/studio-legacy-panels.js",
+      "studio/editor/studio-lifecycle-inspector-html.js",
+      "studio/editor/studio-mobile-bootstrap.js",
+      "studio/editor/studio-mobile-runtime.js",
+      "studio/editor/studio-module-controls.js",
+      "studio/editor/studio-optional-page-html.js",
+      "studio/editor/studio-optional-page.js",
+      "studio/editor/studio-page-content-active.js",
+      "studio/editor/studio-page-content.js",
+      "studio/editor/studio-page-inspector-html.js",
+      "studio/editor/studio-page-inspectors.js",
+      "studio/editor/studio-page-label.js",
+      "studio/editor/studio-page-nav-html.js",
+      "studio/editor/studio-page-nav.js",
+      "studio/editor/studio-page-navigation.js",
+      "studio/editor/studio-page-tool.js",
+      "studio/editor/studio-palettes.js",
+      "studio/editor/studio-participation-fields.js",
+      "studio/editor/studio-preset-entries.js",
+      "studio/editor/studio-presets.js",
+      "studio/editor/studio-preview-frame.js",
+      "studio/editor/studio-preview-tab.js",
+      "studio/editor/studio-product-inspector-html.js",
+      "studio/editor/studio-product-inspector.js",
+      "studio/editor/studio-project-store.js",
+      "studio/editor/studio-publish-flow.js",
+      "studio/editor/studio-publish-record-controller.js",
+      "studio/editor/studio-publish-record.js",
+      "studio/editor/studio-publish-share.js",
+      "studio/editor/studio-publish-ui.js",
+      "studio/editor/studio-publish.js",
+      "studio/editor/studio-publishing.js",
+      "studio/editor/studio-qr.js",
+      "studio/editor/studio-recap-dialog-html.js",
+      "studio/editor/studio-recap-dialog.js",
+      "studio/editor/studio-reference-cleanup.js",
+      "studio/editor/studio-renderer-messages.js",
+      "studio/editor/studio-save.js",
+      "studio/editor/studio-scale.js",
+      "studio/editor/studio-search-field.js",
+      "studio/editor/studio-selection-inspectors.js",
+      "studio/editor/studio-share-dialog-html.js",
+      "studio/editor/studio-share-dialog.js",
+      "studio/editor/studio-share-recap.js",
+      "studio/editor/studio-share-text.js",
+      "studio/editor/studio-simple-inspectors.js",
+      "studio/editor/studio-stage-export.js",
+      "studio/editor/studio-stage-html.js",
+      "studio/editor/studio-stage-state.js",
+      "studio/editor/studio-stage-ui.js",
+      "studio/editor/studio-startup-state.js",
+      "studio/editor/studio-state-migration.js",
+      "studio/editor/studio-state-paths.js",
+      "studio/editor/studio-storage.js",
+      "studio/editor/studio-street-manager-html.js",
+      "studio/editor/studio-street-manager.js",
+      "studio/editor/studio-template-editor.js",
+      "studio/editor/studio-text-utils.js",
+      "studio/editor/studio-ticket-inspector-html.js",
+      "studio/editor/studio-toast.js"
+    ],
+    "thin": [
+      {
+        "file": "studio/editor/studio-format.js",
+        "lines": 1,
+        "inbound": 4
+      },
+      {
+        "file": "studio/editor/studio-selection-inspectors.js",
+        "lines": 2,
+        "inbound": 0
+      },
+      {
+        "file": "studio/editor/studio-blob.js",
+        "lines": 3,
+        "inbound": 1
+      },
+      {
+        "file": "studio/editor/studio-constants.js",
+        "lines": 3,
+        "inbound": 2
+      },
+      {
+        "file": "studio/editor/studio-custom-page-nav-html.js",
+        "lines": 3,
+        "inbound": 1
+      },
+      {
+        "file": "studio/editor/studio-stage-html.js",
+        "lines": 3,
+        "inbound": 1
+      },
+      {
+        "file": "studio/editor/studio-image-slot-resolve.js",
+        "lines": 4,
+        "inbound": 1
+      },
+      {
+        "file": "studio/editor/studio-page-label.js",
+        "lines": 4,
+        "inbound": 2
+      },
+      {
+        "file": "studio/editor/studio-share-text.js",
+        "lines": 4,
+        "inbound": 1
+      },
+      {
+        "file": "studio/editor/studio-guide-label.js",
+        "lines": 5,
+        "inbound": 1
+      },
+      {
+        "file": "studio/editor/studio-publish-record.js",
+        "lines": 5,
+        "inbound": 2
+      },
+      {
+        "file": "studio/editor/studio-qr.js",
+        "lines": 5,
+        "inbound": 1
+      },
+      {
+        "file": "studio/editor/studio-search-field.js",
+        "lines": 5,
+        "inbound": 2
+      },
+      {
+        "file": "studio/editor/studio-custom-page-rows.js",
+        "lines": 6,
+        "inbound": 1
+      },
+      {
+        "file": "studio/editor/studio-custom-page.js",
+        "lines": 6,
+        "inbound": 1
+      },
+      {
+        "file": "studio/editor/studio-history-ui.js",
+        "lines": 6,
+        "inbound": 1
+      },
+      {
+        "file": "studio/editor/studio-page-content-active.js",
+        "lines": 6,
+        "inbound": 1
+      },
+      {
+        "file": "studio/editor/studio-template-editor.js",
+        "lines": 6,
+        "inbound": 9
+      },
+      {
+        "file": "studio/editor/studio-canvas-download.js",
+        "lines": 7,
+        "inbound": 3
+      },
+      {
+        "file": "studio/editor/studio-collection-page.js",
+        "lines": 7,
+        "inbound": 1
+      },
+      {
+        "file": "studio/editor/studio-booth-products-html.js",
+        "lines": 8,
+        "inbound": 1
+      },
+      {
+        "file": "studio/editor/studio-custom-page-items-html.js",
+        "lines": 8,
+        "inbound": 1
+      },
+      {
+        "file": "studio/editor/studio-publish-share.js",
+        "lines": 8,
+        "inbound": 1
+      },
+      {
+        "file": "studio/editor/studio-state-paths.js",
+        "lines": 8,
+        "inbound": 1
+      },
+      {
+        "file": "studio/editor/studio-toast.js",
+        "lines": 8,
+        "inbound": 1
+      },
+      {
+        "file": "studio/editor/studio-device.js",
+        "lines": 9,
+        "inbound": 1
+      },
+      {
+        "file": "studio/editor/studio-field-inspector-html.js",
+        "lines": 9,
+        "inbound": 1
+      },
+      {
+        "file": "studio/editor/studio-lifecycle-inspector-html.js",
+        "lines": 9,
+        "inbound": 1
+      },
+      {
+        "file": "studio/editor/studio-page-nav-html.js",
+        "lines": 9,
+        "inbound": 1
+      },
+      {
+        "file": "studio/editor/studio-recap-dialog-html.js",
+        "lines": 9,
+        "inbound": 1
+      },
+      {
+        "file": "studio/editor/studio-stage-state.js",
+        "lines": 9,
+        "inbound": 1
+      },
+      {
+        "file": "studio/editor/studio-ticket-inspector-html.js",
+        "lines": 9,
+        "inbound": 1
+      },
+      {
+        "file": "studio/editor/studio-custom-page-settings-html.js",
+        "lines": 10,
+        "inbound": 1
+      }
+    ]
+  },
+  "files": [
+    {
+      "file": "cloud/src/auth/account.js",
+      "lines": 40,
+      "imports": 10,
+      "inbound": 1,
+      "exportOnly": false,
+      "prefixed": false
+    },
+    {
+      "file": "cloud/src/auth/email-account.js",
+      "lines": 104,
+      "imports": 9,
+      "inbound": 1,
+      "exportOnly": false,
+      "prefixed": false
+    },
+    {
+      "file": "cloud/src/auth/email.js",
+      "lines": 121,
+      "imports": 0,
+      "inbound": 1,
+      "exportOnly": false,
+      "prefixed": false
+    },
+    {
+      "file": "cloud/src/auth/password.js",
+      "lines": 15,
+      "imports": 2,
+      "inbound": 2,
+      "exportOnly": false,
+      "prefixed": false
+    },
+    {
+      "file": "cloud/src/auth/rate-limit.js",
+      "lines": 20,
+      "imports": 1,
+      "inbound": 10,
+      "exportOnly": false,
+      "prefixed": false
+    },
+    {
+      "file": "cloud/src/auth/recovery.js",
+      "lines": 17,
+      "imports": 0,
+      "inbound": 2,
+      "exportOnly": false,
+      "prefixed": false
+    },
+    {
+      "file": "cloud/src/auth/session.js",
+      "lines": 59,
+      "imports": 4,
+      "inbound": 17,
+      "exportOnly": false,
+      "prefixed": false
+    },
+    {
+      "file": "cloud/src/auth/status.js",
+      "lines": 5,
+      "imports": 4,
+      "inbound": 1,
+      "exportOnly": false,
+      "prefixed": false
+    },
+    {
+      "file": "cloud/src/cleanup.js",
+      "lines": 39,
+      "imports": 2,
+      "inbound": 1,
+      "exportOnly": false,
+      "prefixed": false
+    },
+    {
+      "file": "cloud/src/core/crypto.js",
+      "lines": 21,
+      "imports": 0,
+      "inbound": 2,
+      "exportOnly": false,
+      "prefixed": false
+    },
+    {
+      "file": "cloud/src/core/errors.js",
+      "lines": 22,
+      "imports": 0,
+      "inbound": 8,
+      "exportOnly": false,
+      "prefixed": false
+    },
+    {
+      "file": "cloud/src/core/http.js",
+      "lines": 89,
+      "imports": 6,
+      "inbound": 28,
+      "exportOnly": false,
+      "prefixed": false
+    },
+    {
+      "file": "cloud/src/core/ids.js",
+      "lines": 7,
+      "imports": 1,
+      "inbound": 19,
+      "exportOnly": false,
+      "prefixed": false
+    },
+    {
+      "file": "cloud/src/core/validation.js",
+      "lines": 18,
+      "imports": 1,
+      "inbound": 16,
+      "exportOnly": false,
+      "prefixed": false
+    },
+    {
+      "file": "cloud/src/core/version.js",
+      "lines": 1,
+      "imports": 1,
+      "inbound": 2,
+      "exportOnly": true,
+      "prefixed": false
+    },
+    {
+      "file": "cloud/src/entry.js",
+      "lines": 84,
+      "imports": 10,
+      "inbound": 1,
+      "exportOnly": false,
+      "prefixed": false
+    },
+    {
+      "file": "cloud/src/forms/collect.js",
+      "lines": 83,
+      "imports": 9,
+      "inbound": 1,
+      "exportOnly": false,
+      "prefixed": false
+    },
+    {
+      "file": "cloud/src/forms/questions.js",
+      "lines": 71,
+      "imports": 7,
+      "inbound": 2,
+      "exportOnly": false,
+      "prefixed": false
+    },
+    {
+      "file": "cloud/src/forms/signup.js",
+      "lines": 154,
+      "imports": 7,
+      "inbound": 1,
+      "exportOnly": false,
+      "prefixed": false
+    },
+    {
+      "file": "cloud/src/forms/submissions.js",
+      "lines": 35,
+      "imports": 1,
+      "inbound": 3,
+      "exportOnly": false,
+      "prefixed": false
+    },
+    {
+      "file": "cloud/src/forms/text.js",
+      "lines": 1,
+      "imports": 0,
+      "inbound": 3,
+      "exportOnly": true,
+      "prefixed": false
+    },
+    {
+      "file": "cloud/src/media/cleanup.js",
+      "lines": 113,
+      "imports": 2,
+      "inbound": 4,
+      "exportOnly": false,
+      "prefixed": false
+    },
+    {
+      "file": "cloud/src/media/documents.js",
+      "lines": 51,
+      "imports": 0,
+      "inbound": 1,
+      "exportOnly": false,
+      "prefixed": false
+    },
+    {
+      "file": "cloud/src/media/keys.js",
+      "lines": 16,
+      "imports": 0,
+      "inbound": 2,
+      "exportOnly": false,
+      "prefixed": false
+    },
+    {
+      "file": "cloud/src/media/upload.js",
+      "lines": 9,
+      "imports": 7,
+      "inbound": 3,
+      "exportOnly": false,
+      "prefixed": false
+    },
+    {
+      "file": "cloud/src/overview.js",
+      "lines": 29,
+      "imports": 6,
+      "inbound": 1,
+      "exportOnly": false,
+      "prefixed": false
+    },
+    {
+      "file": "cloud/src/projects/access.js",
+      "lines": 39,
+      "imports": 5,
+      "inbound": 15,
+      "exportOnly": false,
+      "prefixed": false
+    },
+    {
+      "file": "cloud/src/projects/config.js",
+      "lines": 93,
+      "imports": 7,
+      "inbound": 2,
+      "exportOnly": false,
+      "prefixed": false
+    },
+    {
+      "file": "cloud/src/projects/lifecycle.js",
+      "lines": 66,
+      "imports": 13,
+      "inbound": 1,
+      "exportOnly": false,
+      "prefixed": false
+    },
+    {
+      "file": "cloud/src/projects/list.js",
+      "lines": 66,
+      "imports": 5,
+      "inbound": 1,
+      "exportOnly": false,
+      "prefixed": false
+    },
+    {
+      "file": "cloud/src/projects/members.js",
+      "lines": 32,
+      "imports": 5,
+      "inbound": 1,
+      "exportOnly": false,
+      "prefixed": false
+    },
+    {
+      "file": "cloud/src/projects/purge.js",
+      "lines": 27,
+      "imports": 6,
+      "inbound": 1,
+      "exportOnly": false,
+      "prefixed": false
+    },
+    {
+      "file": "cloud/src/projects/seed.js",
+      "lines": 10,
+      "imports": 2,
+      "inbound": 2,
+      "exportOnly": false,
+      "prefixed": false
+    },
+    {
+      "file": "cloud/src/projects/state.js",
+      "lines": 19,
+      "imports": 2,
+      "inbound": 7,
+      "exportOnly": false,
+      "prefixed": false
+    },
+    {
+      "file": "cloud/src/routes/api.js",
+      "lines": 99,
+      "imports": 21,
+      "inbound": 1,
+      "exportOnly": false,
+      "prefixed": false
+    },
+    {
+      "file": "cloud/src/seed.js",
+      "lines": 1,
+      "imports": 1,
+      "inbound": 1,
+      "exportOnly": true,
+      "prefixed": false
+    },
+    {
+      "file": "cloud/src/sites/access.js",
+      "lines": 20,
+      "imports": 4,
+      "inbound": 6,
+      "exportOnly": false,
+      "prefixed": false
+    },
+    {
+      "file": "cloud/src/sites/cache.js",
+      "lines": 12,
+      "imports": 1,
+      "inbound": 3,
+      "exportOnly": false,
+      "prefixed": false
+    },
+    {
+      "file": "cloud/src/sites/history.js",
+      "lines": 54,
+      "imports": 3,
+      "inbound": 2,
+      "exportOnly": false,
+      "prefixed": false
+    },
+    {
+      "file": "cloud/src/sites/host.js",
+      "lines": 8,
+      "imports": 4,
+      "inbound": 2,
+      "exportOnly": false,
+      "prefixed": false
+    },
+    {
+      "file": "cloud/src/sites/list.js",
+      "lines": 9,
+      "imports": 7,
+      "inbound": 1,
+      "exportOnly": false,
+      "prefixed": false
+    },
+    {
+      "file": "cloud/src/sites/manage.js",
+      "lines": 85,
+      "imports": 11,
+      "inbound": 1,
+      "exportOnly": false,
+      "prefixed": false
+    },
+    {
+      "file": "cloud/src/sites/page-media.js",
+      "lines": 37,
+      "imports": 1,
+      "inbound": 3,
+      "exportOnly": false,
+      "prefixed": false
+    },
+    {
+      "file": "cloud/src/sites/page.js",
+      "lines": 62,
+      "imports": 0,
+      "inbound": 3,
+      "exportOnly": false,
+      "prefixed": false
+    },
+    {
+      "file": "cloud/src/sites/publish.js",
+      "lines": 137,
+      "imports": 15,
+      "inbound": 1,
+      "exportOnly": false,
+      "prefixed": false
+    },
+    {
+      "file": "cloud/src/sites/resources.js",
+      "lines": 31,
+      "imports": 0,
+      "inbound": 5,
+      "exportOnly": false,
+      "prefixed": false
+    },
+    {
+      "file": "cloud/src/sites/serve.js",
+      "lines": 60,
+      "imports": 6,
+      "inbound": 1,
+      "exportOnly": false,
+      "prefixed": false
+    },
+    {
+      "file": "cloud/src/sites/stages.js",
+      "lines": 89,
+      "imports": 12,
+      "inbound": 3,
+      "exportOnly": false,
+      "prefixed": false
+    },
+    {
+      "file": "cloud/src/stats.js",
+      "lines": 92,
+      "imports": 3,
+      "inbound": 3,
+      "exportOnly": false,
+      "prefixed": false
+    },
+    {
+      "file": "cloud/src/visitor-sw.js",
+      "lines": 27,
+      "imports": 2,
+      "inbound": 1,
+      "exportOnly": false,
+      "prefixed": false
+    },
+    {
+      "file": "cloud/src/worker.js",
+      "lines": 1,
+      "imports": 1,
+      "inbound": 0,
+      "exportOnly": true,
+      "prefixed": false
+    },
+    {
+      "file": "quality/scripts/analyze-visitor-export.mjs",
+      "lines": 97,
+      "imports": 12,
+      "inbound": 0,
+      "exportOnly": false,
+      "prefixed": false
+    },
+    {
+      "file": "quality/scripts/audit-architecture-layout.mjs",
+      "lines": 65,
+      "imports": 7,
+      "inbound": 0,
+      "exportOnly": false,
+      "prefixed": false
+    },
+    {
+      "file": "quality/scripts/audit-css-duplicates.mjs",
+      "lines": 62,
+      "imports": 7,
+      "inbound": 0,
+      "exportOnly": false,
+      "prefixed": false
+    },
+    {
+      "file": "quality/scripts/audit-css-patch-layers.mjs",
+      "lines": 70,
+      "imports": 4,
+      "inbound": 0,
+      "exportOnly": false,
+      "prefixed": false
+    },
+    {
+      "file": "quality/scripts/audit-project-state-fields.mjs",
+      "lines": 81,
+      "imports": 5,
+      "inbound": 0,
+      "exportOnly": false,
+      "prefixed": false
+    },
+    {
+      "file": "quality/scripts/audit-visitor-nested-fields.mjs",
+      "lines": 51,
+      "imports": 7,
+      "inbound": 0,
+      "exportOnly": false,
+      "prefixed": false
+    },
+    {
+      "file": "quality/scripts/capture-css-baseline.mjs",
+      "lines": 101,
+      "imports": 8,
+      "inbound": 0,
+      "exportOnly": false,
+      "prefixed": false
+    },
+    {
+      "file": "quality/scripts/capture-preview-screenshots.mjs",
+      "lines": 46,
+      "imports": 6,
+      "inbound": 0,
+      "exportOnly": false,
+      "prefixed": false
+    },
+    {
+      "file": "quality/scripts/capture-visitor-baseline.mjs",
+      "lines": 149,
+      "imports": 8,
+      "inbound": 0,
+      "exportOnly": false,
+      "prefixed": false
+    },
+    {
+      "file": "quality/scripts/check-editor-build.mjs",
+      "lines": 131,
+      "imports": 9,
+      "inbound": 0,
+      "exportOnly": false,
+      "prefixed": false
+    },
+    {
+      "file": "quality/scripts/compare-templates.mjs",
+      "lines": 85,
+      "imports": 7,
+      "inbound": 0,
+      "exportOnly": false,
+      "prefixed": false
+    },
+    {
+      "file": "quality/scripts/measure-initial-cls.mjs",
+      "lines": 43,
+      "imports": 4,
+      "inbound": 0,
+      "exportOnly": false,
+      "prefixed": false
+    },
+    {
+      "file": "quality/scripts/measure-mode-switch.mjs",
+      "lines": 143,
+      "imports": 6,
+      "inbound": 0,
+      "exportOnly": false,
+      "prefixed": false
+    },
+    {
+      "file": "quality/scripts/measure-preview-load.mjs",
+      "lines": 69,
+      "imports": 6,
+      "inbound": 0,
+      "exportOnly": false,
+      "prefixed": false
+    },
+    {
+      "file": "quality/scripts/measure-readonly-view.mjs",
+      "lines": 34,
+      "imports": 4,
+      "inbound": 0,
+      "exportOnly": false,
+      "prefixed": false
+    },
+    {
+      "file": "quality/scripts/module-graph.mjs",
+      "lines": 73,
+      "imports": 6,
+      "inbound": 0,
+      "exportOnly": false,
+      "prefixed": false
+    },
+    {
+      "file": "quality/scripts/run-smoke-shards.mjs",
+      "lines": 31,
+      "imports": 5,
+      "inbound": 0,
+      "exportOnly": false,
+      "prefixed": false
+    },
+    {
+      "file": "quality/scripts/smoke-01.mjs",
+      "lines": 13,
+      "imports": 4,
+      "inbound": 0,
+      "exportOnly": false,
+      "prefixed": false
+    },
+    {
+      "file": "quality/scripts/static-server.mjs",
+      "lines": 88,
+      "imports": 6,
+      "inbound": 10,
+      "exportOnly": false,
+      "prefixed": false
+    },
+    {
+      "file": "studio/app.js",
+      "lines": 270,
+      "imports": 68,
+      "inbound": 1,
+      "exportOnly": false,
+      "prefixed": false
+    },
+    {
+      "file": "studio/editor/boot-state.js",
+      "lines": 19,
+      "imports": 0,
+      "inbound": 2,
+      "exportOnly": false,
+      "prefixed": false
+    },
+    {
+      "file": "studio/editor/draft-merge.js",
+      "lines": 81,
+      "imports": 0,
+      "inbound": 1,
+      "exportOnly": false,
+      "prefixed": false
+    },
+    {
+      "file": "studio/editor/draft-resolver.js",
+      "lines": 49,
+      "imports": 1,
+      "inbound": 1,
+      "exportOnly": false,
+      "prefixed": false
+    },
+    {
+      "file": "studio/editor/history-compat.js",
+      "lines": 27,
+      "imports": 4,
+      "inbound": 2,
+      "exportOnly": false,
+      "prefixed": false
+    },
+    {
+      "file": "studio/editor/inspector-chunks.js",
+      "lines": 17,
+      "imports": 0,
+      "inbound": 3,
+      "exportOnly": false,
+      "prefixed": false
+    },
+    {
+      "file": "studio/editor/media-action-cleanup.js",
+      "lines": 16,
+      "imports": 0,
+      "inbound": 2,
+      "exportOnly": false,
+      "prefixed": false
+    },
+    {
+      "file": "studio/editor/media-field-html.js",
+      "lines": 19,
+      "imports": 0,
+      "inbound": 11,
+      "exportOnly": false,
+      "prefixed": false
+    },
+    {
+      "file": "studio/editor/project-keys.js",
+      "lines": 22,
+      "imports": 4,
+      "inbound": 3,
+      "exportOnly": false,
+      "prefixed": false
+    },
+    {
+      "file": "studio/editor/publish-checks.js",
+      "lines": 29,
+      "imports": 0,
+      "inbound": 1,
+      "exportOnly": false,
+      "prefixed": false
+    },
+    {
+      "file": "studio/editor/studio-address-inspector-html.js",
+      "lines": 13,
+      "imports": 1,
+      "inbound": 1,
+      "exportOnly": false,
+      "prefixed": true
+    },
+    {
+      "file": "studio/editor/studio-admin-cache.js",
+      "lines": 50,
+      "imports": 2,
+      "inbound": 2,
+      "exportOnly": false,
+      "prefixed": true
+    },
+    {
+      "file": "studio/editor/studio-blob.js",
+      "lines": 3,
+      "imports": 0,
+      "inbound": 1,
+      "exportOnly": false,
+      "prefixed": true
+    },
+    {
+      "file": "studio/editor/studio-boot.js",
+      "lines": 111,
+      "imports": 11,
+      "inbound": 1,
+      "exportOnly": false,
+      "prefixed": true
+    },
+    {
+      "file": "studio/editor/studio-booth-products-html.js",
+      "lines": 8,
+      "imports": 0,
+      "inbound": 1,
+      "exportOnly": false,
+      "prefixed": true
+    },
+    {
+      "file": "studio/editor/studio-canvas-actions.js",
+      "lines": 76,
+      "imports": 1,
+      "inbound": 1,
+      "exportOnly": false,
+      "prefixed": true
+    },
+    {
+      "file": "studio/editor/studio-canvas-download.js",
+      "lines": 7,
+      "imports": 1,
+      "inbound": 3,
+      "exportOnly": false,
+      "prefixed": true
+    },
+    {
+      "file": "studio/editor/studio-canvas-frame.js",
+      "lines": 29,
+      "imports": 0,
+      "inbound": 1,
+      "exportOnly": false,
+      "prefixed": true
+    },
+    {
+      "file": "studio/editor/studio-canvas-selection.js",
+      "lines": 28,
+      "imports": 1,
+      "inbound": 1,
+      "exportOnly": false,
+      "prefixed": true
+    },
+    {
+      "file": "studio/editor/studio-chrome.js",
+      "lines": 22,
+      "imports": 0,
+      "inbound": 1,
+      "exportOnly": false,
+      "prefixed": true
+    },
+    {
+      "file": "studio/editor/studio-cloud-bootstrap.js",
+      "lines": 100,
+      "imports": 2,
+      "inbound": 1,
+      "exportOnly": false,
+      "prefixed": true
+    },
+    {
+      "file": "studio/editor/studio-cloud-sync.js",
+      "lines": 87,
+      "imports": 0,
+      "inbound": 1,
+      "exportOnly": false,
+      "prefixed": true
+    },
+    {
+      "file": "studio/editor/studio-collection-media-actions.js",
+      "lines": 137,
+      "imports": 0,
+      "inbound": 1,
+      "exportOnly": false,
+      "prefixed": true
+    },
+    {
+      "file": "studio/editor/studio-collection-meta.js",
+      "lines": 12,
+      "imports": 0,
+      "inbound": 1,
+      "exportOnly": false,
+      "prefixed": true
+    },
+    {
+      "file": "studio/editor/studio-collection-page.js",
+      "lines": 7,
+      "imports": 1,
+      "inbound": 1,
+      "exportOnly": false,
+      "prefixed": true
+    },
+    {
+      "file": "studio/editor/studio-collection-panel.js",
+      "lines": 65,
+      "imports": 7,
+      "inbound": 1,
+      "exportOnly": false,
+      "prefixed": true
+    },
+    {
+      "file": "studio/editor/studio-collection.js",
+      "lines": 11,
+      "imports": 0,
+      "inbound": 1,
+      "exportOnly": false,
+      "prefixed": true
+    },
+    {
+      "file": "studio/editor/studio-collections.js",
+      "lines": 20,
+      "imports": 2,
+      "inbound": 1,
+      "exportOnly": false,
+      "prefixed": true
+    },
+    {
+      "file": "studio/editor/studio-constants.js",
+      "lines": 3,
+      "imports": 2,
+      "inbound": 2,
+      "exportOnly": true,
+      "prefixed": true
+    },
+    {
+      "file": "studio/editor/studio-content-counts.js",
+      "lines": 17,
+      "imports": 2,
+      "inbound": 1,
+      "exportOnly": false,
+      "prefixed": true
+    },
+    {
+      "file": "studio/editor/studio-content-manager.js",
+      "lines": 16,
+      "imports": 0,
+      "inbound": 1,
+      "exportOnly": false,
+      "prefixed": true
+    },
+    {
+      "file": "studio/editor/studio-content-thumb.js",
+      "lines": 14,
+      "imports": 1,
+      "inbound": 1,
+      "exportOnly": false,
+      "prefixed": true
+    },
+    {
+      "file": "studio/editor/studio-controls.js",
+      "lines": 16,
+      "imports": 0,
+      "inbound": 1,
+      "exportOnly": false,
+      "prefixed": true
+    },
+    {
+      "file": "studio/editor/studio-crop.js",
+      "lines": 31,
+      "imports": 2,
+      "inbound": 1,
+      "exportOnly": false,
+      "prefixed": true
+    },
+    {
+      "file": "studio/editor/studio-cropped-image.js",
+      "lines": 40,
+      "imports": 1,
+      "inbound": 1,
+      "exportOnly": false,
+      "prefixed": true
+    },
+    {
+      "file": "studio/editor/studio-cropper-controller.js",
+      "lines": 36,
+      "imports": 1,
+      "inbound": 1,
+      "exportOnly": false,
+      "prefixed": true
+    },
+    {
+      "file": "studio/editor/studio-custom-page-item-html.js",
+      "lines": 15,
+      "imports": 2,
+      "inbound": 1,
+      "exportOnly": false,
+      "prefixed": true
+    },
+    {
+      "file": "studio/editor/studio-custom-page-items-html.js",
+      "lines": 8,
+      "imports": 0,
+      "inbound": 1,
+      "exportOnly": false,
+      "prefixed": true
+    },
+    {
+      "file": "studio/editor/studio-custom-page-nav-html.js",
+      "lines": 3,
+      "imports": 0,
+      "inbound": 1,
+      "exportOnly": false,
+      "prefixed": true
+    },
+    {
+      "file": "studio/editor/studio-custom-page-rows.js",
+      "lines": 6,
+      "imports": 0,
+      "inbound": 1,
+      "exportOnly": false,
+      "prefixed": true
+    },
+    {
+      "file": "studio/editor/studio-custom-page-settings-html.js",
+      "lines": 10,
+      "imports": 1,
+      "inbound": 1,
+      "exportOnly": false,
+      "prefixed": true
+    },
+    {
+      "file": "studio/editor/studio-custom-page.js",
+      "lines": 6,
+      "imports": 1,
+      "inbound": 1,
+      "exportOnly": false,
+      "prefixed": true
+    },
+    {
+      "file": "studio/editor/studio-custom-pages-entry.js",
+      "lines": 15,
+      "imports": 5,
+      "inbound": 0,
+      "exportOnly": false,
+      "prefixed": true
+    },
+    {
+      "file": "studio/editor/studio-custom-pages.js",
+      "lines": 90,
+      "imports": 1,
+      "inbound": 1,
+      "exportOnly": false,
+      "prefixed": true
+    },
+    {
+      "file": "studio/editor/studio-desktop-bootstrap.js",
+      "lines": 18,
+      "imports": 3,
+      "inbound": 1,
+      "exportOnly": false,
+      "prefixed": true
+    },
+    {
+      "file": "studio/editor/studio-device.js",
+      "lines": 9,
+      "imports": 0,
+      "inbound": 1,
+      "exportOnly": false,
+      "prefixed": true
+    },
+    {
+      "file": "studio/editor/studio-draft-session.js",
+      "lines": 40,
+      "imports": 6,
+      "inbound": 1,
+      "exportOnly": false,
+      "prefixed": true
+    },
+    {
+      "file": "studio/editor/studio-embed-visitor.js",
+      "lines": 23,
+      "imports": 1,
+      "inbound": 1,
+      "exportOnly": false,
+      "prefixed": true
+    },
+    {
+      "file": "studio/editor/studio-entry-animation-html.js",
+      "lines": 17,
+      "imports": 2,
+      "inbound": 1,
+      "exportOnly": false,
+      "prefixed": true
+    },
+    {
+      "file": "studio/editor/studio-entry-animation.js",
+      "lines": 47,
+      "imports": 4,
+      "inbound": 1,
+      "exportOnly": false,
+      "prefixed": true
+    },
+    {
+      "file": "studio/editor/studio-entry.js",
+      "lines": 16,
+      "imports": 2,
+      "inbound": 0,
+      "exportOnly": false,
+      "prefixed": true
+    },
+    {
+      "file": "studio/editor/studio-extra-inspector.js",
+      "lines": 68,
+      "imports": 3,
+      "inbound": 1,
+      "exportOnly": false,
+      "prefixed": true
+    },
+    {
+      "file": "studio/editor/studio-field-inspector-html.js",
+      "lines": 9,
+      "imports": 1,
+      "inbound": 1,
+      "exportOnly": false,
+      "prefixed": true
+    },
+    {
+      "file": "studio/editor/studio-field-inspector.js",
+      "lines": 67,
+      "imports": 3,
+      "inbound": 1,
+      "exportOnly": false,
+      "prefixed": true
+    },
+    {
+      "file": "studio/editor/studio-field.js",
+      "lines": 23,
+      "imports": 0,
+      "inbound": 1,
+      "exportOnly": false,
+      "prefixed": true
+    },
+    {
+      "file": "studio/editor/studio-format.js",
+      "lines": 1,
+      "imports": 0,
+      "inbound": 4,
+      "exportOnly": false,
+      "prefixed": true
+    },
+    {
+      "file": "studio/editor/studio-guide-label.js",
+      "lines": 5,
+      "imports": 1,
+      "inbound": 1,
+      "exportOnly": false,
+      "prefixed": true
+    },
+    {
+      "file": "studio/editor/studio-hero-title-inspector-html.js",
+      "lines": 23,
+      "imports": 2,
+      "inbound": 1,
+      "exportOnly": false,
+      "prefixed": true
+    },
+    {
+      "file": "studio/editor/studio-history-restore.js",
+      "lines": 39,
+      "imports": 2,
+      "inbound": 1,
+      "exportOnly": false,
+      "prefixed": true
+    },
+    {
+      "file": "studio/editor/studio-history-ui.js",
+      "lines": 6,
+      "imports": 0,
+      "inbound": 1,
+      "exportOnly": false,
+      "prefixed": true
+    },
+    {
+      "file": "studio/editor/studio-history.js",
+      "lines": 48,
+      "imports": 0,
+      "inbound": 1,
+      "exportOnly": false,
+      "prefixed": true
+    },
+    {
+      "file": "studio/editor/studio-image-cropper.js",
+      "lines": 207,
+      "imports": 5,
+      "inbound": 1,
+      "exportOnly": false,
+      "prefixed": true
+    },
+    {
+      "file": "studio/editor/studio-image-inspector.js",
+      "lines": 53,
+      "imports": 4,
+      "inbound": 1,
+      "exportOnly": false,
+      "prefixed": true
+    },
+    {
+      "file": "studio/editor/studio-image-slot-config.js",
+      "lines": 34,
+      "imports": 2,
+      "inbound": 1,
+      "exportOnly": false,
+      "prefixed": true
+    },
+    {
+      "file": "studio/editor/studio-image-slot-controller.js",
+      "lines": 105,
+      "imports": 1,
+      "inbound": 1,
+      "exportOnly": false,
+      "prefixed": true
+    },
+    {
+      "file": "studio/editor/studio-image-slot-resolve.js",
+      "lines": 4,
+      "imports": 0,
+      "inbound": 1,
+      "exportOnly": false,
+      "prefixed": true
+    },
+    {
+      "file": "studio/editor/studio-image-variants.js",
+      "lines": 58,
+      "imports": 0,
+      "inbound": 4,
+      "exportOnly": false,
+      "prefixed": true
+    },
+    {
+      "file": "studio/editor/studio-inspector-input.js",
+      "lines": 15,
+      "imports": 3,
+      "inbound": 1,
+      "exportOnly": false,
+      "prefixed": true
+    },
+    {
+      "file": "studio/editor/studio-inspector-primitives.js",
+      "lines": 21,
+      "imports": 1,
+      "inbound": 11,
+      "exportOnly": false,
+      "prefixed": true
+    },
+    {
+      "file": "studio/editor/studio-inspector-shell.js",
+      "lines": 57,
+      "imports": 1,
+      "inbound": 1,
+      "exportOnly": false,
+      "prefixed": true
+    },
+    {
+      "file": "studio/editor/studio-item-inspector-html.js",
+      "lines": 21,
+      "imports": 2,
+      "inbound": 1,
+      "exportOnly": false,
+      "prefixed": true
+    },
+    {
+      "file": "studio/editor/studio-item-inspector.js",
+      "lines": 121,
+      "imports": 2,
+      "inbound": 1,
+      "exportOnly": false,
+      "prefixed": true
+    },
+    {
+      "file": "studio/editor/studio-item-media-html.js",
+      "lines": 14,
+      "imports": 1,
+      "inbound": 1,
+      "exportOnly": false,
+      "prefixed": true
+    },
+    {
+      "file": "studio/editor/studio-item-mutations.js",
+      "lines": 56,
+      "imports": 1,
+      "inbound": 1,
+      "exportOnly": false,
+      "prefixed": true
+    },
+    {
+      "file": "studio/editor/studio-legacy-panels.js",
+      "lines": 15,
+      "imports": 0,
+      "inbound": 1,
+      "exportOnly": false,
+      "prefixed": true
+    },
+    {
+      "file": "studio/editor/studio-lifecycle-inspector-html.js",
+      "lines": 9,
+      "imports": 0,
+      "inbound": 1,
+      "exportOnly": false,
+      "prefixed": true
+    },
+    {
+      "file": "studio/editor/studio-mobile-bootstrap.js",
+      "lines": 11,
+      "imports": 1,
+      "inbound": 1,
+      "exportOnly": false,
+      "prefixed": true
+    },
+    {
+      "file": "studio/editor/studio-mobile-runtime.js",
+      "lines": 187,
+      "imports": 2,
+      "inbound": 1,
+      "exportOnly": false,
+      "prefixed": true
+    },
+    {
+      "file": "studio/editor/studio-module-controls.js",
+      "lines": 33,
+      "imports": 0,
+      "inbound": 1,
+      "exportOnly": false,
+      "prefixed": true
+    },
+    {
+      "file": "studio/editor/studio-optional-page-html.js",
+      "lines": 12,
+      "imports": 2,
+      "inbound": 1,
+      "exportOnly": false,
+      "prefixed": true
+    },
+    {
+      "file": "studio/editor/studio-optional-page.js",
+      "lines": 21,
+      "imports": 2,
+      "inbound": 1,
+      "exportOnly": false,
+      "prefixed": true
+    },
+    {
+      "file": "studio/editor/studio-page-content-active.js",
+      "lines": 6,
+      "imports": 0,
+      "inbound": 1,
+      "exportOnly": false,
+      "prefixed": true
+    },
+    {
+      "file": "studio/editor/studio-page-content.js",
+      "lines": 26,
+      "imports": 1,
+      "inbound": 2,
+      "exportOnly": false,
+      "prefixed": true
+    },
+    {
+      "file": "studio/editor/studio-page-inspector-html.js",
+      "lines": 17,
+      "imports": 2,
+      "inbound": 1,
+      "exportOnly": false,
+      "prefixed": true
+    },
+    {
+      "file": "studio/editor/studio-page-inspectors.js",
+      "lines": 60,
+      "imports": 2,
+      "inbound": 1,
+      "exportOnly": false,
+      "prefixed": true
+    },
+    {
+      "file": "studio/editor/studio-page-label.js",
+      "lines": 4,
+      "imports": 2,
+      "inbound": 2,
+      "exportOnly": true,
+      "prefixed": true
+    },
+    {
+      "file": "studio/editor/studio-page-nav-html.js",
+      "lines": 9,
+      "imports": 0,
+      "inbound": 1,
+      "exportOnly": false,
+      "prefixed": true
+    },
+    {
+      "file": "studio/editor/studio-page-nav.js",
+      "lines": 27,
+      "imports": 0,
+      "inbound": 1,
+      "exportOnly": false,
+      "prefixed": true
+    },
+    {
+      "file": "studio/editor/studio-page-navigation.js",
+      "lines": 97,
+      "imports": 1,
+      "inbound": 1,
+      "exportOnly": false,
+      "prefixed": true
+    },
+    {
+      "file": "studio/editor/studio-page-tool.js",
+      "lines": 28,
+      "imports": 0,
+      "inbound": 1,
+      "exportOnly": false,
+      "prefixed": true
+    },
+    {
+      "file": "studio/editor/studio-palettes.js",
+      "lines": 11,
+      "imports": 0,
+      "inbound": 1,
+      "exportOnly": false,
+      "prefixed": true
+    },
+    {
+      "file": "studio/editor/studio-participation-fields.js",
+      "lines": 23,
+      "imports": 0,
+      "inbound": 1,
+      "exportOnly": false,
+      "prefixed": true
+    },
+    {
+      "file": "studio/editor/studio-preset-entries.js",
+      "lines": 17,
+      "imports": 0,
+      "inbound": 1,
+      "exportOnly": false,
+      "prefixed": true
+    },
+    {
+      "file": "studio/editor/studio-presets.js",
+      "lines": 48,
+      "imports": 0,
+      "inbound": 2,
+      "exportOnly": false,
+      "prefixed": true
+    },
+    {
+      "file": "studio/editor/studio-preview-frame.js",
+      "lines": 67,
+      "imports": 1,
+      "inbound": 1,
+      "exportOnly": false,
+      "prefixed": true
+    },
+    {
+      "file": "studio/editor/studio-preview-tab.js",
+      "lines": 17,
+      "imports": 0,
+      "inbound": 1,
+      "exportOnly": false,
+      "prefixed": true
+    },
+    {
+      "file": "studio/editor/studio-product-inspector-html.js",
+      "lines": 17,
+      "imports": 2,
+      "inbound": 1,
+      "exportOnly": false,
+      "prefixed": true
+    },
+    {
+      "file": "studio/editor/studio-product-inspector.js",
+      "lines": 106,
+      "imports": 3,
+      "inbound": 1,
+      "exportOnly": false,
+      "prefixed": true
+    },
+    {
+      "file": "studio/editor/studio-project-store.js",
+      "lines": 57,
+      "imports": 4,
+      "inbound": 1,
+      "exportOnly": false,
+      "prefixed": true
+    },
+    {
+      "file": "studio/editor/studio-publish-flow.js",
+      "lines": 54,
+      "imports": 0,
+      "inbound": 1,
+      "exportOnly": false,
+      "prefixed": true
+    },
+    {
+      "file": "studio/editor/studio-publish-record-controller.js",
+      "lines": 89,
+      "imports": 0,
+      "inbound": 1,
+      "exportOnly": false,
+      "prefixed": true
+    },
+    {
+      "file": "studio/editor/studio-publish-record.js",
+      "lines": 5,
+      "imports": 1,
+      "inbound": 2,
+      "exportOnly": true,
+      "prefixed": true
+    },
+    {
+      "file": "studio/editor/studio-publish-share.js",
+      "lines": 8,
+      "imports": 0,
+      "inbound": 1,
+      "exportOnly": false,
+      "prefixed": true
+    },
+    {
+      "file": "studio/editor/studio-publish-ui.js",
+      "lines": 57,
+      "imports": 0,
+      "inbound": 1,
+      "exportOnly": false,
+      "prefixed": true
+    },
+    {
+      "file": "studio/editor/studio-publish.js",
+      "lines": 18,
+      "imports": 2,
+      "inbound": 1,
+      "exportOnly": false,
+      "prefixed": true
+    },
+    {
+      "file": "studio/editor/studio-publishing.js",
+      "lines": 94,
+      "imports": 12,
+      "inbound": 1,
+      "exportOnly": false,
+      "prefixed": true
+    },
+    {
+      "file": "studio/editor/studio-qr.js",
+      "lines": 5,
+      "imports": 0,
+      "inbound": 1,
+      "exportOnly": false,
+      "prefixed": true
+    },
+    {
+      "file": "studio/editor/studio-recap-dialog-html.js",
+      "lines": 9,
+      "imports": 0,
+      "inbound": 1,
+      "exportOnly": false,
+      "prefixed": true
+    },
+    {
+      "file": "studio/editor/studio-recap-dialog.js",
+      "lines": 54,
+      "imports": 2,
+      "inbound": 1,
+      "exportOnly": false,
+      "prefixed": true
+    },
+    {
+      "file": "studio/editor/studio-reference-cleanup.js",
+      "lines": 16,
+      "imports": 0,
+      "inbound": 1,
+      "exportOnly": false,
+      "prefixed": true
+    },
+    {
+      "file": "studio/editor/studio-renderer-messages.js",
+      "lines": 75,
+      "imports": 1,
+      "inbound": 1,
+      "exportOnly": false,
+      "prefixed": true
+    },
+    {
+      "file": "studio/editor/studio-save.js",
+      "lines": 64,
+      "imports": 1,
+      "inbound": 1,
+      "exportOnly": false,
+      "prefixed": true
+    },
+    {
+      "file": "studio/editor/studio-scale.js",
+      "lines": 16,
+      "imports": 0,
+      "inbound": 1,
+      "exportOnly": false,
+      "prefixed": true
+    },
+    {
+      "file": "studio/editor/studio-search-field.js",
+      "lines": 5,
+      "imports": 0,
+      "inbound": 2,
+      "exportOnly": false,
+      "prefixed": true
+    },
+    {
+      "file": "studio/editor/studio-selection-inspectors.js",
+      "lines": 2,
+      "imports": 2,
+      "inbound": 0,
+      "exportOnly": true,
+      "prefixed": true
+    },
+    {
+      "file": "studio/editor/studio-share-dialog-html.js",
+      "lines": 19,
+      "imports": 1,
+      "inbound": 1,
+      "exportOnly": false,
+      "prefixed": true
+    },
+    {
+      "file": "studio/editor/studio-share-dialog.js",
+      "lines": 65,
+      "imports": 2,
+      "inbound": 1,
+      "exportOnly": false,
+      "prefixed": true
+    },
+    {
+      "file": "studio/editor/studio-share-recap.js",
+      "lines": 78,
+      "imports": 4,
+      "inbound": 1,
+      "exportOnly": false,
+      "prefixed": true
+    },
+    {
+      "file": "studio/editor/studio-share-text.js",
+      "lines": 4,
+      "imports": 0,
+      "inbound": 1,
+      "exportOnly": false,
+      "prefixed": true
+    },
+    {
+      "file": "studio/editor/studio-simple-inspectors.js",
+      "lines": 101,
+      "imports": 7,
+      "inbound": 0,
+      "exportOnly": false,
+      "prefixed": true
+    },
+    {
+      "file": "studio/editor/studio-stage-export.js",
+      "lines": 42,
+      "imports": 3,
+      "inbound": 1,
+      "exportOnly": false,
+      "prefixed": true
+    },
+    {
+      "file": "studio/editor/studio-stage-html.js",
+      "lines": 3,
+      "imports": 0,
+      "inbound": 1,
+      "exportOnly": false,
+      "prefixed": true
+    },
+    {
+      "file": "studio/editor/studio-stage-state.js",
+      "lines": 9,
+      "imports": 0,
+      "inbound": 1,
+      "exportOnly": false,
+      "prefixed": true
+    },
+    {
+      "file": "studio/editor/studio-stage-ui.js",
+      "lines": 77,
+      "imports": 2,
+      "inbound": 1,
+      "exportOnly": false,
+      "prefixed": true
+    },
+    {
+      "file": "studio/editor/studio-startup-state.js",
+      "lines": 32,
+      "imports": 0,
+      "inbound": 1,
+      "exportOnly": false,
+      "prefixed": true
+    },
+    {
+      "file": "studio/editor/studio-state-migration.js",
+      "lines": 164,
+      "imports": 0,
+      "inbound": 1,
+      "exportOnly": false,
+      "prefixed": true
+    },
+    {
+      "file": "studio/editor/studio-state-paths.js",
+      "lines": 8,
+      "imports": 1,
+      "inbound": 1,
+      "exportOnly": false,
+      "prefixed": true
+    },
+    {
+      "file": "studio/editor/studio-storage.js",
+      "lines": 190,
+      "imports": 0,
+      "inbound": 8,
+      "exportOnly": false,
+      "prefixed": true
+    },
+    {
+      "file": "studio/editor/studio-street-manager-html.js",
+      "lines": 52,
+      "imports": 4,
+      "inbound": 1,
+      "exportOnly": false,
+      "prefixed": true
+    },
+    {
+      "file": "studio/editor/studio-street-manager.js",
+      "lines": 106,
+      "imports": 1,
+      "inbound": 1,
+      "exportOnly": false,
+      "prefixed": true
+    },
+    {
+      "file": "studio/editor/studio-template-editor.js",
+      "lines": 6,
+      "imports": 1,
+      "inbound": 9,
+      "exportOnly": false,
+      "prefixed": true
+    },
+    {
+      "file": "studio/editor/studio-text-utils.js",
+      "lines": 34,
+      "imports": 0,
+      "inbound": 4,
+      "exportOnly": false,
+      "prefixed": true
+    },
+    {
+      "file": "studio/editor/studio-ticket-inspector-html.js",
+      "lines": 9,
+      "imports": 1,
+      "inbound": 1,
+      "exportOnly": false,
+      "prefixed": true
+    },
+    {
+      "file": "studio/editor/studio-toast.js",
+      "lines": 8,
+      "imports": 0,
+      "inbound": 1,
+      "exportOnly": false,
+      "prefixed": true
+    },
+    {
+      "file": "studio/editor/template-draft.js",
+      "lines": 12,
+      "imports": 0,
+      "inbound": 1,
+      "exportOnly": false,
+      "prefixed": false
+    },
+    {
+      "file": "studio/editor/template-switch.js",
+      "lines": 71,
+      "imports": 6,
+      "inbound": 1,
+      "exportOnly": false,
+      "prefixed": false
+    },
+    {
+      "file": "studio/mobile/mobile-native.js",
+      "lines": 363,
+      "imports": 2,
+      "inbound": 0,
+      "exportOnly": false,
+      "prefixed": false
+    },
+    {
+      "file": "studio/publisher.js",
+      "lines": 281,
+      "imports": 16,
+      "inbound": 6,
+      "exportOnly": false,
+      "prefixed": false
+    },
+    {
+      "file": "studio/renderer/activity-filters.js",
+      "lines": 24,
+      "imports": 0,
+      "inbound": 6,
+      "exportOnly": false,
+      "prefixed": false
+    },
+    {
+      "file": "studio/renderer/activity-layout-fix.js",
+      "lines": 2,
+      "imports": 1,
+      "inbound": 2,
+      "exportOnly": true,
+      "prefixed": false
+    },
+    {
+      "file": "studio/renderer/booth-detail.js",
+      "lines": 17,
+      "imports": 0,
+      "inbound": 3,
+      "exportOnly": false,
+      "prefixed": false
+    },
+    {
+      "file": "studio/renderer/booth-directory.js",
+      "lines": 141,
+      "imports": 4,
+      "inbound": 1,
+      "exportOnly": false,
+      "prefixed": false
+    },
+    {
+      "file": "studio/renderer/catalogue-book-lazy.js",
+      "lines": 15,
+      "imports": 1,
+      "inbound": 3,
+      "exportOnly": false,
+      "prefixed": false
+    },
+    {
+      "file": "studio/renderer/catalogue-book.js",
+      "lines": 265,
+      "imports": 3,
+      "inbound": 3,
+      "exportOnly": false,
+      "prefixed": false
+    },
+    {
+      "file": "studio/renderer/collections.js",
+      "lines": 490,
+      "imports": 15,
+      "inbound": 1,
+      "exportOnly": false,
+      "prefixed": false
+    },
+    {
+      "file": "studio/renderer/community.js",
+      "lines": 11,
+      "imports": 1,
+      "inbound": 1,
+      "exportOnly": false,
+      "prefixed": false
+    },
+    {
+      "file": "studio/renderer/context.js",
+      "lines": 23,
+      "imports": 0,
+      "inbound": 2,
+      "exportOnly": false,
+      "prefixed": false
+    },
+    {
+      "file": "studio/renderer/custom-pages.js",
+      "lines": 45,
+      "imports": 1,
+      "inbound": 1,
+      "exportOnly": false,
+      "prefixed": false
+    },
+    {
+      "file": "studio/renderer/custom-palette.js",
+      "lines": 66,
+      "imports": 0,
+      "inbound": 2,
+      "exportOnly": false,
+      "prefixed": false
+    },
+    {
+      "file": "studio/renderer/directory-view.js",
+      "lines": 48,
+      "imports": 0,
+      "inbound": 3,
+      "exportOnly": false,
+      "prefixed": false
+    },
+    {
+      "file": "studio/renderer/editor-events.js",
+      "lines": 138,
+      "imports": 1,
+      "inbound": 0,
+      "exportOnly": false,
+      "prefixed": false
+    },
+    {
+      "file": "studio/renderer/export-body.js",
+      "lines": 70,
+      "imports": 0,
+      "inbound": 1,
+      "exportOnly": false,
+      "prefixed": false
+    },
+    {
+      "file": "studio/renderer/export-document.js",
+      "lines": 23,
+      "imports": 1,
+      "inbound": 1,
+      "exportOnly": false,
+      "prefixed": false
+    },
+    {
+      "file": "studio/renderer/export-runtime.js",
+      "lines": 12,
+      "imports": 2,
+      "inbound": 1,
+      "exportOnly": false,
+      "prefixed": false
+    },
+    {
+      "file": "studio/renderer/export.js",
+      "lines": 15,
+      "imports": 4,
+      "inbound": 1,
+      "exportOnly": false,
+      "prefixed": false
+    },
+    {
+      "file": "studio/renderer/fields.js",
+      "lines": 160,
+      "imports": 1,
+      "inbound": 1,
+      "exportOnly": false,
+      "prefixed": false
+    },
+    {
+      "file": "studio/renderer/hero-carousel.js",
+      "lines": 67,
+      "imports": 0,
+      "inbound": 4,
+      "exportOnly": false,
+      "prefixed": false
+    },
+    {
+      "file": "studio/renderer/home-motion.js",
+      "lines": 31,
+      "imports": 0,
+      "inbound": 3,
+      "exportOnly": false,
+      "prefixed": false
+    },
+    {
+      "file": "studio/renderer/image-lightbox.js",
+      "lines": 88,
+      "imports": 1,
+      "inbound": 3,
+      "exportOnly": false,
+      "prefixed": false
+    },
+    {
+      "file": "studio/renderer/ip-only-component-adapters-lazy.js",
+      "lines": 22,
+      "imports": 13,
+      "inbound": 6,
+      "exportOnly": false,
+      "prefixed": false
+    },
+    {
+      "file": "studio/renderer/ip-only-component-adapters.js",
+      "lines": 3,
+      "imports": 1,
+      "inbound": 0,
+      "exportOnly": true,
+      "prefixed": false
+    },
+    {
+      "file": "studio/renderer/lifecycle.js",
+      "lines": 7,
+      "imports": 0,
+      "inbound": 7,
+      "exportOnly": false,
+      "prefixed": false
+    },
+    {
+      "file": "studio/renderer/main.js",
+      "lines": 350,
+      "imports": 33,
+      "inbound": 0,
+      "exportOnly": false,
+      "prefixed": false
+    },
+    {
+      "file": "studio/renderer/map-carousel.js",
+      "lines": 41,
+      "imports": 1,
+      "inbound": 5,
+      "exportOnly": false,
+      "prefixed": false
+    },
+    {
+      "file": "studio/renderer/mode-handoff.js",
+      "lines": 49,
+      "imports": 2,
+      "inbound": 1,
+      "exportOnly": false,
+      "prefixed": false
+    },
+    {
+      "file": "studio/renderer/page-renderer.js",
+      "lines": 121,
+      "imports": 12,
+      "inbound": 1,
+      "exportOnly": false,
+      "prefixed": false
+    },
+    {
+      "file": "studio/renderer/page-state-renderer.js",
+      "lines": 119,
+      "imports": 3,
+      "inbound": 1,
+      "exportOnly": false,
+      "prefixed": false
+    },
+    {
+      "file": "studio/renderer/participation.js",
+      "lines": 88,
+      "imports": 1,
+      "inbound": 1,
+      "exportOnly": false,
+      "prefixed": false
+    },
+    {
+      "file": "studio/renderer/product-spotlight.js",
+      "lines": 70,
+      "imports": 1,
+      "inbound": 5,
+      "exportOnly": false,
+      "prefixed": false
+    },
+    {
+      "file": "studio/renderer/publication.js",
+      "lines": 21,
+      "imports": 0,
+      "inbound": 4,
+      "exportOnly": false,
+      "prefixed": false
+    },
+    {
+      "file": "studio/renderer/readable-type.js",
+      "lines": 76,
+      "imports": 0,
+      "inbound": 3,
+      "exportOnly": false,
+      "prefixed": false
+    },
+    {
+      "file": "studio/renderer/recap.js",
+      "lines": 72,
+      "imports": 0,
+      "inbound": 1,
+      "exportOnly": false,
+      "prefixed": false
+    },
+    {
+      "file": "studio/renderer/router.js",
+      "lines": 154,
+      "imports": 4,
+      "inbound": 1,
+      "exportOnly": false,
+      "prefixed": false
+    },
+    {
+      "file": "studio/renderer/runtime-style-cascade.js",
+      "lines": 26,
+      "imports": 2,
+      "inbound": 3,
+      "exportOnly": false,
+      "prefixed": false
+    },
+    {
+      "file": "studio/renderer/runtime-style.js",
+      "lines": 15,
+      "imports": 5,
+      "inbound": 3,
+      "exportOnly": true,
+      "prefixed": false
+    },
+    {
+      "file": "studio/renderer/runtime-style/activities-consolidated.js",
+      "lines": 2,
+      "imports": 1,
+      "inbound": 0,
+      "exportOnly": true,
+      "prefixed": false
+    },
+    {
+      "file": "studio/renderer/runtime-style/activities-detail.js",
+      "lines": 2,
+      "imports": 1,
+      "inbound": 0,
+      "exportOnly": true,
+      "prefixed": false
+    },
+    {
+      "file": "studio/renderer/runtime-style/activities-overview.js",
+      "lines": 2,
+      "imports": 1,
+      "inbound": 0,
+      "exportOnly": true,
+      "prefixed": false
+    },
+    {
+      "file": "studio/renderer/runtime-style/activities-program.js",
+      "lines": 2,
+      "imports": 1,
+      "inbound": 0,
+      "exportOnly": true,
+      "prefixed": false
+    },
+    {
+      "file": "studio/renderer/runtime-style/activities.js",
+      "lines": 2,
+      "imports": 1,
+      "inbound": 1,
+      "exportOnly": true,
+      "prefixed": false
+    },
+    {
+      "file": "studio/renderer/runtime-style/base.js",
+      "lines": 2,
+      "imports": 1,
+      "inbound": 1,
+      "exportOnly": true,
+      "prefixed": false
+    },
+    {
+      "file": "studio/renderer/runtime-style/booths.js",
+      "lines": 2,
+      "imports": 1,
+      "inbound": 1,
+      "exportOnly": true,
+      "prefixed": false
+    },
+    {
+      "file": "studio/renderer/runtime-style/generated/activities-deduped.js",
+      "lines": 2,
+      "imports": 1,
+      "inbound": 1,
+      "exportOnly": false,
+      "prefixed": false
+    },
+    {
+      "file": "studio/renderer/runtime-style/generated/base-deduped.js",
+      "lines": 2,
+      "imports": 1,
+      "inbound": 1,
+      "exportOnly": false,
+      "prefixed": false
+    },
+    {
+      "file": "studio/renderer/runtime-style/generated/cascade-defaults.js",
+      "lines": 3009,
+      "imports": 2,
+      "inbound": 22,
+      "exportOnly": false,
+      "prefixed": false
+    },
+    {
+      "file": "studio/renderer/runtime-style/guests.js",
+      "lines": 2,
+      "imports": 1,
+      "inbound": 1,
+      "exportOnly": true,
+      "prefixed": false
+    },
+    {
+      "file": "studio/renderer/runtime-style/guide-access.js",
+      "lines": 2,
+      "imports": 1,
+      "inbound": 0,
+      "exportOnly": true,
+      "prefixed": false
+    },
+    {
+      "file": "studio/renderer/runtime-style/guide-cards.js",
+      "lines": 2,
+      "imports": 1,
+      "inbound": 0,
+      "exportOnly": true,
+      "prefixed": false
+    },
+    {
+      "file": "studio/renderer/runtime-style/guide-editorial.js",
+      "lines": 2,
+      "imports": 1,
+      "inbound": 0,
+      "exportOnly": true,
+      "prefixed": false
+    },
+    {
+      "file": "studio/renderer/runtime-style/guide.js",
+      "lines": 2,
+      "imports": 1,
+      "inbound": 1,
+      "exportOnly": true,
+      "prefixed": false
+    },
+    {
+      "file": "studio/renderer/runtime-style/late.js",
+      "lines": 2,
+      "imports": 1,
+      "inbound": 1,
+      "exportOnly": true,
+      "prefixed": false
+    },
+    {
+      "file": "studio/renderer/runtime-style/mobile-fixes-tea.js",
+      "lines": 2,
+      "imports": 1,
+      "inbound": 1,
+      "exportOnly": true,
+      "prefixed": false
+    },
+    {
+      "file": "studio/renderer/runtime-style/mobile-fixes.js",
+      "lines": 2,
+      "imports": 1,
+      "inbound": 2,
+      "exportOnly": true,
+      "prefixed": false
+    },
+    {
+      "file": "studio/renderer/runtime-style/responsive.js",
+      "lines": 2,
+      "imports": 1,
+      "inbound": 1,
+      "exportOnly": true,
+      "prefixed": false
+    },
+    {
+      "file": "studio/renderer/runtime-style/shared.js",
+      "lines": 2,
+      "imports": 1,
+      "inbound": 1,
+      "exportOnly": true,
+      "prefixed": false
+    },
+    {
+      "file": "studio/renderer/runtime-style/standalone-pages.js",
+      "lines": 2,
+      "imports": 1,
+      "inbound": 0,
+      "exportOnly": true,
+      "prefixed": false
+    },
+    {
+      "file": "studio/renderer/runtime.js",
+      "lines": 18,
+      "imports": 0,
+      "inbound": 3,
+      "exportOnly": false,
+      "prefixed": false
+    },
+    {
+      "file": "studio/renderer/street-spotlight.js",
+      "lines": 121,
+      "imports": 0,
+      "inbound": 5,
+      "exportOnly": false,
+      "prefixed": false
+    },
+    {
+      "file": "studio/renderer/template-style-plan.js",
+      "lines": 2,
+      "imports": 1,
+      "inbound": 4,
+      "exportOnly": true,
+      "prefixed": false
+    },
+    {
+      "file": "studio/renderer/utils.js",
+      "lines": 5,
+      "imports": 2,
+      "inbound": 2,
+      "exportOnly": false,
+      "prefixed": false
+    },
+    {
+      "file": "studio/renderer/visitor-state.js",
+      "lines": 64,
+      "imports": 0,
+      "inbound": 5,
+      "exportOnly": false,
+      "prefixed": false
+    },
+    {
+      "file": "studio/shared/booth-street.js",
+      "lines": 6,
+      "imports": 0,
+      "inbound": 2,
+      "exportOnly": false,
+      "prefixed": false
+    },
+    {
+      "file": "studio/shared/community-links.js",
+      "lines": 28,
+      "imports": 1,
+      "inbound": 5,
+      "exportOnly": false,
+      "prefixed": false
+    },
+    {
+      "file": "studio/shared/contracts.js",
+      "lines": 162,
+      "imports": 1,
+      "inbound": 0,
+      "exportOnly": true,
+      "prefixed": false
+    },
+    {
+      "file": "studio/shared/custom-page-layouts.js",
+      "lines": 10,
+      "imports": 0,
+      "inbound": 2,
+      "exportOnly": false,
+      "prefixed": false
+    },
+    {
+      "file": "studio/shared/editor-messages.js",
+      "lines": 20,
+      "imports": 0,
+      "inbound": 7,
+      "exportOnly": false,
+      "prefixed": false
+    },
+    {
+      "file": "studio/shared/project-business-commands.js",
+      "lines": 32,
+      "imports": 0,
+      "inbound": 2,
+      "exportOnly": false,
+      "prefixed": false
+    },
+    {
+      "file": "studio/shared/project-commands.js",
+      "lines": 30,
+      "imports": 1,
+      "inbound": 16,
+      "exportOnly": false,
+      "prefixed": false
+    },
+    {
+      "file": "studio/shared/project-state-contract.js",
+      "lines": 58,
+      "imports": 3,
+      "inbound": 3,
+      "exportOnly": false,
+      "prefixed": false
+    },
+    {
+      "file": "studio/shared/project-state-views.js",
+      "lines": 35,
+      "imports": 0,
+      "inbound": 2,
+      "exportOnly": false,
+      "prefixed": false
+    },
+    {
+      "file": "studio/shared/social-platform.js",
+      "lines": 23,
+      "imports": 0,
+      "inbound": 2,
+      "exportOnly": false,
+      "prefixed": false
+    },
+    {
+      "file": "studio/shared/visitor-object-contracts.js",
+      "lines": 44,
+      "imports": 9,
+      "inbound": 1,
+      "exportOnly": false,
+      "prefixed": false
+    },
+    {
+      "file": "studio/shared/visitor-snapshot.js",
+      "lines": 16,
+      "imports": 3,
+      "inbound": 3,
+      "exportOnly": false,
+      "prefixed": false
+    },
+    {
+      "file": "studio/templates/01-ip-only-preview.js",
+      "lines": 4,
+      "imports": 2,
+      "inbound": 0,
+      "exportOnly": true,
+      "prefixed": false
+    },
+    {
+      "file": "studio/templates/01-ip-only.js",
+      "lines": 15,
+      "imports": 4,
+      "inbound": 3,
+      "exportOnly": false,
+      "prefixed": false
+    },
+    {
+      "file": "studio/templates/01-ip-only/body.js",
+      "lines": 6,
+      "imports": 4,
+      "inbound": 1,
+      "exportOnly": true,
+      "prefixed": false
+    },
+    {
+      "file": "studio/templates/01-ip-only/body/closing.js",
+      "lines": 11,
+      "imports": 2,
+      "inbound": 1,
+      "exportOnly": false,
+      "prefixed": false
+    },
+    {
+      "file": "studio/templates/01-ip-only/body/entry.js",
+      "lines": 5,
+      "imports": 1,
+      "inbound": 1,
+      "exportOnly": false,
+      "prefixed": false
+    },
+    {
+      "file": "studio/templates/01-ip-only/body/home.js",
+      "lines": 19,
+      "imports": 2,
+      "inbound": 1,
+      "exportOnly": false,
+      "prefixed": false
+    },
+    {
+      "file": "studio/templates/01-ip-only/body/pages.js",
+      "lines": 8,
+      "imports": 2,
+      "inbound": 1,
+      "exportOnly": false,
+      "prefixed": false
+    },
+    {
+      "file": "studio/templates/01-ip-only/editor.js",
+      "lines": 9,
+      "imports": 1,
+      "inbound": 1,
+      "exportOnly": false,
+      "prefixed": false
+    },
+    {
+      "file": "studio/templates/01-ip-only/sections.js",
+      "lines": 11,
+      "imports": 0,
+      "inbound": 3,
+      "exportOnly": false,
+      "prefixed": false
+    },
+    {
+      "file": "studio/templates/01-ip-only/styles.js",
+      "lines": 19,
+      "imports": 7,
+      "inbound": 1,
+      "exportOnly": false,
+      "prefixed": false
+    },
+    {
+      "file": "studio/templates/01-ip-only/styles/base.js",
+      "lines": 2,
+      "imports": 1,
+      "inbound": 1,
+      "exportOnly": true,
+      "prefixed": false
+    },
+    {
+      "file": "studio/templates/01-ip-only/styles/entry.js",
+      "lines": 2,
+      "imports": 1,
+      "inbound": 1,
+      "exportOnly": true,
+      "prefixed": false
+    },
+    {
+      "file": "studio/templates/01-ip-only/styles/generated.js",
+      "lines": 1552,
+      "imports": 0,
+      "inbound": 6,
+      "exportOnly": false,
+      "prefixed": false
+    },
+    {
+      "file": "studio/templates/01-ip-only/styles/home.js",
+      "lines": 2,
+      "imports": 1,
+      "inbound": 1,
+      "exportOnly": true,
+      "prefixed": false
+    },
+    {
+      "file": "studio/templates/01-ip-only/styles/pages.js",
+      "lines": 2,
+      "imports": 1,
+      "inbound": 1,
+      "exportOnly": true,
+      "prefixed": false
+    },
+    {
+      "file": "studio/templates/01-ip-only/styles/responsive.js",
+      "lines": 2,
+      "imports": 1,
+      "inbound": 1,
+      "exportOnly": true,
+      "prefixed": false
+    },
+    {
+      "file": "studio/templates/01-ip-only/styles/typography.js",
+      "lines": 2,
+      "imports": 1,
+      "inbound": 1,
+      "exportOnly": true,
+      "prefixed": false
+    },
+    {
+      "file": "studio/templates/02-scrapbook-preview.js",
+      "lines": 4,
+      "imports": 2,
+      "inbound": 0,
+      "exportOnly": true,
+      "prefixed": false
+    },
+    {
+      "file": "studio/templates/02-scrapbook.js",
+      "lines": 11,
+      "imports": 3,
+      "inbound": 2,
+      "exportOnly": false,
+      "prefixed": false
+    },
+    {
+      "file": "studio/templates/02-scrapbook/body.js",
+      "lines": 6,
+      "imports": 4,
+      "inbound": 1,
+      "exportOnly": true,
+      "prefixed": false
+    },
+    {
+      "file": "studio/templates/02-scrapbook/body/entry.js",
+      "lines": 30,
+      "imports": 0,
+      "inbound": 1,
+      "exportOnly": false,
+      "prefixed": false
+    },
+    {
+      "file": "studio/templates/02-scrapbook/body/home.js",
+      "lines": 38,
+      "imports": 1,
+      "inbound": 1,
+      "exportOnly": false,
+      "prefixed": false
+    },
+    {
+      "file": "studio/templates/02-scrapbook/body/navigation.js",
+      "lines": 18,
+      "imports": 1,
+      "inbound": 1,
+      "exportOnly": false,
+      "prefixed": false
+    },
+    {
+      "file": "studio/templates/02-scrapbook/body/sections.js",
+      "lines": 61,
+      "imports": 1,
+      "inbound": 1,
+      "exportOnly": false,
+      "prefixed": false
+    },
+    {
+      "file": "studio/templates/02-scrapbook/editor.js",
+      "lines": 13,
+      "imports": 0,
+      "inbound": 1,
+      "exportOnly": false,
+      "prefixed": false
+    },
+    {
+      "file": "studio/templates/02-scrapbook/styles.js",
+      "lines": 35,
+      "imports": 15,
+      "inbound": 1,
+      "exportOnly": false,
+      "prefixed": false
+    },
+    {
+      "file": "studio/templates/02-scrapbook/styles/base.js",
+      "lines": 3,
+      "imports": 2,
+      "inbound": 1,
+      "exportOnly": false,
+      "prefixed": false
+    },
+    {
+      "file": "studio/templates/02-scrapbook/styles/components.js",
+      "lines": 3,
+      "imports": 2,
+      "inbound": 1,
+      "exportOnly": false,
+      "prefixed": false
+    },
+    {
+      "file": "studio/templates/02-scrapbook/styles/entrance.js",
+      "lines": 2,
+      "imports": 1,
+      "inbound": 1,
+      "exportOnly": true,
+      "prefixed": false
+    },
+    {
+      "file": "studio/templates/02-scrapbook/styles/features.js",
+      "lines": 3,
+      "imports": 2,
+      "inbound": 1,
+      "exportOnly": false,
+      "prefixed": false
+    },
+    {
+      "file": "studio/templates/02-scrapbook/styles/generated.js",
+      "lines": 1857,
+      "imports": 1,
+      "inbound": 14,
+      "exportOnly": false,
+      "prefixed": false
+    },
+    {
+      "file": "studio/templates/02-scrapbook/styles/homepage.js",
+      "lines": 3,
+      "imports": 2,
+      "inbound": 1,
+      "exportOnly": false,
+      "prefixed": false
+    },
+    {
+      "file": "studio/templates/02-scrapbook/styles/layout.js",
+      "lines": 2,
+      "imports": 1,
+      "inbound": 1,
+      "exportOnly": true,
+      "prefixed": false
+    },
+    {
+      "file": "studio/templates/02-scrapbook/styles/motion.js",
+      "lines": 2,
+      "imports": 1,
+      "inbound": 1,
+      "exportOnly": true,
+      "prefixed": false
+    },
+    {
+      "file": "studio/templates/02-scrapbook/styles/pages.js",
+      "lines": 3,
+      "imports": 2,
+      "inbound": 1,
+      "exportOnly": false,
+      "prefixed": false
+    },
+    {
+      "file": "studio/templates/02-scrapbook/styles/qa-base.js",
+      "lines": 2,
+      "imports": 1,
+      "inbound": 1,
+      "exportOnly": true,
+      "prefixed": false
+    },
+    {
+      "file": "studio/templates/02-scrapbook/styles/qa-social.js",
+      "lines": 2,
+      "imports": 1,
+      "inbound": 1,
+      "exportOnly": true,
+      "prefixed": false
+    },
+    {
+      "file": "studio/templates/02-scrapbook/styles/qa-tickets.js",
+      "lines": 2,
+      "imports": 1,
+      "inbound": 1,
+      "exportOnly": true,
+      "prefixed": false
+    },
+    {
+      "file": "studio/templates/02-scrapbook/styles/sponsors.js",
+      "lines": 2,
+      "imports": 1,
+      "inbound": 1,
+      "exportOnly": true,
+      "prefixed": false
+    },
+    {
+      "file": "studio/templates/02-scrapbook/styles/ticket-art.js",
+      "lines": 3,
+      "imports": 2,
+      "inbound": 1,
+      "exportOnly": false,
+      "prefixed": false
+    },
+    {
+      "file": "studio/templates/02-scrapbook/styles/ticket-cover.js",
+      "lines": 2,
+      "imports": 1,
+      "inbound": 1,
+      "exportOnly": true,
+      "prefixed": false
+    },
+    {
+      "file": "studio/templates/03-creator-market-preview.js",
+      "lines": 4,
+      "imports": 2,
+      "inbound": 0,
+      "exportOnly": true,
+      "prefixed": false
+    },
+    {
+      "file": "studio/templates/03-creator-market.js",
+      "lines": 16,
+      "imports": 4,
+      "inbound": 2,
+      "exportOnly": false,
+      "prefixed": false
+    },
+    {
+      "file": "studio/templates/03-creator-market/body.js",
+      "lines": 31,
+      "imports": 3,
+      "inbound": 1,
+      "exportOnly": false,
+      "prefixed": false
+    },
+    {
+      "file": "studio/templates/03-creator-market/editor.js",
+      "lines": 12,
+      "imports": 1,
+      "inbound": 1,
+      "exportOnly": false,
+      "prefixed": false
+    },
+    {
+      "file": "studio/templates/03-creator-market/entry.js",
+      "lines": 1,
+      "imports": 1,
+      "inbound": 1,
+      "exportOnly": true,
+      "prefixed": false
+    },
+    {
+      "file": "studio/templates/03-creator-market/starter.js",
+      "lines": 29,
+      "imports": 0,
+      "inbound": 2,
+      "exportOnly": false,
+      "prefixed": false
+    },
+    {
+      "file": "studio/templates/03-creator-market/styles.js",
+      "lines": 25,
+      "imports": 10,
+      "inbound": 1,
+      "exportOnly": false,
+      "prefixed": false
+    },
+    {
+      "file": "studio/templates/03-creator-market/styles/carouselStyle.js",
+      "lines": 2,
+      "imports": 1,
+      "inbound": 1,
+      "exportOnly": true,
+      "prefixed": false
+    },
+    {
+      "file": "studio/templates/03-creator-market/styles/generated.js",
+      "lines": 680,
+      "imports": 0,
+      "inbound": 9,
+      "exportOnly": false,
+      "prefixed": false
+    },
+    {
+      "file": "studio/templates/03-creator-market/styles/hotStyle.js",
+      "lines": 2,
+      "imports": 1,
+      "inbound": 1,
+      "exportOnly": true,
+      "prefixed": false
+    },
+    {
+      "file": "studio/templates/03-creator-market/styles/layoutStyle.js",
+      "lines": 2,
+      "imports": 1,
+      "inbound": 1,
+      "exportOnly": true,
+      "prefixed": false
+    },
+    {
+      "file": "studio/templates/03-creator-market/styles/marketStyle.js",
+      "lines": 2,
+      "imports": 1,
+      "inbound": 1,
+      "exportOnly": true,
+      "prefixed": false
+    },
+    {
+      "file": "studio/templates/03-creator-market/styles/mobileAuditStyle.js",
+      "lines": 2,
+      "imports": 1,
+      "inbound": 1,
+      "exportOnly": true,
+      "prefixed": false
+    },
+    {
+      "file": "studio/templates/03-creator-market/styles/overrideStyle.js",
+      "lines": 2,
+      "imports": 1,
+      "inbound": 1,
+      "exportOnly": true,
+      "prefixed": false
+    },
+    {
+      "file": "studio/templates/03-creator-market/styles/phoneFix.js",
+      "lines": 2,
+      "imports": 1,
+      "inbound": 1,
+      "exportOnly": true,
+      "prefixed": false
+    },
+    {
+      "file": "studio/templates/03-creator-market/styles/referenceStyle.js",
+      "lines": 2,
+      "imports": 1,
+      "inbound": 1,
+      "exportOnly": true,
+      "prefixed": false
+    },
+    {
+      "file": "studio/templates/03-creator-market/styles/spaceStyle.js",
+      "lines": 2,
+      "imports": 1,
+      "inbound": 1,
+      "exportOnly": true,
+      "prefixed": false
+    },
+    {
+      "file": "studio/templates/03-creator-market/styles/visual-core.js",
+      "lines": 2,
+      "imports": 1,
+      "inbound": 1,
+      "exportOnly": true,
+      "prefixed": false
+    },
+    {
+      "file": "studio/templates/03-school-festival.js",
+      "lines": 7,
+      "imports": 1,
+      "inbound": 1,
+      "exportOnly": false,
+      "prefixed": false
+    },
+    {
+      "file": "studio/templates/04-creator-catalogue-preview.js",
+      "lines": 4,
+      "imports": 2,
+      "inbound": 0,
+      "exportOnly": true,
+      "prefixed": false
+    },
+    {
+      "file": "studio/templates/04-creator-catalogue.js",
+      "lines": 15,
+      "imports": 4,
+      "inbound": 2,
+      "exportOnly": false,
+      "prefixed": false
+    },
+    {
+      "file": "studio/templates/04-creator-catalogue/body.js",
+      "lines": 16,
+      "imports": 3,
+      "inbound": 1,
+      "exportOnly": false,
+      "prefixed": false
+    },
+    {
+      "file": "studio/templates/04-creator-catalogue/editor.js",
+      "lines": 13,
+      "imports": 1,
+      "inbound": 1,
+      "exportOnly": false,
+      "prefixed": false
+    },
+    {
+      "file": "studio/templates/04-creator-catalogue/entry.js",
+      "lines": 1,
+      "imports": 1,
+      "inbound": 1,
+      "exportOnly": true,
+      "prefixed": false
+    },
+    {
+      "file": "studio/templates/04-creator-catalogue/starter.js",
+      "lines": 10,
+      "imports": 1,
+      "inbound": 1,
+      "exportOnly": false,
+      "prefixed": false
+    },
+    {
+      "file": "studio/templates/04-creator-catalogue/styles.js",
+      "lines": 25,
+      "imports": 10,
+      "inbound": 1,
+      "exportOnly": false,
+      "prefixed": false
+    },
+    {
+      "file": "studio/templates/04-creator-catalogue/styles/bookPagesStyle.js",
+      "lines": 2,
+      "imports": 1,
+      "inbound": 1,
+      "exportOnly": true,
+      "prefixed": false
+    },
+    {
+      "file": "studio/templates/04-creator-catalogue/styles/catalogueStyle.js",
+      "lines": 2,
+      "imports": 1,
+      "inbound": 1,
+      "exportOnly": true,
+      "prefixed": false
+    },
+    {
+      "file": "studio/templates/04-creator-catalogue/styles/fullBookStyle.js",
+      "lines": 2,
+      "imports": 1,
+      "inbound": 1,
+      "exportOnly": true,
+      "prefixed": false
+    },
+    {
+      "file": "studio/templates/04-creator-catalogue/styles/generated.js",
+      "lines": 358,
+      "imports": 0,
+      "inbound": 9,
+      "exportOnly": false,
+      "prefixed": false
+    },
+    {
+      "file": "studio/templates/04-creator-catalogue/styles/heroStyle.js",
+      "lines": 2,
+      "imports": 1,
+      "inbound": 1,
+      "exportOnly": true,
+      "prefixed": false
+    },
+    {
+      "file": "studio/templates/04-creator-catalogue/styles/listStyle.js",
+      "lines": 2,
+      "imports": 1,
+      "inbound": 1,
+      "exportOnly": true,
+      "prefixed": false
+    },
+    {
+      "file": "studio/templates/04-creator-catalogue/styles/mobileAuditStyle.js",
+      "lines": 2,
+      "imports": 1,
+      "inbound": 1,
+      "exportOnly": true,
+      "prefixed": false
+    },
+    {
+      "file": "studio/templates/04-creator-catalogue/styles/paperStyle.js",
+      "lines": 2,
+      "imports": 1,
+      "inbound": 1,
+      "exportOnly": true,
+      "prefixed": false
+    },
+    {
+      "file": "studio/templates/04-creator-catalogue/styles/referenceStyle.js",
+      "lines": 2,
+      "imports": 1,
+      "inbound": 1,
+      "exportOnly": true,
+      "prefixed": false
+    },
+    {
+      "file": "studio/templates/04-creator-catalogue/styles/shapeStyle.js",
+      "lines": 2,
+      "imports": 1,
+      "inbound": 1,
+      "exportOnly": true,
+      "prefixed": false
+    },
+    {
+      "file": "studio/templates/04-creator-catalogue/styles/visual-core.js",
+      "lines": 2,
+      "imports": 1,
+      "inbound": 1,
+      "exportOnly": true,
+      "prefixed": false
+    },
+    {
+      "file": "studio/templates/04-museum-editorial.js",
+      "lines": 7,
+      "imports": 1,
+      "inbound": 1,
+      "exportOnly": false,
+      "prefixed": false
+    },
+    {
+      "file": "studio/templates/05-live-poster-preview.js",
+      "lines": 4,
+      "imports": 2,
+      "inbound": 0,
+      "exportOnly": true,
+      "prefixed": false
+    },
+    {
+      "file": "studio/templates/05-live-poster.js",
+      "lines": 15,
+      "imports": 4,
+      "inbound": 2,
+      "exportOnly": false,
+      "prefixed": false
+    },
+    {
+      "file": "studio/templates/05-live-poster/body.js",
+      "lines": 32,
+      "imports": 5,
+      "inbound": 1,
+      "exportOnly": false,
+      "prefixed": false
+    },
+    {
+      "file": "studio/templates/05-live-poster/editor.js",
+      "lines": 14,
+      "imports": 1,
+      "inbound": 1,
+      "exportOnly": false,
+      "prefixed": false
+    },
+    {
+      "file": "studio/templates/05-live-poster/entry.js",
+      "lines": 1,
+      "imports": 1,
+      "inbound": 1,
+      "exportOnly": true,
+      "prefixed": false
+    },
+    {
+      "file": "studio/templates/05-live-poster/starter.js",
+      "lines": 38,
+      "imports": 0,
+      "inbound": 1,
+      "exportOnly": false,
+      "prefixed": false
+    },
+    {
+      "file": "studio/templates/05-live-poster/styles.js",
+      "lines": 19,
+      "imports": 7,
+      "inbound": 1,
+      "exportOnly": false,
+      "prefixed": false
+    },
+    {
+      "file": "studio/templates/05-live-poster/styles/generated.js",
+      "lines": 395,
+      "imports": 1,
+      "inbound": 6,
+      "exportOnly": false,
+      "prefixed": false
+    },
+    {
+      "file": "studio/templates/05-live-poster/styles/ownStyle.js",
+      "lines": 2,
+      "imports": 1,
+      "inbound": 1,
+      "exportOnly": true,
+      "prefixed": false
+    },
+    {
+      "file": "studio/templates/05-live-poster/styles/phoneFix.js",
+      "lines": 2,
+      "imports": 1,
+      "inbound": 1,
+      "exportOnly": true,
+      "prefixed": false
+    },
+    {
+      "file": "studio/templates/05-live-poster/styles/referenceStyle.js",
+      "lines": 2,
+      "imports": 1,
+      "inbound": 1,
+      "exportOnly": true,
+      "prefixed": false
+    },
+    {
+      "file": "studio/templates/05-live-poster/styles/style.js",
+      "lines": 2,
+      "imports": 1,
+      "inbound": 1,
+      "exportOnly": true,
+      "prefixed": false
+    },
+    {
+      "file": "studio/templates/05-live-poster/styles/visual-body.js",
+      "lines": 2,
+      "imports": 1,
+      "inbound": 1,
+      "exportOnly": true,
+      "prefixed": false
+    },
+    {
+      "file": "studio/templates/05-live-poster/styles/visual-core.js",
+      "lines": 2,
+      "imports": 1,
+      "inbound": 1,
+      "exportOnly": true,
+      "prefixed": false
+    },
+    {
+      "file": "studio/templates/05-live-poster/styles/warmStage.js",
+      "lines": 2,
+      "imports": 1,
+      "inbound": 1,
+      "exportOnly": true,
+      "prefixed": false
+    },
+    {
+      "file": "studio/templates/06-band-live-preview.js",
+      "lines": 4,
+      "imports": 2,
+      "inbound": 0,
+      "exportOnly": true,
+      "prefixed": false
+    },
+    {
+      "file": "studio/templates/06-band-live.js",
+      "lines": 15,
+      "imports": 4,
+      "inbound": 2,
+      "exportOnly": false,
+      "prefixed": false
+    },
+    {
+      "file": "studio/templates/06-band-live/body.js",
+      "lines": 24,
+      "imports": 4,
+      "inbound": 1,
+      "exportOnly": false,
+      "prefixed": false
+    },
+    {
+      "file": "studio/templates/06-band-live/editor.js",
+      "lines": 15,
+      "imports": 1,
+      "inbound": 1,
+      "exportOnly": false,
+      "prefixed": false
+    },
+    {
+      "file": "studio/templates/06-band-live/starter.js",
+      "lines": 42,
+      "imports": 0,
+      "inbound": 1,
+      "exportOnly": false,
+      "prefixed": false
+    },
+    {
+      "file": "studio/templates/06-band-live/styles.js",
+      "lines": 27,
+      "imports": 11,
+      "inbound": 1,
+      "exportOnly": false,
+      "prefixed": false
+    },
+    {
+      "file": "studio/templates/06-band-live/styles/bandPalettes.js",
+      "lines": 2,
+      "imports": 1,
+      "inbound": 1,
+      "exportOnly": true,
+      "prefixed": false
+    },
+    {
+      "file": "studio/templates/06-band-live/styles/featuredFix.js",
+      "lines": 2,
+      "imports": 1,
+      "inbound": 1,
+      "exportOnly": true,
+      "prefixed": false
+    },
+    {
+      "file": "studio/templates/06-band-live/styles/featuredShape.js",
+      "lines": 2,
+      "imports": 1,
+      "inbound": 1,
+      "exportOnly": true,
+      "prefixed": false
+    },
+    {
+      "file": "studio/templates/06-band-live/styles/generated.js",
+      "lines": 349,
+      "imports": 2,
+      "inbound": 11,
+      "exportOnly": false,
+      "prefixed": false
+    },
+    {
+      "file": "studio/templates/06-band-live/styles/heroStyle.js",
+      "lines": 2,
+      "imports": 1,
+      "inbound": 1,
+      "exportOnly": true,
+      "prefixed": false
+    },
+    {
+      "file": "studio/templates/06-band-live/styles/ownStyle.js",
+      "lines": 2,
+      "imports": 1,
+      "inbound": 1,
+      "exportOnly": true,
+      "prefixed": false
+    },
+    {
+      "file": "studio/templates/06-band-live/styles/phoneFix.js",
+      "lines": 2,
+      "imports": 1,
+      "inbound": 1,
+      "exportOnly": true,
+      "prefixed": false
+    },
+    {
+      "file": "studio/templates/06-band-live/styles/referenceStyle.js",
+      "lines": 2,
+      "imports": 1,
+      "inbound": 1,
+      "exportOnly": true,
+      "prefixed": false
+    },
+    {
+      "file": "studio/templates/06-band-live/styles/runtimeTail.js",
+      "lines": 2,
+      "imports": 1,
+      "inbound": 1,
+      "exportOnly": true,
+      "prefixed": false
+    },
+    {
+      "file": "studio/templates/06-band-live/styles/splitStyle.js",
+      "lines": 2,
+      "imports": 1,
+      "inbound": 1,
+      "exportOnly": true,
+      "prefixed": false
+    },
+    {
+      "file": "studio/templates/06-band-live/styles/style.js",
+      "lines": 2,
+      "imports": 1,
+      "inbound": 1,
+      "exportOnly": true,
+      "prefixed": false
+    },
+    {
+      "file": "studio/templates/06-band-live/styles/visual-body.js",
+      "lines": 2,
+      "imports": 1,
+      "inbound": 1,
+      "exportOnly": true,
+      "prefixed": false
+    },
+    {
+      "file": "studio/templates/06-band-live/styles/visual-core.js",
+      "lines": 2,
+      "imports": 1,
+      "inbound": 1,
+      "exportOnly": true,
+      "prefixed": false
+    },
+    {
+      "file": "studio/templates/06-expo-catalogue.js",
+      "lines": 7,
+      "imports": 1,
+      "inbound": 1,
+      "exportOnly": false,
+      "prefixed": false
+    },
+    {
+      "file": "studio/templates/07-immersive-character.js",
+      "lines": 7,
+      "imports": 1,
+      "inbound": 1,
+      "exportOnly": false,
+      "prefixed": false
+    },
+    {
+      "file": "studio/templates/07-tea-party-preview.js",
+      "lines": 4,
+      "imports": 2,
+      "inbound": 0,
+      "exportOnly": true,
+      "prefixed": false
+    },
+    {
+      "file": "studio/templates/07-tea-party.js",
+      "lines": 15,
+      "imports": 4,
+      "inbound": 2,
+      "exportOnly": false,
+      "prefixed": false
+    },
+    {
+      "file": "studio/templates/07-tea-party/body.js",
+      "lines": 27,
+      "imports": 4,
+      "inbound": 1,
+      "exportOnly": false,
+      "prefixed": false
+    },
+    {
+      "file": "studio/templates/07-tea-party/editor.js",
+      "lines": 14,
+      "imports": 1,
+      "inbound": 1,
+      "exportOnly": false,
+      "prefixed": false
+    },
+    {
+      "file": "studio/templates/07-tea-party/starter.js",
+      "lines": 37,
+      "imports": 0,
+      "inbound": 1,
+      "exportOnly": false,
+      "prefixed": false
+    },
+    {
+      "file": "studio/templates/07-tea-party/styles.js",
+      "lines": 27,
+      "imports": 11,
+      "inbound": 1,
+      "exportOnly": false,
+      "prefixed": false
+    },
+    {
+      "file": "studio/templates/07-tea-party/styles/featuredFix.js",
+      "lines": 2,
+      "imports": 1,
+      "inbound": 1,
+      "exportOnly": true,
+      "prefixed": false
+    },
+    {
+      "file": "studio/templates/07-tea-party/styles/featuredShape.js",
+      "lines": 2,
+      "imports": 1,
+      "inbound": 1,
+      "exportOnly": true,
+      "prefixed": false
+    },
+    {
+      "file": "studio/templates/07-tea-party/styles/generated.js",
+      "lines": 437,
+      "imports": 1,
+      "inbound": 10,
+      "exportOnly": false,
+      "prefixed": false
+    },
+    {
+      "file": "studio/templates/07-tea-party/styles/heroStyle.js",
+      "lines": 2,
+      "imports": 1,
+      "inbound": 1,
+      "exportOnly": true,
+      "prefixed": false
+    },
+    {
+      "file": "studio/templates/07-tea-party/styles/menuStyle.js",
+      "lines": 2,
+      "imports": 1,
+      "inbound": 1,
+      "exportOnly": true,
+      "prefixed": false
+    },
+    {
+      "file": "studio/templates/07-tea-party/styles/mobileAuditStyle.js",
+      "lines": 2,
+      "imports": 1,
+      "inbound": 1,
+      "exportOnly": true,
+      "prefixed": false
+    },
+    {
+      "file": "studio/templates/07-tea-party/styles/navFix.js",
+      "lines": 2,
+      "imports": 1,
+      "inbound": 1,
+      "exportOnly": true,
+      "prefixed": false
+    },
+    {
+      "file": "studio/templates/07-tea-party/styles/ownStyle.js",
+      "lines": 2,
+      "imports": 1,
+      "inbound": 1,
+      "exportOnly": true,
+      "prefixed": false
+    },
+    {
+      "file": "studio/templates/07-tea-party/styles/referenceStyle.js",
+      "lines": 2,
+      "imports": 1,
+      "inbound": 1,
+      "exportOnly": true,
+      "prefixed": false
+    },
+    {
+      "file": "studio/templates/07-tea-party/styles/style.js",
+      "lines": 2,
+      "imports": 1,
+      "inbound": 1,
+      "exportOnly": true,
+      "prefixed": false
+    },
+    {
+      "file": "studio/templates/07-tea-party/styles/visual-body.js",
+      "lines": 2,
+      "imports": 1,
+      "inbound": 1,
+      "exportOnly": true,
+      "prefixed": false
+    },
+    {
+      "file": "studio/templates/07-tea-party/styles/visual-core.js",
+      "lines": 2,
+      "imports": 1,
+      "inbound": 1,
+      "exportOnly": true,
+      "prefixed": false
+    },
+    {
+      "file": "studio/templates/08-birthday-preview.js",
+      "lines": 4,
+      "imports": 2,
+      "inbound": 0,
+      "exportOnly": true,
+      "prefixed": false
+    },
+    {
+      "file": "studio/templates/08-birthday.js",
+      "lines": 15,
+      "imports": 4,
+      "inbound": 2,
+      "exportOnly": false,
+      "prefixed": false
+    },
+    {
+      "file": "studio/templates/08-birthday/body.js",
+      "lines": 32,
+      "imports": 4,
+      "inbound": 1,
+      "exportOnly": false,
+      "prefixed": false
+    },
+    {
+      "file": "studio/templates/08-birthday/editor.js",
+      "lines": 14,
+      "imports": 1,
+      "inbound": 1,
+      "exportOnly": false,
+      "prefixed": false
+    },
+    {
+      "file": "studio/templates/08-birthday/starter.js",
+      "lines": 38,
+      "imports": 0,
+      "inbound": 1,
+      "exportOnly": false,
+      "prefixed": false
+    },
+    {
+      "file": "studio/templates/08-birthday/styles.js",
+      "lines": 23,
+      "imports": 9,
+      "inbound": 1,
+      "exportOnly": false,
+      "prefixed": false
+    },
+    {
+      "file": "studio/templates/08-birthday/styles/boardStyle.js",
+      "lines": 2,
+      "imports": 1,
+      "inbound": 1,
+      "exportOnly": true,
+      "prefixed": false
+    },
+    {
+      "file": "studio/templates/08-birthday/styles/featuredFix.js",
+      "lines": 2,
+      "imports": 1,
+      "inbound": 1,
+      "exportOnly": true,
+      "prefixed": false
+    },
+    {
+      "file": "studio/templates/08-birthday/styles/featuredShape.js",
+      "lines": 2,
+      "imports": 1,
+      "inbound": 1,
+      "exportOnly": true,
+      "prefixed": false
+    },
+    {
+      "file": "studio/templates/08-birthday/styles/generated.js",
+      "lines": 448,
+      "imports": 1,
+      "inbound": 8,
+      "exportOnly": false,
+      "prefixed": false
+    },
+    {
+      "file": "studio/templates/08-birthday/styles/heroStyle.js",
+      "lines": 2,
+      "imports": 1,
+      "inbound": 1,
+      "exportOnly": true,
+      "prefixed": false
+    },
+    {
+      "file": "studio/templates/08-birthday/styles/ownStyle.js",
+      "lines": 2,
+      "imports": 1,
+      "inbound": 1,
+      "exportOnly": true,
+      "prefixed": false
+    },
+    {
+      "file": "studio/templates/08-birthday/styles/referenceStyle.js",
+      "lines": 2,
+      "imports": 1,
+      "inbound": 1,
+      "exportOnly": true,
+      "prefixed": false
+    },
+    {
+      "file": "studio/templates/08-birthday/styles/style.js",
+      "lines": 2,
+      "imports": 1,
+      "inbound": 1,
+      "exportOnly": true,
+      "prefixed": false
+    },
+    {
+      "file": "studio/templates/08-birthday/styles/visual-body.js",
+      "lines": 2,
+      "imports": 1,
+      "inbound": 1,
+      "exportOnly": true,
+      "prefixed": false
+    },
+    {
+      "file": "studio/templates/08-birthday/styles/visual-core.js",
+      "lines": 2,
+      "imports": 1,
+      "inbound": 1,
+      "exportOnly": true,
+      "prefixed": false
+    },
+    {
+      "file": "studio/templates/component-adapters/activity-markup-registry.js",
+      "lines": 41,
+      "imports": 1,
+      "inbound": 1,
+      "exportOnly": false,
+      "prefixed": false
+    },
+    {
+      "file": "studio/templates/component-adapters/booth-markup-registry.js",
+      "lines": 16,
+      "imports": 1,
+      "inbound": 1,
+      "exportOnly": false,
+      "prefixed": false
+    },
+    {
+      "file": "studio/templates/component-adapters/community-markup-registry.js",
+      "lines": 19,
+      "imports": 1,
+      "inbound": 1,
+      "exportOnly": false,
+      "prefixed": false
+    },
+    {
+      "file": "studio/templates/component-adapters/guest-markup-registry.js",
+      "lines": 18,
+      "imports": 1,
+      "inbound": 1,
+      "exportOnly": false,
+      "prefixed": false
+    },
+    {
+      "file": "studio/templates/component-adapters/guide-markup-registry.js",
+      "lines": 20,
+      "imports": 1,
+      "inbound": 1,
+      "exportOnly": false,
+      "prefixed": false
+    },
+    {
+      "file": "studio/templates/component-adapters/map-link-registry.js",
+      "lines": 20,
+      "imports": 1,
+      "inbound": 1,
+      "exportOnly": false,
+      "prefixed": false
+    },
+    {
+      "file": "studio/templates/component-adapters/product-markup-registry.js",
+      "lines": 16,
+      "imports": 1,
+      "inbound": 1,
+      "exportOnly": false,
+      "prefixed": false
+    },
+    {
+      "file": "studio/templates/component-adapters/quick-markup-registry.js",
+      "lines": 19,
+      "imports": 1,
+      "inbound": 1,
+      "exportOnly": false,
+      "prefixed": false
+    },
+    {
+      "file": "studio/templates/component-adapters/schedule-markup-registry.js",
+      "lines": 34,
+      "imports": 1,
+      "inbound": 1,
+      "exportOnly": false,
+      "prefixed": false
+    },
+    {
+      "file": "studio/templates/component-adapters/sponsor-markup-registry.js",
+      "lines": 18,
+      "imports": 1,
+      "inbound": 1,
+      "exportOnly": false,
+      "prefixed": false
+    },
+    {
+      "file": "studio/templates/component-adapters/template-extension.js",
+      "lines": 24,
+      "imports": 0,
+      "inbound": 12,
+      "exportOnly": false,
+      "prefixed": false
+    },
+    {
+      "file": "studio/templates/component-adapters/ticket-markup-registry.js",
+      "lines": 19,
+      "imports": 1,
+      "inbound": 1,
+      "exportOnly": false,
+      "prefixed": false
+    },
+    {
+      "file": "studio/templates/component-adapters/update-markup-registry.js",
+      "lines": 19,
+      "imports": 1,
+      "inbound": 1,
+      "exportOnly": false,
+      "prefixed": false
+    },
+    {
+      "file": "studio/templates/creator-market-migration.js",
+      "lines": 43,
+      "imports": 0,
+      "inbound": 1,
+      "exportOnly": false,
+      "prefixed": false
+    },
+    {
+      "file": "studio/templates/editor-policy.js",
+      "lines": 17,
+      "imports": 2,
+      "inbound": 6,
+      "exportOnly": false,
+      "prefixed": false
+    },
+    {
+      "file": "studio/templates/event-type-contract.js",
+      "lines": 41,
+      "imports": 0,
+      "inbound": 1,
+      "exportOnly": false,
+      "prefixed": false
+    },
+    {
+      "file": "studio/templates/historical.js",
+      "lines": 9,
+      "imports": 4,
+      "inbound": 2,
+      "exportOnly": false,
+      "prefixed": false
+    },
+    {
+      "file": "studio/templates/ip-only-component-adapters.js",
+      "lines": 141,
+      "imports": 12,
+      "inbound": 2,
+      "exportOnly": false,
+      "prefixed": false
+    },
+    {
+      "file": "studio/templates/ip-only-core-contract.js",
+      "lines": 262,
+      "imports": 2,
+      "inbound": 2,
+      "exportOnly": false,
+      "prefixed": false
+    },
+    {
+      "file": "studio/templates/ip-only-defaults.js",
+      "lines": 136,
+      "imports": 0,
+      "inbound": 2,
+      "exportOnly": false,
+      "prefixed": false
+    },
+    {
+      "file": "studio/templates/ip-only-preview-core.js",
+      "lines": 57,
+      "imports": 2,
+      "inbound": 1,
+      "exportOnly": false,
+      "prefixed": false
+    },
+    {
+      "file": "studio/templates/ip-only-template-factory.js",
+      "lines": 44,
+      "imports": 2,
+      "inbound": 12,
+      "exportOnly": false,
+      "prefixed": false
+    },
+    {
+      "file": "studio/templates/ip-only-variant-bodies.js",
+      "lines": 262,
+      "imports": 0,
+      "inbound": 1,
+      "exportOnly": false,
+      "prefixed": false
+    },
+    {
+      "file": "studio/templates/ip-only-visual-variants.js",
+      "lines": 836,
+      "imports": 2,
+      "inbound": 1,
+      "exportOnly": false,
+      "prefixed": false
+    },
+    {
+      "file": "studio/templates/lazy-registry.js",
+      "lines": 29,
+      "imports": 3,
+      "inbound": 3,
+      "exportOnly": false,
+      "prefixed": false
+    },
+    {
+      "file": "studio/templates/open-draft.js",
+      "lines": 13,
+      "imports": 1,
+      "inbound": 1,
+      "exportOnly": false,
+      "prefixed": false
+    },
+    {
+      "file": "studio/templates/preview-registry.js",
+      "lines": 38,
+      "imports": 3,
+      "inbound": 2,
+      "exportOnly": false,
+      "prefixed": false
+    },
+    {
+      "file": "studio/templates/registry.js",
+      "lines": 33,
+      "imports": 14,
+      "inbound": 0,
+      "exportOnly": false,
+      "prefixed": false
+    },
+    {
+      "file": "studio/templates/shared-sections.js",
+      "lines": 44,
+      "imports": 1,
+      "inbound": 4,
+      "exportOnly": false,
+      "prefixed": false
+    },
+    {
+      "file": "studio/templates/shared/generated.js",
+      "lines": 545,
+      "imports": 1,
+      "inbound": 6,
+      "exportOnly": false,
+      "prefixed": false
+    },
+    {
+      "file": "studio/templates/shared/image-failed.js",
+      "lines": 2,
+      "imports": 1,
+      "inbound": 3,
+      "exportOnly": true,
+      "prefixed": false
+    },
+    {
+      "file": "studio/templates/shared/liveStageTail.js",
+      "lines": 2,
+      "imports": 1,
+      "inbound": 1,
+      "exportOnly": true,
+      "prefixed": false
+    },
+    {
+      "file": "studio/templates/shared/navigation.js",
+      "lines": 6,
+      "imports": 3,
+      "inbound": 6,
+      "exportOnly": false,
+      "prefixed": false
+    },
+    {
+      "file": "studio/templates/shared/reduced-motion.js",
+      "lines": 2,
+      "imports": 1,
+      "inbound": 2,
+      "exportOnly": true,
+      "prefixed": false
+    },
+    {
+      "file": "studio/templates/shared/sponsor-slot-style.js",
+      "lines": 2,
+      "imports": 1,
+      "inbound": 4,
+      "exportOnly": true,
+      "prefixed": false
+    },
+    {
+      "file": "studio/templates/shared/visual-body.js",
+      "lines": 2,
+      "imports": 1,
+      "inbound": 0,
+      "exportOnly": true,
+      "prefixed": false
+    },
+    {
+      "file": "studio/templates/shared/visual-core.js",
+      "lines": 6,
+      "imports": 5,
+      "inbound": 6,
+      "exportOnly": true,
+      "prefixed": false
+    },
+    {
+      "file": "studio/templates/shared/visual-foundation.js",
+      "lines": 2,
+      "imports": 1,
+      "inbound": 2,
+      "exportOnly": true,
+      "prefixed": false
+    },
+    {
+      "file": "studio/templates/template-catalogue.js",
+      "lines": 25,
+      "imports": 0,
+      "inbound": 10,
+      "exportOnly": false,
+      "prefixed": false
+    },
+    {
+      "file": "studio/templates/template-manifest.js",
+      "lines": 15,
+      "imports": 8,
+      "inbound": 11,
+      "exportOnly": false,
+      "prefixed": false
+    },
+    {
+      "file": "studio/templates/template-meta.js",
+      "lines": 27,
+      "imports": 2,
+      "inbound": 8,
+      "exportOnly": false,
+      "prefixed": false
+    },
+    {
+      "file": "studio/templates/template-style-plan.js",
+      "lines": 135,
+      "imports": 8,
+      "inbound": 1,
+      "exportOnly": false,
+      "prefixed": false
+    },
+    {
+      "file": "studio/vendor/cropperjs.js",
+      "lines": 3235,
+      "imports": 0,
+      "inbound": 1,
+      "exportOnly": false,
+      "prefixed": false
+    },
+    {
+      "file": "studio/vendor/qrcode.js",
+      "lines": 0,
+      "imports": 0,
+      "inbound": 0,
+      "exportOnly": false,
+      "prefixed": false
+    },
+    {
+      "file": "studio/version.js",
+      "lines": 10,
+      "imports": 1,
+      "inbound": 1,
+      "exportOnly": false,
+      "prefixed": false
+    },
+    {
+      "file": "studio/visitor/activities.js",
+      "lines": 18,
+      "imports": 1,
+      "inbound": 1,
+      "exportOnly": false,
+      "prefixed": false
+    },
+    {
+      "file": "studio/visitor/directory.js",
+      "lines": 71,
+      "imports": 1,
+      "inbound": 1,
+      "exportOnly": false,
+      "prefixed": false
+    },
+    {
+      "file": "studio/visitor/entry-animation.js",
+      "lines": 26,
+      "imports": 0,
+      "inbound": 1,
+      "exportOnly": false,
+      "prefixed": false
+    },
+    {
+      "file": "studio/visitor/entry.js",
+      "lines": 162,
+      "imports": 12,
+      "inbound": 0,
+      "exportOnly": false,
+      "prefixed": false
+    },
+    {
+      "file": "studio/visitor/features.js",
+      "lines": 73,
+      "imports": 9,
+      "inbound": 1,
+      "exportOnly": false,
+      "prefixed": false
+    },
+    {
+      "file": "studio/visitor/generated/editor-bridge.js",
+      "lines": 2,
+      "imports": 1,
+      "inbound": 1,
+      "exportOnly": false,
+      "prefixed": false
+    },
+    {
+      "file": "studio/visitor/generated/template-runtime.js",
+      "lines": 2,
+      "imports": 1,
+      "inbound": 0,
+      "exportOnly": false,
+      "prefixed": false
+    },
+    {
+      "file": "studio/visitor/generated/visitor-core.js",
+      "lines": 2,
+      "imports": 11,
+      "inbound": 2,
+      "exportOnly": false,
+      "prefixed": false
+    },
+    {
+      "file": "studio/visitor/generated/visitor-features-2I4PRPXD.js",
+      "lines": 2,
+      "imports": 0,
+      "inbound": 3,
+      "exportOnly": false,
+      "prefixed": false
+    },
+    {
+      "file": "studio/visitor/generated/visitor-features-AFTPILO4.js",
+      "lines": 2,
+      "imports": 9,
+      "inbound": 1,
+      "exportOnly": false,
+      "prefixed": false
+    },
+    {
+      "file": "studio/visitor/media.js",
+      "lines": 30,
+      "imports": 2,
+      "inbound": 1,
+      "exportOnly": false,
+      "prefixed": false
+    },
+    {
+      "file": "studio/visitor/navigation.js",
+      "lines": 30,
+      "imports": 1,
+      "inbound": 1,
+      "exportOnly": false,
+      "prefixed": false
+    },
+    {
+      "file": "studio/visitor/preview-mount.js",
+      "lines": 45,
+      "imports": 1,
+      "inbound": 1,
+      "exportOnly": false,
+      "prefixed": false
+    },
+    {
+      "file": "studio/visitor/template-runtime.js",
+      "lines": 9,
+      "imports": 0,
+      "inbound": 3,
+      "exportOnly": false,
+      "prefixed": false
+    },
+    {
+      "file": "studio/visitor/wishlist.js",
+      "lines": 43,
+      "imports": 1,
+      "inbound": 1,
+      "exportOnly": false,
+      "prefixed": false
+    }
+  ]
+}
