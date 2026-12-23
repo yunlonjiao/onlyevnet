@@ -1946,3 +1946,7 @@
 - 45A：新增 `docs/architecture-aesthetics-phase45-46-audit-2026-12-24.md` 术语映射；Booth为唯一内部摊位字段（Circle只作视觉圆形/catalogue标题），Activity/Participation/Signup/Collection现状记录，不大规模rename、不改DB/API。
 - 45B：仓库无Prettier/ESLint配置；全仓格式化风险高（模板runtime字符串/exporter toString/生成文件），本轮不装新工具不机械格式化，只记录后续小范围约定。
 - 46A：新增 `docs/README.md` 当前阅读入口（开始/架构数据/模板视觉/验证工程/部署/History），保留根 README/ARCHITECTURE/CONTRIBUTING/DEPENDENCIES 与历史日志原文，不删除。
+## 170. 46B · 架构美学最终复审与阶段收口（2026-12-24）
+
+- 新增 `docs/architecture-aesthetics-final-review-2026-12-24.md`：结论为不以观感驱动大搬迁，保持行为；41A审计、42A/43A未确认可删、44B无重复保存、45A术语表、45B格式暂不全仓工具化、46A文档入口已完成。
+- 有意的未执行项：批量迁移/删除、全仓格式化、术语API/DB重命名、生产部署。上一阶段完整门禁保持 browser455/unit230/cloud75。本阶段仅新增审计/测量脚本/文档，无业务runtime改动。
