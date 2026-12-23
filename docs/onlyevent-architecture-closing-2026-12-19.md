@@ -1716,3 +1716,10 @@
   architecture、css ratchet、css baseline 16/15、patch layer audit **0/0/0**、dup 823 functions 0 cross-file；
   6×typecheck + contract + unit **220**；sharded browser **426 通过**（107/107/107/105），16.7 分钟（visual/WebM/export parity/reduced-motion/nav non-replay 全含）。
 - cloud npm test 最近 **74 通过** + budgets/config/check OK。
+## 134. 29B · 03 carousel / 04 catalogue WebM 录屏（2026-12-23）
+
+- `visitor-animation-video.spec.mjs` 新增两条：template03 载入编辑预览、patch 3 张 data URI 图形成 3 slides、点击 next 后录制；
+  template04 打开场刊封面进入 contents 后录制；均断言非空 WebM EBML header（沿用已有 expectWebm helper）。
+- 初次 03 默认无 heroImage 导致0 slides超时，改用与既有 carousel spec 相同的 OE_PATCH_FIELD seed 后通过。
+- 验证：video spec **4 passed**（01 loader、02 home motion、03 carousel、04 catalogue）；新增后总浏览器套件应为 **428**。
+- 29B 仍未全：05–08 own motion / spotlight/street/map 与 CLS 探针，以及 03/04 的逐帧动画曲线断言。

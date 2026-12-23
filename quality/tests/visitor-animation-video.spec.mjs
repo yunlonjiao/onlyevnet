@@ -50,3 +50,33 @@ test('template 02 home motion is captured as a non-empty WebM recording', async 
   await expect(target).toHaveClass(/oe-motion-visible/);
   await expectWebm(page);
 });
+
+test('template 03 hero carousel advance is captured as a non-empty WebM recording', async ({page}) => {
+  await page.goto('/studio/?template=03-creator-market&project=animation-video-03');
+  const frame=page.frameLocator('#liveFrame');
+  await expect(frame.locator('.cm-site')).toBeVisible();
+  await page.locator('#liveFrame').evaluate(iframe=>{
+    const image=color=>'data:image/svg+xml;charset=utf-8,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="500"><rect width="1200" height="500" fill="'+color+'"/></svg>');
+    const win=iframe.contentWindow;
+    win.postMessage({type:'OE_PATCH_FIELD',path:'booths.0.logo',value:image('#ff9ac1')},location.origin);
+    win.postMessage({type:'OE_PATCH_FIELD',path:'booths.0.products.0.image',value:image('#7fd8ff')},location.origin);
+    win.postMessage({type:'OE_PATCH_FIELD',path:'heroImage',value:image('#ffe36e')},location.origin);
+  });
+  await expect(frame.locator('[data-hero-slide]')).toHaveCount(3);
+  await frame.locator('[data-hero-slide]').first().waitFor({state:'attached'});
+  const next=frame.locator('[data-hero-next]');
+  await expect(next).toBeVisible();
+  await next.click();
+  await page.waitForTimeout(800);
+  await expectWebm(page);
+});
+
+test('template 04 catalogue page turn is captured as a non-empty WebM recording', async ({page}) => {
+  await page.goto('/studio/?template=04-creator-catalogue&project=animation-video-04');
+  const frame=page.frameLocator('#liveFrame');
+  await expect(frame.locator('.cb-cover-badge')).toBeVisible();
+  await frame.locator('.cb-cover-badge').evaluate(el=>el.click());
+  await expect(frame.locator('.cb-kind-contents')).toBeVisible();
+  await page.waitForTimeout(800);
+  await expectWebm(page);
+});
