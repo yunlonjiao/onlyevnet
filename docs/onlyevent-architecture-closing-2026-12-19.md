@@ -1690,3 +1690,10 @@
   27B runtime fix layer 已归零；28B 两个显式矩阵缺口已在本地测试补齐；26A contribution + 26B lazy extension 注册已记录；
   28C 冲突/重连/reconcile 覆盖已记录；保留 23A、25B 同文档切换、26B 完整第九模板、28C 真实多端、29A/B、30B 未完成。
 - 未改生产运行代码。
+## 130. 29B · 导航不重播入场动画探针（2026-12-23）
+
+- 新增 `quality/tests/visitor-animation-navigation.spec.mjs`：对 entryAnimation 启用的 01–04 模板，加载 preview → skip/gate 结束 loader → 点击 visible booth page link →
+  连续 25 个 rAF 采样 loader 始终 hide:true & entry-playing:false，防止导航重播入场动画。
+- 初次运行暴露 04 catalogue 的 gate 由真实 click 等待稳定性超时；改为程序化 click，并等 loader 获 hide class（保持 7s 超时），全部通过。
+- 验证：新 spec **4 passed**；05–08 defaults entryAnimation.enabled=false（无 loader 入场可重播）。
+- 29B 仍有：03/04/05–08 的 carousel/catalogue/spotlight/street/map 逐帧/录屏与 CLS 专项未全完成。
