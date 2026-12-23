@@ -35,8 +35,8 @@ Current short index: `onlyevent-architecture-current-2026-12-23.md`.
 ## Final evidence
 
 - `quality: npm run check` exit 0: architecture, css ratchet, css baseline 16 snapshots/15 layers,
-  patch audit 0/0/0, duplication 823 functions 0 dup, six typechecks, contract,
-  unit **220**, browser **440** (112/108/117/103), 17.5 min including visual and WebM.
+  patch audit 0/0/0, duplication 824 functions 0 dup, six typechecks, contract,
+  unit **221**, browser **441** (112/115/110/104), 17.6 min including visual and WebM.
 - `cloud: npm test`: **74 passed**, budgets/config/check OK.
 - no push/deploy; branch working tree clean.
 
@@ -44,8 +44,9 @@ Current short index: `onlyevent-architecture-current-2026-12-23.md`.
 
 - No Firefox/WebKit or real Safari device run (install stalled; binaries absent).
 - Cloud concurrency uses local node:sqlite + in-memory R2 double; no real production multi-device run.
-- Ninth template full editor switch/preview/export flow not verified end-to-end; only registration,
-  lazy load and component-adapter contribution are tested.
+- Internal ninth template boot → preview → export → reopen verified end-to-end; official switch-list
+  integration and visual rendering of a contributed component in preview remain documented boundaries
+  (component adapter output is unit-tested).
 - 03/04 per-frame animation curve and template03 initial font/readable-type CLS candidate remain open;
   post-ready animation period has CLS guard.
 - In-place same-document mode switch was not built/replaced; reload remains deliberate.

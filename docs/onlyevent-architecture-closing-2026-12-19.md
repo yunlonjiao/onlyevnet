@@ -1770,3 +1770,11 @@
 - 26B 仍保留边界：官方切换 UI 列表 templateIds 仍固定 8 项（未测“从已有模板切换”）；自定义 guest adapter 的输出由 unit 验证，
   但静态 template01 previewBody 不重新渲染 guest 自定义 markup，因此本 flow 不声称自定义组件在页面中显示；完整审核仍需处理这两点。
 - 验证：新 flow spec **1 passed**；unit 221（前轮 preview-extension 单测）。
+## 142. 30B 最终收口 · 内部第九模板 flow 后的全量 441 通过（2026-12-23）
+
+- 最终树 `quality npm run check` exit 0：architecture、css ratchet、css baseline 16/15、patch audit 0/0/0、dup **824 functions /0**、
+  6×typecheck、contract、unit **221**；browser **441 通过**（112/115/110/104），17.6 分钟（visual/WebM/reduced-motion/导航/CLS/内部第九模板 flow 全含）。
+- cloud npm test 最近 **74 通过** + budgets/config/check OK。
+- 结合最终评审文档：15C–30B 所有可实施项已落地、明确决策（23 DOM clone 保留、25 reload+fallback、25B 不原地重写）、
+  已验证扩展/兼容/安全与回归；唯一未闭合边界为外部环境或评审确认项（Firefox/WebKit binaries、真实多设备、03初始CLS字体决策、
+  03/04逐帧曲线、官方模板切换列表/自定义组件视觉整合、生产部署）。这些均按要求如实记录，不声称已实测。
