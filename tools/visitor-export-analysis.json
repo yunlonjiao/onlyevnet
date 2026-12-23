@@ -1,6 +1,6 @@
 {
   "generatedBy": "quality/scripts/analyze-visitor-export.mjs",
-  "bundleBytes": 79813,
+  "bundleBytes": 79803,
   "sourceInputBytes": {
     "studio/visitor/template-runtime.js": 110,
     "studio/renderer/lifecycle.js": 351,
@@ -13,7 +13,7 @@
     "studio/renderer/hero-carousel.js": 1884,
     "studio/renderer/street-spotlight.js": 6578,
     "studio/visitor/features.js": 2654,
-    "studio/visitor/entry.js": 7862,
+    "studio/visitor/entry.js": 7852,
     "studio/visitor/navigation.js": 1030,
     "studio/renderer/booth-detail.js": 654,
     "studio/renderer/publication.js": 618,
@@ -50,7 +50,7 @@
         "hero-carousel",
         "home-motion"
       ],
-      "actualTrimmedInlineBytes": 32538,
+      "actualTrimmedInlineBytes": 32528,
       "savedBytes": 47275,
       "savedPercent": 59.2
     },
@@ -83,7 +83,7 @@
         "product-spotlight",
         "hero-carousel"
       ],
-      "actualTrimmedInlineBytes": 33588,
+      "actualTrimmedInlineBytes": 33578,
       "savedBytes": 46225,
       "savedPercent": 57.9
     },
@@ -109,7 +109,7 @@
         "catalogue-book",
         "home-motion"
       ],
-      "actualTrimmedInlineBytes": 46450,
+      "actualTrimmedInlineBytes": 46440,
       "savedBytes": 33363,
       "savedPercent": 41.8
     },
@@ -127,7 +127,7 @@
         "hero-carousel",
         "home-motion"
       ],
-      "actualTrimmedInlineBytes": 64851,
+      "actualTrimmedInlineBytes": 64841,
       "savedBytes": 14962,
       "savedPercent": 18.7
     },
@@ -155,7 +155,7 @@
         "hero-carousel",
         "home-motion"
       ],
-      "actualTrimmedInlineBytes": 32538,
+      "actualTrimmedInlineBytes": 32528,
       "savedBytes": 47275,
       "savedPercent": 59.2
     },
@@ -179,7 +179,7 @@
         "hero-carousel",
         "home-motion"
       ],
-      "actualTrimmedInlineBytes": 32538,
+      "actualTrimmedInlineBytes": 32528,
       "savedBytes": 47275,
       "savedPercent": 59.2
     },
@@ -202,7 +202,7 @@
         "hero-carousel",
         "home-motion"
       ],
-      "actualTrimmedInlineBytes": 32538,
+      "actualTrimmedInlineBytes": 32528,
       "savedBytes": 47275,
       "savedPercent": 59.2
     },
@@ -225,7 +225,7 @@
         "hero-carousel",
         "home-motion"
       ],
-      "actualTrimmedInlineBytes": 32538,
+      "actualTrimmedInlineBytes": 32528,
       "savedBytes": 47275,
       "savedPercent": 59.2
     }

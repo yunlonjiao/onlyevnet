@@ -1796,3 +1796,8 @@
 - 布局源已从 pills 变为 `.updates-strip.oe-home-only`（prev width364→current 0）和后续 `section`；DOM after ready 实际是 hidden:false/display:block、y1407、items visible，说明是累计排布变化而非更新公告被隐藏。
 - 尝试在 pageRenderer 同步测量显示 03 preview 只发生 1 次 body.innerHTML mount；无 updates hidden/class mutation 到 ready；因此不是双 mount/publication 隐藏。
 - 下一步需要定位把上方内容变高的具体字体/模块（逐元素 rect 对比 applyReadableType 前后）；目前不修改字体阈值，不满足 <0.1，不声明 32A 完成。
+## 146. 32A 诊断 · 移除无效 early readable-type 调用（2026-12-23）
+
+- 临时移除 entry.js 的 early `applyReadableType()` 后重建并复测 template03 390×844，CLS 仍为 **0.3005**（与保留时一致），说明 early 调用无改善；决定不保留该无效改动。
+- 保留 mobile pill 初始 font-size clamp 对齐（不改变最终可读字号/视觉）；剩余 CLS 源仍是 updates-strip/section 累计下移，优先怀疑 hero/图片加载后的高度变化，需继续逐元素 rect 差分。
+- 重建 visitor runtime 并更新 analysis；未声称 32A 完成。

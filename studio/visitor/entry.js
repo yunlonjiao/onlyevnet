@@ -8,7 +8,6 @@ import {mountVisitorEntryAnimation} from './entry-animation.js';
 import {createVisitorActivities} from './activities.js';
 import {createVisitorDirectory} from './directory.js';
 import {createVisitorMedia} from './media.js';
-import {applyReadableType} from '../renderer/readable-type.js';
 import {visibleDirectoryPage,visitorBoothDetailHtml,visitorDirectorySearch} from '../renderer/visitor-state.js';
 
 // Visitor runtime for exported pages and independent previews. Built by
@@ -44,10 +43,6 @@ export function mountVisitor(options={}){
       cleanups.push(()=>visitorMedia.destroy());
       const mods=S.modules||{},standalone=["booths","activities","guests","guide",...(S.customPages||[]).map(p=>"custom-"+p.id)],fixed=new Set(["tickets","map"]);
       const escV=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-      // Apply the reading-size floor synchronously in the visitor mount. Waiting
-      // for the optional-feature microtask lets the browser paint once at the
-      // old text size and then shift hero pills/layout.
-      applyReadableType();
 // Optional features are a separate chunk for split builds; the inline IIFE
 // embeds them and starts them on the next microtask.
 void import('./features.js').then(({mountVisitorFeatures})=>{
