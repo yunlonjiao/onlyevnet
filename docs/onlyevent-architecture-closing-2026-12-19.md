@@ -1790,3 +1790,9 @@
   另含 templateAppearance.<templateId>.{theme,paletteColor,heroTitleColor,heroTitleAccentColor,heroTitleSize} 动态写入位置。
 - 边界探针确认：顶层 testOnly 排除；嵌套 guests[].testOnly 仍保留；templateAppearance.previous.theme 仍保留；本轮仅审计，不改变公开输出（等待审核）。
 - 审计限制：空数组 sponsors/customPages 的默认值无法给出元素 schema；需后续补独立对象契约。现有 `custom-pages.js` 读取的已知 item keys: id,title,meta,text,image,url（仅记录）。
+## 145. 32A 诊断 · 03 CLS 剩余 shift 源确认（2026-12-23）
+
+- 复测：early readable-type（entry mount）后 390x844 CLS 0.3011；mobile pill font clamp 对齐最终可读字号后 0.3005；再在 pageRenderer 的 innerHTML 后同步 applyReadableType：仍 0.3005（该额外调用已回退，未留无效代码）。
+- 布局源已从 pills 变为 `.updates-strip.oe-home-only`（prev width364→current 0）和后续 `section`；DOM after ready 实际是 hidden:false/display:block、y1407、items visible，说明是累计排布变化而非更新公告被隐藏。
+- 尝试在 pageRenderer 同步测量显示 03 preview 只发生 1 次 body.innerHTML mount；无 updates hidden/class mutation 到 ready；因此不是双 mount/publication 隐藏。
+- 下一步需要定位把上方内容变高的具体字体/模块（逐元素 rect 对比 applyReadableType 前后）；目前不修改字体阈值，不满足 <0.1，不声明 32A 完成。
