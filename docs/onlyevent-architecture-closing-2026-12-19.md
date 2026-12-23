@@ -1863,3 +1863,9 @@
 - `quality npm run check` exit 0：architecture；CSS baseline（重新捕获后）16/15；patch audit0/0/0；dup **825/0**；6×typecheck+contract；unit **227**；browser **451通过**（115/112/114/110），18.7分钟。含新增 CLS matrix 2 tests 及所有既有 visual/WebM/export/navigation 回归。
 - `cloud npm test`：**74通过**，budgets/config/check OK。
 - 本轮保留：对象契约裁剪仅visitorSnapshot；项目未知字段/存储不改；templateAppearance从游客快照排除，切模板恢复测试通过；CLS street-card改为CSS布局等价骨架，全宽度/多制品数量/长街区/空项目<0.1通过。
+## 156. 第四阶段后续收口 · 图片失败 CLS 场景与字体边界（2026-12-23）
+
+- `visitor-animation-cls-matrix.spec.mjs` 新增图片失败场景：6个制品及street-card均指向缺失图片URL，初始CLS保持<0.1；矩阵spec现3项全通过。
+- 字体加载慢：仓库studio范围内未发现 `@font-face` / `fonts.googleapis` / `font-display` 声明，模板用系统字体，无独立慢速WebFont场景可注入；作为环境边界记录，不声称做了慢字体测试。
+- Firefox安装再次到100%（104.4MiB）后解压停滞无executable，已取消；WebKit未安装。跨浏览器/真机仍未验证。
+- 附带验证：此单测新增仅动测试文件，前次完整门禁记录为 browser451/unit227/cloud74；新增该项后浏览器总数为452（未重跑全量）。

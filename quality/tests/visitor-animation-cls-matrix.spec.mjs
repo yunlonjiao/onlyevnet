@@ -39,3 +39,10 @@ test('template03 initial CLS handles product counts 0..8 and long/no street cont
   expect(await measure(page,'cls-long-street',390,longStreet),'long street names initial CLS').toBeLessThan(0.1);
   expect(await measure(page,'cls-empty-project',390,{entryAnimation:{enabled:false},booths:[],sponsors:[],customPages:[]}),'no booths/street/products initial CLS').toBeLessThan(0.1);
 });
+
+test('template03 initial CLS stays stable when product and street images fail',async({page})=>{
+  await page.addInitScript(()=>{window.__initialCls=0;new PerformanceObserver(list=>{for(const entry of list.getEntries())if(!entry.hadRecentInput)window.__initialCls+=entry.value}).observe({type:'layout-shift',buffered:true})});
+  const state={entryAnimation:{enabled:false},streets:[{name:'A',image:'/__missing-street-image.png'}],
+    booths:[{id:'b',no:'A1',name:'Booth',street:'A',products:products(6).map((p,i)=>({...p,image:'/__missing-product-image-'+i+'.png'}))}]};
+  expect(await measure(page,'cls-broken-images',390,state),'broken product/street images initial CLS').toBeLessThan(0.1);
+});
