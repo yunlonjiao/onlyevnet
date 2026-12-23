@@ -14,7 +14,7 @@ const ACTIVITY_LOADERS = {
 
 const RUNTIME_FIX_LOADERS = {
   fixes05: () => import('../renderer/runtime-style/fixes05.js'),
-  fixes06: () => import('../renderer/runtime-style/fixes06.js'),
+  bandRuntimeTail: () => import('../templates/06-band-live/styles/runtimeTail.js'),
 };
 
 const SHARED_EXPORTS = {
@@ -77,7 +77,7 @@ export const STYLE_OWNERSHIP = {
       guideLabel: '观演秩序',
       shared: ['base', 'guide', 'booths'],
       activity: 'activities',
-      runtimeFixes: ['fixes05', 'fixes06'],
+      runtimeFixes: ['fixes05', 'bandRuntimeTail'],
     },
     '08-birthday': {
       guideLabel: '活动须知',

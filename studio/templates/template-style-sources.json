@@ -335,6 +335,12 @@
         "export": "visualBody",
         "css": "visual-body.css",
         "bytes": 10236
+      },
+      {
+        "module": "runtimeTail.js",
+        "export": "runtimeTail",
+        "css": "runtimeTail.css",
+        "bytes": 2850
       }
     ],
     "07-tea-party": [

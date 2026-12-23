@@ -25,8 +25,8 @@ test('template CSS files are canonical for every generated style export',async()
     }
   }
   assert.equal(Object.keys(manifest.templates).length,8);
-  assert.equal(modules,77);
-  assert.equal(exports,77);
+  assert.equal(modules,78);
+  assert.equal(exports,78);
   for(const id of ['03-creator-market','04-creator-catalogue','05-live-poster','06-band-live','07-tea-party','08-birthday']){
     const source=readFileSync(new URL('../../studio/templates/'+id+'/styles/visual-core.js',import.meta.url),'utf8');
     assert.match(source,/from '\.\.\/\.\.\/shared\/visual-core\.js'/,'shared visual core must not be duplicated for '+id);

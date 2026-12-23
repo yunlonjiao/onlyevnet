@@ -1653,3 +1653,12 @@
   6×typecheck + contract + unit **220**；分片浏览器 **422 通过**（106/108/107/101），16.4 分钟（含 visual、WebM、export parity、8模板reduced-motion）。
 - cloud npm test 最近一次 **74 通过** + budgets/config/check OK。
 - 剩余主线未变：23A 独立生成、25B 同文档切换、26B 完整第九模板、27B fixes05/06 50 rules、28C 跨标签/真实多端、29A 非Chromium、29B 其余逐帧、30B。
+
+## 125. 27B · fixes06 规则迁移到 template06 runtimeTail（2026-12-23）
+
+- 将 `fixes06-runtime-fixes.css` 全部 30 rules/67 declarations 原样迁到
+  `studio/templates/06-band-live/styles/runtimeTail.css`；新增 wrapper `runtimeTail.js` 并登记 template-style-sources manifest（78 模块）。
+- `template-style-plan.js` 的 06 runtimeFixes 改为 `['fixes05','bandRuntimeTail']`，移除 renderer runtime-style fixes06 css/js 与生成器映射；
+  加载时机仍为 templateStyle 槽位，全部 selector/declaration 不变。
+- 验证：visual-baseline **16 passed（53 screenshots）**；css baseline check OK；unit **220**；cloud **74** + budgets OK。
+- CSS patch audit 更新：50→**20 rules**，141→**74 declarations**，只剩 fixes05（20 rules/74 declarations/2 exact owner refs）。

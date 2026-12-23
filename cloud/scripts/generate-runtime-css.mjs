@@ -91,7 +91,6 @@ const cssSources=[
   ['baseChunk','base.css'],
   ['boothsChunk','booths.css'],
   ['fixes05RuntimeFixes','fixes05-runtime-fixes.css'],
-  ['fixes06RuntimeFixes','fixes06-runtime-fixes.css'],
   ['guideAccessChunk','guide-access.css'],
   ['guideCardsChunk','guide-cards.css'],
   ['guideEditorialChunk','guide-editorial.css'],
