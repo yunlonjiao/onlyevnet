@@ -1723,3 +1723,9 @@
 - 初次 03 默认无 heroImage 导致0 slides超时，改用与既有 carousel spec 相同的 OE_PATCH_FIELD seed 后通过。
 - 验证：video spec **4 passed**（01 loader、02 home motion、03 carousel、04 catalogue）；新增后总浏览器套件应为 **428**。
 - 29B 仍未全：05–08 own motion / spotlight/street/map 与 CLS 探针，以及 03/04 的逐帧动画曲线断言。
+## 135. 29B · 05–08 hero 入场动画逐帧探针（2026-12-23）
+
+- 新增 `quality/tests/visitor-animation-other-templates.spec.mjs`：390x844、no-preference、poster/live/tea/birthday 预览加载后，
+  连续 rAF 采样 running CSS animations（排除无限 ribbon）；断言首帧数量>0、active 名称包含 heroKv 与 heroTitle/heroText、1400ms 后归零。
+- 初次探测确认 05–08 默认 active：heroKv、heroTitle、heroText（06 另有常驻 ribbon，按设计排除）。
+- 验证：新 spec **4 passed**；29B 仍未完成的仅剩 CLS专项和 03/04 的逐帧曲线深化（已有交互断言+WebM）。

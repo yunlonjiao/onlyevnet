@@ -12,9 +12,10 @@ transitions.
 | 03 hero carousel auto/manual | `template-03-carousel.spec.mjs`: manual prev/next state and exported visitor auto advance; `visitor-animation-video.spec.mjs` now records carousel advance as non-empty WebM (still no per-rAF curve) |
 | 04 catalogue page turns / book | `template-04-catalogue.spec.mjs`: pages turn, contents jump, leaf count; `visitor-animation-video.spec.mjs` now records cover open as non-empty WebM (still no per-rAF flip curve) |
 | Image loading / layout jump | `visual-baseline` stable screenshots + existing layout/overlap tests; dedicated CLS frame probe is **not yet present** |
-| 05–08 own motion / update targets / live stage | template capability, update-target, live-and-tea and visual-baseline suites exist; per-animation frame/record evidence is **not yet comprehensive** |
+| 05–08 own motion / update targets / live stage | `visitor-animation-other-templates.spec.mjs`: per-rAF active animation count for all 4 starts with heroKv/heroTitle|heroText and drops to 0 (excluding infinite ribbon); update/live/visual suites still cover behavior |
 | Navigation shouldn't replay entry | mode-handoff/lifecycle and page-scroll regressions; dedicated all-template navigation replay probe is **not yet present** |
 
 Conclusion: 29B is not complete. The loader/home-motion and reduced-motion
-subsets have direct frame/recording evidence; 03/04 now also have WebM
-recordings plus interaction assertions; 05–08 own motion and CLS probes remain.
+subsets have direct frame/recording evidence; 03/04 also have WebM recordings
+plus interaction assertions; 05–08 hero entrance now has per-rAF start/finish
+evidence; dedicated CLS/other feature-specific curve probes remain.
