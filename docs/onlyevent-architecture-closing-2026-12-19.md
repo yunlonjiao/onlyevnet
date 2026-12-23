@@ -1940,3 +1940,9 @@
 - 在真实编辑器中 fill 一次 eventName 后800ms观测：localStorage 写入4项——主 state `:iframe` 1次、admin项目索引1、dirty标记1、baseVersion1；无重复主状态保存。
 - parent收到3条message：OE_FIELD_FOCUS 1、OE_SELECT_FIELD 1、OE_FIELD_CHANGE 1；本次编辑只产生1条字段更新，无重复preview patch。
 - 结论：本次样本未发现重复保存/重复渲染；不修改save或事件流。后续如需优化只关注 admin索引/dirty/baseVersion元数据写入成本，先不合并。
+## 169. 44B/45A/45B/46A · 数据流实测、领域术语与文档入口（2026-12-24）
+
+- 44B 实测（见168）：一次eventName编辑产生1次主状态保存、3条元数据写入；消息仅 focus/select/change 各1，无重复保存/patch。新增 `measure:edit-flow` + `tools/editor-edit-flow-cost.json`。
+- 45A：新增 `docs/architecture-aesthetics-phase45-46-audit-2026-12-24.md` 术语映射；Booth为唯一内部摊位字段（Circle只作视觉圆形/catalogue标题），Activity/Participation/Signup/Collection现状记录，不大规模rename、不改DB/API。
+- 45B：仓库无Prettier/ESLint配置；全仓格式化风险高（模板runtime字符串/exporter toString/生成文件），本轮不装新工具不机械格式化，只记录后续小范围约定。
+- 46A：新增 `docs/README.md` 当前阅读入口（开始/架构数据/模板视觉/验证工程/部署/History），保留根 README/ARCHITECTURE/CONTRIBUTING/DEPENDENCIES 与历史日志原文，不删除。
