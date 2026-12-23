@@ -1672,3 +1672,10 @@
 - CSS patch audit：**0 rules / 0 declarations / 0 exactOwnerRefs**。历史 fix 逻辑全部迁回 template layer：
   mobile-fixes-tea→template07 navFix；mobile-fixes→runtime base；fixes06→template06 runtimeTail；fixes05→shared liveStageTail。
   归位是原样搬迁，未改规则值/选择器；CSS baseline 未变（除此前已记录的分层字节变化）。
+
+## 127. 全量回归复核 · 27B 完成后的 CSS/template 所有迁移（2026-12-23）
+
+- 当前树 `quality npm run check` exit 0：architecture OK、css ratchet、css baseline 16 snapshots/15 layers、dup 823 functions 0 cross-file；
+  6×typecheck + contract + unit **220**；分片浏览器 **422 通过**（106/108/107/101），16.4 分钟（visual/WebM/export parity/reduced-motion 全含）。
+- cloud npm test **74 通过** + budgets/config/check OK。
+- 较前次无新增回归失败；23A/25B/26B 完整第九模板/28C/29A/B/30B 仍未完成。
