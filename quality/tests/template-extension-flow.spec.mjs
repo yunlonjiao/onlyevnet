@@ -76,3 +76,34 @@ test('the formal template picker can switch 01 to the internal ninth template an
   await expect(page.locator('#workspaceTemplateName')).toContainText('内部扩展示例');
   await expect(frame.locator('.hero')).toBeVisible({timeout:30000});
 });
+
+test('a ninth template contributed guest component renders in the real preview',async({page})=>{
+  const id='09-internal-guest-extension';
+  const injected=[
+    "import {registerTemplateExtension} from '/studio/templates/lazy-registry.js';",
+    "import {template05} from '/studio/templates/05-live-poster.js';",
+    "import {previewStyle,previewBody} from '/studio/templates/05-live-poster-preview.js';",
+    "import {registerTemplatePreviewExtension} from '/studio/templates/preview-registry.js';",
+    "import {defineTemplateAdapters,registerTemplateAdapters} from '/studio/templates/component-adapters/template-extension.js';",
+    "const id='09-internal-guest-extension';",
+    "const defaults=structuredClone(template05.defaults);defaults.templateId=id;",
+    "registerTemplateExtension({...template05,id,name:'第九模板贡献组件',label:'第九模板贡献组件',studioName:'第九模板贡献组件',defaults});",
+    "registerTemplatePreviewExtension(id,{style:previewStyle,body:previewBody});",
+    "registerTemplateAdapters(defineTemplateAdapters(id,{guestMarkup:({name})=>'<article class=\"ninth-guest\">'+name+'</article>'}));"
+  ].join('\n');
+  await page.route('**/studio/template-extension-guest-register.js',route=>route.fulfill({status:200,contentType:'text/javascript; charset=utf-8',body:injected}));
+  await page.route(url=>url.pathname==='/studio/editor/studio-entry.js',async route=>{
+    const response=await route.fetch();
+    const source=await response.text();
+    await route.fulfill({response,body:"import '/studio/template-extension-guest-register.js';\n"+source,contentType:'text/javascript; charset=utf-8'});
+  });
+  await page.route(url=>url.pathname==='/studio/renderer/main.js',async route=>{
+    const response=await route.fetch();
+    const source=await response.text();
+    await route.fulfill({response,body:"import '/studio/template-extension-guest-register.js';\n"+source,contentType:'text/javascript; charset=utf-8'});
+  });
+  await page.goto('/studio/?template='+id+'&project=template-extension-guest');
+  const frame=page.frameLocator('#liveFrame');
+  await expect(page.locator('#workspaceTemplateName')).toContainText('第九模板贡献组件');
+  await expect(frame.locator('article.ninth-guest').first()).toBeVisible({timeout:30000});
+});

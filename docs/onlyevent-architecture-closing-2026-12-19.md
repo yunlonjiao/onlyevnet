@@ -1882,3 +1882,8 @@
 - `lazy-registry.js` 新增 `listTemplateIds()`（官方8 + 已注册扩展）；`template-switch.js` picker 改用该列表，名称读取 `TEMPLATE_INFO[id]?.name || getTemplate(id)?.name/studioName || id`。
 - Playwright 扩展 flow 新增测试：从 01 启动 editor，打开正式模板选择 dialog，应有9项；点击内部 `09-internal-extension` 切到第九模板；再切回01；再切回09；每步 URL template、header、`.hero` 可见；测试 **2 passed**（含原直接 boot/preview/export/reopen）。
 - 遗留：尝试断言贡献 guestMarkup 实际出现 `article.ninth-guest`，count=0 失败，已移除该断言；第九模板贡献组件真实页面视觉仍未验证，需继续。未改变默认八模板；未跑全量浏览器。
+## 159. 第4项 · 贡献组件在真实预览渲染验证（2026-12-23）
+
+- 现象：只在 editor realm 注册 adapter 时 `.ninth-guest` count=0；根因是 renderer 在 iframe 独立 module map/realm，看不到 editor 的扩展注册表。
+- 定向验证：测试 harness 将同一扩展注册模块同时注入 `studio-entry.js`（editor realm）与 `renderer/main.js`（iframe realm）；以 template05 为基类的第九扩展注册 `guestMarkup` 返回 `article.ninth-guest`，真实 preview 中该元素可见，1 passed；flow文件合计 **3 passed**。
+- 结论：组件贡献 hook 在正确注册到两个 realm 后可在真实页面表现；生产级扩展分发/加载仍需保证模板脚本在 editor 与 renderer 均被执行（当前仅测试注入，不是最终扩展安装机制）。完整编辑/手机/切回数据验收仍未全部完成。
