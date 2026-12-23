@@ -37,7 +37,8 @@ concurrency:
 
 jobs:
   renderer-quality:
-    runs-on: ubuntu-latest
+    # Playwright 1.55 does not support ubuntu26.04 runners; pin a supported LTS.
+    runs-on: ubuntu-24.04
     env:
       OE_SKIP_VISUAL: '1'
     defaults:
@@ -53,7 +54,7 @@ jobs:
       - run: npm run check
 
   publisher-worker:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     defaults:
       run:
         working-directory: cloud
@@ -70,7 +71,8 @@ jobs:
       - run: npm --prefix ../quality run check:editor-build
 
   visual-baseline:
-    runs-on: windows-latest
+    # Screenshot baselines are Windows-font specific; keep the legacy Windows runner.
+    runs-on: windows-2022
     defaults:
       run:
         working-directory: quality

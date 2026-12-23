@@ -1965,3 +1965,9 @@
 - 推送 `feature/onlyevent-cn-hosting` 新远端分支并设upstream；快进 `preview/guide-sakura-access`，两者均指向已验证 `424dce720482a988be9390e8a998834e8b86ce31`。
 - `.github/workflows/onlyevent-quality.yml` 的 push branches 新增 `feature/**`，让功能分支每次有效提交可触发CI（仍需遵守path filter）。
 - 新增 `docs/github-delivery-workflow-2026-12-24.md`、`docs/release-baseline-2026-12-24.md`：分支角色、推送节奏、恢复步骤、数据库migration baseline 0012与未演练边界；未部署生产、未动D1。
+## 173. 47A CI 诊断 · GitHub 首次功能分支触发失败为 runner 兼容问题（2026-12-24）
+
+- push f1c42262 后 GitHub run 51468026228 自动触发3个job，均失败。
+- renderer-quality / publisher-worker：Playwright 1.55 不支持 GitHub 当前 ubuntu-latest(26.04) 的 chromium 安装；与代码回归无关，未声称通过。
+- visual-baseline(windows-latest)：12 failed/4 passed，平台字体截图基线与runner不一致（win32 baseline）。
+- 修复工作流：ubuntu-latest→ubuntu-24.04（两个job），windows-latest→windows-2022（截图job），保留feature/**触发；随后提交推送观察第二次CI。
