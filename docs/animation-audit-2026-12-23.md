@@ -29,3 +29,8 @@ and the following updates/section moved. This is a real page-load layout-shift
 candidate for the image/typography loading item, not yet an enforced test or
 fixed behavior; do not remove the gap without deciding whether font fallback
 styling is acceptable to change.
+
+After the visitor runtime signals ready, a separate `visitor-animation-cls.spec.mjs`
+resets the counter and asserts 1200ms of post-ready layout stability for all
+8 templates (`<0.01`); all 8 pass. So the measured 03 shift is confined to the
+initial font/readable-type paint boundary, not the ongoing animation/lifecycle.

@@ -1735,3 +1735,8 @@
 - 03 的一次 early shift 在约152ms：hero pills 因字体应用重新宽度变化，后续 updates/section 下移；属字体/排版加载布局偏移，不是已证明的动画错误。
 - 已记录到 animation-audit（未加入强制测试/未改字体规则，需评审是否接受 fallback 尺寸变化，再决定修复）。
 - 29B 未完成：此 CLS 项 + 03/04 逐帧曲线深化。
+## 137. 29B · post-ready 8模板 CLS 守护（2026-12-23）
+
+- 新增 `quality/tests/visitor-animation-cls.spec.mjs`：8模板预览在 visitorReady 后重置 PerformanceObserver 计数，断言随后 1200ms 的 CLS < 0.01；全 **8 passed**。
+- 这把运行时/动画期间的布局稳定性加入回归；初步约152ms的03 readable-type/字体应用偏移仍单独记录为待评审的加载边界（不作为 post-ready CLS 已通过）。
+- 浏览器套件在最近一次 full426 基础上增加 video 2 + hero帧4 + CLS8 = **440**（本轮未重跑full）。
