@@ -3,6 +3,8 @@ import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import {visitorSnapshot} from '../../studio/shared/visitor-snapshot.js';
 import {OFFICIAL_TEMPLATE_IDS} from '../../studio/templates/template-manifest.js';
+import {pruneVisitorObjectState} from '../../studio/shared/visitor-object-contracts.js';
+import {switchDraftTemplate} from '../../studio/editor/template-draft.js';
 
 test('visitorSnapshot is the single normalized public state entry', () => {
   const links = [{id: 'a',kind: 'booth',label: '摊位'},{id: 'b',kind: 'general',label: '群'}];
@@ -40,7 +42,52 @@ test('all current template default fields remain in the visitor snapshot', async
   for(const id of OFFICIAL_TEMPLATE_IDS){
     const template=Object.values(await import(new URL('../../studio/templates/'+id+'.js',import.meta.url)))[0];
     const {state}=visitorSnapshot(template.defaults,'upcoming');
-    assert.deepEqual(Object.keys(state).sort(),Object.keys(template.defaults).sort(),id+' public keys');
-    for(const key of Object.keys(template.defaults))assert.deepEqual(state[key],template.defaults[key],id+'.'+key);
+    const expectedKeys=Object.keys(template.defaults).filter(key=>key!=='templateAppearance');
+    assert.deepEqual(Object.keys(state).sort(),expectedKeys.sort(),id+' public keys');
+    for(const key of expectedKeys)assert.deepEqual(state[key],template.defaults[key],id+'.'+key);
+    assert.equal('templateAppearance' in state,false,id+' historical appearance is editor-only');
   }
+});
+
+test('known visitor object fields survive while unknown nested fields are pruned without touching the project', () => {
+  const source={sponsors:[{id:'sp1',name:'Sponsor',level:'gold',url:'https://example.test',logo:'logo.png',testOnly:'drop'}],
+    guests:[{id:'g1',name:'Guest',guestType:'person',socialLinks:[{url:'https://example.test'}],testOnly:'drop'}],
+    booths:[{id:'b1',name:'Booth',street:'A',products:[{id:'p1',name:'Work',price:'10',testOnly:'drop'}],testOnly:'drop'}],
+    participation:[{id:'pa1',title:'Talk',signingRules:'rule',activityLocation:'Hall',availabilityNote:'All day',testOnly:'drop'}],
+    schedule:[{id:'s1',title:'Stage',setlist:'Song',participationId:'pa1',testOnly:'drop'}],
+    customPages:[{id:'cp1',title:'Page',items:[{id:'ci1',title:'Item',url:'https://example.test',testOnly:'drop'}],testOnly:'drop'}],
+    templateAppearance:{'01-ip-only':{theme:'red'},'03-creator-market':{theme:'blue'}}};
+  const before=structuredClone(source);
+  const {state}=visitorSnapshot(source,'live');
+  assert.deepEqual(state.sponsors,[{id:'sp1',name:'Sponsor',level:'gold',url:'https://example.test',logo:'logo.png'}]);
+  assert.deepEqual(state.booths[0].products,[{id:'p1',name:'Work',price:'10'}]);
+  assert.equal(state.participation[0].signingRules,'rule');
+  assert.equal(state.schedule[0].setlist,'Song');
+  assert.deepEqual(state.customPages[0].items,[{id:'ci1',title:'Item',url:'https://example.test'}]);
+  assert.equal('testOnly' in state.guests[0],false);
+  assert.equal('templateAppearance' in state,false);
+  assert.deepEqual(source,before,'project state and all unknown fields remain untouched');
+  assert.equal(pruneVisitorObjectState(null),null);
+});
+
+test('visitor appearance is current-only while switching back restores every template and keeps latest edits', async () => {
+  const a=Object.values(await import('../../studio/templates/01-ip-only.js'))[0];
+  const b=Object.values(await import('../../studio/templates/03-creator-market.js'))[0];
+  const red={...structuredClone(a.defaults),templateId:a.id,theme:'red',paletteColor:'#aa1111'};
+  const onB=switchDraftTemplate(red,a.id,b);
+  const blue={...onB,theme:'blue',paletteColor:'#1122aa'};
+  const onBGreen={...blue,theme:'green'};
+  const visitorGreen=visitorSnapshot(onBGreen,'live').state;
+  assert.equal(visitorGreen.theme,'green');
+  assert.equal(visitorGreen.paletteColor,blue.paletteColor);
+  assert.equal('templateAppearance' in visitorGreen,false);
+  assert.equal(onBGreen.templateAppearance[a.id].theme,'red','project keeps other-template history');
+  const backA=switchDraftTemplate(onBGreen,b.id,a);
+  assert.equal(backA.templateId,a.id);
+  assert.equal(backA.theme,'red','template01 red is restored');
+  const backB=switchDraftTemplate({...backA,eventName:'最新正文'},a.id,b);
+  assert.equal(backB.templateId,b.id);
+  assert.equal(backB.theme,'green','latest template03 green survives a round trip');
+  assert.equal(backB.eventName,'最新正文');
+  assert.equal('templateAppearance' in visitorSnapshot(backB,'live').state,false);
 });

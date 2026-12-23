@@ -1837,3 +1837,11 @@
 - 最终完整 `quality npm run check` **exit 0**：CSS baseline16/15、patch audit0/0/0、dup824/0、typecheck+contract、unit221、browser **449通过**（115/112/110/112），16.8分钟；含visual、WebM、CLS初始+ready后、导出/导航/模板扩展。
 - `cloud npm test` **74通过** + budgets/config/check OK。
 - 未 push、未部署，工作区干净。
+## 152. 第四阶段审核落地 · 独立对象契约与游客裁剪启用（2026-12-23）
+
+- 新增 `studio/shared/visitor-object-contracts.js`，显式契约覆盖 Sponsor/CustomPage/CustomPageItem/Guest/Booth/Product/Participation/ScheduleItem/TemplateAppearance。
+  字段来源包含 8 模板 defaults、editor writer（含 guest.socialLinks/publishAt、booth.street、participation.signingRules/activityLocation/availabilityNote/image、schedule.setlist/participationId 等）、renderer 读取、creator-market 历史迁移。
+- `visitorSnapshot` 现在仅对游客状态做对象级裁剪：7类对象数组按契约保留已知字段；`templateAppearance` 为编辑器历史状态且无游客消费者，游客快照完全移除；当前顶部 theme/paletteColor 等生效值不覆盖。
+- 完整项目对象/未知字段不删除、持久化与数据库格式不变；`visitorSnapshot` 不反向修改项目。
+- 测试：新增对象契约保留/未知字段剔除外访/源不变、模板切换 01红→03蓝→03绿→预览取绿且无01历史→切回01恢复红→切回03保留绿；G13–G20一致性检查 unit新增6项。unit **227通过**等（待全量确认；前次223，新增 consistency 4? 实际见下轮）。
+- 审计脚本 probe 现 nestedUnknownStillPresent=false、historicalAppearanceStillPresent=false。

@@ -1,9 +1,9 @@
 # 31A visitor nested-data boundary inventory (2026-12-23)
 
-Audit-only artifact: `tools/visitor-nested-field-audit.json` (198 paths from eight
+Inventory artifact: `tools/visitor-nested-field-audit.json` (198 paths from eight
 official template defaults, plus known `templateAppearance` writer fields).
 
-## Proposed visibility classification (review required before any filtering)
+## Visibility classification (approved object contracts now applied)
 
 - Public default fields: all defaults-derived nested paths are currently emitted
   to preview/export snapshots and are classified `public-default` in the audit.
@@ -22,10 +22,14 @@ official template defaults, plus known `templateAppearance` writer fields).
   is stored for template switching. It is marked `historical-appearance`; current
   visitorSnapshot still passes the complete map. Removing non-current template
   appearances would change serialized public output and therefore awaits review.
-- Internal/unclassified nested fields: no automatic filtering yet. Probe with
-  `guests[].testOnly` and top-level `testOnly` confirms top-level unknown removed
-  but nested unknown currently survives (and remains in original project state).
+- Internal/unclassified nested fields: object-level filtering is now applied by
+  `studio/shared/visitor-object-contracts.js` only inside `visitorSnapshot`.
+  Probe with `guests[].testOnly` confirms nested unknown is excluded from the
+  visitor snapshot; the original project object still keeps it untouched.
 - Empty-array schema gap: sponsors/customPages empty defaults don't enumerate item
   keys automatically; customPages known keys were recorded from renderer/writer.
 
-No persistence/DB shape changes; no nested deletion/filtering policy added in 31A.
+No persistence/DB shape changes and no source/project deletion. Current visitor
+snapshot removes the editor-only `templateAppearance` map entirely: renderer
+consumers use current top-level visual values, and switching-back restoration is
+verified against the intact project map.

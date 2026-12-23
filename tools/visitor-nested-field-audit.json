@@ -1,10 +1,11 @@
 {
   "generatedBy": "quality/scripts/audit-visitor-nested-fields.mjs",
-  "note": "Audit only. Current visitorSnapshot still preserves nested object fields; no nested filter is enabled before review.",
+  "note": "Visitor object contracts are applied in visitorSnapshot only; project state keeps unknown fields untouched.",
   "publicBoundaryProbe": {
     "topLevelUnknownExcluded": true,
-    "nestedUnknownStillPresent": true,
-    "historicalAppearanceStillPresent": true
+    "nestedUnknownStillPresent": false,
+    "historicalAppearanceStillPresent": false,
+    "historicalAppearanceRemoved": true
   },
   "fields": [
     {
