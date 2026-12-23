@@ -1761,3 +1761,12 @@
 - 尝试用 Playwright route 在 studio-entry 前注入内部第九模板注册+预览+adapter，真实启动编辑/导出/重开；实验失败：
   `#workspaceTemplateName` 仍显示官方默认“综合活动站”，说明还有启动/模板选定的官方约束没有接入（实验 spec 已删除，未提交失败测试）。
 - 结论：26B 已有注册、懒加载、adapter 覆盖、预览注册的单元基础，但完整第九模板 editor boot/preview/export 端到端仍未验证；不能声称完成。
+## 141. 26B · 内部第九模板 boot / preview / export / reopen 端到端通过（2026-12-23）
+
+- 重新调查上一轮“内部第九模板仍显示官方默认名”的失败：根因是注入的 template object 未覆盖 `studioName`（编辑器头部用的是 studioName，不是 name）。
+  补上 `studioName:'内部扩展示例'` 后，Playwright route 在 studio-entry 前注册扩展模板 + 预览 + adapter contribution 的真实流程通过。
+- 新测试 `template-extension-flow.spec.mjs` 验证：`/studio/?template=09-internal-extension` 编辑器 boot 显示扩展模板名；liveFrame `.hero` 可见；
+  OE_EXPORT_HTML 输出含 `data-oe-template="09-internal-extension"`；page.reload 后仍保持扩展模板并正常预览。
+- 26B 仍保留边界：官方切换 UI 列表 templateIds 仍固定 8 项（未测“从已有模板切换”）；自定义 guest adapter 的输出由 unit 验证，
+  但静态 template01 previewBody 不重新渲染 guest 自定义 markup，因此本 flow 不声称自定义组件在页面中显示；完整审核仍需处理这两点。
+- 验证：新 flow spec **1 passed**；unit 221（前轮 preview-extension 单测）。
