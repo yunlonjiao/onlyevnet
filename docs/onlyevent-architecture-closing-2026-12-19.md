@@ -1928,3 +1928,9 @@
 - 现状：studio/editor 135文件/5202行，124文件仍带studio-前缀；≤10行33个、≤25行74个；静态export-only4个；静态inbound0仅4个（入口/动态入口/需人工核，不判死代码）。
 - 新增 `docs/architecture-aesthetics-phase41-audit-2026-12-24.md`：给出建议目录归属与迁移前置条件，仅审计未移动任何文件。
 - 下一步优先 42A薄文件逐个确认、43A防御性代码、44A编辑器数据流；不以增测/增抽象为目标。
+## 167. 42A/43A/44A · 薄模块、防御性代码、编辑器数据流审计（2026-12-24）
+
+- 新增 `docs/architecture-aesthetics-phase42-44-audit-2026-12-24.md`。
+- 42A：零静态inbound的 studio-selection-inspectors/studio-simple-inspectors 实际由 inspector-chunks 动态引用；常量/page-label/publish-record有真实消费者；多数薄文件是纯HTML builder/单责 helper，未确认应删的无意义包装；不按行数合并。
+- 43A：空catch分类为sessionStorage merge-base best-effort/浏览器API兼容/云端JSON损坏回退；权限/缓存/媒体校验保留；未机械删除。
+- 44A：projectStore update8/commit2/set1/replace1，app.js direct state assignment static0；save()出现约49处但多来自历史事件与commit，下一步用运行时事件计数确认是否重复保存，不凭数量删逻辑。
