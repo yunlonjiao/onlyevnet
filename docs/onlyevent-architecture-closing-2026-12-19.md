@@ -1917,3 +1917,8 @@
 - 扩展第九模板真实贡献组件测试：`.ninth-guest b[contenteditable=true]` fill 修改嘉宾姓名→原 frame 立即更新→等待保存→page.reload→新frame仍显示编辑后的姓名→设视口390x844仍可见。
 - `template-extension-flow.spec.mjs` 全部3项通过；覆盖 boot/preview/export/reopen、正式picker 01↔09、贡献组件编辑与重载、手机视口可见。
 - 仍为测试 harness 双 realm注入；真实扩展分发机制、正式01↔09往返后逐字段数据等价断言仍未完成。
+## 165. 第四阶段后续 · 最终全量 455 browser / 230 unit / 75 cloud（2026-12-23）
+
+- 完整 `quality npm run check` exit0：architecture、CSS baseline16/15、patch audit0/0/0、dup825/0、6×typecheck+contract、unit **230**、browser **455通过**（115/116/113/111），19.0分钟，含 Handoff Store、visitor对象契约/CLS矩阵、第九模板正式picker/贡献组件编辑持久化。
+- `cloud npm test` **75通过**（缓存delete rejection新增1）；budgets/config/check OK。
+- 已关闭：模式切换统一store；对象契约及裁剪；templateAppearance排除；CLS多条件；只读视图性能测量；cache异常观察；媒体生命周期复核；报名征集专项审计（列明剩余测试缺口）。第九模板双realm hook已测试通过但生产分发与完整逐字段往返仍为边界。
