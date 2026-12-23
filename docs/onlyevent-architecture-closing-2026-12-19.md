@@ -1900,3 +1900,9 @@
 - `cloud/src/sites/cache.js` 去除 `cache.delete(...).catch(()=>{})` 吞错；直接 await，让拒绝交给 `publish.js` 已有 post-commit catch 记录 warn，同时已提交发布仍返回成功。
 - 新增 cloud API test：模拟 cache.delete 自身返回 rejected Promise（区别于原 caches.default getter throw），断言响应200/ok:true、warn 包含 `cache purge failed after commit` 与模拟错误、线上内容更新。
 - `cloud npm test`：**75 passed**（原74+1），budgets/config/check OK。前端未改；未重跑前端全量。
+## 162. 第7项 · 图片资源生命周期复核（2026-12-23）
+
+- 新增 `docs/media-lifecycle-followup-2026-12-23.md`：核对 project_media/page_media/document_media/pending_media/media_release 引用源；
+  多项目/多页面共享、历史版本、替换图片、下线网站、投稿采用/撤回/账号注销均有本地 SQL/R2 double 测试路径对应。
+- 失败顺序复核：R2 delete 成功但 media_release 删除失败时，deleteClaimedMedia 保留 recycle 临时副本，catch 打印 release failed + check recovery copy；重试仍见释放行。属可日志恢复路径，不是静默删除保证；真实 R2/D1 并发仍未验证。
+- 未改保留期、自动删除策略或数据表。
