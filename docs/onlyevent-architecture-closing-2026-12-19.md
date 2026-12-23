@@ -1702,3 +1702,9 @@
 - 评审的原话建议是先建立“同项目在编辑首页/嘉宾/摊位搜索/选区/抽屉/手机与桌面编辑”导出结构一致的测试，再决定是否完全移除 DOM clone，避免为形式引入渲染成本。
 - 已建立 export-editor-state-parity spec、修复两类真实状态泄漏（页面 hidden、搜索结果）、全量 visual/export 回归通过。
 - 基于此决定保留 canonical DOM-clone exporter（不是未完成 TODO）：当前只读快照规范化后输出不再依赖编辑器当前页面/选区/搜索/inspector；没有证据表明另建 renderer 会带来收益，反而增加分歧风险。23A/23B 以“状态无关导出 + 一致性验收”收口。
+## 132. 25B 收口决策 · 保留 reload 模式边界，不实施无证据的同文档重写（2026-12-23）
+
+- 25A 已测：默认项目约 93–110ms / 66–82ms、handoff ~11.7KB；6.48M chars IndexedDB 项目通过 parent-memory fallback 约 800ms/601ms。
+- 评审建议“先建立独立原型、与当前方案行为/性能对比、明确改善后再替换，不建议未经验证直接重写”。
+- 本轮评估决定不实施同文档原地切换：当前 reload 隔离能彻底释放旧 iframe listener/visitor/edit runtime，没有实测证据表明原地切换会在可见体验上改善；
+  强行替换反而引入重复绑定/状态清理回归风险。保留 reload 作为正式方案，25B 以测量 + 大项目兜底 + 不替换的决策收口。

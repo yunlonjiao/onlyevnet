@@ -38,7 +38,10 @@ documents are append-only, not silently rewritten.
   before deciding whether to remove the clone).
 - Mode switch normal path remains sessionStorage + iframe reload. Quota-exceeded
   large IndexedDB projects use same-origin parent-memory handoff fallback.
-  Same-document in-place switching is still an unlanded optimization.
+  Measured baseline: default project ~0.1s each way / ~11.7KB handoff; 6.5MB
+  IndexedDB project ~0.8s/0.6s with parent-memory fallback. The reviewed
+  decision is to keep the reload boundary: an in-place rewrite would risk
+  visitor/edit binding cleanup without evidence of a user-visible gain.
 
 ## Templates and CSS
 
