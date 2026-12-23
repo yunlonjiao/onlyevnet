@@ -1801,3 +1801,10 @@
 - 临时移除 entry.js 的 early `applyReadableType()` 后重建并复测 template03 390×844，CLS 仍为 **0.3005**（与保留时一致），说明 early 调用无改善；决定不保留该无效改动。
 - 保留 mobile pill 初始 font-size clamp 对齐（不改变最终可读字号/视觉）；剩余 CLS 源仍是 updates-strip/section 累计下移，优先怀疑 hero/图片加载后的高度变化，需继续逐元素 rect 差分。
 - 重建 visitor runtime 并更新 analysis；未声称 32A 完成。
+## 147. 32A 根因定位 · 03 CLS 来自异步 Product Spotlight 挂载（2026-12-23）
+
+- 逐帧 rect 差分（390x844 preview）：t≈119ms `.cm-cols` height 2585，t≈137ms 变为 3567（+982）。
+- 差分最大增长：`.cm-spotlight.oe-home-only` 80→966，`.cm-market-grid` 24→910；下方 guides/map/sections 全部下移。
+- 结论：剩余 CLS 首屏跳动的主因是可选 Product Spotlight feature 异步动态 import 后向静态占位容器填充卡片，导致 layout shift；非更新公告隐藏，也非 read-type（pill 修复已将类型部分移除）。
+- 可能的修复方向（待评审/验证）：为 spotlight 容器预留不随动画变化的 intrinsic/min-height，或让 spotlight 在首帧前挂载（需评估 feature chunk 加载成本/不能延迟整页或动画），不得简单隐藏整页。
+- 32A 仍未修复完成，当前 CLS≈0.3005；保留 ready 后 CLS 守护，初始完整阶段测试目标<0.1尚未达到。
