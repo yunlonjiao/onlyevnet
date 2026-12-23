@@ -40,7 +40,7 @@ test('all migrated runtime-style chunks come from their canonical CSS files',()=
     activitiesConsolidatedChunk:'activities-consolidated.css', activitiesDetailChunk:'activities-detail.css',
     activitiesOverviewChunk:'activities-overview.css', activitiesProgramChunk:'activities-program.css',
     activitiesChunk:'activities.css', sharedActivitiesChunk:'shared-activities.css', baseChunk:'base.css',
-    boothsChunk:'booths.css', fixes05RuntimeFixes:'fixes05-runtime-fixes.css',
+    boothsChunk:'booths.css', 
     guideAccessChunk:'guide-access.css', guideCardsChunk:'guide-cards.css', guideEditorialChunk:'guide-editorial.css',
     guideChunk:'guide.css', teaPartyMobileFixes:'mobile-fixes-tea.css', mobileFixesStyle:'mobile-fixes.css',
     standalonePagesChunk:'standalone-pages.css', activityLayoutFixStyle:'activity-layout-fix.css',

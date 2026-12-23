@@ -13,7 +13,7 @@ const ACTIVITY_LOADERS = {
 };
 
 const RUNTIME_FIX_LOADERS = {
-  fixes05: () => import('../renderer/runtime-style/fixes05.js'),
+  liveStageTail: () => import('../templates/shared/liveStageTail.js'),
   bandRuntimeTail: () => import('../templates/06-band-live/styles/runtimeTail.js'),
 };
 
@@ -71,13 +71,13 @@ export const STYLE_OWNERSHIP = {
       guideLabel: '观演秩序',
       shared: ['base', 'guide', 'booths'],
       activity: 'activities',
-      runtimeFixes: ['fixes05'],
+      runtimeFixes: ['liveStageTail'],
     },
     '06-band-live': {
       guideLabel: '观演秩序',
       shared: ['base', 'guide', 'booths'],
       activity: 'activities',
-      runtimeFixes: ['fixes05', 'bandRuntimeTail'],
+      runtimeFixes: ['liveStageTail', 'bandRuntimeTail'],
     },
     '08-birthday': {
       guideLabel: '活动须知',

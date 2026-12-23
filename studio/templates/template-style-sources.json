@@ -486,6 +486,12 @@
       "export": "visualCoreTemplate",
       "css": "visual-core-template.css",
       "bytes": 18023
+    },
+    {
+      "module": "liveStageTail.js",
+      "export": "liveStageTail",
+      "css": "liveStageTail.css",
+      "bytes": 3816
     }
   ]
 }

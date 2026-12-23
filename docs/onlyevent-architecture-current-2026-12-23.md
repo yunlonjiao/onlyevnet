@@ -44,9 +44,9 @@ documents are append-only, not silently rewritten.
   official entries still live in the central registries.
 - 8 templates × 390/1440 computed baseline: `tools/css-baseline.json`.
   15 runtime layers; exact duplicate audit 0; `!important` baseline 13.
-- 20 historical fix-layer rules audited in
-  `tools/css-patch-layer-audit.json`; they remain intentionally until each
-  ownership/cascade move is visually verified.
+- Historical fix-layer rules migrated into template-owned layers (audit now 0 rules); see
+  `tools/css-patch-layer-audit.json`. Each move was verified against the 16-viewport
+  visual baseline and computed CSS baseline.
 
 ## Verification gates
 

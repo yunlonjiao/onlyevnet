@@ -1662,3 +1662,13 @@
   加载时机仍为 templateStyle 槽位，全部 selector/declaration 不变。
 - 验证：visual-baseline **16 passed（53 screenshots）**；css baseline check OK；unit **220**；cloud **74** + budgets OK。
 - CSS patch audit 更新：50→**20 rules**，141→**74 declarations**，只剩 fixes05（20 rules/74 declarations/2 exact owner refs）。
+
+## 126. 27B 收尾 · fixes05 全部迁入 template-layer liveStageTail（2026-12-23）
+
+- 将最后一个 `fixes05-runtime-fixes.css` 全部 20 rules/74 declarations 原样迁到
+  `studio/templates/shared/liveStageTail.css`（由 template05/06 的 runtimeFixes plan 加载），wrapper `liveStageTail.js` 导出 runtimeFixes；
+  登记 shared manifest（79 style modules）。删除 renderer runtime-style fixes05 css/js 与生成器/测试映射。
+- visual-baseline **16 passed（53 screenshots）**；css baseline check OK；unit **220**；cloud **74** + budgets OK。
+- CSS patch audit：**0 rules / 0 declarations / 0 exactOwnerRefs**。历史 fix 逻辑全部迁回 template layer：
+  mobile-fixes-tea→template07 navFix；mobile-fixes→runtime base；fixes06→template06 runtimeTail；fixes05→shared liveStageTail。
+  归位是原样搬迁，未改规则值/选择器；CSS baseline 未变（除此前已记录的分层字节变化）。
