@@ -1684,3 +1684,9 @@
 - `audit-css-patch-layers.mjs` 新增 `--check`：重算 patch layer 报告并与 `tools/css-patch-layer-audit.json` 完整比较，不覆盖文件；结果 `CSS patch layer audit OK: rules 0 / declarations 0 / exactOwnerRefs 0`。
 - `quality/package.json` 新增 `css:patch-audit:check`，并加入 `check` 链（位于 css:baseline 之后、dup 之前）。
 - 验证：新 guard exit0；package check 串包含 guard。
+## 129. 30A · 当前权威索引同步第三阶段最新状态（2026-12-23）
+
+- 更新 `onlyevent-architecture-current-2026-12-23.md`：check 含 css:patch-audit guard；最新通过基线 unit 220 / browser 422 / cloud 74；
+  27B runtime fix layer 已归零；28B 两个显式矩阵缺口已在本地测试补齐；26A contribution + 26B lazy extension 注册已记录；
+  28C 冲突/重连/reconcile 覆盖已记录；保留 23A、25B 同文档切换、26B 完整第九模板、28C 真实多端、29A/B、30B 未完成。
+- 未改生产运行代码。

@@ -41,22 +41,29 @@ documents are append-only, not silently rewritten.
 - Template capabilities are `presentationProfile` flags; shared code has zero
   template-id literal baseline. 12 component adapter lookups support
   template-owned contributions via `component-adapters/template-extension.js`;
-  official entries still live in the central registries.
+  internal template registration/lazy-load is supported by
+  `registerTemplateExtension` in `lazy-registry.js`; official entries still
+  live in the central registries and full ninth-template editor/preview/export
+  acceptance is not complete.
 - 8 templates × 390/1440 computed baseline: `tools/css-baseline.json`.
   15 runtime layers; exact duplicate audit 0; `!important` baseline 13.
 - Historical fix-layer rules migrated into template-owned layers (audit now 0 rules); see
   `tools/css-patch-layer-audit.json`. Each move was verified against the 16-viewport
-  visual baseline and computed CSS baseline.
+  visual baseline and computed CSS baseline; `css:patch-audit:check` guards the
+  zero-rule state in the unified gate.
 
 ## Verification gates
 
 - `quality: npm run check` includes architecture, CSS ratchet, CSS baseline,
-  duplicate function check, six typechecks, contract, unit and 4-shard browser
-  tests (including visual + WebM animation recordings). Latest run: unit 216,
-  browser 421, ~16 min.
-- `cloud: npm test`: 73 tests + budgets/config/check.
+  patch-layer audit guard, duplicate function check, six typechecks, contract,
+  unit and 4-shard browser tests (including visual + WebM animation recordings
+  and all-template reduced-motion audit). Latest passing baseline before the
+  last tests: unit 220, browser 422, ~16 min.
+- `cloud: npm test`: 74 tests + budgets/config/check; quality unit suite 220
+  includes stale-revision conflict, offline reconnect and reconcile recovery.
 - `quality: npm run css:patch-audit`, `measure:mode-switch`,
   `audit:state-fields` reproduce the structural/perf reports.
 - Recorded boundaries: Chromium local only (no installed Firefox/WebKit),
   local SQL/R2-double for cloud concurrency, no production deployment test,
-  two explicit media-lifecycle matrix gaps, and the remaining 23A/25B/26/27B/28C/29B work.
+  real cross-tab/multi-device sync validation, and the remaining
+  23A/25B/26B/28C/29A-B/30B work.
