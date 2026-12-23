@@ -1708,3 +1708,11 @@
 - 评审建议“先建立独立原型、与当前方案行为/性能对比、明确改善后再替换，不建议未经验证直接重写”。
 - 本轮评估决定不实施同文档原地切换：当前 reload 隔离能彻底释放旧 iframe listener/visitor/edit runtime，没有实测证据表明原地切换会在可见体验上改善；
   强行替换反而引入重复绑定/状态清理回归风险。保留 reload 作为正式方案，25B 以测量 + 大项目兜底 + 不替换的决策收口。
+## 133. 最终门禁复核 · 修复 patch-audit 的 cwd 相对路径（2026-12-23）
+
+- 首次 full check 暴露新加入的 css:patch-audit:check 在 `quality/` cwd 下用相对 studio 路径导致 ENOENT；修复审计脚本以 import.meta.url 定位 repo root，
+  报告文件也改用 repo-relative 输出，与已有 JSON 保持一致；从 repo root 与 quality 两种 cwd 均 check OK。
+- 重新运行完整 `quality npm run check` **exit 0**：
+  architecture、css ratchet、css baseline 16/15、patch layer audit **0/0/0**、dup 823 functions 0 cross-file；
+  6×typecheck + contract + unit **220**；sharded browser **426 通过**（107/107/107/105），16.7 分钟（visual/WebM/export parity/reduced-motion/nav non-replay 全含）。
+- cloud npm test 最近 **74 通过** + budgets/config/check OK。
