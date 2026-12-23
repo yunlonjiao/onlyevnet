@@ -1,0 +1,50 @@
+{
+  "generatedBy": "quality/scripts/measure-readonly-view.mjs",
+  "node": "v24.16.0",
+  "productionCallSites": 0,
+  "methods": [
+    "structuredClone",
+    "recursive Object.freeze"
+  ],
+  "runs": [
+    {
+      "targetMB": 1,
+      "actualBytes": 1087356,
+      "booths": 1502,
+      "samplesMs": [
+        14.95,
+        14.28,
+        10.82,
+        11.28,
+        10.86
+      ],
+      "medianMs": 11.28
+    },
+    {
+      "targetMB": 5,
+      "actualBytes": 5479356,
+      "booths": 7502,
+      "samplesMs": [
+        93.24,
+        54.57,
+        71.77,
+        70.97,
+        71.57
+      ],
+      "medianMs": 71.57
+    },
+    {
+      "targetMB": 10,
+      "actualBytes": 11025121,
+      "booths": 15003,
+      "samplesMs": [
+        140.78,
+        152.73,
+        144.99,
+        137.93,
+        111.77
+      ],
+      "medianMs": 140.78
+    }
+  ]
+}

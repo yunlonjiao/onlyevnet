@@ -23,6 +23,7 @@
     "audit:visitor-nested-fields": "node ./scripts/audit-visitor-nested-fields.mjs",
     "measure:mode-switch": "node ./scripts/measure-mode-switch.mjs",
     "measure:initial-cls": "node ./scripts/measure-initial-cls.mjs",
+    "measure:readonly-view": "node ./scripts/measure-readonly-view.mjs",
     "css:patch-audit": "node ./scripts/audit-css-patch-layers.mjs",
     "css:patch-audit:check": "node ./scripts/audit-css-patch-layers.mjs --check",
     "dup:check": "node ../tools/check-duplication.mjs",

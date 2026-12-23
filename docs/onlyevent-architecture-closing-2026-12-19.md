@@ -1887,3 +1887,11 @@
 - 现象：只在 editor realm 注册 adapter 时 `.ninth-guest` count=0；根因是 renderer 在 iframe 独立 module map/realm，看不到 editor 的扩展注册表。
 - 定向验证：测试 harness 将同一扩展注册模块同时注入 `studio-entry.js`（editor realm）与 `renderer/main.js`（iframe realm）；以 template05 为基类的第九扩展注册 `guestMarkup` 返回 `article.ninth-guest`，真实 preview 中该元素可见，1 passed；flow文件合计 **3 passed**。
 - 结论：组件贡献 hook 在正确注册到两个 realm 后可在真实页面表现；生产级扩展分发/加载仍需保证模板脚本在 editor 与 renderer 均被执行（当前仅测试注入，不是最终扩展安装机制）。完整编辑/手机/切回数据验收仍未全部完成。
+## 160. 第5项 · 项目只读视图性能测量（2026-12-23）
+
+- 新增 `quality/scripts/measure-readonly-view.mjs` + `npm run measure:readonly-view`，输出 `tools/readonly-view-cost.json`。
+- 实测 `readonlyProjectStateView(splitProjectState(...))`（structuredClone + recursive freeze，5次）：
+  - 1MB（1,087,356B，1502 booths）：中位约10.9ms
+  - 5MB（5,479,356B，7502 booths）：中位约71.6ms
+  - 10MB（11,025,121B，15003 booths）：中位约145.0ms
+- 当前生产源码中未发现 `projectStore.view()` 实际调用（仅定义与单测）；风险主要在未来组件使用完整视图时。未引入不可变状态库；后续若消费增加，应考虑按对象局部视图/版本复用，但在测量前不优化。
