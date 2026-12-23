@@ -1646,3 +1646,10 @@
   （8 模板 runtimeStyleBytes 各 +81 左右，computed snapshot 不变/视觉回归通过）；css baseline check OK。
 - CSS patch audit 更新：52→**50 rules**，143→**141 declarations**；mobile-fixes 0 rules；只剩 fixes05 (20) / fixes06 (30)。
 - 验证：unit **220**；cloud **74** + budgets OK。27B 仍待处理 50 条 template-specific runtime fixes。
+
+## 124. 全量回归复核 · 27B CSS 迁移后统一 check（2026-12-23）
+
+- 当前树 `quality npm run check` exit 0：architecture / css ratchet / css baseline 16 snapshots·15 layers / dup **823 functions 0 cross-file**；
+  6×typecheck + contract + unit **220**；分片浏览器 **422 通过**（106/108/107/101），16.4 分钟（含 visual、WebM、export parity、8模板reduced-motion）。
+- cloud npm test 最近一次 **74 通过** + budgets/config/check OK。
+- 剩余主线未变：23A 独立生成、25B 同文档切换、26B 完整第九模板、27B fixes05/06 50 rules、28C 跨标签/真实多端、29A 非Chromium、29B 其余逐帧、30B。
