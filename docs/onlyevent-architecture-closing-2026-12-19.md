@@ -1778,3 +1778,9 @@
 - 结合最终评审文档：15C–30B 所有可实施项已落地、明确决策（23 DOM clone 保留、25 reload+fallback、25B 不原地重写）、
   已验证扩展/兼容/安全与回归；唯一未闭合边界为外部环境或评审确认项（Firefox/WebKit binaries、真实多设备、03初始CLS字体决策、
   03/04逐帧曲线、官方模板切换列表/自定义组件视觉整合、生产部署）。这些均按要求如实记录，不声称已实测。
+## 143. 第四阶段 31A/32A 初步 · 嵌套快照审计与 03 CLS 部分改进（2026-12-23）
+
+- 31A 初查：8 模板 defaults 嵌套对象/数组包括 seo/entryAnimation/ribbonItems/tickets/modules/participation/featuredActivities/venueMap/booths(products)/schedule/guests/updates/socialLinks/sponsors/customPages/guide/freewalk/itasha/presentationProfile；当前 visitorSnapshot 仅顶层分流，嵌套未知字段仍透传；templateAppearance 为 {templateId:{theme,paletteColor,heroTitleColor,heroTitleAccentColor,heroTitleSize}}，快照仍包含所有模板历史外观，未改变公开规则。
+- 32A 部分：`studio/visitor/entry.js` 在 mount 早期同步调用 applyReadableType（不等 optional feature微任务）；template03 mobile pill 初始 font-size 对齐 `clamp(12px,1vw,14px)`（最终可读字号不变）。
+- 实测 390×844 初始 CLS：0.3365→**约0.3005**，仍未达到<0.1目标；剩余 shift 源 only updates-strip/section（可读字号批量放大造成后续内容累计下移），需要更早首绘/模板初始字号策略。未声称修复完成。
+- 验证：visual 16 pass；computed baseline 更新（03 runtimeStyleBytes +15，computed不变）；unit221；cloud74+budgets OK；visitor runtime重建 79,813B/full。
