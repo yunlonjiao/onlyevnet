@@ -7,7 +7,17 @@ import {TEMPLATE_PREVIEW_FILES} from './template-manifest.js';
 const VARIANT_IDS=new Set(historicalTemplateIds);
 
 const loaded=new Map();
+const previewExtensions=new Map();
+export function registerTemplatePreviewExtension(id,preview){
+  if(!id||typeof preview?.style!=='string'||typeof preview?.body!=='string')throw new TypeError('preview extension needs id/style/body');
+  const value=Object.freeze({id:String(id),style:preview.style,body:preview.body});
+  previewExtensions.set(value.id,value);
+  loaded.set(value.id,value);
+  return value;
+}
+export function unregisterTemplatePreviewExtension(id){previewExtensions.delete(id);loaded.delete(id)}
 export async function loadTemplatePreview(id=DEFAULT_TEMPLATE_ID){
+  if(previewExtensions.has(id))return previewExtensions.get(id);
   const key=TEMPLATE_PREVIEW_FILES[id]||VARIANT_IDS.has(id)?id:DEFAULT_TEMPLATE_ID;
   if(loaded.has(key))return loaded.get(key);
   let preview;

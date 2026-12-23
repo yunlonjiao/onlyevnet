@@ -1754,3 +1754,10 @@
 - 最终证据：full check 440 browser/220 unit/cloud74；未 push/deploy。
 - 未完成边界仍如实列出：26B 第九模板完整编辑/预览/导出流程、29A Firefox/WebKit、29B 03/04逐帧曲线与03初始CLS候选、28C真实多端；25B 原地切换是经测量的不替换决策。
 - 因这些验证边界尚未全部闭合，不把整体目标标 complete。
+## 140. 26B · 内部模板预览注册入口与全流程试验边界（2026-12-23）
+
+- `preview-registry.js` 新增 `registerTemplatePreviewExtension(id,{style,body})` / unregister：扩展模板可在不改 official preview 清单下注册预览；
+  unit 验证 frozen 预览可被 `loadTemplatePreview(id)` 返回，unit **221 通过**。
+- 尝试用 Playwright route 在 studio-entry 前注入内部第九模板注册+预览+adapter，真实启动编辑/导出/重开；实验失败：
+  `#workspaceTemplateName` 仍显示官方默认“综合活动站”，说明还有启动/模板选定的官方约束没有接入（实验 spec 已删除，未提交失败测试）。
+- 结论：26B 已有注册、懒加载、adapter 覆盖、预览注册的单元基础，但完整第九模板 editor boot/preview/export 端到端仍未验证；不能声称完成。
