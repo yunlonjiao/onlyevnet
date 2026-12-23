@@ -41,7 +41,8 @@ const report={
   },
   fields:[...paths.values()].sort((a,b)=>a.path.localeCompare(b.path)).map(entry=>({
     path:entry.path,types:[...entry.types].sort(),templates:[...entry.templates].sort(),
-    status:'classified-from-defaults-or-known-dynamic-writer; visibility policy pending owner review'
+    visibility:entry.path.startsWith('templateAppearance.')?'historical-appearance':'public-default',
+    status:'classified; nested filtering policy pending owner review'
   }))
 };
 const target=path.join(repo,'tools/visitor-nested-field-audit.json');

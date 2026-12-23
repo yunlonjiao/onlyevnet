@@ -22,7 +22,8 @@
         "07-tea-party",
         "08-birthday"
       ],
-      "status": "classified-from-defaults-or-known-dynamic-writer; visibility policy pending owner review"
+      "visibility": "public-default",
+      "status": "classified; nested filtering policy pending owner review"
     },
     {
       "path": "booths[].id",
@@ -35,7 +36,8 @@
         "03-creator-market",
         "04-creator-catalogue"
       ],
-      "status": "classified-from-defaults-or-known-dynamic-writer; visibility policy pending owner review"
+      "visibility": "public-default",
+      "status": "classified; nested filtering policy pending owner review"
     },
     {
       "path": "booths[].intro",
@@ -48,7 +50,8 @@
         "03-creator-market",
         "04-creator-catalogue"
       ],
-      "status": "classified-from-defaults-or-known-dynamic-writer; visibility policy pending owner review"
+      "visibility": "public-default",
+      "status": "classified; nested filtering policy pending owner review"
     },
     {
       "path": "booths[].logo",
@@ -61,7 +64,8 @@
         "03-creator-market",
         "04-creator-catalogue"
       ],
-      "status": "classified-from-defaults-or-known-dynamic-writer; visibility policy pending owner review"
+      "visibility": "public-default",
+      "status": "classified; nested filtering policy pending owner review"
     },
     {
       "path": "booths[].name",
@@ -74,7 +78,8 @@
         "03-creator-market",
         "04-creator-catalogue"
       ],
-      "status": "classified-from-defaults-or-known-dynamic-writer; visibility policy pending owner review"
+      "visibility": "public-default",
+      "status": "classified; nested filtering policy pending owner review"
     },
     {
       "path": "booths[].no",
@@ -87,7 +92,8 @@
         "03-creator-market",
         "04-creator-catalogue"
       ],
-      "status": "classified-from-defaults-or-known-dynamic-writer; visibility policy pending owner review"
+      "visibility": "public-default",
+      "status": "classified; nested filtering policy pending owner review"
     },
     {
       "path": "booths[].products",
@@ -100,7 +106,8 @@
         "03-creator-market",
         "04-creator-catalogue"
       ],
-      "status": "classified-from-defaults-or-known-dynamic-writer; visibility policy pending owner review"
+      "visibility": "public-default",
+      "status": "classified; nested filtering policy pending owner review"
     },
     {
       "path": "booths[].products[].id",
@@ -113,7 +120,8 @@
         "03-creator-market",
         "04-creator-catalogue"
       ],
-      "status": "classified-from-defaults-or-known-dynamic-writer; visibility policy pending owner review"
+      "visibility": "public-default",
+      "status": "classified; nested filtering policy pending owner review"
     },
     {
       "path": "booths[].products[].image",
@@ -126,7 +134,8 @@
         "03-creator-market",
         "04-creator-catalogue"
       ],
-      "status": "classified-from-defaults-or-known-dynamic-writer; visibility policy pending owner review"
+      "visibility": "public-default",
+      "status": "classified; nested filtering policy pending owner review"
     },
     {
       "path": "booths[].products[].name",
@@ -139,7 +148,8 @@
         "03-creator-market",
         "04-creator-catalogue"
       ],
-      "status": "classified-from-defaults-or-known-dynamic-writer; visibility policy pending owner review"
+      "visibility": "public-default",
+      "status": "classified; nested filtering policy pending owner review"
     },
     {
       "path": "booths[].products[].note",
@@ -152,7 +162,8 @@
         "03-creator-market",
         "04-creator-catalogue"
       ],
-      "status": "classified-from-defaults-or-known-dynamic-writer; visibility policy pending owner review"
+      "visibility": "public-default",
+      "status": "classified; nested filtering policy pending owner review"
     },
     {
       "path": "booths[].products[].price",
@@ -165,7 +176,8 @@
         "03-creator-market",
         "04-creator-catalogue"
       ],
-      "status": "classified-from-defaults-or-known-dynamic-writer; visibility policy pending owner review"
+      "visibility": "public-default",
+      "status": "classified; nested filtering policy pending owner review"
     },
     {
       "path": "booths[].products[].tag",
@@ -178,7 +190,8 @@
         "03-creator-market",
         "04-creator-catalogue"
       ],
-      "status": "classified-from-defaults-or-known-dynamic-writer; visibility policy pending owner review"
+      "visibility": "public-default",
+      "status": "classified; nested filtering policy pending owner review"
     },
     {
       "path": "booths[].type",
@@ -191,7 +204,8 @@
         "03-creator-market",
         "04-creator-catalogue"
       ],
-      "status": "classified-from-defaults-or-known-dynamic-writer; visibility policy pending owner review"
+      "visibility": "public-default",
+      "status": "classified; nested filtering policy pending owner review"
     },
     {
       "path": "customPages",
@@ -208,7 +222,8 @@
         "07-tea-party",
         "08-birthday"
       ],
-      "status": "classified-from-defaults-or-known-dynamic-writer; visibility policy pending owner review"
+      "visibility": "public-default",
+      "status": "classified; nested filtering policy pending owner review"
     },
     {
       "path": "date",
@@ -225,7 +240,8 @@
         "07-tea-party",
         "08-birthday"
       ],
-      "status": "classified-from-defaults-or-known-dynamic-writer; visibility policy pending owner review"
+      "visibility": "public-default",
+      "status": "classified; nested filtering policy pending owner review"
     },
     {
       "path": "edition",
@@ -242,7 +258,8 @@
         "07-tea-party",
         "08-birthday"
       ],
-      "status": "classified-from-defaults-or-known-dynamic-writer; visibility policy pending owner review"
+      "visibility": "public-default",
+      "status": "classified; nested filtering policy pending owner review"
     },
     {
       "path": "entryAnimation",
@@ -259,7 +276,8 @@
         "07-tea-party",
         "08-birthday"
       ],
-      "status": "classified-from-defaults-or-known-dynamic-writer; visibility policy pending owner review"
+      "visibility": "public-default",
+      "status": "classified; nested filtering policy pending owner review"
     },
     {
       "path": "entryAnimation.accent",
@@ -276,7 +294,8 @@
         "07-tea-party",
         "08-birthday"
       ],
-      "status": "classified-from-defaults-or-known-dynamic-writer; visibility policy pending owner review"
+      "visibility": "public-default",
+      "status": "classified; nested filtering policy pending owner review"
     },
     {
       "path": "entryAnimation.autoSkipMs",
@@ -286,7 +305,8 @@
       "templates": [
         "03-creator-market"
       ],
-      "status": "classified-from-defaults-or-known-dynamic-writer; visibility policy pending owner review"
+      "visibility": "public-default",
+      "status": "classified; nested filtering policy pending owner review"
     },
     {
       "path": "entryAnimation.duration",
@@ -303,7 +323,8 @@
         "07-tea-party",
         "08-birthday"
       ],
-      "status": "classified-from-defaults-or-known-dynamic-writer; visibility policy pending owner review"
+      "visibility": "public-default",
+      "status": "classified; nested filtering policy pending owner review"
     },
     {
       "path": "entryAnimation.enabled",
@@ -320,7 +341,8 @@
         "07-tea-party",
         "08-birthday"
       ],
-      "status": "classified-from-defaults-or-known-dynamic-writer; visibility policy pending owner review"
+      "visibility": "public-default",
+      "status": "classified; nested filtering policy pending owner review"
     },
     {
       "path": "entryAnimation.showSkip",
@@ -337,7 +359,8 @@
         "07-tea-party",
         "08-birthday"
       ],
-      "status": "classified-from-defaults-or-known-dynamic-writer; visibility policy pending owner review"
+      "visibility": "public-default",
+      "status": "classified; nested filtering policy pending owner review"
     },
     {
       "path": "entryAnimation.style",
@@ -354,7 +377,8 @@
         "07-tea-party",
         "08-birthday"
       ],
-      "status": "classified-from-defaults-or-known-dynamic-writer; visibility policy pending owner review"
+      "visibility": "public-default",
+      "status": "classified; nested filtering policy pending owner review"
     },
     {
       "path": "entryAnimation.subtitle",
@@ -371,7 +395,8 @@
         "07-tea-party",
         "08-birthday"
       ],
-      "status": "classified-from-defaults-or-known-dynamic-writer; visibility policy pending owner review"
+      "visibility": "public-default",
+      "status": "classified; nested filtering policy pending owner review"
     },
     {
       "path": "entryAnimation.ticketLabel",
@@ -388,7 +413,8 @@
         "07-tea-party",
         "08-birthday"
       ],
-      "status": "classified-from-defaults-or-known-dynamic-writer; visibility policy pending owner review"
+      "visibility": "public-default",
+      "status": "classified; nested filtering policy pending owner review"
     },
     {
       "path": "entryAnimation.title",
@@ -405,7 +431,8 @@
         "07-tea-party",
         "08-birthday"
       ],
-      "status": "classified-from-defaults-or-known-dynamic-writer; visibility policy pending owner review"
+      "visibility": "public-default",
+      "status": "classified; nested filtering policy pending owner review"
     },
     {
       "path": "eventEndDateTime",
@@ -422,7 +449,8 @@
         "07-tea-party",
         "08-birthday"
       ],
-      "status": "classified-from-defaults-or-known-dynamic-writer; visibility policy pending owner review"
+      "visibility": "public-default",
+      "status": "classified; nested filtering policy pending owner review"
     },
     {
       "path": "eventName",
@@ -439,7 +467,8 @@
         "07-tea-party",
         "08-birthday"
       ],
-      "status": "classified-from-defaults-or-known-dynamic-writer; visibility policy pending owner review"
+      "visibility": "public-default",
+      "status": "classified; nested filtering policy pending owner review"
     },
     {
       "path": "eventStartDateTime",
@@ -456,7 +485,8 @@
         "07-tea-party",
         "08-birthday"
       ],
-      "status": "classified-from-defaults-or-known-dynamic-writer; visibility policy pending owner review"
+      "visibility": "public-default",
+      "status": "classified; nested filtering policy pending owner review"
     },
     {
       "path": "eventStatus",
@@ -473,7 +503,8 @@
         "07-tea-party",
         "08-birthday"
       ],
-      "status": "classified-from-defaults-or-known-dynamic-writer; visibility policy pending owner review"
+      "visibility": "public-default",
+      "status": "classified; nested filtering policy pending owner review"
     },
     {
       "path": "eventStatusMode",
@@ -490,7 +521,8 @@
         "07-tea-party",
         "08-birthday"
       ],
-      "status": "classified-from-defaults-or-known-dynamic-writer; visibility policy pending owner review"
+      "visibility": "public-default",
+      "status": "classified; nested filtering policy pending owner review"
     },
     {
       "path": "featuredActivities",
@@ -507,7 +539,8 @@
         "07-tea-party",
         "08-birthday"
       ],
-      "status": "classified-from-defaults-or-known-dynamic-writer; visibility policy pending owner review"
+      "visibility": "public-default",
+      "status": "classified; nested filtering policy pending owner review"
     },
     {
       "path": "featuredActivities[].id",
@@ -522,7 +555,8 @@
         "07-tea-party",
         "08-birthday"
       ],
-      "status": "classified-from-defaults-or-known-dynamic-writer; visibility policy pending owner review"
+      "visibility": "public-default",
+      "status": "classified; nested filtering policy pending owner review"
     },
     {
       "path": "featuredActivities[].image",
@@ -537,7 +571,8 @@
         "07-tea-party",
         "08-birthday"
       ],
-      "status": "classified-from-defaults-or-known-dynamic-writer; visibility policy pending owner review"
+      "visibility": "public-default",
+      "status": "classified; nested filtering policy pending owner review"
     },
     {
       "path": "featuredActivities[].participationId",
@@ -552,7 +587,8 @@
         "07-tea-party",
         "08-birthday"
       ],
-      "status": "classified-from-defaults-or-known-dynamic-writer; visibility policy pending owner review"
+      "visibility": "public-default",
+      "status": "classified; nested filtering policy pending owner review"
     },
     {
       "path": "freewalk",
@@ -569,7 +605,8 @@
         "07-tea-party",
         "08-birthday"
       ],
-      "status": "classified-from-defaults-or-known-dynamic-writer; visibility policy pending owner review"
+      "visibility": "public-default",
+      "status": "classified; nested filtering policy pending owner review"
     },
     {
       "path": "freewalk.image",
@@ -586,7 +623,8 @@
         "07-tea-party",
         "08-birthday"
       ],
-      "status": "classified-from-defaults-or-known-dynamic-writer; visibility policy pending owner review"
+      "visibility": "public-default",
+      "status": "classified; nested filtering policy pending owner review"
     },
     {
       "path": "freewalk.text",
@@ -603,7 +641,8 @@
         "07-tea-party",
         "08-birthday"
       ],
-      "status": "classified-from-defaults-or-known-dynamic-writer; visibility policy pending owner review"
+      "visibility": "public-default",
+      "status": "classified; nested filtering policy pending owner review"
     },
     {
       "path": "freewalk.title",
@@ -620,7 +659,8 @@
         "07-tea-party",
         "08-birthday"
       ],
-      "status": "classified-from-defaults-or-known-dynamic-writer; visibility policy pending owner review"
+      "visibility": "public-default",
+      "status": "classified; nested filtering policy pending owner review"
     },
     {
       "path": "guests",
@@ -637,7 +677,8 @@
         "07-tea-party",
         "08-birthday"
       ],
-      "status": "classified-from-defaults-or-known-dynamic-writer; visibility policy pending owner review"
+      "visibility": "public-default",
+      "status": "classified; nested filtering policy pending owner review"
     },
     {
       "path": "guests[].appearance",
@@ -654,7 +695,8 @@
         "07-tea-party",
         "08-birthday"
       ],
-      "status": "classified-from-defaults-or-known-dynamic-writer; visibility policy pending owner review"
+      "visibility": "public-default",
+      "status": "classified; nested filtering policy pending owner review"
     },
     {
       "path": "guests[].guestType",
@@ -671,7 +713,8 @@
         "07-tea-party",
         "08-birthday"
       ],
-      "status": "classified-from-defaults-or-known-dynamic-writer; visibility policy pending owner review"
+      "visibility": "public-default",
+      "status": "classified; nested filtering policy pending owner review"
     },
     {
       "path": "guests[].id",
@@ -688,7 +731,8 @@
         "07-tea-party",
         "08-birthday"
       ],
-      "status": "classified-from-defaults-or-known-dynamic-writer; visibility policy pending owner review"
+      "visibility": "public-default",
+      "status": "classified; nested filtering policy pending owner review"
     },
     {
       "path": "guests[].image",
@@ -705,7 +749,8 @@
         "07-tea-party",
         "08-birthday"
       ],
-      "status": "classified-from-defaults-or-known-dynamic-writer; visibility policy pending owner review"
+      "visibility": "public-default",
+      "status": "classified; nested filtering policy pending owner review"
     },
     {
       "path": "guests[].intro",
@@ -722,7 +767,8 @@
         "07-tea-party",
         "08-birthday"
       ],
-      "status": "classified-from-defaults-or-known-dynamic-writer; visibility policy pending owner review"
+      "visibility": "public-default",
+      "status": "classified; nested filtering policy pending owner review"
     },
     {
       "path": "guests[].name",
@@ -739,7 +785,8 @@
         "07-tea-party",
         "08-birthday"
       ],
-      "status": "classified-from-defaults-or-known-dynamic-writer; visibility policy pending owner review"
+      "visibility": "public-default",
+      "status": "classified; nested filtering policy pending owner review"
     },
     {
       "path": "guests[].role",
@@ -756,7 +803,8 @@
         "07-tea-party",
         "08-birthday"
       ],
-      "status": "classified-from-defaults-or-known-dynamic-writer; visibility policy pending owner review"
+      "visibility": "public-default",
+      "status": "classified; nested filtering policy pending owner review"
     },
     {
       "path": "guests[].socialLabel",
@@ -773,7 +821,8 @@
         "07-tea-party",
         "08-birthday"
       ],
-      "status": "classified-from-defaults-or-known-dynamic-writer; visibility policy pending owner review"
+      "visibility": "public-default",
+      "status": "classified; nested filtering policy pending owner review"
     },
     {
       "path": "guests[].socialUrl",
@@ -790,7 +839,8 @@
         "07-tea-party",
         "08-birthday"
       ],
-      "status": "classified-from-defaults-or-known-dynamic-writer; visibility policy pending owner review"
+      "visibility": "public-default",
+      "status": "classified; nested filtering policy pending owner review"
     },
     {
       "path": "guests[].works",
@@ -807,7 +857,8 @@
         "07-tea-party",
         "08-birthday"
       ],
-      "status": "classified-from-defaults-or-known-dynamic-writer; visibility policy pending owner review"
+      "visibility": "public-default",
+      "status": "classified; nested filtering policy pending owner review"
     },
     {
       "path": "guide",
@@ -824,7 +875,8 @@
         "07-tea-party",
         "08-birthday"
       ],
-      "status": "classified-from-defaults-or-known-dynamic-writer; visibility policy pending owner review"
+      "visibility": "public-default",
+      "status": "classified; nested filtering policy pending owner review"
     },
     {
       "path": "guide.homeCount",
@@ -841,7 +893,8 @@
         "07-tea-party",
         "08-birthday"
       ],
-      "status": "classified-from-defaults-or-known-dynamic-writer; visibility policy pending owner review"
+      "visibility": "public-default",
+      "status": "classified; nested filtering policy pending owner review"
     },
     {
       "path": "guide.items",
@@ -858,7 +911,8 @@
         "07-tea-party",
         "08-birthday"
       ],
-      "status": "classified-from-defaults-or-known-dynamic-writer; visibility policy pending owner review"
+      "visibility": "public-default",
+      "status": "classified; nested filtering policy pending owner review"
     },
     {
       "path": "guide.items[].id",
@@ -875,7 +929,8 @@
         "07-tea-party",
         "08-birthday"
       ],
-      "status": "classified-from-defaults-or-known-dynamic-writer; visibility policy pending owner review"
+      "visibility": "public-default",
+      "status": "classified; nested filtering policy pending owner review"
     },
     {
       "path": "guide.items[].image",
@@ -889,7 +944,8 @@
         "04-creator-catalogue",
         "05-live-poster"
       ],
-      "status": "classified-from-defaults-or-known-dynamic-writer; visibility policy pending owner review"
+      "visibility": "public-default",
+      "status": "classified; nested filtering policy pending owner review"
     },
     {
       "path": "guide.items[].label",
@@ -906,7 +962,8 @@
         "07-tea-party",
         "08-birthday"
       ],
-      "status": "classified-from-defaults-or-known-dynamic-writer; visibility policy pending owner review"
+      "visibility": "public-default",
+      "status": "classified; nested filtering policy pending owner review"
     },
     {
       "path": "guide.items[].preset",
@@ -923,7 +980,8 @@
         "07-tea-party",
         "08-birthday"
       ],
-      "status": "classified-from-defaults-or-known-dynamic-writer; visibility policy pending owner review"
+      "visibility": "public-default",
+      "status": "classified; nested filtering policy pending owner review"
     },
     {
       "path": "guide.items[].text",
@@ -940,7 +998,8 @@
         "07-tea-party",
         "08-birthday"
       ],
-      "status": "classified-from-defaults-or-known-dynamic-writer; visibility policy pending owner review"
+      "visibility": "public-default",
+      "status": "classified; nested filtering policy pending owner review"
     },
     {
       "path": "guide.items[].title",
@@ -957,7 +1016,8 @@
         "07-tea-party",
         "08-birthday"
       ],
-      "status": "classified-from-defaults-or-known-dynamic-writer; visibility policy pending owner review"
+      "visibility": "public-default",
+      "status": "classified; nested filtering policy pending owner review"
     },
     {
       "path": "heroFocalDesktop",
@@ -974,7 +1034,8 @@
         "07-tea-party",
         "08-birthday"
       ],
-      "status": "classified-from-defaults-or-known-dynamic-writer; visibility policy pending owner review"
+      "visibility": "public-default",
+      "status": "classified; nested filtering policy pending owner review"
     },
     {
       "path": "heroFocalMobile",
@@ -991,7 +1052,8 @@
         "07-tea-party",
         "08-birthday"
       ],
-      "status": "classified-from-defaults-or-known-dynamic-writer; visibility policy pending owner review"
+      "visibility": "public-default",
+      "status": "classified; nested filtering policy pending owner review"
     },
     {
       "path": "heroImage",
@@ -1008,7 +1070,8 @@
         "07-tea-party",
         "08-birthday"
       ],
-      "status": "classified-from-defaults-or-known-dynamic-writer; visibility policy pending owner review"
+      "visibility": "public-default",
+      "status": "classified; nested filtering policy pending owner review"
     },
     {
       "path": "heroTitle1",
@@ -1025,7 +1088,8 @@
         "07-tea-party",
         "08-birthday"
       ],
-      "status": "classified-from-defaults-or-known-dynamic-writer; visibility policy pending owner review"
+      "visibility": "public-default",
+      "status": "classified; nested filtering policy pending owner review"
     },
     {
       "path": "heroTitle2",
@@ -1042,7 +1106,8 @@
         "07-tea-party",
         "08-birthday"
       ],
-      "status": "classified-from-defaults-or-known-dynamic-writer; visibility policy pending owner review"
+      "visibility": "public-default",
+      "status": "classified; nested filtering policy pending owner review"
     },
     {
       "path": "heroTitle3",
@@ -1059,7 +1124,8 @@
         "07-tea-party",
         "08-birthday"
       ],
-      "status": "classified-from-defaults-or-known-dynamic-writer; visibility policy pending owner review"
+      "visibility": "public-default",
+      "status": "classified; nested filtering policy pending owner review"
     },
     {
       "path": "heroTitleAccentColor",
@@ -1076,7 +1142,8 @@
         "07-tea-party",
         "08-birthday"
       ],
-      "status": "classified-from-defaults-or-known-dynamic-writer; visibility policy pending owner review"
+      "visibility": "public-default",
+      "status": "classified; nested filtering policy pending owner review"
     },
     {
       "path": "heroTitleColor",
@@ -1093,7 +1160,8 @@
         "07-tea-party",
         "08-birthday"
       ],
-      "status": "classified-from-defaults-or-known-dynamic-writer; visibility policy pending owner review"
+      "visibility": "public-default",
+      "status": "classified; nested filtering policy pending owner review"
     },
     {
       "path": "heroTitleSize",
@@ -1110,7 +1178,8 @@
         "07-tea-party",
         "08-birthday"
       ],
-      "status": "classified-from-defaults-or-known-dynamic-writer; visibility policy pending owner review"
+      "visibility": "public-default",
+      "status": "classified; nested filtering policy pending owner review"
     },
     {
       "path": "itasha",
@@ -1127,7 +1196,8 @@
         "07-tea-party",
         "08-birthday"
       ],
-      "status": "classified-from-defaults-or-known-dynamic-writer; visibility policy pending owner review"
+      "visibility": "public-default",
+      "status": "classified; nested filtering policy pending owner review"
     },
     {
       "path": "itasha.image",
@@ -1144,7 +1214,8 @@
         "07-tea-party",
         "08-birthday"
       ],
-      "status": "classified-from-defaults-or-known-dynamic-writer; visibility policy pending owner review"
+      "visibility": "public-default",
+      "status": "classified; nested filtering policy pending owner review"
     },
     {
       "path": "itasha.text",
@@ -1161,7 +1232,8 @@
         "07-tea-party",
         "08-birthday"
       ],
-      "status": "classified-from-defaults-or-known-dynamic-writer; visibility policy pending owner review"
+      "visibility": "public-default",
+      "status": "classified; nested filtering policy pending owner review"
     },
     {
       "path": "itasha.title",
@@ -1178,7 +1250,8 @@
         "07-tea-party",
         "08-birthday"
       ],
-      "status": "classified-from-defaults-or-known-dynamic-writer; visibility policy pending owner review"
+      "visibility": "public-default",
+      "status": "classified; nested filtering policy pending owner review"
     },
     {
       "path": "location",
@@ -1195,7 +1268,8 @@
         "07-tea-party",
         "08-birthday"
       ],
-      "status": "classified-from-defaults-or-known-dynamic-writer; visibility policy pending owner review"
+      "visibility": "public-default",
+      "status": "classified; nested filtering policy pending owner review"
     },
     {
       "path": "mobileHeroImage",
@@ -1212,7 +1286,8 @@
         "07-tea-party",
         "08-birthday"
       ],
-      "status": "classified-from-defaults-or-known-dynamic-writer; visibility policy pending owner review"
+      "visibility": "public-default",
+      "status": "classified; nested filtering policy pending owner review"
     },
     {
       "path": "modules",
@@ -1229,7 +1304,8 @@
         "07-tea-party",
         "08-birthday"
       ],
-      "status": "classified-from-defaults-or-known-dynamic-writer; visibility policy pending owner review"
+      "visibility": "public-default",
+      "status": "classified; nested filtering policy pending owner review"
     },
     {
       "path": "modules.activities",
@@ -1246,7 +1322,8 @@
         "07-tea-party",
         "08-birthday"
       ],
-      "status": "classified-from-defaults-or-known-dynamic-writer; visibility policy pending owner review"
+      "visibility": "public-default",
+      "status": "classified; nested filtering policy pending owner review"
     },
     {
       "path": "modules.booths",
@@ -1263,7 +1340,8 @@
         "07-tea-party",
         "08-birthday"
       ],
-      "status": "classified-from-defaults-or-known-dynamic-writer; visibility policy pending owner review"
+      "visibility": "public-default",
+      "status": "classified; nested filtering policy pending owner review"
     },
     {
       "path": "modules.community",
@@ -1280,7 +1358,8 @@
         "07-tea-party",
         "08-birthday"
       ],
-      "status": "classified-from-defaults-or-known-dynamic-writer; visibility policy pending owner review"
+      "visibility": "public-default",
+      "status": "classified; nested filtering policy pending owner review"
     },
     {
       "path": "modules.explore",
@@ -1291,7 +1370,8 @@
         "04-creator-catalogue",
         "05-live-poster"
       ],
-      "status": "classified-from-defaults-or-known-dynamic-writer; visibility policy pending owner review"
+      "visibility": "public-default",
+      "status": "classified; nested filtering policy pending owner review"
     },
     {
       "path": "modules.featuredActivities",
@@ -1301,7 +1381,8 @@
       "templates": [
         "05-live-poster"
       ],
-      "status": "classified-from-defaults-or-known-dynamic-writer; visibility policy pending owner review"
+      "visibility": "public-default",
+      "status": "classified; nested filtering policy pending owner review"
     },
     {
       "path": "modules.freewalk",
@@ -1318,7 +1399,8 @@
         "07-tea-party",
         "08-birthday"
       ],
-      "status": "classified-from-defaults-or-known-dynamic-writer; visibility policy pending owner review"
+      "visibility": "public-default",
+      "status": "classified; nested filtering policy pending owner review"
     },
     {
       "path": "modules.guests",
@@ -1335,7 +1417,8 @@
         "07-tea-party",
         "08-birthday"
       ],
-      "status": "classified-from-defaults-or-known-dynamic-writer; visibility policy pending owner review"
+      "visibility": "public-default",
+      "status": "classified; nested filtering policy pending owner review"
     },
     {
       "path": "modules.guide",
@@ -1352,7 +1435,8 @@
         "07-tea-party",
         "08-birthday"
       ],
-      "status": "classified-from-defaults-or-known-dynamic-writer; visibility policy pending owner review"
+      "visibility": "public-default",
+      "status": "classified; nested filtering policy pending owner review"
     },
     {
       "path": "modules.itasha",
@@ -1369,7 +1453,8 @@
         "07-tea-party",
         "08-birthday"
       ],
-      "status": "classified-from-defaults-or-known-dynamic-writer; visibility policy pending owner review"
+      "visibility": "public-default",
+      "status": "classified; nested filtering policy pending owner review"
     },
     {
       "path": "modules.ribbon",
@@ -1386,7 +1471,8 @@
         "07-tea-party",
         "08-birthday"
       ],
-      "status": "classified-from-defaults-or-known-dynamic-writer; visibility policy pending owner review"
+      "visibility": "public-default",
+      "status": "classified; nested filtering policy pending owner review"
     },
     {
       "path": "modules.sponsors",
@@ -1403,7 +1489,8 @@
         "07-tea-party",
         "08-birthday"
       ],
-      "status": "classified-from-defaults-or-known-dynamic-writer; visibility policy pending owner review"
+      "visibility": "public-default",
+      "status": "classified; nested filtering policy pending owner review"
     },
     {
       "path": "navigationUrl",
@@ -1420,7 +1507,8 @@
         "07-tea-party",
         "08-birthday"
       ],
-      "status": "classified-from-defaults-or-known-dynamic-writer; visibility policy pending owner review"
+      "visibility": "public-default",
+      "status": "classified; nested filtering policy pending owner review"
     },
     {
       "path": "participation",
@@ -1437,7 +1525,8 @@
         "07-tea-party",
         "08-birthday"
       ],
-      "status": "classified-from-defaults-or-known-dynamic-writer; visibility policy pending owner review"
+      "visibility": "public-default",
+      "status": "classified; nested filtering policy pending owner review"
     },
     {
       "path": "participation[].activityType",
@@ -1454,7 +1543,8 @@
         "07-tea-party",
         "08-birthday"
       ],
-      "status": "classified-from-defaults-or-known-dynamic-writer; visibility policy pending owner review"
+      "visibility": "public-default",
+      "status": "classified; nested filtering policy pending owner review"
     },
     {
       "path": "participation[].detail",
@@ -1470,7 +1560,8 @@
         "07-tea-party",
         "08-birthday"
       ],
-      "status": "classified-from-defaults-or-known-dynamic-writer; visibility policy pending owner review"
+      "visibility": "public-default",
+      "status": "classified; nested filtering policy pending owner review"
     },
     {
       "path": "participation[].guestIds",
@@ -1487,7 +1578,8 @@
         "07-tea-party",
         "08-birthday"
       ],
-      "status": "classified-from-defaults-or-known-dynamic-writer; visibility policy pending owner review"
+      "visibility": "public-default",
+      "status": "classified; nested filtering policy pending owner review"
     },
     {
       "path": "participation[].id",
@@ -1504,7 +1596,8 @@
         "07-tea-party",
         "08-birthday"
       ],
-      "status": "classified-from-defaults-or-known-dynamic-writer; visibility policy pending owner review"
+      "visibility": "public-default",
+      "status": "classified; nested filtering policy pending owner review"
     },
     {
       "path": "participation[].meta",
@@ -1521,7 +1614,8 @@
         "07-tea-party",
         "08-birthday"
       ],
-      "status": "classified-from-defaults-or-known-dynamic-writer; visibility policy pending owner review"
+      "visibility": "public-default",
+      "status": "classified; nested filtering policy pending owner review"
     },
     {
       "path": "participation[].participationMode",
@@ -1538,7 +1632,8 @@
         "07-tea-party",
         "08-birthday"
       ],
-      "status": "classified-from-defaults-or-known-dynamic-writer; visibility policy pending owner review"
+      "visibility": "public-default",
+      "status": "classified; nested filtering policy pending owner review"
     },
     {
       "path": "participation[].preset",
@@ -1555,7 +1650,8 @@
         "07-tea-party",
         "08-birthday"
       ],
-      "status": "classified-from-defaults-or-known-dynamic-writer; visibility policy pending owner review"
+      "visibility": "public-default",
+      "status": "classified; nested filtering policy pending owner review"
     },
     {
       "path": "participation[].requirements",
@@ -1571,7 +1667,8 @@
         "07-tea-party",
         "08-birthday"
       ],
-      "status": "classified-from-defaults-or-known-dynamic-writer; visibility policy pending owner review"
+      "visibility": "public-default",
+      "status": "classified; nested filtering policy pending owner review"
     },
     {
       "path": "participation[].rules",
@@ -1588,7 +1685,8 @@
         "07-tea-party",
         "08-birthday"
       ],
-      "status": "classified-from-defaults-or-known-dynamic-writer; visibility policy pending owner review"
+      "visibility": "public-default",
+      "status": "classified; nested filtering policy pending owner review"
     },
     {
       "path": "participation[].setlist",
@@ -1599,7 +1697,8 @@
         "05-live-poster",
         "06-band-live"
       ],
-      "status": "classified-from-defaults-or-known-dynamic-writer; visibility policy pending owner review"
+      "visibility": "public-default",
+      "status": "classified; nested filtering policy pending owner review"
     },
     {
       "path": "participation[].target",
@@ -1615,7 +1714,8 @@
         "07-tea-party",
         "08-birthday"
       ],
-      "status": "classified-from-defaults-or-known-dynamic-writer; visibility policy pending owner review"
+      "visibility": "public-default",
+      "status": "classified; nested filtering policy pending owner review"
     },
     {
       "path": "participation[].text",
@@ -1632,7 +1732,8 @@
         "07-tea-party",
         "08-birthday"
       ],
-      "status": "classified-from-defaults-or-known-dynamic-writer; visibility policy pending owner review"
+      "visibility": "public-default",
+      "status": "classified; nested filtering policy pending owner review"
     },
     {
       "path": "participation[].time",
@@ -1643,7 +1744,8 @@
         "05-live-poster",
         "06-band-live"
       ],
-      "status": "classified-from-defaults-or-known-dynamic-writer; visibility policy pending owner review"
+      "visibility": "public-default",
+      "status": "classified; nested filtering policy pending owner review"
     },
     {
       "path": "participation[].title",
@@ -1660,7 +1762,8 @@
         "07-tea-party",
         "08-birthday"
       ],
-      "status": "classified-from-defaults-or-known-dynamic-writer; visibility policy pending owner review"
+      "visibility": "public-default",
+      "status": "classified; nested filtering policy pending owner review"
     },
     {
       "path": "participation[].url",
@@ -1676,7 +1779,8 @@
         "07-tea-party",
         "08-birthday"
       ],
-      "status": "classified-from-defaults-or-known-dynamic-writer; visibility policy pending owner review"
+      "visibility": "public-default",
+      "status": "classified; nested filtering policy pending owner review"
     },
     {
       "path": "presentationProfile",
@@ -1693,7 +1797,8 @@
         "07-tea-party",
         "08-birthday"
       ],
-      "status": "classified-from-defaults-or-known-dynamic-writer; visibility policy pending owner review"
+      "visibility": "public-default",
+      "status": "classified; nested filtering policy pending owner review"
     },
     {
       "path": "presentationProfile.animationPage",
@@ -1704,7 +1809,8 @@
         "07-tea-party",
         "08-birthday"
       ],
-      "status": "classified-from-defaults-or-known-dynamic-writer; visibility policy pending owner review"
+      "visibility": "public-default",
+      "status": "classified; nested filtering policy pending owner review"
     },
     {
       "path": "presentationProfile.boothDetailHidePrice",
@@ -1714,7 +1820,8 @@
       "templates": [
         "03-creator-market"
       ],
-      "status": "classified-from-defaults-or-known-dynamic-writer; visibility policy pending owner review"
+      "visibility": "public-default",
+      "status": "classified; nested filtering policy pending owner review"
     },
     {
       "path": "presentationProfile.boothStreetField",
@@ -1725,7 +1832,8 @@
         "01-ip-only",
         "02-scrapbook"
       ],
-      "status": "classified-from-defaults-or-known-dynamic-writer; visibility policy pending owner review"
+      "visibility": "public-default",
+      "status": "classified; nested filtering policy pending owner review"
     },
     {
       "path": "presentationProfile.catalogueBook",
@@ -1735,7 +1843,8 @@
       "templates": [
         "04-creator-catalogue"
       ],
-      "status": "classified-from-defaults-or-known-dynamic-writer; visibility policy pending owner review"
+      "visibility": "public-default",
+      "status": "classified; nested filtering policy pending owner review"
     },
     {
       "path": "presentationProfile.clearLegacyBoothStreets",
@@ -1747,7 +1856,8 @@
         "02-scrapbook",
         "04-creator-catalogue"
       ],
-      "status": "classified-from-defaults-or-known-dynamic-writer; visibility policy pending owner review"
+      "visibility": "public-default",
+      "status": "classified; nested filtering policy pending owner review"
     },
     {
       "path": "presentationProfile.compactSponsorCard",
@@ -1757,7 +1867,8 @@
       "templates": [
         "03-creator-market"
       ],
-      "status": "classified-from-defaults-or-known-dynamic-writer; visibility policy pending owner review"
+      "visibility": "public-default",
+      "status": "classified; nested filtering policy pending owner review"
     },
     {
       "path": "presentationProfile.decorativeSectionOrbits",
@@ -1774,7 +1885,8 @@
         "07-tea-party",
         "08-birthday"
       ],
-      "status": "classified-from-defaults-or-known-dynamic-writer; visibility policy pending owner review"
+      "visibility": "public-default",
+      "status": "classified; nested filtering policy pending owner review"
     },
     {
       "path": "presentationProfile.entryAnimation",
@@ -1791,7 +1903,8 @@
         "07-tea-party",
         "08-birthday"
       ],
-      "status": "classified-from-defaults-or-known-dynamic-writer; visibility policy pending owner review"
+      "visibility": "public-default",
+      "status": "classified; nested filtering policy pending owner review"
     },
     {
       "path": "presentationProfile.entryAutoSkip",
@@ -1801,7 +1914,8 @@
       "templates": [
         "03-creator-market"
       ],
-      "status": "classified-from-defaults-or-known-dynamic-writer; visibility policy pending owner review"
+      "visibility": "public-default",
+      "status": "classified; nested filtering policy pending owner review"
     },
     {
       "path": "presentationProfile.entryImageKvOnly",
@@ -1811,7 +1925,8 @@
       "templates": [
         "03-creator-market"
       ],
-      "status": "classified-from-defaults-or-known-dynamic-writer; visibility policy pending owner review"
+      "visibility": "public-default",
+      "status": "classified; nested filtering policy pending owner review"
     },
     {
       "path": "presentationProfile.exportEntryPreview",
@@ -1821,7 +1936,8 @@
       "templates": [
         "04-creator-catalogue"
       ],
-      "status": "classified-from-defaults-or-known-dynamic-writer; visibility policy pending owner review"
+      "visibility": "public-default",
+      "status": "classified; nested filtering policy pending owner review"
     },
     {
       "path": "presentationProfile.featuredLimit",
@@ -1831,7 +1947,8 @@
       "templates": [
         "08-birthday"
       ],
-      "status": "classified-from-defaults-or-known-dynamic-writer; visibility policy pending owner review"
+      "visibility": "public-default",
+      "status": "classified; nested filtering policy pending owner review"
     },
     {
       "path": "presentationProfile.featuredSetlistMeta",
@@ -1841,7 +1958,8 @@
       "templates": [
         "06-band-live"
       ],
-      "status": "classified-from-defaults-or-known-dynamic-writer; visibility policy pending owner review"
+      "visibility": "public-default",
+      "status": "classified; nested filtering policy pending owner review"
     },
     {
       "path": "presentationProfile.featuredSortByTime",
@@ -1851,7 +1969,8 @@
       "templates": [
         "05-live-poster"
       ],
-      "status": "classified-from-defaults-or-known-dynamic-writer; visibility policy pending owner review"
+      "visibility": "public-default",
+      "status": "classified; nested filtering policy pending owner review"
     },
     {
       "path": "presentationProfile.floatingStickers",
@@ -1868,7 +1987,8 @@
         "07-tea-party",
         "08-birthday"
       ],
-      "status": "classified-from-defaults-or-known-dynamic-writer; visibility policy pending owner review"
+      "visibility": "public-default",
+      "status": "classified; nested filtering policy pending owner review"
     },
     {
       "path": "presentationProfile.guestHome",
@@ -1878,7 +1998,8 @@
       "templates": [
         "02-scrapbook"
       ],
-      "status": "classified-from-defaults-or-known-dynamic-writer; visibility policy pending owner review"
+      "visibility": "public-default",
+      "status": "classified; nested filtering policy pending owner review"
     },
     {
       "path": "presentationProfile.heroTitleInspector",
@@ -1888,7 +2009,8 @@
       "templates": [
         "04-creator-catalogue"
       ],
-      "status": "classified-from-defaults-or-known-dynamic-writer; visibility policy pending owner review"
+      "visibility": "public-default",
+      "status": "classified; nested filtering policy pending owner review"
     },
     {
       "path": "presentationProfile.hideBaseTicketPrice",
@@ -1898,7 +2020,8 @@
       "templates": [
         "03-creator-market"
       ],
-      "status": "classified-from-defaults-or-known-dynamic-writer; visibility policy pending owner review"
+      "visibility": "public-default",
+      "status": "classified; nested filtering policy pending owner review"
     },
     {
       "path": "presentationProfile.inlineNavigation",
@@ -1909,7 +2032,8 @@
         "05-live-poster",
         "06-band-live"
       ],
-      "status": "classified-from-defaults-or-known-dynamic-writer; visibility policy pending owner review"
+      "visibility": "public-default",
+      "status": "classified; nested filtering policy pending owner review"
     },
     {
       "path": "presentationProfile.mobileDock",
@@ -1926,7 +2050,8 @@
         "07-tea-party",
         "08-birthday"
       ],
-      "status": "classified-from-defaults-or-known-dynamic-writer; visibility policy pending owner review"
+      "visibility": "public-default",
+      "status": "classified; nested filtering policy pending owner review"
     },
     {
       "path": "presentationProfile.passportProgress",
@@ -1943,7 +2068,8 @@
         "07-tea-party",
         "08-birthday"
       ],
-      "status": "classified-from-defaults-or-known-dynamic-writer; visibility policy pending owner review"
+      "visibility": "public-default",
+      "status": "classified; nested filtering policy pending owner review"
     },
     {
       "path": "presentationProfile.productDirectoryLightbox",
@@ -1953,7 +2079,8 @@
       "templates": [
         "03-creator-market"
       ],
-      "status": "classified-from-defaults-or-known-dynamic-writer; visibility policy pending owner review"
+      "visibility": "public-default",
+      "status": "classified; nested filtering policy pending owner review"
     },
     {
       "path": "presentationProfile.productSpotlight",
@@ -1963,7 +2090,8 @@
       "templates": [
         "03-creator-market"
       ],
-      "status": "classified-from-defaults-or-known-dynamic-writer; visibility policy pending owner review"
+      "visibility": "public-default",
+      "status": "classified; nested filtering policy pending owner review"
     },
     {
       "path": "presentationProfile.quickAccess",
@@ -1980,7 +2108,8 @@
         "07-tea-party",
         "08-birthday"
       ],
-      "status": "classified-from-defaults-or-known-dynamic-writer; visibility policy pending owner review"
+      "visibility": "public-default",
+      "status": "classified; nested filtering policy pending owner review"
     },
     {
       "path": "presentationProfile.quickAccessHideTickets",
@@ -1990,7 +2119,8 @@
       "templates": [
         "02-scrapbook"
       ],
-      "status": "classified-from-defaults-or-known-dynamic-writer; visibility policy pending owner review"
+      "visibility": "public-default",
+      "status": "classified; nested filtering policy pending owner review"
     },
     {
       "path": "presentationProfile.ribbon",
@@ -2007,7 +2137,8 @@
         "07-tea-party",
         "08-birthday"
       ],
-      "status": "classified-from-defaults-or-known-dynamic-writer; visibility policy pending owner review"
+      "visibility": "public-default",
+      "status": "classified; nested filtering policy pending owner review"
     },
     {
       "path": "presentationProfile.scrollProgress",
@@ -2024,7 +2155,8 @@
         "07-tea-party",
         "08-birthday"
       ],
-      "status": "classified-from-defaults-or-known-dynamic-writer; visibility policy pending owner review"
+      "visibility": "public-default",
+      "status": "classified; nested filtering policy pending owner review"
     },
     {
       "path": "presentationProfile.streetSpotlight",
@@ -2034,7 +2166,8 @@
       "templates": [
         "03-creator-market"
       ],
-      "status": "classified-from-defaults-or-known-dynamic-writer; visibility policy pending owner review"
+      "visibility": "public-default",
+      "status": "classified; nested filtering policy pending owner review"
     },
     {
       "path": "presentationProfile.topScrollUsesSheet",
@@ -2044,7 +2177,8 @@
       "templates": [
         "06-band-live"
       ],
-      "status": "classified-from-defaults-or-known-dynamic-writer; visibility policy pending owner review"
+      "visibility": "public-default",
+      "status": "classified; nested filtering policy pending owner review"
     },
     {
       "path": "presentationProfile.updatesUnlimited",
@@ -2054,7 +2188,8 @@
       "templates": [
         "02-scrapbook"
       ],
-      "status": "classified-from-defaults-or-known-dynamic-writer; visibility policy pending owner review"
+      "visibility": "public-default",
+      "status": "classified; nested filtering policy pending owner review"
     },
     {
       "path": "presentationProfile.wideHero",
@@ -2064,7 +2199,8 @@
       "templates": [
         "02-scrapbook"
       ],
-      "status": "classified-from-defaults-or-known-dynamic-writer; visibility policy pending owner review"
+      "visibility": "public-default",
+      "status": "classified; nested filtering policy pending owner review"
     },
     {
       "path": "ribbonItems",
@@ -2081,7 +2217,8 @@
         "07-tea-party",
         "08-birthday"
       ],
-      "status": "classified-from-defaults-or-known-dynamic-writer; visibility policy pending owner review"
+      "visibility": "public-default",
+      "status": "classified; nested filtering policy pending owner review"
     },
     {
       "path": "ribbonItems[].id",
@@ -2098,7 +2235,8 @@
         "07-tea-party",
         "08-birthday"
       ],
-      "status": "classified-from-defaults-or-known-dynamic-writer; visibility policy pending owner review"
+      "visibility": "public-default",
+      "status": "classified; nested filtering policy pending owner review"
     },
     {
       "path": "ribbonItems[].text",
@@ -2115,7 +2253,8 @@
         "07-tea-party",
         "08-birthday"
       ],
-      "status": "classified-from-defaults-or-known-dynamic-writer; visibility policy pending owner review"
+      "visibility": "public-default",
+      "status": "classified; nested filtering policy pending owner review"
     },
     {
       "path": "schedule",
@@ -2132,7 +2271,8 @@
         "07-tea-party",
         "08-birthday"
       ],
-      "status": "classified-from-defaults-or-known-dynamic-writer; visibility policy pending owner review"
+      "visibility": "public-default",
+      "status": "classified; nested filtering policy pending owner review"
     },
     {
       "path": "schedule[].category",
@@ -2149,7 +2289,8 @@
         "07-tea-party",
         "08-birthday"
       ],
-      "status": "classified-from-defaults-or-known-dynamic-writer; visibility policy pending owner review"
+      "visibility": "public-default",
+      "status": "classified; nested filtering policy pending owner review"
     },
     {
       "path": "schedule[].day",
@@ -2166,7 +2307,8 @@
         "07-tea-party",
         "08-birthday"
       ],
-      "status": "classified-from-defaults-or-known-dynamic-writer; visibility policy pending owner review"
+      "visibility": "public-default",
+      "status": "classified; nested filtering policy pending owner review"
     },
     {
       "path": "schedule[].detail",
@@ -2183,7 +2325,8 @@
         "07-tea-party",
         "08-birthday"
       ],
-      "status": "classified-from-defaults-or-known-dynamic-writer; visibility policy pending owner review"
+      "visibility": "public-default",
+      "status": "classified; nested filtering policy pending owner review"
     },
     {
       "path": "schedule[].endTime",
@@ -2200,7 +2343,8 @@
         "07-tea-party",
         "08-birthday"
       ],
-      "status": "classified-from-defaults-or-known-dynamic-writer; visibility policy pending owner review"
+      "visibility": "public-default",
+      "status": "classified; nested filtering policy pending owner review"
     },
     {
       "path": "schedule[].guestIds",
@@ -2217,7 +2361,8 @@
         "07-tea-party",
         "08-birthday"
       ],
-      "status": "classified-from-defaults-or-known-dynamic-writer; visibility policy pending owner review"
+      "visibility": "public-default",
+      "status": "classified; nested filtering policy pending owner review"
     },
     {
       "path": "schedule[].id",
@@ -2234,7 +2379,8 @@
         "07-tea-party",
         "08-birthday"
       ],
-      "status": "classified-from-defaults-or-known-dynamic-writer; visibility policy pending owner review"
+      "visibility": "public-default",
+      "status": "classified; nested filtering policy pending owner review"
     },
     {
       "path": "schedule[].registrationUrl",
@@ -2251,7 +2397,8 @@
         "07-tea-party",
         "08-birthday"
       ],
-      "status": "classified-from-defaults-or-known-dynamic-writer; visibility policy pending owner review"
+      "visibility": "public-default",
+      "status": "classified; nested filtering policy pending owner review"
     },
     {
       "path": "schedule[].stage",
@@ -2268,7 +2415,8 @@
         "07-tea-party",
         "08-birthday"
       ],
-      "status": "classified-from-defaults-or-known-dynamic-writer; visibility policy pending owner review"
+      "visibility": "public-default",
+      "status": "classified; nested filtering policy pending owner review"
     },
     {
       "path": "schedule[].time",
@@ -2285,7 +2433,8 @@
         "07-tea-party",
         "08-birthday"
       ],
-      "status": "classified-from-defaults-or-known-dynamic-writer; visibility policy pending owner review"
+      "visibility": "public-default",
+      "status": "classified; nested filtering policy pending owner review"
     },
     {
       "path": "schedule[].title",
@@ -2302,7 +2451,8 @@
         "07-tea-party",
         "08-birthday"
       ],
-      "status": "classified-from-defaults-or-known-dynamic-writer; visibility policy pending owner review"
+      "visibility": "public-default",
+      "status": "classified; nested filtering policy pending owner review"
     },
     {
       "path": "seo",
@@ -2319,7 +2469,8 @@
         "07-tea-party",
         "08-birthday"
       ],
-      "status": "classified-from-defaults-or-known-dynamic-writer; visibility policy pending owner review"
+      "visibility": "public-default",
+      "status": "classified; nested filtering policy pending owner review"
     },
     {
       "path": "seo.canonical",
@@ -2336,7 +2487,8 @@
         "07-tea-party",
         "08-birthday"
       ],
-      "status": "classified-from-defaults-or-known-dynamic-writer; visibility policy pending owner review"
+      "visibility": "public-default",
+      "status": "classified; nested filtering policy pending owner review"
     },
     {
       "path": "seo.metaDescription",
@@ -2353,7 +2505,8 @@
         "07-tea-party",
         "08-birthday"
       ],
-      "status": "classified-from-defaults-or-known-dynamic-writer; visibility policy pending owner review"
+      "visibility": "public-default",
+      "status": "classified; nested filtering policy pending owner review"
     },
     {
       "path": "seo.ogDescription",
@@ -2370,7 +2523,8 @@
         "07-tea-party",
         "08-birthday"
       ],
-      "status": "classified-from-defaults-or-known-dynamic-writer; visibility policy pending owner review"
+      "visibility": "public-default",
+      "status": "classified; nested filtering policy pending owner review"
     },
     {
       "path": "seo.ogImage",
@@ -2387,7 +2541,8 @@
         "07-tea-party",
         "08-birthday"
       ],
-      "status": "classified-from-defaults-or-known-dynamic-writer; visibility policy pending owner review"
+      "visibility": "public-default",
+      "status": "classified; nested filtering policy pending owner review"
     },
     {
       "path": "seo.ogTitle",
@@ -2404,7 +2559,8 @@
         "07-tea-party",
         "08-birthday"
       ],
-      "status": "classified-from-defaults-or-known-dynamic-writer; visibility policy pending owner review"
+      "visibility": "public-default",
+      "status": "classified; nested filtering policy pending owner review"
     },
     {
       "path": "seo.pageTitle",
@@ -2421,7 +2577,8 @@
         "07-tea-party",
         "08-birthday"
       ],
-      "status": "classified-from-defaults-or-known-dynamic-writer; visibility policy pending owner review"
+      "visibility": "public-default",
+      "status": "classified; nested filtering policy pending owner review"
     },
     {
       "path": "socialLinks",
@@ -2438,7 +2595,8 @@
         "07-tea-party",
         "08-birthday"
       ],
-      "status": "classified-from-defaults-or-known-dynamic-writer; visibility policy pending owner review"
+      "visibility": "public-default",
+      "status": "classified; nested filtering policy pending owner review"
     },
     {
       "path": "socialLinks[].id",
@@ -2455,7 +2613,8 @@
         "07-tea-party",
         "08-birthday"
       ],
-      "status": "classified-from-defaults-or-known-dynamic-writer; visibility policy pending owner review"
+      "visibility": "public-default",
+      "status": "classified; nested filtering policy pending owner review"
     },
     {
       "path": "socialLinks[].image",
@@ -2470,7 +2629,8 @@
         "07-tea-party",
         "08-birthday"
       ],
-      "status": "classified-from-defaults-or-known-dynamic-writer; visibility policy pending owner review"
+      "visibility": "public-default",
+      "status": "classified; nested filtering policy pending owner review"
     },
     {
       "path": "socialLinks[].kind",
@@ -2485,7 +2645,8 @@
         "07-tea-party",
         "08-birthday"
       ],
-      "status": "classified-from-defaults-or-known-dynamic-writer; visibility policy pending owner review"
+      "visibility": "public-default",
+      "status": "classified; nested filtering policy pending owner review"
     },
     {
       "path": "socialLinks[].label",
@@ -2502,7 +2663,8 @@
         "07-tea-party",
         "08-birthday"
       ],
-      "status": "classified-from-defaults-or-known-dynamic-writer; visibility policy pending owner review"
+      "visibility": "public-default",
+      "status": "classified; nested filtering policy pending owner review"
     },
     {
       "path": "socialLinks[].note",
@@ -2519,7 +2681,8 @@
         "07-tea-party",
         "08-birthday"
       ],
-      "status": "classified-from-defaults-or-known-dynamic-writer; visibility policy pending owner review"
+      "visibility": "public-default",
+      "status": "classified; nested filtering policy pending owner review"
     },
     {
       "path": "socialLinks[].url",
@@ -2536,7 +2699,8 @@
         "07-tea-party",
         "08-birthday"
       ],
-      "status": "classified-from-defaults-or-known-dynamic-writer; visibility policy pending owner review"
+      "visibility": "public-default",
+      "status": "classified; nested filtering policy pending owner review"
     },
     {
       "path": "sponsors",
@@ -2553,7 +2717,8 @@
         "07-tea-party",
         "08-birthday"
       ],
-      "status": "classified-from-defaults-or-known-dynamic-writer; visibility policy pending owner review"
+      "visibility": "public-default",
+      "status": "classified; nested filtering policy pending owner review"
     },
     {
       "path": "sticker1",
@@ -2570,7 +2735,8 @@
         "07-tea-party",
         "08-birthday"
       ],
-      "status": "classified-from-defaults-or-known-dynamic-writer; visibility policy pending owner review"
+      "visibility": "public-default",
+      "status": "classified; nested filtering policy pending owner review"
     },
     {
       "path": "sticker2",
@@ -2587,7 +2753,8 @@
         "07-tea-party",
         "08-birthday"
       ],
-      "status": "classified-from-defaults-or-known-dynamic-writer; visibility policy pending owner review"
+      "visibility": "public-default",
+      "status": "classified; nested filtering policy pending owner review"
     },
     {
       "path": "sticker3",
@@ -2604,7 +2771,8 @@
         "07-tea-party",
         "08-birthday"
       ],
-      "status": "classified-from-defaults-or-known-dynamic-writer; visibility policy pending owner review"
+      "visibility": "public-default",
+      "status": "classified; nested filtering policy pending owner review"
     },
     {
       "path": "tagline",
@@ -2621,7 +2789,8 @@
         "07-tea-party",
         "08-birthday"
       ],
-      "status": "classified-from-defaults-or-known-dynamic-writer; visibility policy pending owner review"
+      "visibility": "public-default",
+      "status": "classified; nested filtering policy pending owner review"
     },
     {
       "path": "templateAppearance.<templateId>.heroTitleAccentColor",
@@ -2631,7 +2800,8 @@
       "templates": [
         "dynamic-from-template-draft"
       ],
-      "status": "classified-from-defaults-or-known-dynamic-writer; visibility policy pending owner review"
+      "visibility": "historical-appearance",
+      "status": "classified; nested filtering policy pending owner review"
     },
     {
       "path": "templateAppearance.<templateId>.heroTitleColor",
@@ -2641,7 +2811,8 @@
       "templates": [
         "dynamic-from-template-draft"
       ],
-      "status": "classified-from-defaults-or-known-dynamic-writer; visibility policy pending owner review"
+      "visibility": "historical-appearance",
+      "status": "classified; nested filtering policy pending owner review"
     },
     {
       "path": "templateAppearance.<templateId>.heroTitleSize",
@@ -2651,7 +2822,8 @@
       "templates": [
         "dynamic-from-template-draft"
       ],
-      "status": "classified-from-defaults-or-known-dynamic-writer; visibility policy pending owner review"
+      "visibility": "historical-appearance",
+      "status": "classified; nested filtering policy pending owner review"
     },
     {
       "path": "templateAppearance.<templateId>.paletteColor",
@@ -2661,7 +2833,8 @@
       "templates": [
         "dynamic-from-template-draft"
       ],
-      "status": "classified-from-defaults-or-known-dynamic-writer; visibility policy pending owner review"
+      "visibility": "historical-appearance",
+      "status": "classified; nested filtering policy pending owner review"
     },
     {
       "path": "templateAppearance.<templateId>.theme",
@@ -2671,7 +2844,8 @@
       "templates": [
         "dynamic-from-template-draft"
       ],
-      "status": "classified-from-defaults-or-known-dynamic-writer; visibility policy pending owner review"
+      "visibility": "historical-appearance",
+      "status": "classified; nested filtering policy pending owner review"
     },
     {
       "path": "templateId",
@@ -2687,7 +2861,8 @@
         "07-tea-party",
         "08-birthday"
       ],
-      "status": "classified-from-defaults-or-known-dynamic-writer; visibility policy pending owner review"
+      "visibility": "public-default",
+      "status": "classified; nested filtering policy pending owner review"
     },
     {
       "path": "theme",
@@ -2704,7 +2879,8 @@
         "07-tea-party",
         "08-birthday"
       ],
-      "status": "classified-from-defaults-or-known-dynamic-writer; visibility policy pending owner review"
+      "visibility": "public-default",
+      "status": "classified; nested filtering policy pending owner review"
     },
     {
       "path": "ticketLinkLabel",
@@ -2721,7 +2897,8 @@
         "07-tea-party",
         "08-birthday"
       ],
-      "status": "classified-from-defaults-or-known-dynamic-writer; visibility policy pending owner review"
+      "visibility": "public-default",
+      "status": "classified; nested filtering policy pending owner review"
     },
     {
       "path": "tickets",
@@ -2738,7 +2915,8 @@
         "07-tea-party",
         "08-birthday"
       ],
-      "status": "classified-from-defaults-or-known-dynamic-writer; visibility policy pending owner review"
+      "visibility": "public-default",
+      "status": "classified; nested filtering policy pending owner review"
     },
     {
       "path": "tickets[].gift",
@@ -2755,7 +2933,8 @@
         "07-tea-party",
         "08-birthday"
       ],
-      "status": "classified-from-defaults-or-known-dynamic-writer; visibility policy pending owner review"
+      "visibility": "public-default",
+      "status": "classified; nested filtering policy pending owner review"
     },
     {
       "path": "tickets[].id",
@@ -2772,7 +2951,8 @@
         "07-tea-party",
         "08-birthday"
       ],
-      "status": "classified-from-defaults-or-known-dynamic-writer; visibility policy pending owner review"
+      "visibility": "public-default",
+      "status": "classified; nested filtering policy pending owner review"
     },
     {
       "path": "tickets[].image",
@@ -2789,7 +2969,8 @@
         "07-tea-party",
         "08-birthday"
       ],
-      "status": "classified-from-defaults-or-known-dynamic-writer; visibility policy pending owner review"
+      "visibility": "public-default",
+      "status": "classified; nested filtering policy pending owner review"
     },
     {
       "path": "tickets[].name",
@@ -2806,7 +2987,8 @@
         "07-tea-party",
         "08-birthday"
       ],
-      "status": "classified-from-defaults-or-known-dynamic-writer; visibility policy pending owner review"
+      "visibility": "public-default",
+      "status": "classified; nested filtering policy pending owner review"
     },
     {
       "path": "tickets[].note",
@@ -2823,7 +3005,8 @@
         "07-tea-party",
         "08-birthday"
       ],
-      "status": "classified-from-defaults-or-known-dynamic-writer; visibility policy pending owner review"
+      "visibility": "public-default",
+      "status": "classified; nested filtering policy pending owner review"
     },
     {
       "path": "tickets[].price",
@@ -2840,7 +3023,8 @@
         "07-tea-party",
         "08-birthday"
       ],
-      "status": "classified-from-defaults-or-known-dynamic-writer; visibility policy pending owner review"
+      "visibility": "public-default",
+      "status": "classified; nested filtering policy pending owner review"
     },
     {
       "path": "ticketUrl",
@@ -2857,7 +3041,8 @@
         "07-tea-party",
         "08-birthday"
       ],
-      "status": "classified-from-defaults-or-known-dynamic-writer; visibility policy pending owner review"
+      "visibility": "public-default",
+      "status": "classified; nested filtering policy pending owner review"
     },
     {
       "path": "updates",
@@ -2874,7 +3059,8 @@
         "07-tea-party",
         "08-birthday"
       ],
-      "status": "classified-from-defaults-or-known-dynamic-writer; visibility policy pending owner review"
+      "visibility": "public-default",
+      "status": "classified; nested filtering policy pending owner review"
     },
     {
       "path": "updates[].date",
@@ -2891,7 +3077,8 @@
         "07-tea-party",
         "08-birthday"
       ],
-      "status": "classified-from-defaults-or-known-dynamic-writer; visibility policy pending owner review"
+      "visibility": "public-default",
+      "status": "classified; nested filtering policy pending owner review"
     },
     {
       "path": "updates[].id",
@@ -2908,7 +3095,8 @@
         "07-tea-party",
         "08-birthday"
       ],
-      "status": "classified-from-defaults-or-known-dynamic-writer; visibility policy pending owner review"
+      "visibility": "public-default",
+      "status": "classified; nested filtering policy pending owner review"
     },
     {
       "path": "updates[].target",
@@ -2925,7 +3113,8 @@
         "07-tea-party",
         "08-birthday"
       ],
-      "status": "classified-from-defaults-or-known-dynamic-writer; visibility policy pending owner review"
+      "visibility": "public-default",
+      "status": "classified; nested filtering policy pending owner review"
     },
     {
       "path": "updates[].title",
@@ -2942,7 +3131,8 @@
         "07-tea-party",
         "08-birthday"
       ],
-      "status": "classified-from-defaults-or-known-dynamic-writer; visibility policy pending owner review"
+      "visibility": "public-default",
+      "status": "classified; nested filtering policy pending owner review"
     },
     {
       "path": "venueMap",
@@ -2959,7 +3149,8 @@
         "07-tea-party",
         "08-birthday"
       ],
-      "status": "classified-from-defaults-or-known-dynamic-writer; visibility policy pending owner review"
+      "visibility": "public-default",
+      "status": "classified; nested filtering policy pending owner review"
     },
     {
       "path": "venueMap.image",
@@ -2976,7 +3167,8 @@
         "07-tea-party",
         "08-birthday"
       ],
-      "status": "classified-from-defaults-or-known-dynamic-writer; visibility policy pending owner review"
+      "visibility": "public-default",
+      "status": "classified; nested filtering policy pending owner review"
     },
     {
       "path": "venueMap.links",
@@ -2993,7 +3185,8 @@
         "07-tea-party",
         "08-birthday"
       ],
-      "status": "classified-from-defaults-or-known-dynamic-writer; visibility policy pending owner review"
+      "visibility": "public-default",
+      "status": "classified; nested filtering policy pending owner review"
     },
     {
       "path": "venueMap.links[].id",
@@ -3008,7 +3201,8 @@
         "07-tea-party",
         "08-birthday"
       ],
-      "status": "classified-from-defaults-or-known-dynamic-writer; visibility policy pending owner review"
+      "visibility": "public-default",
+      "status": "classified; nested filtering policy pending owner review"
     },
     {
       "path": "venueMap.links[].itemId",
@@ -3023,7 +3217,8 @@
         "07-tea-party",
         "08-birthday"
       ],
-      "status": "classified-from-defaults-or-known-dynamic-writer; visibility policy pending owner review"
+      "visibility": "public-default",
+      "status": "classified; nested filtering policy pending owner review"
     },
     {
       "path": "venueMap.links[].itemType",
@@ -3038,7 +3233,8 @@
         "07-tea-party",
         "08-birthday"
       ],
-      "status": "classified-from-defaults-or-known-dynamic-writer; visibility policy pending owner review"
+      "visibility": "public-default",
+      "status": "classified; nested filtering policy pending owner review"
     },
     {
       "path": "venueMap.links[].label",
@@ -3053,7 +3249,8 @@
         "07-tea-party",
         "08-birthday"
       ],
-      "status": "classified-from-defaults-or-known-dynamic-writer; visibility policy pending owner review"
+      "visibility": "public-default",
+      "status": "classified; nested filtering policy pending owner review"
     },
     {
       "path": "venueMap.links[].target",
@@ -3068,7 +3265,8 @@
         "07-tea-party",
         "08-birthday"
       ],
-      "status": "classified-from-defaults-or-known-dynamic-writer; visibility policy pending owner review"
+      "visibility": "public-default",
+      "status": "classified; nested filtering policy pending owner review"
     }
   ]
 }
