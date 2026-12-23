@@ -74,3 +74,13 @@ test('mode handoff falls back to parent memory when sessionStorage quota is exce
   await page.locator('#liveFrame').evaluate(iframe=>iframe.contentWindow.postMessage({type:'OE_SET_MODE',mode:'edit'},location.origin));
   await expect(frame.locator('html')).toHaveClass(/oe-edit/);
 });
+
+test('OE_HIDE_ENTRY_PREVIEW updates the parent-memory fallback through the same store API', async ({page}) => {
+  await page.goto('/studio/?template=01-ip-only&project=mode-handoff-memory-update');
+  const frame=page.frameLocator('#liveFrame');
+  await expect(frame.locator('.hero')).toBeVisible();
+  await page.evaluate(()=>{window['__oeModeHandoff:liveFrame']={mode:'preview',entryHidden:false,state:{eventName:'x'}}});
+  await page.locator('#liveFrame').evaluate(iframe=>iframe.contentWindow.postMessage({type:'OE_HIDE_ENTRY_PREVIEW'},location.origin));
+  await expect.poll(()=>page.evaluate(()=>window['__oeModeHandoff:liveFrame']?.entryHidden)).toBe(true);
+  expect(await page.evaluate(()=>window['__oeModeHandoff:liveFrame'].state.eventName)).toBe('x');
+});

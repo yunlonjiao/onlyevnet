@@ -1869,3 +1869,11 @@
 - 字体加载慢：仓库studio范围内未发现 `@font-face` / `fonts.googleapis` / `font-display` 声明，模板用系统字体，无独立慢速WebFont场景可注入；作为环境边界记录，不声称做了慢字体测试。
 - Firefox安装再次到100%（104.4MiB）后解压停滞无executable，已取消；WebKit未安装。跨浏览器/真机仍未验证。
 - 附带验证：此单测新增仅动测试文件，前次完整门禁记录为 browser451/unit227/cloud74；新增该项后浏览器总数为452（未重跑全量）。
+## 157. 第3项 · 模式切换数据传递统一 Handoff Store（2026-12-23）
+
+- 新增 `studio/renderer/mode-handoff.js`：`createModeHandoffStore({sessionStorage,parent,slot})` 提供统一 write/update/consume/peek；
+  正常 sessionStorage，quota失败回退同源父页面内存；slot（iframe id/liveFrame）隔离多个预览 iframe，内存键 `__oeModeHandoff:<slot>`。
+- `main.js` 所有模式切换读写改为调用 store：switchFrameMode write，启动 consume，OE_HIDE_ENTRY_PREVIEW update；移除分散的 sessionStorage/父内存分支。
+- 新增 unit `mode-handoff-store.test.mjs` 3项：正常路径 update/consume、内存fallback update/consume、两 iframe slot互不覆盖。
+- 浏览器 visitor-mode-handoff 扩至3项：原焦点选区、quota大项目、OE_HIDE_ENTRY_PREVIEW 经父内存 fallback 正确置 entryHidden且保留 state；3 passed。
+- typecheck通过；unit **230通过**。未跑全量浏览器（前基线452，本次+1项→预计453）。

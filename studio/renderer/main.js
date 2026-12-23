@@ -29,14 +29,14 @@ import {setupHomeMotion as createHomeMotion} from '/studio/renderer/home-motion.
 import {createPageRenderer} from './page-renderer.js';
 import {createPageStateRenderer} from './page-state-renderer.js';
 import {visitorSnapshot} from '/studio/shared/visitor-snapshot.js';
+import {createModeHandoffStore,EDIT_CONTEXT_KEY} from './mode-handoff.js';
 
 try{history.scrollRestoration='manual'}catch(error){console.warn('[OnlyEvent]',error)}
 
 
 const ORIGIN=location.origin;
 const visitorOnly=new URLSearchParams(location.search).get('visitorPreview')==='1';
-const MODE_SWITCH_KEY='oe-frame-mode-switch-v1';
-const EDIT_CONTEXT_KEY='oe-frame-edit-context-v1';
+const handoffStore=createModeHandoffStore({sessionStorage:window.sessionStorage,parent:window.parent,slot:window.frameElement?.id||'liveFrame'});
 let state={},mode='edit',entryPreviewTimer=0;
 const send=m=>parent.postMessage(m,ORIGIN);
 const runtimeWindow=/** @type {Window & typeof globalThis & {__oeRenderLoadId?:number}} */(window);
@@ -216,10 +216,7 @@ async function handleMessage(m){
   if(m.type==='OE_PREVIEW_ENTRY')previewEntry({play:!!m.play});
   if(m.type==='OE_HIDE_ENTRY_PREVIEW'){
     hideEntryPreview();
-    try{
-      const raw=sessionStorage.getItem(MODE_SWITCH_KEY);
-      if(raw){const handoff=JSON.parse(raw);handoff.entryHidden=true;sessionStorage.setItem(MODE_SWITCH_KEY,JSON.stringify(handoff))}
-    }catch(error){console.warn('[OnlyEvent]',error)}
+    handoffStore.update({entryHidden:true});
   }
   if(m.type==='OE_SHOW_PAGE'){router.showPage(m.page||'home');requestAnimationFrame(setupHomeMotion)}
   if(m.type==='OE_EXPORT_HTML')buildStandaloneHtml().then(html=>send({type:'OE_EXPORT_HTML_RESULT',html})).catch(err=>console.error('[OnlyEvent export]',err));
@@ -257,15 +254,7 @@ function switchFrameMode(nextMode){
     }
   }catch(error){console.warn('[OnlyEvent]',error);return}
   const handoff={state,mode:nextMode,page,scrollY,entryHidden:false,editContext};
-  let stored=false;
-  try{sessionStorage.setItem(MODE_SWITCH_KEY,JSON.stringify(handoff));stored=true}
-  catch(error){
-    console.warn('[OnlyEvent]',error);
-    // 25B fallback: same-origin editor parent keeps the handoff in memory for
-    // quota-exceeded large IndexedDB projects. Normal projects keep the
-    // sessionStorage path unchanged.
-    try{if(window.parent!==window){/** @type {any} */(window.parent).__oeModeHandoff=handoff;stored=true}}catch(memoryError){console.warn('[OnlyEvent]',memoryError)}
-  }
+  const stored=!!handoffStore.write(handoff);
   if(!stored)return;
   const url=new URL(location.href);
   if(nextMode==='preview')url.searchParams.set('visitorPreview','1');else url.searchParams.delete('visitorPreview');
@@ -331,14 +320,7 @@ function restoreFocusContext(context){
   }catch(error){console.warn('[OnlyEvent]',error)}
 }
 try{
-  let handoff=null;
-  const raw=sessionStorage.getItem(MODE_SWITCH_KEY);
-  if(raw){
-    sessionStorage.removeItem(MODE_SWITCH_KEY);
-    handoff=JSON.parse(raw);
-  }else{
-    try{const owner=window.parent!==window?/** @type {any} */(window.parent):null;if(owner?.__oeModeHandoff){handoff=owner.__oeModeHandoff;delete owner.__oeModeHandoff}}catch(memoryError){console.warn('[OnlyEvent]',memoryError)}
-  }
+  const handoff=handoffStore.consume();
   if(handoff?.state){
       messageQueue=messageQueue.then(()=>handleMessage({type:'OE_INIT_STATE',state:handoff.state,mode:handoff.mode||'preview',page:handoff.page||'home'})).then(async()=>{
         if(handoff.mode==='preview'&&visitorOnly){
