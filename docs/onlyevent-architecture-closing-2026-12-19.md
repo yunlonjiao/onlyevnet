@@ -1808,3 +1808,11 @@
 - 结论：剩余 CLS 首屏跳动的主因是可选 Product Spotlight feature 异步动态 import 后向静态占位容器填充卡片，导致 layout shift；非更新公告隐藏，也非 read-type（pill 修复已将类型部分移除）。
 - 可能的修复方向（待评审/验证）：为 spotlight 容器预留不随动画变化的 intrinsic/min-height，或让 spotlight 在首帧前挂载（需评估 feature chunk 加载成本/不能延迟整页或动画），不得简单隐藏整页。
 - 32A 仍未修复完成，当前 CLS≈0.3005；保留 ready 后 CLS 守护，初始完整阶段测试目标<0.1尚未达到。
+## 148. 32A 根因细化 · 03 首屏累计下移来自异步 product-tiles feature（2026-12-23）
+
+- 逐帧 rect 对比确认：t119 `.cm-cols` 2585 → t137 3567；增长主体 `.cm-market-grid` 24→910、`.cm-market-right` 12→649；
+  `.cm-spotlight` 80→966。最终 DOM 中 `.updates-strip`/section 被下推，而非隐藏。
+- template03 body 初始 `[data-oe-mount="product-tiles"]` 为空；`features.js` 动态 import street-spotlight/product-spotlight 后 mountProductTiles 填充卡片。
+  这解释了恢复未识别 style 时的 cumulative shift。
+- 后续修复应在不延迟整页/不延长动画前提：为 product-tiles 在首绘前提供同尺寸骨架或首帧同步挂载，需结合无商品项目避免反向跳动。
+- 当前 CLS≈0.3005，未达<0.1；测试仍只覆盖 ready 后稳定，初始阶段完整测试仍待补。
