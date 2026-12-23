@@ -8,35 +8,35 @@
   "templates": {
     "01-ip-only": {
       "cls": 0,
-      "readyMs": 319
+      "readyMs": 335
     },
     "02-scrapbook": {
       "cls": 0,
-      "readyMs": 337
+      "readyMs": 335
     },
     "03-creator-market": {
-      "cls": 0.3005,
-      "readyMs": 292
-    },
-    "04-creator-catalogue": {
-      "cls": 0,
-      "readyMs": 197
-    },
-    "05-live-poster": {
-      "cls": 0,
-      "readyMs": 342
-    },
-    "06-band-live": {
-      "cls": 0.0002,
-      "readyMs": 317
-    },
-    "07-tea-party": {
       "cls": 0,
       "readyMs": 285
     },
+    "04-creator-catalogue": {
+      "cls": 0,
+      "readyMs": 179
+    },
+    "05-live-poster": {
+      "cls": 0,
+      "readyMs": 317
+    },
+    "06-band-live": {
+      "cls": 0.0002,
+      "readyMs": 304
+    },
+    "07-tea-party": {
+      "cls": 0,
+      "readyMs": 294
+    },
     "08-birthday": {
       "cls": 0,
-      "readyMs": 319
+      "readyMs": 304
     }
   }
 }

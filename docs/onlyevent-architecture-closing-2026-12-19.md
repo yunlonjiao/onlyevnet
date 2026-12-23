@@ -1821,3 +1821,12 @@
 - 新增 `quality/scripts/measure-initial-cls.mjs` + `npm run measure:initial-cls`，从导航开始通过 PerformanceObserver(buffered) 统计到 visitorReady 后800ms；输出 `tools/visitor-initial-cls.json`。
 - 390x844 基线：01/02/04/05/07/08 CLS=0，06=0.0002，03=**0.3005**；readyMs 约197–342ms。
 - 仍未达到03目标<0.1；脚本只测量基线，没有放宽/替代 ready 后 `visitor-animation-cls` 断言。
+## 150. 32A/32B 修复 · 03 首屏 CLS 从 0.3005 降到 0（2026-12-23）
+
+- 根因：template03 body 的 product-tiles 空容器在异步 street/product-spotlight feature 挂载前先被绘制，挂载后 cm-market-right 649px + street-card上方布局使 cm-market-right 顶 y471→720；累计位移约0.3005。
+- 修复（不改最终美术/不延迟整页/不延长动画）：
+  - body.js 为 product-tiles 预置 6 个 `.cm-tile` 骨架；pageRenderer.mountTemplate 接收 seedState，按项目实际 product 数量在首绘前裁剪 skeleton（0个保持空，避免无商品反向跳动）；main INIT/REPLACE 传入 state。
+  - template03 overrideStyle 在 mobile 的 `.cm-market-grid:not(.no-street) .cm-market-left[data-oe-mount="street-card"]:empty` 预留 249px（final card height），无street时规则不生效。
+- 实测 `quality/scripts/measure-initial-cls.mjs` 390x844：03 CLS 0.3005→**0**；全8模板：01/02/04/05/07/08=0，06≈0.0002，03=0。
+- 新增强制测试 `visitor-animation-cls-initial.spec.mjs`：8模板 from navigation through ready+800ms 初始 CLS <0.1，**8 passed**；原 ready 后 CLS 守护保留。
+- 验证：visual-baseline 16 passed（53 screenshots），CSS baseline recaptured（03 runtimeStyleBytes 变化、computed不变），unit221。新增初始CLS 8 tests后浏览器总数为449（未重跑全量）。

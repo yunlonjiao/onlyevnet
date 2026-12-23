@@ -55,7 +55,7 @@ export function createPageRenderer({visitorOnly=false}={}){
     });
     imageObserver.observe(document.body,{childList:true,subtree:true});
   }
-  async function mountTemplate(templateId=DEFAULT_TEMPLATE_ID){
+  async function mountTemplate(templateId=DEFAULT_TEMPLATE_ID,seedState=null){
     const next=getTemplatePreview(templateId);
     if(currentTemplateId===next.id&&document.body.children.length)return;
     currentTemplateId=next.id;currentPreview=next;syncCoreCss();
@@ -90,6 +90,13 @@ export function createPageRenderer({visitorOnly=false}={}){
     });
     runtimeStyle.textContent=mountedCss;
     document.body.innerHTML=currentPreview.body.replace('这不是后台功能，而是一种前台视觉表达。主办方只需要配置哪些企划需要展示，网站负责把它做得像活动场刊。','');
+    const tileSkeleton=document.querySelector('[data-oe-mount="product-tiles"]');
+    const skeletonTiles=tileSkeleton?.querySelectorAll(':scope > .cm-tile[aria-hidden="true"]')||[];
+    if(skeletonTiles.length&&seedState){
+      const productCount=(seedState.booths||[]).reduce((count,booth)=>count+(booth.products?.length||0),0);
+      const wanted=Math.min(skeletonTiles.length,productCount);
+      [...skeletonTiles].slice(wanted).forEach(tile=>tile.remove());
+    }
     optimizeImages();
     if(needsMobileTemplateCss(next.id))document.querySelectorAll('.tp-site').forEach(site=>site.classList.remove('tp-nav-final','tp-nav-clean','tp-inner-clean','tp-breathe','tp-nav-last','tp-nav-last2','tp-nav-wide','tp-nav-tall','tp-tight-nav'));
     const sponsorSection=document.querySelector('.sponsors')?.closest('section');if(sponsorSection)sponsorSection.id='sponsors';
