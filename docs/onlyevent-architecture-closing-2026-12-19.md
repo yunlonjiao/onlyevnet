@@ -1845,3 +1845,8 @@
 - 完整项目对象/未知字段不删除、持久化与数据库格式不变；`visitorSnapshot` 不反向修改项目。
 - 测试：新增对象契约保留/未知字段剔除外访/源不变、模板切换 01红→03蓝→03绿→预览取绿且无01历史→切回01恢复红→切回03保留绿；G13–G20一致性检查 unit新增6项。unit **227通过**等（待全量确认；前次223，新增 consistency 4? 实际见下轮）。
 - 审计脚本 probe 现 nestedUnknownStillPresent=false、historicalAppearanceStillPresent=false。
+## 153. 32A 审核后 · 多宽度 CLS 矩阵暴露 768px 回归（2026-12-23）
+
+- 实测 template03 初始CLS：320 0.0106、360 0.0035、375 0.0015、390 0、412 0.0014、430 0.0021、1440 0.0493，均<0.1；**768=0.2647 未通过**（3次复现稳定）。
+- 768 shift sources: `.meta` pills + `.cm-market-right` previous h313→0；ready 后人工重建同骨架高度=最终543.875，说明需进一步定位首绘前CSS/字体时序，当前249px规则只覆盖mobile(max720)，不能假设全宽度安全。
+- 结果写入 `tools/visitor-cls-width-matrix.json`。未放宽通过标准；宽度专项测试/多商品数量/街区/字体慢/图片失败仍待补。
