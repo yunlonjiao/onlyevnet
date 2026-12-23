@@ -1697,3 +1697,8 @@
 - 初次运行暴露 04 catalogue 的 gate 由真实 click 等待稳定性超时；改为程序化 click，并等 loader 获 hide class（保持 7s 超时），全部通过。
 - 验证：新 spec **4 passed**；05–08 defaults entryAnimation.enabled=false（无 loader 入场可重播）。
 - 29B 仍有：03/04/05–08 的 carousel/catalogue/spotlight/street/map 逐帧/录屏与 CLS 专项未全完成。
+## 131. 23A/23B 收口决策 · 保留 DOM clone，行为已状态无关（2026-12-23）
+
+- 评审的原话建议是先建立“同项目在编辑首页/嘉宾/摊位搜索/选区/抽屉/手机与桌面编辑”导出结构一致的测试，再决定是否完全移除 DOM clone，避免为形式引入渲染成本。
+- 已建立 export-editor-state-parity spec、修复两类真实状态泄漏（页面 hidden、搜索结果）、全量 visual/export 回归通过。
+- 基于此决定保留 canonical DOM-clone exporter（不是未完成 TODO）：当前只读快照规范化后输出不再依赖编辑器当前页面/选区/搜索/inspector；没有证据表明另建 renderer 会带来收益，反而增加分歧风险。23A/23B 以“状态无关导出 + 一致性验收”收口。

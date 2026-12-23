@@ -31,7 +31,11 @@ documents are append-only, not silently rewritten.
   `cloud/scripts/build-visitor-runtime.mjs`.
 - Preview/export canonical DOM cleanup lives in `studio/renderer/export-body.js`;
   export parity across editor page/search/focus/inspector/mobile states is
-  covered by `export-editor-state-parity.spec.mjs`.
+  covered by `export-editor-state-parity.spec.mjs`. The reviewed decision is
+  to keep the DOM-clone exporter because the canonicalized output is now
+  state-independent and a second renderer would add maintenance/render cost
+  without evidence of benefit (the reviewer explicitly recommended testing
+  before deciding whether to remove the clone).
 - Mode switch normal path remains sessionStorage + iframe reload. Quota-exceeded
   large IndexedDB projects use same-origin parent-memory handoff fallback.
   Same-document in-place switching is still an unlanded optimization.
