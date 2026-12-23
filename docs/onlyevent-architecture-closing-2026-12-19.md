@@ -1877,3 +1877,8 @@
 - 新增 unit `mode-handoff-store.test.mjs` 3项：正常路径 update/consume、内存fallback update/consume、两 iframe slot互不覆盖。
 - 浏览器 visitor-mode-handoff 扩至3项：原焦点选区、quota大项目、OE_HIDE_ENTRY_PREVIEW 经父内存 fallback 正确置 entryHidden且保留 state；3 passed。
 - typecheck通过；unit **230通过**。未跑全量浏览器（前基线452，本次+1项→预计453）。
+## 158. 第4项 · 第九模板进入正式模板选择器（2026-12-23）
+
+- `lazy-registry.js` 新增 `listTemplateIds()`（官方8 + 已注册扩展）；`template-switch.js` picker 改用该列表，名称读取 `TEMPLATE_INFO[id]?.name || getTemplate(id)?.name/studioName || id`。
+- Playwright 扩展 flow 新增测试：从 01 启动 editor，打开正式模板选择 dialog，应有9项；点击内部 `09-internal-extension` 切到第九模板；再切回01；再切回09；每步 URL template、header、`.hero` 可见；测试 **2 passed**（含原直接 boot/preview/export/reopen）。
+- 遗留：尝试断言贡献 guestMarkup 实际出现 `article.ninth-guest`，count=0 失败，已移除该断言；第九模板贡献组件真实页面视觉仍未验证，需继续。未改变默认八模板；未跑全量浏览器。

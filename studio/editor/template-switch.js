@@ -1,6 +1,6 @@
 import {TEMPLATE_INFO} from '../templates/template-catalogue.js';
 import {getCloudProjectId,setCloudProjectId} from '../publisher.js';
-import {templateIds,ensureTemplate} from '../templates/lazy-registry.js';
+import {templateIds,listTemplateIds,getTemplate,ensureTemplate} from '../templates/lazy-registry.js';
 import {studioKeys,legacyStateKey,sharedStateKey,activeTemplateKey} from './project-keys.js';
 import {markPendingLocal,writeProjectState,writeText,readText,removeKey,pendingDraft,clearPendingDraft} from './studio-storage.js';
 import {switchDraftTemplate} from './template-draft.js';
@@ -46,11 +46,11 @@ export function bindTemplateSwitch({button,projectId,activeTemplate,toast,getSta
     const note=document.createElement('p');
     note.textContent='保留活动内容，已发布的网站保持原样。';
     dialog.append(title,note);
-    templateIds.forEach(id=>{
+    listTemplateIds().forEach(id=>{
       const option=document.createElement('button');
       option.type='button';
       option.dataset.template=id;
-      option.textContent=TEMPLATE_INFO[id].name;
+      option.textContent=TEMPLATE_INFO[id]?.name||getTemplate(id)?.name||getTemplate(id)?.studioName||id;
       option.disabled=id===activeTemplate.id;
       option.style.cssText='display:block;width:100%;padding:9px;text-align:left;margin:4px 0';
       option.onclick=()=>dialog.close(id);

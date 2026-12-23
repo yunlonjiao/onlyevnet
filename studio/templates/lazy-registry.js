@@ -14,6 +14,7 @@ export function registerTemplateExtension(template){
  return decorated;
 }
 export function unregisterTemplateExtension(id){extensions.delete(id);loaded.delete(id)}
+export function listTemplateIds(){return [...templateIds,...extensions.keys()]}
 export async function ensureTemplate(id){
  const historical=historicalTemplateIds.includes(id);
  const key=historical||loaders[id]||extensions.has(id)?id:DEFAULT_TEMPLATE_ID;
