@@ -2,15 +2,16 @@
   "template": "03-creator-market",
   "mode": "default project, 390-height-equivalent viewport, headless Chromium, from navigation through visitorReady+800ms",
   "generated": "2026-12-23",
+  "revision": "layout-equivalent street skeleton replaces fixed 249px reservation",
   "templates": {
-    "320": {"cls": 0.0106, "passesTarget": true},
-    "360": {"cls": 0.0035, "passesTarget": true},
-    "375": {"cls": 0.0015, "passesTarget": true},
+    "320": {"cls": 0, "passesTarget": true},
+    "360": {"cls": 0, "passesTarget": true},
+    "375": {"cls": 0, "passesTarget": true},
     "390": {"cls": 0, "passesTarget": true},
-    "412": {"cls": 0.0014, "passesTarget": true},
-    "430": {"cls": 0.0021, "passesTarget": true},
-    "768": {"cls": 0.2647, "passesTarget": false},
-    "1440": {"cls": 0.0493, "passesTarget": true}
+    "412": {"cls": 0, "passesTarget": true},
+    "430": {"cls": 0, "passesTarget": true},
+    "768": {"cls": 0.0007, "passesTarget": true},
+    "1440": {"cls": 0, "passesTarget": true}
   },
-  "note": "Width matrix reveals an unresolved tablet (768) initial layout shift; 249px street reservation is mobile-only and tablet skeleton/timing needs separate root-cause work."
+  "note": "Layout-equivalent street-card skeleton (same final CSS classes) replaces fixed 249px reservation; all tested widths pass. Product counts 0..8, long street names and empty project are also asserted <0.1 in the browser spec."
 }

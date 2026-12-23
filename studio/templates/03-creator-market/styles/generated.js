@@ -572,8 +572,6 @@ export const overrideStyle=`
  .cm-site .cm-headline .meta .cm-status{padding:0 10px}
  .cm-site .cm-headline .meta .venue-nav{height:40px;min-height:40px;max-height:40px;padding:0 11px;max-width:44vw;overflow:hidden}
  .cm-site .cm-headline .meta .venue-nav svg{width:14px;height:14px}
- /* Reserve the mobile street-card row before optional features mount; final card height is 249px at 390px. */
- .cm-market-grid:not(.no-street) .cm-market-left[data-oe-mount="street-card"]:empty{min-height:249px}
 }
 
 /* Traffic: image optional; without it the copy takes the full row. */

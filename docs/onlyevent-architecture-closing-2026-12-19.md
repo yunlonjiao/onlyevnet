@@ -1850,3 +1850,11 @@
 - 实测 template03 初始CLS：320 0.0106、360 0.0035、375 0.0015、390 0、412 0.0014、430 0.0021、1440 0.0493，均<0.1；**768=0.2647 未通过**（3次复现稳定）。
 - 768 shift sources: `.meta` pills + `.cm-market-right` previous h313→0；ready 后人工重建同骨架高度=最终543.875，说明需进一步定位首绘前CSS/字体时序，当前249px规则只覆盖mobile(max720)，不能假设全宽度安全。
 - 结果写入 `tools/visitor-cls-width-matrix.json`。未放宽通过标准；宽度专项测试/多商品数量/街区/字体慢/图片失败仍待补。
+## 154. 32A 多宽度收口 · street-card 布局等价骨架替代 249px，Firefox 安装仍停滞（2026-12-23）
+
+- 768px 复核：初始 street-card 空，异步挂载后最终两张 `.cm-street-card` 高516并下推 product-tiles；先前 fixed 249px仅 mobile规则未覆盖 tablet。
+- 修复：template03 body 在 street-card 容器预置两张 `.cm-street-card[aria-hidden]` 骨架，直接复用最终卡片 CSS（aspect-ratio/grid/hidden secondary）；pageRenderer 根据 seedState booths 的 street/编号字母计算街区分组数，在首绘前保留 min(2,groupCount) 张，0街道移除骨架并加 no-street。完全删除 249px fixed-height 规则。
+- 宽度矩阵（390x844等价高度/仅宽变化）：320/360/375/390/412/430/768/1440 初始CLS 均约 **0**（768从0.2647→0.0007）。
+- 新增 `visitor-animation-cls-matrix.spec.mjs`：2 tests通过；覆盖8宽度、产品数量0/1/2/3/5/6/8、长街区名、空项目，全部<0.1。
+- 视觉基线 16 passed；初始CLS脚本重跑，03=0，01有一次0.0229（仍<0.1，环境噪声待观察）。
+- Firefox：`playwright install firefox` 下载到100%（104.4MiB）后解压数分钟无firefox.exe，终止；WebKit未安装。浏览器跨引擎验收仍未运行，不声称通过。

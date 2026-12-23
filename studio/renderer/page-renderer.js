@@ -97,6 +97,19 @@ export function createPageRenderer({visitorOnly=false}={}){
       const wanted=Math.min(skeletonTiles.length,productCount);
       [...skeletonTiles].slice(wanted).forEach(tile=>tile.remove());
     }
+    const streetHost=document.querySelector('[data-oe-mount="street-card"]');
+    const streetSkeletons=streetHost?.querySelectorAll(':scope > .cm-street-card[aria-hidden="true"]')||[];
+    if(streetSkeletons.length&&seedState){
+      const names=new Set();
+      for(const booth of seedState.booths||[]){
+        const street=String(booth.street||'').trim();
+        const letter=(String(booth.no||'').trim().match(/^[A-Za-z]/)||[])[0];
+        names.add(street||(letter?letter.toUpperCase()+' 区':'未分街道'));
+      }
+      const wanted=Math.min(streetSkeletons.length,names.size);
+      [...streetSkeletons].slice(wanted).forEach(card=>card.remove());
+      if(!wanted)streetHost.closest('.cm-market-grid')?.classList.add('no-street');
+    }
     optimizeImages();
     if(needsMobileTemplateCss(next.id))document.querySelectorAll('.tp-site').forEach(site=>site.classList.remove('tp-nav-final','tp-nav-clean','tp-inner-clean','tp-breathe','tp-nav-last','tp-nav-last2','tp-nav-wide','tp-nav-tall','tp-tight-nav'));
     const sponsorSection=document.querySelector('.sponsors')?.closest('section');if(sponsorSection)sponsorSection.id='sponsors';
