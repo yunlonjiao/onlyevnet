@@ -1858,3 +1858,8 @@
 - 新增 `visitor-animation-cls-matrix.spec.mjs`：2 tests通过；覆盖8宽度、产品数量0/1/2/3/5/6/8、长街区名、空项目，全部<0.1。
 - 视觉基线 16 passed；初始CLS脚本重跑，03=0，01有一次0.0229（仍<0.1，环境噪声待观察）。
 - Firefox：`playwright install firefox` 下载到100%（104.4MiB）后解压数分钟无firefox.exe，终止；WebKit未安装。浏览器跨引擎验收仍未运行，不声称通过。
+## 155. 游客对象裁剪与 CLS 矩阵 · 全量 451 通过（2026-12-23）
+
+- `quality npm run check` exit 0：architecture；CSS baseline（重新捕获后）16/15；patch audit0/0/0；dup **825/0**；6×typecheck+contract；unit **227**；browser **451通过**（115/112/114/110），18.7分钟。含新增 CLS matrix 2 tests 及所有既有 visual/WebM/export/navigation 回归。
+- `cloud npm test`：**74通过**，budgets/config/check OK。
+- 本轮保留：对象契约裁剪仅visitorSnapshot；项目未知字段/存储不改；templateAppearance从游客快照排除，切模板恢复测试通过；CLS street-card改为CSS布局等价骨架，全宽度/多制品数量/长街区/空项目<0.1通过。

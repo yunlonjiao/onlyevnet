@@ -1157,7 +1157,7 @@
       "rootTokens": {
         "--oe-reading-size": ""
       },
-      "runtimeStyleBytes": 178018,
+      "runtimeStyleBytes": 177805,
       "domNodes": 406,
       "rootClass": "oe-preview event-status-upcoming",
       "bodyScrollWidth": 1440
@@ -4129,7 +4129,7 @@
       "rootTokens": {
         "--oe-reading-size": ""
       },
-      "runtimeStyleBytes": 178018,
+      "runtimeStyleBytes": 177805,
       "domNodes": 406,
       "rootClass": "oe-preview event-status-upcoming",
       "bodyScrollWidth": 390
