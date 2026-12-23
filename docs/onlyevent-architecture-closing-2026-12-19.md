@@ -1784,3 +1784,9 @@
 - 32A 部分：`studio/visitor/entry.js` 在 mount 早期同步调用 applyReadableType（不等 optional feature微任务）；template03 mobile pill 初始 font-size 对齐 `clamp(12px,1vw,14px)`（最终可读字号不变）。
 - 实测 390×844 初始 CLS：0.3365→**约0.3005**，仍未达到<0.1目标；剩余 shift 源 only updates-strip/section（可读字号批量放大造成后续内容累计下移），需要更早首绘/模板初始字号策略。未声称修复完成。
 - 验证：visual 16 pass；computed baseline 更新（03 runtimeStyleBytes +15，computed不变）；unit221；cloud74+budgets OK；visitor runtime重建 79,813B/full。
+## 144. 31A · 游客嵌套字段清单首版（2026-12-23）
+
+- 新增 `quality/scripts/audit-visitor-nested-fields.mjs` + `npm run audit:visitor-nested-fields`，输出 `tools/visitor-nested-field-audit.json`：从8模板 defaults递归统计 **198 paths**（含类型、出现模板）；
+  另含 templateAppearance.<templateId>.{theme,paletteColor,heroTitleColor,heroTitleAccentColor,heroTitleSize} 动态写入位置。
+- 边界探针确认：顶层 testOnly 排除；嵌套 guests[].testOnly 仍保留；templateAppearance.previous.theme 仍保留；本轮仅审计，不改变公开输出（等待审核）。
+- 审计限制：空数组 sponsors/customPages 的默认值无法给出元素 schema；需后续补独立对象契约。现有 `custom-pages.js` 读取的已知 item keys: id,title,meta,text,image,url（仅记录）。

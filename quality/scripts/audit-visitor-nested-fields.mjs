@@ -1,0 +1,49 @@
+// 31A: inventory nested public snapshot fields. Audit only; it does not filter
+// or change visitor output before the owner review.
+import path from 'node:path';
+import {fileURLToPath} from 'node:url';
+import {writeFileSync} from 'node:fs';
+import {OFFICIAL_TEMPLATE_IDS} from '../../studio/templates/template-manifest.js';
+import {splitProjectState,assembleVisitorState} from '../../studio/shared/project-state-contract.js';
+
+const repo=path.resolve(path.dirname(fileURLToPath(import.meta.url)),'../..');
+const paths=new Map();
+function walk(value,prefix,templateId){
+  if(value==null||typeof value!=='object')return;
+  if(Array.isArray(value)){for(const item of value)walk(item,prefix+'[]',templateId);return}
+  for(const [key,item] of Object.entries(value)){
+    const next=prefix?prefix+'.'+key:key;
+    const entry=paths.get(next)||{path:next,templates:new Set(),types:new Set()};
+    entry.templates.add(templateId);
+    entry.types.add(Array.isArray(item)?'array':item===null?'null':typeof item);
+    paths.set(next,entry);
+    walk(item,next,templateId);
+  }
+}
+for(const id of OFFICIAL_TEMPLATE_IDS){
+  const template=Object.values(await import('../../studio/templates/'+id+'.js'))[0];
+  walk(template.defaults,'',id);
+}
+const appearance=['theme','paletteColor','heroTitleColor','heroTitleAccentColor','heroTitleSize'];
+for(const id of OFFICIAL_TEMPLATE_IDS)for(const key of appearance){
+  const p='templateAppearance.<templateId>.'+key;
+  paths.set(p,{path:p,templates:new Set(['dynamic-from-template-draft']),types:new Set(['string|number'])});
+}
+const sample={templateId:'current',testOnly:1,guests:[{name:'A',testOnly:2}],templateAppearance:{previous:{theme:'blue'}}};
+const visitor=assembleVisitorState(splitProjectState(sample));
+const report={
+  generatedBy:'quality/scripts/audit-visitor-nested-fields.mjs',
+  note:'Audit only. Current visitorSnapshot still preserves nested object fields; no nested filter is enabled before review.',
+  publicBoundaryProbe:{
+    topLevelUnknownExcluded:!('testOnly' in visitor),
+    nestedUnknownStillPresent:visitor.guests?.[0]?.testOnly===2,
+    historicalAppearanceStillPresent:visitor.templateAppearance?.previous?.theme==='blue'
+  },
+  fields:[...paths.values()].sort((a,b)=>a.path.localeCompare(b.path)).map(entry=>({
+    path:entry.path,types:[...entry.types].sort(),templates:[...entry.templates].sort(),
+    status:'classified-from-defaults-or-known-dynamic-writer; visibility policy pending owner review'
+  }))
+};
+const target=path.join(repo,'tools/visitor-nested-field-audit.json');
+writeFileSync(target,JSON.stringify(report,null,2)+'\n','utf8');
+console.log('visitor nested field audit:',report.fields.length,'paths; boundary probe',JSON.stringify(report.publicBoundaryProbe));

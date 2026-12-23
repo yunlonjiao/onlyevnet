@@ -1,0 +1,3074 @@
+{
+  "generatedBy": "quality/scripts/audit-visitor-nested-fields.mjs",
+  "note": "Audit only. Current visitorSnapshot still preserves nested object fields; no nested filter is enabled before review.",
+  "publicBoundaryProbe": {
+    "topLevelUnknownExcluded": true,
+    "nestedUnknownStillPresent": true,
+    "historicalAppearanceStillPresent": true
+  },
+  "fields": [
+    {
+      "path": "booths",
+      "types": [
+        "array"
+      ],
+      "templates": [
+        "01-ip-only",
+        "02-scrapbook",
+        "03-creator-market",
+        "04-creator-catalogue",
+        "05-live-poster",
+        "06-band-live",
+        "07-tea-party",
+        "08-birthday"
+      ],
+      "status": "classified-from-defaults-or-known-dynamic-writer; visibility policy pending owner review"
+    },
+    {
+      "path": "booths[].id",
+      "types": [
+        "string"
+      ],
+      "templates": [
+        "01-ip-only",
+        "02-scrapbook",
+        "03-creator-market",
+        "04-creator-catalogue"
+      ],
+      "status": "classified-from-defaults-or-known-dynamic-writer; visibility policy pending owner review"
+    },
+    {
+      "path": "booths[].intro",
+      "types": [
+        "string"
+      ],
+      "templates": [
+        "01-ip-only",
+        "02-scrapbook",
+        "03-creator-market",
+        "04-creator-catalogue"
+      ],
+      "status": "classified-from-defaults-or-known-dynamic-writer; visibility policy pending owner review"
+    },
+    {
+      "path": "booths[].logo",
+      "types": [
+        "string"
+      ],
+      "templates": [
+        "01-ip-only",
+        "02-scrapbook",
+        "03-creator-market",
+        "04-creator-catalogue"
+      ],
+      "status": "classified-from-defaults-or-known-dynamic-writer; visibility policy pending owner review"
+    },
+    {
+      "path": "booths[].name",
+      "types": [
+        "string"
+      ],
+      "templates": [
+        "01-ip-only",
+        "02-scrapbook",
+        "03-creator-market",
+        "04-creator-catalogue"
+      ],
+      "status": "classified-from-defaults-or-known-dynamic-writer; visibility policy pending owner review"
+    },
+    {
+      "path": "booths[].no",
+      "types": [
+        "string"
+      ],
+      "templates": [
+        "01-ip-only",
+        "02-scrapbook",
+        "03-creator-market",
+        "04-creator-catalogue"
+      ],
+      "status": "classified-from-defaults-or-known-dynamic-writer; visibility policy pending owner review"
+    },
+    {
+      "path": "booths[].products",
+      "types": [
+        "array"
+      ],
+      "templates": [
+        "01-ip-only",
+        "02-scrapbook",
+        "03-creator-market",
+        "04-creator-catalogue"
+      ],
+      "status": "classified-from-defaults-or-known-dynamic-writer; visibility policy pending owner review"
+    },
+    {
+      "path": "booths[].products[].id",
+      "types": [
+        "string"
+      ],
+      "templates": [
+        "01-ip-only",
+        "02-scrapbook",
+        "03-creator-market",
+        "04-creator-catalogue"
+      ],
+      "status": "classified-from-defaults-or-known-dynamic-writer; visibility policy pending owner review"
+    },
+    {
+      "path": "booths[].products[].image",
+      "types": [
+        "string"
+      ],
+      "templates": [
+        "01-ip-only",
+        "02-scrapbook",
+        "03-creator-market",
+        "04-creator-catalogue"
+      ],
+      "status": "classified-from-defaults-or-known-dynamic-writer; visibility policy pending owner review"
+    },
+    {
+      "path": "booths[].products[].name",
+      "types": [
+        "string"
+      ],
+      "templates": [
+        "01-ip-only",
+        "02-scrapbook",
+        "03-creator-market",
+        "04-creator-catalogue"
+      ],
+      "status": "classified-from-defaults-or-known-dynamic-writer; visibility policy pending owner review"
+    },
+    {
+      "path": "booths[].products[].note",
+      "types": [
+        "string"
+      ],
+      "templates": [
+        "01-ip-only",
+        "02-scrapbook",
+        "03-creator-market",
+        "04-creator-catalogue"
+      ],
+      "status": "classified-from-defaults-or-known-dynamic-writer; visibility policy pending owner review"
+    },
+    {
+      "path": "booths[].products[].price",
+      "types": [
+        "string"
+      ],
+      "templates": [
+        "01-ip-only",
+        "02-scrapbook",
+        "03-creator-market",
+        "04-creator-catalogue"
+      ],
+      "status": "classified-from-defaults-or-known-dynamic-writer; visibility policy pending owner review"
+    },
+    {
+      "path": "booths[].products[].tag",
+      "types": [
+        "string"
+      ],
+      "templates": [
+        "01-ip-only",
+        "02-scrapbook",
+        "03-creator-market",
+        "04-creator-catalogue"
+      ],
+      "status": "classified-from-defaults-or-known-dynamic-writer; visibility policy pending owner review"
+    },
+    {
+      "path": "booths[].type",
+      "types": [
+        "string"
+      ],
+      "templates": [
+        "01-ip-only",
+        "02-scrapbook",
+        "03-creator-market",
+        "04-creator-catalogue"
+      ],
+      "status": "classified-from-defaults-or-known-dynamic-writer; visibility policy pending owner review"
+    },
+    {
+      "path": "customPages",
+      "types": [
+        "array"
+      ],
+      "templates": [
+        "01-ip-only",
+        "02-scrapbook",
+        "03-creator-market",
+        "04-creator-catalogue",
+        "05-live-poster",
+        "06-band-live",
+        "07-tea-party",
+        "08-birthday"
+      ],
+      "status": "classified-from-defaults-or-known-dynamic-writer; visibility policy pending owner review"
+    },
+    {
+      "path": "date",
+      "types": [
+        "string"
+      ],
+      "templates": [
+        "01-ip-only",
+        "02-scrapbook",
+        "03-creator-market",
+        "04-creator-catalogue",
+        "05-live-poster",
+        "06-band-live",
+        "07-tea-party",
+        "08-birthday"
+      ],
+      "status": "classified-from-defaults-or-known-dynamic-writer; visibility policy pending owner review"
+    },
+    {
+      "path": "edition",
+      "types": [
+        "string"
+      ],
+      "templates": [
+        "01-ip-only",
+        "02-scrapbook",
+        "03-creator-market",
+        "04-creator-catalogue",
+        "05-live-poster",
+        "06-band-live",
+        "07-tea-party",
+        "08-birthday"
+      ],
+      "status": "classified-from-defaults-or-known-dynamic-writer; visibility policy pending owner review"
+    },
+    {
+      "path": "entryAnimation",
+      "types": [
+        "object"
+      ],
+      "templates": [
+        "01-ip-only",
+        "02-scrapbook",
+        "03-creator-market",
+        "04-creator-catalogue",
+        "05-live-poster",
+        "06-band-live",
+        "07-tea-party",
+        "08-birthday"
+      ],
+      "status": "classified-from-defaults-or-known-dynamic-writer; visibility policy pending owner review"
+    },
+    {
+      "path": "entryAnimation.accent",
+      "types": [
+        "string"
+      ],
+      "templates": [
+        "01-ip-only",
+        "02-scrapbook",
+        "03-creator-market",
+        "04-creator-catalogue",
+        "05-live-poster",
+        "06-band-live",
+        "07-tea-party",
+        "08-birthday"
+      ],
+      "status": "classified-from-defaults-or-known-dynamic-writer; visibility policy pending owner review"
+    },
+    {
+      "path": "entryAnimation.autoSkipMs",
+      "types": [
+        "number"
+      ],
+      "templates": [
+        "03-creator-market"
+      ],
+      "status": "classified-from-defaults-or-known-dynamic-writer; visibility policy pending owner review"
+    },
+    {
+      "path": "entryAnimation.duration",
+      "types": [
+        "number"
+      ],
+      "templates": [
+        "01-ip-only",
+        "02-scrapbook",
+        "03-creator-market",
+        "04-creator-catalogue",
+        "05-live-poster",
+        "06-band-live",
+        "07-tea-party",
+        "08-birthday"
+      ],
+      "status": "classified-from-defaults-or-known-dynamic-writer; visibility policy pending owner review"
+    },
+    {
+      "path": "entryAnimation.enabled",
+      "types": [
+        "boolean"
+      ],
+      "templates": [
+        "01-ip-only",
+        "02-scrapbook",
+        "03-creator-market",
+        "04-creator-catalogue",
+        "05-live-poster",
+        "06-band-live",
+        "07-tea-party",
+        "08-birthday"
+      ],
+      "status": "classified-from-defaults-or-known-dynamic-writer; visibility policy pending owner review"
+    },
+    {
+      "path": "entryAnimation.showSkip",
+      "types": [
+        "boolean"
+      ],
+      "templates": [
+        "01-ip-only",
+        "02-scrapbook",
+        "03-creator-market",
+        "04-creator-catalogue",
+        "05-live-poster",
+        "06-band-live",
+        "07-tea-party",
+        "08-birthday"
+      ],
+      "status": "classified-from-defaults-or-known-dynamic-writer; visibility policy pending owner review"
+    },
+    {
+      "path": "entryAnimation.style",
+      "types": [
+        "string"
+      ],
+      "templates": [
+        "01-ip-only",
+        "02-scrapbook",
+        "03-creator-market",
+        "04-creator-catalogue",
+        "05-live-poster",
+        "06-band-live",
+        "07-tea-party",
+        "08-birthday"
+      ],
+      "status": "classified-from-defaults-or-known-dynamic-writer; visibility policy pending owner review"
+    },
+    {
+      "path": "entryAnimation.subtitle",
+      "types": [
+        "string"
+      ],
+      "templates": [
+        "01-ip-only",
+        "02-scrapbook",
+        "03-creator-market",
+        "04-creator-catalogue",
+        "05-live-poster",
+        "06-band-live",
+        "07-tea-party",
+        "08-birthday"
+      ],
+      "status": "classified-from-defaults-or-known-dynamic-writer; visibility policy pending owner review"
+    },
+    {
+      "path": "entryAnimation.ticketLabel",
+      "types": [
+        "string"
+      ],
+      "templates": [
+        "01-ip-only",
+        "02-scrapbook",
+        "03-creator-market",
+        "04-creator-catalogue",
+        "05-live-poster",
+        "06-band-live",
+        "07-tea-party",
+        "08-birthday"
+      ],
+      "status": "classified-from-defaults-or-known-dynamic-writer; visibility policy pending owner review"
+    },
+    {
+      "path": "entryAnimation.title",
+      "types": [
+        "string"
+      ],
+      "templates": [
+        "01-ip-only",
+        "02-scrapbook",
+        "03-creator-market",
+        "04-creator-catalogue",
+        "05-live-poster",
+        "06-band-live",
+        "07-tea-party",
+        "08-birthday"
+      ],
+      "status": "classified-from-defaults-or-known-dynamic-writer; visibility policy pending owner review"
+    },
+    {
+      "path": "eventEndDateTime",
+      "types": [
+        "string"
+      ],
+      "templates": [
+        "01-ip-only",
+        "02-scrapbook",
+        "03-creator-market",
+        "04-creator-catalogue",
+        "05-live-poster",
+        "06-band-live",
+        "07-tea-party",
+        "08-birthday"
+      ],
+      "status": "classified-from-defaults-or-known-dynamic-writer; visibility policy pending owner review"
+    },
+    {
+      "path": "eventName",
+      "types": [
+        "string"
+      ],
+      "templates": [
+        "01-ip-only",
+        "02-scrapbook",
+        "03-creator-market",
+        "04-creator-catalogue",
+        "05-live-poster",
+        "06-band-live",
+        "07-tea-party",
+        "08-birthday"
+      ],
+      "status": "classified-from-defaults-or-known-dynamic-writer; visibility policy pending owner review"
+    },
+    {
+      "path": "eventStartDateTime",
+      "types": [
+        "string"
+      ],
+      "templates": [
+        "01-ip-only",
+        "02-scrapbook",
+        "03-creator-market",
+        "04-creator-catalogue",
+        "05-live-poster",
+        "06-band-live",
+        "07-tea-party",
+        "08-birthday"
+      ],
+      "status": "classified-from-defaults-or-known-dynamic-writer; visibility policy pending owner review"
+    },
+    {
+      "path": "eventStatus",
+      "types": [
+        "string"
+      ],
+      "templates": [
+        "01-ip-only",
+        "02-scrapbook",
+        "03-creator-market",
+        "04-creator-catalogue",
+        "05-live-poster",
+        "06-band-live",
+        "07-tea-party",
+        "08-birthday"
+      ],
+      "status": "classified-from-defaults-or-known-dynamic-writer; visibility policy pending owner review"
+    },
+    {
+      "path": "eventStatusMode",
+      "types": [
+        "string"
+      ],
+      "templates": [
+        "01-ip-only",
+        "02-scrapbook",
+        "03-creator-market",
+        "04-creator-catalogue",
+        "05-live-poster",
+        "06-band-live",
+        "07-tea-party",
+        "08-birthday"
+      ],
+      "status": "classified-from-defaults-or-known-dynamic-writer; visibility policy pending owner review"
+    },
+    {
+      "path": "featuredActivities",
+      "types": [
+        "array"
+      ],
+      "templates": [
+        "01-ip-only",
+        "02-scrapbook",
+        "03-creator-market",
+        "04-creator-catalogue",
+        "05-live-poster",
+        "06-band-live",
+        "07-tea-party",
+        "08-birthday"
+      ],
+      "status": "classified-from-defaults-or-known-dynamic-writer; visibility policy pending owner review"
+    },
+    {
+      "path": "featuredActivities[].id",
+      "types": [
+        "string"
+      ],
+      "templates": [
+        "01-ip-only",
+        "02-scrapbook",
+        "05-live-poster",
+        "06-band-live",
+        "07-tea-party",
+        "08-birthday"
+      ],
+      "status": "classified-from-defaults-or-known-dynamic-writer; visibility policy pending owner review"
+    },
+    {
+      "path": "featuredActivities[].image",
+      "types": [
+        "string"
+      ],
+      "templates": [
+        "01-ip-only",
+        "02-scrapbook",
+        "05-live-poster",
+        "06-band-live",
+        "07-tea-party",
+        "08-birthday"
+      ],
+      "status": "classified-from-defaults-or-known-dynamic-writer; visibility policy pending owner review"
+    },
+    {
+      "path": "featuredActivities[].participationId",
+      "types": [
+        "string"
+      ],
+      "templates": [
+        "01-ip-only",
+        "02-scrapbook",
+        "05-live-poster",
+        "06-band-live",
+        "07-tea-party",
+        "08-birthday"
+      ],
+      "status": "classified-from-defaults-or-known-dynamic-writer; visibility policy pending owner review"
+    },
+    {
+      "path": "freewalk",
+      "types": [
+        "object"
+      ],
+      "templates": [
+        "01-ip-only",
+        "02-scrapbook",
+        "03-creator-market",
+        "04-creator-catalogue",
+        "05-live-poster",
+        "06-band-live",
+        "07-tea-party",
+        "08-birthday"
+      ],
+      "status": "classified-from-defaults-or-known-dynamic-writer; visibility policy pending owner review"
+    },
+    {
+      "path": "freewalk.image",
+      "types": [
+        "string"
+      ],
+      "templates": [
+        "01-ip-only",
+        "02-scrapbook",
+        "03-creator-market",
+        "04-creator-catalogue",
+        "05-live-poster",
+        "06-band-live",
+        "07-tea-party",
+        "08-birthday"
+      ],
+      "status": "classified-from-defaults-or-known-dynamic-writer; visibility policy pending owner review"
+    },
+    {
+      "path": "freewalk.text",
+      "types": [
+        "string"
+      ],
+      "templates": [
+        "01-ip-only",
+        "02-scrapbook",
+        "03-creator-market",
+        "04-creator-catalogue",
+        "05-live-poster",
+        "06-band-live",
+        "07-tea-party",
+        "08-birthday"
+      ],
+      "status": "classified-from-defaults-or-known-dynamic-writer; visibility policy pending owner review"
+    },
+    {
+      "path": "freewalk.title",
+      "types": [
+        "string"
+      ],
+      "templates": [
+        "01-ip-only",
+        "02-scrapbook",
+        "03-creator-market",
+        "04-creator-catalogue",
+        "05-live-poster",
+        "06-band-live",
+        "07-tea-party",
+        "08-birthday"
+      ],
+      "status": "classified-from-defaults-or-known-dynamic-writer; visibility policy pending owner review"
+    },
+    {
+      "path": "guests",
+      "types": [
+        "array"
+      ],
+      "templates": [
+        "01-ip-only",
+        "02-scrapbook",
+        "03-creator-market",
+        "04-creator-catalogue",
+        "05-live-poster",
+        "06-band-live",
+        "07-tea-party",
+        "08-birthday"
+      ],
+      "status": "classified-from-defaults-or-known-dynamic-writer; visibility policy pending owner review"
+    },
+    {
+      "path": "guests[].appearance",
+      "types": [
+        "string"
+      ],
+      "templates": [
+        "01-ip-only",
+        "02-scrapbook",
+        "03-creator-market",
+        "04-creator-catalogue",
+        "05-live-poster",
+        "06-band-live",
+        "07-tea-party",
+        "08-birthday"
+      ],
+      "status": "classified-from-defaults-or-known-dynamic-writer; visibility policy pending owner review"
+    },
+    {
+      "path": "guests[].guestType",
+      "types": [
+        "string"
+      ],
+      "templates": [
+        "01-ip-only",
+        "02-scrapbook",
+        "03-creator-market",
+        "04-creator-catalogue",
+        "05-live-poster",
+        "06-band-live",
+        "07-tea-party",
+        "08-birthday"
+      ],
+      "status": "classified-from-defaults-or-known-dynamic-writer; visibility policy pending owner review"
+    },
+    {
+      "path": "guests[].id",
+      "types": [
+        "string"
+      ],
+      "templates": [
+        "01-ip-only",
+        "02-scrapbook",
+        "03-creator-market",
+        "04-creator-catalogue",
+        "05-live-poster",
+        "06-band-live",
+        "07-tea-party",
+        "08-birthday"
+      ],
+      "status": "classified-from-defaults-or-known-dynamic-writer; visibility policy pending owner review"
+    },
+    {
+      "path": "guests[].image",
+      "types": [
+        "string"
+      ],
+      "templates": [
+        "01-ip-only",
+        "02-scrapbook",
+        "03-creator-market",
+        "04-creator-catalogue",
+        "05-live-poster",
+        "06-band-live",
+        "07-tea-party",
+        "08-birthday"
+      ],
+      "status": "classified-from-defaults-or-known-dynamic-writer; visibility policy pending owner review"
+    },
+    {
+      "path": "guests[].intro",
+      "types": [
+        "string"
+      ],
+      "templates": [
+        "01-ip-only",
+        "02-scrapbook",
+        "03-creator-market",
+        "04-creator-catalogue",
+        "05-live-poster",
+        "06-band-live",
+        "07-tea-party",
+        "08-birthday"
+      ],
+      "status": "classified-from-defaults-or-known-dynamic-writer; visibility policy pending owner review"
+    },
+    {
+      "path": "guests[].name",
+      "types": [
+        "string"
+      ],
+      "templates": [
+        "01-ip-only",
+        "02-scrapbook",
+        "03-creator-market",
+        "04-creator-catalogue",
+        "05-live-poster",
+        "06-band-live",
+        "07-tea-party",
+        "08-birthday"
+      ],
+      "status": "classified-from-defaults-or-known-dynamic-writer; visibility policy pending owner review"
+    },
+    {
+      "path": "guests[].role",
+      "types": [
+        "string"
+      ],
+      "templates": [
+        "01-ip-only",
+        "02-scrapbook",
+        "03-creator-market",
+        "04-creator-catalogue",
+        "05-live-poster",
+        "06-band-live",
+        "07-tea-party",
+        "08-birthday"
+      ],
+      "status": "classified-from-defaults-or-known-dynamic-writer; visibility policy pending owner review"
+    },
+    {
+      "path": "guests[].socialLabel",
+      "types": [
+        "string"
+      ],
+      "templates": [
+        "01-ip-only",
+        "02-scrapbook",
+        "03-creator-market",
+        "04-creator-catalogue",
+        "05-live-poster",
+        "06-band-live",
+        "07-tea-party",
+        "08-birthday"
+      ],
+      "status": "classified-from-defaults-or-known-dynamic-writer; visibility policy pending owner review"
+    },
+    {
+      "path": "guests[].socialUrl",
+      "types": [
+        "string"
+      ],
+      "templates": [
+        "01-ip-only",
+        "02-scrapbook",
+        "03-creator-market",
+        "04-creator-catalogue",
+        "05-live-poster",
+        "06-band-live",
+        "07-tea-party",
+        "08-birthday"
+      ],
+      "status": "classified-from-defaults-or-known-dynamic-writer; visibility policy pending owner review"
+    },
+    {
+      "path": "guests[].works",
+      "types": [
+        "string"
+      ],
+      "templates": [
+        "01-ip-only",
+        "02-scrapbook",
+        "03-creator-market",
+        "04-creator-catalogue",
+        "05-live-poster",
+        "06-band-live",
+        "07-tea-party",
+        "08-birthday"
+      ],
+      "status": "classified-from-defaults-or-known-dynamic-writer; visibility policy pending owner review"
+    },
+    {
+      "path": "guide",
+      "types": [
+        "object"
+      ],
+      "templates": [
+        "01-ip-only",
+        "02-scrapbook",
+        "03-creator-market",
+        "04-creator-catalogue",
+        "05-live-poster",
+        "06-band-live",
+        "07-tea-party",
+        "08-birthday"
+      ],
+      "status": "classified-from-defaults-or-known-dynamic-writer; visibility policy pending owner review"
+    },
+    {
+      "path": "guide.homeCount",
+      "types": [
+        "number"
+      ],
+      "templates": [
+        "01-ip-only",
+        "02-scrapbook",
+        "03-creator-market",
+        "04-creator-catalogue",
+        "05-live-poster",
+        "06-band-live",
+        "07-tea-party",
+        "08-birthday"
+      ],
+      "status": "classified-from-defaults-or-known-dynamic-writer; visibility policy pending owner review"
+    },
+    {
+      "path": "guide.items",
+      "types": [
+        "array"
+      ],
+      "templates": [
+        "01-ip-only",
+        "02-scrapbook",
+        "03-creator-market",
+        "04-creator-catalogue",
+        "05-live-poster",
+        "06-band-live",
+        "07-tea-party",
+        "08-birthday"
+      ],
+      "status": "classified-from-defaults-or-known-dynamic-writer; visibility policy pending owner review"
+    },
+    {
+      "path": "guide.items[].id",
+      "types": [
+        "string"
+      ],
+      "templates": [
+        "01-ip-only",
+        "02-scrapbook",
+        "03-creator-market",
+        "04-creator-catalogue",
+        "05-live-poster",
+        "06-band-live",
+        "07-tea-party",
+        "08-birthday"
+      ],
+      "status": "classified-from-defaults-or-known-dynamic-writer; visibility policy pending owner review"
+    },
+    {
+      "path": "guide.items[].image",
+      "types": [
+        "string"
+      ],
+      "templates": [
+        "01-ip-only",
+        "02-scrapbook",
+        "03-creator-market",
+        "04-creator-catalogue",
+        "05-live-poster"
+      ],
+      "status": "classified-from-defaults-or-known-dynamic-writer; visibility policy pending owner review"
+    },
+    {
+      "path": "guide.items[].label",
+      "types": [
+        "string"
+      ],
+      "templates": [
+        "01-ip-only",
+        "02-scrapbook",
+        "03-creator-market",
+        "04-creator-catalogue",
+        "05-live-poster",
+        "06-band-live",
+        "07-tea-party",
+        "08-birthday"
+      ],
+      "status": "classified-from-defaults-or-known-dynamic-writer; visibility policy pending owner review"
+    },
+    {
+      "path": "guide.items[].preset",
+      "types": [
+        "string"
+      ],
+      "templates": [
+        "01-ip-only",
+        "02-scrapbook",
+        "03-creator-market",
+        "04-creator-catalogue",
+        "05-live-poster",
+        "06-band-live",
+        "07-tea-party",
+        "08-birthday"
+      ],
+      "status": "classified-from-defaults-or-known-dynamic-writer; visibility policy pending owner review"
+    },
+    {
+      "path": "guide.items[].text",
+      "types": [
+        "string"
+      ],
+      "templates": [
+        "01-ip-only",
+        "02-scrapbook",
+        "03-creator-market",
+        "04-creator-catalogue",
+        "05-live-poster",
+        "06-band-live",
+        "07-tea-party",
+        "08-birthday"
+      ],
+      "status": "classified-from-defaults-or-known-dynamic-writer; visibility policy pending owner review"
+    },
+    {
+      "path": "guide.items[].title",
+      "types": [
+        "string"
+      ],
+      "templates": [
+        "01-ip-only",
+        "02-scrapbook",
+        "03-creator-market",
+        "04-creator-catalogue",
+        "05-live-poster",
+        "06-band-live",
+        "07-tea-party",
+        "08-birthday"
+      ],
+      "status": "classified-from-defaults-or-known-dynamic-writer; visibility policy pending owner review"
+    },
+    {
+      "path": "heroFocalDesktop",
+      "types": [
+        "string"
+      ],
+      "templates": [
+        "01-ip-only",
+        "02-scrapbook",
+        "03-creator-market",
+        "04-creator-catalogue",
+        "05-live-poster",
+        "06-band-live",
+        "07-tea-party",
+        "08-birthday"
+      ],
+      "status": "classified-from-defaults-or-known-dynamic-writer; visibility policy pending owner review"
+    },
+    {
+      "path": "heroFocalMobile",
+      "types": [
+        "string"
+      ],
+      "templates": [
+        "01-ip-only",
+        "02-scrapbook",
+        "03-creator-market",
+        "04-creator-catalogue",
+        "05-live-poster",
+        "06-band-live",
+        "07-tea-party",
+        "08-birthday"
+      ],
+      "status": "classified-from-defaults-or-known-dynamic-writer; visibility policy pending owner review"
+    },
+    {
+      "path": "heroImage",
+      "types": [
+        "string"
+      ],
+      "templates": [
+        "01-ip-only",
+        "02-scrapbook",
+        "03-creator-market",
+        "04-creator-catalogue",
+        "05-live-poster",
+        "06-band-live",
+        "07-tea-party",
+        "08-birthday"
+      ],
+      "status": "classified-from-defaults-or-known-dynamic-writer; visibility policy pending owner review"
+    },
+    {
+      "path": "heroTitle1",
+      "types": [
+        "string"
+      ],
+      "templates": [
+        "01-ip-only",
+        "02-scrapbook",
+        "03-creator-market",
+        "04-creator-catalogue",
+        "05-live-poster",
+        "06-band-live",
+        "07-tea-party",
+        "08-birthday"
+      ],
+      "status": "classified-from-defaults-or-known-dynamic-writer; visibility policy pending owner review"
+    },
+    {
+      "path": "heroTitle2",
+      "types": [
+        "string"
+      ],
+      "templates": [
+        "01-ip-only",
+        "02-scrapbook",
+        "03-creator-market",
+        "04-creator-catalogue",
+        "05-live-poster",
+        "06-band-live",
+        "07-tea-party",
+        "08-birthday"
+      ],
+      "status": "classified-from-defaults-or-known-dynamic-writer; visibility policy pending owner review"
+    },
+    {
+      "path": "heroTitle3",
+      "types": [
+        "string"
+      ],
+      "templates": [
+        "01-ip-only",
+        "02-scrapbook",
+        "03-creator-market",
+        "04-creator-catalogue",
+        "05-live-poster",
+        "06-band-live",
+        "07-tea-party",
+        "08-birthday"
+      ],
+      "status": "classified-from-defaults-or-known-dynamic-writer; visibility policy pending owner review"
+    },
+    {
+      "path": "heroTitleAccentColor",
+      "types": [
+        "string"
+      ],
+      "templates": [
+        "01-ip-only",
+        "02-scrapbook",
+        "03-creator-market",
+        "04-creator-catalogue",
+        "05-live-poster",
+        "06-band-live",
+        "07-tea-party",
+        "08-birthday"
+      ],
+      "status": "classified-from-defaults-or-known-dynamic-writer; visibility policy pending owner review"
+    },
+    {
+      "path": "heroTitleColor",
+      "types": [
+        "string"
+      ],
+      "templates": [
+        "01-ip-only",
+        "02-scrapbook",
+        "03-creator-market",
+        "04-creator-catalogue",
+        "05-live-poster",
+        "06-band-live",
+        "07-tea-party",
+        "08-birthday"
+      ],
+      "status": "classified-from-defaults-or-known-dynamic-writer; visibility policy pending owner review"
+    },
+    {
+      "path": "heroTitleSize",
+      "types": [
+        "number"
+      ],
+      "templates": [
+        "01-ip-only",
+        "02-scrapbook",
+        "03-creator-market",
+        "04-creator-catalogue",
+        "05-live-poster",
+        "06-band-live",
+        "07-tea-party",
+        "08-birthday"
+      ],
+      "status": "classified-from-defaults-or-known-dynamic-writer; visibility policy pending owner review"
+    },
+    {
+      "path": "itasha",
+      "types": [
+        "object"
+      ],
+      "templates": [
+        "01-ip-only",
+        "02-scrapbook",
+        "03-creator-market",
+        "04-creator-catalogue",
+        "05-live-poster",
+        "06-band-live",
+        "07-tea-party",
+        "08-birthday"
+      ],
+      "status": "classified-from-defaults-or-known-dynamic-writer; visibility policy pending owner review"
+    },
+    {
+      "path": "itasha.image",
+      "types": [
+        "string"
+      ],
+      "templates": [
+        "01-ip-only",
+        "02-scrapbook",
+        "03-creator-market",
+        "04-creator-catalogue",
+        "05-live-poster",
+        "06-band-live",
+        "07-tea-party",
+        "08-birthday"
+      ],
+      "status": "classified-from-defaults-or-known-dynamic-writer; visibility policy pending owner review"
+    },
+    {
+      "path": "itasha.text",
+      "types": [
+        "string"
+      ],
+      "templates": [
+        "01-ip-only",
+        "02-scrapbook",
+        "03-creator-market",
+        "04-creator-catalogue",
+        "05-live-poster",
+        "06-band-live",
+        "07-tea-party",
+        "08-birthday"
+      ],
+      "status": "classified-from-defaults-or-known-dynamic-writer; visibility policy pending owner review"
+    },
+    {
+      "path": "itasha.title",
+      "types": [
+        "string"
+      ],
+      "templates": [
+        "01-ip-only",
+        "02-scrapbook",
+        "03-creator-market",
+        "04-creator-catalogue",
+        "05-live-poster",
+        "06-band-live",
+        "07-tea-party",
+        "08-birthday"
+      ],
+      "status": "classified-from-defaults-or-known-dynamic-writer; visibility policy pending owner review"
+    },
+    {
+      "path": "location",
+      "types": [
+        "string"
+      ],
+      "templates": [
+        "01-ip-only",
+        "02-scrapbook",
+        "03-creator-market",
+        "04-creator-catalogue",
+        "05-live-poster",
+        "06-band-live",
+        "07-tea-party",
+        "08-birthday"
+      ],
+      "status": "classified-from-defaults-or-known-dynamic-writer; visibility policy pending owner review"
+    },
+    {
+      "path": "mobileHeroImage",
+      "types": [
+        "string"
+      ],
+      "templates": [
+        "01-ip-only",
+        "02-scrapbook",
+        "03-creator-market",
+        "04-creator-catalogue",
+        "05-live-poster",
+        "06-band-live",
+        "07-tea-party",
+        "08-birthday"
+      ],
+      "status": "classified-from-defaults-or-known-dynamic-writer; visibility policy pending owner review"
+    },
+    {
+      "path": "modules",
+      "types": [
+        "object"
+      ],
+      "templates": [
+        "01-ip-only",
+        "02-scrapbook",
+        "03-creator-market",
+        "04-creator-catalogue",
+        "05-live-poster",
+        "06-band-live",
+        "07-tea-party",
+        "08-birthday"
+      ],
+      "status": "classified-from-defaults-or-known-dynamic-writer; visibility policy pending owner review"
+    },
+    {
+      "path": "modules.activities",
+      "types": [
+        "boolean"
+      ],
+      "templates": [
+        "01-ip-only",
+        "02-scrapbook",
+        "03-creator-market",
+        "04-creator-catalogue",
+        "05-live-poster",
+        "06-band-live",
+        "07-tea-party",
+        "08-birthday"
+      ],
+      "status": "classified-from-defaults-or-known-dynamic-writer; visibility policy pending owner review"
+    },
+    {
+      "path": "modules.booths",
+      "types": [
+        "boolean"
+      ],
+      "templates": [
+        "01-ip-only",
+        "02-scrapbook",
+        "03-creator-market",
+        "04-creator-catalogue",
+        "05-live-poster",
+        "06-band-live",
+        "07-tea-party",
+        "08-birthday"
+      ],
+      "status": "classified-from-defaults-or-known-dynamic-writer; visibility policy pending owner review"
+    },
+    {
+      "path": "modules.community",
+      "types": [
+        "boolean"
+      ],
+      "templates": [
+        "01-ip-only",
+        "02-scrapbook",
+        "03-creator-market",
+        "04-creator-catalogue",
+        "05-live-poster",
+        "06-band-live",
+        "07-tea-party",
+        "08-birthday"
+      ],
+      "status": "classified-from-defaults-or-known-dynamic-writer; visibility policy pending owner review"
+    },
+    {
+      "path": "modules.explore",
+      "types": [
+        "boolean"
+      ],
+      "templates": [
+        "04-creator-catalogue",
+        "05-live-poster"
+      ],
+      "status": "classified-from-defaults-or-known-dynamic-writer; visibility policy pending owner review"
+    },
+    {
+      "path": "modules.featuredActivities",
+      "types": [
+        "boolean"
+      ],
+      "templates": [
+        "05-live-poster"
+      ],
+      "status": "classified-from-defaults-or-known-dynamic-writer; visibility policy pending owner review"
+    },
+    {
+      "path": "modules.freewalk",
+      "types": [
+        "boolean"
+      ],
+      "templates": [
+        "01-ip-only",
+        "02-scrapbook",
+        "03-creator-market",
+        "04-creator-catalogue",
+        "05-live-poster",
+        "06-band-live",
+        "07-tea-party",
+        "08-birthday"
+      ],
+      "status": "classified-from-defaults-or-known-dynamic-writer; visibility policy pending owner review"
+    },
+    {
+      "path": "modules.guests",
+      "types": [
+        "boolean"
+      ],
+      "templates": [
+        "01-ip-only",
+        "02-scrapbook",
+        "03-creator-market",
+        "04-creator-catalogue",
+        "05-live-poster",
+        "06-band-live",
+        "07-tea-party",
+        "08-birthday"
+      ],
+      "status": "classified-from-defaults-or-known-dynamic-writer; visibility policy pending owner review"
+    },
+    {
+      "path": "modules.guide",
+      "types": [
+        "boolean"
+      ],
+      "templates": [
+        "01-ip-only",
+        "02-scrapbook",
+        "03-creator-market",
+        "04-creator-catalogue",
+        "05-live-poster",
+        "06-band-live",
+        "07-tea-party",
+        "08-birthday"
+      ],
+      "status": "classified-from-defaults-or-known-dynamic-writer; visibility policy pending owner review"
+    },
+    {
+      "path": "modules.itasha",
+      "types": [
+        "boolean"
+      ],
+      "templates": [
+        "01-ip-only",
+        "02-scrapbook",
+        "03-creator-market",
+        "04-creator-catalogue",
+        "05-live-poster",
+        "06-band-live",
+        "07-tea-party",
+        "08-birthday"
+      ],
+      "status": "classified-from-defaults-or-known-dynamic-writer; visibility policy pending owner review"
+    },
+    {
+      "path": "modules.ribbon",
+      "types": [
+        "boolean"
+      ],
+      "templates": [
+        "01-ip-only",
+        "02-scrapbook",
+        "03-creator-market",
+        "04-creator-catalogue",
+        "05-live-poster",
+        "06-band-live",
+        "07-tea-party",
+        "08-birthday"
+      ],
+      "status": "classified-from-defaults-or-known-dynamic-writer; visibility policy pending owner review"
+    },
+    {
+      "path": "modules.sponsors",
+      "types": [
+        "boolean"
+      ],
+      "templates": [
+        "01-ip-only",
+        "02-scrapbook",
+        "03-creator-market",
+        "04-creator-catalogue",
+        "05-live-poster",
+        "06-band-live",
+        "07-tea-party",
+        "08-birthday"
+      ],
+      "status": "classified-from-defaults-or-known-dynamic-writer; visibility policy pending owner review"
+    },
+    {
+      "path": "navigationUrl",
+      "types": [
+        "string"
+      ],
+      "templates": [
+        "01-ip-only",
+        "02-scrapbook",
+        "03-creator-market",
+        "04-creator-catalogue",
+        "05-live-poster",
+        "06-band-live",
+        "07-tea-party",
+        "08-birthday"
+      ],
+      "status": "classified-from-defaults-or-known-dynamic-writer; visibility policy pending owner review"
+    },
+    {
+      "path": "participation",
+      "types": [
+        "array"
+      ],
+      "templates": [
+        "01-ip-only",
+        "02-scrapbook",
+        "03-creator-market",
+        "04-creator-catalogue",
+        "05-live-poster",
+        "06-band-live",
+        "07-tea-party",
+        "08-birthday"
+      ],
+      "status": "classified-from-defaults-or-known-dynamic-writer; visibility policy pending owner review"
+    },
+    {
+      "path": "participation[].activityType",
+      "types": [
+        "string"
+      ],
+      "templates": [
+        "01-ip-only",
+        "02-scrapbook",
+        "03-creator-market",
+        "04-creator-catalogue",
+        "05-live-poster",
+        "06-band-live",
+        "07-tea-party",
+        "08-birthday"
+      ],
+      "status": "classified-from-defaults-or-known-dynamic-writer; visibility policy pending owner review"
+    },
+    {
+      "path": "participation[].detail",
+      "types": [
+        "string"
+      ],
+      "templates": [
+        "01-ip-only",
+        "02-scrapbook",
+        "03-creator-market",
+        "04-creator-catalogue",
+        "05-live-poster",
+        "07-tea-party",
+        "08-birthday"
+      ],
+      "status": "classified-from-defaults-or-known-dynamic-writer; visibility policy pending owner review"
+    },
+    {
+      "path": "participation[].guestIds",
+      "types": [
+        "array"
+      ],
+      "templates": [
+        "01-ip-only",
+        "02-scrapbook",
+        "03-creator-market",
+        "04-creator-catalogue",
+        "05-live-poster",
+        "06-band-live",
+        "07-tea-party",
+        "08-birthday"
+      ],
+      "status": "classified-from-defaults-or-known-dynamic-writer; visibility policy pending owner review"
+    },
+    {
+      "path": "participation[].id",
+      "types": [
+        "string"
+      ],
+      "templates": [
+        "01-ip-only",
+        "02-scrapbook",
+        "03-creator-market",
+        "04-creator-catalogue",
+        "05-live-poster",
+        "06-band-live",
+        "07-tea-party",
+        "08-birthday"
+      ],
+      "status": "classified-from-defaults-or-known-dynamic-writer; visibility policy pending owner review"
+    },
+    {
+      "path": "participation[].meta",
+      "types": [
+        "string"
+      ],
+      "templates": [
+        "01-ip-only",
+        "02-scrapbook",
+        "03-creator-market",
+        "04-creator-catalogue",
+        "05-live-poster",
+        "06-band-live",
+        "07-tea-party",
+        "08-birthday"
+      ],
+      "status": "classified-from-defaults-or-known-dynamic-writer; visibility policy pending owner review"
+    },
+    {
+      "path": "participation[].participationMode",
+      "types": [
+        "string"
+      ],
+      "templates": [
+        "01-ip-only",
+        "02-scrapbook",
+        "03-creator-market",
+        "04-creator-catalogue",
+        "05-live-poster",
+        "06-band-live",
+        "07-tea-party",
+        "08-birthday"
+      ],
+      "status": "classified-from-defaults-or-known-dynamic-writer; visibility policy pending owner review"
+    },
+    {
+      "path": "participation[].preset",
+      "types": [
+        "string"
+      ],
+      "templates": [
+        "01-ip-only",
+        "02-scrapbook",
+        "03-creator-market",
+        "04-creator-catalogue",
+        "05-live-poster",
+        "06-band-live",
+        "07-tea-party",
+        "08-birthday"
+      ],
+      "status": "classified-from-defaults-or-known-dynamic-writer; visibility policy pending owner review"
+    },
+    {
+      "path": "participation[].requirements",
+      "types": [
+        "string"
+      ],
+      "templates": [
+        "01-ip-only",
+        "02-scrapbook",
+        "03-creator-market",
+        "04-creator-catalogue",
+        "05-live-poster",
+        "07-tea-party",
+        "08-birthday"
+      ],
+      "status": "classified-from-defaults-or-known-dynamic-writer; visibility policy pending owner review"
+    },
+    {
+      "path": "participation[].rules",
+      "types": [
+        "string"
+      ],
+      "templates": [
+        "01-ip-only",
+        "02-scrapbook",
+        "03-creator-market",
+        "04-creator-catalogue",
+        "05-live-poster",
+        "06-band-live",
+        "07-tea-party",
+        "08-birthday"
+      ],
+      "status": "classified-from-defaults-or-known-dynamic-writer; visibility policy pending owner review"
+    },
+    {
+      "path": "participation[].setlist",
+      "types": [
+        "string"
+      ],
+      "templates": [
+        "05-live-poster",
+        "06-band-live"
+      ],
+      "status": "classified-from-defaults-or-known-dynamic-writer; visibility policy pending owner review"
+    },
+    {
+      "path": "participation[].target",
+      "types": [
+        "string"
+      ],
+      "templates": [
+        "01-ip-only",
+        "02-scrapbook",
+        "03-creator-market",
+        "04-creator-catalogue",
+        "05-live-poster",
+        "07-tea-party",
+        "08-birthday"
+      ],
+      "status": "classified-from-defaults-or-known-dynamic-writer; visibility policy pending owner review"
+    },
+    {
+      "path": "participation[].text",
+      "types": [
+        "string"
+      ],
+      "templates": [
+        "01-ip-only",
+        "02-scrapbook",
+        "03-creator-market",
+        "04-creator-catalogue",
+        "05-live-poster",
+        "06-band-live",
+        "07-tea-party",
+        "08-birthday"
+      ],
+      "status": "classified-from-defaults-or-known-dynamic-writer; visibility policy pending owner review"
+    },
+    {
+      "path": "participation[].time",
+      "types": [
+        "string"
+      ],
+      "templates": [
+        "05-live-poster",
+        "06-band-live"
+      ],
+      "status": "classified-from-defaults-or-known-dynamic-writer; visibility policy pending owner review"
+    },
+    {
+      "path": "participation[].title",
+      "types": [
+        "string"
+      ],
+      "templates": [
+        "01-ip-only",
+        "02-scrapbook",
+        "03-creator-market",
+        "04-creator-catalogue",
+        "05-live-poster",
+        "06-band-live",
+        "07-tea-party",
+        "08-birthday"
+      ],
+      "status": "classified-from-defaults-or-known-dynamic-writer; visibility policy pending owner review"
+    },
+    {
+      "path": "participation[].url",
+      "types": [
+        "string"
+      ],
+      "templates": [
+        "01-ip-only",
+        "02-scrapbook",
+        "03-creator-market",
+        "04-creator-catalogue",
+        "05-live-poster",
+        "07-tea-party",
+        "08-birthday"
+      ],
+      "status": "classified-from-defaults-or-known-dynamic-writer; visibility policy pending owner review"
+    },
+    {
+      "path": "presentationProfile",
+      "types": [
+        "object"
+      ],
+      "templates": [
+        "01-ip-only",
+        "02-scrapbook",
+        "03-creator-market",
+        "04-creator-catalogue",
+        "05-live-poster",
+        "06-band-live",
+        "07-tea-party",
+        "08-birthday"
+      ],
+      "status": "classified-from-defaults-or-known-dynamic-writer; visibility policy pending owner review"
+    },
+    {
+      "path": "presentationProfile.animationPage",
+      "types": [
+        "boolean"
+      ],
+      "templates": [
+        "07-tea-party",
+        "08-birthday"
+      ],
+      "status": "classified-from-defaults-or-known-dynamic-writer; visibility policy pending owner review"
+    },
+    {
+      "path": "presentationProfile.boothDetailHidePrice",
+      "types": [
+        "boolean"
+      ],
+      "templates": [
+        "03-creator-market"
+      ],
+      "status": "classified-from-defaults-or-known-dynamic-writer; visibility policy pending owner review"
+    },
+    {
+      "path": "presentationProfile.boothStreetField",
+      "types": [
+        "boolean"
+      ],
+      "templates": [
+        "01-ip-only",
+        "02-scrapbook"
+      ],
+      "status": "classified-from-defaults-or-known-dynamic-writer; visibility policy pending owner review"
+    },
+    {
+      "path": "presentationProfile.catalogueBook",
+      "types": [
+        "boolean"
+      ],
+      "templates": [
+        "04-creator-catalogue"
+      ],
+      "status": "classified-from-defaults-or-known-dynamic-writer; visibility policy pending owner review"
+    },
+    {
+      "path": "presentationProfile.clearLegacyBoothStreets",
+      "types": [
+        "boolean"
+      ],
+      "templates": [
+        "01-ip-only",
+        "02-scrapbook",
+        "04-creator-catalogue"
+      ],
+      "status": "classified-from-defaults-or-known-dynamic-writer; visibility policy pending owner review"
+    },
+    {
+      "path": "presentationProfile.compactSponsorCard",
+      "types": [
+        "boolean"
+      ],
+      "templates": [
+        "03-creator-market"
+      ],
+      "status": "classified-from-defaults-or-known-dynamic-writer; visibility policy pending owner review"
+    },
+    {
+      "path": "presentationProfile.decorativeSectionOrbits",
+      "types": [
+        "boolean"
+      ],
+      "templates": [
+        "01-ip-only",
+        "02-scrapbook",
+        "03-creator-market",
+        "04-creator-catalogue",
+        "05-live-poster",
+        "06-band-live",
+        "07-tea-party",
+        "08-birthday"
+      ],
+      "status": "classified-from-defaults-or-known-dynamic-writer; visibility policy pending owner review"
+    },
+    {
+      "path": "presentationProfile.entryAnimation",
+      "types": [
+        "boolean"
+      ],
+      "templates": [
+        "01-ip-only",
+        "02-scrapbook",
+        "03-creator-market",
+        "04-creator-catalogue",
+        "05-live-poster",
+        "06-band-live",
+        "07-tea-party",
+        "08-birthday"
+      ],
+      "status": "classified-from-defaults-or-known-dynamic-writer; visibility policy pending owner review"
+    },
+    {
+      "path": "presentationProfile.entryAutoSkip",
+      "types": [
+        "boolean"
+      ],
+      "templates": [
+        "03-creator-market"
+      ],
+      "status": "classified-from-defaults-or-known-dynamic-writer; visibility policy pending owner review"
+    },
+    {
+      "path": "presentationProfile.entryImageKvOnly",
+      "types": [
+        "boolean"
+      ],
+      "templates": [
+        "03-creator-market"
+      ],
+      "status": "classified-from-defaults-or-known-dynamic-writer; visibility policy pending owner review"
+    },
+    {
+      "path": "presentationProfile.exportEntryPreview",
+      "types": [
+        "boolean"
+      ],
+      "templates": [
+        "04-creator-catalogue"
+      ],
+      "status": "classified-from-defaults-or-known-dynamic-writer; visibility policy pending owner review"
+    },
+    {
+      "path": "presentationProfile.featuredLimit",
+      "types": [
+        "number"
+      ],
+      "templates": [
+        "08-birthday"
+      ],
+      "status": "classified-from-defaults-or-known-dynamic-writer; visibility policy pending owner review"
+    },
+    {
+      "path": "presentationProfile.featuredSetlistMeta",
+      "types": [
+        "boolean"
+      ],
+      "templates": [
+        "06-band-live"
+      ],
+      "status": "classified-from-defaults-or-known-dynamic-writer; visibility policy pending owner review"
+    },
+    {
+      "path": "presentationProfile.featuredSortByTime",
+      "types": [
+        "boolean"
+      ],
+      "templates": [
+        "05-live-poster"
+      ],
+      "status": "classified-from-defaults-or-known-dynamic-writer; visibility policy pending owner review"
+    },
+    {
+      "path": "presentationProfile.floatingStickers",
+      "types": [
+        "boolean"
+      ],
+      "templates": [
+        "01-ip-only",
+        "02-scrapbook",
+        "03-creator-market",
+        "04-creator-catalogue",
+        "05-live-poster",
+        "06-band-live",
+        "07-tea-party",
+        "08-birthday"
+      ],
+      "status": "classified-from-defaults-or-known-dynamic-writer; visibility policy pending owner review"
+    },
+    {
+      "path": "presentationProfile.guestHome",
+      "types": [
+        "boolean"
+      ],
+      "templates": [
+        "02-scrapbook"
+      ],
+      "status": "classified-from-defaults-or-known-dynamic-writer; visibility policy pending owner review"
+    },
+    {
+      "path": "presentationProfile.heroTitleInspector",
+      "types": [
+        "boolean"
+      ],
+      "templates": [
+        "04-creator-catalogue"
+      ],
+      "status": "classified-from-defaults-or-known-dynamic-writer; visibility policy pending owner review"
+    },
+    {
+      "path": "presentationProfile.hideBaseTicketPrice",
+      "types": [
+        "boolean"
+      ],
+      "templates": [
+        "03-creator-market"
+      ],
+      "status": "classified-from-defaults-or-known-dynamic-writer; visibility policy pending owner review"
+    },
+    {
+      "path": "presentationProfile.inlineNavigation",
+      "types": [
+        "boolean"
+      ],
+      "templates": [
+        "05-live-poster",
+        "06-band-live"
+      ],
+      "status": "classified-from-defaults-or-known-dynamic-writer; visibility policy pending owner review"
+    },
+    {
+      "path": "presentationProfile.mobileDock",
+      "types": [
+        "boolean"
+      ],
+      "templates": [
+        "01-ip-only",
+        "02-scrapbook",
+        "03-creator-market",
+        "04-creator-catalogue",
+        "05-live-poster",
+        "06-band-live",
+        "07-tea-party",
+        "08-birthday"
+      ],
+      "status": "classified-from-defaults-or-known-dynamic-writer; visibility policy pending owner review"
+    },
+    {
+      "path": "presentationProfile.passportProgress",
+      "types": [
+        "boolean"
+      ],
+      "templates": [
+        "01-ip-only",
+        "02-scrapbook",
+        "03-creator-market",
+        "04-creator-catalogue",
+        "05-live-poster",
+        "06-band-live",
+        "07-tea-party",
+        "08-birthday"
+      ],
+      "status": "classified-from-defaults-or-known-dynamic-writer; visibility policy pending owner review"
+    },
+    {
+      "path": "presentationProfile.productDirectoryLightbox",
+      "types": [
+        "boolean"
+      ],
+      "templates": [
+        "03-creator-market"
+      ],
+      "status": "classified-from-defaults-or-known-dynamic-writer; visibility policy pending owner review"
+    },
+    {
+      "path": "presentationProfile.productSpotlight",
+      "types": [
+        "boolean"
+      ],
+      "templates": [
+        "03-creator-market"
+      ],
+      "status": "classified-from-defaults-or-known-dynamic-writer; visibility policy pending owner review"
+    },
+    {
+      "path": "presentationProfile.quickAccess",
+      "types": [
+        "boolean"
+      ],
+      "templates": [
+        "01-ip-only",
+        "02-scrapbook",
+        "03-creator-market",
+        "04-creator-catalogue",
+        "05-live-poster",
+        "06-band-live",
+        "07-tea-party",
+        "08-birthday"
+      ],
+      "status": "classified-from-defaults-or-known-dynamic-writer; visibility policy pending owner review"
+    },
+    {
+      "path": "presentationProfile.quickAccessHideTickets",
+      "types": [
+        "boolean"
+      ],
+      "templates": [
+        "02-scrapbook"
+      ],
+      "status": "classified-from-defaults-or-known-dynamic-writer; visibility policy pending owner review"
+    },
+    {
+      "path": "presentationProfile.ribbon",
+      "types": [
+        "boolean"
+      ],
+      "templates": [
+        "01-ip-only",
+        "02-scrapbook",
+        "03-creator-market",
+        "04-creator-catalogue",
+        "05-live-poster",
+        "06-band-live",
+        "07-tea-party",
+        "08-birthday"
+      ],
+      "status": "classified-from-defaults-or-known-dynamic-writer; visibility policy pending owner review"
+    },
+    {
+      "path": "presentationProfile.scrollProgress",
+      "types": [
+        "boolean"
+      ],
+      "templates": [
+        "01-ip-only",
+        "02-scrapbook",
+        "03-creator-market",
+        "04-creator-catalogue",
+        "05-live-poster",
+        "06-band-live",
+        "07-tea-party",
+        "08-birthday"
+      ],
+      "status": "classified-from-defaults-or-known-dynamic-writer; visibility policy pending owner review"
+    },
+    {
+      "path": "presentationProfile.streetSpotlight",
+      "types": [
+        "boolean"
+      ],
+      "templates": [
+        "03-creator-market"
+      ],
+      "status": "classified-from-defaults-or-known-dynamic-writer; visibility policy pending owner review"
+    },
+    {
+      "path": "presentationProfile.topScrollUsesSheet",
+      "types": [
+        "boolean"
+      ],
+      "templates": [
+        "06-band-live"
+      ],
+      "status": "classified-from-defaults-or-known-dynamic-writer; visibility policy pending owner review"
+    },
+    {
+      "path": "presentationProfile.updatesUnlimited",
+      "types": [
+        "boolean"
+      ],
+      "templates": [
+        "02-scrapbook"
+      ],
+      "status": "classified-from-defaults-or-known-dynamic-writer; visibility policy pending owner review"
+    },
+    {
+      "path": "presentationProfile.wideHero",
+      "types": [
+        "boolean"
+      ],
+      "templates": [
+        "02-scrapbook"
+      ],
+      "status": "classified-from-defaults-or-known-dynamic-writer; visibility policy pending owner review"
+    },
+    {
+      "path": "ribbonItems",
+      "types": [
+        "array"
+      ],
+      "templates": [
+        "01-ip-only",
+        "02-scrapbook",
+        "03-creator-market",
+        "04-creator-catalogue",
+        "05-live-poster",
+        "06-band-live",
+        "07-tea-party",
+        "08-birthday"
+      ],
+      "status": "classified-from-defaults-or-known-dynamic-writer; visibility policy pending owner review"
+    },
+    {
+      "path": "ribbonItems[].id",
+      "types": [
+        "string"
+      ],
+      "templates": [
+        "01-ip-only",
+        "02-scrapbook",
+        "03-creator-market",
+        "04-creator-catalogue",
+        "05-live-poster",
+        "06-band-live",
+        "07-tea-party",
+        "08-birthday"
+      ],
+      "status": "classified-from-defaults-or-known-dynamic-writer; visibility policy pending owner review"
+    },
+    {
+      "path": "ribbonItems[].text",
+      "types": [
+        "string"
+      ],
+      "templates": [
+        "01-ip-only",
+        "02-scrapbook",
+        "03-creator-market",
+        "04-creator-catalogue",
+        "05-live-poster",
+        "06-band-live",
+        "07-tea-party",
+        "08-birthday"
+      ],
+      "status": "classified-from-defaults-or-known-dynamic-writer; visibility policy pending owner review"
+    },
+    {
+      "path": "schedule",
+      "types": [
+        "array"
+      ],
+      "templates": [
+        "01-ip-only",
+        "02-scrapbook",
+        "03-creator-market",
+        "04-creator-catalogue",
+        "05-live-poster",
+        "06-band-live",
+        "07-tea-party",
+        "08-birthday"
+      ],
+      "status": "classified-from-defaults-or-known-dynamic-writer; visibility policy pending owner review"
+    },
+    {
+      "path": "schedule[].category",
+      "types": [
+        "string"
+      ],
+      "templates": [
+        "01-ip-only",
+        "02-scrapbook",
+        "03-creator-market",
+        "04-creator-catalogue",
+        "05-live-poster",
+        "06-band-live",
+        "07-tea-party",
+        "08-birthday"
+      ],
+      "status": "classified-from-defaults-or-known-dynamic-writer; visibility policy pending owner review"
+    },
+    {
+      "path": "schedule[].day",
+      "types": [
+        "string"
+      ],
+      "templates": [
+        "01-ip-only",
+        "02-scrapbook",
+        "03-creator-market",
+        "04-creator-catalogue",
+        "05-live-poster",
+        "06-band-live",
+        "07-tea-party",
+        "08-birthday"
+      ],
+      "status": "classified-from-defaults-or-known-dynamic-writer; visibility policy pending owner review"
+    },
+    {
+      "path": "schedule[].detail",
+      "types": [
+        "string"
+      ],
+      "templates": [
+        "01-ip-only",
+        "02-scrapbook",
+        "03-creator-market",
+        "04-creator-catalogue",
+        "05-live-poster",
+        "06-band-live",
+        "07-tea-party",
+        "08-birthday"
+      ],
+      "status": "classified-from-defaults-or-known-dynamic-writer; visibility policy pending owner review"
+    },
+    {
+      "path": "schedule[].endTime",
+      "types": [
+        "string"
+      ],
+      "templates": [
+        "01-ip-only",
+        "02-scrapbook",
+        "03-creator-market",
+        "04-creator-catalogue",
+        "05-live-poster",
+        "06-band-live",
+        "07-tea-party",
+        "08-birthday"
+      ],
+      "status": "classified-from-defaults-or-known-dynamic-writer; visibility policy pending owner review"
+    },
+    {
+      "path": "schedule[].guestIds",
+      "types": [
+        "array"
+      ],
+      "templates": [
+        "01-ip-only",
+        "02-scrapbook",
+        "03-creator-market",
+        "04-creator-catalogue",
+        "05-live-poster",
+        "06-band-live",
+        "07-tea-party",
+        "08-birthday"
+      ],
+      "status": "classified-from-defaults-or-known-dynamic-writer; visibility policy pending owner review"
+    },
+    {
+      "path": "schedule[].id",
+      "types": [
+        "string"
+      ],
+      "templates": [
+        "01-ip-only",
+        "02-scrapbook",
+        "03-creator-market",
+        "04-creator-catalogue",
+        "05-live-poster",
+        "06-band-live",
+        "07-tea-party",
+        "08-birthday"
+      ],
+      "status": "classified-from-defaults-or-known-dynamic-writer; visibility policy pending owner review"
+    },
+    {
+      "path": "schedule[].registrationUrl",
+      "types": [
+        "string"
+      ],
+      "templates": [
+        "01-ip-only",
+        "02-scrapbook",
+        "03-creator-market",
+        "04-creator-catalogue",
+        "05-live-poster",
+        "06-band-live",
+        "07-tea-party",
+        "08-birthday"
+      ],
+      "status": "classified-from-defaults-or-known-dynamic-writer; visibility policy pending owner review"
+    },
+    {
+      "path": "schedule[].stage",
+      "types": [
+        "string"
+      ],
+      "templates": [
+        "01-ip-only",
+        "02-scrapbook",
+        "03-creator-market",
+        "04-creator-catalogue",
+        "05-live-poster",
+        "06-band-live",
+        "07-tea-party",
+        "08-birthday"
+      ],
+      "status": "classified-from-defaults-or-known-dynamic-writer; visibility policy pending owner review"
+    },
+    {
+      "path": "schedule[].time",
+      "types": [
+        "string"
+      ],
+      "templates": [
+        "01-ip-only",
+        "02-scrapbook",
+        "03-creator-market",
+        "04-creator-catalogue",
+        "05-live-poster",
+        "06-band-live",
+        "07-tea-party",
+        "08-birthday"
+      ],
+      "status": "classified-from-defaults-or-known-dynamic-writer; visibility policy pending owner review"
+    },
+    {
+      "path": "schedule[].title",
+      "types": [
+        "string"
+      ],
+      "templates": [
+        "01-ip-only",
+        "02-scrapbook",
+        "03-creator-market",
+        "04-creator-catalogue",
+        "05-live-poster",
+        "06-band-live",
+        "07-tea-party",
+        "08-birthday"
+      ],
+      "status": "classified-from-defaults-or-known-dynamic-writer; visibility policy pending owner review"
+    },
+    {
+      "path": "seo",
+      "types": [
+        "object"
+      ],
+      "templates": [
+        "01-ip-only",
+        "02-scrapbook",
+        "03-creator-market",
+        "04-creator-catalogue",
+        "05-live-poster",
+        "06-band-live",
+        "07-tea-party",
+        "08-birthday"
+      ],
+      "status": "classified-from-defaults-or-known-dynamic-writer; visibility policy pending owner review"
+    },
+    {
+      "path": "seo.canonical",
+      "types": [
+        "string"
+      ],
+      "templates": [
+        "01-ip-only",
+        "02-scrapbook",
+        "03-creator-market",
+        "04-creator-catalogue",
+        "05-live-poster",
+        "06-band-live",
+        "07-tea-party",
+        "08-birthday"
+      ],
+      "status": "classified-from-defaults-or-known-dynamic-writer; visibility policy pending owner review"
+    },
+    {
+      "path": "seo.metaDescription",
+      "types": [
+        "string"
+      ],
+      "templates": [
+        "01-ip-only",
+        "02-scrapbook",
+        "03-creator-market",
+        "04-creator-catalogue",
+        "05-live-poster",
+        "06-band-live",
+        "07-tea-party",
+        "08-birthday"
+      ],
+      "status": "classified-from-defaults-or-known-dynamic-writer; visibility policy pending owner review"
+    },
+    {
+      "path": "seo.ogDescription",
+      "types": [
+        "string"
+      ],
+      "templates": [
+        "01-ip-only",
+        "02-scrapbook",
+        "03-creator-market",
+        "04-creator-catalogue",
+        "05-live-poster",
+        "06-band-live",
+        "07-tea-party",
+        "08-birthday"
+      ],
+      "status": "classified-from-defaults-or-known-dynamic-writer; visibility policy pending owner review"
+    },
+    {
+      "path": "seo.ogImage",
+      "types": [
+        "string"
+      ],
+      "templates": [
+        "01-ip-only",
+        "02-scrapbook",
+        "03-creator-market",
+        "04-creator-catalogue",
+        "05-live-poster",
+        "06-band-live",
+        "07-tea-party",
+        "08-birthday"
+      ],
+      "status": "classified-from-defaults-or-known-dynamic-writer; visibility policy pending owner review"
+    },
+    {
+      "path": "seo.ogTitle",
+      "types": [
+        "string"
+      ],
+      "templates": [
+        "01-ip-only",
+        "02-scrapbook",
+        "03-creator-market",
+        "04-creator-catalogue",
+        "05-live-poster",
+        "06-band-live",
+        "07-tea-party",
+        "08-birthday"
+      ],
+      "status": "classified-from-defaults-or-known-dynamic-writer; visibility policy pending owner review"
+    },
+    {
+      "path": "seo.pageTitle",
+      "types": [
+        "string"
+      ],
+      "templates": [
+        "01-ip-only",
+        "02-scrapbook",
+        "03-creator-market",
+        "04-creator-catalogue",
+        "05-live-poster",
+        "06-band-live",
+        "07-tea-party",
+        "08-birthday"
+      ],
+      "status": "classified-from-defaults-or-known-dynamic-writer; visibility policy pending owner review"
+    },
+    {
+      "path": "socialLinks",
+      "types": [
+        "array"
+      ],
+      "templates": [
+        "01-ip-only",
+        "02-scrapbook",
+        "03-creator-market",
+        "04-creator-catalogue",
+        "05-live-poster",
+        "06-band-live",
+        "07-tea-party",
+        "08-birthday"
+      ],
+      "status": "classified-from-defaults-or-known-dynamic-writer; visibility policy pending owner review"
+    },
+    {
+      "path": "socialLinks[].id",
+      "types": [
+        "string"
+      ],
+      "templates": [
+        "01-ip-only",
+        "02-scrapbook",
+        "03-creator-market",
+        "04-creator-catalogue",
+        "05-live-poster",
+        "06-band-live",
+        "07-tea-party",
+        "08-birthday"
+      ],
+      "status": "classified-from-defaults-or-known-dynamic-writer; visibility policy pending owner review"
+    },
+    {
+      "path": "socialLinks[].image",
+      "types": [
+        "string"
+      ],
+      "templates": [
+        "01-ip-only",
+        "02-scrapbook",
+        "03-creator-market",
+        "04-creator-catalogue",
+        "07-tea-party",
+        "08-birthday"
+      ],
+      "status": "classified-from-defaults-or-known-dynamic-writer; visibility policy pending owner review"
+    },
+    {
+      "path": "socialLinks[].kind",
+      "types": [
+        "string"
+      ],
+      "templates": [
+        "01-ip-only",
+        "02-scrapbook",
+        "03-creator-market",
+        "04-creator-catalogue",
+        "07-tea-party",
+        "08-birthday"
+      ],
+      "status": "classified-from-defaults-or-known-dynamic-writer; visibility policy pending owner review"
+    },
+    {
+      "path": "socialLinks[].label",
+      "types": [
+        "string"
+      ],
+      "templates": [
+        "01-ip-only",
+        "02-scrapbook",
+        "03-creator-market",
+        "04-creator-catalogue",
+        "05-live-poster",
+        "06-band-live",
+        "07-tea-party",
+        "08-birthday"
+      ],
+      "status": "classified-from-defaults-or-known-dynamic-writer; visibility policy pending owner review"
+    },
+    {
+      "path": "socialLinks[].note",
+      "types": [
+        "string"
+      ],
+      "templates": [
+        "01-ip-only",
+        "02-scrapbook",
+        "03-creator-market",
+        "04-creator-catalogue",
+        "05-live-poster",
+        "06-band-live",
+        "07-tea-party",
+        "08-birthday"
+      ],
+      "status": "classified-from-defaults-or-known-dynamic-writer; visibility policy pending owner review"
+    },
+    {
+      "path": "socialLinks[].url",
+      "types": [
+        "string"
+      ],
+      "templates": [
+        "01-ip-only",
+        "02-scrapbook",
+        "03-creator-market",
+        "04-creator-catalogue",
+        "05-live-poster",
+        "06-band-live",
+        "07-tea-party",
+        "08-birthday"
+      ],
+      "status": "classified-from-defaults-or-known-dynamic-writer; visibility policy pending owner review"
+    },
+    {
+      "path": "sponsors",
+      "types": [
+        "array"
+      ],
+      "templates": [
+        "01-ip-only",
+        "02-scrapbook",
+        "03-creator-market",
+        "04-creator-catalogue",
+        "05-live-poster",
+        "06-band-live",
+        "07-tea-party",
+        "08-birthday"
+      ],
+      "status": "classified-from-defaults-or-known-dynamic-writer; visibility policy pending owner review"
+    },
+    {
+      "path": "sticker1",
+      "types": [
+        "string"
+      ],
+      "templates": [
+        "01-ip-only",
+        "02-scrapbook",
+        "03-creator-market",
+        "04-creator-catalogue",
+        "05-live-poster",
+        "06-band-live",
+        "07-tea-party",
+        "08-birthday"
+      ],
+      "status": "classified-from-defaults-or-known-dynamic-writer; visibility policy pending owner review"
+    },
+    {
+      "path": "sticker2",
+      "types": [
+        "string"
+      ],
+      "templates": [
+        "01-ip-only",
+        "02-scrapbook",
+        "03-creator-market",
+        "04-creator-catalogue",
+        "05-live-poster",
+        "06-band-live",
+        "07-tea-party",
+        "08-birthday"
+      ],
+      "status": "classified-from-defaults-or-known-dynamic-writer; visibility policy pending owner review"
+    },
+    {
+      "path": "sticker3",
+      "types": [
+        "string"
+      ],
+      "templates": [
+        "01-ip-only",
+        "02-scrapbook",
+        "03-creator-market",
+        "04-creator-catalogue",
+        "05-live-poster",
+        "06-band-live",
+        "07-tea-party",
+        "08-birthday"
+      ],
+      "status": "classified-from-defaults-or-known-dynamic-writer; visibility policy pending owner review"
+    },
+    {
+      "path": "tagline",
+      "types": [
+        "string"
+      ],
+      "templates": [
+        "01-ip-only",
+        "02-scrapbook",
+        "03-creator-market",
+        "04-creator-catalogue",
+        "05-live-poster",
+        "06-band-live",
+        "07-tea-party",
+        "08-birthday"
+      ],
+      "status": "classified-from-defaults-or-known-dynamic-writer; visibility policy pending owner review"
+    },
+    {
+      "path": "templateAppearance.<templateId>.heroTitleAccentColor",
+      "types": [
+        "string|number"
+      ],
+      "templates": [
+        "dynamic-from-template-draft"
+      ],
+      "status": "classified-from-defaults-or-known-dynamic-writer; visibility policy pending owner review"
+    },
+    {
+      "path": "templateAppearance.<templateId>.heroTitleColor",
+      "types": [
+        "string|number"
+      ],
+      "templates": [
+        "dynamic-from-template-draft"
+      ],
+      "status": "classified-from-defaults-or-known-dynamic-writer; visibility policy pending owner review"
+    },
+    {
+      "path": "templateAppearance.<templateId>.heroTitleSize",
+      "types": [
+        "string|number"
+      ],
+      "templates": [
+        "dynamic-from-template-draft"
+      ],
+      "status": "classified-from-defaults-or-known-dynamic-writer; visibility policy pending owner review"
+    },
+    {
+      "path": "templateAppearance.<templateId>.paletteColor",
+      "types": [
+        "string|number"
+      ],
+      "templates": [
+        "dynamic-from-template-draft"
+      ],
+      "status": "classified-from-defaults-or-known-dynamic-writer; visibility policy pending owner review"
+    },
+    {
+      "path": "templateAppearance.<templateId>.theme",
+      "types": [
+        "string|number"
+      ],
+      "templates": [
+        "dynamic-from-template-draft"
+      ],
+      "status": "classified-from-defaults-or-known-dynamic-writer; visibility policy pending owner review"
+    },
+    {
+      "path": "templateId",
+      "types": [
+        "string"
+      ],
+      "templates": [
+        "02-scrapbook",
+        "03-creator-market",
+        "04-creator-catalogue",
+        "05-live-poster",
+        "06-band-live",
+        "07-tea-party",
+        "08-birthday"
+      ],
+      "status": "classified-from-defaults-or-known-dynamic-writer; visibility policy pending owner review"
+    },
+    {
+      "path": "theme",
+      "types": [
+        "string"
+      ],
+      "templates": [
+        "01-ip-only",
+        "02-scrapbook",
+        "03-creator-market",
+        "04-creator-catalogue",
+        "05-live-poster",
+        "06-band-live",
+        "07-tea-party",
+        "08-birthday"
+      ],
+      "status": "classified-from-defaults-or-known-dynamic-writer; visibility policy pending owner review"
+    },
+    {
+      "path": "ticketLinkLabel",
+      "types": [
+        "string"
+      ],
+      "templates": [
+        "01-ip-only",
+        "02-scrapbook",
+        "03-creator-market",
+        "04-creator-catalogue",
+        "05-live-poster",
+        "06-band-live",
+        "07-tea-party",
+        "08-birthday"
+      ],
+      "status": "classified-from-defaults-or-known-dynamic-writer; visibility policy pending owner review"
+    },
+    {
+      "path": "tickets",
+      "types": [
+        "array"
+      ],
+      "templates": [
+        "01-ip-only",
+        "02-scrapbook",
+        "03-creator-market",
+        "04-creator-catalogue",
+        "05-live-poster",
+        "06-band-live",
+        "07-tea-party",
+        "08-birthday"
+      ],
+      "status": "classified-from-defaults-or-known-dynamic-writer; visibility policy pending owner review"
+    },
+    {
+      "path": "tickets[].gift",
+      "types": [
+        "string"
+      ],
+      "templates": [
+        "01-ip-only",
+        "02-scrapbook",
+        "03-creator-market",
+        "04-creator-catalogue",
+        "05-live-poster",
+        "06-band-live",
+        "07-tea-party",
+        "08-birthday"
+      ],
+      "status": "classified-from-defaults-or-known-dynamic-writer; visibility policy pending owner review"
+    },
+    {
+      "path": "tickets[].id",
+      "types": [
+        "string"
+      ],
+      "templates": [
+        "01-ip-only",
+        "02-scrapbook",
+        "03-creator-market",
+        "04-creator-catalogue",
+        "05-live-poster",
+        "06-band-live",
+        "07-tea-party",
+        "08-birthday"
+      ],
+      "status": "classified-from-defaults-or-known-dynamic-writer; visibility policy pending owner review"
+    },
+    {
+      "path": "tickets[].image",
+      "types": [
+        "string"
+      ],
+      "templates": [
+        "01-ip-only",
+        "02-scrapbook",
+        "03-creator-market",
+        "04-creator-catalogue",
+        "05-live-poster",
+        "06-band-live",
+        "07-tea-party",
+        "08-birthday"
+      ],
+      "status": "classified-from-defaults-or-known-dynamic-writer; visibility policy pending owner review"
+    },
+    {
+      "path": "tickets[].name",
+      "types": [
+        "string"
+      ],
+      "templates": [
+        "01-ip-only",
+        "02-scrapbook",
+        "03-creator-market",
+        "04-creator-catalogue",
+        "05-live-poster",
+        "06-band-live",
+        "07-tea-party",
+        "08-birthday"
+      ],
+      "status": "classified-from-defaults-or-known-dynamic-writer; visibility policy pending owner review"
+    },
+    {
+      "path": "tickets[].note",
+      "types": [
+        "string"
+      ],
+      "templates": [
+        "01-ip-only",
+        "02-scrapbook",
+        "03-creator-market",
+        "04-creator-catalogue",
+        "05-live-poster",
+        "06-band-live",
+        "07-tea-party",
+        "08-birthday"
+      ],
+      "status": "classified-from-defaults-or-known-dynamic-writer; visibility policy pending owner review"
+    },
+    {
+      "path": "tickets[].price",
+      "types": [
+        "string"
+      ],
+      "templates": [
+        "01-ip-only",
+        "02-scrapbook",
+        "03-creator-market",
+        "04-creator-catalogue",
+        "05-live-poster",
+        "06-band-live",
+        "07-tea-party",
+        "08-birthday"
+      ],
+      "status": "classified-from-defaults-or-known-dynamic-writer; visibility policy pending owner review"
+    },
+    {
+      "path": "ticketUrl",
+      "types": [
+        "string"
+      ],
+      "templates": [
+        "01-ip-only",
+        "02-scrapbook",
+        "03-creator-market",
+        "04-creator-catalogue",
+        "05-live-poster",
+        "06-band-live",
+        "07-tea-party",
+        "08-birthday"
+      ],
+      "status": "classified-from-defaults-or-known-dynamic-writer; visibility policy pending owner review"
+    },
+    {
+      "path": "updates",
+      "types": [
+        "array"
+      ],
+      "templates": [
+        "01-ip-only",
+        "02-scrapbook",
+        "03-creator-market",
+        "04-creator-catalogue",
+        "05-live-poster",
+        "06-band-live",
+        "07-tea-party",
+        "08-birthday"
+      ],
+      "status": "classified-from-defaults-or-known-dynamic-writer; visibility policy pending owner review"
+    },
+    {
+      "path": "updates[].date",
+      "types": [
+        "string"
+      ],
+      "templates": [
+        "01-ip-only",
+        "02-scrapbook",
+        "03-creator-market",
+        "04-creator-catalogue",
+        "05-live-poster",
+        "06-band-live",
+        "07-tea-party",
+        "08-birthday"
+      ],
+      "status": "classified-from-defaults-or-known-dynamic-writer; visibility policy pending owner review"
+    },
+    {
+      "path": "updates[].id",
+      "types": [
+        "string"
+      ],
+      "templates": [
+        "01-ip-only",
+        "02-scrapbook",
+        "03-creator-market",
+        "04-creator-catalogue",
+        "05-live-poster",
+        "06-band-live",
+        "07-tea-party",
+        "08-birthday"
+      ],
+      "status": "classified-from-defaults-or-known-dynamic-writer; visibility policy pending owner review"
+    },
+    {
+      "path": "updates[].target",
+      "types": [
+        "string"
+      ],
+      "templates": [
+        "01-ip-only",
+        "02-scrapbook",
+        "03-creator-market",
+        "04-creator-catalogue",
+        "05-live-poster",
+        "06-band-live",
+        "07-tea-party",
+        "08-birthday"
+      ],
+      "status": "classified-from-defaults-or-known-dynamic-writer; visibility policy pending owner review"
+    },
+    {
+      "path": "updates[].title",
+      "types": [
+        "string"
+      ],
+      "templates": [
+        "01-ip-only",
+        "02-scrapbook",
+        "03-creator-market",
+        "04-creator-catalogue",
+        "05-live-poster",
+        "06-band-live",
+        "07-tea-party",
+        "08-birthday"
+      ],
+      "status": "classified-from-defaults-or-known-dynamic-writer; visibility policy pending owner review"
+    },
+    {
+      "path": "venueMap",
+      "types": [
+        "object"
+      ],
+      "templates": [
+        "01-ip-only",
+        "02-scrapbook",
+        "03-creator-market",
+        "04-creator-catalogue",
+        "05-live-poster",
+        "06-band-live",
+        "07-tea-party",
+        "08-birthday"
+      ],
+      "status": "classified-from-defaults-or-known-dynamic-writer; visibility policy pending owner review"
+    },
+    {
+      "path": "venueMap.image",
+      "types": [
+        "string"
+      ],
+      "templates": [
+        "01-ip-only",
+        "02-scrapbook",
+        "03-creator-market",
+        "04-creator-catalogue",
+        "05-live-poster",
+        "06-band-live",
+        "07-tea-party",
+        "08-birthday"
+      ],
+      "status": "classified-from-defaults-or-known-dynamic-writer; visibility policy pending owner review"
+    },
+    {
+      "path": "venueMap.links",
+      "types": [
+        "array"
+      ],
+      "templates": [
+        "01-ip-only",
+        "02-scrapbook",
+        "03-creator-market",
+        "04-creator-catalogue",
+        "05-live-poster",
+        "06-band-live",
+        "07-tea-party",
+        "08-birthday"
+      ],
+      "status": "classified-from-defaults-or-known-dynamic-writer; visibility policy pending owner review"
+    },
+    {
+      "path": "venueMap.links[].id",
+      "types": [
+        "string"
+      ],
+      "templates": [
+        "01-ip-only",
+        "02-scrapbook",
+        "03-creator-market",
+        "04-creator-catalogue",
+        "07-tea-party",
+        "08-birthday"
+      ],
+      "status": "classified-from-defaults-or-known-dynamic-writer; visibility policy pending owner review"
+    },
+    {
+      "path": "venueMap.links[].itemId",
+      "types": [
+        "string"
+      ],
+      "templates": [
+        "01-ip-only",
+        "02-scrapbook",
+        "03-creator-market",
+        "04-creator-catalogue",
+        "07-tea-party",
+        "08-birthday"
+      ],
+      "status": "classified-from-defaults-or-known-dynamic-writer; visibility policy pending owner review"
+    },
+    {
+      "path": "venueMap.links[].itemType",
+      "types": [
+        "string"
+      ],
+      "templates": [
+        "01-ip-only",
+        "02-scrapbook",
+        "03-creator-market",
+        "04-creator-catalogue",
+        "07-tea-party",
+        "08-birthday"
+      ],
+      "status": "classified-from-defaults-or-known-dynamic-writer; visibility policy pending owner review"
+    },
+    {
+      "path": "venueMap.links[].label",
+      "types": [
+        "string"
+      ],
+      "templates": [
+        "01-ip-only",
+        "02-scrapbook",
+        "03-creator-market",
+        "04-creator-catalogue",
+        "07-tea-party",
+        "08-birthday"
+      ],
+      "status": "classified-from-defaults-or-known-dynamic-writer; visibility policy pending owner review"
+    },
+    {
+      "path": "venueMap.links[].target",
+      "types": [
+        "string"
+      ],
+      "templates": [
+        "01-ip-only",
+        "02-scrapbook",
+        "03-creator-market",
+        "04-creator-catalogue",
+        "07-tea-party",
+        "08-birthday"
+      ],
+      "status": "classified-from-defaults-or-known-dynamic-writer; visibility policy pending owner review"
+    }
+  ]
+}
