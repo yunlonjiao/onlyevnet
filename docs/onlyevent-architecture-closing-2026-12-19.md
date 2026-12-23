@@ -1740,3 +1740,11 @@
 - 新增 `quality/tests/visitor-animation-cls.spec.mjs`：8模板预览在 visitorReady 后重置 PerformanceObserver 计数，断言随后 1200ms 的 CLS < 0.01；全 **8 passed**。
 - 这把运行时/动画期间的布局稳定性加入回归；初步约152ms的03 readable-type/字体应用偏移仍单独记录为待评审的加载边界（不作为 post-ready CLS 已通过）。
 - 浏览器套件在最近一次 full426 基础上增加 video 2 + hero帧4 + CLS8 = **440**（本轮未重跑full）。
+## 138. 24B/29B 回归修复 · page-switch scroll reset 二次 rAF 并完成 440 full check（2026-12-23）
+
+- 在 440 测试首次完整运行中 visitor-page-scroll 偶发失败（第二次 page switch 后 scrollY=59 未降到<2）；单独 repeat 3 次均过，判断为布局/scroll anchoring 在首帧后落定。
+- `studio/visitor/navigation.js` 的 show 在页面切换时改为 first rAF scrollTo(0) 后再 nextFrame scrollTo(0) 二次归零（仍由 lifecycle nextFrame 管理，destroy 可取消）。
+- 重建 visitor runtime：full 79,803B；trimmed 32,528 / 33,578 / 46,440 / 64,841B；`tools/visitor-export-analysis.json` 更新。
+- 重复运行 page-scroll **10 通过**；unit 220；再次完整 `quality npm run check` **exit 0**：
+  architecture、css ratchet、css baseline 16/15、patch layer audit 0/0/0、dup 823/0、
+  6×typecheck+contract+unit **220**、browser **440 通过**（112/108/117/103），17.5 分钟，全量含新 animation video/hero/CLS 测试。

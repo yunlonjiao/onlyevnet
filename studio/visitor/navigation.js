@@ -9,7 +9,12 @@ export function createVisitorNavigation({doc,$,qa,S,standalone,homeSections,on,n
     if(page!=='home'&&!standalone.includes(page))page='home';
     if(page!=='home'&&!on(page))page='home';
     doc.body.dataset.oeCurrentPage=page;
-    if(previousPage!==page)nextFrame(()=>doc.defaultView?.scrollTo({top:0,left:0,behavior:'auto'}));
+    if(previousPage!==page)nextFrame(()=>{
+      doc.defaultView?.scrollTo({top:0,left:0,behavior:'auto'});
+      // Layout/scroll anchoring can settle one frame after the page classes
+      // toggle; reset once more so a standalone page never opens mid-scroll.
+      nextFrame(()=>doc.defaultView?.scrollTo({top:0,left:0,behavior:'auto'}));
+    });
     [$('.hero'),$('.quick'),...qa('.oe-home-only')].filter(Boolean).forEach(el=>el.classList.toggle('oe-page-hidden',page!=='home'));
     $('.ribbon')?.classList.toggle('oe-page-hidden',page!=='home'||!on('ribbon'));
     homeSections.forEach(([id,key])=>$('#'+id)?.classList.toggle('oe-page-hidden',page!=='home'||!on(key)));
