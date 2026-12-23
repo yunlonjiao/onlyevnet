@@ -1,6 +1,6 @@
 // 27A: inventory historical CSS patch rules and locate exact selector owners.
 import path from 'node:path';
-import {readFileSync,writeFileSync,readdirSync} from 'node:fs';
+import {existsSync,readFileSync,writeFileSync,readdirSync} from 'node:fs';
 
 const roots=['studio/renderer/runtime-style','studio/templates'];
 const fixFiles=[];
@@ -54,5 +54,13 @@ for(const file of fixFiles.sort()){
 const result={generatedBy:'quality/scripts/audit-css-patch-layers.mjs',
   note:'Exact selector ownership inventory only. A missing exact owner is a candidate for manual cascade/component review, not proof the rule is dead.',
   layers,totals:Object.values(layers).reduce((sum,layer)=>({rules:sum.rules+layer.ruleCount,declarations:sum.declarations+layer.declarations,exactOwnerRefs:sum.exactOwnerRefs+layer.exactOwnerRefs}),{rules:0,declarations:0,exactOwnerRefs:0})};
-writeFileSync('tools/css-patch-layer-audit.json',JSON.stringify(result,null,2)+'\n','utf8');
-console.log('CSS patch layer audit:',JSON.stringify(result.totals));
+const serialized=JSON.stringify(result,null,2)+'\n';
+if(process.argv.includes('--check')){
+  if(!existsSync('tools/css-patch-layer-audit.json')||readFileSync('tools/css-patch-layer-audit.json','utf8')!==serialized){
+    console.error('CSS patch layer audit differs from tools/css-patch-layer-audit.json');
+    process.exitCode=1;
+  }else console.log('CSS patch layer audit OK:',JSON.stringify(result.totals));
+}else{
+  writeFileSync('tools/css-patch-layer-audit.json',serialized,'utf8');
+  console.log('CSS patch layer audit:',JSON.stringify(result.totals));
+}

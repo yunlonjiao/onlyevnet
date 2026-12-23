@@ -1679,3 +1679,8 @@
   6×typecheck + contract + unit **220**；分片浏览器 **422 通过**（106/108/107/101），16.4 分钟（visual/WebM/export parity/reduced-motion 全含）。
 - cloud npm test **74 通过** + budgets/config/check OK。
 - 较前次无新增回归失败；23A/25B/26B 完整第九模板/28C/29A/B/30B 仍未完成。
+## 128. 27B 守卫 · CSS patch-layer audit --check 并入统一门禁（2026-12-23）
+
+- `audit-css-patch-layers.mjs` 新增 `--check`：重算 patch layer 报告并与 `tools/css-patch-layer-audit.json` 完整比较，不覆盖文件；结果 `CSS patch layer audit OK: rules 0 / declarations 0 / exactOwnerRefs 0`。
+- `quality/package.json` 新增 `css:patch-audit:check`，并加入 `check` 链（位于 css:baseline 之后、dup 之前）。
+- 验证：新 guard exit0；package check 串包含 guard。
