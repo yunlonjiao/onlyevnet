@@ -1729,3 +1729,9 @@
   连续 rAF 采样 running CSS animations（排除无限 ribbon）；断言首帧数量>0、active 名称包含 heroKv 与 heroTitle/heroText、1400ms 后归零。
 - 初次探测确认 05–08 默认 active：heroKv、heroTitle、heroText（06 另有常驻 ribbon，按设计排除）。
 - 验证：新 spec **4 passed**；29B 仍未完成的仅剩 CLS专项和 03/04 的逐帧曲线深化（已有交互断言+WebM）。
+## 136. 29B · 探索性 CLS 测量：发现 template03 字体加载布局偏移（2026-12-23）
+
+- 本地 390x844 PerformanceObserver layout-shift 缓冲测量：01/02/04/05/07/08 约0，06 约0.0002，03-creator-market 约 **0.337**。
+- 03 的一次 early shift 在约152ms：hero pills 因字体应用重新宽度变化，后续 updates/section 下移；属字体/排版加载布局偏移，不是已证明的动画错误。
+- 已记录到 animation-audit（未加入强制测试/未改字体规则，需评审是否接受 fallback 尺寸变化，再决定修复）。
+- 29B 未完成：此 CLS 项 + 03/04 逐帧曲线深化。

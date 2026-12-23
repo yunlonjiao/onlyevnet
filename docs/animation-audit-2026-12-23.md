@@ -19,3 +19,13 @@ Conclusion: 29B is not complete. The loader/home-motion and reduced-motion
 subsets have direct frame/recording evidence; 03/04 also have WebM recordings
 plus interaction assertions; 05–08 hero entrance now has per-rAF start/finish
 evidence; dedicated CLS/other feature-specific curve probes remain.
+
+## Exploratory layout-shift measurement (390x844, default preview)
+
+PerformanceObserver (`layout-shift`, buffered from navigation) was run locally:
+01/02/04/05/07/08 were ~0; 06 ~0.0002; 03-creator-market recorded ~0.337 from
+one early shift (~152ms) where the hero pills resized after font application
+and the following updates/section moved. This is a real page-load layout-shift
+candidate for the image/typography loading item, not yet an enforced test or
+fixed behavior; do not remove the gap without deciding whether font fallback
+styling is acceptable to change.
