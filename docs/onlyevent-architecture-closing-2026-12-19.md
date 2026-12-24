@@ -2031,3 +2031,8 @@
 - cloud API新增51A：owner添加collab后，collab GET/PUT config成功、上传图片201、members/sites列表200；stats/questions/collect/signups对collab仍404；POST sites403；collab添加成员403。
 - 把审计的“待确认边界”固化为当前行为回归，不改权限政策；如产品以后决定collab可管理报名或发布，需先审并同步改此测试。
 - `cloud npm test` **78通过**，budgets/config/check OK。未改业务runtime/DB/权限。
+## 186. 52A/52B · Staging/发布/回滚 runbook（2026-12-24）
+
+- 新增 `docs/staging-release-rollback-plan-2026-12-24.md`：隔离staging要求、发布候选checklist、代码/Worker与D1/R2/cache回滚分别处理。
+- 明确未执行：当前无Cloudflare独立staging凭据/环境，未部署、未恢复真实D1备份、未验证真实R2/缓存回滚。
+- 本地已证：49A publish/history/rollback happy path、migration suite、checkpoint tag clone restore。需用户提供隔离staging与明确部署窗口后再执行52A/52B真实演练。
