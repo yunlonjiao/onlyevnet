@@ -2142,3 +2142,7 @@
 
 - 默认完整DOM编辑器用真实键盘路径：selectContent+page.keyboard.type新名称，wait250ms→#undoBtn enabled→click，文本仍未恢复“星屑工房”。键盘撤销失败在默认基线复现，不是page-only新回归。
 - 临时测试已删除；撤销/重做属既存问题单列，未修改历史/运行时代码，不降低门禁。page-only仍未默认启用。
+## 208. page-only导出修复 · export前临时expand全store，克隆后finally恢复分页（2026-12-24）
+
+- directory-view gated暴露__oeDirectoryExpand/__oeDirectoryRepaint；export.js构建独立HTML前把全部目录卡挂回grid，visitorBody克隆全部后finally恢复当前pageOnly视图。默认模式无expanded函数行为不变；无querySelectorAll mock环境防御。
+- 编辑器gated测试：products第4页DOM20卡时OE_EXPORT_HTML，导出含100 product-id、100 booth id及编辑社团99/制品99；导出后live仍products/20卡/p99存在。prototype spec2 passed；renderer-export unit9 passed；visitor runtime重建81990B。

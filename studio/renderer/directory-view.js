@@ -66,6 +66,13 @@ export function paintDirectory(box,wish,visiblePage,normalize){
       allCards[index].scrollIntoView({behavior:'smooth',block:'center'});
       return true;
     };
+    box.__oeDirectoryExpand=()=>{
+      for(const name of ['booths','products'])store.cards[name].forEach(card=>{
+        if(card.parentNode!==store.grids[name])store.grids[name].appendChild(card);
+        card.hidden=false;
+      });
+    };
+    box.__oeDirectoryRepaint=()=>paintDirectory(box,wish,visiblePage,normalize);
   }else{
     cards.forEach((card,index)=>{card.hidden=!shown.has(index)});
   }

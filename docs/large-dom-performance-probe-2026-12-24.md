@@ -187,3 +187,15 @@ dataset/节点；DOM cards 仅用于当前页渲染与滚动目标。
 `page.keyboard.type()` 输入新名称，等待250ms点击撤销，文字同样未恢复原文。
 因此键盘输入的撤销失败也在默认基线复现，**不是 page-only 引入的回归**；
 临时测试已删除，撤销/重做作为既存问题单独保留，不降低既有门禁。
+
+## page-only 导出业务一致性修复（2026-12-24）
+
+原型下导出曾会克隆当前仅挂的一页 DOM。现在 `directory-view.js` 暴露 gated 的
+`__oeDirectoryExpand/__oeDirectoryRepaint`；`export.js` 在 `visitorBody` 克隆前
+临时把 store 中全部目录卡挂回完整 DOM，导出克隆完成后在 finally 恢复当前 page-only
+视图。默认模式无这些函数，路径不变。
+
+编辑器 gated 测试新增：位于 products 第4页、当前DOM20卡时发起 OE_EXPORT_HTML，
+导出 HTML 含100个 product-id、100个 booth id、首/末页内容（编辑社团99/制品99）；
+导出后 live 编辑器仍是 products 视图、20卡且 p99 存在。整个 spec 2 passed；
+renderer-export unit 9 passed；visitor runtime重建81990B。

@@ -91,4 +91,15 @@ test('page-only editor prototype reveals last-page booth and preserves inline ed
   expect(await frame.locator('body').evaluate(()=>document.querySelector('#booths .booth-directory-rich').__oeDirectoryReveal({view:'products',id:'p99'}))).toBe(true);
   await expect(frame.locator('#booths [data-directory-card]')).toHaveCount(20);
   await expect(frame.locator('#booths [data-directory-card][data-product-id="p99"]')).toBeAttached();
+  const exported=await page.evaluate(()=>new Promise(resolve=>{
+    addEventListener('message',e=>{if(e.data?.type==='OE_EXPORT_HTML_RESULT')resolve(e.data.html)});
+    document.querySelector('#liveFrame').contentWindow.postMessage({type:'OE_EXPORT_HTML'},location.origin);
+  }));
+  expect(exported.match(/data-product-id="p/g)?.length).toBe(100);
+  expect(exported.match(/id="booth-b/g)?.length).toBe(100);
+  expect(exported).toContain('编辑制品 99');
+  expect(exported).toContain('编辑社团 99');
+  await expect(frame.locator('#booths [data-directory-card]')).toHaveCount(20);
+  await expect(frame.locator('#booths [data-directory-card][data-product-id="p99"]')).toBeAttached();
+  expect(await frame.locator('body').evaluate(()=>document.querySelector('#booths .booth-directory-rich').dataset.directoryView)).toBe('products');
 });
