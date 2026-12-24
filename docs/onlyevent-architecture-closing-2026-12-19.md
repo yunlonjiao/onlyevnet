@@ -2146,3 +2146,6 @@
 
 - directory-view gated暴露__oeDirectoryExpand/__oeDirectoryRepaint；export.js构建独立HTML前把全部目录卡挂回grid，visitorBody克隆全部后finally恢复当前pageOnly视图。默认模式无expanded函数行为不变；无querySelectorAll mock环境防御。
 - 编辑器gated测试：products第4页DOM20卡时OE_EXPORT_HTML，导出含100 product-id、100 booth id及编辑社团99/制品99；导出后live仍products/20卡/p99存在。prototype spec2 passed；renderer-export unit9 passed；visitor runtime重建81990B。
+## 209. page-only导出独立页验收 · 导出带gated flag自动page-only且全量搜索可达（2026-12-24）
+
+- 扩展editor prototype测试：导出的HTML在新browser page独立URL打开，无登录编辑器；快照保留data-directory-page-only=1，初始16摊位卡，切products20卡，搜索“编辑制品99”1产品卡且p99在DOM；全量数据仍可搜索（导出前expand/store保留）。prototype spec2 passed。仅在gated开启时导出带此attr，默认未启用。

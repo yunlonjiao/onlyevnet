@@ -58,7 +58,7 @@ test('page-only directory prototype keeps full search, tabs, wishlist and booth 
   await expect(frame.locator('#booths [data-directory-card][data-kind="booth"]')).toHaveAttribute('data-booth-id','b99');
 });
 
-test('page-only editor prototype reveals last-page booth and preserves inline editability after rerender',async({page})=>{
+test('page-only editor prototype reveals last-page booth and preserves inline editability after rerender',async({page,browser})=>{
   const key='onlyevent-studio-v8:01-ip-only:iframe';
   await page.goto('/studio/render.html');
   await page.evaluate(async key=>{
@@ -102,4 +102,21 @@ test('page-only editor prototype reveals last-page booth and preserves inline ed
   await expect(frame.locator('#booths [data-directory-card]')).toHaveCount(20);
   await expect(frame.locator('#booths [data-directory-card][data-product-id="p99"]')).toBeAttached();
   expect(await frame.locator('body').evaluate(()=>document.querySelector('#booths .booth-directory-rich').dataset.directoryView)).toBe('products');
+  const visitor=await browser.newPage({viewport:{width:390,height:844}});
+  const errors=[];visitor.on('pageerror',error=>errors.push(error.message));
+  try{
+    await visitor.route('**/page-only-export-check.html',route=>route.fulfill({status:200,contentType:'text/html; charset=utf-8',body:exported}));
+    await visitor.goto(new URL('/page-only-export-check.html',page.url()).href);
+    await expect(visitor.locator('.hero')).toBeVisible({timeout:15000});
+    await visitor.locator('a[data-page-link="booths"]').first().evaluate(el=>el.click());
+    // The gated flag is part of the exported snapshot, so the standalone page
+    // also keeps only the current directory page while retaining all data.
+    await expect(visitor.locator('#booths [data-directory-card]')).toHaveCount(16);
+    await visitor.locator('#booths [data-directory-view-btn="products"]').evaluate(el=>el.click());
+    await expect(visitor.locator('#booths [data-directory-card]')).toHaveCount(20);
+    await visitor.locator('#booths [data-directory-search]').fill('编辑制品 99');
+    await expect(visitor.locator('#booths [data-directory-card]')).toHaveCount(1);
+    await expect(visitor.locator('#booths [data-directory-card][data-product-id="p99"]')).toBeAttached();
+  }finally{await visitor.close()}
+  expect(errors).toEqual([]);
 });

@@ -199,3 +199,11 @@ dataset/节点；DOM cards 仅用于当前页渲染与滚动目标。
 导出 HTML 含100个 product-id、100个 booth id、首/末页内容（编辑社团99/制品99）；
 导出后 live 编辑器仍是 products 视图、20卡且 p99 存在。整个 spec 2 passed；
 renderer-export unit 9 passed；visitor runtime重建81990B。
+
+### 导出后新浏览器页面验收
+
+同一测试把导出的 HTML 通过独立 HTTP URL 在新 page 打开：新页面无登录、无编辑器；
+由于导出快照保留 gated `data-directory-page-only="1"`，独立页也自动是 page-only——
+初始16张摊位卡，切到 products 后20张卡；搜索“编辑制品 99”得到1张产品卡且
+`p99`在DOM。说明导出包含全部数据、独立访客页可以跨页搜索，同时没有临时展开的
+120张卡；该行为只在 gated 原型开启时导出才有，默认路径未启用。
