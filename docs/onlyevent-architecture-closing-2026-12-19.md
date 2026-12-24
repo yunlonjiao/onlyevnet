@@ -2098,3 +2098,7 @@
 - `--images --page-only` 本地对比：10/50 DOM1140→640，50/300 4083→709，150/1000 12183→709，300/3000 33833→709，500/10000 **106033→709**；初始图片节点50/300/1000/3000/10000均→0（停在摊位页，制品页仅出现当前20个）。
 - 新测试 directory-page-only-prototype：gated原型分页、切制品、搜索唯一、心愿、切回、摊位详情通过。回归 content-stress+visitor-export 26 passed、renderer-export unit9 passed；visitor runtime重建/analysis。
 - 原型未默认落地上线，未测搜索/滚动/INP/内存峰值/真实大图；无第三方虚拟列表。
+## 198. Round63–64 中期全量 · browser456/unit234全通过（2026-12-24）
+
+- 完整 `quality npm run check` exit0：CSS baseline16/15、patch0/0/0、dup825/0、6×typecheck+contract、unit **234**、browser **456通过**（116/112/114/114），17.1分钟；含新增 directory-page-only prototype 1项及既有全部回归。
+- 默认已生效：制品/摊位logo/嘉宾原生lazy，视觉基线16通过。当前默认分页仍全部节点，page-only为gated原型未默认上线；真实大图/搜索/INP/内存峰值和所有模板/编辑器定位未完成，不把原型710当默认收益。
