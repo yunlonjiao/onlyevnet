@@ -138,3 +138,22 @@ dataset/节点；DOM cards 仅用于当前页渲染与滚动目标。
 这只是“数据与 DOM 操作分离”的首步：model 初始仍由全量卡片 dataset 提取，数据源
 还不是 ProjectDocument 的纯业务数据；store 仍保留全部节点，未达到最终要求的
 “只保留数据、按页重新生成 DOM”。gated 原型仍未默认启用，也未在八套模板全量验证。
+
+## 八套模板 gated 初探（40 摊位/80 制品，390×844）
+
+新增 `quality/scripts/probe-page-only-templates.mjs`，结果 `tools/page-only-template-probe.json`：
+
+| 模板 | 基线目录卡片 | gated 后目录卡片/可见 | 基线 DOM → gated DOM |
+|---|---:|---:|---:|
+| 01-ip-only | 120 | 16 / 16 | 1613 → 709 |
+| 02-scrapbook | 120 | 16 / 16 | 1727 → 743 |
+| 03-creator-market | 120 | 16 / 16 | 1525 → 493 |
+| 04-creator-catalogue | 0（无标准 booth-directory box） | 不适用 | 73 |
+| 05-live-poster | 0（无标准 box） | 不适用 | 377 |
+| 06-band-live | 0（无标准 box） | 不适用 | 420 |
+| 07-tea-party | 0（无标准 box） | 不适用 | 455 |
+| 08-birthday | 0（无标准 box） | 不适用 | 471 |
+
+这只证明共享标准目录的 01–03 在该合成规模下正确建 store/分页；04 画册和05–08
+专属目录不使用此标准 box，仍需模板专属路径检查（不能声称已覆盖）；也未测交互、搜索、
+图谱定位、编辑器或真实大图。未将 page-only 设为默认。

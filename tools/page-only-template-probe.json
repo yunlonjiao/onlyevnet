@@ -1,0 +1,93 @@
+{
+  "generatedBy": "quality/scripts/probe-page-only-templates.mjs",
+  "environment": "local Chromium 390x844 preview; 40 synthetic booths / 80 products, entry animation disabled; page-only enabled after baseline",
+  "rows": [
+    {
+      "id": "01-ip-only",
+      "before": {
+        "nodes": 1613,
+        "cards": 120,
+        "directory": true
+      },
+      "after": {
+        "nodes": 709,
+        "cards": 16,
+        "visible": 16,
+        "page": "1"
+      }
+    },
+    {
+      "id": "02-scrapbook",
+      "before": {
+        "nodes": 1727,
+        "cards": 120,
+        "directory": true
+      },
+      "after": {
+        "nodes": 743,
+        "cards": 16,
+        "visible": 16,
+        "page": "1"
+      }
+    },
+    {
+      "id": "03-creator-market",
+      "before": {
+        "nodes": 1525,
+        "cards": 120,
+        "directory": true
+      },
+      "after": {
+        "nodes": 493,
+        "cards": 16,
+        "visible": 16,
+        "page": "1"
+      }
+    },
+    {
+      "id": "04-creator-catalogue",
+      "before": {
+        "nodes": 73,
+        "cards": 0,
+        "directory": false
+      },
+      "after": null
+    },
+    {
+      "id": "05-live-poster",
+      "before": {
+        "nodes": 377,
+        "cards": 0,
+        "directory": false
+      },
+      "after": null
+    },
+    {
+      "id": "06-band-live",
+      "before": {
+        "nodes": 420,
+        "cards": 0,
+        "directory": false
+      },
+      "after": null
+    },
+    {
+      "id": "07-tea-party",
+      "before": {
+        "nodes": 455,
+        "cards": 0,
+        "directory": false
+      },
+      "after": null
+    },
+    {
+      "id": "08-birthday",
+      "before": {
+        "nodes": 471,
+        "cards": 0,
+        "directory": false
+      },
+      "after": null
+    }
+  ]
+}

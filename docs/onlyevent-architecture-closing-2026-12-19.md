@@ -2122,3 +2122,7 @@
 - gated store新增 `store.model={booths:dataset[],products:dataset[]}`；visiblePage分页/搜索/saved筛选与__oeDirectoryReveal查找均只读model，不再逐次扫DOM节点dataset；cards仅用于当前页渲染与滚动。
 - 测试 directory-page-only-prototype passed、renderer-export unit9 passed；visitor runtime重建full81799B/trimmed各+101B。
 - 仍属首步：model初始仍由全量节点dataset提取，store仍保留全部节点，不是最终“仅数据+按页新生成DOM”；未默认启用、未八套模板全验。
+## 203. page-only八模板初探 · 01–03标准目录40摊位/80制品通过，04–08不使用标准box（2026-12-24）
+
+- 新 `quality/scripts/probe-page-only-templates.mjs` + `tools/page-only-template-probe.json`（本地Chromium390x844，gated后开启）：01 baseline120卡/DOM1613→16卡/DOM709；02 1727→743；03 1525→493（均16可见）；04–08无 `#booths .booth-directory-rich` 或0卡，不发生page-only。
+- 只证明01–03标准目录建store/分页；04画册/05–08专属目录不适用标准box，未验证模板专属路径；未做交互/搜索/定位/编辑器/真实大图。page-only未默认。
