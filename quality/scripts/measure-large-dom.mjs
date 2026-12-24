@@ -1,0 +1,42 @@
+// 55A local Chromium probe: real DOM/visitor runtime at synthetic event scales.
+// Images are intentionally empty; this does not measure image decode/network.
+import {chromium} from '@playwright/test';
+import {writeFileSync} from 'node:fs';
+import {createStaticServer} from './static-server.mjs';
+process.env.NO_PROXY='127.0.0.1,localhost';
+const server=createStaticServer();server.listen(0,'127.0.0.1');await new Promise(r=>server.once('listening',r));
+const origin='http://127.0.0.1:'+server.address().port;
+const browser=await chromium.launch({headless:true});
+const tiers=[['small-gathering',10,50],['small-only',50,300],['medium-only',150,1000],['large-only',300,3000],['extreme',500,10000]];
+const rows=[];
+try{
+  for(const [id,booths,products] of tiers){
+    const state={templateId:'01-ip-only',eventName:'Large DOM probe',modules:{booths:true,guests:true},entryAnimation:{enabled:false},booths:[]};
+    let p=0;
+    for(let i=0;i<booths;i++){
+      const take=Math.floor(products/booths)+(!i?(products%booths):0), list=[];
+      for(let j=0;j<take;j++,p++)list.push({id:'p'+p,name:'Work '+p,price:'10',note:'note',tag:'tag',image:''});
+      state.booths.push({id:'b'+i,no:'A'+i,name:'Booth '+i,logo:'',type:'circle',intro:'intro '.repeat(11),products:list});
+    }
+    const context=await browser.newContext({viewport:{width:390,height:844}});
+    const page=await context.newPage();
+    await page.goto(origin+'/studio/render.html');
+    await page.evaluate(({key,state})=>localStorage.setItem(key,JSON.stringify(state)),{key:'oe-preview-state:01-ip-only:dom-'+id,state});
+    const started=performance.now();
+    await page.goto(origin+'/studio/preview.html?template=01-ip-only&project=dom-'+id);
+    await page.locator('#pvLoading').waitFor({state:'hidden',timeout:120000});
+    const frame=page.frameLocator('#previewFrame');
+    await frame.locator('html').waitFor({state:'attached'});
+    await frame.locator('html').evaluate(el=>new Promise(resolve=>{if(el.dataset.oeVisitorReady==='1')resolve();else{const o=new MutationObserver(()=>{if(el.dataset.oeVisitorReady==='1'){o.disconnect();resolve()}});o.observe(el,{attributes:true})}}));
+    const wallMs=Math.round(performance.now()-started);
+    const metrics=await frame.locator('body').evaluate(()=>{
+      const d=document, all=d.querySelectorAll('*');
+      const images=[...d.images];const mem=performance.memory?{usedJSHeapMB:Math.round(performance.memory.usedJSHeapSize/1048576),totalJSHeapMB:Math.round(performance.memory.totalJSHeapSize/1048576)}:null;
+      return {domNodes:all.length,images:images.length,lazyImages:images.filter(i=>i.loading==='lazy').length,emptySrcImages:images.filter(i=>!i.getAttribute('src')).length,visibleSections:[...d.querySelectorAll('body section')].filter(s=>s.getBoundingClientRect().height>0).length,docHeight:Math.round(d.body.scrollHeight),heap:mem};
+    });
+    rows.push({tier:id,booths,products,inputBytes:Buffer.byteLength(JSON.stringify(state)),wallMs,...metrics});
+    console.log(id,JSON.stringify(rows.at(-1)));
+    await context.close();
+  }
+}finally{await browser.close();server.closeAllConnections();server.close()}
+writeFileSync('tools/large-dom-probe.json',JSON.stringify({generatedBy:'quality/scripts/measure-large-dom.mjs',environment:'Local headless Chromium 390x844 template01 preview, synthetic booths/products, image URLs empty; wall time includes local preview boot',rows},null,2)+'\n','utf8');

@@ -2059,3 +2059,9 @@
 - 相同62字节HTML发布7次→R2 sites对象6个（current+5旧版、372字节）；历史保留上限5，相同HTML不复用/不去重。
 - 客户端只对>600KB blob转最多2400px WebP，<=600KB原样上传；服务端未发现通用缩略图。图片不随发布复制，但历史/草稿引用延长保留。
 - 建议先测重复率/对象大小/历史引用量，再做去重/缩略图设计；未改上传限制、压缩/删除策略、发布行为。
+## 191. 55A · 大型活动真实 DOM/浏览器探针（2026-12-24）
+
+- 新增 `quality/scripts/measure-large-dom.mjs` + `npm run measure:large-dom`、`tools/large-dom-probe.json`、`docs/large-dom-performance-probe-2026-12-24.md`。
+- 本地Chromium390x844 template01真实visitor runtime（合成booths/products，图片空）：10/50 wall417ms 1040节点heap10MB；50/300 247ms 3483；150/1000 352ms 10183；300/3000 447ms 27833 heap33MB；500/10000 970ms **86033节点** heap30/73MB。
+- 文档高度/可见section均不变，合成集合主要存在于隐藏页面/未激活区域；DOM节点增长是核心证据。图片为0所以未测图片下载/解码/LCP/INP/CLS/真实手机/长任务。
+- 初步：本地暖CPU ready<1s，但86k节点可能给移动端带来内存/滚动/搜索压力，需继续真实图片与低端设备测量；未加限制或优化。

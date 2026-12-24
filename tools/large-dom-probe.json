@@ -1,0 +1,91 @@
+{
+  "generatedBy": "quality/scripts/measure-large-dom.mjs",
+  "environment": "Local headless Chromium 390x844 template01 preview, synthetic booths/products, image URLs empty; wall time includes local preview boot",
+  "rows": [
+    {
+      "tier": "small-gathering",
+      "booths": 10,
+      "products": 50,
+      "inputBytes": 5673,
+      "wallMs": 417,
+      "domNodes": 1040,
+      "images": 0,
+      "lazyImages": 0,
+      "emptySrcImages": 0,
+      "visibleSections": 7,
+      "docHeight": 5904,
+      "heap": {
+        "usedJSHeapMB": 10,
+        "totalJSHeapMB": 11
+      }
+    },
+    {
+      "tier": "small-only",
+      "booths": 50,
+      "products": 300,
+      "inputBytes": 32393,
+      "wallMs": 247,
+      "domNodes": 3483,
+      "images": 0,
+      "lazyImages": 0,
+      "emptySrcImages": 0,
+      "visibleSections": 7,
+      "docHeight": 5904,
+      "heap": {
+        "usedJSHeapMB": 10,
+        "totalJSHeapMB": 12
+      }
+    },
+    {
+      "tier": "medium-only",
+      "booths": 150,
+      "products": 1000,
+      "inputBytes": 105743,
+      "wallMs": 352,
+      "domNodes": 10183,
+      "images": 0,
+      "lazyImages": 0,
+      "emptySrcImages": 0,
+      "visibleSections": 7,
+      "docHeight": 5904,
+      "heap": {
+        "usedJSHeapMB": 12,
+        "totalJSHeapMB": 20
+      }
+    },
+    {
+      "tier": "large-only",
+      "booths": 300,
+      "products": 3000,
+      "inputBytes": 297893,
+      "wallMs": 447,
+      "domNodes": 27833,
+      "images": 0,
+      "lazyImages": 0,
+      "emptySrcImages": 0,
+      "visibleSections": 7,
+      "docHeight": 5904,
+      "heap": {
+        "usedJSHeapMB": 33,
+        "totalJSHeapMB": 43
+      }
+    },
+    {
+      "tier": "extreme",
+      "booths": 500,
+      "products": 10000,
+      "inputBytes": 918093,
+      "wallMs": 970,
+      "domNodes": 86033,
+      "images": 0,
+      "lazyImages": 0,
+      "emptySrcImages": 0,
+      "visibleSections": 7,
+      "docHeight": 5904,
+      "heap": {
+        "usedJSHeapMB": 30,
+        "totalJSHeapMB": 73
+      }
+    }
+  ]
+}
