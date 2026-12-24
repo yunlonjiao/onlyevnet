@@ -1983,3 +1983,9 @@
 - 新增 `docs/data-integrity-recovery-audit-2026-12-24.md`：映射DATA01–15到现有测试。已有：冲突暂停/协调、字段ID合并、跨设备同步、垃圾箱恢复、发布版本恢复、媒体生命周期、迁移幂等、备份恢复fresh browser。
 - 明确缺口：DATA07图片上传成功但项目保存失败、DATA08保存成功但图片上传失败、DATA13数据库还原后图片重索引、DATA12服务端全量恢复、DATA15跨账号迁移未见完整专项。部分覆盖：DATA01断电/强杀、DATA02即时刷新、DATA09发布并发编辑。
 - 未新增自动删除/超时/重试/权限政策。
+## 176. 51A权限隐私审计 · 发现collaborator能力边界不一致待产品确认（2026-12-24）
+
+- 新增 `docs/security-permission-audit-2026-12-24.md`：核对 api.js 路由、requireUser/projectFor/ownedProject/projectWithAccess。
+- 发现（未改政策）：role=editor collaborator可经projectFor读取/写config、上传图片、发布/回滚/删除site；但signup/collect/questions管理及projectStats走ownedProject仅owner。可能是报名隐私有意限制，也可能历史差异，需产品确认权限矩阵。
+- 公开token表单info不返回entries/联系方式；已有collaborator浏览器测试；缺collaborator对signup/collect/stats的正反权限测试；生产日志脱敏未验证。
+- 未改DB/API/权限/保留策略；未生产测试。
