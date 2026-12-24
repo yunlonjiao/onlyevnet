@@ -2102,3 +2102,9 @@
 
 - 完整 `quality npm run check` exit0：CSS baseline16/15、patch0/0/0、dup825/0、6×typecheck+contract、unit **234**、browser **456通过**（116/112/114/114），17.1分钟；含新增 directory-page-only prototype 1项及既有全部回归。
 - 默认已生效：制品/摊位logo/嘉宾原生lazy，视觉基线16通过。当前默认分页仍全部节点，page-only为gated原型未默认上线；真实大图/搜索/INP/内存峰值和所有模板/编辑器定位未完成，不把原型710当默认收益。
+## 199. page-only跨页定位首步 · 统一 __oeDirectoryReveal + visitor booth/spotlight接入（2026-12-24）
+
+- gated原型在box暴露__oeDirectoryReveal({view,id})：按稳定boothId/productId在完整store查找，用当前query/saved/boothFilter计算page，更新view/page重新paint后才smooth scroll；不命中返回false不清筛选。
+- visitor entry接入 a[data-booth-id] 与 data-spotlight-product/booth：pageOnly支持时show booths后nextFrame reveal；旧模式保留原逻辑。
+- 原型测试新增reveal b99→末页、p77→制品第4页，DOM20卡、目标存在、1 passed；renderer unit9 passed；visitor runtime重建81697B/full。
+- 未完成：editor goBooths/右侧面板/撤销重做、收藏心愿入口、全部模板；reveal仍基于保留节点store而非纯数据模型，未默认启用。

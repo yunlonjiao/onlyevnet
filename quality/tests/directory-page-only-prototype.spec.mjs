@@ -34,4 +34,14 @@ test('page-only directory prototype keeps full search, tabs, wishlist and booth 
   const booth=frame.locator('#booths [data-directory-card][data-kind="booth"]').first();
   await booth.evaluate(el=>el.click());
   await expect(frame.locator('.oe-booth-detail')).toBeVisible();
+  await frame.locator('.oe-booth-detail-close').click();
+  const revealed=await frame.locator('body').evaluate(()=>{
+    const box=document.querySelector('#booths .booth-directory-rich');
+    const boothOk=box.__oeDirectoryReveal({view:'booths',id:'b99'});
+    const booth=document.querySelector('#booth-b99');
+    const productOk=box.__oeDirectoryReveal({view:'products',id:'p77'});
+    const product=document.querySelector('[data-product-id="p77"]');
+    return {boothOk,productOk,page:box.dataset.directoryPage,view:box.dataset.directoryView,boothId:booth?.id,productId:product?.dataset.productId,cards:box.querySelectorAll('[data-directory-card]').length};
+  });
+  expect(revealed).toEqual({boothOk:true,productOk:true,page:'4',view:'products',boothId:'booth-b99',productId:'p77',cards:20});
 });

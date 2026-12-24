@@ -45,6 +45,25 @@ export function paintDirectory(box,wish,visiblePage,normalize){
         }else if(card.parentNode)card.remove();
       });
     }
+    box.__oeDirectoryReveal=({view:targetView='booths',id}={})=>{
+      const name=targetView==='products'?'products':'booths',idKey=name==='products'?'productId':'boothId';
+      const allCards=store.cards[name],index=allCards.findIndex(card=>String(card.dataset[idKey])===String(id));
+      if(index<0)return false;
+      const q=String((name==='products'?data.productQuery:data.boothQuery)||'');
+      const savedOnly=data.directorySaved==='1',boothFilter=name==='products'?(data.directoryBoothFilter||''):'';
+      let foundPage=0,pages=1;
+      for(let candidate=1;candidate<=pages;candidate++){
+        const result=visiblePage(allCards.map(card=>card.dataset),name,q,savedOnly,boothFilter,wish,String(candidate),name==='products'?20:16);
+        pages=result.pages;
+        if(result.visible.includes(index)){foundPage=candidate;break}
+      }
+      if(!foundPage)return false;
+      data.directoryView=name;data.directoryPage=String(foundPage);
+      if(input)input.value=q;
+      paintDirectory(box,wish,visiblePage,normalize);
+      allCards[index].scrollIntoView({behavior:'smooth',block:'center'});
+      return true;
+    };
   }else{
     cards.forEach((card,index)=>{card.hidden=!shown.has(index)});
   }

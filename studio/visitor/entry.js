@@ -95,7 +95,7 @@ void import('./features.js').then(({mountVisitorFeatures})=>{
         const boothFav=e.target.closest("[data-favorite-booth]");if(boothFav){e.preventDefault();toggleWish("booth",boothFav.dataset.favoriteBooth);return}
         const productFav=e.target.closest("[data-wishlist-product]");if(productFav){e.preventDefault();toggleWish("product",productFav.dataset.wishlistProduct);return}
         const filter=e.target.closest("[data-booth-filter]");if(filter){e.preventDefault();qa("[data-booth-filter]").forEach(x=>x.classList.toggle("active",x===filter));$("[data-booth-search]")?.dispatchEvent(new Event("input",{bubbles:true}));return}
-        const boothJump=e.target.closest('a[data-booth-id]');if(boothJump){e.preventDefault();show("booths");nextFrame(()=>$("#booth-"+CSS.escape(boothJump.dataset.boothId))?.scrollIntoView({behavior:"smooth",block:"start"}));return}
+        const boothJump=e.target.closest('a[data-booth-id]');if(boothJump){e.preventDefault();show("booths");const reveal=$("#booths .booth-directory-rich")?.__oeDirectoryReveal;nextFrame(()=>reveal?reveal({view:"booths",id:boothJump.dataset.boothId}):$("#booth-"+CSS.escape(boothJump.dataset.boothId))?.scrollIntoView({behavior:"smooth",block:"start"}));return}
         const explore=e.target.closest("[data-explore-link]");
         if(explore){
           e.preventDefault();
@@ -128,6 +128,11 @@ void import('./features.js').then(({mountVisitorFeatures})=>{
         if(a.dataset.activityPlanId){
           show("activities");resetActivityFilters();
           nextFrame(()=>$("#participation-"+CSS.escape(a.dataset.activityPlanId))?.scrollIntoView({behavior:"smooth",block:"start"}));
+          return;
+        }
+        if((a.dataset.spotlightProduct||a.dataset.spotlightBooth)&&$("#booths .booth-directory-rich")?.__oeDirectoryReveal){
+          show("booths");
+          nextFrame(()=>$("#booths .booth-directory-rich").__oeDirectoryReveal({view:a.dataset.spotlightProduct?"products":"booths",id:a.dataset.spotlightProduct||a.dataset.spotlightBooth}));
           return;
         }
 

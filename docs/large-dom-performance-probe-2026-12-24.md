@@ -94,3 +94,22 @@ network/decoded image memory 测量后再决定 lazy-loading 或虚拟列表。
 新增 `directory-page-only-prototype.spec.mjs`：gated 原型下分页 DOM=16/20、
 搜索唯一制品、愿望加入、切回摊位、点击打开摊位详情通过。
 回归：content-stress + visitor-export-trims **26 passed**，renderer-export unit **9 passed**。
+
+## 64B 跨页定位首步：统一 `__oeDirectoryReveal`
+
+gated 原型现提供统一入口 `box.__oeDirectoryReveal({view,id})`：
+
+- 在完整 paging store 中按稳定 `boothId` / `productId` 查找；
+- 用当前 view/query/saved/boothFilter 计算目标页（不擅自清空条件）；
+- 写入 view/page、重新 paint 当前页后才滚动目标（smooth center）；
+- 目标不在当前筛选结果中返回 false，保留现有搜索/筛选规则。
+
+已接入 visitor：
+
+- `a[data-booth-id]`（街区/地图等 booth 跳转）在支持时调用 reveal；
+- `data-spotlight-product/booth` 内部链接在支持时 show booths 后 reveal 对应制品/摊位。
+
+测试 `directory-page-only-prototype.spec.mjs` 新增：从当前页面 reveal 第100个摊位
+`b99` 到末页、reveal 第78个制品 `p77` 到制品第4页，DOM只保留20卡且两目标存在。
+仍待接入：编辑器 goBooths/右侧面板/撤销重做、收藏与心愿单入口、全部模板的跨页定位。
+当前 reveal 仍基于保留节点store而非纯数据模型；数据/DOM彻底分离是后续重点。
