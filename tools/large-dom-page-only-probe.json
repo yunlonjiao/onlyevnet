@@ -1,0 +1,126 @@
+{
+  "generatedBy": "quality/scripts/measure-large-dom.mjs",
+  "environment": "Local headless Chromium 390x844 template01 preview, synthetic booths/products, inline 1x1 GIF data URI on every product (actual image decode coverage; not realistic byte sizes); wall time includes local preview boot; pageOnly prototype enabled after baseline metrics via dataset flag",
+  "rows": [
+    {
+      "tier": "small-gathering",
+      "booths": 10,
+      "products": 50,
+      "inputBytes": 9173,
+      "wallMs": 271,
+      "domNodes": 1140,
+      "images": 50,
+      "lazyImages": 50,
+      "emptySrcImages": 0,
+      "visibleSections": 7,
+      "docHeight": 5904,
+      "heap": {
+        "usedJSHeapMB": 10,
+        "totalJSHeapMB": 11
+      },
+      "pageOnly": {
+        "domNodes": 640,
+        "images": 0,
+        "lazyImages": 0,
+        "directoryCards": 10,
+        "visibleCards": 10
+      }
+    },
+    {
+      "tier": "small-only",
+      "booths": 50,
+      "products": 300,
+      "inputBytes": 53393,
+      "wallMs": 319,
+      "domNodes": 4083,
+      "images": 300,
+      "lazyImages": 300,
+      "emptySrcImages": 0,
+      "visibleSections": 7,
+      "docHeight": 5904,
+      "heap": {
+        "usedJSHeapMB": 10,
+        "totalJSHeapMB": 13
+      },
+      "pageOnly": {
+        "domNodes": 709,
+        "images": 0,
+        "lazyImages": 0,
+        "directoryCards": 16,
+        "visibleCards": 16
+      }
+    },
+    {
+      "tier": "medium-only",
+      "booths": 150,
+      "products": 1000,
+      "inputBytes": 175743,
+      "wallMs": 312,
+      "domNodes": 12183,
+      "images": 1000,
+      "lazyImages": 1000,
+      "emptySrcImages": 0,
+      "visibleSections": 7,
+      "docHeight": 5904,
+      "heap": {
+        "usedJSHeapMB": 12,
+        "totalJSHeapMB": 18
+      },
+      "pageOnly": {
+        "domNodes": 709,
+        "images": 0,
+        "lazyImages": 0,
+        "directoryCards": 16,
+        "visibleCards": 16
+      }
+    },
+    {
+      "tier": "large-only",
+      "booths": 300,
+      "products": 3000,
+      "inputBytes": 507893,
+      "wallMs": 516,
+      "domNodes": 33833,
+      "images": 3000,
+      "lazyImages": 3000,
+      "emptySrcImages": 0,
+      "visibleSections": 7,
+      "docHeight": 5904,
+      "heap": {
+        "usedJSHeapMB": 15,
+        "totalJSHeapMB": 36
+      },
+      "pageOnly": {
+        "domNodes": 709,
+        "images": 0,
+        "lazyImages": 0,
+        "directoryCards": 16,
+        "visibleCards": 16
+      }
+    },
+    {
+      "tier": "extreme",
+      "booths": 500,
+      "products": 10000,
+      "inputBytes": 1618093,
+      "wallMs": 1543,
+      "domNodes": 106033,
+      "images": 10000,
+      "lazyImages": 10000,
+      "emptySrcImages": 0,
+      "visibleSections": 7,
+      "docHeight": 5904,
+      "heap": {
+        "usedJSHeapMB": 65,
+        "totalJSHeapMB": 125
+      },
+      "pageOnly": {
+        "domNodes": 709,
+        "images": 0,
+        "lazyImages": 0,
+        "directoryCards": 16,
+        "visibleCards": 16
+      }
+    }
+  ]
+}

@@ -10,6 +10,7 @@ const browser=await chromium.launch({headless:true});
 const tiers=[['small-gathering',10,50],['small-only',50,300],['medium-only',150,1000],['large-only',300,3000],['extreme',500,10000]];
 const withImages=process.argv.includes('--images');
 const networkImages=process.argv.includes('--network-images');
+const pageOnly=process.argv.includes('--page-only');
 const imageData='data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///ywAAAAAAQABAAACAUwAOw==';
 const gifBytes=Buffer.from(imageData.split(',')[1],'base64');
 const rows=[];
@@ -40,9 +41,20 @@ try{
       const images=[...d.images];const mem=performance.memory?{usedJSHeapMB:Math.round(performance.memory.usedJSHeapSize/1048576),totalJSHeapMB:Math.round(performance.memory.totalJSHeapSize/1048576)}:null;
       return {domNodes:all.length,images:images.length,lazyImages:images.filter(i=>i.loading==='lazy').length,emptySrcImages:images.filter(i=>!i.getAttribute('src')).length,visibleSections:[...d.querySelectorAll('body section')].filter(s=>s.getBoundingClientRect().height>0).length,docHeight:Math.round(d.body.scrollHeight),heap:mem};
     });
-    rows.push({tier:id,booths,products,inputBytes:Buffer.byteLength(JSON.stringify(state)),wallMs,...metrics,...(networkImages?{imageRequests:imageRequests.length}: {})});
+    let pageOnlyMetrics=null;
+    if(pageOnly){
+      pageOnlyMetrics=await frame.locator('body').evaluate(async()=>{
+        const box=document.querySelector('#booths .booth-directory-rich');
+        box.dataset.directoryPageOnly='1';
+        box.querySelector('[data-directory-search]').dispatchEvent(new Event('input',{bubbles:true}));
+        await new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve)));
+        const images=[...document.images];
+        return {domNodes:document.querySelectorAll('*').length,images:images.length,lazyImages:images.filter(i=>i.loading==='lazy').length,directoryCards:box.querySelectorAll('[data-directory-card]').length,visibleCards:[...box.querySelectorAll('[data-directory-card]')].filter(c=>!c.hidden).length};
+      });
+    }
+    rows.push({tier:id,booths,products,inputBytes:Buffer.byteLength(JSON.stringify(state)),wallMs,...metrics,...(networkImages?{imageRequests:imageRequests.length}: {}),...(pageOnlyMetrics?{pageOnly:pageOnlyMetrics}: {})});
     console.log(id,JSON.stringify(rows.at(-1)));
     await context.close();
   }
 }finally{await browser.close();server.closeAllConnections();server.close()}
-writeFileSync(networkImages?'tools/large-dom-network-probe.json':withImages?'tools/large-dom-images-probe.json':'tools/large-dom-probe.json',JSON.stringify({generatedBy:'quality/scripts/measure-large-dom.mjs',environment:'Local headless Chromium 390x844 template01 preview, synthetic booths/products, '+(networkImages?'unique HTTP image URL per product served tiny GIF by route; counts actual image requests only, not realistic byte size':withImages?'inline 1x1 GIF data URI on every product (actual image decode coverage; not realistic byte sizes)':'image URLs empty; DOM/runtime only')+'; wall time includes local preview boot',rows},null,2)+'\n','utf8');
+writeFileSync(pageOnly?'tools/large-dom-page-only-probe.json':networkImages?'tools/large-dom-network-probe.json':withImages?'tools/large-dom-images-probe.json':'tools/large-dom-probe.json',JSON.stringify({generatedBy:'quality/scripts/measure-large-dom.mjs',environment:'Local headless Chromium 390x844 template01 preview, synthetic booths/products, '+(networkImages?'unique HTTP image URL per product served tiny GIF by route; counts actual image requests only, not realistic byte size':withImages?'inline 1x1 GIF data URI on every product (actual image decode coverage; not realistic byte sizes)':'image URLs empty; DOM/runtime only')+'; wall time includes local preview boot'+(pageOnly?'; pageOnly prototype enabled after baseline metrics via dataset flag':''),rows},null,2)+'\n','utf8');

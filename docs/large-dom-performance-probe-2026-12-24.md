@@ -63,3 +63,34 @@ network/decoded image memory 测量后再决定 lazy-loading 或虚拟列表。
   106k，尚未做按页渲染，所以 64A/64B 仍未完成。
 - 回归：visual-baseline 16 passed（53 screenshots）；visitor-export-trims +
   booth-navigation 20 passed；visitor runtime 重建后尺寸未变。
+
+## 64A/64B 原型：当前分页仅 `hidden`，新增“仅挂载当前页”gated 原型
+
+审查 `directory-view.js`：当前 pagination 会查询全部 `[data-directory-card]`，
+只切换 `.hidden`，因此 10,000 制品仍创建全部卡片、图片节点并进入 DOM/布局。
+
+新增 gated 原型 `box.dataset.directoryPageOnly='1'`（默认不启用，不影响现有行为）：
+
+- 首次 paint 把全部卡片节点保留在 `box.__oeDirectoryPagingStore`；
+- 只把当前页的卡片重新挂到 grid；其余节点从 document 移除但保留 dataset/事件；
+- 搜索、分类、收藏仍扫描完整 dataset 数组，分页结果再只显示当前页；
+- 不引入第三方虚拟列表；默认当前实现/全部行为暂不改。
+
+本地 `--images --page-only` 对比（先在默认模式记录基线，再开启 gated 原型）：
+
+| 规模 | 当前 DOM | 原型 DOM | 当前图片节点 | 原型初始图片节点 |
+|---|---:|---:|---:|---:|
+| 10/50 | 1,140 | 640 | 50 | 0 |
+| 50/300 | 4,083 | 709 | 300 | 0 |
+| 150/1000 | 12,183 | 709 | 1000 | 0 |
+| 300/3000 | 33,833 | 709 | 3000 | 0 |
+| 500/10000 | **106,033** | **709** | **10,000** | **0** |
+
+说明：原型首屏停在摊位视图，所以制品图片节点为0；切到制品页时只出现当前页
+（20个产品卡及图片）。这个对比证明节点/初始图片节点目标可达，但 gated 原型
+尚未变为默认、还未测量搜索/滚动/INP/内存峰值、真实大图或编辑器交互定位；
+不把原型数当成已默认上线的收益。
+
+新增 `directory-page-only-prototype.spec.mjs`：gated 原型下分页 DOM=16/20、
+搜索唯一制品、愿望加入、切回摊位、点击打开摊位详情通过。
+回归：content-stress + visitor-export-trims **26 passed**，renderer-export unit **9 passed**。

@@ -19,12 +19,35 @@ export function paintDirectory(box,wish,visiblePage,normalize){
     button.setAttribute('aria-selected',String(active));
   });
 
-  const cards=[...box.querySelectorAll('[data-directory-grid="'+view+'"] [data-directory-card]')];
+  const pageOnly=data.directoryPageOnly==='1';
+  let grid=null,store=null;
+  if(pageOnly){
+    grid=box.querySelector('[data-directory-grid="'+view+'"]');
+    store=box.__oeDirectoryPagingStore||null;
+    const grids={booths:box.querySelector('[data-directory-grid="booths"]'),products:box.querySelector('[data-directory-grid="products"]')};
+    if(!store||grids.booths!==store.grids.booths||grids.products!==store.grids.products){
+      store={grids,cards:{booths:[...grids.booths.children].filter(node=>node.matches?.('[data-directory-card]')),products:[...grids.products.children].filter(node=>node.matches?.('[data-directory-card]'))}};
+      box.__oeDirectoryPagingStore=store;
+    }
+  }else if(box.__oeDirectoryPagingStore){delete box.__oeDirectoryPagingStore}
+  const cards=pageOnly?store.cards[view]:[...box.querySelectorAll('[data-directory-grid="'+view+'"] [data-directory-card]')];
   const {pages,page,total,visible}=visiblePage(
     cards.map(card=>card.dataset),view,query,savedOnly,boothFilter,wish,data.directoryPage,perPage);
   data.directoryPage=String(page);
   const shown=new Set(visible);
-  cards.forEach((card,index)=>{card.hidden=!shown.has(index)});
+  if(pageOnly){
+    for(const name of ['booths','products']){
+      const list=store.cards[name],target=name===view?grid:null,shownIndexes=name===view?shown:new Set();
+      list.forEach((card,index)=>{
+        card.hidden=false;
+        if(shownIndexes.has(index)){
+          if(card.parentNode!==target)target.appendChild(card);
+        }else if(card.parentNode)card.remove();
+      });
+    }
+  }else{
+    cards.forEach((card,index)=>{card.hidden=!shown.has(index)});
+  }
   const pager=box.querySelector('.directory-pagination');
   if(pager)pager.innerHTML=total>perPage?
     '<button type="button" data-directory-page="'+Math.max(1,page-1)+'" '+(page===1?'disabled':'')+'>←</button>'+

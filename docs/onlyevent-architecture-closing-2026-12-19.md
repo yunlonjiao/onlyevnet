@@ -2092,3 +2092,9 @@
 - 重建 visitor runtime/analysis（尺寸未变）；大DOM --images探针：10k图片全部lazy。
 - 新增 `--network-images`（每制品唯一HTTP URL route tiny GIF）：50/300/1000/3000/10000档隐藏摊位目录首屏实际图片请求 **0**；优化前未测同网络条件，不能声称严格before/after网络请求，但确认原生lazy生效于隐藏页。
 - 回归：visual baseline 16 passed；visitor-export-trims + booth-navigation 20 passed。DOM仍106k未分页；64A/64B后续。
+## 197. Round64A/64B原型 · 分页仅hidden → 仅挂载当前页gated原型（2026-12-24）
+
+- 确认 paintDirectory 当前查询全部卡片仅设hidden，DOM不降。新增 `directoryPageOnly='1'` gated原型：节点保存在box.__oeDirectoryPagingStore，只挂当前页，搜索/分页仍用完整dataset；依赖仅box自有属性保持序列化toString单测兼容；默认未启用。
+- `--images --page-only` 本地对比：10/50 DOM1140→640，50/300 4083→709，150/1000 12183→709，300/3000 33833→709，500/10000 **106033→709**；初始图片节点50/300/1000/3000/10000均→0（停在摊位页，制品页仅出现当前20个）。
+- 新测试 directory-page-only-prototype：gated原型分页、切制品、搜索唯一、心愿、切回、摊位详情通过。回归 content-stress+visitor-export 26 passed、renderer-export unit9 passed；visitor runtime重建/analysis。
+- 原型未默认落地上线，未测搜索/滚动/INP/内存峰值/真实大图；无第三方虚拟列表。

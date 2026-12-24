@@ -1,6 +1,6 @@
 {
   "generatedBy": "quality/scripts/analyze-visitor-export.mjs",
-  "bundleBytes": 79803,
+  "bundleBytes": 80624,
   "sourceInputBytes": {
     "studio/visitor/template-runtime.js": 110,
     "studio/renderer/lifecycle.js": 351,
@@ -8,12 +8,12 @@
     "studio/renderer/home-motion.js": 1135,
     "studio/renderer/runtime-style/generated/cascade-defaults.js": 12116,
     "studio/renderer/map-carousel.js": 1925,
-    "studio/renderer/catalogue-book.js": 21295,
+    "studio/renderer/catalogue-book.js": 21296,
     "studio/renderer/product-spotlight.js": 5956,
     "studio/renderer/hero-carousel.js": 1884,
     "studio/renderer/street-spotlight.js": 6578,
     "studio/visitor/features.js": 2654,
-    "studio/visitor/entry.js": 7852,
+    "studio/visitor/entry.js": 7855,
     "studio/visitor/navigation.js": 1030,
     "studio/renderer/booth-detail.js": 654,
     "studio/renderer/publication.js": 618,
@@ -22,14 +22,14 @@
     "studio/visitor/entry-animation.js": 1093,
     "studio/renderer/activity-filters.js": 888,
     "studio/visitor/activities.js": 305,
-    "studio/renderer/directory-view.js": 1686,
+    "studio/renderer/directory-view.js": 2503,
     "studio/visitor/directory.js": 2530,
     "studio/renderer/image-lightbox.js": 2615,
     "studio/renderer/runtime.js": 444,
     "studio/visitor/media.js": 703
   },
   "optionalFeatureBytes": {
-    "catalogue-book": 21295,
+    "catalogue-book": 21296,
     "street-spotlight": 6578,
     "product-spotlight": 5956,
     "map-carousel": 1925,
@@ -50,9 +50,9 @@
         "hero-carousel",
         "home-motion"
       ],
-      "actualTrimmedInlineBytes": 32528,
-      "savedBytes": 47275,
-      "savedPercent": 59.2
+      "actualTrimmedInlineBytes": 33355,
+      "savedBytes": 47269,
+      "savedPercent": 58.6
     },
     "02-scrapbook": {
       "mounts": [
@@ -83,9 +83,9 @@
         "product-spotlight",
         "hero-carousel"
       ],
-      "actualTrimmedInlineBytes": 33578,
-      "savedBytes": 46225,
-      "savedPercent": 57.9
+      "actualTrimmedInlineBytes": 34405,
+      "savedBytes": 46219,
+      "savedPercent": 57.3
     },
     "03-creator-market": {
       "mounts": [
@@ -109,9 +109,9 @@
         "catalogue-book",
         "home-motion"
       ],
-      "actualTrimmedInlineBytes": 46440,
-      "savedBytes": 33363,
-      "savedPercent": 41.8
+      "actualTrimmedInlineBytes": 47263,
+      "savedBytes": 33361,
+      "savedPercent": 41.4
     },
     "04-creator-catalogue": {
       "mounts": [
@@ -127,9 +127,9 @@
         "hero-carousel",
         "home-motion"
       ],
-      "actualTrimmedInlineBytes": 64841,
-      "savedBytes": 14962,
-      "savedPercent": 18.7
+      "actualTrimmedInlineBytes": 65665,
+      "savedBytes": 14959,
+      "savedPercent": 18.6
     },
     "05-live-poster": {
       "mounts": [
@@ -155,9 +155,9 @@
         "hero-carousel",
         "home-motion"
       ],
-      "actualTrimmedInlineBytes": 32528,
-      "savedBytes": 47275,
-      "savedPercent": 59.2
+      "actualTrimmedInlineBytes": 33355,
+      "savedBytes": 47269,
+      "savedPercent": 58.6
     },
     "06-band-live": {
       "mounts": [
@@ -179,9 +179,9 @@
         "hero-carousel",
         "home-motion"
       ],
-      "actualTrimmedInlineBytes": 32528,
-      "savedBytes": 47275,
-      "savedPercent": 59.2
+      "actualTrimmedInlineBytes": 33355,
+      "savedBytes": 47269,
+      "savedPercent": 58.6
     },
     "07-tea-party": {
       "mounts": [
@@ -202,9 +202,9 @@
         "hero-carousel",
         "home-motion"
       ],
-      "actualTrimmedInlineBytes": 32528,
-      "savedBytes": 47275,
-      "savedPercent": 59.2
+      "actualTrimmedInlineBytes": 33355,
+      "savedBytes": 47269,
+      "savedPercent": 58.6
     },
     "08-birthday": {
       "mounts": [
@@ -225,9 +225,9 @@
         "hero-carousel",
         "home-motion"
       ],
-      "actualTrimmedInlineBytes": 32528,
-      "savedBytes": 47275,
-      "savedPercent": 59.2
+      "actualTrimmedInlineBytes": 33355,
+      "savedBytes": 47269,
+      "savedPercent": 58.6
     }
   }
 }
