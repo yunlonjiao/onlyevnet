@@ -44,4 +44,16 @@ test('page-only directory prototype keeps full search, tabs, wishlist and booth 
     return {boothOk,productOk,page:box.dataset.directoryPage,view:box.dataset.directoryView,boothId:booth?.id,productId:product?.dataset.productId,cards:box.querySelectorAll('[data-directory-card]').length};
   });
   expect(revealed).toEqual({boothOk:true,productOk:true,page:'4',view:'products',boothId:'booth-b99',productId:'p77',cards:20});
+  await frame.locator('#booths button[data-directory-saved]').click();
+  await expect(frame.locator('#booths [data-directory-card]')).toHaveCount(1);
+  await expect(frame.locator('#booths [data-directory-card][data-kind="product"]')).toHaveAttribute('data-product-id','p77');
+  await frame.locator('#booths button[data-directory-saved]').click();
+  await frame.locator('#booths [data-directory-view-btn="booths"]').evaluate(el=>el.click());
+  await frame.locator('body').evaluate(()=>document.querySelector('#booths .booth-directory-rich').__oeDirectoryReveal({view:'booths',id:'b99'}));
+  const wishBooth=frame.locator('#booth-b99 [data-favorite-booth]');
+  await wishBooth.click();
+  await expect(wishBooth).toHaveText('♥ 已收藏');
+  await frame.locator('#booths button[data-directory-saved]').click();
+  await expect(frame.locator('#booths [data-directory-card]')).toHaveCount(1);
+  await expect(frame.locator('#booths [data-directory-card][data-kind="booth"]')).toHaveAttribute('data-booth-id','b99');
 });

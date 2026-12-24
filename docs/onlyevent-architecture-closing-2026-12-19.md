@@ -2113,3 +2113,7 @@
 - collections.js goBooths products分支：切到products后当前页find目标失败且box.__oeDirectoryReveal存在→调用reveal({view:'products',id:productId})并return；未启用page-only保持原find/productName搜索兜底。
 - visitor runtime重建/analysis（81697B未变）；renderer-export unit9 passed；directory-page-only-prototype + booth-navigation **13 passed**。
 - 仍待：右侧面板选择、撤销重做、收藏/心愿入口、地图/街区全模板；page-only仍gated，没有默认启用。
+## 201. page-only适配 · 收藏与心愿单跨页筛选验证（2026-12-24）
+
+- 扩展 directory-page-only-prototype：制品第4页 p77加心愿→点“心愿制品”只显示1卡；切回booths reveal末页b99→点收藏→“收藏社团”只显示b99一卡。gated原型下完整store+savedOnly筛选/分页/渲染一致，1 passed。
+- 未改runtime；仍待独立收藏直达入口、浏览器返回/刷新状态、编辑器侧栏入口。page-only仍gated未默认启用。

@@ -121,3 +121,10 @@ gated 原型现提供统一入口 `box.__oeDirectoryReveal({view,id})`：
 未启用 page-only 时保持原 DOM 查找与 productName 搜索兜底，不改变旧行为。
 回归：renderer-export unit 9 passed；directory-page-only-prototype + booth-navigation
 13 passed。右侧属性面板选中、撤销重做、地图/收藏入口尚未接入，gated 原型仍未默认启用。
+
+## 收藏/心愿单跨页验证（gated）
+
+扩展 page-only 原型测试：第4页的制品 `p77` 加入心愿后点击“心愿制品”，只显示该卡；
+切回摊位并 reveal 到末页 `b99`，收藏后再点击“收藏社团”，只显示 `b99` 一页一卡。
+说明当前完整数据 store + visiblePage(savedOnly) 在 page-only 下可跨页筛选收藏。
+仍待验证：收藏列表是否提供独立直达按钮、游客浏览器返回/刷新状态、编辑器侧栏入口。
