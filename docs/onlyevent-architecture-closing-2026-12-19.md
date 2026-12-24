@@ -2036,3 +2036,8 @@
 - 新增 `docs/staging-release-rollback-plan-2026-12-24.md`：隔离staging要求、发布候选checklist、代码/Worker与D1/R2/cache回滚分别处理。
 - 明确未执行：当前无Cloudflare独立staging凭据/环境，未部署、未恢复真实D1备份、未验证真实R2/缓存回滚。
 - 本地已证：49A publish/history/rollback happy path、migration suite、checkpoint tag clone restore。需用户提供隔离staging与明确部署窗口后再执行52A/52B真实演练。
+## 187. 53A · INACTIVE_DAYS=60 与历史活动站点保留政策审计（2026-12-24）
+
+- 新增 `docs/lifecycle-retention-policy-audit-2026-12-24.md`：wrangler INACTIVE_DAYS60 + daily cron → retireSites 选 active 且 last_viewed_at/updated_at/created_at 超60天 → status inactive + 若current page未归档则删R2 HTML → serveSlug返回410“暂时下线”。草稿项目/账号/历史site_versions不在此逻辑删；inactive需owner重新发布恢复。
+- 风险：只按访问时间休眠，历史活动/二维码/旧slugs会410；旧slug别名指向同一inactive site。建议待审核：区分停止动态业务 vs 删除静态档案、历史URL稳定、复活通知与演练；不擅自改INACTIVE_DAYS或回滚。
+- 待补：inactive→republish恢复专项测试、60/61边界/无效值、历史versions与R2成本实测。本轮未改政策/DB/runtime。
