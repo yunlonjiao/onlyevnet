@@ -1994,3 +1994,8 @@
 - 新增 `quality/scripts/measure-scale-matrix.mjs` + `npm run measure:scale-matrix`，输出 `tools/visitor-scale-matrix-cost.json`、`docs/performance-scale-baseline-2026-12-24.md`。
 - 本地Node纯数据面5次：小聚会10摊/50制品 input17.6KB snapshot0.07ms；小Only50/300 67.6KB 0.08ms；中Only150/1000 205KB 0.38ms；大Only300/3000 572KB 1.02ms；极限500/10000 1.78MB 3.61ms（JSON stringify中位4.22ms）。
 - 仅证明visitorSnapshot契约裁剪/序列化数据面近线性且此规模低耗时；未测浏览器LCP/INP/网络/图片解码/编辑器启动；未做性能优化，无新功能/DB变更。
+## 178. DATA08专项 · 图片上传失败本地降级测试（2026-12-24）
+
+- 新增 `quality/tests/image-upload-fallback.test.mjs` 4项：cloud upload失败→local dataURL+明确toast并保留try context；ensureCloudProjectFor失败→local fallback；成功上传→cloud URL无fallback；未登录/offline→不尝试上传直接local。
+- 明确保护 DATA08“项目保存成功但图片上传失败”的前端降级；不等于完整浏览器上传/保存端到端演练。DATA07仍缺专项。
+- unit从230→**234通过**；无业务runtime改动；browser基线455未重跑。
