@@ -6,7 +6,7 @@
 
 - `requireUser` 用于所有 `/api/*` 私有入口（除明确公开的游客路由）。
 - `projectWithAccess`：`p.user_id = user.id` 或存在 `project_members.user_id = user.id`。
-- `projectFor`：从 cookie/header/默认最近项目选出 owner 或 collaborator 可访问的项目。
+- `projectFor`：从 cookie/header/默认最近项目选出 owner 或 collaborator 可访问的项目；部分写入口在之后再做显式 owner 检查。
 - `ownedProject`：只允许 `p.user_id = user.id`，不接受 collaborator。
 - `addProjectMember` 仅 owner；`removeProjectMember` 允许 owner 或本人退出。
 
@@ -16,20 +16,23 @@
 
 - 读写项目 config 与 reset
 - 图片上传
-- 网站发布/更新、site list、stages、versions、rollback、delete
+- site list / system links（读取）；versions 列表读取；collaborator 可读当前发布状态
 - members list；被移除成员自己的退出
 
-### 仅 owner（ownedProject）
+### 仅 owner（ownedProject 或 projectFor 后显式 owner 校验）
 
 - signup 管理与 entries 查询/状态修改/删除
 - collect 管理与 entries 查询/状态修改/删除
 - questions 管理
 - 项目统计 `projectStats`
+- 网站创建/更新/发布（`publish.js`: `project.user_id !== user.id` → 403）
+- site stages 更新（`stages.js` owner 校验）
+- site rollback / delete（`manage.js` owner 校验）
 
 ## 需要产品确认的发现（未改代码）
 
-1. **角色能力边界不一致**：名为 `role=editor` 的协作者可以改项目和发布网站，但不能访问报名/征集审核与统计。可能是业务上“协作者不接触报名隐私”的有意设计，也可能只是历史实现差异；需产品明确 matrix。
-2. **权限测试覆盖**：已有“a collaborator opens the organizer template and existing activity content”等浏览器证据；未找到 collaborator 对 signup/collect/stats 应允许或拒绝的完整正反测试矩阵。
+1. **角色能力边界需文档化**：名为 `role=editor` 的协作者可以读写项目草稿与上传图片，但不能发布/回滚/删除网站，也不能访问报名/征集/提问管理与统计。当前实现看起来是在保护发布与报名敏感操作；需要产品确认这就是正式 matrix。
+2. **权限测试覆盖**：已有“a collaborator opens the organizer template and existing activity content”等浏览器证据；新 49A API 测试确认 collaborator 发布返回 403。collab 对 signup/collect/stats 的正反权限矩阵仍需补全记录。
 3. **公开接口**：
    - `/api/signup/:token`、`/api/collect/:token`、`/api/ask/:token` 由随机 token 公开；
    - public info 只返回活动名/表单定义，不返回 entries/联系人；

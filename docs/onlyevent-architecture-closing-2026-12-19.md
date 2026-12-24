@@ -2004,3 +2004,8 @@
 - cloud API新增 DATA07：上传图片201后，用陈旧baseVersion保存config得409；确认项目config未引用新图，但project_media注册与R2对象仍可读，避免失败保存丢失上传。
 - 将project_media.created_at设为2000后运行cleanupInactiveSites：普通上传仍注册且R2对象保留，不进入media_release。结论符合当前“不擅自新增自动删孤儿策略”的约定；普通上传仅在项目生命周期释放流程中处理，后续自动清理需产品审核。
 - `cloud npm test` 75→**76 passed**，budgets/config/check OK。DATA08 unit234前次通过未重跑；未改业务runtime/DB。
+## 180. 49A首轮集成 · collaborator→征集→报名→发布→访问→回滚（2026-12-24）
+
+- cloud API新增集成测试：owner/collab注册→owner加collaborator→collab可GET/PUT项目config并保留shared→owner开启collect，游客提交→owner审核approved→owner创建signup表单，游客带revision提交→entries快照与approval→collab发布site返回403（确认当前权限规则）→owner发布edition one→visitor访问→owner更新edition two→visitor更新→versions→rollback→visitor回到edition one→owner stats published true。
+- 首次尝试误以为collab可发布，被真实403纠正；参数化核对了publish/stages/manage的owner guard并修正 `docs/security-permission-audit-2026-12-24.md`：collab可编辑/上传草稿，但发布/回滚/删除站点、报名/征集/提问管理/统计仅owner。
+- `cloud npm test` 76→**77 passed**，budgets/config/check OK。未改业务runtime/DB/权限。

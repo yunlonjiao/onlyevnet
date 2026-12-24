@@ -1687,3 +1687,53 @@ test('DATA07: uploaded media survives a failed draft save and remains registered
   assert.ok(env.SITES.objects.has(key),'failed save must not silently delete the uploaded image');
   assert.equal(await env.DB.prepare('SELECT 1 AS x FROM media_release WHERE object_key=?').bind(key).first(),null,'no automatic orphan-release policy for ordinary uploads');
 });
+
+test('49A: one event connects collaborator edit, collection, signup review, publish, visit and rollback',async()=>{
+  const env=createEnv();
+  const owner=await signUp(env,'lifecycle-owner'), collab=await signUp(env,'lifecycle-collab');
+  const project=await newProject(env,owner.token,'生命周期联调活动');
+  assert.equal((await call(env,'/api/projects/'+project+'/members',{method:'POST',token:owner.token,body:{username:'lifecycle-collab'}})).status,200);
+  const collaboratorConfig=await call(env,'/api/config',{token:collab.token,project});
+  assert.equal(collaboratorConfig.status,200);
+  assert.equal(collaboratorConfig.data.project.shared,true);
+  const saved=await call(env,'/api/config',{method:'PUT',token:collab.token,project,body:{baseVersion:collaboratorConfig.data.version,config:{...collaboratorConfig.data.config,eventName:'联合主办活动',templateId:'01-ip-only'}}});
+  assert.equal(saved.status,200,JSON.stringify(saved.data));
+  // Collection intake reviewed by owner.
+  const enabled=await call(env,'/api/projects/'+project+'/collect',{method:'POST',token:owner.token,body:{action:'enable'}});
+  const collectToken=enabled.data.form.token;
+  assert.equal((await call(env,'/api/collect/'+collectToken,{method:'POST',body:{name:'参展社团',type:'创作',intro:'联合征集',contact:'QQ 10001'}})).status,201);
+  const collectEntries=await call(env,'/api/projects/'+project+'/collect',{token:owner.token});
+  const collectEntry=collectEntries.data.entries[0];
+  assert.equal(collectEntry.status,'pending');
+  assert.equal((await call(env,'/api/projects/'+project+'/collect/entries/'+collectEntry.id,{method:'POST',token:owner.token,body:{status:'approved'}})).status,200);
+  assert.equal((await call(env,'/api/projects/'+project+'/collect',{token:owner.token})).data.entries[0].status,'approved');
+  // Signup form snapshot and owner review.
+  const formResponse=await call(env,'/api/projects/'+project+'/signups',{method:'POST',token:owner.token,body:{kind:'volunteer',config:{title:'现场志愿者',fields:[{label:'姓名',required:true},{label:'联系方式',required:true}]}}});
+  assert.equal(formResponse.status,201);
+  const form=formResponse.data.form;
+  const info=await call(env,'/api/signup/'+form.token,{});
+  const fieldKeys=info.data.fields.map(field=>field.key);
+  const submitted=await call(env,'/api/signup/'+form.token,{method:'POST',body:{revision:info.data.revision,values:{[fieldKeys[0]]:'联调志愿者',[fieldKeys[1]]:'QQ 10001'}}});
+  assert.equal(submitted.status,201);
+  const entries=await call(env,'/api/projects/'+project+'/signups/'+form.id+'/entries',{token:owner.token});
+  assert.equal(entries.data.entries.length,1);
+  const signupEntry=entries.data.entries[0];
+  assert.equal(signupEntry.answers[0].value,'联调志愿者');
+  assert.equal((await call(env,'/api/projects/'+project+'/signups/'+form.id+'/entries/'+signupEntry.id,{method:'POST',token:owner.token,body:{status:'approved'}})).status,200);
+  // Publish, visitor visit, then publish a revision and rollback to the first.
+  const collaboratorPublish=await call(env,'/api/sites',{method:'POST',token:collab.token,project,body:{slug:'lifecycle-round49-demo',title:'联合主办活动',html:'<!doctype html><h1>collab must not publish</h1>'}});
+  assert.equal(collaboratorPublish.status,403);
+  assert.match(collaboratorPublish.data.error,/只有活动创建者/);
+  const created=await call(env,'/api/sites',{method:'POST',token:owner.token,project,body:{slug:'lifecycle-round49-demo',title:'联合主办活动',html:'<!doctype html><h1>lifecycle edition one</h1>',templateId:'01-ip-only'}});
+  assert.equal(created.status,201,JSON.stringify(created.data));
+  const site='/api/sites/'+created.data.site.id;
+  assert.match(await call(env,'/',{host:'lifecycle-round49-demo.onlyevent.cn'}).then(r=>r.data),/lifecycle edition one/);
+  assert.equal((await call(env,site,{method:'PUT',token:owner.token,project,body:{html:'<!doctype html><h1>lifecycle edition two</h1>',stages:[]}})).status,200);
+  assert.match(await call(env,'/',{host:'lifecycle-round49-demo.onlyevent.cn'}).then(r=>r.data),/lifecycle edition two/);
+  const versions=await call(env,site+'/versions',{token:owner.token,project});
+  const firstVersion=versions.data.versions[0];
+  assert.ok(firstVersion?.id,'a published history version must exist');
+  assert.equal((await call(env,site+'/rollback/'+firstVersion.id,{method:'POST',token:owner.token,project,body:{}})).status,200);
+  assert.match(await call(env,'/',{host:'lifecycle-round49-demo.onlyevent.cn'}).then(r=>r.data),/lifecycle edition one/);
+  assert.equal((await call(env,'/api/projects/'+project+'/stats',{token:owner.token})).data.published,true);
+});
