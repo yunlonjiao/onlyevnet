@@ -10,6 +10,7 @@
     "db:local": "wrangler d1 execute DB --local --file=./schema.sql",
     "deploy": "npm test && wrangler deploy",
     "dev": "node ./scripts/sync-web.mjs && wrangler dev",
+    "measure:request-cost": "node ./scripts/measure-request-cost.mjs",
     "test": "npm run check && node --test scripts/api-test.mjs scripts/migrations-test.mjs && node ./scripts/self-test.mjs"
   },
   "devDependencies": {

@@ -2046,3 +2046,9 @@
 - 新增 `docs/portability-static-independence-audit-2026-12-24.md`：导出HTML内联CSS/runtime/VisitorSnapshot，无editor/auth/project DB依赖；但R2图片仍以/media/...或平台域名URL引用，离线独立文件不显示，ServiceWorker仅onlyevent.cn https注册；表单/上传/统计仍依赖平台API。
 - 项目备份JSON含config可重新编辑，但不含R2图片二进制；报名CSV属于私人业务数据应分开。建议新增完整归档ZIP（项目JSON+HTML+必要图片+manifest/checksum/明确动态依赖）。
 - 未实施ZIP/未限制上传/未删图片；未改变导出行为。
+## 189. 54C · 游客访问D1/R2本地路径实测（2026-12-24）
+
+- 新增 `cloud/scripts/measure-request-cost.mjs` + cloud `npm run measure:request-cost`，输出 `tools/visitor-request-cost-probe.json`、`docs/visitor-request-db-cost-2026-12-24.md`。
+- 真实Worker代码+本地fake D1/R2：未缓存页面请求 D1 SELECT2（site/status/stage、ask组件）+UPDATE1(last_viewed_at)+R2 GET1；匿名tracker view POST SELECT1+UPSERT2。若stage存在可能再GET一个对象。
+- 推算1000次未缓存页面+tracker：3000 SELECT+3000 writes+1000 R2 GET；即使HTML全边缘命中，tracker仍可能每千次1000 SELECT+2000 UPSERT。均为本地操作计数，不是生产账单/缓存命中实测。
+- 建议先测真实cache hit与D1行读写，再审核last_viewed降频/tracker聚合；本轮未改统计口径或访问行为。

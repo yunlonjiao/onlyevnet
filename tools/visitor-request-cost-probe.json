@@ -1,0 +1,39 @@
+{
+  "generatedBy": "cloud/scripts/measure-request-cost.mjs",
+  "environment": "node:sqlite + in-memory R2 double; local uncached Worker path; not production",
+  "pageStatus": 200,
+  "pageCacheControl": "public, max-age=0, s-maxage=15, stale-while-revalidate=15",
+  "trackerStatus": 200,
+  "runs": [
+    {
+      "label": "published site page request, uncached Worker path",
+      "d1Reads": 2,
+      "d1Writes": 1,
+      "byKind": {
+        "SELECT": 2,
+        "UPDATE": 1
+      },
+      "r2Gets": 1,
+      "sql": [
+        "SELECT s.id,s.slug,s.object_key,s.status,(SELECT object_key FROM site_stages WHERE site_id=s.id AND at<=? ORDER BY at DESC,idx DESC LIMIT 1) AS stage_key FROM sites s WHERE s.slug=",
+        "SELECT ps.project_id AS pid,COALESCE(a.enabled,0) AS enabled FROM sites s JOIN project_sites ps ON ps.site_id=s.id LEFT JOIN project_state st ON st.project_id=ps.project_id LEFT JO",
+        "UPDATE sites SET last_viewed_at=? WHERE id=?"
+      ]
+    },
+    {
+      "label": "anonymous tracker POST /api/track",
+      "d1Reads": 1,
+      "d1Writes": 2,
+      "byKind": {
+        "SELECT": 1,
+        "BATCH": 2
+      },
+      "r2Gets": 0,
+      "sql": [
+        "SELECT id FROM sites WHERE slug=? COLLATE NOCASE",
+        "BATCH",
+        "BATCH"
+      ]
+    }
+  ]
+}
