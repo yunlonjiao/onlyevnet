@@ -2020,3 +2020,9 @@
 - `cloud npm test` 最新 **77通过**、budgets/config/check OK（DATA07 + 49A集成后）。
 - DATA13审计更新：现有 `legacy page scan resumes...` 已覆盖删除派生 indexed_pages/page_media 后从 R2 retained pages 重建且不释放引用图片；完整 D1 备份还原后全量重索引仍需真实 staging 专项。
 - 本轮无业务runtime代码改动，仅测试/文档与之前契约；worktree clean后提交推送。
+## 184. 54A/54B · 可观测性与运行成本静态审计（2026-12-24）
+
+- 新增 `docs/observability-cost-audit-2026-12-24.md`：已有Studio/Worker版本、health版本、admin x-onlyevent-version、published x-onlyevent-site、publish/media/unhandled日志。
+- 缺口：无统一request/correlation id；版本为手工字符串无commit；无结构化请求耗时/状态指标；客户端错误上报/日志PII脱敏未验证。
+- 静态成本路径：未缓存访客请求 D1 currentSite查询(+alias fallback) + R2页面GET(可能stage GET) + askTarget查询 + last_viewed_at D1 update；浏览器tracker另产生统计写入；页面s-maxage15/stale15；清理任务与历史版本/R2媒体影响成本。无生产指标，不给虚假金额估计。
+- 建议先在staging加request id/结构化日志、测缓存命中与每业务D1/R2消耗；未改运行时代码也未新增遥测。
