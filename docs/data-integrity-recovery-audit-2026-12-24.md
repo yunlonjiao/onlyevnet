@@ -13,7 +13,7 @@
 | DATA04 | 两台电脑改同一项目 | `cloud-sync.spec` second device；`cloud-sync.test` stale device pauses；local conflict tests | 已有本地/双上下文证据，非真实多设备并发 |
 | DATA05 | 两个标签页修改不同字段 | `draft-recovery` earlier tab cannot clear later save；`draft-merge` independent edits merge by field/id；cloud sync two-tabs scenario | 已有合并 unit/上下文测试 |
 | DATA06 | 两个标签页修改相同字段 | `draft-merge` conflicting fields require a choice；`cloud-sync.test` conflict pauses not overwrite | 已有冲突保护 |
-| DATA07 | 图片上传成功但项目保存失败 | `cloud-sync.spec` signed-in image upload R2；media lifecycle tests；未找到上传成功+保存失败联动的专门测试 | **缺口** |
+| DATA07 | 图片上传成功但项目保存失败 | `cloud/scripts/api-test.mjs` DATA07 test：上传201后陈旧 baseVersion 保存409，确认对象仍可读、project_media 注册保留、清理不会自动删除普通孤儿上传也没有误写引用 | **已有专项测试**（按当前安全保留政策；普通上传不因时间自动释出） |
 | DATA08 | 项目保存成功但图片上传失败 | `image-upload-fallback.test.mjs`：cloud upload / ensure failure → local dataURL + 明确 toast，保留上传 context；成功上传不走 fallback | **已有函数级专项测试**；完整浏览器联动仍可作为流程演练 |
 | DATA09 | 发布过程中继续修改 | `cloud` API suite concurrent publication/title-only edit tests；`cloud-sync` project local edits | **部分覆盖**，需完整发布+编辑并发演练 |
 | DATA10 | 项目删除后恢复 | `admin-bin.spec` recycle restore；`trash then restore keeps a referenced draft image`；`cloud` soft-delete tests | 本地覆盖较强 |

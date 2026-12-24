@@ -1664,3 +1664,26 @@ test('stale organizer edits cannot change the open switch or overwrite a newer f
   assert.equal(current.open,false);
   assert.equal(current.config.title,'latest');
 });
+
+test('DATA07: uploaded media survives a failed draft save and remains registered without an automatic orphan release',async()=>{
+  const env=createEnv(),{token}=await signUp(env,'upload-save-failure-owner');
+  const project=await newProject(env,token,'Upload then failed save');
+  const fd=new FormData();
+  fd.append('file',new File([new Uint8Array([71,73,70,56,57,97])],'data07.gif',{type:'image/gif'}));
+  const upload=await worker.fetch(new Request(API+'/api/upload',{method:'POST',body:fd,headers:{authorization:'Bearer '+token,'x-onlyevent-project':project}}),env);
+  assert.equal(upload.status,201);
+  const uploaded=await upload.json();
+  assert.match(uploaded.url,/^\/media\/uploads\//);
+  const key=uploaded.url.slice('/media/'.length);
+  const config=(await call(env,'/api/config',{token,project})).data;
+  const stale=await call(env,'/api/config',{method:'PUT',token,project,body:{config:{eventName:'must not overwrite',booths:[]},baseVersion:'2000-01-01T00:00:00.000Z'}});
+  assert.equal(stale.status,409);
+  assert.ok(await env.DB.prepare('SELECT 1 AS x FROM project_media WHERE object_key=?').bind(key).first(),'upload registration remains after failed save');
+  assert.equal((await call(env,uploaded.url)).status,200,'uploaded object remains readable after failed save');
+  assert.ok(!JSON.stringify(config.config).includes(uploaded.url),'failed save did not reference the uploaded image');
+  await env.DB.prepare("UPDATE project_media SET created_at='2000-01-01' WHERE object_key=?").bind(key).run();
+  await cleanupInactiveSites(env);
+  assert.ok(await env.DB.prepare('SELECT 1 AS x FROM project_media WHERE object_key=?').bind(key).first(),'ordinary upload remains registered until project lifecycle releases it');
+  assert.ok(env.SITES.objects.has(key),'failed save must not silently delete the uploaded image');
+  assert.equal(await env.DB.prepare('SELECT 1 AS x FROM media_release WHERE object_key=?').bind(key).first(),null,'no automatic orphan-release policy for ordinary uploads');
+});

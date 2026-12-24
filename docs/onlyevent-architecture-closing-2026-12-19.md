@@ -1999,3 +1999,8 @@
 - 新增 `quality/tests/image-upload-fallback.test.mjs` 4项：cloud upload失败→local dataURL+明确toast并保留try context；ensureCloudProjectFor失败→local fallback；成功上传→cloud URL无fallback；未登录/offline→不尝试上传直接local。
 - 明确保护 DATA08“项目保存成功但图片上传失败”的前端降级；不等于完整浏览器上传/保存端到端演练。DATA07仍缺专项。
 - unit从230→**234通过**；无业务runtime改动；browser基线455未重跑。
+## 179. DATA07专项 · 上传成功保存失败保留验证（2026-12-24）
+
+- cloud API新增 DATA07：上传图片201后，用陈旧baseVersion保存config得409；确认项目config未引用新图，但project_media注册与R2对象仍可读，避免失败保存丢失上传。
+- 将project_media.created_at设为2000后运行cleanupInactiveSites：普通上传仍注册且R2对象保留，不进入media_release。结论符合当前“不擅自新增自动删孤儿策略”的约定；普通上传仅在项目生命周期释放流程中处理，后续自动清理需产品审核。
+- `cloud npm test` 75→**76 passed**，budgets/config/check OK。DATA08 unit234前次通过未重跑；未改业务runtime/DB。
