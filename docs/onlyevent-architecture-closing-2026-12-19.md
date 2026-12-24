@@ -2076,3 +2076,8 @@
 - 56A：发布页只读R2快照+内联visitor CSS/runtime，但请求仍经Worker→D1 currentSite→R2；缓存s-maxage15/stale15，inactive规则可由D1置410；R2图片/media、tracker/表单仍依赖平台。独立HTML是独立于编辑器，不是独立于平台运行时。
 - 56B：所有活动共享Worker/D1/R2/统计表；按slug/site_id/object key逻辑隔离，rate keys按IP/user/project；无per-project CPU/concurrency/DB配额；每访客tracker仍写D1、15s缓存窗口有限，热门活动可能抢占共享D1/Worker资源；无noisy-neighbor真实压测。
 - 建议先staging压测热点+普通活动再决定缓存/tracker聚合/静态域名；未新增限制/队列/微服务或改缓存策略。
+## 194. 59A/59B · 内容治理与历史归档政策设计（2026-12-24）
+
+- 新增 `docs/content-governance-history-policy-design-2026-12-24.md`：现状仅登录主办方feedback、admin查看，无匿名举报/工单/处理记录/申诉/恶意举报机制。
+- 建议最低人工治理：规则页+匿名举报分类+工单状态/操作记录+通知申辩+分级处置(提醒/隐藏/限流/暂停)+申诉复核；初期不自动封号不采集超必要身份。
+- 历史归档建议与53A一致：静态历史保留、停动态服务不等于删内容、旧slug不复用给无关活动、删除前导出告知、保留期基于真实R2成本。需产品先决定，不实施限制/删除。
