@@ -2130,3 +2130,7 @@
 
 - 扩展 directory-page-only-prototype 第二条浏览器测试：编辑器100摊位/100制品，手工启pageOnly→16卡；reveal b99末页4卡；[data-oe-field="booths.99.name"] contenteditable=true且fill成功；修改触发重渲染后b99仍在/新名称仍在；再reveal p99到products末页20卡目标存在。spec 2 passed。
 - 未完成：右侧面板、新增删除排序、撤销重做、模板切换、手机编辑、导出当前页隔离。仍gated未默认。
+## 205. page-only撤销/重做探查未过，保留未验收项（2026-12-24）
+
+- 在gated编辑器末页直接编辑测试中追加探查：等待250ms confirm #undoBtn enabled后点击撤销，字段仍是修改后文字；未确认既有编辑器行为或pageOnly差异。
+- 未保留失败断言（避免降低门禁），回退探索后 prototype spec 2 passed。撤销/重做定位仍待对照默认模式定位根因；文档记录不改runtime。
