@@ -26,8 +26,8 @@ export function paintDirectory(box,wish,visiblePage,normalize){
     store=box.__oeDirectoryPagingStore||null;
     const grids={booths:box.querySelector('[data-directory-grid="booths"]'),products:box.querySelector('[data-directory-grid="products"]')};
     if(!store||grids.booths!==store.grids.booths||grids.products!==store.grids.products){
-      store={grids,cards:{booths:[...grids.booths.children].filter(node=>node.matches?.('[data-directory-card]')),products:[...grids.products.children].filter(node=>node.matches?.('[data-directory-card]'))}};
-      store.model={booths:store.cards.booths.map(card=>card.dataset),products:store.cards.products.map(card=>card.dataset)};
+      const cards={booths:[...grids.booths.children].filter(node=>node.matches?.('[data-directory-card]')),products:[...grids.products.children].filter(node=>node.matches?.('[data-directory-card]'))};
+      store={grids,cards,model:{booths:cards.booths.map(card=>card.dataset),products:cards.products.map(card=>card.dataset)}};
       box.__oeDirectoryPagingStore=store;
     }
   }else if(box.__oeDirectoryPagingStore){delete box.__oeDirectoryPagingStore}
@@ -47,7 +47,9 @@ export function paintDirectory(box,wish,visiblePage,normalize){
         }else if(card.parentNode)card.remove();
       });
     }
-    box.__oeDirectoryReveal=({view:targetView='booths',id}={})=>{
+    /** @type {(target?:{view?:string,id?:string})=>boolean} */
+    box.__oeDirectoryReveal=(target={})=>{
+      const {view:targetView='booths',id}=target;
       const name=targetView==='products'?'products':'booths',idKey=name==='products'?'productId':'boothId';
       const allCards=store.cards[name],index=store.model[name].findIndex(item=>String(item[idKey])===String(id));
       if(index<0)return false;
