@@ -2070,3 +2070,9 @@
 - `measure-large-dom.mjs --images` 为每个制品注入同一1x1 GIF data URI（非真实大图/网络），输出 `tools/large-dom-images-probe.json`。
 - 50/300/1000/3000/10000制品：images数量=制品数，`loading=lazy` 全部为0；DOM 1140/4083/12183/33833/106033；wall 265/314/302/545/1573ms；heap used 10/10/14/17/65MB total11/13/21/36/125MB。
 - 发现制品img未使用懒加载；即便隐藏页面/区域也创建大量img/DOM节点。未改渲染策略；后续需真实图片尺寸/低端手机/滚动/INP/decoded image memory后再决定lazy-loading或虚拟列表。
+## 193. 56A/56B · 静态网站独立性与活动间资源隔离审计（2026-12-24）
+
+- 新增 `docs/static-independence-and-resource-isolation-audit-2026-12-24.md`。
+- 56A：发布页只读R2快照+内联visitor CSS/runtime，但请求仍经Worker→D1 currentSite→R2；缓存s-maxage15/stale15，inactive规则可由D1置410；R2图片/media、tracker/表单仍依赖平台。独立HTML是独立于编辑器，不是独立于平台运行时。
+- 56B：所有活动共享Worker/D1/R2/统计表；按slug/site_id/object key逻辑隔离，rate keys按IP/user/project；无per-project CPU/concurrency/DB配额；每访客tracker仍写D1、15s缓存窗口有限，热门活动可能抢占共享D1/Worker资源；无noisy-neighbor真实压测。
+- 建议先staging压测热点+普通活动再决定缓存/tracker聚合/静态域名；未新增限制/队列/微服务或改缓存策略。
