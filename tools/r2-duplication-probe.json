@@ -1,0 +1,31 @@
+{
+  "generatedBy": "cloud/scripts/measure-r2-duplication.mjs",
+  "environment": "node:sqlite + in-memory R2 double; local only; not production",
+  "uploadResult": {
+    "sameInputBytes": 10,
+    "uploadCount": 3,
+    "statuses": [
+      201,
+      201,
+      201
+    ],
+    "urls": [
+      "/media/uploads/usr_c0d167e46c9642e9bc1902ad73e94753/6f8376e3-87e1-4884-9395-fa4758211f93.gif",
+      "/media/uploads/usr_c0d167e46c9642e9bc1902ad73e94753/9414ce24-0324-46ec-b85c-80fd79123e49.gif",
+      "/media/uploads/usr_c0d167e46c9642e9bc1902ad73e94753/3cba0339-04aa-4d24-b4e1-57c6fcc26042.gif"
+    ],
+    "distinctUrls": 3,
+    "uploadsObjectsBefore": 0,
+    "uploadsObjectsAfter": 3,
+    "uploadsBytesAdded": 30,
+    "dedupe": "none; keys include randomUUID"
+  },
+  "publishResult": {
+    "publishes": 7,
+    "identicalHtmlBytes": 62,
+    "r2SiteObjects": 6,
+    "r2SiteBytes": 372,
+    "retainedVersions": 5,
+    "note": "history is capped at 5 older versions; current page is separate; identical HTML still receives distinct object keys"
+  }
+}

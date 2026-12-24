@@ -2052,3 +2052,10 @@
 - 真实Worker代码+本地fake D1/R2：未缓存页面请求 D1 SELECT2（site/status/stage、ask组件）+UPDATE1(last_viewed_at)+R2 GET1；匿名tracker view POST SELECT1+UPSERT2。若stage存在可能再GET一个对象。
 - 推算1000次未缓存页面+tracker：3000 SELECT+3000 writes+1000 R2 GET；即使HTML全边缘命中，tracker仍可能每千次1000 SELECT+2000 UPSERT。均为本地操作计数，不是生产账单/缓存命中实测。
 - 建议先测真实cache hit与D1行读写，再审核last_viewed降频/tracker聚合；本轮未改统计口径或访问行为。
+## 190. 54D · R2重复上传与重复发布本地测量（2026-12-24）
+
+- 新增 `cloud/scripts/measure-r2-duplication.mjs`（cloud `npm run measure:r2-duplication`）、`tools/r2-duplication-probe.json`、`docs/r2-storage-duplication-audit-2026-12-24.md`。
+- 本地R2 double：同10字节GIF上传3次→3个201、3个不同URL、3个对象、30字节；键含randomUUID无内容哈希去重。collect图片同样randomUUID。
+- 相同62字节HTML发布7次→R2 sites对象6个（current+5旧版、372字节）；历史保留上限5，相同HTML不复用/不去重。
+- 客户端只对>600KB blob转最多2400px WebP，<=600KB原样上传；服务端未发现通用缩略图。图片不随发布复制，但历史/草稿引用延长保留。
+- 建议先测重复率/对象大小/历史引用量，再做去重/缩略图设计；未改上传限制、压缩/删除策略、发布行为。

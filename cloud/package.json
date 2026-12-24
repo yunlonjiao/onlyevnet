@@ -11,6 +11,7 @@
     "deploy": "npm test && wrangler deploy",
     "dev": "node ./scripts/sync-web.mjs && wrangler dev",
     "measure:request-cost": "node ./scripts/measure-request-cost.mjs",
+    "measure:r2-duplication": "node ./scripts/measure-r2-duplication.mjs",
     "test": "npm run check && node --test scripts/api-test.mjs scripts/migrations-test.mjs && node ./scripts/self-test.mjs"
   },
   "devDependencies": {
