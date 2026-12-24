@@ -1977,3 +1977,9 @@
 - renderer-quality failure：architecture OK、app264/61 OK、后再在 ubuntu-24.04 上 `css:baseline:check` 报 CSS baseline differs（本地Windows computed snapshot平台差异）；未进入后续browser，不是代码逻辑错误证据。
 - visual-baseline windows-2022 failure：12 failed/4 passed，win32 baseline在托管Windows runner仍有字体/渲染差异，未降低阈值或重采基线。
 - 结论：功能分支push与CI自动触发已跑通，publisher job绿；两个平台像素级基线需后续独立处理（CI平台专用基线或接受平台限制），不能声称CI全绿。远程feature/preview均d9185fbd。
+## 175. 47B恢复实查 + 50A DATA01–15覆盖审计（2026-12-24）
+
+- 本地从 annotated tag `checkpoint-2026-12-24-r47a` clone 临时工作树，检出成功、git status clean、包含新inspectors/index.js；tag tree与clone tree均为 `18ec96553427c3c0d926f5bc8c62bdd07c52753c`，证明代码基线可恢复（非D1/R2生产演练）。
+- 新增 `docs/data-integrity-recovery-audit-2026-12-24.md`：映射DATA01–15到现有测试。已有：冲突暂停/协调、字段ID合并、跨设备同步、垃圾箱恢复、发布版本恢复、媒体生命周期、迁移幂等、备份恢复fresh browser。
+- 明确缺口：DATA07图片上传成功但项目保存失败、DATA08保存成功但图片上传失败、DATA13数据库还原后图片重索引、DATA12服务端全量恢复、DATA15跨账号迁移未见完整专项。部分覆盖：DATA01断电/强杀、DATA02即时刷新、DATA09发布并发编辑。
+- 未新增自动删除/超时/重试/权限政策。
