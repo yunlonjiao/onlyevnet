@@ -2126,3 +2126,7 @@
 
 - 新 `quality/scripts/probe-page-only-templates.mjs` + `tools/page-only-template-probe.json`（本地Chromium390x844，gated后开启）：01 baseline120卡/DOM1613→16卡/DOM709；02 1727→743；03 1525→493（均16可见）；04–08无 `#booths .booth-directory-rich` 或0卡，不发生page-only。
 - 只证明01–03标准目录建store/分页；04画册/05–08专属目录不适用标准box，未验证模板专属路径；未做交互/搜索/定位/编辑器/真实大图。page-only未默认。
+## 204. page-only编辑器gated验证 · 末页reveal后直接编辑，重渲染后目标保留（2026-12-24）
+
+- 扩展 directory-page-only-prototype 第二条浏览器测试：编辑器100摊位/100制品，手工启pageOnly→16卡；reveal b99末页4卡；[data-oe-field="booths.99.name"] contenteditable=true且fill成功；修改触发重渲染后b99仍在/新名称仍在；再reveal p99到products末页20卡目标存在。spec 2 passed。
+- 未完成：右侧面板、新增删除排序、撤销重做、模板切换、手机编辑、导出当前页隔离。仍gated未默认。

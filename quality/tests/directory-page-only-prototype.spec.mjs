@@ -57,3 +57,38 @@ test('page-only directory prototype keeps full search, tabs, wishlist and booth 
   await expect(frame.locator('#booths [data-directory-card]')).toHaveCount(1);
   await expect(frame.locator('#booths [data-directory-card][data-kind="booth"]')).toHaveAttribute('data-booth-id','b99');
 });
+
+test('page-only editor prototype reveals last-page booth and preserves inline editability after rerender',async({page})=>{
+  const key='onlyevent-studio-v8:01-ip-only:iframe';
+  await page.goto('/studio/render.html');
+  await page.evaluate(async key=>{
+    const mod=await import('/studio/templates/01-ip-only.js?v=page-only-editor-prototype');
+    const state=structuredClone(mod.template01.defaults);
+    state.entryAnimation={...state.entryAnimation,enabled:false};
+    state.booths=Array.from({length:100},(_,i)=>({id:'b'+i,no:'A'+String(i+1).padStart(3,'0'),name:'编辑社团 '+i,logo:'',type:'同人',intro:'介绍 '+i,products:[{id:'p'+i,name:'编辑制品 '+i,tag:'测试',price:'¥10',note:'',image:''}]}));
+    localStorage.setItem(key,JSON.stringify(state));
+  },key);
+  await page.goto('/studio/');
+  await expect(page.locator('html')).toHaveAttribute('data-oe-boot',/editor-ready|renderer-ready/,{timeout:10000});
+  const frame=page.frameLocator('#liveFrame');
+  await expect(frame.locator('.hero')).toBeVisible();
+  await page.locator('.page-nav [data-page="booths"]').click();
+  await expect(frame.locator('#booths')).toBeVisible();
+  await frame.locator('body').evaluate(()=>{
+    const box=document.querySelector('#booths .booth-directory-rich');box.dataset.directoryPageOnly='1';
+    box.querySelector('[data-directory-search]').dispatchEvent(new Event('input',{bubbles:true}));
+  });
+  await expect(frame.locator('#booths [data-directory-card]')).toHaveCount(16);
+  expect(await frame.locator('body').evaluate(()=>document.querySelector('#booths .booth-directory-rich').__oeDirectoryReveal({view:'booths',id:'b99'}))).toBe(true);
+  await expect(frame.locator('#booth-b99')).toBeAttached();
+  await expect(frame.locator('#booths [data-directory-card]')).toHaveCount(4);
+  const field=frame.locator('[data-oe-field="booths.99.name"]');
+  await expect(field).toHaveAttribute('contenteditable','true');
+  await field.fill('末页社团已修改');
+  await expect(field).toHaveText('末页社团已修改');
+  await expect(frame.locator('[data-oe-field="booths.99.name"]')).toHaveText('末页社团已修改');
+  await expect(frame.locator('#booth-b99')).toBeAttached();
+  expect(await frame.locator('body').evaluate(()=>document.querySelector('#booths .booth-directory-rich').__oeDirectoryReveal({view:'products',id:'p99'}))).toBe(true);
+  await expect(frame.locator('#booths [data-directory-card]')).toHaveCount(20);
+  await expect(frame.locator('#booths [data-directory-card][data-product-id="p99"]')).toBeAttached();
+});
