@@ -27,12 +27,14 @@ export function paintDirectory(box,wish,visiblePage,normalize){
     const grids={booths:box.querySelector('[data-directory-grid="booths"]'),products:box.querySelector('[data-directory-grid="products"]')};
     if(!store||grids.booths!==store.grids.booths||grids.products!==store.grids.products){
       store={grids,cards:{booths:[...grids.booths.children].filter(node=>node.matches?.('[data-directory-card]')),products:[...grids.products.children].filter(node=>node.matches?.('[data-directory-card]'))}};
+      store.model={booths:store.cards.booths.map(card=>card.dataset),products:store.cards.products.map(card=>card.dataset)};
       box.__oeDirectoryPagingStore=store;
     }
   }else if(box.__oeDirectoryPagingStore){delete box.__oeDirectoryPagingStore}
   const cards=pageOnly?store.cards[view]:[...box.querySelectorAll('[data-directory-grid="'+view+'"] [data-directory-card]')];
+  const modelItems=pageOnly?store.model[view]:cards.map(card=>card.dataset);
   const {pages,page,total,visible}=visiblePage(
-    cards.map(card=>card.dataset),view,query,savedOnly,boothFilter,wish,data.directoryPage,perPage);
+    modelItems,view,query,savedOnly,boothFilter,wish,data.directoryPage,perPage);
   data.directoryPage=String(page);
   const shown=new Set(visible);
   if(pageOnly){
@@ -47,13 +49,13 @@ export function paintDirectory(box,wish,visiblePage,normalize){
     }
     box.__oeDirectoryReveal=({view:targetView='booths',id}={})=>{
       const name=targetView==='products'?'products':'booths',idKey=name==='products'?'productId':'boothId';
-      const allCards=store.cards[name],index=allCards.findIndex(card=>String(card.dataset[idKey])===String(id));
+      const allCards=store.cards[name],index=store.model[name].findIndex(item=>String(item[idKey])===String(id));
       if(index<0)return false;
       const q=String((name==='products'?data.productQuery:data.boothQuery)||'');
       const savedOnly=data.directorySaved==='1',boothFilter=name==='products'?(data.directoryBoothFilter||''):'';
       let foundPage=0,pages=1;
       for(let candidate=1;candidate<=pages;candidate++){
-        const result=visiblePage(allCards.map(card=>card.dataset),name,q,savedOnly,boothFilter,wish,String(candidate),name==='products'?20:16);
+        const result=visiblePage(store.model[name],name,q,savedOnly,boothFilter,wish,String(candidate),name==='products'?20:16);
         pages=result.pages;
         if(result.visible.includes(index)){foundPage=candidate;break}
       }

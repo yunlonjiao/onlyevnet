@@ -128,3 +128,13 @@ gated 原型现提供统一入口 `box.__oeDirectoryReveal({view,id})`：
 切回摊位并 reveal 到末页 `b99`，收藏后再点击“收藏社团”，只显示 `b99` 一页一卡。
 说明当前完整数据 store + visiblePage(savedOnly) 在 page-only 下可跨页筛选收藏。
 仍待验证：收藏列表是否提供独立直达按钮、游客浏览器返回/刷新状态、编辑器侧栏入口。
+
+## Directory Model 首步（仍在 gated 原型内）
+
+page-only store 现在额外保存 `store.model = {booths: dataset[], products: dataset[]}`。
+分页、搜索、saved筛选与 `__oeDirectoryReveal` 的查找均只读 model，不再扫描 DOM
+dataset/节点；DOM cards 仅用于当前页渲染与滚动目标。
+
+这只是“数据与 DOM 操作分离”的首步：model 初始仍由全量卡片 dataset 提取，数据源
+还不是 ProjectDocument 的纯业务数据；store 仍保留全部节点，未达到最终要求的
+“只保留数据、按页重新生成 DOM”。gated 原型仍未默认启用，也未在八套模板全量验证。

@@ -2117,3 +2117,8 @@
 
 - 扩展 directory-page-only-prototype：制品第4页 p77加心愿→点“心愿制品”只显示1卡；切回booths reveal末页b99→点收藏→“收藏社团”只显示b99一卡。gated原型下完整store+savedOnly筛选/分页/渲染一致，1 passed。
 - 未改runtime；仍待独立收藏直达入口、浏览器返回/刷新状态、编辑器侧栏入口。page-only仍gated未默认启用。
+## 202. page-only Directory Model首步 · 搜索分页定位只读独立dataset model（2026-12-24）
+
+- gated store新增 `store.model={booths:dataset[],products:dataset[]}`；visiblePage分页/搜索/saved筛选与__oeDirectoryReveal查找均只读model，不再逐次扫DOM节点dataset；cards仅用于当前页渲染与滚动。
+- 测试 directory-page-only-prototype passed、renderer-export unit9 passed；visitor runtime重建full81799B/trimmed各+101B。
+- 仍属首步：model初始仍由全量节点dataset提取，store仍保留全部节点，不是最终“仅数据+按页新生成DOM”；未默认启用、未八套模板全验。
