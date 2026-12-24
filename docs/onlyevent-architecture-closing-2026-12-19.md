@@ -2014,3 +2014,9 @@
 - 重新定向执行 `project-backup.spec.mjs`：**7 passed**，覆盖敏感字段排除、恢复不覆盖冲突项目、发布凭据、导入失败回滚、JSON导出导入重开、大型备份IndexedDB恢复、fresh browser恢复媒体/集合/版本来源。
 - 重新定向执行 `cloud-sync.spec.mjs`：**9 passed**，覆盖第二设备跟随、删除云副本、签名图片R2上传、未登录本机保存、第二设备更新/下线、两设备/两标签/手机重载冲突草稿、非重叠字段合并。
 - 这是本地 SQL/in-memory R2/Chromium 多上下文证据，不是实际Cloudflare/真实设备演练；未改业务代码。
+## 182. 全量门禁复验 · 455 browser / 234 unit / 77 cloud（2026-12-24）
+
+- `quality npm run check` exit0：architecture、CSS baseline16/15、patch0/0/0、dup825/0、6×typecheck+contract、unit **234通过**、browser **455通过**（115/116/113/111），21.7分钟。
+- `cloud npm test` 最新 **77通过**、budgets/config/check OK（DATA07 + 49A集成后）。
+- DATA13审计更新：现有 `legacy page scan resumes...` 已覆盖删除派生 indexed_pages/page_media 后从 R2 retained pages 重建且不释放引用图片；完整 D1 备份还原后全量重索引仍需真实 staging 专项。
+- 本轮无业务runtime代码改动，仅测试/文档与之前契约；worktree clean后提交推送。

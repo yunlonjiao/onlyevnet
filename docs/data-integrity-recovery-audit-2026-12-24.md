@@ -19,7 +19,7 @@
 | DATA10 | 项目删除后恢复 | `admin-bin.spec` recycle restore；`trash then restore keeps a referenced draft image`；`cloud` soft-delete tests | 本地覆盖较强 |
 | DATA11 | 恢复历史发布版本 | `cloud/scripts/api-test` publish versions/timeline/restore/trim tests | 已有本地 SQL 测试，未做真实 D1 回滚 |
 | DATA12 | 浏览器本地数据被清空 | `project-backup.spec` export from IndexedDB/restore into fresh browser；云同步 second device | **部分覆盖**，缺服务端全量恢复演练 |
-| DATA13 | 数据库恢复后图片引用完整 | media lifecycle tests prove release/index references；未找到完整“备份还原后重索引”演练 | **缺口/上线前专项** |
+| DATA13 | 数据库恢复后图片引用完整 | `legacy page scan resumes after missing R2 content and skips completed empty pages`：删除 derived `indexed_pages/page_media` 后由 retained R2 pages 重建且引用图不被释放；document index stale-scan test protects concurrent reindex | **已有派生索引重建本地覆盖**；完整 D1 备份还原到 staging 后全量重索引仍待专项 |
 | DATA14 | 旧项目导入最新版本 | `project-state-migration.test` legacy recover/no delete/repeatable；history-compat tests；creator-market migration tests | 已有本地覆盖 |
 | DATA15 | 完整项目迁移其他账号/环境 | project backup JSON import to fresh browser；search/cloud account transfer not fully found | **部分覆盖**，跨账号环境迁移待专项 |
 
