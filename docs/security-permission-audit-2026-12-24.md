@@ -32,7 +32,7 @@
 ## 需要产品确认的发现（未改代码）
 
 1. **角色能力边界需文档化**：名为 `role=editor` 的协作者可以读写项目草稿与上传图片，但不能发布/回滚/删除网站，也不能访问报名/征集/提问管理与统计。当前实现看起来是在保护发布与报名敏感操作；需要产品确认这就是正式 matrix。
-2. **权限测试覆盖**：已有“a collaborator opens the organizer template and existing activity content”等浏览器证据；新 49A API 测试确认 collaborator 发布返回 403。collab 对 signup/collect/stats 的正反权限矩阵仍需补全记录。
+2. **权限测试覆盖**：已有“a collaborator opens the organizer template and existing activity content”等浏览器证据；新 49A API 测试确认 collaborator 发布返回 403；`51A` API 回归进一步固定当前矩阵：collab 可 GET/PUT config、上传图片、读 members / sites 列表，对 stats/questions/collect/signups 返回 404，publish 返回 403，添加成员返回 403。
 3. **公开接口**：
    - `/api/signup/:token`、`/api/collect/:token`、`/api/ask/:token` 由随机 token 公开；
    - public info 只返回活动名/表单定义，不返回 entries/联系人；

@@ -1737,3 +1737,22 @@ test('49A: one event connects collaborator edit, collection, signup review, publ
   assert.match(await call(env,'/',{host:'lifecycle-round49-demo.onlyevent.cn'}).then(r=>r.data),/lifecycle edition one/);
   assert.equal((await call(env,'/api/projects/'+project+'/stats',{token:owner.token})).data.published,true);
 });
+
+test('51A: collaborator can edit draft and upload media but owner-only management/publish boundaries stay enforced',async()=>{
+  const env=createEnv(), owner=await signUp(env,'role-matrix-owner'), collab=await signUp(env,'role-matrix-collab');
+  const project=await newProject(env,owner.token,'权限边界');
+  assert.equal((await call(env,'/api/projects/'+project+'/members',{method:'POST',token:owner.token,body:{username:'role-matrix-collab'}})).status,200);
+  const readable=await call(env,'/api/config',{token:collab.token,project});
+  assert.equal(readable.status,200);
+  assert.equal((await call(env,'/api/config',{method:'PUT',token:collab.token,project,body:{baseVersion:readable.data.version,config:{...readable.data.config,eventName:'协作者保存'}}})).status,200);
+  const fd=new FormData();fd.append('file',new File([new Uint8Array([71,73,70,56,57,97])],'collab.gif',{type:'image/gif'}));
+  const uploaded=await worker.fetch(new Request(API+'/api/upload',{method:'POST',body:fd,headers:{authorization:'Bearer '+collab.token,'x-onlyevent-project':project}}),env);
+  assert.equal(uploaded.status,201);
+  assert.equal((await call(env,'/api/projects/'+project+'/members',{token:collab.token})).status,200);
+  assert.equal((await call(env,'/api/sites',{token:collab.token,project})).status,200);
+  for(const path of ['stats','questions','collect','signups']){
+    assert.equal((await call(env,'/api/projects/'+project+'/'+path,{token:collab.token,project})).status,404,path+' remains owner-only');
+  }
+  assert.equal((await call(env,'/api/sites',{method:'POST',token:collab.token,project,body:{slug:'collab-publish-boundary',html:'<p>x</p>'}})).status,403);
+  assert.equal((await call(env,'/api/projects/'+project+'/members',{method:'POST',token:collab.token,body:{username:'nobody'}})).status,403);
+});

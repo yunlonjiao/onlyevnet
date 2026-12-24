@@ -2026,3 +2026,8 @@
 - 缺口：无统一request/correlation id；版本为手工字符串无commit；无结构化请求耗时/状态指标；客户端错误上报/日志PII脱敏未验证。
 - 静态成本路径：未缓存访客请求 D1 currentSite查询(+alias fallback) + R2页面GET(可能stage GET) + askTarget查询 + last_viewed_at D1 update；浏览器tracker另产生统计写入；页面s-maxage15/stale15；清理任务与历史版本/R2媒体影响成本。无生产指标，不给虚假金额估计。
 - 建议先在staging加request id/结构化日志、测缓存命中与每业务D1/R2消耗；未改运行时代码也未新增遥测。
+## 185. 51A权限矩阵回归 · collaborator可编辑/上传但管理发布owner-only（2026-12-24）
+
+- cloud API新增51A：owner添加collab后，collab GET/PUT config成功、上传图片201、members/sites列表200；stats/questions/collect/signups对collab仍404；POST sites403；collab添加成员403。
+- 把审计的“待确认边界”固化为当前行为回归，不改权限政策；如产品以后决定collab可管理报名或发布，需先审并同步改此测试。
+- `cloud npm test` **78通过**，budgets/config/check OK。未改业务runtime/DB/权限。
