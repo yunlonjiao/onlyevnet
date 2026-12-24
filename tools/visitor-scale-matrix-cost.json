@@ -1,0 +1,92 @@
+{
+  "generatedBy": "quality/scripts/measure-scale-matrix.mjs",
+  "environment": "Node v24.16.0, local machine",
+  "method": "5 runs each; pure visitorSnapshot conversion + JSON stringify; excludes DOM/browser/network",
+  "rows": [
+    {
+      "tier": "small-gathering",
+      "booths": 10,
+      "products": 50,
+      "images": 100,
+      "inputBytes": 17633,
+      "snapshotBytes": 17681,
+      "visitorSnapshotMsMedian": 0.07,
+      "jsonStringifyMsMedian": 0.03,
+      "samplesMs": [
+        0.33,
+        0.1,
+        0.06,
+        0.07,
+        0.06
+      ]
+    },
+    {
+      "tier": "small-only",
+      "booths": 50,
+      "products": 300,
+      "images": 500,
+      "inputBytes": 67583,
+      "snapshotBytes": 67631,
+      "visitorSnapshotMsMedian": 0.08,
+      "jsonStringifyMsMedian": 0.07,
+      "samplesMs": [
+        0.64,
+        0.08,
+        0.07,
+        0.34,
+        0.08
+      ]
+    },
+    {
+      "tier": "medium-only",
+      "booths": 150,
+      "products": 1000,
+      "images": 1500,
+      "inputBytes": 205303,
+      "snapshotBytes": 205351,
+      "visitorSnapshotMsMedian": 0.38,
+      "jsonStringifyMsMedian": 0.47,
+      "samplesMs": [
+        0.38,
+        3.52,
+        0.31,
+        0.38,
+        0.88
+      ]
+    },
+    {
+      "tier": "large-only",
+      "booths": 300,
+      "products": 3000,
+      "images": 5000,
+      "inputBytes": 572253,
+      "snapshotBytes": 572301,
+      "visitorSnapshotMsMedian": 1.02,
+      "jsonStringifyMsMedian": 1.39,
+      "samplesMs": [
+        0.66,
+        2.01,
+        0.59,
+        1.02,
+        1.15
+      ]
+    },
+    {
+      "tier": "extreme",
+      "booths": 500,
+      "products": 10000,
+      "images": 10000,
+      "inputBytes": 1782803,
+      "snapshotBytes": 1782851,
+      "visitorSnapshotMsMedian": 3.61,
+      "jsonStringifyMsMedian": 4.22,
+      "samplesMs": [
+        4.01,
+        4.73,
+        1.77,
+        2.71,
+        3.61
+      ]
+    }
+  ]
+}
