@@ -2065,3 +2065,8 @@
 - 本地Chromium390x844 template01真实visitor runtime（合成booths/products，图片空）：10/50 wall417ms 1040节点heap10MB；50/300 247ms 3483；150/1000 352ms 10183；300/3000 447ms 27833 heap33MB；500/10000 970ms **86033节点** heap30/73MB。
 - 文档高度/可见section均不变，合成集合主要存在于隐藏页面/未激活区域；DOM节点增长是核心证据。图片为0所以未测图片下载/解码/LCP/INP/CLS/真实手机/长任务。
 - 初步：本地暖CPU ready<1s，但86k节点可能给移动端带来内存/滚动/搜索压力，需继续真实图片与低端设备测量；未加限制或优化。
+## 192. 55B初步 · 10,000制品图片全eager、DOM超10万（2026-12-24）
+
+- `measure-large-dom.mjs --images` 为每个制品注入同一1x1 GIF data URI（非真实大图/网络），输出 `tools/large-dom-images-probe.json`。
+- 50/300/1000/3000/10000制品：images数量=制品数，`loading=lazy` 全部为0；DOM 1140/4083/12183/33833/106033；wall 265/314/302/545/1573ms；heap used 10/10/14/17/65MB total11/13/21/36/125MB。
+- 发现制品img未使用懒加载；即便隐藏页面/区域也创建大量img/DOM节点。未改渲染策略；后续需真实图片尺寸/低端手机/滚动/INP/decoded image memory后再决定lazy-loading或虚拟列表。

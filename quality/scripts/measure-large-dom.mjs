@@ -8,6 +8,8 @@ const server=createStaticServer();server.listen(0,'127.0.0.1');await new Promise
 const origin='http://127.0.0.1:'+server.address().port;
 const browser=await chromium.launch({headless:true});
 const tiers=[['small-gathering',10,50],['small-only',50,300],['medium-only',150,1000],['large-only',300,3000],['extreme',500,10000]];
+const withImages=process.argv.includes('--images');
+const imageData='data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///ywAAAAAAQABAAACAUwAOw==';
 const rows=[];
 try{
   for(const [id,booths,products] of tiers){
@@ -15,7 +17,7 @@ try{
     let p=0;
     for(let i=0;i<booths;i++){
       const take=Math.floor(products/booths)+(!i?(products%booths):0), list=[];
-      for(let j=0;j<take;j++,p++)list.push({id:'p'+p,name:'Work '+p,price:'10',note:'note',tag:'tag',image:''});
+      for(let j=0;j<take;j++,p++)list.push({id:'p'+p,name:'Work '+p,price:'10',note:'note',tag:'tag',image:withImages?imageData:''});
       state.booths.push({id:'b'+i,no:'A'+i,name:'Booth '+i,logo:'',type:'circle',intro:'intro '.repeat(11),products:list});
     }
     const context=await browser.newContext({viewport:{width:390,height:844}});
@@ -39,4 +41,4 @@ try{
     await context.close();
   }
 }finally{await browser.close();server.closeAllConnections();server.close()}
-writeFileSync('tools/large-dom-probe.json',JSON.stringify({generatedBy:'quality/scripts/measure-large-dom.mjs',environment:'Local headless Chromium 390x844 template01 preview, synthetic booths/products, image URLs empty; wall time includes local preview boot',rows},null,2)+'\n','utf8');
+writeFileSync(withImages?'tools/large-dom-images-probe.json':'tools/large-dom-probe.json',JSON.stringify({generatedBy:'quality/scripts/measure-large-dom.mjs',environment:'Local headless Chromium 390x844 template01 preview, synthetic booths/products, '+(withImages?'inline 1x1 GIF data URI on every product (actual image decode coverage; not realistic byte sizes)':'image URLs empty; DOM/runtime only')+'; wall time includes local preview boot',rows},null,2)+'\n','utf8');
