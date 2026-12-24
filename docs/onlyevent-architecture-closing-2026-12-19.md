@@ -1971,3 +1971,9 @@
 - renderer-quality / publisher-worker：Playwright 1.55 不支持 GitHub 当前 ubuntu-latest(26.04) 的 chromium 安装；与代码回归无关，未声称通过。
 - visual-baseline(windows-latest)：12 failed/4 passed，平台字体截图基线与runner不一致（win32 baseline）。
 - 修复工作流：ubuntu-latest→ubuntu-24.04（两个job），windows-latest→windows-2022（截图job），保留feature/**触发；随后提交推送观察第二次CI。
+## 174. 47A CI 第二次运行 · runner兼容修复后 publisher通过，仍有两类平台基线失败（2026-12-24）
+
+- 推送 d9185fbd 后 run 51469345117：publisher-worker **success**（ubuntu-24.04 + Playwright安装、cloud75、editor-build通过）。
+- renderer-quality failure：architecture OK、app264/61 OK、后再在 ubuntu-24.04 上 `css:baseline:check` 报 CSS baseline differs（本地Windows computed snapshot平台差异）；未进入后续browser，不是代码逻辑错误证据。
+- visual-baseline windows-2022 failure：12 failed/4 passed，win32 baseline在托管Windows runner仍有字体/渲染差异，未降低阈值或重采基线。
+- 结论：功能分支push与CI自动触发已跑通，publisher job绿；两个平台像素级基线需后续独立处理（CI平台专用基线或接受平台限制），不能声称CI全绿。远程feature/preview均d9185fbd。
