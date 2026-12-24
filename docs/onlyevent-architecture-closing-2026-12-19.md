@@ -2041,3 +2041,8 @@
 - 新增 `docs/lifecycle-retention-policy-audit-2026-12-24.md`：wrangler INACTIVE_DAYS60 + daily cron → retireSites 选 active 且 last_viewed_at/updated_at/created_at 超60天 → status inactive + 若current page未归档则删R2 HTML → serveSlug返回410“暂时下线”。草稿项目/账号/历史site_versions不在此逻辑删；inactive需owner重新发布恢复。
 - 风险：只按访问时间休眠，历史活动/二维码/旧slugs会410；旧slug别名指向同一inactive site。建议待审核：区分停止动态业务 vs 删除静态档案、历史URL稳定、复活通知与演练；不擅自改INACTIVE_DAYS或回滚。
 - 待补：inactive→republish恢复专项测试、60/61边界/无效值、历史versions与R2成本实测。本轮未改政策/DB/runtime。
+## 188. 53B · 主办方资料可迁移性与静态网站独立性审计（2026-12-24）
+
+- 新增 `docs/portability-static-independence-audit-2026-12-24.md`：导出HTML内联CSS/runtime/VisitorSnapshot，无editor/auth/project DB依赖；但R2图片仍以/media/...或平台域名URL引用，离线独立文件不显示，ServiceWorker仅onlyevent.cn https注册；表单/上传/统计仍依赖平台API。
+- 项目备份JSON含config可重新编辑，但不含R2图片二进制；报名CSV属于私人业务数据应分开。建议新增完整归档ZIP（项目JSON+HTML+必要图片+manifest/checksum/明确动态依赖）。
+- 未实施ZIP/未限制上传/未删图片；未改变导出行为。
