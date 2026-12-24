@@ -469,6 +469,8 @@ export function createCollections({qs:$,qsa:qa,escapeHtml:esc,getState,getMode,s
         if(tab&&tab.getAttribute('aria-selected')!=='true')tab.click();
         const find=()=>document.querySelector('[data-directory-card][data-kind="product"][data-product-id="'+String(productId).replace(/"/g,'')+'"]');
         let card=find();
+        const directoryBox=mount('booths','#booths .booth-directory-rich');
+        if(!card&&directoryBox?.__oeDirectoryReveal?.({view:'products',id:productId}))return;
         if(!card&&productName){
           const input=/** @type {HTMLInputElement} */ (document.querySelector('[data-directory-search]'));
           if(input){input.value=productName;input.dispatchEvent(new Event('input',{bubbles:true}))}

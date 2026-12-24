@@ -113,3 +113,11 @@ gated 原型现提供统一入口 `box.__oeDirectoryReveal({view,id})`：
 `b99` 到末页、reveal 第78个制品 `p77` 到制品第4页，DOM只保留20卡且两目标存在。
 仍待接入：编辑器 goBooths/右侧面板/撤销重做、收藏与心愿单入口、全部模板的跨页定位。
 当前 reveal 仍基于保留节点store而非纯数据模型；数据/DOM彻底分离是后续重点。
+
+## 编辑器 Spotlight 跨页定位接入（gated）
+
+`collections.js` 的 `goBooths` 制品定位分支：切换到 products view 后若当前页找不到目标
+`data-product-id`，且目录 box 提供 `__oeDirectoryReveal`，改调用统一 reveal 并返回；
+未启用 page-only 时保持原 DOM 查找与 productName 搜索兜底，不改变旧行为。
+回归：renderer-export unit 9 passed；directory-page-only-prototype + booth-navigation
+13 passed。右侧属性面板选中、撤销重做、地图/收藏入口尚未接入，gated 原型仍未默认启用。

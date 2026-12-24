@@ -2108,3 +2108,8 @@
 - visitor entry接入 a[data-booth-id] 与 data-spotlight-product/booth：pageOnly支持时show booths后nextFrame reveal；旧模式保留原逻辑。
 - 原型测试新增reveal b99→末页、p77→制品第4页，DOM20卡、目标存在、1 passed；renderer unit9 passed；visitor runtime重建81697B/full。
 - 未完成：editor goBooths/右侧面板/撤销重做、收藏心愿入口、全部模板；reveal仍基于保留节点store而非纯数据模型，未默认启用。
+## 200. page-only适配 · 编辑器Spotlight goBooths接入统一reveal（2026-12-24）
+
+- collections.js goBooths products分支：切到products后当前页find目标失败且box.__oeDirectoryReveal存在→调用reveal({view:'products',id:productId})并return；未启用page-only保持原find/productName搜索兜底。
+- visitor runtime重建/analysis（81697B未变）；renderer-export unit9 passed；directory-page-only-prototype + booth-navigation **13 passed**。
+- 仍待：右侧面板选择、撤销重做、收藏/心愿入口、地图/街区全模板；page-only仍gated，没有默认启用。
