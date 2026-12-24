@@ -2009,3 +2009,8 @@
 - cloud API新增集成测试：owner/collab注册→owner加collaborator→collab可GET/PUT项目config并保留shared→owner开启collect，游客提交→owner审核approved→owner创建signup表单，游客带revision提交→entries快照与approval→collab发布site返回403（确认当前权限规则）→owner发布edition one→visitor访问→owner更新edition two→visitor更新→versions→rollback→visitor回到edition one→owner stats published true。
 - 首次尝试误以为collab可发布，被真实403纠正；参数化核对了publish/stages/manage的owner guard并修正 `docs/security-permission-audit-2026-12-24.md`：collab可编辑/上传草稿，但发布/回滚/删除站点、报名/征集/提问管理/统计仅owner。
 - `cloud npm test` 76→**77 passed**，budgets/config/check OK。未改业务runtime/DB/权限。
+## 181. 数据恢复与同步回归复验 · backup7 / cloud-sync9（2026-12-24）
+
+- 重新定向执行 `project-backup.spec.mjs`：**7 passed**，覆盖敏感字段排除、恢复不覆盖冲突项目、发布凭据、导入失败回滚、JSON导出导入重开、大型备份IndexedDB恢复、fresh browser恢复媒体/集合/版本来源。
+- 重新定向执行 `cloud-sync.spec.mjs`：**9 passed**，覆盖第二设备跟随、删除云副本、签名图片R2上传、未登录本机保存、第二设备更新/下线、两设备/两标签/手机重载冲突草稿、非重叠字段合并。
+- 这是本地 SQL/in-memory R2/Chromium 多上下文证据，不是实际Cloudflare/真实设备演练；未改业务代码。
