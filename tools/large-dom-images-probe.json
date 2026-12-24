@@ -7,16 +7,16 @@
       "booths": 10,
       "products": 50,
       "inputBytes": 9173,
-      "wallMs": 265,
+      "wallMs": 326,
       "domNodes": 1140,
       "images": 50,
-      "lazyImages": 0,
+      "lazyImages": 50,
       "emptySrcImages": 0,
       "visibleSections": 7,
       "docHeight": 5904,
       "heap": {
         "usedJSHeapMB": 10,
-        "totalJSHeapMB": 11
+        "totalJSHeapMB": 10
       }
     },
     {
@@ -24,10 +24,10 @@
       "booths": 50,
       "products": 300,
       "inputBytes": 53393,
-      "wallMs": 314,
+      "wallMs": 327,
       "domNodes": 4083,
       "images": 300,
-      "lazyImages": 0,
+      "lazyImages": 300,
       "emptySrcImages": 0,
       "visibleSections": 7,
       "docHeight": 5904,
@@ -41,16 +41,16 @@
       "booths": 150,
       "products": 1000,
       "inputBytes": 175743,
-      "wallMs": 302,
+      "wallMs": 366,
       "domNodes": 12183,
       "images": 1000,
-      "lazyImages": 0,
+      "lazyImages": 1000,
       "emptySrcImages": 0,
       "visibleSections": 7,
       "docHeight": 5904,
       "heap": {
-        "usedJSHeapMB": 14,
-        "totalJSHeapMB": 21
+        "usedJSHeapMB": 12,
+        "totalJSHeapMB": 20
       }
     },
     {
@@ -58,16 +58,16 @@
       "booths": 300,
       "products": 3000,
       "inputBytes": 507893,
-      "wallMs": 545,
+      "wallMs": 572,
       "domNodes": 33833,
       "images": 3000,
-      "lazyImages": 0,
+      "lazyImages": 3000,
       "emptySrcImages": 0,
       "visibleSections": 7,
       "docHeight": 5904,
       "heap": {
-        "usedJSHeapMB": 17,
-        "totalJSHeapMB": 36
+        "usedJSHeapMB": 15,
+        "totalJSHeapMB": 38
       }
     },
     {
@@ -75,10 +75,10 @@
       "booths": 500,
       "products": 10000,
       "inputBytes": 1618093,
-      "wallMs": 1573,
+      "wallMs": 1534,
       "domNodes": 106033,
       "images": 10000,
-      "lazyImages": 0,
+      "lazyImages": 10000,
       "emptySrcImages": 0,
       "visibleSections": 7,
       "docHeight": 5904,

@@ -1,0 +1,96 @@
+{
+  "generatedBy": "quality/scripts/measure-large-dom.mjs",
+  "environment": "Local headless Chromium 390x844 template01 preview, synthetic booths/products, unique HTTP image URL per product served tiny GIF by route; counts actual image requests only, not realistic byte size; wall time includes local preview boot",
+  "rows": [
+    {
+      "tier": "small-gathering",
+      "booths": 10,
+      "products": 50,
+      "inputBytes": 6563,
+      "wallMs": 345,
+      "domNodes": 1140,
+      "images": 50,
+      "lazyImages": 50,
+      "emptySrcImages": 0,
+      "visibleSections": 7,
+      "docHeight": 5904,
+      "heap": {
+        "usedJSHeapMB": 10,
+        "totalJSHeapMB": 11
+      },
+      "imageRequests": 0
+    },
+    {
+      "tier": "small-only",
+      "booths": 50,
+      "products": 300,
+      "inputBytes": 37983,
+      "wallMs": 325,
+      "domNodes": 4083,
+      "images": 300,
+      "lazyImages": 300,
+      "emptySrcImages": 0,
+      "visibleSections": 7,
+      "docHeight": 5904,
+      "heap": {
+        "usedJSHeapMB": 10,
+        "totalJSHeapMB": 13
+      },
+      "imageRequests": 0
+    },
+    {
+      "tier": "medium-only",
+      "booths": 150,
+      "products": 1000,
+      "inputBytes": 124633,
+      "wallMs": 388,
+      "domNodes": 12183,
+      "images": 1000,
+      "lazyImages": 1000,
+      "emptySrcImages": 0,
+      "visibleSections": 7,
+      "docHeight": 5904,
+      "heap": {
+        "usedJSHeapMB": 12,
+        "totalJSHeapMB": 20
+      },
+      "imageRequests": 0
+    },
+    {
+      "tier": "large-only",
+      "booths": 300,
+      "products": 3000,
+      "inputBytes": 356783,
+      "wallMs": 575,
+      "domNodes": 33833,
+      "images": 3000,
+      "lazyImages": 3000,
+      "emptySrcImages": 0,
+      "visibleSections": 7,
+      "docHeight": 5904,
+      "heap": {
+        "usedJSHeapMB": 18,
+        "totalJSHeapMB": 33
+      },
+      "imageRequests": 0
+    },
+    {
+      "tier": "extreme",
+      "booths": 500,
+      "products": 10000,
+      "inputBytes": 1116983,
+      "wallMs": 1587,
+      "domNodes": 106033,
+      "images": 10000,
+      "lazyImages": 10000,
+      "emptySrcImages": 0,
+      "visibleSections": 7,
+      "docHeight": 5904,
+      "heap": {
+        "usedJSHeapMB": 65,
+        "totalJSHeapMB": 111
+      },
+      "imageRequests": 0
+    }
+  ]
+}

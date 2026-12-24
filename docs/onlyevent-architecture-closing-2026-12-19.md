@@ -2086,3 +2086,9 @@
 - 新增 `docs/maintainer-handover-runbook-2026-12-24.md`（定期检查、交接保管范围、发布恢复入口、单人离岗最低保障、未自动化清单）与 `docs/nonprofit-platform-final-review-2026-12-24.md`（已有证据、优先改进、保留项、未完成边界）。
 - 阶段结论：先做真实测量/staging与恢复，再考虑last_viewed降频、tracker聚合、缓存时长、图片去重/懒加载；历史保留与治理政策仅建议待审；不继续商业/九模板/微服务/框架重写。
 - 未完成：真实Cloudflare staging/D1-R2恢复、真实手机/跨浏览器、热点并发、真实大图/INP、自动监控/PII脱敏。之后未部署生产（仅此前用户明确批准的55f280bd部署）。
+## 196. Round63B初步 · 制品/摊位logo/嘉宾图片原生懒加载（2026-12-24）
+
+- `booth-directory.js`：摊位logo、制品目录图片（含lightbox关/按钮分支）加 `loading="lazy" decoding="async"`；`collections.js`：嘉宾图片加同属性。主视觉/轮播首张/放大主图/eager保持不改；内存图/比例/上传质量/模板美术不改。
+- 重建 visitor runtime/analysis（尺寸未变）；大DOM --images探针：10k图片全部lazy。
+- 新增 `--network-images`（每制品唯一HTTP URL route tiny GIF）：50/300/1000/3000/10000档隐藏摊位目录首屏实际图片请求 **0**；优化前未测同网络条件，不能声称严格before/after网络请求，但确认原生lazy生效于隐藏页。
+- 回归：visual baseline 16 passed；visitor-export-trims + booth-navigation 20 passed。DOM仍106k未分页；64A/64B后续。

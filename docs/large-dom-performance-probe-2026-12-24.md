@@ -50,3 +50,16 @@
 
 未修改图片渲染或加载策略；下一步需要用真实尺寸图片、低端手机、滚动/搜索/INP、
 network/decoded image memory 测量后再决定 lazy-loading 或虚拟列表。
+
+## 63B 优化后（2026-12-24）
+
+- 制品目录图片、摊位 logo、嘉宾图片加原生 `loading="lazy" decoding="async"`；
+  首页主视觉、首张轮播、场地图、图片放大主图保持原加载；不降清晰度、不改比例/上传限制。
+- 同一 10,000 制品 DOM 探针：10,000 个图片全部 `loading=lazy`。
+- 新增 `--network-images`：每个制品独立 HTTP URL，route 返回 1×1 GIF；模板01的摊位目录
+  位于隐藏子页，首屏 50/300/1000/3000/10000 档实际图片请求均为 **0**（优化前未测同条件，
+  但浏览器原生懒加载允许隐藏页不请求）。
+- 仍为本地探针、微小 GIF，不能代表真实大图解码/滚动后请求/真实网络；DOM 节点仍为
+  106k，尚未做按页渲染，所以 64A/64B 仍未完成。
+- 回归：visual-baseline 16 passed（53 screenshots）；visitor-export-trims +
+  booth-navigation 20 passed；visitor runtime 重建后尺寸未变。
