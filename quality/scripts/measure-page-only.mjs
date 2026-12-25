@@ -96,8 +96,9 @@ async function runOne(tier,booths,products,mode,iteration){
   const wallMs=Math.round(performance.now()-started);
   const frame=page.frameLocator('#previewFrame');
   await frame.locator('body').evaluate(()=>new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve))));
-  const initial=await frame.locator('body').evaluate(()=>{
+  const initial=await frame.locator('body').evaluate(async()=>{
     const round=value=>Math.round(value*10)/10;
+    const {getDirectoryController}=await import('/studio/renderer/directory-controller.js');
     const box=document.querySelector('#booths .booth-directory-rich');
     const nav=performance.getEntriesByType('navigation')[0];
     const tasks=window.__oeLongTasks||[];
@@ -108,7 +109,7 @@ async function runOne(tier,booths,products,mode,iteration){
       images:document.images.length,imageRequests:performance.getEntriesByType('resource').filter(e=>e.name.includes('/__perf-img/')).length,
       longTasks:tasks.length,longTaskTotalMs:round(tasks.reduce((sum,entry)=>sum+entry.duration,0)),longTaskMaxMs:round(Math.max(0,...tasks.map(entry=>entry.duration))),
       pageOnly:box?.dataset.directoryPageOnly||'',
-      sourceModel:box?.__oeDirectorySource?.model?{booths:box.__oeDirectorySource.model.booths.length,products:box.__oeDirectorySource.model.products.length}:null
+      sourceModel:box&&getDirectoryController(box)?.model?{booths:getDirectoryController(box).model.booths.length,products:getDirectoryController(box).model.products.length}:null
     };
   });
   const heapInitialAfterGC=await heapAfterGC();

@@ -1,4 +1,5 @@
 import {createBoothDirectory} from './booth-directory.js';
+import {getDirectoryController} from './directory-controller.js';
 import {createCustomPageRenderer} from './custom-pages.js';
 import {communityHtml} from './community.js';
 import {communityLinks,hasCommunity} from '../shared/community-links.js';
@@ -424,7 +425,7 @@ export function createCollections({qs:$,qsa:qa,escapeHtml:esc,getState,getMode,s
     const box=mount('booths','#booths .booth-directory-rich');
     if(box){
       box.dataset.directoryStreetFilter=picked;box.dataset.directoryPage='1';
-      if(interactive&&typeof box._applyDirectory==='function')box._applyDirectory();
+      if(interactive)getDirectoryController(box)?.refresh();
       else{if(bar)bar.dataset.street=picked;}
     }
   }
@@ -468,7 +469,7 @@ export function createCollections({qs:$,qsa:qa,escapeHtml:esc,getState,getMode,s
         const find=()=>document.querySelector('[data-directory-card][data-kind="product"][data-product-id="'+String(productId).replace(/"/g,'')+'"]');
         let card=find();
         const directoryBox=mount('booths','#booths .booth-directory-rich');
-        if(!card&&directoryBox?.__oeDirectoryReveal?.({view:'products',id:productId}))return;
+        if(!card&&directoryBox&&getDirectoryController(directoryBox)?.reveal({view:'products',id:productId}))return;
         if(!card&&productName){
           const input=/** @type {HTMLInputElement} */ (document.querySelector('[data-directory-search]'));
           if(input){input.value=productName;input.dispatchEvent(new Event('input',{bubbles:true}))}
@@ -478,7 +479,7 @@ export function createCollections({qs:$,qsa:qa,escapeHtml:esc,getState,getMode,s
       }
       if(boothId&&!street){
         const directoryBox=mount('booths','#booths .booth-directory-rich');
-        if(directoryBox?.__oeDirectoryReveal?.({view:'booths',id:boothId}))return;
+        if(directoryBox&&getDirectoryController(directoryBox)?.reveal({view:'booths',id:boothId}))return;
       }
       try{window.scrollTo(0,0)}catch{}
     };

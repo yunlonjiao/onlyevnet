@@ -17,6 +17,7 @@ import {loadCatalogueBook} from '/studio/renderer/catalogue-book-lazy.js';
 import {customPaletteCss} from '/studio/renderer/custom-palette.js';
 import {activityLayoutFixStyle} from '/studio/renderer/activity-layout-fix.js';
 import {createCollections} from '/studio/renderer/collections.js';
+import {getDirectoryController} from '/studio/renderer/directory-controller.js';
 import {createParticipation} from '/studio/renderer/participation.js';
 import {createRouter} from '/studio/renderer/router.js';
 import {createFields} from '/studio/renderer/fields.js';
@@ -150,7 +151,7 @@ function revealDirectoryItem(view,id,reset){
     const current=find();
     const box=/** @type {any} */ (document.querySelector('#booths .booth-directory-rich'));
     if(current&&!current.hidden&&current.getClientRects().length){current.scrollIntoView({behavior:'smooth',block:'center'});return}
-    box?.__oeDirectoryReveal?.({view:products?'products':'booths',id:String(id??''),reset:reset===true});
+    if(box)getDirectoryController(box)?.reveal({view:products?'products':'booths',id:String(id??''),reset:reset===true});
   });
 }
 

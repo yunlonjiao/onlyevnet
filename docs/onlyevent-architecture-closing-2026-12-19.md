@@ -2199,3 +2199,8 @@
 - 浏览器分片最终态 `--workers=1 --retries=0`：shard1 **116**、shard2 **120**（首跑一项既有 phone-layout 入口媒体时序超时，单测重跑通过，shard2 重跑 120 全过）、shard3 **114**、shard4 **114**，合计 **464 passed**（原463+新10,000 reveal边界1）。visitor runtime check：93811B/33 modules；trimmed/split 同步。
 - `tools/directory-export-before.json` 为基线 commit `9833a46e` 的 C 读数；`tools/directory-export-after.json` 为候选工作树 D 读数（因尚未提交，文件内 `dirty:true`、`revision` 指基线）。A/B 最终读数在 `tools/page-only-performance-probe.json`（5档×3轮）。
 - **不默认启用、不部署生产、不改数据库**。默认非 gated 导出/预览路径保持原行为；64G完整 controller 接口收敛、04专属画册大项目、真实手机大图与后端成本优化未做。
+## 219. Round64G 轻量目录 Controller（2026-12-25）
+
+- 新增 `studio/renderer/directory-controller.js`：`WeakMap` 按目录 box 保存独立 controller，公开 `refresh()`、`reveal()`、`destroy()`、`getViewState()`；模型/渲染器/Grids/监听归属收进闭包。DOM 上不再挂 `__oeDirectorySource`、`__oeDirectoryReveal`、`_applyDirectory`。
+- 编辑器 `booth-directory` 每次重渲染先销毁旧 controller 再创建新的；`destroy()` 摘除 WeakMap、清空模型/渲染引用并调用 `onDestroy` abort 编辑器监听。游客 `directory.js` 用显式 controller 包装创建、刷新并随 visitor destroy 释放；多个目录各自弱映射、不互相影响。`collections`/`main`/`editor-events`/`visitor entry` 都改为 `getDirectoryController(box)` 显式接口，地图/Spotlight/收藏/侧栏共享同一 reveal。
+- 新增 `directory-controller.test.mjs` 验证独立生命周期、销毁后 detach/释放；原型/模板测试改为通过显式接口调用，并断言 DOM 不存在旧属性。定向 regression：prototype 5 + templates 4 + booth-navigation/editability/design 27 passed；当时 unit 244 passed、typecheck/architecture 通过。

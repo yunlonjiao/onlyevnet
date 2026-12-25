@@ -35,11 +35,12 @@ test('page-only directory prototype keeps full search, tabs, wishlist and booth 
   await booth.evaluate(el=>el.click());
   await expect(frame.locator('.oe-booth-detail')).toBeVisible();
   await frame.locator('.oe-booth-detail-close').click();
-  const revealed=await frame.locator('body').evaluate(()=>{
+  const revealed=await frame.locator('body').evaluate(async()=>{
+    const {getDirectoryController}=await import('/studio/renderer/directory-controller.js');
     const box=document.querySelector('#booths .booth-directory-rich');
-    const boothOk=box.__oeDirectoryReveal({view:'booths',id:'b99'});
+    const boothOk=getDirectoryController(box).reveal({view:'booths',id:'b99'});
     const booth=document.querySelector('#booth-b99');
-    const productOk=box.__oeDirectoryReveal({view:'products',id:'p77'});
+    const productOk=getDirectoryController(box).reveal({view:'products',id:'p77'});
     const product=document.querySelector('[data-product-id="p77"]');
     return {boothOk,productOk,page:box.dataset.directoryPage,view:box.dataset.directoryView,boothId:booth?.id,productId:product?.dataset.productId,cards:box.querySelectorAll('[data-directory-card]').length};
   });
@@ -49,7 +50,7 @@ test('page-only directory prototype keeps full search, tabs, wishlist and booth 
   await expect(frame.locator('#booths [data-directory-card][data-kind="product"]')).toHaveAttribute('data-product-id','p77');
   await frame.locator('#booths button[data-directory-saved]').click();
   await frame.locator('#booths [data-directory-view-btn="booths"]').evaluate(el=>el.click());
-  await frame.locator('body').evaluate(()=>document.querySelector('#booths .booth-directory-rich').__oeDirectoryReveal({view:'booths',id:'b99'}));
+  await frame.locator('body').evaluate(async()=>{const {getDirectoryController}=await import('/studio/renderer/directory-controller.js');getDirectoryController(document.querySelector('#booths .booth-directory-rich')).reveal({view:'booths',id:'b99'})});
   const wishBooth=frame.locator('#booth-b99 [data-favorite-booth]');
   await wishBooth.click();
   await expect(wishBooth).toHaveText('♥ 已收藏');
@@ -74,18 +75,20 @@ test('page-only opt-in applies before the first directory paint and keeps only a
   await frame.locator('a[data-page-link="booths"]').first().evaluate(el=>el.click());
   await expect(frame.locator('#booths')).toBeVisible();
   await expect(frame.locator('#booths [data-directory-card]')).toHaveCount(16);
-  const model=await frame.locator('body').evaluate(()=>{
-    const box=document.querySelector('#booths .booth-directory-rich'),source=box.__oeDirectorySource;
+  const model=await frame.locator('body').evaluate(async()=>{
+    const {getDirectoryController}=await import('/studio/renderer/directory-controller.js');
+    const box=document.querySelector('#booths .booth-directory-rich'),source=getDirectoryController(box);
     return {pageOnly:box.dataset.directoryPageOnly,keys:Object.keys(source).sort(),booths:source.model.booths.length,products:source.model.products.length,productRecord:source.model.products[77],hasNodeStore:Object.hasOwn(box,'__oeDirectoryPagingStore'),modelHasMarkup:JSON.stringify(source.model).includes('<article')};
   });
   expect(model).toEqual({
-    pageOnly:'1',keys:['afterRender','grids','model','render'],booths:100,products:100,
+    pageOnly:'1',keys:['destroy','getViewState','model','refresh','reveal'],booths:100,products:100,
     productRecord:{view:'products',index:77,boothId:'b77',productId:'p77',boothIndex:77,productIndex:0,street:'A 区',search:'首屏制品 77 测试'},
     hasNodeStore:false,modelHasMarkup:false
   });
-  expect(await frame.locator('body').evaluate(()=>{
-    const source=document.querySelector('#booths .booth-directory-rich').__oeDirectorySource;
-    return typeof source.render==='function'&&Object.values(source.grids).every(grid=>grid instanceof Element);
+  expect(await frame.locator('body').evaluate(async()=>{
+    const {getDirectoryController}=await import('/studio/renderer/directory-controller.js');
+    const box=document.querySelector('#booths .booth-directory-rich'),controller=getDirectoryController(box);
+    return !('__oeDirectorySource' in box)&&!('__oeDirectoryReveal' in box)&&!!controller&&Object.keys(controller).sort().join(',')==='destroy,getViewState,model,refresh,reveal';
   })).toBe(true);
 });
 
@@ -110,7 +113,7 @@ test('page-only editor prototype reveals last-page booth and preserves inline ed
     box.querySelector('[data-directory-search]').dispatchEvent(new Event('input',{bubbles:true}));
   });
   await expect(frame.locator('#booths [data-directory-card]')).toHaveCount(16);
-  expect(await frame.locator('body').evaluate(()=>document.querySelector('#booths .booth-directory-rich').__oeDirectoryReveal({view:'booths',id:'b99'}))).toBe(true);
+  expect(await frame.locator('body').evaluate(async()=>{const {getDirectoryController}=await import('/studio/renderer/directory-controller.js');return getDirectoryController(document.querySelector('#booths .booth-directory-rich')).reveal({view:'booths',id:'b99'})})).toBe(true);
   await expect(frame.locator('#booth-b99')).toBeAttached();
   await expect(frame.locator('#booths [data-directory-card]')).toHaveCount(4);
   const field=frame.locator('[data-oe-field="booths.99.name"]');
@@ -119,7 +122,7 @@ test('page-only editor prototype reveals last-page booth and preserves inline ed
   await expect(field).toHaveText('末页社团已修改');
   await expect(frame.locator('[data-oe-field="booths.99.name"]')).toHaveText('末页社团已修改');
   await expect(frame.locator('#booth-b99')).toBeAttached();
-  expect(await frame.locator('body').evaluate(()=>document.querySelector('#booths .booth-directory-rich').__oeDirectoryReveal({view:'products',id:'p99'}))).toBe(true);
+  expect(await frame.locator('body').evaluate(async()=>{const {getDirectoryController}=await import('/studio/renderer/directory-controller.js');return getDirectoryController(document.querySelector('#booths .booth-directory-rich')).reveal({view:'products',id:'p99'})})).toBe(true);
   await expect(frame.locator('#booths [data-directory-card]')).toHaveCount(20);
   await expect(frame.locator('#booths [data-directory-card][data-product-id="p99"]')).toBeAttached();
   const exported=await page.evaluate(()=>new Promise(resolve=>{
@@ -155,10 +158,10 @@ test('page-only editor prototype reveals last-page booth and preserves inline ed
     await expect(visitor.locator('#booths [data-wishlist-product]')).toHaveText('★ 已加入');
     await expect(visitor.locator('#booths [data-wishlist-count]')).toHaveText('1');
     const standaloneDirectory=await visitor.locator('body').evaluate(()=>{
-      const box=document.querySelector('#booths .booth-directory-rich'),source=box.__oeDirectorySource;
-      return {booths:source.model.booths.length,products:source.model.products.length,hasNodeStore:Object.hasOwn(box,'__oeDirectoryPagingStore'),renderIsFunction:typeof source.render==='function'};
+      const box=document.querySelector('#booths .booth-directory-rich');
+      return {offDomSource:!('__oeDirectorySource' in box),offDomReveal:!('__oeDirectoryReveal' in box),hasNodeStore:Object.hasOwn(box,'__oeDirectoryPagingStore')};
     });
-    expect(standaloneDirectory).toEqual({booths:100,products:100,hasNodeStore:false,renderIsFunction:true});
+    expect(standaloneDirectory).toEqual({offDomSource:true,offDomReveal:true,hasNodeStore:false});
   }finally{await visitor.close()}
   expect(errors).toEqual([]);
 });
@@ -211,30 +214,35 @@ test('page-only cross-page reveal handles the last, previous and filtered 10000-
   await page.goto('/studio/preview.html?template=01-ip-only&project=page-only-query-boundaries&oeDirectoryPageOnly=1');
   const frame=page.frameLocator('#previewFrame');
   await expect.poll(()=>frame.locator('html').evaluate(el=>el.dataset.oeVisitorReady)).toBe('1');
-  const last=await frame.locator('body').evaluate(()=>{
+  const last=await frame.locator('body').evaluate(async()=>{
+    const {getDirectoryController}=await import('/studio/renderer/directory-controller.js');
     const box=document.querySelector('#booths .booth-directory-rich');
-    const ok=box.__oeDirectoryReveal({view:'products',id:'p9999'});
+    const ok=getDirectoryController(box).reveal({view:'products',id:'p9999'});
     return {ok,page:box.dataset.directoryPage,view:box.dataset.directoryView,cards:box.querySelectorAll('[data-directory-card]').length,first:box.querySelector('[data-directory-card]')?.dataset.productId,last:box.querySelector('[data-directory-card]:last-child')?.dataset.productId};
   });
   expect(last).toEqual({ok:true,page:'500',view:'products',cards:20,first:'p9980',last:'p9999'});
-  const beforeLast=await frame.locator('body').evaluate(()=>{
+  const beforeLast=await frame.locator('body').evaluate(async()=>{
+    const {getDirectoryController}=await import('/studio/renderer/directory-controller.js');
     const box=document.querySelector('#booths .booth-directory-rich');
-    const ok=box.__oeDirectoryReveal({view:'products',id:'p9979'});
+    const ok=getDirectoryController(box).reveal({view:'products',id:'p9979'});
     return {ok,page:box.dataset.directoryPage,cards:box.querySelectorAll('[data-directory-card]').length,target:!!box.querySelector('[data-directory-card][data-product-id="p9979"]')};
   });
   expect(beforeLast).toEqual({ok:true,page:'499',cards:20,target:true});
-  const filtered=await frame.locator('body').evaluate(()=>{
+  const filtered=await frame.locator('body').evaluate(async()=>{
+    const {getDirectoryController}=await import('/studio/renderer/directory-controller.js');
     const box=document.querySelector('#booths .booth-directory-rich'),input=box.querySelector('[data-directory-search]');
     input.value='边界制品 9999';input.dispatchEvent(new Event('input',{bubbles:true}));
     const before={page:box.dataset.directoryPage,cards:box.querySelectorAll('[data-directory-card]').length};
-    const filteredOut=box.__oeDirectoryReveal({view:'products',id:'p0'});
-    const missing=box.__oeDirectoryReveal({view:'products',id:'missing-id'});
+    const controller=getDirectoryController(box);
+    const filteredOut=controller.reveal({view:'products',id:'p0'});
+    const missing=controller.reveal({view:'products',id:'missing-id'});
     return {before,filteredOut,missing,page:box.dataset.directoryPage,query:input.value,cards:box.querySelectorAll('[data-directory-card]').length};
   });
   expect(filtered).toEqual({before:{page:'1',cards:1},filteredOut:false,missing:false,page:'1',query:'边界制品 9999',cards:1});
-  const reset=await frame.locator('body').evaluate(()=>{
+  const reset=await frame.locator('body').evaluate(async()=>{
+    const {getDirectoryController}=await import('/studio/renderer/directory-controller.js');
     const box=document.querySelector('#booths .booth-directory-rich'),input=box.querySelector('[data-directory-search]');
-    const ok=box.__oeDirectoryReveal({view:'products',id:'p9999',reset:true});
+    const ok=getDirectoryController(box).reveal({view:'products',id:'p9999',reset:true});
     return {ok,page:box.dataset.directoryPage,query:input.value,cards:box.querySelectorAll('[data-directory-card]').length,target:!!box.querySelector('[data-directory-card][data-product-id="p9999"]')};
   });
   expect(reset).toEqual({ok:true,page:'500',query:'',cards:20,target:true});

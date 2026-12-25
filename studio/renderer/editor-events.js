@@ -1,4 +1,5 @@
 import {applyActivityFilters,setActivityView} from './activity-filters.js';
+import {getDirectoryController} from './directory-controller.js';
 export function bindEditorEvents({getMode,getState,setDeep,send,router,openGiftLightbox,qsa:qa}){
   document.addEventListener('click',e=>{
     const productZoom=e.target.closest?.('[data-product-zoom]');
@@ -48,8 +49,8 @@ export function bindEditorEvents({getMode,getState,setDeep,send,router,openGiftL
   function favoriteKey(){return 'oe-wishlist:'+String(getState().eventName||'event').toLowerCase().replace(/\s+/g,'-')}
   function readFavorites(){try{const x=JSON.parse(localStorage.getItem(favoriteKey())||'{}'),state=getState(),validBooths=new Set((state.booths||[]).map(b=>b.id)),validProducts=new Set((state.booths||[]).flatMap(b=>(b.products||[]).map(p=>p.id))),clean={booths:(Array.isArray(x.booths)?x.booths:[]).filter(id=>validBooths.has(id)),products:(Array.isArray(x.products)?x.products:[]).filter(id=>validProducts.has(id))};if(JSON.stringify(clean)!==JSON.stringify({booths:Array.isArray(x.booths)?x.booths:[],products:Array.isArray(x.products)?x.products:[]}))localStorage.setItem(favoriteKey(),JSON.stringify(clean));return clean}catch{return {booths:[],products:[]}}}
   function writeFavorites(x){localStorage.setItem(favoriteKey(),JSON.stringify(x))}
-  function paintFavorites(){const x=getMode()==='edit'?{booths:[],products:[]}:readFavorites(),bs=new Set(x.booths),ps=new Set(x.products);qa('[data-favorite-booth]').forEach(b=>{const on=bs.has(b.dataset.favoriteBooth);b.classList.toggle('active',on);b.setAttribute('aria-pressed',String(on));b.textContent=on?'♥ 已收藏':'♡ 收藏社团'});qa('[data-wishlist-product]').forEach(b=>{const on=ps.has(b.dataset.wishlistProduct);b.classList.toggle('active',on);b.setAttribute('aria-pressed',String(on));b.textContent=on?'★ 已加入':'☆ 心愿'});const dir=/** @type {HTMLElement & {_applyDirectory?:()=>void}} */ (document.querySelector('#booths .booth-directory-rich')),view=dir?.dataset.directoryView==='products'?'products':'booths',count=view==='products'?x.products.length:x.booths.length;qa('[data-wishlist-count]').forEach(el=>el.textContent=String(count))}
-  function toggleFavorite(kind,id){const x=readFavorites(),key=kind==='booth'?'booths':'products',set=new Set(x[key]);set.has(id)?set.delete(id):set.add(id);x[key]=[...set];writeFavorites(x);paintFavorites();/** @type {HTMLElement & {_applyDirectory?:()=>void}} */ (document.querySelector('#booths .booth-directory-rich'))?._applyDirectory?.()}
+  function paintFavorites(){const x=getMode()==='edit'?{booths:[],products:[]}:readFavorites(),bs=new Set(x.booths),ps=new Set(x.products);qa('[data-favorite-booth]').forEach(b=>{const on=bs.has(b.dataset.favoriteBooth);b.classList.toggle('active',on);b.setAttribute('aria-pressed',String(on));b.textContent=on?'♥ 已收藏':'♡ 收藏社团'});qa('[data-wishlist-product]').forEach(b=>{const on=ps.has(b.dataset.wishlistProduct);b.classList.toggle('active',on);b.setAttribute('aria-pressed',String(on));b.textContent=on?'★ 已加入':'☆ 心愿'});const dir=document.querySelector('#booths .booth-directory-rich'),view=dir?.dataset.directoryView==='products'?'products':'booths',count=view==='products'?x.products.length:x.booths.length;qa('[data-wishlist-count]').forEach(el=>el.textContent=String(count))}
+  function toggleFavorite(kind,id){const x=readFavorites(),key=kind==='booth'?'booths':'products',set=new Set(x[key]);set.has(id)?set.delete(id):set.add(id);x[key]=[...set];writeFavorites(x);paintFavorites();const dir=document.querySelector('#booths .booth-directory-rich');if(dir)getDirectoryController(dir)?.refresh()}
   document.addEventListener('click',e=>{
     if(e.target.closest?.('[data-directory-search],.booth-search'))return;
     const activityView=e.target.closest?.('[data-activity-view]');
@@ -70,8 +71,8 @@ export function bindEditorEvents({getMode,getState,setDeep,send,router,openGiftL
       if(page==='activities'&&kind==='participation')applyActivityFilters();
       if(kind!=='page'&&id)requestAnimationFrame(()=>{
         if(kind==='booth'){
-          const directory=/** @type {any} */ (document.querySelector('#booths .booth-directory-rich'));
-          if(directory?.__oeDirectoryReveal?.({view:'booths',id}))return;
+          const directory=document.querySelector('#booths .booth-directory-rich');
+          if(directory&&getDirectoryController(directory)?.reveal({view:'booths',id}))return;
         }
         const selector=kind==='booth'?'#booth-'+CSS.escape(id):kind==='participation'?'#participation-'+CSS.escape(id):kind==='guest'?'#guest-'+CSS.escape(id):kind==='guide'?'#guide-'+CSS.escape(id):kind==='customitem'?'#customitem-'+CSS.escape(id):'';
         if(selector)document.querySelector(selector)?.scrollIntoView({behavior:'smooth',block:'start'});
@@ -84,7 +85,7 @@ export function bindEditorEvents({getMode,getState,setDeep,send,router,openGiftL
     }
     const boothFav=e.target.closest?.('[data-favorite-booth]');if(boothFav&&getMode()==='preview'){e.preventDefault();e.stopPropagation();toggleFavorite('booth',boothFav.dataset.favoriteBooth);return}
     const productFav=e.target.closest?.('[data-wishlist-product]');if(productFav&&getMode()==='preview'){e.preventDefault();e.stopPropagation();toggleFavorite('product',productFav.dataset.wishlistProduct);return}
-    const boothJump=e.target.closest?.('a[data-booth-id]');if(boothJump){e.preventDefault();router.showPage('booths');requestAnimationFrame(()=>{const box=/** @type {any} */ (document.querySelector('#booths .booth-directory-rich'));if(box?.__oeDirectoryReveal?.({view:'booths',id:boothJump.dataset.boothId}))return;document.querySelector('#booth-'+CSS.escape(boothJump.dataset.boothId))?.scrollIntoView({behavior:'smooth',block:'start'})});return}
+    const boothJump=e.target.closest?.('a[data-booth-id]');if(boothJump){e.preventDefault();router.showPage('booths');requestAnimationFrame(()=>{const box=document.querySelector('#booths .booth-directory-rich');if(box&&getDirectoryController(box)?.reveal({view:'booths',id:boothJump.dataset.boothId}))return;document.querySelector('#booth-'+CSS.escape(boothJump.dataset.boothId))?.scrollIntoView({behavior:'smooth',block:'start'})});return}
     const guestJump=e.target.closest?.('a[data-guest-id]');
     if(guestJump){
       e.preventDefault();

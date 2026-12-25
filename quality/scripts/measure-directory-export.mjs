@@ -131,7 +131,7 @@ async function standalone(browser,html,tier,iteration,products){
   await page.waitForFunction(()=>document.documentElement.dataset.oeVisitorReady==='1',undefined,{timeout:120000});
   const readyWallMs=Math.round(performance.now()-started);
   await page.evaluate(()=>new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve))));
-  const stable=await page.evaluate(()=>{const box=document.querySelector('#booths .booth-directory-rich'),source=box?.__oeDirectorySource;return{domNodes:document.querySelectorAll('*').length,cards:box?.querySelectorAll('[data-directory-card]').length||0,images:document.images.length,longTasks:window.__oeLongTasks.length,longTaskTotalMs:Math.round((window.__oeLongTasks||[]).reduce((sum,entry)=>sum+entry.duration,0)),sourceModel:source?.model?{booths:source.model.booths.length,products:source.model.products.length}:null,pageOnly:box?.dataset.directoryPageOnly||''}});
+  const stable=await page.evaluate(async()=>{const {getDirectoryController}=await import('/studio/renderer/directory-controller.js');const box=document.querySelector('#booths .booth-directory-rich'),controller=box?getDirectoryController(box):null;return{domNodes:document.querySelectorAll('*').length,cards:box?.querySelectorAll('[data-directory-card]').length||0,images:document.images.length,longTasks:window.__oeLongTasks.length,longTaskTotalMs:Math.round((window.__oeLongTasks||[]).reduce((sum,entry)=>sum+entry.duration,0)),sourceModel:controller?.model?{booths:controller.model.booths.length,products:controller.model.products.length}:null,pageOnly:box?.dataset.directoryPageOnly||''}});
   const heapInitialAfterGC=await (async()=>{const cdp=await context.newCDPSession(page);await cdp.send('HeapProfiler.enable');await cdp.send('HeapProfiler.collectGarbage');const usage=await cdp.send('Runtime.getHeapUsage');return round(usage.usedSize/1048576)})();
   const imageRequestsInitial=imageRequests.length;
   const timed=async(action,arg)=>page.evaluate(async({action,arg})=>{
@@ -139,7 +139,7 @@ async function standalone(browser,html,tier,iteration,products){
     const visible=el=>!!el&&el.getClientRects().length>0;
     if(action==='openBooths'){[...document.querySelectorAll('a[data-page-link="booths"]')].find(visible)?.click()}
     else if(action==='switchProducts'){document.querySelector('#booths [data-directory-view-btn="products"]')?.click()}
-    else if(action==='revealLast'){const box=document.querySelector('#booths .booth-directory-rich');if(!box?.__oeDirectoryReveal||!box.__oeDirectoryReveal({view:'products',id:arg}))throw new Error('reveal failed')}
+    else if(action==='revealLast'){const a=document.createElement('a');a.href='#booths';a.dataset.spotlightProduct=arg;a.textContent='locator';a.style.cssText='position:absolute;left:-9999px;top:0';document.body.appendChild(a);a.click();a.remove();await new Promise(resolve=>requestAnimationFrame(resolve))}
     else if(action==='searchLast'){const input=document.querySelector('#booths [data-directory-search]');input.value=arg;input.dispatchEvent(new Event('input',{bubbles:true}))}
     else if(action==='wishlist'){document.querySelector('#booths [data-wishlist-product]')?.click()}
     else if(action==='savedFilter'){document.querySelector('#booths button[data-directory-saved]')?.click()}

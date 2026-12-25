@@ -1,6 +1,6 @@
-import {paintDirectory} from './directory-view.js';
 import * as directoryQuery from './directory-query.js';
 import {createDirectoryRenderer} from './directory-cards.js';
+import {createDirectoryController,getDirectoryController} from './directory-controller.js';
 import {showBoothDetail} from './booth-detail.js';
 import {visitorWishlistKey,normalizeVisitorWishlist,visibleDirectoryPage,visitorBoothDetailHtml,visitorDirectorySearch} from './visitor-state.js';
 
@@ -21,6 +21,7 @@ export function createBoothDirectory({getState,getMode,mount,field,esc,send,enha
 
   function renderBooths(){
     const state=getState(),box=mount('booths','#booths .booth-directory-rich');if(!box)return;
+    getDirectoryController(box)?.destroy();
     // Opt-in gate used by probes/tests to measure a page-only first paint. It is
     // never set by default; production markup still has to opt in explicitly.
     if(box.dataset.directoryPageOnly!=='1'){
@@ -49,17 +50,14 @@ export function createBoothDirectory({getState,getMode,mount,field,esc,send,enha
     const productCards=pageOnly?'':model.products.map(record=>renderCard('products',record.index,saved)).join('');
     box.dataset.directoryView=previousView;box.dataset.directoryPage=previousPage;box.dataset.directorySaved=previousSaved;box.dataset.directoryBoothFilter=previousBoothFilter;box.dataset.directoryBoothLabel=previousBoothLabel;box.dataset.boothQuery=previousBoothQuery;box.dataset.productQuery=previousProductQuery;
     box.innerHTML='<div class="booth-directory-tools"><div class="directory-tabs" role="tablist" aria-label="摊位与制品"><button type="button" role="tab" aria-selected="'+(previousView==='booths'?'true':'false')+'" class="'+(previousView==='booths'?'active':'')+'" data-directory-view-btn="booths">摊位</button><button type="button" role="tab" aria-selected="'+(previousView==='products'?'true':'false')+'" class="'+(previousView==='products'?'active':'')+'" data-directory-view-btn="products">制品</button></div><div class="booth-search"><span class="booth-search-icon" aria-hidden="true"><svg viewBox="0 0 16 16"><circle cx="7" cy="7" r="4.5"/><path d="M10.5 10.5 14 14"/></svg></span><input type="search" data-directory-search value="'+esc(previousQuery)+'" placeholder="搜索社团，或制品名称 / Tag" aria-label="搜索摊位与制品"><button type="button" class="directory-search-clear" data-directory-search-clear aria-label="清除搜索" title="清除搜索"'+(previousQuery?'':' hidden')+'>×</button></div><button type="button" data-directory-saved class="'+(previousSaved==='1'?'active':'')+'">收藏社团 <b data-wishlist-count>'+saved.booths.length+'</b></button></div><div class="directory-context" data-directory-context hidden><span></span><button type="button" data-clear-booth-filter>查看全部制品 ×</button></div><div class="booth-directory-grid" role="tabpanel" data-directory-grid="booths">'+boothCards+'</div><div class="product-directory-grid" role="tabpanel" data-directory-grid="products" hidden>'+productCards+'</div><div class="booth-no-result" hidden><b>没有找到匹配内容</b><span>当前搜索或筛选条件下没有结果。</span><button type="button" data-directory-reset>清除搜索与筛选</button></div><nav class="directory-pagination" aria-label="分页"></nav>';
-    // The source is a plain model plus a render callback. No detached card nodes
-    // or per-card HTML snapshots are retained by the interactive directory.
-    box.__oeDirectorySource={model,render:renderCard,grids:{booths:box.querySelector('[data-directory-grid="booths"]'),products:box.querySelector('[data-directory-grid="products"]')},afterRender:bindStreetFilter};
     if(!interactive){bindStreetFilter();return;}
     // The outer mount survives innerHTML replacement. Retire its old listeners.
     events?.abort();
     events=new AbortController();
     const {signal}=events;
     bindStreetFilter();
-    const apply=()=>{paintDirectory(box,wishlistForMode(),visibleDirectoryPage,normalizeDirectorySearch,directoryQuery);enhanceImages()};
-    box._applyDirectory=apply;
+    const controller=createDirectoryController({box,model,render:renderCard,grids:{booths:box.querySelector('[data-directory-grid="booths"]'),products:box.querySelector('[data-directory-grid="products"]')},getWish:wishlistForMode,visiblePage:visibleDirectoryPage,normalize:normalizeDirectorySearch,query:directoryQuery,onRender:bindStreetFilter,onDestroy:()=>events?.abort()});
+    const apply=()=>{controller.refresh();enhanceImages()};
     const toggleDirectorySaved=(kind,id)=>{
       const wish=readWishlist(),key=kind==='booth'?'booths':'products',set=new Set(wish[key]);
       set.has(id)?set.delete(id):set.add(id);wish[key]=[...set];

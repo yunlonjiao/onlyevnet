@@ -45,8 +45,9 @@ try{
         const box=document.querySelector('#booths .booth-directory-rich');
         box.dataset.directoryPageOnly='1';box.querySelector('[data-directory-search]').dispatchEvent(new Event('input',{bubbles:true}));
         await new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r)));
-        const source=box.__oeDirectorySource;
-        return {nodes:document.querySelectorAll('*').length,cards:box.querySelectorAll('[data-directory-card]').length,visible:[...box.querySelectorAll('[data-directory-card]')].filter(x=>!x.hidden).length,page:box.dataset.directoryPage||'',modelBooths:source?.model?.booths?.length||0,modelProducts:source?.model?.products?.length||0,hasNodeStore:Object.hasOwn(box,'__oeDirectoryPagingStore')};
+        const {getDirectoryController}=await import('/studio/renderer/directory-controller.js');
+        const controller=getDirectoryController(box);
+        return {nodes:document.querySelectorAll('*').length,cards:box.querySelectorAll('[data-directory-card]').length,visible:[...box.querySelectorAll('[data-directory-card]')].filter(x=>!x.hidden).length,page:box.dataset.directoryPage||'',modelBooths:controller?.model?.booths?.length||0,modelProducts:controller?.model?.products?.length||0,hasNodeStore:Object.hasOwn(box,'__oeDirectoryPagingStore')};
       });
       if(after.cards!==16||after.visible!==16||after.modelBooths!==40||after.modelProducts!==80||after.hasNodeStore)throw new Error(id+' page-only acceptance failed: '+JSON.stringify(after));
       rows.push({id,acceptance:'shared-directory-page-only',before,after});

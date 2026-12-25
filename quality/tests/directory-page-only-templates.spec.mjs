@@ -18,9 +18,10 @@ for(const id of ['01-ip-only','02-scrapbook','03-creator-market']){
     await frame.locator('a[data-page-link="booths"]:visible').first().evaluate(el=>el.click());
     await expect(frame.locator('#booths')).toBeVisible();
     await expect(frame.locator('#booths [data-directory-card]')).toHaveCount(16);
-    const start=await frame.locator('body').evaluate(()=>{
-      const box=document.querySelector('#booths .booth-directory-rich'),source=box.__oeDirectorySource;
-      return {pageOnly:box.dataset.directoryPageOnly,view:box.dataset.directoryView,page:box.dataset.directoryPage,booths:source.model.booths.length,products:source.model.products.length,hasNodeStore:Object.hasOwn(box,'__oeDirectoryPagingStore')};
+    const start=await frame.locator('body').evaluate(async()=>{
+      const {getDirectoryController}=await import('/studio/renderer/directory-controller.js');
+      const box=document.querySelector('#booths .booth-directory-rich'),controller=getDirectoryController(box);
+      return {pageOnly:box.dataset.directoryPageOnly,view:box.dataset.directoryView,page:box.dataset.directoryPage,booths:controller.model.booths.length,products:controller.model.products.length,hasNodeStore:Object.hasOwn(box,'__oeDirectoryPagingStore')};
     });
     expect(start).toEqual({pageOnly:'1',view:'booths',page:'1',booths:40,products:80,hasNodeStore:false});
 
@@ -41,7 +42,7 @@ for(const id of ['01-ip-only','02-scrapbook','03-creator-market']){
 
     await frame.locator('#booths [data-directory-view-btn="booths"]').evaluate(el=>el.click());
     await expect(frame.locator('#booths [data-directory-card]')).toHaveCount(16);
-    expect(await frame.locator('body').evaluate(()=>document.querySelector('#booths .booth-directory-rich').__oeDirectoryReveal({view:'booths',id:'b39'}))).toBe(true);
+    expect(await frame.locator('body').evaluate(async()=>{const {getDirectoryController}=await import('/studio/renderer/directory-controller.js');return getDirectoryController(document.querySelector('#booths .booth-directory-rich')).reveal({view:'booths',id:'b39'})})).toBe(true);
     await expect(frame.locator('#booths [data-directory-card]')).toHaveCount(8);
     await expect(frame.locator('#booth-b39')).toBeAttached();
     await frame.locator('#booth-b39').evaluate(el=>el.click());
