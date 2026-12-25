@@ -77,7 +77,7 @@ test('zero, one and 100 booths render and search without false errors',async({pa
 
   frame=await loadWith(page,s=>{s.booths=Array.from({length:100},(_,i)=>({id:'b'+i,no:'A'+String(i+1).padStart(3,'0'),name:'压力测试社团 '+(i+1),logo:'',type:'同人制品',intro:'第 '+(i+1)+' 个社团',products:[{id:'p'+i,name:'制品 '+(i+1),tag:'测试',price:'¥10',note:'',image:''}]}))});
   await page.locator('.page-nav [data-page="booths"]').click();
-  await expect(frame.locator('#booths [data-directory-card][data-kind="booth"]')).toHaveCount(100);
+  await expect(frame.locator('#booths [data-directory-card][data-kind="booth"]:visible')).toHaveCount(16);
   const search=frame.locator('#booths [data-directory-search]');
   await search.fill('压力测试社团 100');
   await expect(frame.locator('#booths [data-directory-card][data-kind="booth"]:visible')).toHaveCount(1);

@@ -2204,3 +2204,14 @@
 - 新增 `studio/renderer/directory-controller.js`：`WeakMap` 按目录 box 保存独立 controller，公开 `refresh()`、`reveal()`、`destroy()`、`getViewState()`；模型/渲染器/Grids/监听归属收进闭包。DOM 上不再挂 `__oeDirectorySource`、`__oeDirectoryReveal`、`_applyDirectory`。
 - 编辑器 `booth-directory` 每次重渲染先销毁旧 controller 再创建新的；`destroy()` 摘除 WeakMap、清空模型/渲染引用并调用 `onDestroy` abort 编辑器监听。游客 `directory.js` 用显式 controller 包装创建、刷新并随 visitor destroy 释放；多个目录各自弱映射、不互相影响。`collections`/`main`/`editor-events`/`visitor entry` 都改为 `getDirectoryController(box)` 显式接口，地图/Spotlight/收藏/侧栏共享同一 reveal。
 - 新增 `directory-controller.test.mjs` 验证独立生命周期、销毁后 detach/释放；原型/模板测试改为通过显式接口调用，并断言 DOM 不存在旧属性。定向 regression：prototype 5 + templates 4 + booth-navigation/editability/design 27 passed；当时 unit 244 passed、typecheck/architecture 通过。
+## 220–223. Round64H–64J / 65A–65C（2026-12-25）
+
+- **64H**：build visitor runtime 对 01–03 保留 directory，04–08 stub `createVisitorDirectory` 为 no-op；inline trimmed raw：01 47,209 / 02 48,259 / 03 61,117 / 04 61,371 / 05–08 29,062；04–08 比 098008be 下降约17.5KB。gzip/Brotli 全矩阵在 `tools/visitor-runtime-size-after.json` 与 `docs/round64g-64j-65-2026-12-25.md`。04 大画册（500摊/10000制品,691页）触摸20次翻页 DOM保持168/1页/16作品，heap16.8→16.6MB，导出 HTML1,388,443B，独立页翻页无错；`tools/catalogue-large-probe.json`。split ESM preview 仍是共享 core，未声称 preview 05–08 零目录加载。
+- **64I**：真实尺寸 JPEG（800/1200/2000/3000px）原图按需 vs 400px缩略图本地原型；10k不适用，20张目标页原图下载 ~0.48–2.96MB vs 缩略图0.13–0.24MB，ready 98/288/228/214ms vs58/66/60/66ms；420制品/20次连续翻页下载21.68MB vs4.40MB，JS heap均4.6→4.8MB、DOM约739、无错。无真实手机/原生解码内存；不改产品上传/图质。`tools/image-loading-probe.json`。
+- **64J**：`directory-mode.js` + fixtures/static-server `OE_PAGE_ONLY_DEFAULT=1` 注入，仅本地测试默认；默认稳定回滚基线 `098008be`。默认态回归后面板记录；旧的 gated/默认-off 行为保留。`docs/flaky-test-ledger.md` 记录 phone-layout/design-distinct/template04 三次偶发超时与 repeat-each 复测通过证据（未改断言/重试）。
+- **65A–C**：审计 last_viewed_at 写1/未缓存页用于60天休眠；停用必须产品政策评审。tracker低风险原型去掉每view 1 SELECT，100k ops 300k→200k(-33%)但本地 wall 4.36s→6.22s更慢，语义测试site/device/channel一致、未知site404、bot0计数；**未接线**。详细审计 `docs/round64g-64j-65-2026-12-25.md`、`tools/backend-cost-round65-probe.json`。缓存命中率/生产D1成本仍未测。
+## 224. Round64–65 最终门禁（2026-12-25）
+
+- 预检逐项 exit0（architecture、CSS三项、dup 842/0、6组typecheck、contract、unit **245 passed**）；visitor runtime check 94,461B/34 modules，trimmed/split同步。
+- 默认-off 浏览器最终态 116+120+114+114=**464 passed**；`OE_PAGE_ONLY_DEFAULT=1` 测试默认态同样 116+120+114+114=**464 passed**（除3项模式无关测试适配：content-stress可见16/唯一搜索、booth-navigation切回booth tab、export-parity清空搜索后点卡片；未减少断言/加retry）。`cloud npm test`通过，新增 lowcost prototype test 2 passed。
+- 无JS审计 `tools/no-js-export-audit.json`：静态 title/meta/canonical/og、活动名/日期/地点/tagline/购票链接/主视觉变量存在；既有 `#loader` 无脚本时 display:grid 全屏遮挡，未自行改变动画，需产品决策。报告详见 `docs/round64g-64j-65-2026-12-25.md`。正式生产默认仍关闭，未部署、未改生产DB。
