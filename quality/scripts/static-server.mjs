@@ -57,6 +57,13 @@ function serveStatic(req, res, root) {
   });
 
   function stream(target, stat) {
+    if(process.env.OE_PAGE_ONLY_DEFAULT==='1'&&path.extname(target).toLowerCase()==='.html'){
+      const source=fs.readFileSync(target,'utf8');
+      const injected=source.includes('</head>')?source.replace('</head>','<script>window.__OE_DIRECTORY_PAGE_ONLY_DEFAULT__=true;</script></head>'):'<script>window.__OE_DIRECTORY_PAGE_ONLY_DEFAULT__=true;</script>'+source;
+      const body=Buffer.from(injected,'utf8');
+      res.writeHead(200,{'content-type':'text/html; charset=utf-8','content-length':body.byteLength,'cache-control':'no-store'});
+      return res.end(req.method==='HEAD'?undefined:body);
+    }
     res.writeHead(200, {
       'content-type': types.get(path.extname(target).toLowerCase()) || 'application/octet-stream',
       'content-length': stat.size,

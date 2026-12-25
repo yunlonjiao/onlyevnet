@@ -4,6 +4,7 @@ import {test as base, expect} from '@playwright/test';
    console errors/warnings are printed and attached so they cannot disappear silently. */
 export const test = base.extend({
   page: async ({page}, use, testInfo) => {
+    if (process.env.OE_PAGE_ONLY_DEFAULT === '1') await page.addInitScript(() => { window.__OE_DIRECTORY_PAGE_ONLY_DEFAULT__ = true; });
     const waitForEditor = async () => {
       const pathname = new URL(page.url()).pathname;
       if (pathname !== '/studio/' && pathname !== '/studio/index.html') return;

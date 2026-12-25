@@ -57,6 +57,7 @@ test('exported HTML is identical across editor page, search, focus, inspector an
   expect(await exportHtml(page),'export with selected/focused editable text').toBe(baseline);
 
   await showPage(page,'booths');
+  await frame.locator('#booths [data-directory-search]').fill('');
   await frame.locator('#booths [data-oe-item="booths"]').first().evaluate(el=>el.click());
   await expect(page.locator('#inspector [data-key="name"]')).toBeVisible();
   expect(await exportHtml(page),'export with inspector open').toBe(baseline);

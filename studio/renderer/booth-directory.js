@@ -1,6 +1,7 @@
 import * as directoryQuery from './directory-query.js';
 import {createDirectoryRenderer} from './directory-cards.js';
 import {createDirectoryController,getDirectoryController} from './directory-controller.js';
+import {directoryPageOnlyRequested} from './directory-mode.js';
 import {showBoothDetail} from './booth-detail.js';
 import {visitorWishlistKey,normalizeVisitorWishlist,visibleDirectoryPage,visitorBoothDetailHtml,visitorDirectorySearch} from './visitor-state.js';
 
@@ -24,9 +25,7 @@ export function createBoothDirectory({getState,getMode,mount,field,esc,send,enha
     getDirectoryController(box)?.destroy();
     // Opt-in gate used by probes/tests to measure a page-only first paint. It is
     // never set by default; production markup still has to opt in explicitly.
-    if(box.dataset.directoryPageOnly!=='1'){
-      try{if(typeof location!=='undefined'&&new URLSearchParams(location.search).get('oeDirectoryPageOnly')==='1')box.dataset.directoryPageOnly='1'}catch{}
-    }
+    if(box.dataset.directoryPageOnly!=='1'&&directoryPageOnlyRequested(box))box.dataset.directoryPageOnly='1';
     const pageOnly=box.dataset.directoryPageOnly==='1';
     const previousView=box.dataset.directoryView==='products'?'products':'booths';
     const previousPage=box.dataset.directoryPage||'1';

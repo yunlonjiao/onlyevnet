@@ -50,6 +50,7 @@ test('booth click opens full inspector, and product list has a short drill-down 
   await page.locator('#inspector [data-booth-products-manage]').click();
   await page.locator('#inspector [data-booth-product-add]').click();
   await expect(page.locator('#inspector [data-direct-product-key="name"]')).toHaveValue('新制品');
+  await frame.locator('#booths [data-directory-view-btn="booths"]').evaluate(el=>el.click());
   await expect(frame.locator('#booths [data-oe-item="booths"]').first().locator('[data-view-booth-products]')).toContainText('3 件制品');
 });
 
