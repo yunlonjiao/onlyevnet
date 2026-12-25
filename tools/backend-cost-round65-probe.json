@@ -1,0 +1,155 @@
+{
+  "generatedBy": "cloud/scripts/measure-lowcost-round65.mjs",
+  "environment": "node:sqlite + in-memory R2; local Worker path, not production D1 billing",
+  "scales": [
+    1000,
+    10000,
+    100000
+  ],
+  "original": [
+    {
+      "visits": 1000,
+      "selects": 1000,
+      "upserts": 2000,
+      "directWrites": 0,
+      "totalStatements": 3000,
+      "wallMs": 71
+    },
+    {
+      "visits": 10000,
+      "selects": 10000,
+      "upserts": 20000,
+      "directWrites": 0,
+      "totalStatements": 30000,
+      "wallMs": 521
+    },
+    {
+      "visits": 100000,
+      "selects": 100000,
+      "upserts": 200000,
+      "directWrites": 0,
+      "totalStatements": 300000,
+      "wallMs": 4361
+    }
+  ],
+  "prototype": [
+    {
+      "visits": 1000,
+      "selects": 0,
+      "upserts": 2000,
+      "directWrites": 0,
+      "totalStatements": 2000,
+      "wallMs": 68
+    },
+    {
+      "visits": 10000,
+      "selects": 0,
+      "upserts": 20000,
+      "directWrites": 0,
+      "totalStatements": 20000,
+      "wallMs": 553
+    },
+    {
+      "visits": 100000,
+      "selects": 0,
+      "upserts": 200000,
+      "directWrites": 0,
+      "totalStatements": 200000,
+      "wallMs": 6223
+    }
+  ],
+  "deltas": [
+    {
+      "visits": 1000,
+      "original": {
+        "selects": 1000,
+        "upserts": 2000,
+        "directWrites": 0,
+        "totalStatements": 3000,
+        "wallMs": 71
+      },
+      "prototype": {
+        "selects": 0,
+        "upserts": 2000,
+        "directWrites": 0,
+        "totalStatements": 2000,
+        "wallMs": 68
+      },
+      "reduction": {
+        "selects": 1000,
+        "statementPercent": 33.3
+      }
+    },
+    {
+      "visits": 10000,
+      "original": {
+        "selects": 10000,
+        "upserts": 20000,
+        "directWrites": 0,
+        "totalStatements": 30000,
+        "wallMs": 521
+      },
+      "prototype": {
+        "selects": 0,
+        "upserts": 20000,
+        "directWrites": 0,
+        "totalStatements": 20000,
+        "wallMs": 553
+      },
+      "reduction": {
+        "selects": 10000,
+        "statementPercent": 33.3
+      }
+    },
+    {
+      "visits": 100000,
+      "original": {
+        "selects": 100000,
+        "upserts": 200000,
+        "directWrites": 0,
+        "totalStatements": 300000,
+        "wallMs": 4361
+      },
+      "prototype": {
+        "selects": 0,
+        "upserts": 200000,
+        "directWrites": 0,
+        "totalStatements": 200000,
+        "wallMs": 6223
+      },
+      "reduction": {
+        "selects": 100000,
+        "statementPercent": 33.3
+      }
+    }
+  ],
+  "semantic": {
+    "missingSiteStatus": 404,
+    "unknownSiteInserted": false,
+    "botStatus": 200,
+    "botViews": 0,
+    "channelViewsAfterOne": 1,
+    "channelRowsAfterOne": 1
+  },
+  "projectedPer100k": {
+    "visits": 100000,
+    "original": {
+      "selects": 100000,
+      "upserts": 200000,
+      "directWrites": 0,
+      "totalStatements": 300000,
+      "wallMs": 4361
+    },
+    "prototype": {
+      "selects": 0,
+      "upserts": 200000,
+      "directWrites": 0,
+      "totalStatements": 200000,
+      "wallMs": 6223
+    },
+    "reduction": {
+      "selects": 100000,
+      "statementPercent": 33.3
+    }
+  }
+}
