@@ -1,0 +1,60 @@
+{
+  "generatedBy": "quality/scripts/measure-visitor-runtime.mjs",
+  "repo": "C:\\Users\\32224\\AppData\\Local\\Temp\\onlyevnet-baseline-098008be",
+  "full": {
+    "id": "full",
+    "raw": 93811,
+    "gzip": 28111,
+    "brotli": 24037
+  },
+  "templates": [
+    {
+      "id": "01-ip-only",
+      "raw": 46524,
+      "gzip": 14888,
+      "brotli": 12998
+    },
+    {
+      "id": "02-scrapbook",
+      "raw": 47574,
+      "gzip": 15247,
+      "brotli": 13276
+    },
+    {
+      "id": "03-creator-market",
+      "raw": 60441,
+      "gzip": 18629,
+      "brotli": 16047
+    },
+    {
+      "id": "04-creator-catalogue",
+      "raw": 78863,
+      "gzip": 24378,
+      "brotli": 20985
+    },
+    {
+      "id": "05-live-poster",
+      "raw": 46524,
+      "gzip": 14888,
+      "brotli": 12998
+    },
+    {
+      "id": "06-band-live",
+      "raw": 46524,
+      "gzip": 14888,
+      "brotli": 12998
+    },
+    {
+      "id": "07-tea-party",
+      "raw": 46524,
+      "gzip": 14888,
+      "brotli": 12998
+    },
+    {
+      "id": "08-birthday",
+      "raw": 46524,
+      "gzip": 14888,
+      "brotli": 12998
+    }
+  ]
+}

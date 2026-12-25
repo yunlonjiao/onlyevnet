@@ -74,3 +74,16 @@ test('single HTML export uses template-filtered inline visitor bundles', async (
   assert.equal(generated.VISITOR_RUNTIME_SOURCES['01-ip-only'].includes('cb-backcover'), false);
   assert.equal(generated.VISITOR_RUNTIME_SOURCES['04-creator-catalogue'].includes('cb-backcover'), true);
 });
+
+test('templates without a shared booth directory do not ship directory renderers or template card adapters', async () => {
+  const generated = await import(new URL('../../studio/visitor/visitor-runtime.generated.js', import.meta.url));
+  for (const id of ['04-creator-catalogue','05-live-poster','06-band-live','07-tea-party','08-birthday']) {
+    const runtime = generated.VISITOR_RUNTIME_SOURCES[id];
+    for (const marker of ['booth-directory-card','scrap-booth','cm-booth','createDirectoryController','directory-product-card']) {
+      assert.equal(runtime.includes(marker), false, id + ' unexpectedly ships ' + marker);
+    }
+  }
+  assert.ok(generated.VISITOR_RUNTIME_SOURCES['01-ip-only'].includes('booth-directory-card'));
+  assert.ok(generated.VISITOR_RUNTIME_SOURCES['02-scrapbook'].includes('scrap-booth'));
+  assert.ok(generated.VISITOR_RUNTIME_SOURCES['03-creator-market'].includes('cm-booth'));
+});

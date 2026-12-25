@@ -1,0 +1,94 @@
+{
+  "generatedBy": "quality/scripts/probe-catalogue-large.mjs",
+  "environment": "Local headless Chromium mobile 390x844 hasTouch; template04 dedicated catalogue book; 1px GIF image responses; medium and large data",
+  "rows": [
+    {
+      "tier": "medium-catalogue",
+      "booths": 150,
+      "products": 1000,
+      "seededBytes": 118623,
+      "initial": {
+        "nodes": 73,
+        "pages": 1,
+        "count": "1 / 90",
+        "works": 0
+      },
+      "initialHeapMB": 5,
+      "works": {
+        "nodes": 319,
+        "pages": 3,
+        "works": 32,
+        "count": "2 / 90"
+      },
+      "beforeFlipHeapMB": 5.6,
+      "flips": 20,
+      "afterFlips": {
+        "nodes": 168,
+        "pages": 1,
+        "works": 16,
+        "count": "42 / 90"
+      },
+      "afterFlipHeapMB": 5.4,
+      "imageRequests": 944,
+      "errors": [],
+      "export": {
+        "htmlBytes": 362428,
+        "state": {
+          "nodes": 320,
+          "pages": 3,
+          "works": 32
+        },
+        "afterTurn": {
+          "pages": 1,
+          "count": "23 / 90"
+        },
+        "editorErrors": [],
+        "visitorErrors": []
+      }
+    },
+    {
+      "tier": "large-catalogue",
+      "booths": 500,
+      "products": 10000,
+      "seededBytes": 1068437,
+      "initial": {
+        "nodes": 73,
+        "pages": 1,
+        "count": "1 / 691",
+        "works": 0
+      },
+      "initialHeapMB": 16.8,
+      "works": {
+        "nodes": 319,
+        "pages": 3,
+        "works": 32,
+        "count": "2 / 691"
+      },
+      "beforeFlipHeapMB": 17.3,
+      "flips": 20,
+      "afterFlips": {
+        "nodes": 168,
+        "pages": 1,
+        "works": 16,
+        "count": "81 / 691"
+      },
+      "afterFlipHeapMB": 16.6,
+      "imageRequests": 944,
+      "errors": [],
+      "export": {
+        "htmlBytes": 1388443,
+        "state": {
+          "nodes": 320,
+          "pages": 3,
+          "works": 32
+        },
+        "afterTurn": {
+          "pages": 1,
+          "count": "62 / 691"
+        },
+        "editorErrors": [],
+        "visitorErrors": []
+      }
+    }
+  ]
+}
