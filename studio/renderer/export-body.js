@@ -50,8 +50,11 @@ export function visitorBody(document,eventStatus,presentationProfile={},state={}
       // Publish the first page independently of the organizer's search and pagination.
       Object.assign(directory.dataset,{
         directoryView:'booths',directoryPage:'1',directorySaved:'0',
-        boothQuery:'',productQuery:'',directoryBoothFilter:'',directoryBoothLabel:''
+        boothQuery:'',productQuery:'',directoryBoothFilter:'',directoryBoothLabel:'',directoryStreetFilter:''
       });
+      delete directory.dataset.streetShown;
+      const streetBar=clone.querySelector('[data-oe-mount="street-filter"]');
+      if(streetBar){streetBar.dataset.street='';streetBar.querySelectorAll('[data-street-pick]').forEach(button=>button.classList.toggle('active',!button.dataset.streetPick))}
       directory.querySelectorAll('[data-directory-view-btn]').forEach(button=>{
         const selected=button.dataset.directoryViewBtn==='booths';
         button.classList.toggle('active',selected);

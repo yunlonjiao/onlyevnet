@@ -24,7 +24,7 @@ export function visitorDirectorySearch(value){
 /**
  * Filter and paginate one directory view. `items` are plain records, so the same
  * calculation serves preview DOM cards and the exported page.
- * @param {Array<{boothId?: string, productId?: string, search?: string}>} items
+ * @param {Array<{boothId?: string, productId?: string, search?: string, street?: string}>} items
  * @param {'booths'|'products'} view
  * @param {string} query
  * @param {boolean} savedOnly
@@ -32,15 +32,17 @@ export function visitorDirectorySearch(value){
  * @param {{booths: string[], products: string[]}} wish
  * @param {number|string} page
  * @param {number} perPage
+ * @param {string} [streetFilter]
  * @returns {{pages: number, page: number, total: number, visible: number[]}}
  */
-export function visibleDirectoryPage(items,view,query,savedOnly,boothFilter,wish,page,perPage){
+export function visibleDirectoryPage(items,view,query,savedOnly,boothFilter,wish,page,perPage,streetFilter=''){
   const q=String(query??'').normalize('NFKC').toLocaleLowerCase().replace(/\s+/g,' ').trim();
   const saved=view==='products'?new Set(wish.products):new Set(wish.booths);
   const matches=[];
   for(let index=0;index<items.length;index++){
     const item=items[index];
     if(boothFilter&&item.boothId!==boothFilter)continue;
+    if(streetFilter&&String(item.street||'')!==String(streetFilter))continue;
     if(q&&!String(item.search||'').includes(q))continue;
     if(savedOnly&&!(view==='booths'?saved.has(item.boothId):saved.has(item.productId)))continue;
     matches.push(index);

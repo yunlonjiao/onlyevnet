@@ -8,7 +8,8 @@ export const EDITOR_MESSAGE_TYPES=Object.freeze({
   HIDE_ENTRY_PREVIEW:'OE_HIDE_ENTRY_PREVIEW',
   EXPORT_HTML:'OE_EXPORT_HTML',
   SET_MODE:'OE_SET_MODE',
-  INIT_STATE:'OE_INIT_STATE'
+  INIT_STATE:'OE_INIT_STATE',
+  REVEAL_DIRECTORY:'OE_REVEAL_DIRECTORY'
 });
 
 export const cropActiveCommand=active=>({type:EDITOR_MESSAGE_TYPES.CROP_ACTIVE,active});
@@ -18,3 +19,4 @@ export const hideEntryPreviewCommand=()=>({type:EDITOR_MESSAGE_TYPES.HIDE_ENTRY_
 export const exportHtmlCommand=()=>({type:EDITOR_MESSAGE_TYPES.EXPORT_HTML});
 export const setModeCommand=mode=>({type:EDITOR_MESSAGE_TYPES.SET_MODE,mode});
 export const initStateCommand=({state,mode,page})=>({type:EDITOR_MESSAGE_TYPES.INIT_STATE,state,mode,page});
+export const revealDirectoryCommand=(view,id)=>({type:EDITOR_MESSAGE_TYPES.REVEAL_DIRECTORY,view:view==='products'?'products':'booths',id:String(id??'')});

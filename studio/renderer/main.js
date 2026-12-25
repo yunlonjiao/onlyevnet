@@ -141,6 +141,19 @@ if(!visitorOnly)bindEditorEvents({
   openGiftLightbox:collections.openGiftLightbox,qsa:qa
 });
 
+function revealDirectoryItem(view,id,reset){
+  const products=view==='products';
+  const find=()=>[...document.querySelectorAll(products?'[data-directory-card][data-kind="product"]':'[data-directory-card][data-kind="booth"]')]
+    .find(card=>String(products?card.dataset.productId:card.dataset.boothId)===String(id));
+  router.showPage('booths');
+  requestAnimationFrame(()=>{
+    const current=find();
+    const box=/** @type {any} */ (document.querySelector('#booths .booth-directory-rich'));
+    if(current&&!current.hidden&&current.getClientRects().length){current.scrollIntoView({behavior:'smooth',block:'center'});return}
+    box?.__oeDirectoryReveal?.({view:products?'products':'booths',id:String(id??''),reset:reset===true});
+  });
+}
+
 // Messages are handled one at a time, in order, because loading a template's preview is asynchronous.
 let messageQueue=Promise.resolve();
 let __initSession='';
@@ -219,6 +232,7 @@ async function handleMessage(m){
     handoffStore.update({entryHidden:true});
   }
   if(m.type==='OE_SHOW_PAGE'){router.showPage(m.page||'home');requestAnimationFrame(setupHomeMotion)}
+  if(m.type==='OE_REVEAL_DIRECTORY')revealDirectoryItem(m.view==='products'?'products':'booths',m.id,true);
   if(m.type==='OE_EXPORT_HTML')buildStandaloneHtml().then(html=>send({type:'OE_EXPORT_HTML_RESULT',html})).catch(err=>console.error('[OnlyEvent export]',err));
  if(m.type==='OE_BLUR'){try{if(document.activeElement instanceof HTMLElement)document.activeElement.blur()}catch(e){console.warn('[OnlyEvent]',e)}}
  if(m.type==='OE_SAVE_SELECTION'){try{const s=getSelection();if(s&&s.rangeCount&&!s.isCollapsed){window.__oeSel=s.getRangeAt(0).cloneRange()}}catch(e){console.warn('[OnlyEvent]',e)}}

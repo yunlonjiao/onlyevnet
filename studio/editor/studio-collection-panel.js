@@ -1,4 +1,5 @@
 import {patchFieldCommand,replaceStateCommand} from '../shared/project-commands.js';
+import {revealDirectoryCommand} from '../shared/editor-messages.js';
 import {contentThumb} from './studio-content-thumb.js';
 import {presetEntriesForState} from './studio-preset-entries.js';
 import {renderStudioCollectionRows} from './studio-collections.js';
@@ -55,7 +56,7 @@ function openCollectionManager(collection,selectedIndex=-1,inspect=true){
  const addButton=(editor.hideAddCollections||[]).includes(collection)?'':'<button type="button" class="sidebar-content-add" data-sidebar-content-add>'+addLabel+'</button>';
  panel.innerHTML='<div class="sidebar-content-head"><div><b>'+esc(meta.title)+'</b><span>'+(hideTraffic?arr.filter(x=>x.preset!=='traffic').length:arr.length)+' 项</span></div>'+(arr.length>6?sidebarSearchHtml(collection==='booths'?'搜索社团，或制品名称 / Tag':'搜索'+meta.title,esc):'')+'</div>'+guidePresets+activityPresets+'<div class="sidebar-content-rows">'+(rows||'<div class="sidebar-content-empty">'+esc(meta.empty)+'</div>')+'</div>'+addButton;
  if(hideTraffic)panel.querySelectorAll('[data-open-item]').forEach(btn=>{const i=Number(btn.dataset.openItem);if(arr[i]?.preset==='traffic')btn.remove()});
- panel.querySelectorAll('[data-open-item]').forEach(btn=>btn.onclick=()=>{const i=Number(btn.dataset.openItem);panel.querySelectorAll('[data-open-item]').forEach(x=>x.classList.toggle('active',x===btn));openItemInspector(collection,i)});
+ panel.querySelectorAll('[data-open-item]').forEach(btn=>btn.onclick=()=>{const i=Number(btn.dataset.openItem);panel.querySelectorAll('[data-open-item]').forEach(x=>x.classList.toggle('active',x===btn));if(collection==='booths'){const id=arr[i]?.id;if(id!==undefined)send(revealDirectoryCommand('booths',id));}openItemInspector(collection,i)});
  panel.querySelectorAll('[data-add-preset]').forEach(btn=>btn.onclick=()=>addPresetItem(collection,btn.dataset.addPreset));
  panel.querySelector('[data-sidebar-content-add]')?.addEventListener('click',()=>mutateItem(collection,arr.length-1,'add'));
  panel.querySelector('[data-sidebar-content-search]')?.addEventListener('input',e=>{const q=e.target.value.trim().toLowerCase();panel.querySelectorAll('[data-open-item]').forEach(row=>row.hidden=!!q&&!String(row.dataset.search||'').includes(q))});if(inspect&&selectedIndex>=0)openItemInspector(collection,selectedIndex);

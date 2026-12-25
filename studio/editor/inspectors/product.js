@@ -1,4 +1,5 @@
 import {patchFieldCommand,replaceStateCommand} from '../../shared/project-commands.js';
+import {revealDirectoryCommand} from '../../shared/editor-messages.js';
 import {productInspectorHtml} from './product-html.js';
 import {boothProductsHtml} from '../studio-booth-products-html.js';
 
@@ -98,7 +99,12 @@ export function createProductInspector({
     setInspector('制品', '制品管理 · ' + (item.no || item.name || '摊位'), boothProductsHtml(item, boothIndex, esc));
     inspector.querySelector('[data-booth-product-back]')?.addEventListener('click', () => openItemInspector('booths', boothIndex));
     inspector.querySelector('[data-booth-product-add]')?.addEventListener('click', () => addBoothProduct(boothIndex));
-    inspector.querySelectorAll('[data-booth-product-open]').forEach((btn) => btn.addEventListener('click', () => product(boothIndex, Number(btn.dataset.boothProductOpen))));
+    inspector.querySelectorAll('[data-booth-product-open]').forEach((btn) => btn.addEventListener('click', () => {
+      const productIndex = Number(btn.dataset.boothProductOpen);
+      const id = item.products?.[productIndex]?.id;
+      if (id !== undefined) send(revealDirectoryCommand('products', String(id)));
+      product(boothIndex, productIndex);
+    }));
     inspector.querySelectorAll('[data-booth-product-move]').forEach((btn) => btn.addEventListener('click', () => moveBoothProduct(boothIndex, Number(btn.dataset.boothProductMove), Number(btn.dataset.dir))));
   }
 

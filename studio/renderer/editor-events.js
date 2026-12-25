@@ -69,6 +69,10 @@ export function bindEditorEvents({getMode,getState,setDeep,send,router,openGiftL
       router.showPage(page);
       if(page==='activities'&&kind==='participation')applyActivityFilters();
       if(kind!=='page'&&id)requestAnimationFrame(()=>{
+        if(kind==='booth'){
+          const directory=/** @type {any} */ (document.querySelector('#booths .booth-directory-rich'));
+          if(directory?.__oeDirectoryReveal?.({view:'booths',id}))return;
+        }
         const selector=kind==='booth'?'#booth-'+CSS.escape(id):kind==='participation'?'#participation-'+CSS.escape(id):kind==='guest'?'#guest-'+CSS.escape(id):kind==='guide'?'#guide-'+CSS.escape(id):kind==='customitem'?'#customitem-'+CSS.escape(id):'';
         if(selector)document.querySelector(selector)?.scrollIntoView({behavior:'smooth',block:'start'});
       });
@@ -80,7 +84,7 @@ export function bindEditorEvents({getMode,getState,setDeep,send,router,openGiftL
     }
     const boothFav=e.target.closest?.('[data-favorite-booth]');if(boothFav&&getMode()==='preview'){e.preventDefault();e.stopPropagation();toggleFavorite('booth',boothFav.dataset.favoriteBooth);return}
     const productFav=e.target.closest?.('[data-wishlist-product]');if(productFav&&getMode()==='preview'){e.preventDefault();e.stopPropagation();toggleFavorite('product',productFav.dataset.wishlistProduct);return}
-    const boothJump=e.target.closest?.('a[data-booth-id]');if(boothJump){e.preventDefault();router.showPage('booths');requestAnimationFrame(()=>document.querySelector('#booth-'+CSS.escape(boothJump.dataset.boothId))?.scrollIntoView({behavior:'smooth',block:'start'}));return}
+    const boothJump=e.target.closest?.('a[data-booth-id]');if(boothJump){e.preventDefault();router.showPage('booths');requestAnimationFrame(()=>{const box=/** @type {any} */ (document.querySelector('#booths .booth-directory-rich'));if(box?.__oeDirectoryReveal?.({view:'booths',id:boothJump.dataset.boothId}))return;document.querySelector('#booth-'+CSS.escape(boothJump.dataset.boothId))?.scrollIntoView({behavior:'smooth',block:'start'})});return}
     const guestJump=e.target.closest?.('a[data-guest-id]');
     if(guestJump){
       e.preventDefault();

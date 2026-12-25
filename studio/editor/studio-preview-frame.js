@@ -3,8 +3,12 @@ import {bindEmbedPreviewUpgrade} from '/studio/editor/studio-embed-visitor.js';
 export function createPreviewFrame({canvas, fitCanvasFrame, origin}) {
   let frame = null;
   let ready = false;
-  const embedPreview = new URLSearchParams(location.search).get('embed') === 'preview';
-  const rendererUrl = '/studio/render.html' + (embedPreview ? '?visitorPreview=1' : '');
+  const pageParams = new URLSearchParams(location.search);
+  const embedPreview = pageParams.get('embed') === 'preview';
+  const rendererParams = new URLSearchParams();
+  if (embedPreview) rendererParams.set('visitorPreview', '1');
+  if (pageParams.get('oeDirectoryPageOnly') === '1') rendererParams.set('oeDirectoryPageOnly', '1');
+  const rendererUrl = '/studio/render.html' + (rendererParams.size ? '?' + rendererParams : '');
 
   function mount() {
     let next = document.getElementById('liveFrame');

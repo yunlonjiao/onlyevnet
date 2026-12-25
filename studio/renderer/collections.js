@@ -418,17 +418,15 @@ export function createCollections({qs:$,qsa:qa,escapeHtml:esc,getState,getMode,s
   }
   const escStreet=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
     function applyStreetFilter(name){
-    const state=getState(),picked=String(name||'');
-    const boothById=new Map((state.booths||[]).map(b=>[String(b.id),b]));
-    qa('[data-directory-card]').forEach(card=>{
-      const booth=boothById.get(String(card.dataset.boothId));
-      const street=booth?boothStreetName(booth):String(card.dataset.street||'');
-      card.hidden=!!picked&&street!==picked;
-    });
+    const picked=String(name||'');
     const bar=mount('street-filter');
     if(bar){bar.dataset.street=picked;bar.querySelectorAll('[data-street-pick]').forEach(b=>b.classList.toggle('active',(b.dataset.streetPick||'')===picked));}
     const box=mount('booths','#booths .booth-directory-rich');
-    if(box){const shown=qa('[data-directory-card][data-kind="booth"]').filter(c=>!c.hidden).length;box.dataset.streetShown=String(shown);}
+    if(box){
+      box.dataset.directoryStreetFilter=picked;box.dataset.directoryPage='1';
+      if(interactive&&typeof box._applyDirectory==='function')box._applyDirectory();
+      else{if(bar)bar.dataset.street=picked;}
+    }
   }
   function bindStreetFilter(){
     const state=getState(),bar=mount('street-filter');
@@ -477,6 +475,10 @@ export function createCollections({qs:$,qsa:qa,escapeHtml:esc,getState,getMode,s
           card=find();
         }
         if(card){card.scrollIntoView({block:'center',behavior:'auto'});return}
+      }
+      if(boothId&&!street){
+        const directoryBox=mount('booths','#booths .booth-directory-rich');
+        if(directoryBox?.__oeDirectoryReveal?.({view:'booths',id:boothId}))return;
       }
       try{window.scrollTo(0,0)}catch{}
     };

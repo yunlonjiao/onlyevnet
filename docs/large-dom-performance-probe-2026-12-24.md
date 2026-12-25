@@ -207,3 +207,90 @@ renderer-export unit 9 passed；visitor runtime重建81990B。
 初始16张摊位卡，切到 products 后20张卡；搜索“编辑制品 99”得到1张产品卡且
 `p99`在DOM。说明导出包含全部数据、独立访客页可以跨页搜索，同时没有临时展开的
 120张卡；该行为只在 gated 原型开启时导出才有，默认路径未启用。
+
+## 真实目录模型（2026-12-25，仍 gated）
+
+- 新增 `studio/renderer/directory-model.js`：纯数据 `records = {view,index,boothId/productId,
+  boothIndex/productIndex,search,street}`，直接从 `state.booths[].products[]` 构建；不含节点、
+  事件监听器或 HTML。搜索、收藏/心愿、街区分组和跨页定位都只读这份模型。
+- `createBoothDirectory` 现在保存 `__oeDirectorySource = {model, render, grids, afterRender}`：
+  `render(view,index,wish)` 在需要当前页时才用原始 state/template adapter 生成那张卡的
+  HTML。gated 首次渲染不再先生成全部卡片再裁剪；分页、切 tab、搜索、加心愿、筛选后的
+  重绘都只把当前页 HTML 放进 grid。`__oeDirectoryPagingStore`（保留全部分离节点）已移除。
+- `paintDirectory` 的分页/保存筛选统一读取完整 model，只在 DOM 写入当页 16/20 张卡；
+  渲染后重新套用当前 wishlist 状态，修复“切到第4页加心愿后重绘又显示未加入”的旧序列化
+  方案缺陷。原默认路径（未 opt-in）仍挂全部卡片，只改 `hidden`，不改变既有行为。
+- 独立导出页没有模板 renderer/项目 state。它由 `export.js` 临时展开全量 DOM 后克隆，
+  新页面首次 `paintDirectory` 从这份完整 DOM 的 dataset/outerHTML 生成记录和字符串模板
+  （仅 bootstrap fallback，不保留节点引用）；后续仍只按当页写 grid。导出前 expand、
+  克隆后 repaint，搜索/切 tab/心愿在独立页可继续使用。
+- 街区筛选已并入 model：`visibleDirectoryPage` 新增可选 `streetFilter` 末参，
+  `data-directory-street-filter` 由 `applyStreetFilter` 写入；切页/切 booth-products
+  tab 后筛选仍保留，reset 会清掉它。01/02 等无街区栏的模板传空值不受影响。
+- 新增可选 URL 门控 `?oeDirectoryPageOnly=1`（editor/preview iframe 会转发），只用于
+  性能探针/验收从首屏进入 page-only；不使用该参数、不加 `data-directory-page-only="1"`
+  时默认行为不变，未默认启用。
+- 编辑器剩余入口：`OE_REVEAL_DIRECTORY` 指令只在用户点击右侧摊位列表条目或制品管理器
+  制品行时发送（不在 Spotlight 打开制品编辑器时触发）；renderer 先看目标是否已在可见 DOM（不打断当前搜索），否则在 page-only
+  下用 model 定位目标页，必要时清掉冲突搜索/街区筛选。地图 `a[data-booth-id]`、explore
+  booth 入口、Spotlight 制品/摊位跳转继续走统一 reveal。导出状态不包含任何 reveal 调用。
+
+### 八套模板 gated 验收（本地 Chromium 390×844，40 摊位 / 80 制品）
+
+脚本：`quality/scripts/probe-page-only-templates.mjs`；结果：
+`tools/page-only-template-probe.json`。这次等 visitor feature（04 等 catalogue-book）挂载后
+再计数，不再把“未等到懒挂载/没有标准 box”误写成 page-only 生效。
+
+| 模板 | 验收结论 | 基线 → gated |
+|---|---|---|
+| 01-ip-only | 共享目录；page-only 生效 | 120 卡 / 1613 节点 → 16 卡 / 709 节点 |
+| 02-scrapbook | 共享目录；page-only 生效 | 120 卡 / 1727 节点 → 16 卡 / 743 节点 |
+| 03-creator-market | 共享目录；page-only 生效 | 120 卡 / 1525 节点 → 16 卡 / 493 节点 |
+| 04-creator-catalogue | 不适用共享 page-only | 专属 catalogue-book 已只渲染当前 1 页（390 宽单页模式）；无 `#booths .booth-directory-rich` |
+| 05-live-poster | 不适用 | 单页模板，按设计没有摊位目录页/共享 box |
+| 06-band-live | 不适用 | 同上 |
+| 07-tea-party | 不适用 | 同上 |
+| 08-birthday | 不适用 | 同上 |
+
+`quality/tests/directory-page-only-templates.spec.mjs` 以首屏即 gated 实测 01/02/03：
+只挂 16 摊位卡、切制品 20 卡、跨 80 制品唯一搜索、心愿加1、收藏筛选只留1卡、
+`__oeDirectoryReveal` 到末页 b39 只剩8卡并打开摊位详情；03 另测 A 区筛选跨 booths
+第2页4卡、products 两页20卡、清回全部，街标 `.cm-booth-street` 在重绘后仍在。
+`directory-model.test.mjs` 断言模型 JSON 中没有 `<article>`、没有对象值，且索引/筛选正确。
+
+## 真实性能测量（本地 Chromium，1× 3 轮中位数，2026-12-25）
+
+脚本：`quality/scripts/measure-page-only.mjs` → `tools/page-only-performance-probe.json`
+（详情含每轮原始值和每步 `syncMs/settleMs/longTaskMs`）。
+
+方法：390×844 headless Chromium，template 01 preview，真实 visitor runtime；每个制品一个
+本地 HTTP 128×128 PNG（脚本生成，非 data URI），记录实际图片请求；每个 mode/tier 3 个
+全新 context、交替先后顺序并另有 warmup；从首屏 gated（`oeDirectoryPageOnly=1`）加载。
+`wallMs` 为预览页开始导航到 visitorReady 的墙钟；heap 为 CDP forced-GC 后
+`Runtime.getHeapUsage.usedSize`；Long Tasks 来自 PerformanceObserver；交互 `syncMs`
+为 dispatch click/input 到同步 handler（含当页 innerHTML 重建）返回、尚未等 rAF 的耗时。
+
+| 规模（摊/制品） | 模式 | wall ms | DOM 节点 | 初始 heap MB | Long Tasks 数 / 合计 ms | products tab sync ms | 唯一搜索 sync ms | 收藏筛选 sync ms | 心愿 sync ms | 下一页 sync ms |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| 50 / 300 | 基线 | 303 | 4,083 | 4.0 | 0 / 0 | 0.7 | 0.7 | 0.5 | 1.3 | 2.0 |
+| 50 / 300 | page-only | **275** | **709** | **3.9** | 0 / 0 | 1.1 | 0.7 | 0.5 | 0.7 | 2.1 |
+| 300 / 3,000 | 基线 | 538 | 33,833 | 7.5 | 2 / 294 | 6.2 | 5.3 | 5.5 | 12.6 | 6.7 |
+| 300 / 3,000 | page-only | **304** | **709** | **6.2** | **0 / 0** | **1.5** | **1.1** | **0.8** | **1.2** | **2.3** |
+| 500 / 10,000 | 基线 | 1,293 | 106,033 | 14.5 | 6 / 1,198 | 29.4 | 26.8 | 24.6 | 50.8 | 27.4 |
+| 500 / 10,000 | page-only | **362** | **709** | **12.0** | **0 / 0** | **2.1** | **1.8** | **1.3** | **2.9** | **2.8** |
+
+原始 JSON 还含 openBooths / clearFilters / switchBooths 等每一步的 `syncMs`、`settleMs` 和
+`longTaskMs`；上表只列能区分两种模式的主要同步交互。
+
+- 极端档墙钟 −72.0%、DOM 节点 −99.3%、forced-GC heap −17.2%，Long Tasks 6→0；
+  50/300 档次指标低于 2ms 的差异视为测量噪声，不作为收益结论。
+- 两种模式首屏图片请求均为 **0**（目录在隐藏子页），切到 products 后均为 **20**；
+  gated 没有多请求图片，基线也没有因全部节点而额外请求离屏懒图。
+- 边界：这是本地桌面机上的 headless Chromium、loopback 小图、合成数据，不等同低端手机/
+  生产网络/真实大图解码；heap 是 forced-GC JS heap，不含原生/GPU 峰值；Long Task
+  只覆盖 ≥50ms 的条目。“真实测量”证明了方向与量级，不是线上 SLA，也未跑 04 的专属
+  画册性能或编辑器低端设备手感。
+
+**当前决定：继续保持 gated，不默认启用。** 共享目录的模型化/定位/导出/回归已通过本地
+证据；但 04–08 没有共享目录可验收，生产移动端与真实大图/远程网络尚未验证，所以不把
+本地极端档收益当作全量生产收益。候选默认路径需再补生产/低端设备实测与 04 画册专项。

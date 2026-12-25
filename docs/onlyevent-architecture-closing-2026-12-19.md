@@ -2153,3 +2153,31 @@
 
 - 全检初跑typecheck发现store.model未入初始化类型、reveal target缺id注解、export Element.__oeDirectoryExpand类型错；修复为cards/model同一字面量、@type reveal回调、export节点转any。重build visitor runtime；prototype spec2 passed。
 - 完整quality npm run check exit0：unit234 passed；browser **457 passed**（117/112/114/114），16.3min；CSS baseline/patch/dup/typecheck均OK。page-only仍gated未默认启用、未部署生产。
+## 211. 真正目录数据模型 · 移除全量分离节点 store（2026-12-25，仍 gated）
+
+- 新增 `studio/renderer/directory-model.js` 纯记录：`{view,index,boothId/productId,boothIndex/productIndex,search,street}`；从 ProjectDocument 的 `state.booths[].products[]` 构建，不含 DOM 节点/事件/HTML。搜索、收藏/心愿、街区分组、跨页 reveal 全读模型；`__oeDirectoryPagingStore` 彻底移除。
+- `createBoothDirectory` 改为保存 `__oeDirectorySource={model,render,grids,afterRender}`，`render(view,index,wish)` 才用原始 state + template adapter 生成当卡 HTML并按 wish 生成收藏状态。gated 初始化不再先生成全部卡；paint/搜索/分页/切 tab/心愿只重写当前页16或20张。默认未 opt-in 路径仍全量DOM+hidden。
+- `paintDirectory` 写回后按当前 wish 重套 `[data-favorite-booth]/[data-wishlist-product]` 状态，修复“心愿加入后重绘又变未加入”；独立导出页没有模板 renderer/项目 state，故导出 expand 后首次 paint 的 fallback 仅从完整 DOM 的 dataset/outerHTML 建记录和字符串模板（不保留节点引用），仍按当页写 grid；已用新浏览器页导出验证。
+- 街区筛选并入模型：`visibleDirectoryPage` 增加可选末参 `streetFilter`；`applyStreetFilter` 只写 `data-directory-street-filter` 并走 `_applyDirectory`，因此切 booths 页/切 products tab 后筛选仍在，reset 清掉它；无街区栏的 01/02 不受影响。visitorBody 导出快照重置此筛选和街区栏 active。
+- 新增实验 opt-in gate `?oeDirectoryPageOnly=1`（editor/preview iframe 转发），只供探针/验收在首屏开启 gated；无参数且无 `data-directory-page-only=1` 时默认完全不变。**仍不默认启用。**
+## 212. 编辑器剩余入口接入 gated 跨页 reveal（2026-12-25）
+
+- 新增 `OE_REVEAL_DIRECTORY`（`revealDirectoryCommand`，共享 editor-messages）：只在**用户明确点击右侧列表条目**时发送——摊位列表行在 `studio-collection-panel` 的点击处理器里发送；制品管理器的制品行在 `inspectors/product.js` 的 `[data-booth-product-open]` 点击处理器里发送。未放在通用 `product()` / `openCollectionManager()` 中：那会在 Spotlight/Tile 打开制品编辑器时把预览从首页强跳到 booths 页（被既有 `template-03-unified` 回归捕获并修正）。历史恢复等程序性重开不走 reveal。
+- renderer `revealDirectoryItem`：先 `router.showPage('booths')`；目标已在当前可见 DOM 时只滚动，不改筛选；否则调用 page-only `__oeDirectoryReveal({view,id,reset:true})`，清冲突搜索/收藏/摊位/街区筛选并定位。编辑器内 spotlight/探索 booth 链接、visitor `a[data-booth-id]`/spotlight、goBooths 的 boothId 分支都接统一 reveal。
+- app 组合入口已还原到 264 行/61 imports 上限内；编辑器逻辑搬入已有模块，无新模板/编辑器分支。
+## 213. 八模板 gated 验收补全（2026-12-25）
+
+- 修正 `probe-page-only-templates.mjs`：等 visitor feature/04 catalogue-book 挂载后计数，不再用未加载时的0卡误判。结果 `tools/page-only-template-probe.json`：01/02/03 共享目录 40摊/80制品，各从120全卡降到16卡（DOM 1613→709 / 1727→743 / 1525→493）；04是专属 catalogue-book 且只渲染当前1页，无共享 box；05–08单页设计无摊位目录/共享 box。这四/五套明确标 `not-applicable`，不冒充已验证共享路径。
+- 新增 `directory-page-only-templates.spec.mjs`：01/02/03从首屏 query 门控生效；首次16、products20、唯一搜索 p39b、心愿/收藏筛选、reveal 末页 b39 8卡、摊位详情，pass。03额外验证街区 A 区跨 booths 16→4、products 20/页、切 tab 仍保留、清全部恢复，重绘后街标仍在。
+- 新增 `directory-model.test.mjs`：模型JSON无 `<article>`/对象字段，records索引/搜索/街区分组正确。model/type契约同步更新。
+## 214. 真实性能测量（本地 Chromium 3轮中位数，2026-12-25）
+
+- 新 `quality/scripts/measure-page-only.mjs` + `tools/page-only-performance-probe.json`：真实 visitor runtime、390×844 headless Chromium、每个制品本地HTTP 128px PNG、3个全新 context/档（交替先后+ warmup），从首屏 `oeDirectoryPageOnly=1` 开启；CDP forced-GC heap、LongTasks、实际 image requests、交互 dispatch→handler同步耗时。
+- 500摊/10000制品：墙钟1293→362ms(−72.0%)、DOM 106033→709(−99.3%)、forced-GC JS heap 14.5→12.0MB(−17.2%)、LongTasks 6条/1198ms→0；products tab 29.4→2.1ms、唯一搜索26.8→1.8ms、收藏筛选24.6→1.3ms、心愿50.8→2.9ms、下一页27.4→2.8ms。300/3000：墙钟538→304ms(−43.5%)、DOM33833→709、heap7.5→6.2MB、LongTasks2/294ms→0；50/300只有小幅/噪声级差异。两模式首屏图片请求均0、切products后均20（实际懒图请求未增）。
+- 边界：本地桌面CPU/headless、loopback小图、合成数据，不等于低端手机/远程网络/真实大图解码；heap非原生/GPU峰值。**决定：继续 gated，不默认启用**；需生产/低端设备复测和04画册专项后再评估。
+## 215. 最终态完整门禁（2026-12-25，retries=0）
+
+- 质量门禁逐项 exit0：architecture（app.js 264 行/61 imports 上限内）、css:ratchet、css:baseline:check（16 snapshots/15 layers）、css:patch-audit:check（0/0/0）、dup:check（830 functions/0 dup）、6 个 typecheck、contract、unit（**236 passed / 0 failed**，含新增 directory-model 2 条）、`build-visitor-runtime.mjs --check`（83249 bytes/25 modules；trimmed 8 套，split 同步）。
+- 浏览器回归最终态 `--workers=1 --retries=0` 分片全通过：shard1 **120**、shard2 **115**、shard3 **114**、shard4 **114**，合计 **463 passed / 0 failed**。新增 page-only 用例为 prototype spec 4 条 + 三模板首屏验收/街区筛选 4 条 + unit model 2 条；旧基线 457 条全部保留。
+- 过程记录：首轮曾捕获真实回归——通用 `product()`/`openCollectionManager()` 内发 reveal 会把 03 Spotlight 编辑从首页强跳到 booths 页，已改为仅用户点击侧栏摊位行/制品管理器行时发送；`template-03-unified`、目录 prototype 复测通过，shard3 重跑 114 passed。另有一次既有 `design-distinct` 媒体检查时序超时，单独与 shard1 最终重跑均通过（未改该用例）。shard1 首次 119+1 失败、重跑 120；最终分片统计以所有最终态重跑为准。
+- **部署状态：未部署生产、未默认启用 page-only**；改动只在工作区/分支提交供审阅。仍需真实生产/低端设备、真实大图/远程网络与 04 专属画册专项后再决定是否默认启用。

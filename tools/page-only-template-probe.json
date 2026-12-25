@@ -1,91 +1,145 @@
 {
   "generatedBy": "quality/scripts/probe-page-only-templates.mjs",
-  "environment": "local Chromium 390x844 preview; 40 synthetic booths / 80 products, entry animation disabled; page-only enabled after baseline",
+  "environment": "local Chromium 390x844 preview; 40 synthetic booths / 80 products, entry animation disabled; shared directory gated only after the baseline snapshot",
   "rows": [
     {
       "id": "01-ip-only",
+      "acceptance": "shared-directory-page-only",
       "before": {
         "nodes": 1613,
         "cards": 120,
-        "directory": true
+        "directory": true,
+        "catalogueBook": false,
+        "cataloguePages": 0,
+        "catalogueCuts": 0,
+        "catalogueWorks": 0
       },
       "after": {
         "nodes": 709,
         "cards": 16,
         "visible": 16,
-        "page": "1"
+        "page": "1",
+        "modelBooths": 40,
+        "modelProducts": 80,
+        "hasNodeStore": false
       }
     },
     {
       "id": "02-scrapbook",
+      "acceptance": "shared-directory-page-only",
       "before": {
         "nodes": 1727,
         "cards": 120,
-        "directory": true
+        "directory": true,
+        "catalogueBook": false,
+        "cataloguePages": 0,
+        "catalogueCuts": 0,
+        "catalogueWorks": 0
       },
       "after": {
         "nodes": 743,
         "cards": 16,
         "visible": 16,
-        "page": "1"
+        "page": "1",
+        "modelBooths": 40,
+        "modelProducts": 80,
+        "hasNodeStore": false
       }
     },
     {
       "id": "03-creator-market",
+      "acceptance": "shared-directory-page-only",
       "before": {
         "nodes": 1525,
         "cards": 120,
-        "directory": true
+        "directory": true,
+        "catalogueBook": false,
+        "cataloguePages": 0,
+        "catalogueCuts": 0,
+        "catalogueWorks": 0
       },
       "after": {
         "nodes": 493,
         "cards": 16,
         "visible": 16,
-        "page": "1"
+        "page": "1",
+        "modelBooths": 40,
+        "modelProducts": 80,
+        "hasNodeStore": false
       }
     },
     {
       "id": "04-creator-catalogue",
+      "acceptance": "not-applicable",
+      "reason": "dedicated catalogue-book already renders only the current browser spread; no shared booth-directory box exists",
       "before": {
         "nodes": 73,
         "cards": 0,
-        "directory": false
+        "directory": false,
+        "catalogueBook": true,
+        "cataloguePages": 1,
+        "catalogueCuts": 0,
+        "catalogueWorks": 0
       },
       "after": null
     },
     {
       "id": "05-live-poster",
+      "acceptance": "not-applicable",
+      "reason": "single-page template intentionally has no booth directory page or shared directory box",
       "before": {
         "nodes": 377,
         "cards": 0,
-        "directory": false
+        "directory": false,
+        "catalogueBook": false,
+        "cataloguePages": 0,
+        "catalogueCuts": 0,
+        "catalogueWorks": 0
       },
       "after": null
     },
     {
       "id": "06-band-live",
+      "acceptance": "not-applicable",
+      "reason": "single-page template intentionally has no booth directory page or shared directory box",
       "before": {
         "nodes": 420,
         "cards": 0,
-        "directory": false
+        "directory": false,
+        "catalogueBook": false,
+        "cataloguePages": 0,
+        "catalogueCuts": 0,
+        "catalogueWorks": 0
       },
       "after": null
     },
     {
       "id": "07-tea-party",
+      "acceptance": "not-applicable",
+      "reason": "single-page template intentionally has no booth directory page or shared directory box",
       "before": {
         "nodes": 455,
         "cards": 0,
-        "directory": false
+        "directory": false,
+        "catalogueBook": false,
+        "cataloguePages": 0,
+        "catalogueCuts": 0,
+        "catalogueWorks": 0
       },
       "after": null
     },
     {
       "id": "08-birthday",
+      "acceptance": "not-applicable",
+      "reason": "single-page template intentionally has no booth directory page or shared directory box",
       "before": {
         "nodes": 471,
         "cards": 0,
-        "directory": false
+        "directory": false,
+        "catalogueBook": false,
+        "cataloguePages": 0,
+        "catalogueCuts": 0,
+        "catalogueWorks": 0
       },
       "after": null
     }

@@ -58,6 +58,37 @@ test('page-only directory prototype keeps full search, tabs, wishlist and booth 
   await expect(frame.locator('#booths [data-directory-card][data-kind="booth"]')).toHaveAttribute('data-booth-id','b99');
 });
 
+test('page-only opt-in applies before the first directory paint and keeps only a data model',async({page})=>{
+  const key='oe-preview-state:01-ip-only:page-only-first-paint';
+  await page.goto('/studio/render.html');
+  await page.evaluate(async key=>{
+    const mod=await import('/studio/templates/01-ip-only.js?v=page-only-first-paint');
+    const state=structuredClone(mod.template01.defaults);
+    state.entryAnimation={...state.entryAnimation,enabled:false};
+    state.booths=Array.from({length:100},(_,i)=>({id:'b'+i,no:'A'+String(i+1).padStart(3,'0'),name:'首屏社团 '+i,logo:'',type:'同人',intro:'介绍 '+i,products:[{id:'p'+i,name:'首屏制品 '+i,tag:'测试',price:'¥10',note:'',image:''}]}));
+    localStorage.setItem(key,JSON.stringify(state));
+  },key);
+  await page.goto('/studio/preview.html?template=01-ip-only&project=page-only-first-paint&oeDirectoryPageOnly=1');
+  const frame=page.frameLocator('#previewFrame');
+  await expect.poll(()=>frame.locator('html').evaluate(el=>el.dataset.oeVisitorReady)).toBe('1');
+  await frame.locator('a[data-page-link="booths"]').first().evaluate(el=>el.click());
+  await expect(frame.locator('#booths')).toBeVisible();
+  await expect(frame.locator('#booths [data-directory-card]')).toHaveCount(16);
+  const model=await frame.locator('body').evaluate(()=>{
+    const box=document.querySelector('#booths .booth-directory-rich'),source=box.__oeDirectorySource;
+    return {pageOnly:box.dataset.directoryPageOnly,keys:Object.keys(source).sort(),booths:source.model.booths.length,products:source.model.products.length,productRecord:source.model.products[77],hasNodeStore:Object.hasOwn(box,'__oeDirectoryPagingStore'),modelHasMarkup:JSON.stringify(source.model).includes('<article')};
+  });
+  expect(model).toEqual({
+    pageOnly:'1',keys:['afterRender','grids','model','render'],booths:100,products:100,
+    productRecord:{view:'products',index:77,boothId:'b77',productId:'p77',boothIndex:77,productIndex:0,street:'A 区',search:'首屏制品 77 测试'},
+    hasNodeStore:false,modelHasMarkup:false
+  });
+  expect(await frame.locator('body').evaluate(()=>{
+    const source=document.querySelector('#booths .booth-directory-rich').__oeDirectorySource;
+    return typeof source.render==='function'&&Object.values(source.grids).every(grid=>grid instanceof Element);
+  })).toBe(true);
+});
+
 test('page-only editor prototype reveals last-page booth and preserves inline editability after rerender',async({page,browser})=>{
   const key='onlyevent-studio-v8:01-ip-only:iframe';
   await page.goto('/studio/render.html');
@@ -117,6 +148,49 @@ test('page-only editor prototype reveals last-page booth and preserves inline ed
     await visitor.locator('#booths [data-directory-search]').fill('编辑制品 99');
     await expect(visitor.locator('#booths [data-directory-card]')).toHaveCount(1);
     await expect(visitor.locator('#booths [data-directory-card][data-product-id="p99"]')).toBeAttached();
+    await visitor.locator('#booths [data-wishlist-product]').click();
+    await expect(visitor.locator('#booths [data-wishlist-product]')).toHaveText('★ 已加入');
+    await expect(visitor.locator('#booths [data-wishlist-count]')).toHaveText('1');
+    const standaloneDirectory=await visitor.locator('body').evaluate(()=>{
+      const box=document.querySelector('#booths .booth-directory-rich'),source=box.__oeDirectorySource;
+      return {booths:source.model.booths.length,products:source.model.products.length,hasNodeStore:Object.hasOwn(box,'__oeDirectoryPagingStore'),renderIsFunction:typeof source.render==='function'};
+    });
+    expect(standaloneDirectory).toEqual({booths:100,products:100,hasNodeStore:false,renderIsFunction:true});
   }finally{await visitor.close()}
   expect(errors).toEqual([]);
+});
+
+test('page-only editor sidebar selection reveals an off-page booth and its product',async({page})=>{
+  const key='onlyevent-studio-v8:01-ip-only:iframe';
+  await page.goto('/studio/render.html');
+  await page.evaluate(async key=>{
+    const mod=await import('/studio/templates/01-ip-only.js?v=page-only-sidebar-reveal');
+    const state=structuredClone(mod.template01.defaults);
+    state.entryAnimation={...state.entryAnimation,enabled:false};
+    state.booths=Array.from({length:100},(_,i)=>({id:'b'+i,no:'A'+String(i+1).padStart(3,'0'),name:'侧栏社团 '+i,logo:'',type:'同人',intro:'介绍 '+i,products:[{id:'p'+i,name:'侧栏制品 '+i,tag:'测试',price:'¥10',note:'',image:''}]}));
+    localStorage.setItem(key,JSON.stringify(state));
+  },key);
+  await page.goto('/studio/');
+  const frame=page.frameLocator('#liveFrame');
+  await expect(frame.locator('.hero')).toBeVisible();
+  await page.locator('.page-nav [data-page="booths"]').click();
+  await expect(frame.locator('#booths [data-directory-search]')).toBeVisible();
+  await frame.locator('body').evaluate(()=>{
+    const box=document.querySelector('#booths .booth-directory-rich');box.dataset.directoryPageOnly='1';
+    box.querySelector('[data-directory-search]').dispatchEvent(new Event('input',{bubbles:true}));
+  });
+  await expect(frame.locator('#booths [data-directory-card]')).toHaveCount(16);
+  await page.locator('[data-page-content-manager="booths"]').click();
+  await page.locator('#contentListPanel [data-open-item="99"]').click();
+  await expect(page.locator('#inspector [data-key="name"]')).toHaveValue('侧栏社团 99');
+  await expect(frame.locator('#booths [data-directory-card][data-kind="booth"]')).toHaveCount(4);
+  await expect(frame.locator('#booth-b99')).toBeAttached();
+  await expect(frame.locator('[data-oe-field="booths.99.name"]')).toHaveText('侧栏社团 99');
+
+  await page.locator('#inspector [data-booth-products-manage]').click();
+  await page.locator('#inspector [data-booth-product-open="0"]').click();
+  await expect(page.locator('#inspector [data-direct-product-key="name"]')).toHaveValue('侧栏制品 99');
+  await expect(frame.locator('#booths [data-directory-card][data-kind="product"]')).toHaveCount(20);
+  await expect(frame.locator('#booths [data-directory-card][data-product-id="p99"]')).toBeAttached();
+  await expect(frame.locator('[data-oe-field="booths.99.products.0.name"]')).toHaveText('侧栏制品 99');
 });

@@ -133,7 +133,7 @@ body.embed .pv-bar{display:none}
       fail.style.display = 'block';
     }
   }
-  frame.src = '/studio/render.html?template=' + encodeURIComponent(template) + '&project=' + encodeURIComponent(project) + '&visitorPreview=1';
+  frame.src = '/studio/render.html?template=' + encodeURIComponent(template) + '&project=' + encodeURIComponent(project) + '&visitorPreview=1' + (query.get('oeDirectoryPageOnly') === '1' ? '&oeDirectoryPageOnly=1' : '');
 </script>
 </body>
 </html>

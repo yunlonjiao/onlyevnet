@@ -1,0 +1,2419 @@
+{
+  "generatedBy": "quality/scripts/measure-page-only.mjs",
+  "environment": "Local headless Chromium 390x844, template 01 preview, real visitor runtime with 128px locally generated PNG network images; 3 fresh-context iterations after warmup, alternating baseline/page-only order; gated with oeDirectoryPageOnly=1 from first paint",
+  "limitations": [
+    "Local desktop CPU/headless Chromium, not a low-end phone",
+    "Local loopback image responses; not real remote latency or production image sizes",
+    "Heap is Chromium Runtime.getHeapUsage after forced GC; not native memory/GPU peak",
+    "Long Tasks only include PerformanceObserver longtask entries (50ms+)"
+  ],
+  "iterations": 3,
+  "warmupRuns": 0,
+  "summary": [
+    {
+      "tier": "small-only",
+      "booths": 50,
+      "products": 300,
+      "modes": {
+        "baseline": {
+          "runs": 3,
+          "wallMs": 303,
+          "domNodes": 4083,
+          "cards": 350,
+          "heapInitialAfterGC_MB": 4,
+          "heapFinalAfterGC_MB": 4.1,
+          "longTaskTotal": 0,
+          "longTaskTotalMs": 0,
+          "imageRequestsInitial": 0,
+          "imageRequestsAfterProducts": 20,
+          "interactions": {
+            "openBooths": {
+              "syncMs": 0.6,
+              "settleMs": 26.4,
+              "longTaskMs": 0
+            },
+            "switchProducts": {
+              "syncMs": 0.7,
+              "settleMs": 26.8,
+              "longTaskMs": 0
+            },
+            "searchUnique": {
+              "syncMs": 0.7,
+              "settleMs": 10.7,
+              "longTaskMs": 0
+            },
+            "wishlist": {
+              "syncMs": 1.3,
+              "settleMs": 27.1,
+              "longTaskMs": 0
+            },
+            "savedFilter": {
+              "syncMs": 0.5,
+              "settleMs": 28.2,
+              "longTaskMs": 0
+            },
+            "clearFilters": {
+              "syncMs": 3.2,
+              "settleMs": 27.6,
+              "longTaskMs": 0
+            },
+            "switchBooths": {
+              "syncMs": 0.7,
+              "settleMs": 28.5,
+              "longTaskMs": 0
+            },
+            "nextPage": {
+              "syncMs": 2,
+              "settleMs": 28.3,
+              "longTaskMs": 0
+            }
+          }
+        },
+        "page-only": {
+          "runs": 3,
+          "wallMs": 275,
+          "domNodes": 709,
+          "cards": 16,
+          "heapInitialAfterGC_MB": 3.9,
+          "heapFinalAfterGC_MB": 4,
+          "longTaskTotal": 0,
+          "longTaskTotalMs": 0,
+          "imageRequestsInitial": 0,
+          "imageRequestsAfterProducts": 20,
+          "interactions": {
+            "openBooths": {
+              "syncMs": 0.5,
+              "settleMs": 32.6,
+              "longTaskMs": 0
+            },
+            "switchProducts": {
+              "syncMs": 1.1,
+              "settleMs": 27.7,
+              "longTaskMs": 0
+            },
+            "searchUnique": {
+              "syncMs": 0.7,
+              "settleMs": 5.8,
+              "longTaskMs": 0
+            },
+            "wishlist": {
+              "syncMs": 0.7,
+              "settleMs": 28,
+              "longTaskMs": 0
+            },
+            "savedFilter": {
+              "syncMs": 0.5,
+              "settleMs": 29.6,
+              "longTaskMs": 0
+            },
+            "clearFilters": {
+              "syncMs": 3.2,
+              "settleMs": 29.5,
+              "longTaskMs": 0
+            },
+            "switchBooths": {
+              "syncMs": 0.9,
+              "settleMs": 29,
+              "longTaskMs": 0
+            },
+            "nextPage": {
+              "syncMs": 2.1,
+              "settleMs": 28.3,
+              "longTaskMs": 0
+            }
+          }
+        }
+      },
+      "deltas": {
+        "wallMsPercent": -9.2,
+        "domNodesPercent": -82.6,
+        "heapInitialAfterGCPercent": -2.5,
+        "productTabSyncPercent": 57.1,
+        "searchSyncPercent": 0,
+        "nextPageSyncPercent": 5
+      }
+    },
+    {
+      "tier": "large-only",
+      "booths": 300,
+      "products": 3000,
+      "modes": {
+        "baseline": {
+          "runs": 3,
+          "wallMs": 538,
+          "domNodes": 33833,
+          "cards": 3300,
+          "heapInitialAfterGC_MB": 7.5,
+          "heapFinalAfterGC_MB": 7.6,
+          "longTaskTotal": 2,
+          "longTaskTotalMs": 294,
+          "imageRequestsInitial": 0,
+          "imageRequestsAfterProducts": 20,
+          "interactions": {
+            "openBooths": {
+              "syncMs": 4.1,
+              "settleMs": 17.8,
+              "longTaskMs": 0
+            },
+            "switchProducts": {
+              "syncMs": 6.2,
+              "settleMs": 18.1,
+              "longTaskMs": 0
+            },
+            "searchUnique": {
+              "syncMs": 5.3,
+              "settleMs": 11,
+              "longTaskMs": 0
+            },
+            "wishlist": {
+              "syncMs": 12.6,
+              "settleMs": 20,
+              "longTaskMs": 0
+            },
+            "savedFilter": {
+              "syncMs": 5.5,
+              "settleMs": 14.5,
+              "longTaskMs": 0
+            },
+            "clearFilters": {
+              "syncMs": 12,
+              "settleMs": 14.7,
+              "longTaskMs": 0
+            },
+            "switchBooths": {
+              "syncMs": 4.8,
+              "settleMs": 17.3,
+              "longTaskMs": 0
+            },
+            "nextPage": {
+              "syncMs": 6.7,
+              "settleMs": 17.2,
+              "longTaskMs": 0
+            }
+          }
+        },
+        "page-only": {
+          "runs": 3,
+          "wallMs": 304,
+          "domNodes": 709,
+          "cards": 16,
+          "heapInitialAfterGC_MB": 6.2,
+          "heapFinalAfterGC_MB": 6.3,
+          "longTaskTotal": 0,
+          "longTaskTotalMs": 0,
+          "imageRequestsInitial": 0,
+          "imageRequestsAfterProducts": 20,
+          "interactions": {
+            "openBooths": {
+              "syncMs": 0.7,
+              "settleMs": 30.6,
+              "longTaskMs": 0
+            },
+            "switchProducts": {
+              "syncMs": 1.5,
+              "settleMs": 27.7,
+              "longTaskMs": 0
+            },
+            "searchUnique": {
+              "syncMs": 1.1,
+              "settleMs": 3.6,
+              "longTaskMs": 0
+            },
+            "wishlist": {
+              "syncMs": 1.2,
+              "settleMs": 29.3,
+              "longTaskMs": 0
+            },
+            "savedFilter": {
+              "syncMs": 0.8,
+              "settleMs": 29.4,
+              "longTaskMs": 0
+            },
+            "clearFilters": {
+              "syncMs": 3.5,
+              "settleMs": 28.8,
+              "longTaskMs": 0
+            },
+            "switchBooths": {
+              "syncMs": 1,
+              "settleMs": 27.5,
+              "longTaskMs": 0
+            },
+            "nextPage": {
+              "syncMs": 2.3,
+              "settleMs": 28.5,
+              "longTaskMs": 0
+            }
+          }
+        }
+      },
+      "deltas": {
+        "wallMsPercent": -43.5,
+        "domNodesPercent": -97.9,
+        "heapInitialAfterGCPercent": -17.3,
+        "productTabSyncPercent": -75.8,
+        "searchSyncPercent": -79.2,
+        "nextPageSyncPercent": -65.7
+      }
+    },
+    {
+      "tier": "extreme",
+      "booths": 500,
+      "products": 10000,
+      "modes": {
+        "baseline": {
+          "runs": 3,
+          "wallMs": 1293,
+          "domNodes": 106033,
+          "cards": 10500,
+          "heapInitialAfterGC_MB": 14.5,
+          "heapFinalAfterGC_MB": 17.9,
+          "longTaskTotal": 6,
+          "longTaskTotalMs": 1198,
+          "imageRequestsInitial": 0,
+          "imageRequestsAfterProducts": 20,
+          "interactions": {
+            "openBooths": {
+              "syncMs": 13.3,
+              "settleMs": 28,
+              "longTaskMs": 0
+            },
+            "switchProducts": {
+              "syncMs": 29.4,
+              "settleMs": 46.6,
+              "longTaskMs": 0
+            },
+            "searchUnique": {
+              "syncMs": 26.8,
+              "settleMs": 38.7,
+              "longTaskMs": 0
+            },
+            "wishlist": {
+              "syncMs": 50.8,
+              "settleMs": 72.6,
+              "longTaskMs": 61
+            },
+            "savedFilter": {
+              "syncMs": 24.6,
+              "settleMs": 38.1,
+              "longTaskMs": 0
+            },
+            "clearFilters": {
+              "syncMs": 58.4,
+              "settleMs": 62.5,
+              "longTaskMs": 58
+            },
+            "switchBooths": {
+              "syncMs": 21.7,
+              "settleMs": 35.6,
+              "longTaskMs": 0
+            },
+            "nextPage": {
+              "syncMs": 27.4,
+              "settleMs": 30.9,
+              "longTaskMs": 0
+            }
+          }
+        },
+        "page-only": {
+          "runs": 3,
+          "wallMs": 362,
+          "domNodes": 709,
+          "cards": 16,
+          "heapInitialAfterGC_MB": 12,
+          "heapFinalAfterGC_MB": 12.1,
+          "longTaskTotal": 0,
+          "longTaskTotalMs": 0,
+          "imageRequestsInitial": 0,
+          "imageRequestsAfterProducts": 20,
+          "interactions": {
+            "openBooths": {
+              "syncMs": 0.6,
+              "settleMs": 27,
+              "longTaskMs": 0
+            },
+            "switchProducts": {
+              "syncMs": 2.1,
+              "settleMs": 26.9,
+              "longTaskMs": 0
+            },
+            "searchUnique": {
+              "syncMs": 1.8,
+              "settleMs": 7.2,
+              "longTaskMs": 0
+            },
+            "wishlist": {
+              "syncMs": 2.9,
+              "settleMs": 28.4,
+              "longTaskMs": 0
+            },
+            "savedFilter": {
+              "syncMs": 1.3,
+              "settleMs": 29.3,
+              "longTaskMs": 0
+            },
+            "clearFilters": {
+              "syncMs": 4.4,
+              "settleMs": 29.8,
+              "longTaskMs": 0
+            },
+            "switchBooths": {
+              "syncMs": 1.4,
+              "settleMs": 28.4,
+              "longTaskMs": 0
+            },
+            "nextPage": {
+              "syncMs": 2.8,
+              "settleMs": 28.8,
+              "longTaskMs": 0
+            }
+          }
+        }
+      },
+      "deltas": {
+        "wallMsPercent": -72,
+        "domNodesPercent": -99.3,
+        "heapInitialAfterGCPercent": -17.2,
+        "productTabSyncPercent": -92.9,
+        "searchSyncPercent": -93.3,
+        "nextPageSyncPercent": -89.8
+      }
+    }
+  ],
+  "rows": [
+    {
+      "tier": "small-only",
+      "booths": 50,
+      "products": 300,
+      "mode": "baseline",
+      "iteration": 0,
+      "inputBytes": 44837,
+      "wallMs": 312,
+      "initial": {
+        "navLoadMs": 6,
+        "domNodes": 4083,
+        "cards": 350,
+        "images": 300,
+        "imageRequests": 0,
+        "longTasks": 0,
+        "longTaskTotalMs": 0,
+        "longTaskMaxMs": 0,
+        "pageOnly": "",
+        "sourceModel": {
+          "booths": 50,
+          "products": 300
+        }
+      },
+      "heapInitialAfterGCMB": 4,
+      "interactions": {
+        "openBooths": {
+          "syncMs": 0.6,
+          "ms": 27.7,
+          "longTasks": 0,
+          "longTaskMs": 0,
+          "cards": 350,
+          "visibleCards": 316,
+          "page": "1"
+        },
+        "switchProducts": {
+          "syncMs": 0.7,
+          "ms": 27.2,
+          "longTasks": 0,
+          "longTaskMs": 0,
+          "cards": 350,
+          "visibleCards": 36,
+          "page": "1"
+        },
+        "searchUnique": {
+          "syncMs": 0.7,
+          "ms": 3,
+          "longTasks": 0,
+          "longTaskMs": 0,
+          "cards": 350,
+          "visibleCards": 17,
+          "page": "1"
+        },
+        "wishlist": {
+          "syncMs": 1.4,
+          "ms": 26.6,
+          "longTasks": 0,
+          "longTaskMs": 0,
+          "cards": 350,
+          "visibleCards": 17,
+          "page": "1"
+        },
+        "savedFilter": {
+          "syncMs": 0.6,
+          "ms": 28.2,
+          "longTasks": 0,
+          "longTaskMs": 0,
+          "cards": 350,
+          "visibleCards": 16,
+          "page": "1"
+        },
+        "clearFilters": {
+          "syncMs": 3.2,
+          "ms": 28,
+          "longTasks": 0,
+          "longTaskMs": 0,
+          "cards": 350,
+          "visibleCards": 36,
+          "page": "1"
+        },
+        "switchBooths": {
+          "syncMs": 0.6,
+          "ms": 28.8,
+          "longTasks": 0,
+          "longTaskMs": 0,
+          "cards": 350,
+          "visibleCards": 36,
+          "page": "1"
+        },
+        "nextPage": {
+          "syncMs": 2,
+          "ms": 28.7,
+          "longTasks": 0,
+          "longTaskMs": 0,
+          "cards": 350,
+          "visibleCards": 36,
+          "page": "2"
+        }
+      },
+      "imageRequestsInitial": 0,
+      "imageRequestsAfterProducts": 20,
+      "imageRequestsTotal": 21,
+      "final": {
+        "domNodes": 4083,
+        "cards": 350,
+        "images": 300,
+        "view": "booths",
+        "page": "2"
+      },
+      "heapFinalAfterGCMB": 4.1,
+      "longTaskTotal": 0,
+      "longTaskTotalMs": 0,
+      "errors": []
+    },
+    {
+      "tier": "small-only",
+      "booths": 50,
+      "products": 300,
+      "mode": "page-only",
+      "iteration": 0,
+      "inputBytes": 44837,
+      "wallMs": 286,
+      "initial": {
+        "navLoadMs": 5,
+        "domNodes": 709,
+        "cards": 16,
+        "images": 0,
+        "imageRequests": 0,
+        "longTasks": 0,
+        "longTaskTotalMs": 0,
+        "longTaskMaxMs": 0,
+        "pageOnly": "1",
+        "sourceModel": {
+          "booths": 50,
+          "products": 300
+        }
+      },
+      "heapInitialAfterGCMB": 3.9,
+      "interactions": {
+        "openBooths": {
+          "syncMs": 0.5,
+          "ms": 32.9,
+          "longTasks": 0,
+          "longTaskMs": 0,
+          "cards": 16,
+          "visibleCards": 16,
+          "page": "1"
+        },
+        "switchProducts": {
+          "syncMs": 1.1,
+          "ms": 27.7,
+          "longTasks": 0,
+          "longTaskMs": 0,
+          "cards": 20,
+          "visibleCards": 20,
+          "page": "1"
+        },
+        "searchUnique": {
+          "syncMs": 0.7,
+          "ms": 11.3,
+          "longTasks": 0,
+          "longTaskMs": 0,
+          "cards": 1,
+          "visibleCards": 1,
+          "page": "1"
+        },
+        "wishlist": {
+          "syncMs": 0.7,
+          "ms": 29,
+          "longTasks": 0,
+          "longTaskMs": 0,
+          "cards": 1,
+          "visibleCards": 1,
+          "page": "1"
+        },
+        "savedFilter": {
+          "syncMs": 0.5,
+          "ms": 29.6,
+          "longTasks": 0,
+          "longTaskMs": 0,
+          "cards": 1,
+          "visibleCards": 1,
+          "page": "1"
+        },
+        "clearFilters": {
+          "syncMs": 2.9,
+          "ms": 29.6,
+          "longTasks": 0,
+          "longTaskMs": 0,
+          "cards": 20,
+          "visibleCards": 20,
+          "page": "1"
+        },
+        "switchBooths": {
+          "syncMs": 1,
+          "ms": 29,
+          "longTasks": 0,
+          "longTaskMs": 0,
+          "cards": 16,
+          "visibleCards": 16,
+          "page": "1"
+        },
+        "nextPage": {
+          "syncMs": 2,
+          "ms": 29.3,
+          "longTasks": 0,
+          "longTaskMs": 0,
+          "cards": 16,
+          "visibleCards": 16,
+          "page": "2"
+        }
+      },
+      "imageRequestsInitial": 0,
+      "imageRequestsAfterProducts": 20,
+      "imageRequestsTotal": 43,
+      "final": {
+        "domNodes": 709,
+        "cards": 16,
+        "images": 0,
+        "view": "booths",
+        "page": "2"
+      },
+      "heapFinalAfterGCMB": 4,
+      "longTaskTotal": 0,
+      "longTaskTotalMs": 0,
+      "errors": []
+    },
+    {
+      "tier": "small-only",
+      "booths": 50,
+      "products": 300,
+      "mode": "page-only",
+      "iteration": 1,
+      "inputBytes": 44837,
+      "wallMs": 273,
+      "initial": {
+        "navLoadMs": 7,
+        "domNodes": 709,
+        "cards": 16,
+        "images": 0,
+        "imageRequests": 0,
+        "longTasks": 0,
+        "longTaskTotalMs": 0,
+        "longTaskMaxMs": 0,
+        "pageOnly": "1",
+        "sourceModel": {
+          "booths": 50,
+          "products": 300
+        }
+      },
+      "heapInitialAfterGCMB": 3.9,
+      "interactions": {
+        "openBooths": {
+          "syncMs": 0.5,
+          "ms": 32.6,
+          "longTasks": 0,
+          "longTaskMs": 0,
+          "cards": 16,
+          "visibleCards": 16,
+          "page": "1"
+        },
+        "switchProducts": {
+          "syncMs": 1.2,
+          "ms": 27.7,
+          "longTasks": 0,
+          "longTaskMs": 0,
+          "cards": 20,
+          "visibleCards": 20,
+          "page": "1"
+        },
+        "searchUnique": {
+          "syncMs": 0.6,
+          "ms": 5.8,
+          "longTasks": 0,
+          "longTaskMs": 0,
+          "cards": 1,
+          "visibleCards": 1,
+          "page": "1"
+        },
+        "wishlist": {
+          "syncMs": 0.7,
+          "ms": 28,
+          "longTasks": 0,
+          "longTaskMs": 0,
+          "cards": 1,
+          "visibleCards": 1,
+          "page": "1"
+        },
+        "savedFilter": {
+          "syncMs": 0.5,
+          "ms": 29.7,
+          "longTasks": 0,
+          "longTaskMs": 0,
+          "cards": 1,
+          "visibleCards": 1,
+          "page": "1"
+        },
+        "clearFilters": {
+          "syncMs": 3.2,
+          "ms": 28.1,
+          "longTasks": 0,
+          "longTaskMs": 0,
+          "cards": 20,
+          "visibleCards": 20,
+          "page": "1"
+        },
+        "switchBooths": {
+          "syncMs": 0.9,
+          "ms": 28.1,
+          "longTasks": 0,
+          "longTaskMs": 0,
+          "cards": 16,
+          "visibleCards": 16,
+          "page": "1"
+        },
+        "nextPage": {
+          "syncMs": 2.1,
+          "ms": 28.3,
+          "longTasks": 0,
+          "longTaskMs": 0,
+          "cards": 16,
+          "visibleCards": 16,
+          "page": "2"
+        }
+      },
+      "imageRequestsInitial": 0,
+      "imageRequestsAfterProducts": 20,
+      "imageRequestsTotal": 43,
+      "final": {
+        "domNodes": 709,
+        "cards": 16,
+        "images": 0,
+        "view": "booths",
+        "page": "2"
+      },
+      "heapFinalAfterGCMB": 4,
+      "longTaskTotal": 0,
+      "longTaskTotalMs": 0,
+      "errors": []
+    },
+    {
+      "tier": "small-only",
+      "booths": 50,
+      "products": 300,
+      "mode": "baseline",
+      "iteration": 1,
+      "inputBytes": 44837,
+      "wallMs": 303,
+      "initial": {
+        "navLoadMs": 6,
+        "domNodes": 4083,
+        "cards": 350,
+        "images": 300,
+        "imageRequests": 0,
+        "longTasks": 0,
+        "longTaskTotalMs": 0,
+        "longTaskMaxMs": 0,
+        "pageOnly": "",
+        "sourceModel": {
+          "booths": 50,
+          "products": 300
+        }
+      },
+      "heapInitialAfterGCMB": 4,
+      "interactions": {
+        "openBooths": {
+          "syncMs": 0.9,
+          "ms": 23.9,
+          "longTasks": 0,
+          "longTaskMs": 0,
+          "cards": 350,
+          "visibleCards": 316,
+          "page": "1"
+        },
+        "switchProducts": {
+          "syncMs": 0.9,
+          "ms": 26.8,
+          "longTasks": 0,
+          "longTaskMs": 0,
+          "cards": 350,
+          "visibleCards": 36,
+          "page": "1"
+        },
+        "searchUnique": {
+          "syncMs": 0.7,
+          "ms": 13.1,
+          "longTasks": 0,
+          "longTaskMs": 0,
+          "cards": 350,
+          "visibleCards": 17,
+          "page": "1"
+        },
+        "wishlist": {
+          "syncMs": 1.3,
+          "ms": 27.9,
+          "longTasks": 0,
+          "longTaskMs": 0,
+          "cards": 350,
+          "visibleCards": 17,
+          "page": "1"
+        },
+        "savedFilter": {
+          "syncMs": 0.5,
+          "ms": 28.4,
+          "longTasks": 0,
+          "longTaskMs": 0,
+          "cards": 350,
+          "visibleCards": 16,
+          "page": "1"
+        },
+        "clearFilters": {
+          "syncMs": 3.3,
+          "ms": 26.9,
+          "longTasks": 0,
+          "longTaskMs": 0,
+          "cards": 350,
+          "visibleCards": 36,
+          "page": "1"
+        },
+        "switchBooths": {
+          "syncMs": 0.7,
+          "ms": 28.4,
+          "longTasks": 0,
+          "longTaskMs": 0,
+          "cards": 350,
+          "visibleCards": 36,
+          "page": "1"
+        },
+        "nextPage": {
+          "syncMs": 1.9,
+          "ms": 27.8,
+          "longTasks": 0,
+          "longTaskMs": 0,
+          "cards": 350,
+          "visibleCards": 36,
+          "page": "2"
+        }
+      },
+      "imageRequestsInitial": 0,
+      "imageRequestsAfterProducts": 20,
+      "imageRequestsTotal": 21,
+      "final": {
+        "domNodes": 4083,
+        "cards": 350,
+        "images": 300,
+        "view": "booths",
+        "page": "2"
+      },
+      "heapFinalAfterGCMB": 4.1,
+      "longTaskTotal": 0,
+      "longTaskTotalMs": 0,
+      "errors": []
+    },
+    {
+      "tier": "small-only",
+      "booths": 50,
+      "products": 300,
+      "mode": "baseline",
+      "iteration": 2,
+      "inputBytes": 44837,
+      "wallMs": 300,
+      "initial": {
+        "navLoadMs": 5,
+        "domNodes": 4083,
+        "cards": 350,
+        "images": 300,
+        "imageRequests": 0,
+        "longTasks": 0,
+        "longTaskTotalMs": 0,
+        "longTaskMaxMs": 0,
+        "pageOnly": "",
+        "sourceModel": {
+          "booths": 50,
+          "products": 300
+        }
+      },
+      "heapInitialAfterGCMB": 4,
+      "interactions": {
+        "openBooths": {
+          "syncMs": 0.6,
+          "ms": 26.4,
+          "longTasks": 0,
+          "longTaskMs": 0,
+          "cards": 350,
+          "visibleCards": 316,
+          "page": "1"
+        },
+        "switchProducts": {
+          "syncMs": 0.7,
+          "ms": 26.8,
+          "longTasks": 0,
+          "longTaskMs": 0,
+          "cards": 350,
+          "visibleCards": 36,
+          "page": "1"
+        },
+        "searchUnique": {
+          "syncMs": 0.8,
+          "ms": 10.7,
+          "longTasks": 0,
+          "longTaskMs": 0,
+          "cards": 350,
+          "visibleCards": 17,
+          "page": "1"
+        },
+        "wishlist": {
+          "syncMs": 1.3,
+          "ms": 27.1,
+          "longTasks": 0,
+          "longTaskMs": 0,
+          "cards": 350,
+          "visibleCards": 17,
+          "page": "1"
+        },
+        "savedFilter": {
+          "syncMs": 0.5,
+          "ms": 28.2,
+          "longTasks": 0,
+          "longTaskMs": 0,
+          "cards": 350,
+          "visibleCards": 16,
+          "page": "1"
+        },
+        "clearFilters": {
+          "syncMs": 3.1,
+          "ms": 27.6,
+          "longTasks": 0,
+          "longTaskMs": 0,
+          "cards": 350,
+          "visibleCards": 36,
+          "page": "1"
+        },
+        "switchBooths": {
+          "syncMs": 0.9,
+          "ms": 28.5,
+          "longTasks": 0,
+          "longTaskMs": 0,
+          "cards": 350,
+          "visibleCards": 36,
+          "page": "1"
+        },
+        "nextPage": {
+          "syncMs": 2.3,
+          "ms": 28.3,
+          "longTasks": 0,
+          "longTaskMs": 0,
+          "cards": 350,
+          "visibleCards": 36,
+          "page": "2"
+        }
+      },
+      "imageRequestsInitial": 0,
+      "imageRequestsAfterProducts": 20,
+      "imageRequestsTotal": 21,
+      "final": {
+        "domNodes": 4083,
+        "cards": 350,
+        "images": 300,
+        "view": "booths",
+        "page": "2"
+      },
+      "heapFinalAfterGCMB": 4.1,
+      "longTaskTotal": 0,
+      "longTaskTotalMs": 0,
+      "errors": []
+    },
+    {
+      "tier": "small-only",
+      "booths": 50,
+      "products": 300,
+      "mode": "page-only",
+      "iteration": 2,
+      "inputBytes": 44837,
+      "wallMs": 275,
+      "initial": {
+        "navLoadMs": 5,
+        "domNodes": 709,
+        "cards": 16,
+        "images": 0,
+        "imageRequests": 0,
+        "longTasks": 0,
+        "longTaskTotalMs": 0,
+        "longTaskMaxMs": 0,
+        "pageOnly": "1",
+        "sourceModel": {
+          "booths": 50,
+          "products": 300
+        }
+      },
+      "heapInitialAfterGCMB": 3.9,
+      "interactions": {
+        "openBooths": {
+          "syncMs": 0.6,
+          "ms": 32.6,
+          "longTasks": 0,
+          "longTaskMs": 0,
+          "cards": 16,
+          "visibleCards": 16,
+          "page": "1"
+        },
+        "switchProducts": {
+          "syncMs": 1.1,
+          "ms": 27.3,
+          "longTasks": 0,
+          "longTaskMs": 0,
+          "cards": 20,
+          "visibleCards": 20,
+          "page": "1"
+        },
+        "searchUnique": {
+          "syncMs": 0.7,
+          "ms": 2.8,
+          "longTasks": 0,
+          "longTaskMs": 0,
+          "cards": 1,
+          "visibleCards": 1,
+          "page": "1"
+        },
+        "wishlist": {
+          "syncMs": 0.7,
+          "ms": 27.7,
+          "longTasks": 0,
+          "longTaskMs": 0,
+          "cards": 1,
+          "visibleCards": 1,
+          "page": "1"
+        },
+        "savedFilter": {
+          "syncMs": 0.4,
+          "ms": 28.5,
+          "longTasks": 0,
+          "longTaskMs": 0,
+          "cards": 1,
+          "visibleCards": 1,
+          "page": "1"
+        },
+        "clearFilters": {
+          "syncMs": 3.2,
+          "ms": 29.5,
+          "longTasks": 0,
+          "longTaskMs": 0,
+          "cards": 20,
+          "visibleCards": 20,
+          "page": "1"
+        },
+        "switchBooths": {
+          "syncMs": 0.9,
+          "ms": 29.9,
+          "longTasks": 0,
+          "longTaskMs": 0,
+          "cards": 16,
+          "visibleCards": 16,
+          "page": "1"
+        },
+        "nextPage": {
+          "syncMs": 2.1,
+          "ms": 26.5,
+          "longTasks": 0,
+          "longTaskMs": 0,
+          "cards": 16,
+          "visibleCards": 16,
+          "page": "2"
+        }
+      },
+      "imageRequestsInitial": 0,
+      "imageRequestsAfterProducts": 20,
+      "imageRequestsTotal": 43,
+      "final": {
+        "domNodes": 709,
+        "cards": 16,
+        "images": 0,
+        "view": "booths",
+        "page": "2"
+      },
+      "heapFinalAfterGCMB": 4,
+      "longTaskTotal": 0,
+      "longTaskTotalMs": 0,
+      "errors": []
+    },
+    {
+      "tier": "large-only",
+      "booths": 300,
+      "products": 3000,
+      "mode": "baseline",
+      "iteration": 0,
+      "inputBytes": 348687,
+      "wallMs": 503,
+      "initial": {
+        "navLoadMs": 5,
+        "domNodes": 33833,
+        "cards": 3300,
+        "images": 3000,
+        "imageRequests": 0,
+        "longTasks": 2,
+        "longTaskTotalMs": 282,
+        "longTaskMaxMs": 232,
+        "pageOnly": "",
+        "sourceModel": {
+          "booths": 300,
+          "products": 3000
+        }
+      },
+      "heapInitialAfterGCMB": 7.5,
+      "interactions": {
+        "openBooths": {
+          "syncMs": 4.1,
+          "ms": 30,
+          "longTasks": 0,
+          "longTaskMs": 0,
+          "cards": 3300,
+          "visibleCards": 3016,
+          "page": "1"
+        },
+        "switchProducts": {
+          "syncMs": 6.2,
+          "ms": 17.4,
+          "longTasks": 0,
+          "longTaskMs": 0,
+          "cards": 3300,
+          "visibleCards": 36,
+          "page": "1"
+        },
+        "searchUnique": {
+          "syncMs": 6.1,
+          "ms": 11,
+          "longTasks": 0,
+          "longTaskMs": 0,
+          "cards": 3300,
+          "visibleCards": 17,
+          "page": "1"
+        },
+        "wishlist": {
+          "syncMs": 12.6,
+          "ms": 33.3,
+          "longTasks": 0,
+          "longTaskMs": 0,
+          "cards": 3300,
+          "visibleCards": 17,
+          "page": "1"
+        },
+        "savedFilter": {
+          "syncMs": 9.6,
+          "ms": 15.9,
+          "longTasks": 0,
+          "longTaskMs": 0,
+          "cards": 3300,
+          "visibleCards": 16,
+          "page": "1"
+        },
+        "clearFilters": {
+          "syncMs": 11.9,
+          "ms": 14,
+          "longTasks": 0,
+          "longTaskMs": 0,
+          "cards": 3300,
+          "visibleCards": 36,
+          "page": "1"
+        },
+        "switchBooths": {
+          "syncMs": 4.8,
+          "ms": 17.3,
+          "longTasks": 0,
+          "longTaskMs": 0,
+          "cards": 3300,
+          "visibleCards": 36,
+          "page": "1"
+        },
+        "nextPage": {
+          "syncMs": 7,
+          "ms": 17.2,
+          "longTasks": 0,
+          "longTaskMs": 0,
+          "cards": 3300,
+          "visibleCards": 36,
+          "page": "2"
+        }
+      },
+      "imageRequestsInitial": 0,
+      "imageRequestsAfterProducts": 20,
+      "imageRequestsTotal": 21,
+      "final": {
+        "domNodes": 33833,
+        "cards": 3300,
+        "images": 3000,
+        "view": "booths",
+        "page": "2"
+      },
+      "heapFinalAfterGCMB": 7.6,
+      "longTaskTotal": 2,
+      "longTaskTotalMs": 282,
+      "errors": []
+    },
+    {
+      "tier": "large-only",
+      "booths": 300,
+      "products": 3000,
+      "mode": "page-only",
+      "iteration": 0,
+      "inputBytes": 348687,
+      "wallMs": 297,
+      "initial": {
+        "navLoadMs": 5,
+        "domNodes": 709,
+        "cards": 16,
+        "images": 0,
+        "imageRequests": 0,
+        "longTasks": 0,
+        "longTaskTotalMs": 0,
+        "longTaskMaxMs": 0,
+        "pageOnly": "1",
+        "sourceModel": {
+          "booths": 300,
+          "products": 3000
+        }
+      },
+      "heapInitialAfterGCMB": 6.2,
+      "interactions": {
+        "openBooths": {
+          "syncMs": 0.7,
+          "ms": 30.6,
+          "longTasks": 0,
+          "longTaskMs": 0,
+          "cards": 16,
+          "visibleCards": 16,
+          "page": "1"
+        },
+        "switchProducts": {
+          "syncMs": 1.5,
+          "ms": 27.7,
+          "longTasks": 0,
+          "longTaskMs": 0,
+          "cards": 20,
+          "visibleCards": 20,
+          "page": "1"
+        },
+        "searchUnique": {
+          "syncMs": 1,
+          "ms": 6.7,
+          "longTasks": 0,
+          "longTaskMs": 0,
+          "cards": 1,
+          "visibleCards": 1,
+          "page": "1"
+        },
+        "wishlist": {
+          "syncMs": 1.4,
+          "ms": 29.3,
+          "longTasks": 0,
+          "longTaskMs": 0,
+          "cards": 1,
+          "visibleCards": 1,
+          "page": "1"
+        },
+        "savedFilter": {
+          "syncMs": 0.8,
+          "ms": 27.6,
+          "longTasks": 0,
+          "longTaskMs": 0,
+          "cards": 1,
+          "visibleCards": 1,
+          "page": "1"
+        },
+        "clearFilters": {
+          "syncMs": 3.5,
+          "ms": 27.3,
+          "longTasks": 0,
+          "longTaskMs": 0,
+          "cards": 20,
+          "visibleCards": 20,
+          "page": "1"
+        },
+        "switchBooths": {
+          "syncMs": 1.2,
+          "ms": 28,
+          "longTasks": 0,
+          "longTaskMs": 0,
+          "cards": 16,
+          "visibleCards": 16,
+          "page": "1"
+        },
+        "nextPage": {
+          "syncMs": 2.3,
+          "ms": 28.3,
+          "longTasks": 0,
+          "longTaskMs": 0,
+          "cards": 16,
+          "visibleCards": 16,
+          "page": "2"
+        }
+      },
+      "imageRequestsInitial": 0,
+      "imageRequestsAfterProducts": 20,
+      "imageRequestsTotal": 43,
+      "final": {
+        "domNodes": 709,
+        "cards": 16,
+        "images": 0,
+        "view": "booths",
+        "page": "2"
+      },
+      "heapFinalAfterGCMB": 6.3,
+      "longTaskTotal": 0,
+      "longTaskTotalMs": 0,
+      "errors": []
+    },
+    {
+      "tier": "large-only",
+      "booths": 300,
+      "products": 3000,
+      "mode": "page-only",
+      "iteration": 1,
+      "inputBytes": 348687,
+      "wallMs": 319,
+      "initial": {
+        "navLoadMs": 6,
+        "domNodes": 709,
+        "cards": 16,
+        "images": 0,
+        "imageRequests": 0,
+        "longTasks": 0,
+        "longTaskTotalMs": 0,
+        "longTaskMaxMs": 0,
+        "pageOnly": "1",
+        "sourceModel": {
+          "booths": 300,
+          "products": 3000
+        }
+      },
+      "heapInitialAfterGCMB": 6.2,
+      "interactions": {
+        "openBooths": {
+          "syncMs": 0.7,
+          "ms": 29.3,
+          "longTasks": 0,
+          "longTaskMs": 0,
+          "cards": 16,
+          "visibleCards": 16,
+          "page": "1"
+        },
+        "switchProducts": {
+          "syncMs": 1.6,
+          "ms": 27.7,
+          "longTasks": 0,
+          "longTaskMs": 0,
+          "cards": 20,
+          "visibleCards": 20,
+          "page": "1"
+        },
+        "searchUnique": {
+          "syncMs": 1.3,
+          "ms": 3.3,
+          "longTasks": 0,
+          "longTaskMs": 0,
+          "cards": 1,
+          "visibleCards": 1,
+          "page": "1"
+        },
+        "wishlist": {
+          "syncMs": 1.2,
+          "ms": 28,
+          "longTasks": 0,
+          "longTaskMs": 0,
+          "cards": 1,
+          "visibleCards": 1,
+          "page": "1"
+        },
+        "savedFilter": {
+          "syncMs": 0.9,
+          "ms": 29.4,
+          "longTasks": 0,
+          "longTaskMs": 0,
+          "cards": 1,
+          "visibleCards": 1,
+          "page": "1"
+        },
+        "clearFilters": {
+          "syncMs": 3.9,
+          "ms": 28.8,
+          "longTasks": 0,
+          "longTaskMs": 0,
+          "cards": 20,
+          "visibleCards": 20,
+          "page": "1"
+        },
+        "switchBooths": {
+          "syncMs": 1,
+          "ms": 27.5,
+          "longTasks": 0,
+          "longTaskMs": 0,
+          "cards": 16,
+          "visibleCards": 16,
+          "page": "1"
+        },
+        "nextPage": {
+          "syncMs": 2.5,
+          "ms": 28.5,
+          "longTasks": 0,
+          "longTaskMs": 0,
+          "cards": 16,
+          "visibleCards": 16,
+          "page": "2"
+        }
+      },
+      "imageRequestsInitial": 0,
+      "imageRequestsAfterProducts": 20,
+      "imageRequestsTotal": 43,
+      "final": {
+        "domNodes": 709,
+        "cards": 16,
+        "images": 0,
+        "view": "booths",
+        "page": "2"
+      },
+      "heapFinalAfterGCMB": 6.3,
+      "longTaskTotal": 0,
+      "longTaskTotalMs": 0,
+      "errors": []
+    },
+    {
+      "tier": "large-only",
+      "booths": 300,
+      "products": 3000,
+      "mode": "baseline",
+      "iteration": 1,
+      "inputBytes": 348687,
+      "wallMs": 544,
+      "initial": {
+        "navLoadMs": 6,
+        "domNodes": 33833,
+        "cards": 3300,
+        "images": 3000,
+        "imageRequests": 0,
+        "longTasks": 2,
+        "longTaskTotalMs": 294,
+        "longTaskMaxMs": 240,
+        "pageOnly": "",
+        "sourceModel": {
+          "booths": 300,
+          "products": 3000
+        }
+      },
+      "heapInitialAfterGCMB": 7.5,
+      "interactions": {
+        "openBooths": {
+          "syncMs": 5.5,
+          "ms": 17.8,
+          "longTasks": 0,
+          "longTaskMs": 0,
+          "cards": 3300,
+          "visibleCards": 3016,
+          "page": "1"
+        },
+        "switchProducts": {
+          "syncMs": 9.3,
+          "ms": 18.7,
+          "longTasks": 0,
+          "longTaskMs": 0,
+          "cards": 3300,
+          "visibleCards": 36,
+          "page": "1"
+        },
+        "searchUnique": {
+          "syncMs": 5.3,
+          "ms": 10.5,
+          "longTasks": 0,
+          "longTaskMs": 0,
+          "cards": 3300,
+          "visibleCards": 17,
+          "page": "1"
+        },
+        "wishlist": {
+          "syncMs": 13.5,
+          "ms": 20,
+          "longTasks": 0,
+          "longTaskMs": 0,
+          "cards": 3300,
+          "visibleCards": 17,
+          "page": "1"
+        },
+        "savedFilter": {
+          "syncMs": 5.5,
+          "ms": 12,
+          "longTasks": 0,
+          "longTaskMs": 0,
+          "cards": 3300,
+          "visibleCards": 16,
+          "page": "1"
+        },
+        "clearFilters": {
+          "syncMs": 12.5,
+          "ms": 14.7,
+          "longTasks": 0,
+          "longTaskMs": 0,
+          "cards": 3300,
+          "visibleCards": 36,
+          "page": "1"
+        },
+        "switchBooths": {
+          "syncMs": 4.9,
+          "ms": 13.9,
+          "longTasks": 0,
+          "longTaskMs": 0,
+          "cards": 3300,
+          "visibleCards": 36,
+          "page": "1"
+        },
+        "nextPage": {
+          "syncMs": 6.5,
+          "ms": 16.8,
+          "longTasks": 0,
+          "longTaskMs": 0,
+          "cards": 3300,
+          "visibleCards": 36,
+          "page": "2"
+        }
+      },
+      "imageRequestsInitial": 0,
+      "imageRequestsAfterProducts": 20,
+      "imageRequestsTotal": 21,
+      "final": {
+        "domNodes": 33833,
+        "cards": 3300,
+        "images": 3000,
+        "view": "booths",
+        "page": "2"
+      },
+      "heapFinalAfterGCMB": 7.6,
+      "longTaskTotal": 2,
+      "longTaskTotalMs": 294,
+      "errors": []
+    },
+    {
+      "tier": "large-only",
+      "booths": 300,
+      "products": 3000,
+      "mode": "baseline",
+      "iteration": 2,
+      "inputBytes": 348687,
+      "wallMs": 538,
+      "initial": {
+        "navLoadMs": 8,
+        "domNodes": 33833,
+        "cards": 3300,
+        "images": 3000,
+        "imageRequests": 0,
+        "longTasks": 2,
+        "longTaskTotalMs": 303,
+        "longTaskMaxMs": 250,
+        "pageOnly": "",
+        "sourceModel": {
+          "booths": 300,
+          "products": 3000
+        }
+      },
+      "heapInitialAfterGCMB": 7.5,
+      "interactions": {
+        "openBooths": {
+          "syncMs": 2.6,
+          "ms": 17.3,
+          "longTasks": 0,
+          "longTaskMs": 0,
+          "cards": 3300,
+          "visibleCards": 3016,
+          "page": "1"
+        },
+        "switchProducts": {
+          "syncMs": 5.1,
+          "ms": 18.1,
+          "longTasks": 0,
+          "longTaskMs": 0,
+          "cards": 3300,
+          "visibleCards": 36,
+          "page": "1"
+        },
+        "searchUnique": {
+          "syncMs": 5.3,
+          "ms": 12.9,
+          "longTasks": 0,
+          "longTaskMs": 0,
+          "cards": 3300,
+          "visibleCards": 17,
+          "page": "1"
+        },
+        "wishlist": {
+          "syncMs": 10.9,
+          "ms": 18.7,
+          "longTasks": 0,
+          "longTaskMs": 0,
+          "cards": 3300,
+          "visibleCards": 17,
+          "page": "1"
+        },
+        "savedFilter": {
+          "syncMs": 5.3,
+          "ms": 14.5,
+          "longTasks": 0,
+          "longTaskMs": 0,
+          "cards": 3300,
+          "visibleCards": 16,
+          "page": "1"
+        },
+        "clearFilters": {
+          "syncMs": 12,
+          "ms": 17.7,
+          "longTasks": 0,
+          "longTaskMs": 0,
+          "cards": 3300,
+          "visibleCards": 36,
+          "page": "1"
+        },
+        "switchBooths": {
+          "syncMs": 4.5,
+          "ms": 19.1,
+          "longTasks": 0,
+          "longTaskMs": 0,
+          "cards": 3300,
+          "visibleCards": 36,
+          "page": "1"
+        },
+        "nextPage": {
+          "syncMs": 6.7,
+          "ms": 20,
+          "longTasks": 0,
+          "longTaskMs": 0,
+          "cards": 3300,
+          "visibleCards": 36,
+          "page": "2"
+        }
+      },
+      "imageRequestsInitial": 0,
+      "imageRequestsAfterProducts": 20,
+      "imageRequestsTotal": 21,
+      "final": {
+        "domNodes": 33833,
+        "cards": 3300,
+        "images": 3000,
+        "view": "booths",
+        "page": "2"
+      },
+      "heapFinalAfterGCMB": 7.6,
+      "longTaskTotal": 2,
+      "longTaskTotalMs": 303,
+      "errors": []
+    },
+    {
+      "tier": "large-only",
+      "booths": 300,
+      "products": 3000,
+      "mode": "page-only",
+      "iteration": 2,
+      "inputBytes": 348687,
+      "wallMs": 304,
+      "initial": {
+        "navLoadMs": 6,
+        "domNodes": 709,
+        "cards": 16,
+        "images": 0,
+        "imageRequests": 0,
+        "longTasks": 0,
+        "longTaskTotalMs": 0,
+        "longTaskMaxMs": 0,
+        "pageOnly": "1",
+        "sourceModel": {
+          "booths": 300,
+          "products": 3000
+        }
+      },
+      "heapInitialAfterGCMB": 6.2,
+      "interactions": {
+        "openBooths": {
+          "syncMs": 0.6,
+          "ms": 32.7,
+          "longTasks": 0,
+          "longTaskMs": 0,
+          "cards": 16,
+          "visibleCards": 16,
+          "page": "1"
+        },
+        "switchProducts": {
+          "syncMs": 1.3,
+          "ms": 28.6,
+          "longTasks": 0,
+          "longTaskMs": 0,
+          "cards": 20,
+          "visibleCards": 20,
+          "page": "1"
+        },
+        "searchUnique": {
+          "syncMs": 1.1,
+          "ms": 3.6,
+          "longTasks": 0,
+          "longTaskMs": 0,
+          "cards": 1,
+          "visibleCards": 1,
+          "page": "1"
+        },
+        "wishlist": {
+          "syncMs": 1.1,
+          "ms": 29.7,
+          "longTasks": 0,
+          "longTaskMs": 0,
+          "cards": 1,
+          "visibleCards": 1,
+          "page": "1"
+        },
+        "savedFilter": {
+          "syncMs": 0.8,
+          "ms": 30.1,
+          "longTasks": 0,
+          "longTaskMs": 0,
+          "cards": 1,
+          "visibleCards": 1,
+          "page": "1"
+        },
+        "clearFilters": {
+          "syncMs": 3.4,
+          "ms": 30.7,
+          "longTasks": 0,
+          "longTaskMs": 0,
+          "cards": 20,
+          "visibleCards": 20,
+          "page": "1"
+        },
+        "switchBooths": {
+          "syncMs": 1,
+          "ms": 27.5,
+          "longTasks": 0,
+          "longTaskMs": 0,
+          "cards": 16,
+          "visibleCards": 16,
+          "page": "1"
+        },
+        "nextPage": {
+          "syncMs": 2.2,
+          "ms": 29.9,
+          "longTasks": 0,
+          "longTaskMs": 0,
+          "cards": 16,
+          "visibleCards": 16,
+          "page": "2"
+        }
+      },
+      "imageRequestsInitial": 0,
+      "imageRequestsAfterProducts": 20,
+      "imageRequestsTotal": 43,
+      "final": {
+        "domNodes": 709,
+        "cards": 16,
+        "images": 0,
+        "view": "booths",
+        "page": "2"
+      },
+      "heapFinalAfterGCMB": 6.3,
+      "longTaskTotal": 0,
+      "longTaskTotalMs": 0,
+      "errors": []
+    },
+    {
+      "tier": "extreme",
+      "booths": 500,
+      "products": 10000,
+      "mode": "baseline",
+      "iteration": 0,
+      "inputBytes": 1096887,
+      "wallMs": 1342,
+      "initial": {
+        "navLoadMs": 6,
+        "domNodes": 106033,
+        "cards": 10500,
+        "images": 10000,
+        "imageRequests": 0,
+        "longTasks": 4,
+        "longTaskTotalMs": 1071,
+        "longTaskMaxMs": 828,
+        "pageOnly": "",
+        "sourceModel": {
+          "booths": 500,
+          "products": 10000
+        }
+      },
+      "heapInitialAfterGCMB": 14.5,
+      "interactions": {
+        "openBooths": {
+          "syncMs": 17.1,
+          "ms": 28.9,
+          "longTasks": 0,
+          "longTaskMs": 0,
+          "cards": 10500,
+          "visibleCards": 10016,
+          "page": "1"
+        },
+        "switchProducts": {
+          "syncMs": 34.7,
+          "ms": 52.5,
+          "longTasks": 0,
+          "longTaskMs": 0,
+          "cards": 10500,
+          "visibleCards": 36,
+          "page": "1"
+        },
+        "searchUnique": {
+          "syncMs": 27.7,
+          "ms": 40.1,
+          "longTasks": 0,
+          "longTaskMs": 0,
+          "cards": 10500,
+          "visibleCards": 17,
+          "page": "1"
+        },
+        "wishlist": {
+          "syncMs": 50.7,
+          "ms": 72.7,
+          "longTasks": 1,
+          "longTaskMs": 61,
+          "cards": 10500,
+          "visibleCards": 17,
+          "page": "1"
+        },
+        "savedFilter": {
+          "syncMs": 25.6,
+          "ms": 38.9,
+          "longTasks": 0,
+          "longTaskMs": 0,
+          "cards": 10500,
+          "visibleCards": 16,
+          "page": "1"
+        },
+        "clearFilters": {
+          "syncMs": 66.6,
+          "ms": 71.1,
+          "longTasks": 1,
+          "longTaskMs": 66,
+          "cards": 10500,
+          "visibleCards": 36,
+          "page": "1"
+        },
+        "switchBooths": {
+          "syncMs": 28.6,
+          "ms": 35.8,
+          "longTasks": 0,
+          "longTaskMs": 0,
+          "cards": 10500,
+          "visibleCards": 36,
+          "page": "1"
+        },
+        "nextPage": {
+          "syncMs": 27.4,
+          "ms": 30.9,
+          "longTasks": 0,
+          "longTaskMs": 0,
+          "cards": 10500,
+          "visibleCards": 36,
+          "page": "2"
+        }
+      },
+      "imageRequestsInitial": 0,
+      "imageRequestsAfterProducts": 20,
+      "imageRequestsTotal": 21,
+      "final": {
+        "domNodes": 106033,
+        "cards": 10500,
+        "images": 10000,
+        "view": "booths",
+        "page": "2"
+      },
+      "heapFinalAfterGCMB": 17.9,
+      "longTaskTotal": 6,
+      "longTaskTotalMs": 1198,
+      "errors": []
+    },
+    {
+      "tier": "extreme",
+      "booths": 500,
+      "products": 10000,
+      "mode": "page-only",
+      "iteration": 0,
+      "inputBytes": 1096887,
+      "wallMs": 356,
+      "initial": {
+        "navLoadMs": 5,
+        "domNodes": 709,
+        "cards": 16,
+        "images": 0,
+        "imageRequests": 0,
+        "longTasks": 0,
+        "longTaskTotalMs": 0,
+        "longTaskMaxMs": 0,
+        "pageOnly": "1",
+        "sourceModel": {
+          "booths": 500,
+          "products": 10000
+        }
+      },
+      "heapInitialAfterGCMB": 12,
+      "interactions": {
+        "openBooths": {
+          "syncMs": 0.6,
+          "ms": 27,
+          "longTasks": 0,
+          "longTaskMs": 0,
+          "cards": 16,
+          "visibleCards": 16,
+          "page": "1"
+        },
+        "switchProducts": {
+          "syncMs": 2,
+          "ms": 26.8,
+          "longTasks": 0,
+          "longTaskMs": 0,
+          "cards": 20,
+          "visibleCards": 20,
+          "page": "1"
+        },
+        "searchUnique": {
+          "syncMs": 1.8,
+          "ms": 10.3,
+          "longTasks": 0,
+          "longTaskMs": 0,
+          "cards": 1,
+          "visibleCards": 1,
+          "page": "1"
+        },
+        "wishlist": {
+          "syncMs": 2.9,
+          "ms": 28.4,
+          "longTasks": 0,
+          "longTaskMs": 0,
+          "cards": 1,
+          "visibleCards": 1,
+          "page": "1"
+        },
+        "savedFilter": {
+          "syncMs": 1.3,
+          "ms": 29.3,
+          "longTasks": 0,
+          "longTaskMs": 0,
+          "cards": 1,
+          "visibleCards": 1,
+          "page": "1"
+        },
+        "clearFilters": {
+          "syncMs": 4.3,
+          "ms": 28.7,
+          "longTasks": 0,
+          "longTaskMs": 0,
+          "cards": 20,
+          "visibleCards": 20,
+          "page": "1"
+        },
+        "switchBooths": {
+          "syncMs": 1.5,
+          "ms": 28.9,
+          "longTasks": 0,
+          "longTaskMs": 0,
+          "cards": 16,
+          "visibleCards": 16,
+          "page": "1"
+        },
+        "nextPage": {
+          "syncMs": 2.8,
+          "ms": 30,
+          "longTasks": 0,
+          "longTaskMs": 0,
+          "cards": 16,
+          "visibleCards": 16,
+          "page": "2"
+        }
+      },
+      "imageRequestsInitial": 0,
+      "imageRequestsAfterProducts": 20,
+      "imageRequestsTotal": 43,
+      "final": {
+        "domNodes": 709,
+        "cards": 16,
+        "images": 0,
+        "view": "booths",
+        "page": "2"
+      },
+      "heapFinalAfterGCMB": 12.1,
+      "longTaskTotal": 0,
+      "longTaskTotalMs": 0,
+      "errors": []
+    },
+    {
+      "tier": "extreme",
+      "booths": 500,
+      "products": 10000,
+      "mode": "page-only",
+      "iteration": 1,
+      "inputBytes": 1096887,
+      "wallMs": 373,
+      "initial": {
+        "navLoadMs": 5,
+        "domNodes": 709,
+        "cards": 16,
+        "images": 0,
+        "imageRequests": 0,
+        "longTasks": 0,
+        "longTaskTotalMs": 0,
+        "longTaskMaxMs": 0,
+        "pageOnly": "1",
+        "sourceModel": {
+          "booths": 500,
+          "products": 10000
+        }
+      },
+      "heapInitialAfterGCMB": 12,
+      "interactions": {
+        "openBooths": {
+          "syncMs": 0.6,
+          "ms": 26.3,
+          "longTasks": 0,
+          "longTaskMs": 0,
+          "cards": 16,
+          "visibleCards": 16,
+          "page": "1"
+        },
+        "switchProducts": {
+          "syncMs": 2.2,
+          "ms": 28.5,
+          "longTasks": 0,
+          "longTaskMs": 0,
+          "cards": 20,
+          "visibleCards": 20,
+          "page": "1"
+        },
+        "searchUnique": {
+          "syncMs": 1.8,
+          "ms": 7.2,
+          "longTasks": 0,
+          "longTaskMs": 0,
+          "cards": 1,
+          "visibleCards": 1,
+          "page": "1"
+        },
+        "wishlist": {
+          "syncMs": 2.7,
+          "ms": 28.8,
+          "longTasks": 0,
+          "longTaskMs": 0,
+          "cards": 1,
+          "visibleCards": 1,
+          "page": "1"
+        },
+        "savedFilter": {
+          "syncMs": 1.3,
+          "ms": 29.3,
+          "longTasks": 0,
+          "longTaskMs": 0,
+          "cards": 1,
+          "visibleCards": 1,
+          "page": "1"
+        },
+        "clearFilters": {
+          "syncMs": 4.4,
+          "ms": 31.7,
+          "longTasks": 0,
+          "longTaskMs": 0,
+          "cards": 20,
+          "visibleCards": 20,
+          "page": "1"
+        },
+        "switchBooths": {
+          "syncMs": 1.3,
+          "ms": 27.7,
+          "longTasks": 0,
+          "longTaskMs": 0,
+          "cards": 16,
+          "visibleCards": 16,
+          "page": "1"
+        },
+        "nextPage": {
+          "syncMs": 3,
+          "ms": 28.8,
+          "longTasks": 0,
+          "longTaskMs": 0,
+          "cards": 16,
+          "visibleCards": 16,
+          "page": "2"
+        }
+      },
+      "imageRequestsInitial": 0,
+      "imageRequestsAfterProducts": 20,
+      "imageRequestsTotal": 43,
+      "final": {
+        "domNodes": 709,
+        "cards": 16,
+        "images": 0,
+        "view": "booths",
+        "page": "2"
+      },
+      "heapFinalAfterGCMB": 12.1,
+      "longTaskTotal": 0,
+      "longTaskTotalMs": 0,
+      "errors": []
+    },
+    {
+      "tier": "extreme",
+      "booths": 500,
+      "products": 10000,
+      "mode": "baseline",
+      "iteration": 1,
+      "inputBytes": 1096887,
+      "wallMs": 1293,
+      "initial": {
+        "navLoadMs": 6,
+        "domNodes": 106033,
+        "cards": 10500,
+        "images": 10000,
+        "imageRequests": 0,
+        "longTasks": 4,
+        "longTaskTotalMs": 1128,
+        "longTaskMaxMs": 881,
+        "pageOnly": "",
+        "sourceModel": {
+          "booths": 500,
+          "products": 10000
+        }
+      },
+      "heapInitialAfterGCMB": 15.6,
+      "interactions": {
+        "openBooths": {
+          "syncMs": 13.3,
+          "ms": 23.8,
+          "longTasks": 0,
+          "longTaskMs": 0,
+          "cards": 10500,
+          "visibleCards": 10016,
+          "page": "1"
+        },
+        "switchProducts": {
+          "syncMs": 29.4,
+          "ms": 46.6,
+          "longTasks": 0,
+          "longTaskMs": 0,
+          "cards": 10500,
+          "visibleCards": 36,
+          "page": "1"
+        },
+        "searchUnique": {
+          "syncMs": 26.8,
+          "ms": 38.7,
+          "longTasks": 0,
+          "longTaskMs": 0,
+          "cards": 10500,
+          "visibleCards": 17,
+          "page": "1"
+        },
+        "wishlist": {
+          "syncMs": 52.2,
+          "ms": 72.6,
+          "longTasks": 1,
+          "longTaskMs": 61,
+          "cards": 10500,
+          "visibleCards": 17,
+          "page": "1"
+        },
+        "savedFilter": {
+          "syncMs": 24.6,
+          "ms": 38.1,
+          "longTasks": 0,
+          "longTaskMs": 0,
+          "cards": 10500,
+          "visibleCards": 16,
+          "page": "1"
+        },
+        "clearFilters": {
+          "syncMs": 54.1,
+          "ms": 58.5,
+          "longTasks": 1,
+          "longTaskMs": 54,
+          "cards": 10500,
+          "visibleCards": 36,
+          "page": "1"
+        },
+        "switchBooths": {
+          "syncMs": 17.9,
+          "ms": 35.6,
+          "longTasks": 0,
+          "longTaskMs": 0,
+          "cards": 10500,
+          "visibleCards": 36,
+          "page": "1"
+        },
+        "nextPage": {
+          "syncMs": 22.5,
+          "ms": 26.9,
+          "longTasks": 0,
+          "longTaskMs": 0,
+          "cards": 10500,
+          "visibleCards": 36,
+          "page": "2"
+        }
+      },
+      "imageRequestsInitial": 0,
+      "imageRequestsAfterProducts": 20,
+      "imageRequestsTotal": 21,
+      "final": {
+        "domNodes": 106033,
+        "cards": 10500,
+        "images": 10000,
+        "view": "booths",
+        "page": "2"
+      },
+      "heapFinalAfterGCMB": 17.9,
+      "longTaskTotal": 6,
+      "longTaskTotalMs": 1243,
+      "errors": []
+    },
+    {
+      "tier": "extreme",
+      "booths": 500,
+      "products": 10000,
+      "mode": "baseline",
+      "iteration": 2,
+      "inputBytes": 1096887,
+      "wallMs": 1228,
+      "initial": {
+        "navLoadMs": 6,
+        "domNodes": 106033,
+        "cards": 10500,
+        "images": 10000,
+        "imageRequests": 0,
+        "longTasks": 4,
+        "longTaskTotalMs": 1057,
+        "longTaskMaxMs": 809,
+        "pageOnly": "",
+        "sourceModel": {
+          "booths": 500,
+          "products": 10000
+        }
+      },
+      "heapInitialAfterGCMB": 14.5,
+      "interactions": {
+        "openBooths": {
+          "syncMs": 11.1,
+          "ms": 28,
+          "longTasks": 0,
+          "longTaskMs": 0,
+          "cards": 10500,
+          "visibleCards": 10016,
+          "page": "1"
+        },
+        "switchProducts": {
+          "syncMs": 25.3,
+          "ms": 42.4,
+          "longTasks": 0,
+          "longTaskMs": 0,
+          "cards": 10500,
+          "visibleCards": 36,
+          "page": "1"
+        },
+        "searchUnique": {
+          "syncMs": 23,
+          "ms": 35.3,
+          "longTasks": 0,
+          "longTaskMs": 0,
+          "cards": 10500,
+          "visibleCards": 17,
+          "page": "1"
+        },
+        "wishlist": {
+          "syncMs": 50.8,
+          "ms": 71.7,
+          "longTasks": 1,
+          "longTaskMs": 60,
+          "cards": 10500,
+          "visibleCards": 17,
+          "page": "1"
+        },
+        "savedFilter": {
+          "syncMs": 23.6,
+          "ms": 37.5,
+          "longTasks": 0,
+          "longTaskMs": 0,
+          "cards": 10500,
+          "visibleCards": 16,
+          "page": "1"
+        },
+        "clearFilters": {
+          "syncMs": 58.4,
+          "ms": 62.5,
+          "longTasks": 1,
+          "longTaskMs": 58,
+          "cards": 10500,
+          "visibleCards": 36,
+          "page": "1"
+        },
+        "switchBooths": {
+          "syncMs": 21.7,
+          "ms": 34.8,
+          "longTasks": 0,
+          "longTaskMs": 0,
+          "cards": 10500,
+          "visibleCards": 36,
+          "page": "1"
+        },
+        "nextPage": {
+          "syncMs": 28.5,
+          "ms": 31.9,
+          "longTasks": 0,
+          "longTaskMs": 0,
+          "cards": 10500,
+          "visibleCards": 36,
+          "page": "2"
+        }
+      },
+      "imageRequestsInitial": 0,
+      "imageRequestsAfterProducts": 20,
+      "imageRequestsTotal": 21,
+      "final": {
+        "domNodes": 106033,
+        "cards": 10500,
+        "images": 10000,
+        "view": "booths",
+        "page": "2"
+      },
+      "heapFinalAfterGCMB": 17.9,
+      "longTaskTotal": 6,
+      "longTaskTotalMs": 1175,
+      "errors": []
+    },
+    {
+      "tier": "extreme",
+      "booths": 500,
+      "products": 10000,
+      "mode": "page-only",
+      "iteration": 2,
+      "inputBytes": 1096887,
+      "wallMs": 362,
+      "initial": {
+        "navLoadMs": 7,
+        "domNodes": 709,
+        "cards": 16,
+        "images": 0,
+        "imageRequests": 0,
+        "longTasks": 0,
+        "longTaskTotalMs": 0,
+        "longTaskMaxMs": 0,
+        "pageOnly": "1",
+        "sourceModel": {
+          "booths": 500,
+          "products": 10000
+        }
+      },
+      "heapInitialAfterGCMB": 12,
+      "interactions": {
+        "openBooths": {
+          "syncMs": 0.7,
+          "ms": 28.9,
+          "longTasks": 0,
+          "longTaskMs": 0,
+          "cards": 16,
+          "visibleCards": 16,
+          "page": "1"
+        },
+        "switchProducts": {
+          "syncMs": 2.1,
+          "ms": 26.9,
+          "longTasks": 0,
+          "longTaskMs": 0,
+          "cards": 20,
+          "visibleCards": 20,
+          "page": "1"
+        },
+        "searchUnique": {
+          "syncMs": 2,
+          "ms": 4.1,
+          "longTasks": 0,
+          "longTaskMs": 0,
+          "cards": 1,
+          "visibleCards": 1,
+          "page": "1"
+        },
+        "wishlist": {
+          "syncMs": 3.1,
+          "ms": 26.7,
+          "longTasks": 0,
+          "longTaskMs": 0,
+          "cards": 1,
+          "visibleCards": 1,
+          "page": "1"
+        },
+        "savedFilter": {
+          "syncMs": 1.6,
+          "ms": 28.3,
+          "longTasks": 0,
+          "longTaskMs": 0,
+          "cards": 1,
+          "visibleCards": 1,
+          "page": "1"
+        },
+        "clearFilters": {
+          "syncMs": 4.7,
+          "ms": 29.8,
+          "longTasks": 0,
+          "longTaskMs": 0,
+          "cards": 20,
+          "visibleCards": 20,
+          "page": "1"
+        },
+        "switchBooths": {
+          "syncMs": 1.4,
+          "ms": 28.4,
+          "longTasks": 0,
+          "longTaskMs": 0,
+          "cards": 16,
+          "visibleCards": 16,
+          "page": "1"
+        },
+        "nextPage": {
+          "syncMs": 2.8,
+          "ms": 28,
+          "longTasks": 0,
+          "longTaskMs": 0,
+          "cards": 16,
+          "visibleCards": 16,
+          "page": "2"
+        }
+      },
+      "imageRequestsInitial": 0,
+      "imageRequestsAfterProducts": 20,
+      "imageRequestsTotal": 43,
+      "final": {
+        "domNodes": 709,
+        "cards": 16,
+        "images": 0,
+        "view": "booths",
+        "page": "2"
+      },
+      "heapFinalAfterGCMB": 12.1,
+      "longTaskTotal": 0,
+      "longTaskTotalMs": 0,
+      "errors": []
+    }
+  ]
+}
