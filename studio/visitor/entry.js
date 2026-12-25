@@ -64,7 +64,7 @@ void import('./features.js').then(({mountVisitorFeatures})=>{
       let applyDirectory=()=>{};
       const wishlist=createVisitorWishlist({doc,S,onChange:()=>applyDirectory()});
       const readWish=wishlist.read,paintWish=wishlist.paint,toggleWish=wishlist.toggle;
-      const visitorDirectory=createVisitorDirectory({$,readWish,visibleDirectory,searchText});
+      const visitorDirectory=createVisitorDirectory({$,readWish,visibleDirectory,searchText,state:S,esc:escV});
       applyDirectory=visitorDirectory.apply;
       const visitorActivities=createVisitorActivities({doc,qa});
       const revealScheduleRow=visitorActivities.revealScheduleRow,resetActivityFilters=visitorActivities.resetFilters;

@@ -4,8 +4,7 @@ import {communityMarkupAdapterFor} from './component-adapters/community-markup-r
 import {sponsorMarkupAdapterFor} from './component-adapters/sponsor-markup-registry.js';
 import {updateMarkupAdapterFor} from './component-adapters/update-markup-registry.js';
 import {guideMarkupAdapterFor} from './component-adapters/guide-markup-registry.js';
-import {boothMarkupAdapterFor} from './component-adapters/booth-markup-registry.js';
-import {productMarkupAdapterFor} from './component-adapters/product-markup-registry.js';
+export {boothMarkup,productMarkup} from './component-adapters/directory-markup.js';
 import {ticketMarkupAdapterFor} from './component-adapters/ticket-markup-registry.js';
 import {guestMarkupAdapterFor} from './component-adapters/guest-markup-registry.js';
 import {scheduleMarkupAdapterFor} from './component-adapters/schedule-markup-registry.js';
@@ -20,7 +19,6 @@ const OWN_COMPONENTS=new Set(['ticketMarkup','guestMarkup','scheduleMarkup','upd
 const usesBase=(id)=>id==='01-ip-only';
 const tid=s=>{const id=String(s?.templateId||'01-ip-only');return BASE_MARKUP_TEMPLATES.has(id)?'01-ip-only':id};
 const isVariant=s=>tid(s)!=='01-ip-only';
-const OWN_NO_DIRECTORY=new Set([BL,TP,BD,'05-live-poster']);
 const num=i=>String(i+1).padStart(2,'0');
 
 export function ticketMarkup({state,x,i,field,esc,image}){
@@ -69,27 +67,6 @@ export function sponsorMarkup({state,x,i,field,esc,logo,action}){
   const adapter=sponsorMarkupAdapterFor(id);
   if(adapter)return adapter({common,logo,name,level,action,n:num(i)});
   return '<article class="sponsor-card variant-sponsor '+id+'"'+common+'>'+logo+'<div>'+name+level+'</div>'+action+'</article>';
-}
-
-export function boothMarkup({state,b,i,field,esc,logo,fav,search,productCount}){
-  const id=tid(state);if(usesBase(id)||OWN_NO_DIRECTORY.has(id))return '';
-  const common=' id="booth-'+esc(b.id)+'" data-directory-card data-kind="booth" data-booth-id="'+esc(b.id)+'" data-search="'+esc(search)+'" data-oe-item="booths" data-oe-index="'+i+'"';
-  const name=field('booths.'+i+'.name',b.name||'','h3'),no=field('booths.'+i+'.no',b.no||'','span','booth-no'),type=field('booths.'+i+'.type',b.type||'','small'),intro=field('booths.'+i+'.intro',b.intro||'','p');
-  const buttons='<button class="booth-products-link" type="button" data-view-booth-products="'+esc(b.id)+'" data-booth-label="'+esc((b.no?b.no+' · ':'')+(b.name||'摊位'))+'">'+(productCount?productCount+' 件制品 ↗':'暂无制品')+'</button><button class="favorite-booth'+(fav?' active':'')+'" type="button" data-favorite-booth="'+esc(b.id)+'" aria-pressed="'+fav+'">'+(fav?'♥ 已收藏':'♡ 收藏社团')+'</button>';
-  const adapter=boothMarkupAdapterFor(id);
-  if(adapter)return adapter({common,logo,name,no,type,intro,buttons});
-  return '<article class="kimetsu-booth"'+common+'><span>'+no+'</span>'+logo+'<div>'+name+type+intro+'</div><footer>'+buttons+'</footer></article>';
-}
-
-export function productMarkup({state,b,p,i,j,field,esc,img,wished,search}){
-  const id=tid(state);if(usesBase(id)||OWN_NO_DIRECTORY.has(id))return '';
-  const common=' data-directory-card data-kind="product" data-product-id="'+esc(p.id)+'" data-booth-id="'+esc(b.id)+'" data-product-edit-booth="'+i+'" data-product-edit-index="'+j+'" data-search="'+esc(search)+'"';
-  const name=field('booths.'+i+'.products.'+j+'.name',p.name||'','b'),tag=field('booths.'+i+'.products.'+j+'.tag',p.tag||'','em','product-tag'),price=field('booths.'+i+'.products.'+j+'.price',p.price||'','span');
-  const wish='<button class="wishlist-product'+(wished?' active':'')+'" type="button" data-wishlist-product="'+esc(p.id)+'" data-booth-id="'+esc(b.id)+'" aria-pressed="'+wished+'">'+(wished?'★ 已加入':'☆ 心愿')+'</button>';
-  const bNo=esc(b.no||''),bName=esc(b.name||'');
-  const adapter=productMarkupAdapterFor(id);
-  if(adapter)return adapter({common,img,name,bNo,bName,tag,price,wish,n:num(j)});
-  return '<article class="kimetsu-product"'+common+'>'+img+'<div>'+tag+name+'<small>'+bNo+' · '+bName+'</small></div><footer>'+price+wish+'</footer></article>';
 }
 
 export function activityMarkup({state,x,i,field,esc,image,scheduleInfo,venueInfo,guestHtml,action,modules,type,typeLabel}){

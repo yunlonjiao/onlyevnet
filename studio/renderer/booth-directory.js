@@ -1,7 +1,7 @@
 import {paintDirectory} from './directory-view.js';
-import {buildDirectoryModel} from './directory-model.js';
+import * as directoryQuery from './directory-query.js';
+import {createDirectoryRenderer} from './directory-cards.js';
 import {showBoothDetail} from './booth-detail.js';
-import {boothMarkup,productMarkup} from './ip-only-component-adapters-lazy.js';
 import {visitorWishlistKey,normalizeVisitorWishlist,visibleDirectoryPage,visitorBoothDetailHtml,visitorDirectorySearch} from './visitor-state.js';
 
 export function createBoothDirectory({getState,getMode,mount,field,esc,send,enhanceImages,bindStreetFilter,interactive=true}){
@@ -18,22 +18,6 @@ export function createBoothDirectory({getState,getMode,mount,field,esc,send,enha
     }catch{return {booths:[],products:[]}}
   }
   const normalizeDirectorySearch=visitorDirectorySearch;
-
-  function boothCardHtml(state,booth,i,savedBooths,search){
-    const logo=booth.logo?'<img class="booth-logo" loading="lazy" decoding="async" src="'+esc(booth.logo)+'" alt="'+esc(booth.name||'摊位')+' logo">':'<div class="booth-logo booth-logo-empty" aria-hidden="true">'+esc((booth.no||'摊').slice(0,2))+'</div>';
-    const fav=savedBooths.has(booth.id),productCount=(booth.products||[]).length;
-    const adapted=boothMarkup({state,b:booth,i,field,esc,logo,fav,search:search,productCount});
-    if(adapted)return adapted;
-    return '<article class="booth-directory-card" id="booth-'+esc(booth.id)+'" data-directory-card data-kind="booth" data-booth-id="'+esc(booth.id)+'" data-street="'+esc(String(booth.street||''))+'" data-search="'+esc(search)+'" data-oe-item="booths" data-oe-index="'+i+'"><div class="booth-card-head">'+logo+'<div>'+field('booths.'+i+'.no',booth.no||'','span','booth-no')+field('booths.'+i+'.name',booth.name||'','h3')+field('booths.'+i+'.type',booth.type||'','small')+'</div></div>'+field('booths.'+i+'.intro',booth.intro||'','p')+'<div class="booth-card-foot"><button class="booth-products-link" type="button" data-view-booth-products="'+esc(booth.id)+'" data-booth-label="'+esc((booth.no?booth.no+' · ':'')+(booth.name||'摊位'))+'">'+(productCount?productCount+' 件制品 ↗':'暂无制品')+'</button><button class="favorite-booth'+(fav?' active':'')+'" type="button" data-favorite-booth="'+esc(booth.id)+'" aria-pressed="'+fav+'">'+(fav?'♥ 已收藏':'♡ 收藏社团')+'</button></div></article>';
-  }
-
-  function productCardHtml(state,booth,product,i,j,savedProducts,search){
-    const wished=savedProducts.has(product.id);
-    const img=product.image?(state.presentationProfile?.productDirectoryLightbox===false?'<div class="directory-product-image" data-oe-image="booths.'+i+'.products.'+j+'.image"><img loading="lazy" decoding="async" src="'+esc(product.image)+'" alt="'+esc(product.name||'制品')+'"></div>':'<button class="directory-product-image" data-product-lightbox="'+esc(product.image)+'" data-oe-image="booths.'+i+'.products.'+j+'.image" type="button" aria-label="查看制品大图"><img loading="lazy" decoding="async" src="'+esc(product.image)+'" alt="'+esc(product.name||'制品')+'"><span class="product-image-zoom" data-product-zoom="'+esc(product.image)+'" role="button" tabindex="0" aria-label="放大查看制品图片">↗</span></button>'):(getMode()==='edit'?'<button class="directory-product-image empty" data-oe-image="booths.'+i+'.products.'+j+'.image" type="button">＋ 制品图片</button>':'<div class="directory-product-image empty" aria-hidden="true"></div>');
-    const adapted=productMarkup({state,b:booth,p:product,i,j,field,esc,img,wished,search:search});
-    if(adapted)return adapted;
-    return '<article class="directory-product-card" data-directory-card data-kind="product" data-product-id="'+esc(product.id)+'" data-booth-id="'+esc(booth.id)+'" data-product-edit-booth="'+i+'" data-product-edit-index="'+j+'" data-search="'+esc(search)+'">'+img+'<div class="directory-product-copy">'+field('booths.'+i+'.products.'+j+'.name',product.name||'','b')+field('booths.'+i+'.products.'+j+'.tag',product.tag||'','em','product-tag')+field('booths.'+i+'.products.'+j+'.price',product.price||'','span')+'<small>'+esc((booth.no?booth.no+' · ':'')+(booth.name||''))+'</small></div><button class="wishlist-product'+(wished?' active':'')+'" type="button" data-wishlist-product="'+esc(product.id)+'" data-booth-id="'+esc(booth.id)+'" aria-pressed="'+wished+'">'+(wished?'★ 已加入':'☆ 心愿')+'</button></article>';
-  }
 
   function renderBooths(){
     const state=getState(),box=mount('booths','#booths .booth-directory-rich');if(!box)return;
@@ -57,20 +41,8 @@ export function createBoothDirectory({getState,getMode,mount,field,esc,send,enha
     const previousProductQuery=box.dataset.productQuery||'';
     const previousQuery=previousView==='products'?previousProductQuery:previousBoothQuery;
     const saved=wishlistForMode();
-    const model=buildDirectoryModel(state,normalizeDirectorySearch);
-    const renderCard=(view,index,wish)=>{
-      const record=model[view]?.[index];
-      if(!record)return '';
-      if(view==='products'){
-        const booth=state.booths?.[record.boothIndex],product=booth?.products?.[record.productIndex];
-        if(!product)return '';
-        const savedProducts=wish?.products instanceof Set?wish.products:new Set(wish?.products||[]);
-        return productCardHtml(state,booth,product,record.boothIndex,record.productIndex,savedProducts,record.search);
-      }
-      const booth=state.booths?.[record.boothIndex];if(!booth)return '';
-      const savedBooths=wish?.booths instanceof Set?wish.booths:new Set(wish?.booths||[]);
-      return boothCardHtml(state,booth,record.boothIndex,savedBooths,record.search);
-    };
+    const renderer=createDirectoryRenderer({state,mode:getMode(),normalizeSearch:normalizeDirectorySearch,esc,field});
+    const {model,render:renderCard}=renderer;
     // In gated mode no full card markup is materialised: paintDirectory renders
     // just the current page from the plain-data model and project state.
     const boothCards=pageOnly?'':model.booths.map(record=>renderCard('booths',record.index,saved)).join('');
@@ -86,7 +58,7 @@ export function createBoothDirectory({getState,getMode,mount,field,esc,send,enha
     events=new AbortController();
     const {signal}=events;
     bindStreetFilter();
-    const apply=()=>{paintDirectory(box,wishlistForMode(),visibleDirectoryPage,normalizeDirectorySearch);enhanceImages()};
+    const apply=()=>{paintDirectory(box,wishlistForMode(),visibleDirectoryPage,normalizeDirectorySearch,directoryQuery);enhanceImages()};
     box._applyDirectory=apply;
     const toggleDirectorySaved=(kind,id)=>{
       const wish=readWishlist(),key=kind==='booth'?'booths':'products',set=new Set(wish[key]);

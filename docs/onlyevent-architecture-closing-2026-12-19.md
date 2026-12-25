@@ -2181,3 +2181,21 @@
 - 浏览器回归最终态 `--workers=1 --retries=0` 分片全通过：shard1 **120**、shard2 **115**、shard3 **114**、shard4 **114**，合计 **463 passed / 0 failed**。新增 page-only 用例为 prototype spec 4 条 + 三模板首屏验收/街区筛选 4 条 + unit model 2 条；旧基线 457 条全部保留。
 - 过程记录：首轮曾捕获真实回归——通用 `product()`/`openCollectionManager()` 内发 reveal 会把 03 Spotlight 编辑从首页强跳到 booths 页，已改为仅用户点击侧栏摊位行/制品管理器行时发送；`template-03-unified`、目录 prototype 复测通过，shard3 重跑 114 passed。另有一次既有 `design-distinct` 媒体检查时序超时，单独与 shard1 最终重跑均通过（未改该用例）。shard1 首次 119+1 失败、重跑 120；最终分片统计以所有最终态重跑为准。
 - **部署状态：未部署生产、未默认启用 page-only**；改动只在工作区/分支提交供审阅。仍需真实生产/低端设备、真实大图/远程网络与 04 专属画册专项后再决定是否默认启用。
+## 216. Round64C/64D（2026-12-25）· 跨页定位单次筛选
+
+- 新增 `studio/renderer/directory-query.js`：`directoryMatches` 一次筛选 → `directoryPageFromMatches` 切片；`visibleDirectoryPage` 兼容保留；`locateDirectoryPage` 一次筛选后直接 `floor(position/perPage)+1`，返回 `{found,pages,page,total,visible,matches}`。
+- `paintDirectory` reveal 使用共享 `locateDirectoryPage` 并传入预计算结果，不再逐页重扫；序列化 fallback 用一次大页筛选。保留 q/saved/booth/street、reset、稳定 id 语义。
+- 新增 `directory-query.test.mjs`（10,000 记录搜索字段访问 10,000 次，不再5,000,000；末页/倒数第二页/过滤/不存在）。prototype browser spec 增加10,000制品末页 p9999→500页、p9979→499页、过滤目标/不存在返回 false 不改状态、reset 清除过滤回500页。单测合计236→243。
+## 217. Round64E/64F（2026-12-25）· 导出来自 VisitorSnapshot，游客按页渲染
+
+- 抽出 `templates/component-adapters/directory-markup.js`（booth/productMarkup 单一实现，`visitor` 模式省略编辑器属性）；新增 `renderer/directory-cards.js` `createDirectoryRenderer`（纯数据渲染，编辑器/导出/游客共用）；新增 `renderer/directory-export.js` 从快照只写首屏摊位 HTML。
+- `export.js` 删除 `__oeDirectoryExpand/__oeDirectoryRepaint` 展开、克隆、恢复路径；`directory-view.js` 不再从 DOM dataset/outerHTML 重建目录模型，移除 expand/repaint 两个 DOM 方法。`visitor/directory.js` 从内嵌快照初始化 model+renderer，后续页按需渲染。`visitor/entry.js` 传 state/esc。inline runtime 83,249→93,811B（33 modules，+10.4KB 是共享渲染能力成本）；默认非 gated 导出路径不变。
+- C/D 实测（`tools/directory-export-before.json` 基线commit 9833a46e、`tools/directory-export-after.json` 候选；脚本 `measure-directory-export.mjs`，2轮中位数）：10,000制品 导出 wall 1381→55ms(−96.0%)、HTML 11,339,566→1,318,459B(−88.4%)、导出峰值 live DOM 106,065→741(−99.3%)、clonePeak 106,056→732、采样 heap 峰值107→63MB、导出后 GC heap 11/11MB；独立 HTML 静态 DOM 106,053→729、静态卡片10,500→16、静态解析716→70ms、visitorReady1110→240ms；稳定DOM均709、稳定heap均4MB；初始图片请求0、切products后均20。
+- A/B 复测（`measure-page-only.mjs` 增至50/300/1000/3000/10000制品5档，3轮）：10,000档 A→B wall 2894→603ms、DOM106,033→709、heap15.7→12.0MB、tab61.5→3.6ms、搜索97.3→4.8ms；50/300仍属噪声区。详细表见 `docs/directory-export-round64-2026-12-25.md`。
+- 推荐保持 gated、暂停虚拟列表/增量渲染；未完成64G完整controller收敛、04画册大项目专项、真实手机大图/生产网络与后端成本优化。
+## 218. Round64 最终门禁（2026-12-25，retries=0）
+
+- 预检最终 exit0：architecture、css:ratchet、css:baseline:check、css:patch-audit:check（0/0/0）、dup:check（869 functions/0 cross-file duplicate）、6 组 typecheck、contract、unit **243 passed / 0 failed**（新增 directory-query 3 + directory-cards 4，合计较236增7）。
+- 浏览器分片最终态 `--workers=1 --retries=0`：shard1 **116**、shard2 **120**（首跑一项既有 phone-layout 入口媒体时序超时，单测重跑通过，shard2 重跑 120 全过）、shard3 **114**、shard4 **114**，合计 **464 passed**（原463+新10,000 reveal边界1）。visitor runtime check：93811B/33 modules；trimmed/split 同步。
+- `tools/directory-export-before.json` 为基线 commit `9833a46e` 的 C 读数；`tools/directory-export-after.json` 为候选工作树 D 读数（因尚未提交，文件内 `dirty:true`、`revision` 指基线）。A/B 最终读数在 `tools/page-only-performance-probe.json`（5档×3轮）。
+- **不默认启用、不部署生产、不改数据库**。默认非 gated 导出/预览路径保持原行为；64G完整 controller 接口收敛、04专属画册大项目、真实手机大图与后端成本优化未做。

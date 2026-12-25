@@ -9,7 +9,7 @@ import {deflateSync} from 'node:zlib';
 
 process.env.NO_PROXY='127.0.0.1,localhost';
 const ITERATIONS=3;
-const TIERS=[['small-only',50,300],['large-only',300,3000],['extreme',500,10000]];
+const TIERS=[['gathering',10,50],['small-only',50,300],['medium-only',150,1000],['large-only',300,3000],['extreme',500,10000]];
 
 function crc32(buffer){
   let crc=0xffffffff;
@@ -134,7 +134,9 @@ async function runOne(tier,booths,products,mode,iteration){
     }else if(action==='switchBooths'){
       const button=document.querySelector('#booths [data-directory-view-btn="booths"]');if(!button)throw new Error('booths tab missing');button.click();
     }else if(action==='nextPage'){
-      const button=[...document.querySelectorAll('#booths button[data-directory-page]')].find(candidate=>!candidate.disabled);if(!button)throw new Error('next page button missing');button.click();
+      const button=[...document.querySelectorAll('#booths button[data-directory-page]')].find(candidate=>!candidate.disabled);
+      if(!button){await new Promise(resolve=>requestAnimationFrame(resolve));const box=document.querySelector('#booths .booth-directory-rich');return {syncMs:null,ms:null,longTasks:0,longTaskMs:0,cards:box?.querySelectorAll('[data-directory-card]').length||0,visibleCards:box?[...box.querySelectorAll('[data-directory-card]')].filter(card=>!card.hidden).length:0,page:box?.dataset.directoryPage||'',skipped:true}}
+      button.click();
     }else throw new Error('unknown action '+action);
     const syncMs=round(performance.now()-start);
     await new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve)));
@@ -203,9 +205,9 @@ for(const [tier,booths,products] of TIERS){
   entry.deltas={
     wallMsPercent:round((only.wallMs/base.wallMs-1)*100),domNodesPercent:round((only.domNodes/base.domNodes-1)*100),
     heapInitialAfterGCPercent:round((only.heapInitialAfterGC_MB/base.heapInitialAfterGC_MB-1)*100),
-    productTabSyncPercent:round((only.interactions.switchProducts.syncMs/base.interactions.switchProducts.syncMs-1)*100),
-    searchSyncPercent:round((only.interactions.searchUnique.syncMs/base.interactions.searchUnique.syncMs-1)*100),
-    nextPageSyncPercent:round((only.interactions.nextPage.syncMs/base.interactions.nextPage.syncMs-1)*100)
+    productTabSyncPercent:base.interactions.switchProducts.syncMs?round((only.interactions.switchProducts.syncMs/base.interactions.switchProducts.syncMs-1)*100):null,
+    searchSyncPercent:base.interactions.searchUnique.syncMs?round((only.interactions.searchUnique.syncMs/base.interactions.searchUnique.syncMs-1)*100):null,
+    nextPageSyncPercent:base.interactions.nextPage.syncMs?round((only.interactions.nextPage.syncMs/base.interactions.nextPage.syncMs-1)*100):null
   };
   summary.push(entry);
 }

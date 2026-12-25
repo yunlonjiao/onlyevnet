@@ -1,4 +1,6 @@
 /* Pure visitor behaviour shared by the renderer helpers and the built visitor runtime. */
+import {visibleDirectoryPage} from './directory-query.js';
+export {visibleDirectoryPage};
 
 export function visitorWishlistKey(state){
   return 'oe-wishlist:'+String(state?.eventName||'event').toLowerCase().replace(/\s+/g,'-');
@@ -19,37 +21,6 @@ export function normalizeVisitorWishlist(raw,state){
 /** Search text shared by booth/product card data and directory queries. */
 export function visitorDirectorySearch(value){
   return String(value??'').normalize('NFKC').toLocaleLowerCase().replace(/\s+/g,' ').trim();
-}
-
-/**
- * Filter and paginate one directory view. `items` are plain records, so the same
- * calculation serves preview DOM cards and the exported page.
- * @param {Array<{boothId?: string, productId?: string, search?: string, street?: string}>} items
- * @param {'booths'|'products'} view
- * @param {string} query
- * @param {boolean} savedOnly
- * @param {string} boothFilter
- * @param {{booths: string[], products: string[]}} wish
- * @param {number|string} page
- * @param {number} perPage
- * @param {string} [streetFilter]
- * @returns {{pages: number, page: number, total: number, visible: number[]}}
- */
-export function visibleDirectoryPage(items,view,query,savedOnly,boothFilter,wish,page,perPage,streetFilter=''){
-  const q=String(query??'').normalize('NFKC').toLocaleLowerCase().replace(/\s+/g,' ').trim();
-  const saved=view==='products'?new Set(wish.products):new Set(wish.booths);
-  const matches=[];
-  for(let index=0;index<items.length;index++){
-    const item=items[index];
-    if(boothFilter&&item.boothId!==boothFilter)continue;
-    if(streetFilter&&String(item.street||'')!==String(streetFilter))continue;
-    if(q&&!String(item.search||'').includes(q))continue;
-    if(savedOnly&&!(view==='booths'?saved.has(item.boothId):saved.has(item.productId)))continue;
-    matches.push(index);
-  }
-  const pages=Math.max(1,Math.ceil(matches.length/perPage));
-  const current=Math.max(1,Math.min(pages,Number(page)||1));
-  return {pages,page:current,total:matches.length,visible:matches.slice((current-1)*perPage,current*perPage)};
 }
 
 /* Markup of the booth-detail dialog body, shared by preview and export. */

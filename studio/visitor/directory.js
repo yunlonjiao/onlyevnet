@@ -1,11 +1,18 @@
 import {paintDirectory} from '../renderer/directory-view.js';
+import * as directoryQuery from '../renderer/directory-query.js';
+import {createDirectoryRenderer} from '../renderer/directory-cards.js';
 
 // 24A: visitor booth/product directory view and action handlers.
-export function createVisitorDirectory({$,readWish,visibleDirectory,searchText}){
+export function createVisitorDirectory({$,readWish,visibleDirectory,searchText,state,esc}){
   const box=()=>$('#booths .booth-directory-rich');
+  function ensureSource(target){
+    if(target.dataset.directoryPageOnly!=='1'||target.__oeDirectorySource||!state)return;
+    const renderer=createDirectoryRenderer({state,mode:'visitor',normalizeSearch:searchText,esc});
+    target.__oeDirectorySource={model:renderer.model,render:renderer.render,grids:{booths:target.querySelector('[data-directory-grid="booths"]'),products:target.querySelector('[data-directory-grid="products"]')}};
+  }
   function apply(){
     const target=box();
-    if(target)paintDirectory(target,readWish(),visibleDirectory,searchText);
+    if(target){ensureSource(target);paintDirectory(target,readWish(),visibleDirectory,searchText,directoryQuery);}
   }
   function handleClick(event){
     const v=event.target.closest('[data-directory-view-btn]');

@@ -1,15 +1,15 @@
 // The standalone site embeds this function. Supply its dependencies as arguments.
-export function paintDirectory(box,wish,visiblePage,normalize){
+export function paintDirectory(box,wish,visiblePage,normalize,query,preselected){
   const data=box.dataset;
   const view=data.directoryView==='products'?'products':'booths';
   const products=view==='products';
   const input=box.querySelector('[data-directory-search]');
-  const query=input?.value||'';
+  const queryText=input?.value||'';
   const savedOnly=data.directorySaved==='1';
   const boothFilter=products?(data.directoryBoothFilter||''):'';
   const perPage=products?20:16;
   data.directoryView=view;
-  data[products?'productQuery':'boothQuery']=query;
+  data[products?'productQuery':'boothQuery']=queryText;
   box.querySelectorAll('[data-directory-grid]').forEach(grid=>{
     grid.hidden=grid.dataset.directoryGrid!==view;
   });
@@ -20,27 +20,13 @@ export function paintDirectory(box,wish,visiblePage,normalize){
   });
 
   const pageOnly=data.directoryPageOnly==='1';
-  let source=box.__oeDirectorySource||null;
-  // Exported documents are cloned after a temporary full render, so a reader
-  // that starts from the serialized HTML can rebuild the same pure model.
-  if(pageOnly&&!source){
-    const grids={booths:box.querySelector('[data-directory-grid="booths"]'),products:box.querySelector('[data-directory-grid="products"]')};
-    if(grids.booths&&grids.products){
-      const records={booths:[],products:[]},markup={booths:[],products:[]};
-      for(const name of ['booths','products']){
-        const cards=[...grids[name].children].filter(node=>node.matches?.('[data-directory-card]'));
-        records[name]=cards.map(card=>({...card.dataset}));
-        markup[name]=cards.map(card=>card.outerHTML);
-      }
-      source={grids,model:records,render:(name,index)=>markup[name][index]||''};
-      box.__oeDirectorySource=source;
-    }
-  }
+  const source=box.__oeDirectorySource||null;
   let cards=pageOnly?[]:[...box.querySelectorAll('[data-directory-grid="'+view+'"] [data-directory-card]')];
   const modelItems=source?.model?.[view]||cards.map(card=>card.dataset);
   const streetFilter=String(data.directoryStreetFilter||'');
-  const {pages,page,total,visible}=visiblePage(
-    modelItems,view,query,savedOnly,boothFilter,wish,data.directoryPage,perPage,streetFilter);
+  const selected=preselected&&preselected.view===view?preselected.result:visiblePage(
+    modelItems,view,queryText,savedOnly,boothFilter,wish,data.directoryPage,perPage,streetFilter);
+  const {pages,page,total,visible}=selected;
   data.directoryPage=String(page);
   if(streetFilter)data.streetShown=String(total);else delete data.streetShown;
   const shown=new Set(visible);
@@ -49,8 +35,8 @@ export function paintDirectory(box,wish,visiblePage,normalize){
       const list=source.model?.[name]||[];
       source.grids[name].innerHTML=name===view?visible.map(index=>source.render(name,index,wish)).join(''):'';
     }
-    // A serialized card starts without visitor wishlist chrome. Re-apply the
-    // live wish state after every page render, including the fallback reader.
+    // Runtime-rendered cards are created with the current wish state; re-apply
+    // it here as the single authority after every page render.
     const savedBooths=new Set(wish?.booths||[]),savedProducts=new Set(wish?.products||[]);
     box.querySelectorAll('[data-favorite-booth]').forEach(button=>{
       const active=savedBooths.has(button.dataset.favoriteBooth);
@@ -75,32 +61,35 @@ export function paintDirectory(box,wish,visiblePage,normalize){
         if(input)input.value='';
       }
       const q=reset?'':String((name==='products'?data.productQuery:data.boothQuery)||'');
-      const savedOnly=reset?false:data.directorySaved==='1',boothFilter=reset?'':(name==='products'?(data.directoryBoothFilter||''):'');
-      const street=reset?'':String(data.directoryStreetFilter||'');
-      let foundPage=0,pages=1;
-      for(let candidate=1;candidate<=pages;candidate++){
-        const result=visiblePage(allCards,name,q,savedOnly,boothFilter,wish,String(candidate),name==='products'?20:16,street);
-        pages=result.pages;
-        if(result.visible.includes(index)){foundPage=candidate;break}
+      const targetSavedOnly=reset?false:data.directorySaved==='1',targetBoothFilter=reset?'':(name==='products'?(data.directoryBoothFilter||''):'');
+      const street=reset?'':String(data.directoryStreetFilter||''),targetPerPage=name==='products'?20:16;
+      let located=null;
+      if(typeof query?.locateDirectoryPage==='function'){
+        located=query.locateDirectoryPage(allCards,name,q,targetSavedOnly,targetBoothFilter,wish,index,targetPerPage,street);
+      }else{
+        // Serialized/no-module callers use the same visiblePage calculation with
+        // one large page: one filter pass yields all matches, then compute page.
+        const matchesPage=visiblePage(allCards,name,q,targetSavedOnly,targetBoothFilter,wish,1,Math.max(1,allCards.length),street);
+        const position=matchesPage.visible.indexOf(index);
+        if(position>=0){
+          const targetPages=Math.max(1,Math.ceil(matchesPage.visible.length/targetPerPage));
+          located={found:true,pages:targetPages,page:Math.floor(position/targetPerPage)+1,total:matchesPage.visible.length,visible:matchesPage.visible.slice(Math.floor(position/targetPerPage)*targetPerPage,(Math.floor(position/targetPerPage)+1)*targetPerPage)};
+        }
       }
-      if(!foundPage)return false;
-      data.directoryView=name;data.directoryPage=String(foundPage);
+      if(!located?.found)return false;
+      data.directoryView=name;data.directoryPage=String(located.page);
       if(input)input.value=q;
-      paintDirectory(box,wish,visiblePage,normalize);
+      paintDirectory(box,wish,visiblePage,normalize,query,{view:name,result:located});
       [...source.grids[name].children].find(card=>String(card.dataset[idKey])===String(id))?.scrollIntoView({behavior:'smooth',block:'center'});
       return true;
     };
-    box.__oeDirectoryExpand=()=>{
-      for(const name of ['booths','products'])source.grids[name].innerHTML=(source.model?.[name]||[]).map((record,index)=>source.render(name,index,wish)).join('');
-    };
-    box.__oeDirectoryRepaint=()=>paintDirectory(box,wish,visiblePage,normalize);
   }else{
     if(!pageOnly&&source?.grids?.[view]&&cards.length!==modelItems.length){
       source.grids[view].innerHTML=modelItems.map((record,index)=>source.render(view,index,wish)).join('');
       cards=[...box.querySelectorAll('[data-directory-grid="'+view+'"] [data-directory-card]')];
     }
     cards.forEach((card,index)=>{card.hidden=!shown.has(index)});
-    delete box.__oeDirectoryReveal;delete box.__oeDirectoryExpand;delete box.__oeDirectoryRepaint;
+    delete box.__oeDirectoryReveal;
   }
   const pager=box.querySelector('.directory-pagination');
   if(pager)pager.innerHTML=total>perPage?
@@ -108,10 +97,10 @@ export function paintDirectory(box,wish,visiblePage,normalize){
     '<span>'+page+' / '+pages+'</span>'+
     '<button type="button" data-directory-page="'+Math.min(pages,page+1)+'" '+(page===pages?'disabled':'')+'>→</button>':'';
   const empty=box.querySelector('.booth-no-result');
-  if(empty)empty.hidden=total>0||(!normalize(query)&&!savedOnly&&!boothFilter&&!streetFilter);
+  if(empty)empty.hidden=total>0||(!normalize(queryText)&&!savedOnly&&!boothFilter&&!streetFilter);
   if(input)input.placeholder='搜索社团，或制品名称 / Tag';
   const clear=box.querySelector('[data-directory-search-clear]');
-  if(clear)clear.hidden=!query;
+  if(clear)clear.hidden=!queryText;
   const saved=box.querySelector('[data-directory-saved]');
   if(saved)saved.firstChild.nodeValue=products?'心愿制品 ':'收藏社团 ';
   const count=box.querySelector('[data-wishlist-count]');

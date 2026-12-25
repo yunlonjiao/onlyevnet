@@ -126,10 +126,13 @@ test('page-only editor prototype reveals last-page booth and preserves inline ed
     addEventListener('message',e=>{if(e.data?.type==='OE_EXPORT_HTML_RESULT')resolve(e.data.html)});
     document.querySelector('#liveFrame').contentWindow.postMessage({type:'OE_EXPORT_HTML'},location.origin);
   }));
-  expect(exported.match(/data-product-id="p/g)?.length).toBe(100);
-  expect(exported.match(/id="booth-b/g)?.length).toBe(100);
+  // Gated exports carry only the first static directory page; the full snapshot
+  // stays in the runtime payload and powers the remaining pages on demand.
+  expect(exported.match(/data-product-id="p/g)||[]).toHaveLength(0);
+  expect(exported.match(/id="booth-b/g)||[]).toHaveLength(16);
+  expect(exported).toContain('data-directory-page-only="1"');
   expect(exported).toContain('编辑制品 99');
-  expect(exported).toContain('编辑社团 99');
+  expect(exported).toContain('末页社团已修改');
   await expect(frame.locator('#booths [data-directory-card]')).toHaveCount(20);
   await expect(frame.locator('#booths [data-directory-card][data-product-id="p99"]')).toBeAttached();
   expect(await frame.locator('body').evaluate(()=>document.querySelector('#booths .booth-directory-rich').dataset.directoryView)).toBe('products');
@@ -193,4 +196,46 @@ test('page-only editor sidebar selection reveals an off-page booth and its produ
   await expect(frame.locator('#booths [data-directory-card][data-kind="product"]')).toHaveCount(20);
   await expect(frame.locator('#booths [data-directory-card][data-product-id="p99"]')).toBeAttached();
   await expect(frame.locator('[data-oe-field="booths.99.products.0.name"]')).toHaveText('侧栏制品 99');
+});
+
+test('page-only cross-page reveal handles the last, previous and filtered 10000-product targets with one match pass',async({page})=>{
+  const key='oe-preview-state:01-ip-only:page-only-query-boundaries';
+  await page.goto('/studio/render.html');
+  await page.evaluate(async key=>{
+    const mod=await import('/studio/templates/01-ip-only.js?v=page-only-query-boundaries');
+    const state=structuredClone(mod.template01.defaults);
+    state.entryAnimation={...state.entryAnimation,enabled:false};
+    state.booths=Array.from({length:500},(_,i)=>({id:'b'+i,no:'A'+String(i+1).padStart(4,'0'),name:'边界社团 '+i,logo:'',type:'同人',intro:'介绍',products:Array.from({length:20},(_,j)=>({id:'p'+(i*20+j),name:'边界制品 '+(i*20+j),tag:'测试',price:'¥10',note:'',image:''}))}));
+    localStorage.setItem(key,JSON.stringify(state));
+  },key);
+  await page.goto('/studio/preview.html?template=01-ip-only&project=page-only-query-boundaries&oeDirectoryPageOnly=1');
+  const frame=page.frameLocator('#previewFrame');
+  await expect.poll(()=>frame.locator('html').evaluate(el=>el.dataset.oeVisitorReady)).toBe('1');
+  const last=await frame.locator('body').evaluate(()=>{
+    const box=document.querySelector('#booths .booth-directory-rich');
+    const ok=box.__oeDirectoryReveal({view:'products',id:'p9999'});
+    return {ok,page:box.dataset.directoryPage,view:box.dataset.directoryView,cards:box.querySelectorAll('[data-directory-card]').length,first:box.querySelector('[data-directory-card]')?.dataset.productId,last:box.querySelector('[data-directory-card]:last-child')?.dataset.productId};
+  });
+  expect(last).toEqual({ok:true,page:'500',view:'products',cards:20,first:'p9980',last:'p9999'});
+  const beforeLast=await frame.locator('body').evaluate(()=>{
+    const box=document.querySelector('#booths .booth-directory-rich');
+    const ok=box.__oeDirectoryReveal({view:'products',id:'p9979'});
+    return {ok,page:box.dataset.directoryPage,cards:box.querySelectorAll('[data-directory-card]').length,target:!!box.querySelector('[data-directory-card][data-product-id="p9979"]')};
+  });
+  expect(beforeLast).toEqual({ok:true,page:'499',cards:20,target:true});
+  const filtered=await frame.locator('body').evaluate(()=>{
+    const box=document.querySelector('#booths .booth-directory-rich'),input=box.querySelector('[data-directory-search]');
+    input.value='边界制品 9999';input.dispatchEvent(new Event('input',{bubbles:true}));
+    const before={page:box.dataset.directoryPage,cards:box.querySelectorAll('[data-directory-card]').length};
+    const filteredOut=box.__oeDirectoryReveal({view:'products',id:'p0'});
+    const missing=box.__oeDirectoryReveal({view:'products',id:'missing-id'});
+    return {before,filteredOut,missing,page:box.dataset.directoryPage,query:input.value,cards:box.querySelectorAll('[data-directory-card]').length};
+  });
+  expect(filtered).toEqual({before:{page:'1',cards:1},filteredOut:false,missing:false,page:'1',query:'边界制品 9999',cards:1});
+  const reset=await frame.locator('body').evaluate(()=>{
+    const box=document.querySelector('#booths .booth-directory-rich'),input=box.querySelector('[data-directory-search]');
+    const ok=box.__oeDirectoryReveal({view:'products',id:'p9999',reset:true});
+    return {ok,page:box.dataset.directoryPage,query:input.value,cards:box.querySelectorAll('[data-directory-card]').length,target:!!box.querySelector('[data-directory-card][data-product-id="p9999"]')};
+  });
+  expect(reset).toEqual({ok:true,page:'500',query:'',cards:20,target:true});
 });

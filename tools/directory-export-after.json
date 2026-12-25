@@ -1,0 +1,1394 @@
+{
+  "generatedBy": "quality/scripts/measure-directory-export.mjs",
+  "repository": "C:\\Users\\32224\\Documents\\GitHub\\onlyevnet",
+  "revision": "9833a46e1ef6dd696743eb0eba2058ff3efb8238",
+  "dirty": true,
+  "exportVariant": "D",
+  "iterations": 2,
+  "environment": "Local headless Chromium 390x844 for standalone and 1440x900 for editor export, template 01, real visitor runtime, 128px locally generated PNG over loopback; 2 fresh-context iterations per tier",
+  "limitations": [
+    "Local desktop CPU/headless Chromium, not low-end phone or production network",
+    "128px loopback images, not real large-image decode/memory",
+    "JS heap peak is sampled with performance.memory during hooks, not native/GPU memory",
+    "The no-script static parse measurement counts parsed HTML DOM before the visitor runtime runs"
+  ],
+  "summary": [
+    {
+      "tier": "gathering",
+      "booths": 10,
+      "products": 50,
+      "variant": "D",
+      "export": {
+        "wallMs": 33,
+        "htmlBytes": 229684,
+        "htmlProductCards": 0,
+        "htmlBoothCards": 10,
+        "liveNodesBefore": 672,
+        "livePeakNodes": 672,
+        "liveNodesAfter": 672,
+        "clonePeakNodes": 663,
+        "heapBeforeMB": 9,
+        "heapPeakSampleMB": 9,
+        "heapAtReceiveMB": 10,
+        "heapAfterExportGCMB": 5
+      },
+      "standalone": {
+        "parseWallMs": 24,
+        "staticDomNodes": 660,
+        "staticCards": 10,
+        "readyWallMs": 136,
+        "stableDomNodes": 640,
+        "stableCards": 10,
+        "heapInitialAfterGCMB": 1,
+        "heapFinalAfterGCMB": 1,
+        "imageRequestsInitial": 0,
+        "imageRequestsAfterProducts": 20,
+        "longTaskTotal": 1,
+        "longTaskTotalMs": 75,
+        "interactions": {
+          "openBooths": {
+            "syncMs": 1,
+            "cards": 10,
+            "page": 1
+          },
+          "switchProducts": {
+            "syncMs": 2,
+            "cards": 20,
+            "page": 1
+          },
+          "revealLast": {
+            "syncMs": 3,
+            "cards": 10,
+            "page": 3
+          },
+          "searchLast": {
+            "syncMs": 1,
+            "cards": 1,
+            "page": 1
+          },
+          "wishlist": {
+            "syncMs": 1,
+            "cards": 1,
+            "page": 1
+          },
+          "savedFilter": {
+            "syncMs": 1,
+            "cards": 1,
+            "page": 1
+          }
+        },
+        "finalDomNodes": 540
+      }
+    },
+    {
+      "tier": "small-only",
+      "booths": 50,
+      "products": 300,
+      "variant": "D",
+      "export": {
+        "wallMs": 49,
+        "htmlBytes": 263487,
+        "htmlProductCards": 0,
+        "htmlBoothCards": 16,
+        "liveNodesBefore": 741,
+        "livePeakNodes": 741,
+        "liveNodesAfter": 741,
+        "clonePeakNodes": 732,
+        "heapBeforeMB": 10,
+        "heapPeakSampleMB": 12,
+        "heapAtReceiveMB": 11,
+        "heapAfterExportGCMB": 5
+      },
+      "standalone": {
+        "parseWallMs": 29,
+        "staticDomNodes": 729,
+        "staticCards": 16,
+        "readyWallMs": 140,
+        "stableDomNodes": 709,
+        "stableCards": 16,
+        "heapInitialAfterGCMB": 1,
+        "heapFinalAfterGCMB": 1,
+        "imageRequestsInitial": 0,
+        "imageRequestsAfterProducts": 20,
+        "longTaskTotal": 1,
+        "longTaskTotalMs": 73,
+        "interactions": {
+          "openBooths": {
+            "syncMs": 1,
+            "cards": 16,
+            "page": 1
+          },
+          "switchProducts": {
+            "syncMs": 2,
+            "cards": 20,
+            "page": 1
+          },
+          "revealLast": {
+            "syncMs": 5,
+            "cards": 20,
+            "page": 15
+          },
+          "searchLast": {
+            "syncMs": 1,
+            "cards": 1,
+            "page": 1
+          },
+          "wishlist": {
+            "syncMs": 1,
+            "cards": 1,
+            "page": 1
+          },
+          "savedFilter": {
+            "syncMs": 1,
+            "cards": 1,
+            "page": 1
+          }
+        },
+        "finalDomNodes": 540
+      }
+    },
+    {
+      "tier": "medium",
+      "booths": 150,
+      "products": 1000,
+      "variant": "D",
+      "export": {
+        "wallMs": 56,
+        "htmlBytes": 345482,
+        "htmlProductCards": 0,
+        "htmlBoothCards": 16,
+        "liveNodesBefore": 741,
+        "livePeakNodes": 741,
+        "liveNodesAfter": 741,
+        "clonePeakNodes": 732,
+        "heapBeforeMB": 8,
+        "heapPeakSampleMB": 11,
+        "heapAtReceiveMB": 13,
+        "heapAfterExportGCMB": 5
+      },
+      "standalone": {
+        "parseWallMs": 108,
+        "staticDomNodes": 729,
+        "staticCards": 16,
+        "readyWallMs": 153,
+        "stableDomNodes": 709,
+        "stableCards": 16,
+        "heapInitialAfterGCMB": 2,
+        "heapFinalAfterGCMB": 2,
+        "imageRequestsInitial": 0,
+        "imageRequestsAfterProducts": 20,
+        "longTaskTotal": 1,
+        "longTaskTotalMs": 77,
+        "interactions": {
+          "openBooths": {
+            "syncMs": 2,
+            "cards": 16,
+            "page": 1
+          },
+          "switchProducts": {
+            "syncMs": 2,
+            "cards": 20,
+            "page": 1
+          },
+          "revealLast": {
+            "syncMs": 8,
+            "cards": 20,
+            "page": 50
+          },
+          "searchLast": {
+            "syncMs": 3,
+            "cards": 1,
+            "page": 1
+          },
+          "wishlist": {
+            "syncMs": 2,
+            "cards": 1,
+            "page": 1
+          },
+          "savedFilter": {
+            "syncMs": 2,
+            "cards": 1,
+            "page": 1
+          }
+        },
+        "finalDomNodes": 540
+      }
+    },
+    {
+      "tier": "large",
+      "booths": 300,
+      "products": 3000,
+      "variant": "D",
+      "export": {
+        "wallMs": 54,
+        "htmlBytes": 568177,
+        "htmlProductCards": 0,
+        "htmlBoothCards": 16,
+        "liveNodesBefore": 741,
+        "livePeakNodes": 741,
+        "liveNodesAfter": 741,
+        "clonePeakNodes": 732,
+        "heapBeforeMB": 22,
+        "heapPeakSampleMB": 28,
+        "heapAtReceiveMB": 31,
+        "heapAfterExportGCMB": 7
+      },
+      "standalone": {
+        "parseWallMs": 62,
+        "staticDomNodes": 729,
+        "staticCards": 16,
+        "readyWallMs": 158,
+        "stableDomNodes": 709,
+        "stableCards": 16,
+        "heapInitialAfterGCMB": 2,
+        "heapFinalAfterGCMB": 2,
+        "imageRequestsInitial": 0,
+        "imageRequestsAfterProducts": 20,
+        "longTaskTotal": 1,
+        "longTaskTotalMs": 73,
+        "interactions": {
+          "openBooths": {
+            "syncMs": 1,
+            "cards": 16,
+            "page": 1
+          },
+          "switchProducts": {
+            "syncMs": 3,
+            "cards": 20,
+            "page": 1
+          },
+          "revealLast": {
+            "syncMs": 4,
+            "cards": 20,
+            "page": 150
+          },
+          "searchLast": {
+            "syncMs": 2,
+            "cards": 1,
+            "page": 1
+          },
+          "wishlist": {
+            "syncMs": 3,
+            "cards": 1,
+            "page": 1
+          },
+          "savedFilter": {
+            "syncMs": 1,
+            "cards": 1,
+            "page": 1
+          }
+        },
+        "finalDomNodes": 540
+      }
+    },
+    {
+      "tier": "extreme",
+      "booths": 500,
+      "products": 10000,
+      "variant": "D",
+      "export": {
+        "wallMs": 55,
+        "htmlBytes": 1318459,
+        "htmlProductCards": 0,
+        "htmlBoothCards": 16,
+        "liveNodesBefore": 741,
+        "livePeakNodes": 741,
+        "liveNodesAfter": 741,
+        "clonePeakNodes": 732,
+        "heapBeforeMB": 51,
+        "heapPeakSampleMB": 63,
+        "heapAtReceiveMB": 73,
+        "heapAfterExportGCMB": 11
+      },
+      "standalone": {
+        "parseWallMs": 70,
+        "staticDomNodes": 729,
+        "staticCards": 16,
+        "readyWallMs": 240,
+        "stableDomNodes": 709,
+        "stableCards": 16,
+        "heapInitialAfterGCMB": 4,
+        "heapFinalAfterGCMB": 4,
+        "imageRequestsInitial": 0,
+        "imageRequestsAfterProducts": 20,
+        "longTaskTotal": 2,
+        "longTaskTotalMs": 150,
+        "interactions": {
+          "openBooths": {
+            "syncMs": 1,
+            "cards": 16,
+            "page": 1
+          },
+          "switchProducts": {
+            "syncMs": 3,
+            "cards": 20,
+            "page": 1
+          },
+          "revealLast": {
+            "syncMs": 6,
+            "cards": 20,
+            "page": 500
+          },
+          "searchLast": {
+            "syncMs": 4,
+            "cards": 1,
+            "page": 1
+          },
+          "wishlist": {
+            "syncMs": 4,
+            "cards": 1,
+            "page": 1
+          },
+          "savedFilter": {
+            "syncMs": 3,
+            "cards": 1,
+            "page": 1
+          }
+        },
+        "finalDomNodes": 540
+      }
+    }
+  ],
+  "rows": [
+    {
+      "tier": "gathering",
+      "booths": 10,
+      "products": 50,
+      "iteration": 0,
+      "variant": "D",
+      "inputBytes": 15777,
+      "exportWallMs": 34.4,
+      "htmlBytes": 229684,
+      "htmlProductCards": 0,
+      "htmlBoothCards": 10,
+      "liveNodesBefore": 672,
+      "livePeakNodes": 672,
+      "liveNodesAfter": 672,
+      "clonePeakNodes": 663,
+      "heapBeforeMB": 8.6,
+      "heapPeakSampleMB": 8.9,
+      "heapAtReceiveMB": 10.2,
+      "heapAfterExportGCMB": 4.8,
+      "directoryAfter": {
+        "pageOnly": "1",
+        "view": "booths",
+        "page": "1"
+      },
+      "standalone": {
+        "parseWallMs": 27,
+        "staticMetrics": {
+          "domNodes": 660,
+          "cards": 10,
+          "booths": 10,
+          "products": 0
+        },
+        "readyWallMs": 126,
+        "stable": {
+          "domNodes": 640,
+          "cards": 10,
+          "images": 0,
+          "longTasks": 1,
+          "longTaskTotalMs": 72,
+          "sourceModel": {
+            "booths": 10,
+            "products": 50
+          },
+          "pageOnly": "1"
+        },
+        "heapInitialAfterGCMB": 1.3,
+        "heapFinalAfterGCMB": 1.3,
+        "imageRequestsInitial": 0,
+        "imageRequestsAfterProducts": 20,
+        "interactions": {
+          "openBooths": {
+            "syncMs": 0.8,
+            "cards": 10,
+            "visibleCards": 10,
+            "view": "booths",
+            "page": "1"
+          },
+          "switchProducts": {
+            "syncMs": 2.1,
+            "cards": 20,
+            "visibleCards": 20,
+            "view": "products",
+            "page": "1"
+          },
+          "revealLast": {
+            "syncMs": 2.8,
+            "cards": 10,
+            "visibleCards": 10,
+            "view": "products",
+            "page": "3"
+          },
+          "searchLast": {
+            "syncMs": 0.4,
+            "cards": 1,
+            "visibleCards": 1,
+            "view": "products",
+            "page": "1"
+          },
+          "wishlist": {
+            "syncMs": 1.2,
+            "cards": 1,
+            "visibleCards": 1,
+            "view": "products",
+            "page": "1"
+          },
+          "savedFilter": {
+            "syncMs": 1.1,
+            "cards": 1,
+            "visibleCards": 1,
+            "view": "products",
+            "page": "1"
+          }
+        },
+        "final": {
+          "domNodes": 540,
+          "cards": 1,
+          "view": "products",
+          "page": "1"
+        },
+        "longTaskTotal": 1,
+        "longTaskTotalMs": 72,
+        "errors": []
+      }
+    },
+    {
+      "tier": "gathering",
+      "booths": 10,
+      "products": 50,
+      "iteration": 1,
+      "variant": "D",
+      "inputBytes": 15777,
+      "exportWallMs": 31.3,
+      "htmlBytes": 229684,
+      "htmlProductCards": 0,
+      "htmlBoothCards": 10,
+      "liveNodesBefore": 672,
+      "livePeakNodes": 672,
+      "liveNodesAfter": 672,
+      "clonePeakNodes": 663,
+      "heapBeforeMB": 8.6,
+      "heapPeakSampleMB": 8.9,
+      "heapAtReceiveMB": 10.2,
+      "heapAfterExportGCMB": 4.8,
+      "directoryAfter": {
+        "pageOnly": "1",
+        "view": "booths",
+        "page": "1"
+      },
+      "standalone": {
+        "parseWallMs": 20,
+        "staticMetrics": {
+          "domNodes": 660,
+          "cards": 10,
+          "booths": 10,
+          "products": 0
+        },
+        "readyWallMs": 146,
+        "stable": {
+          "domNodes": 640,
+          "cards": 10,
+          "images": 0,
+          "longTasks": 1,
+          "longTaskTotalMs": 78,
+          "sourceModel": {
+            "booths": 10,
+            "products": 50
+          },
+          "pageOnly": "1"
+        },
+        "heapInitialAfterGCMB": 1.3,
+        "heapFinalAfterGCMB": 1.3,
+        "imageRequestsInitial": 0,
+        "imageRequestsAfterProducts": 20,
+        "interactions": {
+          "openBooths": {
+            "syncMs": 1.2,
+            "cards": 10,
+            "visibleCards": 10,
+            "view": "booths",
+            "page": "1"
+          },
+          "switchProducts": {
+            "syncMs": 1.9,
+            "cards": 20,
+            "visibleCards": 20,
+            "view": "products",
+            "page": "1"
+          },
+          "revealLast": {
+            "syncMs": 3.9,
+            "cards": 10,
+            "visibleCards": 10,
+            "view": "products",
+            "page": "3"
+          },
+          "searchLast": {
+            "syncMs": 0.9,
+            "cards": 1,
+            "visibleCards": 1,
+            "view": "products",
+            "page": "1"
+          },
+          "wishlist": {
+            "syncMs": 1.2,
+            "cards": 1,
+            "visibleCards": 1,
+            "view": "products",
+            "page": "1"
+          },
+          "savedFilter": {
+            "syncMs": 0.4,
+            "cards": 1,
+            "visibleCards": 1,
+            "view": "products",
+            "page": "1"
+          }
+        },
+        "final": {
+          "domNodes": 540,
+          "cards": 1,
+          "view": "products",
+          "page": "1"
+        },
+        "longTaskTotal": 1,
+        "longTaskTotalMs": 78,
+        "errors": []
+      }
+    },
+    {
+      "tier": "small-only",
+      "booths": 50,
+      "products": 300,
+      "iteration": 0,
+      "variant": "D",
+      "inputBytes": 44837,
+      "exportWallMs": 44.2,
+      "htmlBytes": 263487,
+      "htmlProductCards": 0,
+      "htmlBoothCards": 16,
+      "liveNodesBefore": 741,
+      "livePeakNodes": 741,
+      "liveNodesAfter": 741,
+      "clonePeakNodes": 732,
+      "heapBeforeMB": 9.7,
+      "heapPeakSampleMB": 11.9,
+      "heapAtReceiveMB": 10.8,
+      "heapAfterExportGCMB": 5.1,
+      "directoryAfter": {
+        "pageOnly": "1",
+        "view": "booths",
+        "page": "1"
+      },
+      "standalone": {
+        "parseWallMs": 25,
+        "staticMetrics": {
+          "domNodes": 729,
+          "cards": 16,
+          "booths": 16,
+          "products": 0
+        },
+        "readyWallMs": 137,
+        "stable": {
+          "domNodes": 709,
+          "cards": 16,
+          "images": 0,
+          "longTasks": 1,
+          "longTaskTotalMs": 70,
+          "sourceModel": {
+            "booths": 50,
+            "products": 300
+          },
+          "pageOnly": "1"
+        },
+        "heapInitialAfterGCMB": 1.3,
+        "heapFinalAfterGCMB": 1.4,
+        "imageRequestsInitial": 0,
+        "imageRequestsAfterProducts": 20,
+        "interactions": {
+          "openBooths": {
+            "syncMs": 1.4,
+            "cards": 16,
+            "visibleCards": 16,
+            "view": "booths",
+            "page": "1"
+          },
+          "switchProducts": {
+            "syncMs": 2.6,
+            "cards": 20,
+            "visibleCards": 20,
+            "view": "products",
+            "page": "1"
+          },
+          "revealLast": {
+            "syncMs": 5.7,
+            "cards": 20,
+            "visibleCards": 20,
+            "view": "products",
+            "page": "15"
+          },
+          "searchLast": {
+            "syncMs": 1.1,
+            "cards": 1,
+            "visibleCards": 1,
+            "view": "products",
+            "page": "1"
+          },
+          "wishlist": {
+            "syncMs": 1.2,
+            "cards": 1,
+            "visibleCards": 1,
+            "view": "products",
+            "page": "1"
+          },
+          "savedFilter": {
+            "syncMs": 1.2,
+            "cards": 1,
+            "visibleCards": 1,
+            "view": "products",
+            "page": "1"
+          }
+        },
+        "final": {
+          "domNodes": 540,
+          "cards": 1,
+          "view": "products",
+          "page": "1"
+        },
+        "longTaskTotal": 1,
+        "longTaskTotalMs": 70,
+        "errors": []
+      }
+    },
+    {
+      "tier": "small-only",
+      "booths": 50,
+      "products": 300,
+      "iteration": 1,
+      "variant": "D",
+      "inputBytes": 44837,
+      "exportWallMs": 53.8,
+      "htmlBytes": 263487,
+      "htmlProductCards": 0,
+      "htmlBoothCards": 16,
+      "liveNodesBefore": 741,
+      "livePeakNodes": 741,
+      "liveNodesAfter": 741,
+      "clonePeakNodes": 732,
+      "heapBeforeMB": 9.7,
+      "heapPeakSampleMB": 11.8,
+      "heapAtReceiveMB": 10.8,
+      "heapAfterExportGCMB": 5.1,
+      "directoryAfter": {
+        "pageOnly": "1",
+        "view": "booths",
+        "page": "1"
+      },
+      "standalone": {
+        "parseWallMs": 32,
+        "staticMetrics": {
+          "domNodes": 729,
+          "cards": 16,
+          "booths": 16,
+          "products": 0
+        },
+        "readyWallMs": 143,
+        "stable": {
+          "domNodes": 709,
+          "cards": 16,
+          "images": 0,
+          "longTasks": 1,
+          "longTaskTotalMs": 75,
+          "sourceModel": {
+            "booths": 50,
+            "products": 300
+          },
+          "pageOnly": "1"
+        },
+        "heapInitialAfterGCMB": 1.3,
+        "heapFinalAfterGCMB": 1.4,
+        "imageRequestsInitial": 0,
+        "imageRequestsAfterProducts": 20,
+        "interactions": {
+          "openBooths": {
+            "syncMs": 0.7,
+            "cards": 16,
+            "visibleCards": 16,
+            "view": "booths",
+            "page": "1"
+          },
+          "switchProducts": {
+            "syncMs": 2.2,
+            "cards": 20,
+            "visibleCards": 20,
+            "view": "products",
+            "page": "1"
+          },
+          "revealLast": {
+            "syncMs": 5,
+            "cards": 20,
+            "visibleCards": 20,
+            "view": "products",
+            "page": "15"
+          },
+          "searchLast": {
+            "syncMs": 0.7,
+            "cards": 1,
+            "visibleCards": 1,
+            "view": "products",
+            "page": "1"
+          },
+          "wishlist": {
+            "syncMs": 1,
+            "cards": 1,
+            "visibleCards": 1,
+            "view": "products",
+            "page": "1"
+          },
+          "savedFilter": {
+            "syncMs": 0.6,
+            "cards": 1,
+            "visibleCards": 1,
+            "view": "products",
+            "page": "1"
+          }
+        },
+        "final": {
+          "domNodes": 540,
+          "cards": 1,
+          "view": "products",
+          "page": "1"
+        },
+        "longTaskTotal": 1,
+        "longTaskTotalMs": 75,
+        "errors": []
+      }
+    },
+    {
+      "tier": "medium",
+      "booths": 150,
+      "products": 1000,
+      "iteration": 0,
+      "variant": "D",
+      "inputBytes": 125537,
+      "exportWallMs": 40,
+      "htmlBytes": 345482,
+      "htmlProductCards": 0,
+      "htmlBoothCards": 16,
+      "liveNodesBefore": 741,
+      "livePeakNodes": 741,
+      "liveNodesAfter": 741,
+      "clonePeakNodes": 732,
+      "heapBeforeMB": 7.2,
+      "heapPeakSampleMB": 10.1,
+      "heapAtReceiveMB": 12.3,
+      "heapAfterExportGCMB": 5.5,
+      "directoryAfter": {
+        "pageOnly": "1",
+        "view": "booths",
+        "page": "1"
+      },
+      "standalone": {
+        "parseWallMs": 103,
+        "staticMetrics": {
+          "domNodes": 729,
+          "cards": 16,
+          "booths": 16,
+          "products": 0
+        },
+        "readyWallMs": 149,
+        "stable": {
+          "domNodes": 709,
+          "cards": 16,
+          "images": 0,
+          "longTasks": 1,
+          "longTaskTotalMs": 75,
+          "sourceModel": {
+            "booths": 150,
+            "products": 1000
+          },
+          "pageOnly": "1"
+        },
+        "heapInitialAfterGCMB": 1.5,
+        "heapFinalAfterGCMB": 1.5,
+        "imageRequestsInitial": 0,
+        "imageRequestsAfterProducts": 20,
+        "interactions": {
+          "openBooths": {
+            "syncMs": 1.7,
+            "cards": 16,
+            "visibleCards": 16,
+            "view": "booths",
+            "page": "1"
+          },
+          "switchProducts": {
+            "syncMs": 2,
+            "cards": 20,
+            "visibleCards": 20,
+            "view": "products",
+            "page": "1"
+          },
+          "revealLast": {
+            "syncMs": 6.9,
+            "cards": 20,
+            "visibleCards": 20,
+            "view": "products",
+            "page": "50"
+          },
+          "searchLast": {
+            "syncMs": 3.2,
+            "cards": 1,
+            "visibleCards": 1,
+            "view": "products",
+            "page": "1"
+          },
+          "wishlist": {
+            "syncMs": 1.7,
+            "cards": 1,
+            "visibleCards": 1,
+            "view": "products",
+            "page": "1"
+          },
+          "savedFilter": {
+            "syncMs": 2.1,
+            "cards": 1,
+            "visibleCards": 1,
+            "view": "products",
+            "page": "1"
+          }
+        },
+        "final": {
+          "domNodes": 540,
+          "cards": 1,
+          "view": "products",
+          "page": "1"
+        },
+        "longTaskTotal": 1,
+        "longTaskTotalMs": 75,
+        "errors": []
+      }
+    },
+    {
+      "tier": "medium",
+      "booths": 150,
+      "products": 1000,
+      "iteration": 1,
+      "variant": "D",
+      "inputBytes": 125537,
+      "exportWallMs": 72.8,
+      "htmlBytes": 345482,
+      "htmlProductCards": 0,
+      "htmlBoothCards": 16,
+      "liveNodesBefore": 741,
+      "livePeakNodes": 741,
+      "liveNodesAfter": 741,
+      "clonePeakNodes": 732,
+      "heapBeforeMB": 8.4,
+      "heapPeakSampleMB": 11.3,
+      "heapAtReceiveMB": 13.4,
+      "heapAfterExportGCMB": 5.3,
+      "directoryAfter": {
+        "pageOnly": "1",
+        "view": "booths",
+        "page": "1"
+      },
+      "standalone": {
+        "parseWallMs": 112,
+        "staticMetrics": {
+          "domNodes": 729,
+          "cards": 16,
+          "booths": 16,
+          "products": 0
+        },
+        "readyWallMs": 156,
+        "stable": {
+          "domNodes": 709,
+          "cards": 16,
+          "images": 0,
+          "longTasks": 1,
+          "longTaskTotalMs": 78,
+          "sourceModel": {
+            "booths": 150,
+            "products": 1000
+          },
+          "pageOnly": "1"
+        },
+        "heapInitialAfterGCMB": 1.5,
+        "heapFinalAfterGCMB": 1.5,
+        "imageRequestsInitial": 0,
+        "imageRequestsAfterProducts": 20,
+        "interactions": {
+          "openBooths": {
+            "syncMs": 2,
+            "cards": 16,
+            "visibleCards": 16,
+            "view": "booths",
+            "page": "1"
+          },
+          "switchProducts": {
+            "syncMs": 1.8,
+            "cards": 20,
+            "visibleCards": 20,
+            "view": "products",
+            "page": "1"
+          },
+          "revealLast": {
+            "syncMs": 9.6,
+            "cards": 20,
+            "visibleCards": 20,
+            "view": "products",
+            "page": "50"
+          },
+          "searchLast": {
+            "syncMs": 2.2,
+            "cards": 1,
+            "visibleCards": 1,
+            "view": "products",
+            "page": "1"
+          },
+          "wishlist": {
+            "syncMs": 1.6,
+            "cards": 1,
+            "visibleCards": 1,
+            "view": "products",
+            "page": "1"
+          },
+          "savedFilter": {
+            "syncMs": 0.9,
+            "cards": 1,
+            "visibleCards": 1,
+            "view": "products",
+            "page": "1"
+          }
+        },
+        "final": {
+          "domNodes": 540,
+          "cards": 1,
+          "view": "products",
+          "page": "1"
+        },
+        "longTaskTotal": 1,
+        "longTaskTotalMs": 78,
+        "errors": []
+      }
+    },
+    {
+      "tier": "large",
+      "booths": 300,
+      "products": 3000,
+      "iteration": 0,
+      "variant": "D",
+      "inputBytes": 348687,
+      "exportWallMs": 72.6,
+      "htmlBytes": 568177,
+      "htmlProductCards": 0,
+      "htmlBoothCards": 16,
+      "liveNodesBefore": 741,
+      "livePeakNodes": 741,
+      "liveNodesAfter": 741,
+      "clonePeakNodes": 732,
+      "heapBeforeMB": 9.8,
+      "heapPeakSampleMB": 14.9,
+      "heapAtReceiveMB": 18.8,
+      "heapAfterExportGCMB": 6.7,
+      "directoryAfter": {
+        "pageOnly": "1",
+        "view": "booths",
+        "page": "1"
+      },
+      "standalone": {
+        "parseWallMs": 101,
+        "staticMetrics": {
+          "domNodes": 729,
+          "cards": 16,
+          "booths": 16,
+          "products": 0
+        },
+        "readyWallMs": 161,
+        "stable": {
+          "domNodes": 709,
+          "cards": 16,
+          "images": 0,
+          "longTasks": 1,
+          "longTaskTotalMs": 74,
+          "sourceModel": {
+            "booths": 300,
+            "products": 3000
+          },
+          "pageOnly": "1"
+        },
+        "heapInitialAfterGCMB": 2,
+        "heapFinalAfterGCMB": 2,
+        "imageRequestsInitial": 0,
+        "imageRequestsAfterProducts": 20,
+        "interactions": {
+          "openBooths": {
+            "syncMs": 1,
+            "cards": 16,
+            "visibleCards": 16,
+            "view": "booths",
+            "page": "1"
+          },
+          "switchProducts": {
+            "syncMs": 3.6,
+            "cards": 20,
+            "visibleCards": 20,
+            "view": "products",
+            "page": "1"
+          },
+          "revealLast": {
+            "syncMs": 4.5,
+            "cards": 20,
+            "visibleCards": 20,
+            "view": "products",
+            "page": "150"
+          },
+          "searchLast": {
+            "syncMs": 2.1,
+            "cards": 1,
+            "visibleCards": 1,
+            "view": "products",
+            "page": "1"
+          },
+          "wishlist": {
+            "syncMs": 1.9,
+            "cards": 1,
+            "visibleCards": 1,
+            "view": "products",
+            "page": "1"
+          },
+          "savedFilter": {
+            "syncMs": 1,
+            "cards": 1,
+            "visibleCards": 1,
+            "view": "products",
+            "page": "1"
+          }
+        },
+        "final": {
+          "domNodes": 540,
+          "cards": 1,
+          "view": "products",
+          "page": "1"
+        },
+        "longTaskTotal": 1,
+        "longTaskTotalMs": 74,
+        "errors": []
+      }
+    },
+    {
+      "tier": "large",
+      "booths": 300,
+      "products": 3000,
+      "iteration": 1,
+      "variant": "D",
+      "inputBytes": 348687,
+      "exportWallMs": 35.9,
+      "htmlBytes": 568177,
+      "htmlProductCards": 0,
+      "htmlBoothCards": 16,
+      "liveNodesBefore": 741,
+      "livePeakNodes": 741,
+      "liveNodesAfter": 741,
+      "clonePeakNodes": 732,
+      "heapBeforeMB": 35.1,
+      "heapPeakSampleMB": 40.2,
+      "heapAtReceiveMB": 44.1,
+      "heapAfterExportGCMB": 7,
+      "directoryAfter": {
+        "pageOnly": "1",
+        "view": "booths",
+        "page": "1"
+      },
+      "standalone": {
+        "parseWallMs": 22,
+        "staticMetrics": {
+          "domNodes": 729,
+          "cards": 16,
+          "booths": 16,
+          "products": 0
+        },
+        "readyWallMs": 154,
+        "stable": {
+          "domNodes": 709,
+          "cards": 16,
+          "images": 0,
+          "longTasks": 1,
+          "longTaskTotalMs": 72,
+          "sourceModel": {
+            "booths": 300,
+            "products": 3000
+          },
+          "pageOnly": "1"
+        },
+        "heapInitialAfterGCMB": 2,
+        "heapFinalAfterGCMB": 2,
+        "imageRequestsInitial": 0,
+        "imageRequestsAfterProducts": 20,
+        "interactions": {
+          "openBooths": {
+            "syncMs": 1.6,
+            "cards": 16,
+            "visibleCards": 16,
+            "view": "booths",
+            "page": "1"
+          },
+          "switchProducts": {
+            "syncMs": 2.6,
+            "cards": 20,
+            "visibleCards": 20,
+            "view": "products",
+            "page": "1"
+          },
+          "revealLast": {
+            "syncMs": 3.6,
+            "cards": 20,
+            "visibleCards": 20,
+            "view": "products",
+            "page": "150"
+          },
+          "searchLast": {
+            "syncMs": 1.8,
+            "cards": 1,
+            "visibleCards": 1,
+            "view": "products",
+            "page": "1"
+          },
+          "wishlist": {
+            "syncMs": 3.4,
+            "cards": 1,
+            "visibleCards": 1,
+            "view": "products",
+            "page": "1"
+          },
+          "savedFilter": {
+            "syncMs": 0.7,
+            "cards": 1,
+            "visibleCards": 1,
+            "view": "products",
+            "page": "1"
+          }
+        },
+        "final": {
+          "domNodes": 540,
+          "cards": 1,
+          "view": "products",
+          "page": "1"
+        },
+        "longTaskTotal": 1,
+        "longTaskTotalMs": 72,
+        "errors": []
+      }
+    },
+    {
+      "tier": "extreme",
+      "booths": 500,
+      "products": 10000,
+      "iteration": 0,
+      "variant": "D",
+      "inputBytes": 1096887,
+      "exportWallMs": 52,
+      "htmlBytes": 1318459,
+      "htmlProductCards": 0,
+      "htmlBoothCards": 16,
+      "liveNodesBefore": 741,
+      "livePeakNodes": 741,
+      "liveNodesAfter": 741,
+      "clonePeakNodes": 732,
+      "heapBeforeMB": 51.2,
+      "heapPeakSampleMB": 63.3,
+      "heapAtReceiveMB": 72.9,
+      "heapAfterExportGCMB": 11.2,
+      "directoryAfter": {
+        "pageOnly": "1",
+        "view": "booths",
+        "page": "1"
+      },
+      "standalone": {
+        "parseWallMs": 26,
+        "staticMetrics": {
+          "domNodes": 729,
+          "cards": 16,
+          "booths": 16,
+          "products": 0
+        },
+        "readyWallMs": 218,
+        "stable": {
+          "domNodes": 709,
+          "cards": 16,
+          "images": 0,
+          "longTasks": 2,
+          "longTaskTotalMs": 140,
+          "sourceModel": {
+            "booths": 500,
+            "products": 10000
+          },
+          "pageOnly": "1"
+        },
+        "heapInitialAfterGCMB": 3.5,
+        "heapFinalAfterGCMB": 3.6,
+        "imageRequestsInitial": 0,
+        "imageRequestsAfterProducts": 20,
+        "interactions": {
+          "openBooths": {
+            "syncMs": 0.8,
+            "cards": 16,
+            "visibleCards": 16,
+            "view": "booths",
+            "page": "1"
+          },
+          "switchProducts": {
+            "syncMs": 2.3,
+            "cards": 20,
+            "visibleCards": 20,
+            "view": "products",
+            "page": "1"
+          },
+          "revealLast": {
+            "syncMs": 6.9,
+            "cards": 20,
+            "visibleCards": 20,
+            "view": "products",
+            "page": "500"
+          },
+          "searchLast": {
+            "syncMs": 3.5,
+            "cards": 1,
+            "visibleCards": 1,
+            "view": "products",
+            "page": "1"
+          },
+          "wishlist": {
+            "syncMs": 4.5,
+            "cards": 1,
+            "visibleCards": 1,
+            "view": "products",
+            "page": "1"
+          },
+          "savedFilter": {
+            "syncMs": 2.6,
+            "cards": 1,
+            "visibleCards": 1,
+            "view": "products",
+            "page": "1"
+          }
+        },
+        "final": {
+          "domNodes": 540,
+          "cards": 1,
+          "view": "products",
+          "page": "1"
+        },
+        "longTaskTotal": 2,
+        "longTaskTotalMs": 140,
+        "errors": []
+      }
+    },
+    {
+      "tier": "extreme",
+      "booths": 500,
+      "products": 10000,
+      "iteration": 1,
+      "variant": "D",
+      "inputBytes": 1096887,
+      "exportWallMs": 57.8,
+      "htmlBytes": 1318459,
+      "htmlProductCards": 0,
+      "htmlBoothCards": 16,
+      "liveNodesBefore": 741,
+      "livePeakNodes": 741,
+      "liveNodesAfter": 741,
+      "clonePeakNodes": 732,
+      "heapBeforeMB": 51.2,
+      "heapPeakSampleMB": 63.3,
+      "heapAtReceiveMB": 73,
+      "heapAfterExportGCMB": 11.2,
+      "directoryAfter": {
+        "pageOnly": "1",
+        "view": "booths",
+        "page": "1"
+      },
+      "standalone": {
+        "parseWallMs": 113,
+        "staticMetrics": {
+          "domNodes": 729,
+          "cards": 16,
+          "booths": 16,
+          "products": 0
+        },
+        "readyWallMs": 261,
+        "stable": {
+          "domNodes": 709,
+          "cards": 16,
+          "images": 0,
+          "longTasks": 2,
+          "longTaskTotalMs": 159,
+          "sourceModel": {
+            "booths": 500,
+            "products": 10000
+          },
+          "pageOnly": "1"
+        },
+        "heapInitialAfterGCMB": 3.5,
+        "heapFinalAfterGCMB": 3.6,
+        "imageRequestsInitial": 0,
+        "imageRequestsAfterProducts": 20,
+        "interactions": {
+          "openBooths": {
+            "syncMs": 0.8,
+            "cards": 16,
+            "visibleCards": 16,
+            "view": "booths",
+            "page": "1"
+          },
+          "switchProducts": {
+            "syncMs": 4,
+            "cards": 20,
+            "visibleCards": 20,
+            "view": "products",
+            "page": "1"
+          },
+          "revealLast": {
+            "syncMs": 5.4,
+            "cards": 20,
+            "visibleCards": 20,
+            "view": "products",
+            "page": "500"
+          },
+          "searchLast": {
+            "syncMs": 4.4,
+            "cards": 1,
+            "visibleCards": 1,
+            "view": "products",
+            "page": "1"
+          },
+          "wishlist": {
+            "syncMs": 4.3,
+            "cards": 1,
+            "visibleCards": 1,
+            "view": "products",
+            "page": "1"
+          },
+          "savedFilter": {
+            "syncMs": 2.8,
+            "cards": 1,
+            "visibleCards": 1,
+            "view": "products",
+            "page": "1"
+          }
+        },
+        "final": {
+          "domNodes": 540,
+          "cards": 1,
+          "view": "products",
+          "page": "1"
+        },
+        "longTaskTotal": 2,
+        "longTaskTotalMs": 159,
+        "errors": []
+      }
+    }
+  ]
+}
