@@ -1,0 +1,27 @@
+{
+  "environment": "onlyevent-staging",
+  "authorizedByUser": true,
+  "authorization": "Isolated staging only; monthly budget <= CNY 70; no production deploy or production data changes.",
+  "accountId": "e69e76da006944147a644df57dc25f57",
+  "worker": { "name": "onlyevent-staging", "versionId": "16042461-466f-4667-b261-8efff519a0c1", "url": "https://onlyevent-staging.onlyevents.workers.dev", "customDomain": "staging.onlyevent.cn" },
+  "resources": {
+    "d1": { "name": "onlyevent-staging-db", "id": "131863c3-8ab6-4661-9bab-0c8901a8944a", "region": "APAC", "migrationsApplied": 14, "verifiedTables": true, "projects": 0, "assets": 0 },
+    "r2": { "name": "onlyevent-staging-sites", "location": "APAC", "created": true }
+  },
+  "routes": ["staging.onlyevent.cn/* -> onlyevent-staging", "staging.onlyevent.cn custom domain -> onlyevent-staging"],
+  "checks": {
+    "preflightIsolation": "ok, provisioned=true, requireProvisioned=true",
+    "healthViaCustomDomain": { "status": 200, "version": "7.27.0", "baseDomain": "staging.onlyevent.cn", "mode": "online-saas" },
+    "admin": { "status": 200 },
+    "studio": { "status": 302 }
+  },
+  "productionSafety": "No production deployment, migration or write was issued. Before the exact staging route was added, the existing wildcard route sent two validation GETs (/health, /admin) to production; both were read-only. Exact staging route was then added and health confirmed staging baseDomain.",
+  "notYetDone": [
+    "ST01-ST20 live data flow acceptance",
+    "D1 backup restore and R2 corruption/recovery drill",
+    "Worker rollback drill",
+    "Cloudflare actual cost/budget alert verification",
+    "real device / human acceptance",
+    "ASSET_REGISTRY or page-only production/feature-switch changes not authorized"
+  ]
+}

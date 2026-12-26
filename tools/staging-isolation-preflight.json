@@ -1,7 +1,7 @@
 {
   "ok": true,
-  "provisioned": false,
-  "requireProvisioned": false,
+  "provisioned": true,
+  "requireProvisioned": true,
   "checks": [
     {
       "name": "worker names differ and staging is named staging",
@@ -16,7 +16,7 @@
     {
       "name": "D1 database_id differs from production",
       "ok": true,
-      "detail": "staging id is still placeholder"
+      "detail": "staging id replaced"
     },
     {
       "name": "R2 buckets differ",

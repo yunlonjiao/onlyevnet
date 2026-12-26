@@ -1,11 +1,14 @@
-// Staging template only. Do NOT deploy until a separate Cloudflare account/zone
-// is authorized and these placeholder IDs are replaced by staging resources.
-// It intentionally shares no D1 database, R2 bucket, domain or cron with prod.
+// Isolated staging resources provisioned 2026-12-26 under explicit user
+// authorization (monthly budget <= CNY 70). Never point this at production.
 {
   "name": "onlyevent-staging",
   "main": "src/worker.js",
   "compatibility_date": "2026-09-01",
   "workers_dev": true,
+  "routes": [
+    { "pattern": "staging.onlyevent.cn/*", "zone_name": "onlyevent.cn" },
+    { "pattern": "staging.onlyevent.cn", "custom_domain": true }
+  ],
   "assets": {
     "directory": "./web",
     "binding": "ASSETS",
@@ -21,7 +24,7 @@
     {
       "binding": "DB",
       "database_name": "onlyevent-staging-db",
-      "database_id": "00000000-0000-4000-8000-000000000000",
+      "database_id": "131863c3-8ab6-4661-9bab-0c8901a8944a",
       "remote": true
     }
   ],
