@@ -5,6 +5,7 @@ import {createProjectStorage} from './project-storage.js';
 import {projectStateKey,projectPublishKey,activeTemplateKey} from '../studio/editor/project-keys.js';
 import {idbRead,idbWrite,idbRemove} from '/studio/editor/studio-storage.js';
 import {exportProjectBackup,restoreProjectBackup} from '/admin/project-backup.js';
+import {makeEditableProjectArchive,prepareRestoreFromEditableArchive} from '/admin/editable-project-archive.js';
 import {createProjectSync} from '/admin/project-sync.js';
 import {renderProjectList} from '/admin/project-list.js';
 import {renderRecycleBin,updateRecycleBar} from '/admin/recycle-bin.js';
@@ -20,7 +21,7 @@ import {mountCost,copyCost,removeCost} from '/admin/cost.js';
 import {mountDeadlines} from '/admin/deadlines.js';
 import {createCollaborators} from './collaborators.js';
 import {createFormPages} from './form-pages.js';
-import {deleteSite,readCloudSession,loginAccount,registerAccount,registerEmailAccount,requestEmailReset,resetEmailPassword,verifyEmail,updateAccountEmail,recoverAccount,fetchAccount,logoutAccount,listCloudProjects,listCloudTrash,loadCloudConfig,deleteCloudProject,restoreCloudProject,purgeCloudProject,getCloudProjectId,setCloudProjectId,getCloudSite,ensureCloudProjectFor,saveCloudConfig,changeAccountPassword,rotateRecoveryCode,deleteAccount,getOverview,sendFeedback,listFeedback,channelLabel,getProjectStats,getCollect,manageCollect,setCollectEntryStatus,deleteCollectEntry,collectLink,cloudMediaUrl,downloadCloudSiteArchive,duplicateCloudProject} from '/studio/publisher.js';
+import {deleteSite,readCloudSession,loginAccount,registerAccount,registerEmailAccount,requestEmailReset,resetEmailPassword,verifyEmail,updateAccountEmail,recoverAccount,fetchAccount,logoutAccount,listCloudProjects,listCloudTrash,loadCloudConfig,deleteCloudProject,restoreCloudProject,purgeCloudProject,getCloudProjectId,setCloudProjectId,getCloudSite,ensureCloudProjectFor,saveCloudConfig,changeAccountPassword,rotateRecoveryCode,deleteAccount,getOverview,sendFeedback,listFeedback,channelLabel,getProjectStats,getCollect,manageCollect,setCollectEntryStatus,deleteCollectEntry,collectLink,cloudMediaUrl,downloadCloudSiteArchive,duplicateCloudProject,PUBLISHER_ORIGIN} from '/studio/publisher.js';
 
 /** @type {(selector:string)=>any} */
 const $=s=>document.querySelector(s);
@@ -405,6 +406,27 @@ $('#importProjectBackupFile').addEventListener('change',async e=>{
   showPage('projects');
   alert('已导入 '+result.added.length+' 个项目'+(result.credentialsRestored?'，其中 '+result.credentialsRestored+' 个包含网站发布管理凭证':'')+'。请进入 Studio 核对页面数据。');
  }catch(error){alert('导入失败：'+(error?.message||error))}
+});
+$('#exportEditableArchiveBtn').addEventListener('click',async()=>{
+ if(!projects.length){alert('目前还没有活动项目可导出。');return}
+ const button=$('#exportEditableArchiveBtn'),label=button.textContent;button.disabled=true;button.textContent='正在打包项目…';
+ try{
+  const bytes=await makeEditableProjectArchive(projects.slice(),localStorage,{
+    loadRemoteConfig:project=>{const id=cloudIdOf(project);return id&&readCloudSession()?loadCloudConfig(id):null},
+    loadProjectMedia:async key=>{const response=await fetch(PUBLISHER_ORIGIN+'/media/'+key);if(!response.ok)throw new Error('读取项目图片失败（'+response.status+'）：'+key);return new Uint8Array(await response.arrayBuffer())}
+  });
+  const url=URL.createObjectURL(new Blob([bytes],{type:'application/zip'})),link=document.createElement('a');link.href=url;link.download='onlyevent-editable-projects-'+new Date().toISOString().slice(0,10)+'.zip';document.body.append(link);link.click();link.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);
+ }catch(error){alert('下载完整项目包失败：'+(error?.message||error))}
+ finally{button.disabled=false;button.textContent=label}
+});
+$('#importEditableArchiveBtn').addEventListener('click',()=>$('#importEditableArchiveFile').click());
+$('#importEditableArchiveFile').addEventListener('change',async e=>{
+ const file=e.target.files?.[0];e.target.value='';if(!file)return;
+ try{
+  const restored=await prepareRestoreFromEditableArchive(new Uint8Array(await file.arrayBuffer()));if(!confirm('从完整项目包导入 '+restored.backup.records.length+' 个可编辑项目？\n不会覆盖已有项目，也不会恢复账号、发布凭证或私人报名资料。图片将内嵌保存并可在上传时重新登记。'))return;
+  const result=await restoreProjectBackup(restored.backup,localStorage,{largeStore:{read:idbRead,write:idbWrite,remove:idbRemove},existingProjects:projects,allowedTemplateIds:[...listTemplates().map(template=>template.id),...historicalTemplateIds],makeId:uid});
+  projects=result.projects;renderProjects($('#projectSearch').value);showPage('projects');alert('已恢复 '+result.added.length+' 个项目（'+restored.mediaCount+' 个图片资源已内嵌）。请进入 Studio 核对内容，后续上传时会重新登记图片。');
+ }catch(error){alert('导入完整项目包失败：'+(error?.message||error))}
 });
 renderTemplates();renderProjects();
 purgeExpiredTrash();renderBinBadge();
