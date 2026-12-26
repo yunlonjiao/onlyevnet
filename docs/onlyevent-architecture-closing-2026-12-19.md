@@ -2215,3 +2215,9 @@
 - 预检逐项 exit0（architecture、CSS三项、dup 842/0、6组typecheck、contract、unit **245 passed**）；visitor runtime check 94,461B/34 modules，trimmed/split同步。
 - 默认-off 浏览器最终态 116+120+114+114=**464 passed**；`OE_PAGE_ONLY_DEFAULT=1` 测试默认态同样 116+120+114+114=**464 passed**（除3项模式无关测试适配：content-stress可见16/唯一搜索、booth-navigation切回booth tab、export-parity清空搜索后点卡片；未减少断言/加retry）。`cloud npm test`通过，新增 lowcost prototype test 2 passed。
 - 无JS审计 `tools/no-js-export-audit.json`：静态 title/meta/canonical/og、活动名/日期/地点/tagline/购票链接/主视觉变量存在；既有 `#loader` 无脚本时 display:grid 全屏遮挡，未自行改变动画，需产品决策。报告详见 `docs/round64g-64j-65-2026-12-25.md`。正式生产默认仍关闭，未部署、未改生产DB。
+## 225–228. Round66 / 67A–67C（2026-12-26）
+
+- **66 图片资源**：新增 `image-use-contract` 用途/尺寸契约与按 CSS宽×DPR 选宽（实测移动390@2图片154px需308、桌面204@1/2→400/800）；制品卡片支持可选 `imageThumb` + 失败回退原图，灯箱强制读 `data-product-lightbox` 原图；旧项目/缺图/缩略图404回归通过。上传/R2/清理未接线，未改原图质量/模板视觉。
+- **66A/B/E**：修正 `measure-image-loading` 卡片刻/灯箱刻分开，不再吞 decode异常。旧数据大图20张“全加载”实际上2000/3000档各只有11/20解码成功（9 EncodingError）；400px WebP变体四档全部20/20、卡片字节约 −79.4%~−95.8%，灯箱仍原图尺寸/原字节。代表合成插画/价目文字/透明线稿/线稿PSNR与alpha报告在 `tools/image-quality-probe.json`；细字缩略图不可读，只建议卡片不做详情/灯箱。
+- **66G/H**：同项目 SHA-256 内容寻址去重原型+项目隔离测试；10k引用/4唯一内容的极端算例 10,000对象/880,555,000B →4原图+4变体/379,590B；唯一10k加400变体存储+7.77%，冷卡片流量投影−92.2%。仅本地字节/对象算术，不是R2账单，未接入清理。报告 `docs/round66-67-2026-12-26.md`、`tools/image-storage-cost-probe.json`。
+- **67A/B**：导出的 `<noscript>` 隐藏 loader、释放滚动锁并提示搜索/收藏/报名需JS；有JS boot guard 6秒未ready则显示基础内容、隐藏loader并提示交互暂不可用；正常runtime就绪清除计时器/fallback保持原动画。真实 JS-disabled 与运行时注入throw审计通过；`visitor-export-resilience` 3项通过。**67C**：新增独立 full-DOM/page-only 结构测试（4种总DOM+同流程结果一致）并在默认-off/on通过；支持 `oeDirectoryPageOnly=0` 显式测试opt-out并转发。运行时尚无生产默认变更。

@@ -26,7 +26,7 @@ async function expectVisibleCore(page,notice=''){
 test('exported page keeps core event information readable with JavaScript disabled',async({page,browser})=>{
   const html=await exportHome(page);
   expect(html).toContain('<noscript><style>');
-  expect(html).toContain('html.oe-entry-fallback .loader');
+  expect(html).toContain('html.oe-entry-fallback #loader.loader');
   const context=await browser.newContext({viewport:{width:390,height:844},javaScriptEnabled:false});
   try{const reader=await context.newPage();await reader.setContent(html,{waitUntil:'load'});await expectVisibleCore(reader,'noscript')}finally{await context.close()}
 });

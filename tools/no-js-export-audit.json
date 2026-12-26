@@ -1,7 +1,7 @@
 {
   "generatedBy": "quality/scripts/audit-no-js-export.mjs",
   "environment": "Local Chromium 390x844; gated page-only standalone HTML; no-JS uses javaScriptEnabled:false; runtimeFailure injects a throw before the inline runtime starts",
-  "exportedBytes": 227949,
+  "exportedBytes": 227924,
   "exportedHasNoscriptStyle": true,
   "noScript": {
     "result": {

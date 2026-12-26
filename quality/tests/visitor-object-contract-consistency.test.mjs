@@ -45,5 +45,6 @@ test('G15/G20 snapshot entry is shared by preview and export and writer metadata
   assert.match(exporter,/visitorSnapshot\(/);
   const meta=readFileSync(new URL('../../studio/editor/studio-collection-meta.js',import.meta.url),'utf8');
   for(const field of ['name','level','logo','url'])assert.match(meta,/sponsors:|fields:/);
-  assert.ok(GUEST_FIELDS.length>=10&&PRODUCT_FIELDS.length===6);
+  assert.ok(GUEST_FIELDS.length>=10&&PRODUCT_FIELDS.length===7);
+  assert.ok(PRODUCT_FIELDS.includes('imageThumb'),'optional card thumbnail field is retained; legacy image-only products remain valid');
 });

@@ -25,9 +25,9 @@ export function visitorDocument({state,clone,eventStatus,guideLabel,previewStyle
     // removes the same overlay after a bounded wait, without changing the
     // normal entry animation while the runtime is alive.
     const hasLoader=!!clone.querySelector('#loader');
-    const noScriptStyle=hasLoader?'<noscript><style>#loader,.loader{display:none!important;opacity:0!important;visibility:hidden!important;pointer-events:none!important}html,body{overflow:auto!important}</style></noscript>':'';
+    const noScriptStyle=hasLoader?'<noscript><style>html #loader.loader,html #loader{display:none;opacity:0;visibility:hidden;pointer-events:none}html:root,html:root body{overflow:auto}</style></noscript>':'';
     const noScriptNote='<noscript><div data-oe-noscript-note role="note" style="padding:12px 16px;background:#fff7dc;color:#362b12;text-align:center;font:14px/1.6 system-ui,sans-serif">静态基础信息可正常阅读；目录搜索、收藏与报名需要启用 JavaScript。</div></noscript>';
-    const fallbackStyle=hasLoader?'html.oe-entry-fallback .loader{display:none!important;opacity:0!important;visibility:hidden!important;pointer-events:none!important}html.oe-entry-fallback,html.oe-entry-fallback body{overflow:auto!important}':'';
+    const fallbackStyle=hasLoader?'html.oe-entry-fallback #loader.loader,html.oe-entry-fallback #loader{display:none;opacity:0;visibility:hidden;pointer-events:none}html.oe-entry-fallback:root,html.oe-entry-fallback body{overflow:auto}':'';
     const bootGuard=hasLoader?[
       '<script>(function(){',
       'var d=document.documentElement,o,t=function(){if(d.dataset.oeVisitorReady===\'1\'){clearTimeout(o);d.classList.remove(\'oe-entry-fallback\');d.dataset.oeBoot=\'ready\';d.querySelector(\'#oe-boot-fallback-note\')?.remove()}};',
