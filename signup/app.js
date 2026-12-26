@@ -3,7 +3,8 @@
   const api='/api/signup/'+token;
   const show=(title,text)=>{$('#signupForm').hidden=true;$('#stateBox').hidden=false;$('#stateTitle').textContent=title;$('#stateText').textContent=text||''};
   const msg=(text,kind='')=>{const el=$('#formMsg');el.textContent=text;el.className='msg '+kind};
-  let info=null;
+  let info=null,requestKey='';
+  const freshRequestKey=()=>'signup-'+crypto.randomUUID();
   async function load(){
     if(!token){show('链接不完整','请向主办方重新要一份报名链接。');return}
     let res,data={};
@@ -40,8 +41,9 @@
     const values={};document.querySelectorAll('#fields [data-key]').forEach(i=>{const field=/** @type {HTMLInputElement|HTMLTextAreaElement} */ (i);values[field.dataset.key]=field.value.trim()});
     for(const f of info.fields)if(f.required&&!values[f.key]){msg('请填写：'+f.label,'error');return}
     const button=$('#submitBtn');button.disabled=true;msg('');
+    if(!requestKey)requestKey=freshRequestKey();
     try{
-      const res=await fetch(api,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({values,revision:info.revision})});
+      const res=await fetch(api,{method:'POST',headers:{'content-type':'application/json','Idempotency-Key':requestKey},body:JSON.stringify({values,revision:info.revision})});
       const data=(await res.json().catch(()=>null))||{};
       if(res.ok&&data.ok!==true){
         msg('无法确认提交结果，请先联系主办方核实，避免重复提交。','error');
@@ -49,9 +51,10 @@
         return;
       }
       if(!res.ok){
-        if(data.code==='FORM_CHANGED'){msg(data.error||'报名表刚刚有更新，请刷新页面后重新确认填写内容。','error');return}
-        msg(data.error||(res.status>=500?'报名服务暂时不可用，请稍后再试。':'提交失败，请稍后再试。'),'error');return;
+        if(data.code==='FORM_CHANGED'){requestKey='';msg(data.error||'报名表刚刚有更新，请刷新页面后重新确认填写内容。','error');return}
+        requestKey='';msg(data.error||(res.status>=500?'报名服务暂时不可用，请稍后再试。':'提交失败，请稍后再试。'),'error');return;
       }
+      requestKey='';
       show(data.waitlisted?'候补报名已提交':'已提交','主办方审核后会联系你。可以关闭这个页面了。');
     }catch(err){msg('现在连不上报名服务，请检查网络后重试。','error')}
     finally{button.disabled=false}
