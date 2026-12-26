@@ -3,7 +3,7 @@
   "authorizedByUser": true,
   "authorization": "Isolated staging only; monthly budget <= CNY 70; no production deploy or production data changes.",
   "accountId": "e69e76da006944147a644df57dc25f57",
-  "worker": { "name": "onlyevent-staging", "versionId": "16042461-466f-4667-b261-8efff519a0c1", "url": "https://onlyevent-staging.onlyevents.workers.dev", "customDomain": "staging.onlyevent.cn" },
+  "worker": { "name": "onlyevent-staging", "versionId": "4f8c66ad-d4c3-462a-8567-736e1b00f706", "url": "https://onlyevent-staging.onlyevents.workers.dev", "customDomain": "staging.onlyevent.cn" },
   "resources": {
     "d1": { "name": "onlyevent-staging-db", "id": "131863c3-8ab6-4661-9bab-0c8901a8944a", "region": "APAC", "migrationsApplied": 14, "verifiedTables": true, "projects": 0, "assets": 0 },
     "r2": { "name": "onlyevent-staging-sites", "location": "APAC", "created": true }
@@ -23,7 +23,8 @@
     "uploadPng": "201 (staging R2 only)",
     "d1BaselineExport": "downloaded local ignored backup 20872 bytes; contains staging smoke user/project",
     "r2ObjectBackup": "downloaded staging uploads key to local ignored file (68 bytes, sha256 431ced6916a2a21a156e38701afe55bbd7f88969fbbfc56d7fe099d47f265460), matches uploaded smoke PNG hash",
-    "notTested": ["publish/visits", "backup restore into staging", "R2 restore", "rollback"]
+    "rollback": "Rolled staging Worker to b17ce612-3048-41be-9976-b4bcadffe00c, verified health/admin/customDomain still staging, then redeployed current config as version 4f8c66ad-d4c3-462a-8567-736e1b00f706 and verified health + authenticated project config 200.",
+    "notTested": ["publish/visits", "D1 backup restore into fresh staging database (not authorized extra DB)", "R2 restore", "billing/budget alert"]
   },
   "productionSafety": "No production deployment, migration or write was issued. Before the exact staging route was added, the existing wildcard route sent two validation GETs (/health, /admin) to production; both were read-only. Exact staging route was then added and health confirmed staging baseDomain.",
   "notYetDone": [
