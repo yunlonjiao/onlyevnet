@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {createEnv} from '../../cloud/scripts/fake-env.mjs';
 import worker from '../../cloud/src/worker.js';
-import {API,signUp,newProject} from '../../cloud/scripts/worker-fixture.mjs';
+import {API,call,signUp,newProject} from '../../cloud/scripts/worker-fixture.mjs';
 
 async function upload(env,token,project,bytes,name='asset.gif'){
   const fd=new FormData();fd.append('file',new File([bytes],name,{type:'image/gif'}));
@@ -14,6 +14,8 @@ test('gated upload registry dedupes identical bytes in one project while default
   const bytes=new Uint8Array([71,73,70,56,57,97,1,2,3,4]),a=await upload(env,token,project,bytes),b=await upload(env,token,project,bytes),c=await upload(env,token,project,new Uint8Array([71,73,70,56,57,97,9,9]));
   assert.equal(a.status,201);assert.equal(a.data.assetId,b.data.assetId);assert.equal(a.data.url,b.data.url);assert.equal(b.data.deduped,true);assert.equal(c.data.assetId===a.data.assetId,false);assert.notEqual(c.data.url,a.data.url);
   const assets=await env.DB.prepare('SELECT * FROM assets').all(),media=await env.DB.prepare('SELECT * FROM project_media').all();assert.equal(assets.results.length,2);assert.equal(media.results.length,2);assert.equal(env.SITES.objects.size,2);
+  const current=await call(env,'/api/config',{token,project}),saved=await call(env,'/api/config',{method:'PUT',token,project,body:{baseVersion:current.data.version,config:{eventName:'Asset draft',booths:[{id:'b1',products:[{id:'p1',image:a.data.url}]}]}}});
+  assert.equal(saved.status,200);const refs=await env.DB.prepare('SELECT * FROM asset_references').all();assert.equal(refs.results.length,1);assert.equal(refs.results[0].asset_id,a.data.assetId);assert.equal(refs.results[0].owner_id,'booths.0.products.0.image');
   const off=createEnv(),signed=await signUp(off,'asset-upload-off'),p=await newProject(off,signed.token,'Asset upload off');const x=await upload(off,signed.token,p,bytes),y=await upload(off,signed.token,p,bytes);
   assert.equal(x.status,201);assert.equal(x.data.assetId,undefined);assert.notEqual(x.data.url,y.data.url);assert.equal((await off.DB.prepare('SELECT * FROM assets').all()).results.length,0);
 });

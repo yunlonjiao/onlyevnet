@@ -16,12 +16,14 @@
 - 旧 `project_media/page_media/media_release/document_media` 清理链保持原样，本轮没有改变删除规则；新表尚未进入 Worker 路由或上传流程，没有数据回填。
 - `cloud/src/media/asset-references.js`（追加）：`collectMediaFieldPaths` 递归扫描状态中的 `/media/uploads/...` 引用及字段路径（含 imageThumb）；`linkStateAssetReferences` 只登记已存在 Asset，对未登记 key 返回 unresolved，不自动删除旧引用。
 - **受控上传接入（追加）**：`uploadImage` 在 `env.ASSET_REGISTRY === '1'` 时计算 SHA-256，若同项目已有同 hash Asset 则直接返回已有 URL（`deduped:true`，不再写新 R2 对象/project_media）；新内容保持原上传路径并登记 assets 行。**默认未设置该 flag，旧上传/清理路径行为不变**。`imageDigest` 已迁入正式 `assets.js`，`experiments/media/dedupe-prototype.js` 只再导出；正式源码未依赖 experiments。上传仍需先有 0013 迁移才能启用该 flag；未自动生成变体，未删除任何资源。
+- **受控草稿引用回填（追加）**：`saveDraft/persistConfig` 在 `ASSET_REGISTRY === '1'` 且保存成功后调用 `linkStateAssetReferences`，将配置中已登记资产的字段路径写入 `asset_references(scope=draft,scopeId=current)`；未登记资产只返回 unresolved，不自动创建；旧引用不会自动删除。flag关闭时完全不执行，默认保存行为不变。当前仅草稿范围，发布/历史版本引用尚未同步，链式清理也未接入。
 
 ## 验证
 
 - `quality/tests/assets-repository.test.mjs` 3 passed：同项目去重、跨项目隔离、变体pending回退原图、ready后返回变体、引用存在时数据库拒绝删除资产。
 - `quality/tests/assets-references.test.mjs` 2 passed：字段路径/imageThumb递归提取、已知资产登记、缺失资产报告；仍未接上传/发布/清理调用方。
 - `quality/tests/assets-upload-integration.test.mjs` 1 passed：flag开启时同项目相同字节两次上传共享URL/assetId且R2/project_media各只新增一次，不同内容生成新Asset；flag关闭默认两次上传仍各自独立、assets表为空。
+- 更新后的 upload integration test 还验证开启 flag 的草稿保存写入 `asset_references`，指向正确 uploaded asset 与 `booths.0.products.0.image` 字段；`cloud npm test`、`typecheck:cloud`、boundary、unit270通过。
 - 更新 `cloud/schema.sql` 后 `cloud npm test`（含 migrations-test 校验 ordered migrations 与 fresh schema）全部通过。
 - 之前 Round68 全部 Chromium 双模式回归 471+471、unit258、boundary0违规仍为基线；本轮新增迁移后只跑了上述资产测试和 cloud 全量套件，未重跑浏览器全量。
 
