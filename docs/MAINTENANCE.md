@@ -41,6 +41,7 @@ cd ..\cloud; npm test                 # Worker API/migrations/self-test
 - 模板开发见 `docs/template-references.md` 与 `docs/TEMPLATE_GUIDE` 规则；八套模板美术、动画与编辑能力不因资源/架构改动改变。
 - 发布：`cloud/src/sites/publish.js`；历史/回滚：`history.js/manage.js`；归档：`cloud/src/archive/site-archive.js` + `zip.js`；命令行写入/verify/restore：`quality/scripts/offline-archive-directory.mjs`。
 - 运维探针：`cloud/scripts/health-probe.mjs`（只读 GET /health）；告警/值班/内容治理/保留政策仍待产品审核，未启用。
+- 媒体只读核对：`cd cloud; npm run media:audit -- --db <D1 SQLite快照>`，说明见 `docs/media-lifecycle-audit-cli.md`；只输出报告，不执行删除。
 
 ## 5. 恢复与数据独立
 
