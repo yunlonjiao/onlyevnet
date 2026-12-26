@@ -51,6 +51,17 @@ export function withCors(req, env, res) {
   return new Response(res.body, { status: res.status, statusText: res.statusText, headers: h });
 }
 
+export function requestIdFor(req) {
+  const supplied = String(req.headers.get('x-request-id') || '').trim();
+  return /^[a-zA-Z0-9_.-]{8,80}$/.test(supplied) ? supplied : 'req-' + crypto.randomUUID();
+}
+
+export function withRequestId(res, requestId) {
+  const headers = new Headers(res.headers);
+  headers.set('x-request-id', requestId);
+  return new Response(res.body, { status: res.status, statusText: res.statusText, headers });
+}
+
 export function json(data, status = 200, extra = {}) {
   if (data && data.ok === false && data.error && !data.code) data = { ...data, code: codeForStatus(status), message: data.message || data.error };
   return new Response(JSON.stringify(data), { status, headers: { ...JSON_HEADERS, ...extra } });
