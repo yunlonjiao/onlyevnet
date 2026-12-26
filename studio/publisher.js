@@ -25,9 +25,11 @@ async function readJson(response){
   let data={};
   try{data=text?JSON.parse(text):{}}catch{data={message:text}}
   if(!response.ok||data?.ok===false){
-    const error=/** @type {Error & {status:number,data:any}} */ (new Error(data?.error||data?.message||('发布服务返回 '+response.status)));
+    const requestId=data?.requestId||response.headers?.get?.('x-request-id')||'';
+    const error=/** @type {Error & {status:number,data:any,requestId:string}} */ (new Error((data?.error||data?.message||('发布服务返回 '+response.status))+(requestId?'（错误编号 '+requestId+'）':'')));
     error.status=response.status;
     error.data=data;
+    error.requestId=requestId;
     if(response.status===401)clearCloudSession();
     throw error;
   }
