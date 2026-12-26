@@ -9,7 +9,6 @@ import { rateLimit } from '../auth/rate-limit.js';
 import { currentProjectId, projectCookie, emptyProjectCookie } from './access.js';
 import { seedProject } from './seed.js';
 import { mediaKeysFromValue } from '../media/keys.js';
-import { createOrReuseAsset, listAssetVariants, putAssetVariant } from '../media/assets.js';
 import { collectMediaFieldPaths, replaceStateAssetReferences } from '../media/asset-references.js';
 
 
@@ -43,15 +42,19 @@ async function copyAssetResourcesForDuplicate(env,sourceProjectId,newProjectId,c
   const sourceAssets=(await env.DB.prepare('SELECT * FROM assets WHERE project_id=?').bind(sourceProjectId).all()).results||[];
   const allVariants=(await env.DB.prepare('SELECT v.* FROM asset_variants v JOIN assets a ON a.id=v.asset_id WHERE a.project_id=?').bind(sourceProjectId).all()).results||[];
   const variantsByAsset=new Map();for(const row of allVariants){if(!variantsByAsset.has(row.asset_id))variantsByAsset.set(row.asset_id,[]);variantsByAsset.get(row.asset_id).push(row)}
+  const assetInserts=[],variantInserts=[],variantMedia=new Map(),nowCreated=created;
   for(const row of sourceAssets){
-    const sourceVariants=variantsByAsset.get(row.id)||[],wantedVariants=sourceVariants.filter(v=>wanted.has(v.object_key));
+    const wantedVariants=(variantsByAsset.get(row.id)||[]).filter(variant=>wanted.has(variant.object_key));
     if(!wanted.has(row.original_key)&&!wantedVariants.length)continue;
-    const copied=await createOrReuseAsset(env,{id:id('asset'),projectId:newProjectId,contentHash:row.content_hash,originalKey:row.original_key,bytes:row.bytes,mimeType:row.mime_type,width:row.width,height:row.height,createdAt:created,status:row.status,variantVersion:row.variant_version});
+    const newAssetId=id('asset');
+    assetInserts.push(env.DB.prepare('INSERT OR IGNORE INTO assets(id,project_id,content_hash,original_key,bytes,mime_type,width,height,status,variant_version,created_at) VALUES(?,?,?,?,?,?,?,?,?,?,?)').bind(newAssetId,newProjectId,row.content_hash,row.original_key,row.bytes,row.mime_type,row.width,row.height,row.status,row.variant_version,nowCreated));
     for(const variant of wantedVariants){
-      await putAssetVariant(env,newProjectId,copied.id,{width:variant.width,format:variant.format,variantVersion:variant.variant_version,objectKey:variant.object_key,bytes:variant.bytes,status:variant.status,updatedAt:created});
-      await env.DB.prepare('INSERT OR IGNORE INTO project_media(project_id,object_key,created_at) VALUES(?,?,?)').bind(newProjectId,variant.object_key,created).run();
+      variantInserts.push(env.DB.prepare('INSERT OR IGNORE INTO asset_variants(asset_id,width,format,variant_version,object_key,bytes,status,created_at,updated_at) VALUES(?,?,?,?,?,?,?,?,?)').bind(newAssetId,variant.width,variant.format,variant.variant_version,variant.object_key,variant.bytes,variant.status,nowCreated,nowCreated));
+      variantMedia.set(variant.object_key,variant.object_key);
     }
   }
+  const writes=[...assetInserts,...variantInserts,...[...variantMedia.keys()].map(key=>env.DB.prepare('INSERT OR IGNORE INTO project_media(project_id,object_key,created_at) VALUES(?,?,?)').bind(newProjectId,key,nowCreated))];
+  if(writes.length)await env.DB.batch(writes);
   await replaceStateAssetReferences(env,{projectId:newProjectId,scope:'draft',scopeId:'current',state:cfg,createdAt:created});
 }
 const DUPLICATE_SOURCE_SQL = 'SELECT p.* FROM projects p LEFT JOIN project_state ps ON ps.project_id=p.id WHERE p.id=? AND p.user_id=? AND (ps.project_id IS NULL OR ps.deleted_at IS NULL)';
