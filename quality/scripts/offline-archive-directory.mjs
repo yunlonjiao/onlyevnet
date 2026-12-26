@@ -2,6 +2,7 @@
 // exported HTML + a local media root; no production DB/R2 calls.
 import {mkdir,readFile,writeFile,readdir,stat} from 'node:fs/promises';
 import path from 'node:path';
+import {fileURLToPath,pathToFileURL} from 'node:url';
 import {buildSiteArchive,verifySiteArchive} from '../../cloud/src/archive/site-archive.js';
 
 const exists=async target=>{try{await stat(target);return true}catch{return false}};
@@ -25,4 +26,14 @@ export async function restoreOfflineArchiveDirectory({archiveDir,outDir}){
   for(const file of archive.files){const relative=safeRelative(file.path),target=path.join(outDir,...relative.split('/'));await mkdir(path.dirname(target),{recursive:true});await writeFile(target,file.bytes)}
   await writeFile(path.join(outDir,'manifest.json'),JSON.stringify(archive.manifest,null,2)+'\n','utf8');
   const restored=await readOfflineArchiveDirectory(outDir);return{outDir,verification:await verifySiteArchive(restored),files:restored.files.length};
+}
+
+if(process.argv[1]&&pathToFileURL(path.resolve(process.argv[1])).href===import.meta.url){
+  const [command,first,second,third]=process.argv.slice(2);
+  try{
+    if(command==='write'){const html=await readFile(first,'utf8'),result=await writeOfflineArchiveDirectory({html,mediaRoot:second,outDir:third});console.log(JSON.stringify({ok:true,out:third,files:result.manifest.files.length,bytes:result.manifest.files.reduce((sum,file)=>sum+file.bytes,0)}))}
+    else if(command==='verify'){const result=await verifyOfflineArchiveDirectory(first);console.log(JSON.stringify(result));if(!result.ok)process.exitCode=1}
+    else if(command==='restore'){const result=await restoreOfflineArchiveDirectory({archiveDir:first,outDir:second});console.log(JSON.stringify({ok:result.verification.ok,out:second,files:result.files}));if(!result.verification.ok)process.exitCode=1}
+    else{console.error('usage: offline-archive-directory.mjs write <export.html> <media-root> <archive-dir> | verify <archive-dir> | restore <archive-dir> <new-dir>');process.exitCode=2}
+  }catch(error){console.error(error?.message||String(error));process.exitCode=1}
 }

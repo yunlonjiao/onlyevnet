@@ -14,10 +14,12 @@
   - `resolveAssetForUse`：仅 `ready` 变体返回派生 URL，否则回退原图；
   - `putAssetReference`：拒绝跨项目或不存在资产引用。
 - 旧 `project_media/page_media/media_release/document_media` 清理链保持原样，本轮没有改变删除规则；新表尚未进入 Worker 路由或上传流程，没有数据回填。
+- `cloud/src/media/asset-references.js`（追加）：`collectMediaFieldPaths` 递归扫描状态中的 `/media/uploads/...` 引用及字段路径（含 imageThumb）；`linkStateAssetReferences` 只登记已存在 Asset，对未登记 key 返回 unresolved，不自动删除旧引用。
 
 ## 验证
 
 - `quality/tests/assets-repository.test.mjs` 3 passed：同项目去重、跨项目隔离、变体pending回退原图、ready后返回变体、引用存在时数据库拒绝删除资产。
+- `quality/tests/assets-references.test.mjs` 2 passed：字段路径/imageThumb递归提取、已知资产登记、缺失资产报告；仍未接上传/发布/清理调用方。
 - 更新 `cloud/schema.sql` 后 `cloud npm test`（含 migrations-test 校验 ordered migrations 与 fresh schema）全部通过。
 - 之前 Round68 全部 Chromium 双模式回归 471+471、unit258、boundary0违规仍为基线；本轮新增迁移后只跑了上述资产测试和 cloud 全量套件，未重跑浏览器全量。
 

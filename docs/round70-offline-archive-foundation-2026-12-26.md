@@ -33,3 +33,4 @@
 - `verifyOfflineArchiveDirectory(archiveDir)`：从磁盘重新读所有 manifest 文件校验大小/hash，检测未登记文件；目录篡改也拒绝。
 - `restoreOfflineArchiveDirectory({archiveDir,outDir})`：先验证源归档，拒绝非空目标；将已验证文件+manifest写入新目录并再次验证。此轮本地临时目录测试完成“归档→写入→读取验证→恢复到新目录→磁盘篡改检出”的闭合，**仍不是生产 R2/下载链路或真实活动恢复演练**。
 - `offline-archive-directory.test.mjs` 2项通过；连同原归档函数共6项通过。
+- CLI 入口（追加）：`node quality/scripts/offline-archive-directory.mjs write <export.html> <media-root> <archive-dir>`；`verify <archive-dir>`；`restore <archive-dir> <new-dir>`。仍只接受本地公开导出 HTML 与本地媒体目录，不调用 R2/DB/生产。
