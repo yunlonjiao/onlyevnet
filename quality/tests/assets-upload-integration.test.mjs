@@ -25,6 +25,8 @@ test('gated upload registry dedupes identical bytes in one project while default
   const oldVersion=versionRefs.results[0].scope_id,rb1=await call(env,'/api/sites/'+published.data.site.id+'/rollback/'+oldVersion,{method:'POST',token,project});assert.equal(rb1.status,200,JSON.stringify(rb1.data));
   const latestBefore=(await env.DB.prepare('SELECT id FROM site_versions WHERE site_id=? ORDER BY rowid DESC LIMIT 1').bind(published.data.site.id).first()).id,rb2=await call(env,'/api/sites/'+published.data.site.id+'/rollback/'+latestBefore,{method:'POST',token,project});assert.equal(rb2.status,200,JSON.stringify(rb2.data));
   const rollbackRefs=await env.DB.prepare("SELECT * FROM asset_references WHERE scope='version'").all();assert.ok(rollbackRefs.results.length>=2);assert.ok(rollbackRefs.results.every(row=>row.asset_id===a.data.assetId));
+  const removed=await call(env,'/api/sites/'+published.data.site.id,{method:'DELETE',token,project});assert.equal(removed.status,200,JSON.stringify(removed.data));
+  const remaining=await env.DB.prepare('SELECT * FROM asset_references').all();assert.equal(remaining.results.length,0);assert.equal((await env.DB.prepare('SELECT * FROM assets').all()).results.length,2,'site deletion clears refs only; asset rows remain');
   const off=createEnv(),signed=await signUp(off,'asset-upload-off'),p=await newProject(off,signed.token,'Asset upload off');const x=await upload(off,signed.token,p,bytes),y=await upload(off,signed.token,p,bytes);
   assert.equal(x.status,201);assert.equal(x.data.assetId,undefined);assert.notEqual(x.data.url,y.data.url);assert.equal((await off.DB.prepare('SELECT * FROM assets').all()).results.length,0);
 });

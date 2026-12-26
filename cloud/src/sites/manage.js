@@ -73,7 +73,11 @@ export async function deleteSite(req,env,siteId){
   const site=p?await currentProjectSite(req,env,u,p):null;
   if(!site||site.id!==siteId)return json({ok:false,error:'这个网站不属于当前活动项目'},404);
   const t=now();
-  const [pages]=await env.DB.batch([
+  const lifecycleAssetRefs=env.ASSET_REGISTRY==='1'?[
+    env.DB.prepare("DELETE FROM asset_references WHERE project_id=? AND scope='published' AND scope_id=?").bind(p.id,siteId),
+    env.DB.prepare("DELETE FROM asset_references WHERE project_id=? AND scope='version' AND scope_id IN (SELECT id FROM site_versions WHERE site_id=?)").bind(p.id,siteId)
+  ]:[];
+  const batchResults=await env.DB.batch([...lifecycleAssetRefs,
     ...removeSiteStatements(env,siteId,u.id),
     env.DB.prepare('DELETE FROM project_publications WHERE project_id=?').bind(p.id),
     env.DB.prepare("UPDATE projects SET config_json=json_set(config_json,'$.visitorSiteUrl','') WHERE id=? AND user_id=?").bind(p.id,u.id),
@@ -86,6 +90,7 @@ export async function deleteSite(req,env,siteId){
       WHERE m.project_id=? AND instr((SELECT config_json FROM projects WHERE id=?), m.object_key)=0`).bind(p.id,p.id),
     env.DB.prepare(`DELETE FROM project_media
       WHERE project_id=? AND instr((SELECT config_json FROM projects WHERE id=?), object_key)=0`).bind(p.id,p.id)]);
+  const pages=batchResults[lifecycleAssetRefs.length];
   await purgeSiteCache(req,env,site.slug);
   await scheduleMediaRelease(env,new Date());
   await releasePages(env,pages.results.map(row=>row.object_key));

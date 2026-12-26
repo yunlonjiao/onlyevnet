@@ -26,6 +26,7 @@
 - **显式回填应用（追加）**：同一模块 `applyLegacyAssetBackfill` 仅供授权的本地/隔离数据集显式调用，只 `INSERT OR IGNORE` 新的 assets 元数据（width/height暂null），不修改 project_media/config_json/R2，不处理重复key的URL改写；重复执行幂等。测试确认首次创建1个Asset，第二次不新增，project_media与R2原对象不变。**没有 CLI/路由调用它，未应用于真实数据**。
 - **发布历史版本引用（追加）**：发布替换页面时会归档旧 `site_versions`；在 `ASSET_REGISTRY==='1'` 时读取旧版本 HTML 中的媒体引用，登记到 `asset_references(scope='version',scopeId=versionId)`。仅在版本仍在历史保留窗口内登记，读取/回填失败只 warning 不影响发布。集成测试：首次发布含图片→改草稿移除→再次发布 v2→旧版本 scope=version 引用仍指向原 Asset。**manage/下线等其它归档入口尚未接；历史保留裁剪与新引用清理仍禁用。**
 - **回滚归档版本引用（追加）**：`rollbackSite` 在正确提交回滚后，对归档的旧在线页面 HTML 登记 `scope='version'` 引用（仅 flag 开启、版本仍保留时；失败只 warning）。集成测试执行“发布含图 v1→发布 v2→回滚到v1→再回滚v2”，确认两个含图历史版本仍保有原 Asset 引用。**其余下线/暂停归档入口及历史裁剪清理仍未接。**
+- **删除站点引用清理（追加）**：flag开启时 `deleteSite` 在同一 batch 中删除该站点的 published/version 引用（version scope 按 site_versions 子查询），不删除 assets 行；草稿引用随项目回收站保留。测试确认删站后该站点相关引用清零但 Asset 仍存在。**项目永久删除/历史裁剪/旧媒体清理与新引用表的资源回收尚未统一。**
 - `quality/tests/assets-upload-integration.test.mjs` 1 passed：flag开启时同项目相同字节两次上传共享URL/assetId且R2/project_media各只新增一次，不同内容生成新Asset；flag关闭默认两次上传仍各自独立、assets表为空。
 - 更新后的 upload integration test 还验证开启 flag 的草稿保存写入 `asset_references`，指向正确 uploaded asset 与 `booths.0.products.0.image` 字段；`cloud npm test`、`typecheck:cloud`、boundary、unit270通过。
 - **受控发布引用（追加）**：`publish` 成功提交后在 `ASSET_REGISTRY==='1'` 时按发布时的 `project.config_json` 写入 `asset_references(scope='published',scopeId=siteId)`；失败只 warning 不影响已提交发布（后续可重试回填）。flag关闭默认流程不变。测试已验证发布后 published scope 引用指向 uploaded asset；**历史 site_versions/project version 的引用尚未建，引用清理仍禁用**。
