@@ -70,14 +70,15 @@ export async function collectSubmit(req,env,token){
   await rateLimit(env,'collect-sub:'+clientIp(req),10,3600);
   const b=await bodyJson(req),mediaPrefix='/media/uploads/collect/'+f.project_id+'/';
   const img=v=>{v=String(v||'');return v.startsWith(mediaPrefix)&&/^[a-zA-Z0-9_\/.-]+$/.test(v)?v:''};
-  const data={name:collectText(b.name,40),type:collectText(b.type,40),intro:collectText(b.intro,200),contact:collectText(b.contact,80),logo:img(b.logo),products:[]};
+  const requestKey=String(req.headers.get('idempotency-key')||b.requestId||'').trim().slice(0,120);
+  const data={name:collectText(b.name,40),type:collectText(b.type,40),intro:collectText(b.intro,200),contact:collectText(b.contact,80),logo:img(b.logo),products:[],...(requestKey?{requestId:requestKey}:{})};
   if(!data.name)return json({ok:false,error:'请填写社团名称'},400);
   if(!data.contact)return json({ok:false,error:'请填写联系方式'},400);
   for(const p of (Array.isArray(b.products)?b.products:[]).slice(0,COLLECT_MAX_PRODUCTS)){
     const name=collectText(p?.name,40);if(!name)continue;
     data.products.push({name,price:collectText(p.price,20),note:collectText(p.note,60),image:img(p.image)});
   }
-  const inserted=await insertCollection(env.DB,f.project_id,data,COLLECT_MAX_ENTRIES);
-  if(!inserted)return json({ok:false,error:'提交数量已达上限，请联系主办方'},429);
+  const inserted=await insertCollection(env.DB,f.project_id,data,COLLECT_MAX_ENTRIES,requestKey);
+  if(!inserted){if(requestKey){const existing=await env.DB.prepare("SELECT id FROM collect_entries WHERE project_id=? AND json_extract(data_json,'$.requestId')=?").bind(f.project_id,requestKey).first();if(existing)return json({ok:true,duplicate:true},200)}return json({ok:false,error:'提交数量已达上限，请联系主办方'},429)}
   return json({ok:true},201);
 }

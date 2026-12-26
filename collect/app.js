@@ -1,7 +1,7 @@
 (()=>{
   const $=s=>document.querySelector(s),token=(location.search.match(/[?&]t=([a-f0-9]{20})/)||[])[1]||'';
   const api='/api/collect/'+token,MAX=8;
-  let logo='',busy=0;
+  let logo='',busy=0,requestKey='';
   function show(title,text){$('#collectForm').hidden=true;$('#stateBox').hidden=false;$('#stateTitle').textContent=title;$('#stateText').textContent=text||''}
   function msg(text,kind=''){const el=$('#formMsg');el.textContent=text;el.className='msg '+kind}
   // Large phone photos are scaled down first; GIFs are sent as they are to keep animation.
@@ -64,15 +64,17 @@
     e.preventDefault();if(busy)return;
     const products=[...$('#productList').children].map(b=>({name:b.querySelector('.p-name').value,price:b.querySelector('.p-price').value,image:b.dataset.image||''})).filter(p=>p.name.trim());
     $('#submitBtn').disabled=true;msg('提交中…');
+    if(!requestKey)requestKey='collect-'+crypto.randomUUID();
     try{
-      const res=await fetch(api,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({name:$('#fName').value,type:$('#fType').value,intro:$('#fIntro').value,contact:$('#fContact').value,logo,products})});
+      const res=await fetch(api,{method:'POST',headers:{'content-type':'application/json','Idempotency-Key':requestKey},body:JSON.stringify({name:$('#fName').value,type:$('#fType').value,intro:$('#fIntro').value,contact:$('#fContact').value,logo,products})});
       const data=(await res.json().catch(()=>null))||{};
       if(res.ok&&data.ok!==true){
         msg('无法确认提交结果，请先联系主办方核实，避免重复提交。','error');
         $('#submitBtn').disabled=false;
         return;
       }
-      if(!res.ok)throw new Error(data.error||'提交失败，请稍后再试');
+      if(!res.ok){if(res.status<500)requestKey='';throw new Error(data.error||'提交失败，请稍后再试')}
+      requestKey='';
       show('提交成功','已收到。需要修改请直接联系主办方。');
     }catch(err){msg(err instanceof TypeError?'网络连接中断，无法确认提交结果，请先联系主办方核实。':err.message,'error');$('#submitBtn').disabled=false}
   };

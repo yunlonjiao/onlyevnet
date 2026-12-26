@@ -21,11 +21,11 @@ export function insertSignup(db, formId, data, limit, revision=0, requestKey='')
   ).bind(id('se'), JSON.stringify(data), 'pending', now(), formId, revision, limit,requestKey,requestKey).first();
 }
 
-export function insertCollection(db, projectId, data, limit) {
+export function insertCollection(db, projectId, data, limit, requestKey='') {
   return db.prepare(
     'INSERT INTO collect_entries(id,project_id,data_json,status,created_at) ' +
-    'SELECT ?,?,?,?,? WHERE (SELECT COUNT(*) FROM collect_entries WHERE project_id=?) < ? RETURNING id'
-  ).bind(id('ce'), projectId, JSON.stringify(data), 'pending', now(), projectId, limit).first();
+    "SELECT ?,?,?,?,? WHERE (SELECT COUNT(*) FROM collect_entries WHERE project_id=?) < ? AND (?='' OR NOT EXISTS (SELECT 1 FROM collect_entries e WHERE e.project_id=? AND json_extract(e.data_json,'$.requestId')=?)) RETURNING id"
+  ).bind(id('ce'), projectId, JSON.stringify(data), 'pending', now(), projectId, limit,requestKey,projectId,requestKey).first();
 }
 
 export function insertQuestion(db, projectId, text, limit) {
