@@ -1,0 +1,19 @@
+{
+  "generated": "2026-12-26",
+  "environment": "Local Windows Playwright 1.55; Firefox/WebKit binaries manually extracted from Playwright downloads after installer stalled post-download; headless; not real devices/WebKit iOS",
+  "firefox": {
+    "coreSuite": ["directory-render-mode-contract.spec.mjs", "image-variants-round66.spec.mjs", "visitor-export-resilience.spec.mjs"],
+    "coreResult": "5 passed / 0 failed",
+    "lateRecoverySuite": "visitor-late-recovery-round67d.spec.mjs",
+    "lateRecoveryResult": "2 passed / 0 failed",
+    "total": "7 passed / 0 failed"
+  },
+  "webkit": {
+    "coreSuite": ["directory-render-mode-contract.spec.mjs", "image-variants-round66.spec.mjs", "visitor-export-resilience.spec.mjs"],
+    "coreResult": "4 passed / 1 failed",
+    "passed": ["directory full-DOM/page-only contract", "no-JS core content", "runtime failure fallback", "normal runtime timer cancellation"],
+    "failed": "image-variants-round66.spec.mjs",
+    "failure": "WebKit returned synthetic SVG lazy data-URI naturalWidth/naturalHeight 204/271 instead of expected 400/533 on repeated rerun (Chromium passes); test fixture/browser SVG intrinsic-size quirk, not yet proven as a production raster failure. Do not claim WebKit image variant compatibility.",
+    "note": "Firefox and WebKit installs are local test tooling only; no production change."
+  }
+}
