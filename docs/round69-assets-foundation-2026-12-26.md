@@ -24,6 +24,7 @@
 - `quality/tests/assets-references.test.mjs` 2 passed：字段路径/imageThumb递归提取、已知资产登记、缺失资产报告；仍未接上传/发布/清理调用方。
 - `quality/tests/assets-upload-integration.test.mjs` 1 passed：flag开启时同项目相同字节两次上传共享URL/assetId且R2/project_media各只新增一次，不同内容生成新Asset；flag关闭默认两次上传仍各自独立、assets表为空。
 - 更新后的 upload integration test 还验证开启 flag 的草稿保存写入 `asset_references`，指向正确 uploaded asset 与 `booths.0.products.0.image` 字段；`cloud npm test`、`typecheck:cloud`、boundary、unit270通过。
+- **受控发布引用（追加）**：`publish` 成功提交后在 `ASSET_REGISTRY==='1'` 时按发布时的 `project.config_json` 写入 `asset_references(scope='published',scopeId=siteId)`；失败只 warning 不影响已提交发布（后续可重试回填）。flag关闭默认流程不变。测试已验证发布后 published scope 引用指向 uploaded asset；**历史 site_versions/project version 的引用尚未建，引用清理仍禁用**。
 - 更新 `cloud/schema.sql` 后 `cloud npm test`（含 migrations-test 校验 ordered migrations 与 fresh schema）全部通过。
 - 之前 Round68 全部 Chromium 双模式回归 471+471、unit258、boundary0违规仍为基线；本轮新增迁移后只跑了上述资产测试和 cloud 全量套件，未重跑浏览器全量。
 
