@@ -13,7 +13,7 @@ export async function sha256Hex(bytes){
 
 export function archiveHtml(html){
   const keys=[...mediaKeysFromValue(html)];
-  const local=html.replace(/(?:https?:\/\/[a-z0-9.-]+)?\/media\/(uploads\/[a-zA-Z0-9_\/-]+\.[a-zA-Z0-9]+)/gi,'./assets/$1');
+  const local=html.replace(/(?<![A-Za-z0-9_-])(?:(?:https?:)?\/\/[a-z0-9.-]+)?\/?media\/(uploads\/[a-zA-Z0-9_\/-]+\.[a-zA-Z0-9]+)/gi,'./assets/$1');
   return{html:local,mediaKeys:keys};
 }
 
@@ -27,11 +27,13 @@ export async function buildSiteArchive({html,getObject,createdAt=new Date().toIS
     const bytes=value instanceof Uint8Array?value:new Uint8Array(value);files.push({path:'assets/'+key,bytes});hashFiles.push({path:'assets/'+key,bytes:bytes.length,sha256:await sha256Hex(bytes),mediaKey:key,contentType:typeFor(key)});
   }
   if(missing.length)throw Object.assign(new Error('offline archive incomplete: '+missing.join(', ')),{missing});
-  return{manifest:{format:'onlyevent-offline-archive',version:1,createdAt,sourceName,entry:'index.html',source:'index.html',files:hashFiles},files};
+  return{manifest:{format:'onlyevent-offline-archive',version:1,createdAt,sourceName,entry:'index.html',source:'source.html',files:hashFiles},files};
 }
 
 export async function verifySiteArchive(archive){
   const errors=[],byPath=new Map((archive.files||[]).map(file=>[file.path,file.bytes]));if(!archive.manifest||archive.manifest.version!==1)errors.push('unsupported archive manifest');
+  const files=archive.manifest?.files;if(!Array.isArray(files)||!files.length)errors.push('archive manifest has no files');
+  for(const field of ['entry','source']){const target=archive.manifest?.[field];if(!target||!files?.some(file=>file.path===target))errors.push('missing '+field+' file: '+String(target||''));if(target&&!byPath.has(target))errors.push('missing '+field+' bytes: '+target)}
   for(const file of archive.manifest?.files||[]){
     const bytes=byPath.get(file.path);if(!bytes){errors.push('missing file: '+file.path);continue}
     const data=bytes instanceof Uint8Array?bytes:new Uint8Array(bytes);

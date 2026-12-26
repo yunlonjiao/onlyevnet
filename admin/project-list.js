@@ -18,7 +18,8 @@ export function renderProjectList({
   manageCollaborators,
   unpublishProject,
   moveToTrash,
-  retryUpload
+  retryUpload,
+  downloadArchive
 }) {
   const unique = dedupeProjects(projects);
   if (unique.length !== projects.length) writeProjects(unique);
@@ -89,10 +90,12 @@ export function renderProjectList({
       }
       const open = card.querySelector('.open-site');
       const unpublish = card.querySelector('.unpublish-site');
+      const archive = card.querySelector('.download-archive');
       if (project.siteUrl) {
         open.hidden = false;
         open.href = project.siteUrl;
         unpublish.hidden = false;
+        if(archive){archive.hidden=false;archive.onclick=()=>downloadArchive(project,archive);}
         open.addEventListener('click', event => {
           event.preventDefault();
           const url = String(project.siteUrl || '').trim();

@@ -232,6 +232,19 @@ export async function uploadCloudImage({blob,projectId,filename='image.webp'}){
   return PUBLISHER_ORIGIN+data.url;
 }
 
+/** Download the current published site as a self-contained offline ZIP. */
+export async function downloadCloudSiteArchive(projectId){
+  const session=readCloudSession();if(!session)throw Object.assign(new Error('请先登录主办方账号'),{status:401});
+  const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),120000);
+  let response;
+  try{response=await fetch(PUBLISHER_ORIGIN+'/api/projects/'+encodeURIComponent(projectId)+'/archive',{headers:{Authorization:'Bearer '+session.token,'X-OnlyEvent-Project':projectId},signal:controller.signal})}
+  catch(error){if(error?.name==='AbortError')throw Object.assign(new Error('离线网站打包超时，请稍后重试'),{status:0,timeout:true});throw error}
+  finally{clearTimeout(timer)}
+  if(!response.ok){let data={};try{data=JSON.parse(await response.text())}catch{}const error=Object.assign(new Error(data?.error||('下载失败（'+response.status+'）')),{status:response.status,data});throw error}
+  const disposition=response.headers.get('content-disposition')||'',match=/filename="([^"]+\.zip)"/i.exec(disposition),filename=match?match[1]:'onlyevent-offline-site.zip';
+  return{blob:await response.blob(),filename};
+}
+
 /** @param {any} data @param {{slug?:string}} [options] */
 function normalizeSite(data,{slug}={}){
   const site=data?.site||data||{};

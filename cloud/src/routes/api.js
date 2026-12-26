@@ -19,6 +19,7 @@ import { signupList, signupCreate, signupUpdate, signupEntries, signupEntryUpdat
 import { askPublic, askSubmit, askOverview, askManage, askQuestionUpdate } from '../forms/questions.js';
 import { projectStats, trackClick } from '../stats.js';
 import { listFeedback, sendFeedback, accountOverview } from '../overview.js';
+import { downloadSiteArchive } from '../archive/site-download.js';
 
 async function currentUser(req, env) {
   const {id, username, email} = await requireUser(req, env);
@@ -78,6 +79,7 @@ const resourceRoutes = [
   [/^\/api\/projects\/([^/]+)\/duplicate$/, {POST:duplicateProject}],
   [/^\/api\/projects\/([^/]+)\/restore$/, {POST:restoreProject}],
   [/^\/api\/projects\/([^/]+)\/purge$/, {DELETE:purgeProject}],
+  [/^\/api\/projects\/([^/]+)\/archive$/, {GET:downloadSiteArchive}],
   [/^\/api\/projects\/([^/]+)\/members$/, {GET:listProjectMembers, POST:addProjectMember}],
   [/^\/api\/projects\/([^/]+)\/members\/([^/]+)$/, {DELETE:removeProjectMember}],
   [/^\/api\/projects\/([^/]+)$/, {DELETE:deleteProject}],

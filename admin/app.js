@@ -20,7 +20,7 @@ import {mountCost,copyCost,removeCost} from '/admin/cost.js';
 import {mountDeadlines} from '/admin/deadlines.js';
 import {createCollaborators} from './collaborators.js';
 import {createFormPages} from './form-pages.js';
-import {deleteSite,readCloudSession,loginAccount,registerAccount,registerEmailAccount,requestEmailReset,resetEmailPassword,verifyEmail,updateAccountEmail,recoverAccount,fetchAccount,logoutAccount,listCloudProjects,listCloudTrash,loadCloudConfig,deleteCloudProject,restoreCloudProject,purgeCloudProject,getCloudProjectId,setCloudProjectId,getCloudSite,ensureCloudProjectFor,saveCloudConfig,changeAccountPassword,rotateRecoveryCode,deleteAccount,getOverview,sendFeedback,listFeedback,channelLabel,getProjectStats,getCollect,manageCollect,setCollectEntryStatus,deleteCollectEntry,collectLink,cloudMediaUrl} from '/studio/publisher.js';
+import {deleteSite,readCloudSession,loginAccount,registerAccount,registerEmailAccount,requestEmailReset,resetEmailPassword,verifyEmail,updateAccountEmail,recoverAccount,fetchAccount,logoutAccount,listCloudProjects,listCloudTrash,loadCloudConfig,deleteCloudProject,restoreCloudProject,purgeCloudProject,getCloudProjectId,setCloudProjectId,getCloudSite,ensureCloudProjectFor,saveCloudConfig,changeAccountPassword,rotateRecoveryCode,deleteAccount,getOverview,sendFeedback,listFeedback,channelLabel,getProjectStats,getCollect,manageCollect,setCollectEntryStatus,deleteCollectEntry,collectLink,cloudMediaUrl,downloadCloudSiteArchive} from '/studio/publisher.js';
 
 /** @type {(selector:string)=>any} */
 const $=s=>document.querySelector(s);
@@ -282,11 +282,23 @@ const manageCollaborators=createCollaborators({
   $,cloudIdOf,defaultTemplateId:DEFAULT_TEMPLATE_ID,readProjects,writeProjects,readLocalProjectState
 });
 
+async function downloadArchive(project,button){
+ if(!project?.siteUrl){alert('请先发布活动网站，再下载完整离线网站。');return}
+ const cloudId=cloudIdOf(project);
+ if(!cloudId||!readCloudSession()){alert('请登录主办方账号，并确认该项目已同步到云端后再下载离线网站。');return}
+ const label=button.textContent;button.disabled=true;button.textContent='正在打包…';
+ try{
+  const {blob,filename}=await downloadCloudSiteArchive(cloudId);
+  const url=URL.createObjectURL(blob),link=document.createElement('a');link.href=url;link.download=filename;document.body.append(link);link.click();link.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);
+ }catch(error){alert('下载离线网站失败：'+(error?.message||error))}
+ finally{button.disabled=false;button.textContent=label}
+}
+
 function renderProjects(filter=''){
  const result=renderProjectList({
   projects,filter,selected,selectMode,
   getTemplate,formatTime,studioUrl,hasUnpublishedChanges,writeProjects,renderOverview,updateSelectBar,
-  duplicateProjects,manageCollaborators,unpublishProject,moveToTrash,retryUpload
+  duplicateProjects,manageCollaborators,unpublishProject,moveToTrash,retryUpload,downloadArchive
  });
  projects=result.projects;visibleIds=result.visibleIds;
 }
