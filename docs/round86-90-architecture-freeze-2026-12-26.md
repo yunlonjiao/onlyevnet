@@ -32,7 +32,7 @@
 - **追加请求定位**：`core/http.js#requestIdFor/withRequestId` 为所有 API 响应加 `x-request-id`（接受8–80位安全客户端值，否则 `req-<uuid>`）；entry.js 未捕获异常日志带 requestId，错误payload也带 requestId。**直接 return json 的业务错误目前只有响应头，不会自动写 requestId 字段**；统一错误信封/错误客户端显示仍需后续。
 - **追加统一错误字段**：`withApiRequestId` 在 API 中间件层读取错误 JSON 并把 requestId 写入 `{ok:false,...}` payload；成功响应只加响应头。测试覆盖未知路由错误与抛出的 malformed JSON 错误。
 - **追加结构化日志边界**：`core/log.js#structuredLog` 只输出白名单字段（level/module/operation/requestId/code/status/durationMs/path/method/stage/errorName），忽略密码/token/header/body/message/stack 等输入。入口未捕获异常改用 JSON 结构化 error 日志并带耗时/错误码；**追加：API 中间件对返回的 4xx/5xx 记录 safe warn/error 含 module=api/operation=request/requestId/status/durationMs/path/method**，成功请求仍不逐条打日志，业务模块 warn 仍未全部迁移，日志也尚无 code 字段（直接响应错误除外）。
-- **追加日志路径归一化**：`normalizeLogPath` 去除 query，并将项目/站点/表单/条目/版本/征集/提问的路径参数改成 `:id/:formId/:entryId/:versionId/:slug` 模板；日志不再记录动态项目/报名ID。业务错误码从响应体读取仍未实现。
+- **追加日志路径归一化**：`normalizeLogPath` 去除 query，并将项目/站点/表单/条目/版本/征集/提问的路径参数改成 `:id/:formId/:entryId/:versionId/:slug` 模板；日志不再记录动态项目/报名ID。**追加业务错误码**：错误 JSON 的 code 同步写入内部响应头并进入 API 4xx/5xx 结构化日志（如 NOT_FOUND），测试验证请求日志带 code。业务模块自身 console.warn 仍未全迁。
 - 开关现状：`OE_PAGE_ONLY_DEFAULT` 生产默认关闭；`ASSET_REGISTRY` 默认关闭（Asset/480变体正式能力均gated）；不新增开关。
 - 退出计划：page-only 先 staging开启→真人验收→生产灰度→旧路径保留兼容；Asset Registry 先在隔离 staging 应用迁移、运行只读对照审计并处理差异→ staging启用→真实上传/发布/恢复验收→再评审生产。两者均**未授权实际开启/部署**。
 - 兼容层：`project_media/page_media/media_release` 继续服务旧清理；新 Asset 引用未成为删除依据。先只读对照，禁止直接删除旧表/旧路径。

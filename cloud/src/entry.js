@@ -17,7 +17,7 @@ export default {
     const startedAt=Date.now();
     try{
       const url=new URL(req.url),path=url.pathname;
-      const apiReply=async handler=>{const response=await withApiRequestId(withCors(req,env,await handler()),requestId);if(response.status>=400)structuredLog(response.status>=500?'error':'warn','api','request',{requestId,status:response.status,durationMs:Date.now()-startedAt,path:normalizeLogPath(path),method:req.method});return response};
+      const apiReply=async handler=>{const response=await withApiRequestId(withCors(req,env,await handler()),requestId);if(response.status>=400)structuredLog(response.status>=500?'error':'warn','api','request',{requestId,code:response.headers.get('x-onlyevent-error-code')||undefined,status:response.status,durationMs:Date.now()-startedAt,path:normalizeLogPath(path),method:req.method});return response};
       if(req.method==='OPTIONS'){const origin=corsOrigin(req,env);return new Response(null,{status:204,headers:origin?{'access-control-allow-origin':origin,'access-control-allow-methods':CORS_ALLOW_METHODS,'access-control-allow-headers':CORS_ALLOW_HEADERS,'access-control-max-age':'86400','vary':'Origin'}:{}})}
       if(path==='/health')return json({ok:true,time:now(),mode:'online-saas',version:APP_VERSION,baseDomain:baseDomain(env),host:url.hostname});
       if(path.startsWith('/media/'))return await serveMedia(req,env,decodeURIComponent(path.slice('/media/'.length)));

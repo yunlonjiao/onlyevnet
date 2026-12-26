@@ -71,6 +71,7 @@ export async function withApiRequestId(res, requestId) {
       if (data && typeof data === 'object' && !Array.isArray(data) && data.ok === false) {
         const headers = new Headers(res.headers);
         headers.set('x-request-id', requestId);
+        if (data.code) headers.set('x-onlyevent-error-code', String(data.code).slice(0, 80));
         headers.delete('content-length');
         return new Response(JSON.stringify({ ...data, requestId }), { status: res.status, statusText: res.statusText, headers });
       }
