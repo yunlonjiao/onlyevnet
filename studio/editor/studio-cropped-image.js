@@ -19,7 +19,7 @@ async function optimizeUploadBlob(blob){
 
 export function createCroppedImageStore({
   cloudAvailable, getTemplateId, getProjectId, getEventName,
-  ensureCloudProjectFor, uploadCloudImageAsset, uploadCloudImage, uploadCloudAssetVariant, toast, blobToDataUrl
+  ensureCloudProjectFor, uploadCloudImageAsset, uploadCloudImage=null, uploadCloudAssetVariant, toast, blobToDataUrl
 }) {
   return async function storeCroppedImage(blob,{variant=false}={}) {
     blob=await optimizeUploadBlob(blob);

@@ -13,7 +13,7 @@ export async function createOrReuseAsset(env,{id,projectId,contentHash,originalK
 export async function findAssetByContent(env,projectId,contentHash){return assetRow(await env.DB.prepare('SELECT * FROM assets WHERE project_id=? AND content_hash=?').bind(projectId,contentHash).first())}
 export async function getAsset(env,projectId,assetId){return assetRow(await env.DB.prepare('SELECT * FROM assets WHERE project_id=? AND id=?').bind(projectId,assetId).first())}
 export async function listAssetVariants(env,projectId,assetId){
-  const rows=await env.DB.prepare('SELECT v.* FROM asset_variants v JOIN assets a ON a.id=v.asset_id WHERE a.project_id=? AND v.asset_id=? ORDER BY v.width,v.format').bind(projectId,assetId).all();
+  const rows=await env.DB.prepare('SELECT v.* FROM asset_variants v JOIN assets a ON a.id=v.asset_id WHERE a.project_id=? AND v.asset_id=? ORDER BY v.width,v.format,v.updated_at DESC,v.variant_version DESC').bind(projectId,assetId).all();
   return (rows.results||[]).map(variantRow);
 }
 export async function putAssetVariant(env,projectId,assetId,{width,format='webp',variantVersion='v1',objectKey,bytes,status='pending',updatedAt}){

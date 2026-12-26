@@ -5,7 +5,7 @@ import {json} from '../core/http.js';
 import {now} from '../core/ids.js';
 import {requireUser} from '../auth/session.js';
 import {projectFor} from '../projects/access.js';
-import {getAsset,putAssetVariant} from './assets.js';
+import {getAsset,imageDigest,putAssetVariant} from './assets.js';
 export const OFFICIAL_CARD_VARIANT_WIDTH=480;
 const MAX_VARIANT_BYTES=4*1024*1024;
 export async function uploadAssetVariant(req,env,projectId,assetId){
@@ -18,8 +18,8 @@ export async function uploadAssetVariant(req,env,projectId,assetId){
   if(file.size>MAX_VARIANT_BYTES)return json({ok:false,error:'缩略图文件过大'},413);
   if(file.type!=='image/webp')return json({ok:false,error:'缩略图必须是 WebP'},415);
   if(width!==OFFICIAL_CARD_VARIANT_WIDTH)return json({ok:false,error:'当前仅支持480px卡片缩略图'},400);
-  const bytes=await file.arrayBuffer(),key=`variants/${project.id}/${asset.id}/w${width}.webp`,at=now();
+  const bytes=await file.arrayBuffer(),digest=await imageDigest(new Uint8Array(bytes)),variantVersion='h'+digest.slice(0,16),key=`variants/${project.id}/${asset.id}/${variantVersion}/w${width}.webp`,at=now();
   await env.SITES.put(key,bytes,{httpMetadata:{contentType:'image/webp'},customMetadata:{owner:user.id,project:project.id,assetId:asset.id,width:String(width)}});
-  const variant=await putAssetVariant(env,project.id,asset.id,{width,format:'webp',variantVersion:'v1',objectKey:key,bytes:bytes.byteLength,status:'ready',updatedAt:at});
+  const variant=await putAssetVariant(env,project.id,asset.id,{width,format:'webp',variantVersion,objectKey:key,bytes:bytes.byteLength,status:'ready',updatedAt:at});
   return json({ok:true,url:`/media/${key}`,assetId:asset.id,width:variant.width,format:variant.format,status:variant.status,bytes:variant.bytes},201);
 }

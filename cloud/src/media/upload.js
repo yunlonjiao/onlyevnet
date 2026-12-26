@@ -4,6 +4,7 @@ import { requireUser } from '../auth/session.js';
 import { rateLimit } from '../auth/rate-limit.js';
 import { projectFor } from '../projects/access.js';
 import { createOrReuseAsset, findAssetByContent, imageDigest } from './assets.js';
+import { isMediaKey } from './keys.js';
 
 const MAX_IMAGE_BYTES = 12 * 1024 * 1024;
 const EXT_BY_TYPE = {
@@ -13,7 +14,6 @@ const EXT_BY_TYPE = {
   'image/gif': 'gif'
 };
 const ALLOWED_EXTENSIONS = new Set(['jpg', 'jpeg', 'png', 'webp', 'gif']);
-const MEDIA_KEY_PATTERN = /^(?:uploads|variants)\/[a-zA-Z0-9_\/-]+\.[a-zA-Z0-9]+$/;
 
 export function extFromType(type, name = '') {
   if (EXT_BY_TYPE[type]) return EXT_BY_TYPE[type];
@@ -86,7 +86,7 @@ export async function uploadImage(req, env) {
 }
 
 export async function serveMedia(req, env, key) {
-  if (!MEDIA_KEY_PATTERN.test(key)) return new Response('Not found', { status: 404 });
+  if (!isMediaKey(key)) return new Response('Not found', { status: 404 });
   const object = await env.SITES.get(key);
   if (!object) return new Response('Not found', { status: 404 });
   const headers = new Headers();

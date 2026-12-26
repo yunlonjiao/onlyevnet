@@ -153,7 +153,7 @@ async function apply(){
     const stored=await storeCroppedImage(blob,{variant:productImage});
     const data=typeof stored==='string'?stored:stored.url;
     checkpoint();setDeep(cropContext.path,data);
-    if(productImage&&typeof stored==='object')setDeep(cropContext.path.replace(/\.image$/,'.imageThumb'),stored.imageThumb||'');
+    if(productImage)setDeep(cropContext.path.replace(/\.image$/,'.imageThumb'),typeof stored==='object'?stored.imageThumb||'':'');
    const twinPath=imageTwinPath(cropContext.path);
    if(twinPath&&!readStatePath(getState(),twinPath)){
      try{
