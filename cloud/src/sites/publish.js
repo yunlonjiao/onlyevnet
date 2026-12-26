@@ -14,7 +14,7 @@ import { releasePages } from './resources.js';
 
 import { MAX_SITE_HTML_BYTES, prepareStages, stageStatements } from './stages.js';
 import { RESERVED_SUBDOMAINS } from './host.js';
-import { replaceStateAssetReferences } from '../media/asset-references.js';
+import { linkStateAssetReferences,replaceStateAssetReferences } from '../media/asset-references.js';
 export { MAX_SITE_HTML_BYTES };
 
 export function createSite(req, env) {
@@ -76,7 +76,8 @@ async function publish(req, env, siteId) {
     }
 
     const time = now();
-    const statements = replacePage || stages ? archiveStatements(env,current,project.id) : [];
+    const archiveMeta={};
+    const statements = replacePage || stages ? archiveStatements(env,current,project.id,archiveMeta) : [];
     let aliasIndex;
     if (current) {
       const rename = slug !== current.slug;
@@ -121,6 +122,13 @@ async function publish(req, env, siteId) {
     if (current) {
       try { await trimHistory(env,targetId); }
       catch (maintenanceError) { console.warn('[publish] history trim failed after commit',maintenanceError); }
+    }
+    if(env.ASSET_REGISTRY==='1'&&archiveMeta.versionId){
+      try{
+        const version=await env.DB.prepare('SELECT id FROM site_versions WHERE id=?').bind(archiveMeta.versionId).first();
+        const previous=version&&current?.object_key?await env.SITES.get(current.object_key):null;
+        if(previous)await linkStateAssetReferences(env,{projectId:project.id,scope:'version',scopeId:archiveMeta.versionId,state:{html:await previous.text()},createdAt:time});
+      }catch(referenceError){console.warn('[assets] archived version reference linking skipped',referenceError?.message||referenceError)}
     }
     if(env.ASSET_REGISTRY==='1'){
       try{await replaceStateAssetReferences(env,{projectId:project.id,scope:'published',scopeId:targetId,state:JSON.parse(project.config_json),createdAt:time})}

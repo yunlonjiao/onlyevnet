@@ -26,9 +26,10 @@ export async function publicationStatements(env, project, siteId, urlParts, publ
 
 // projectId is optional for callers outside the publish path; when given, the
 // archive insert is skipped if the project has entered the recycle bin meanwhile.
-export function archiveStatements(env,site,projectId=null) {
+export function archiveStatements(env,site,projectId=null,meta=null) {
   if (!site) return [];
   const versionId = id('ver');
+  if(meta)meta.versionId=versionId;
   const guard = projectId ? ' AND ' + ACTIVE_PROJECT_SQL : '';
   const archive = env.DB.prepare("INSERT INTO site_versions(id,site_id,object_key,size_bytes,created_at) " +
     "SELECT ?,id,object_key,size_bytes,strftime('%Y-%m-%dT%H:%M:%fZ','now') FROM sites WHERE id=? AND status<>'inactive'" + guard)
