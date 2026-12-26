@@ -38,10 +38,10 @@ async function readJson(response){
 
 /**
  * @param {string} path
- * @param {{method?: string, body?: unknown, projectId?: string, auth?: boolean}} [options]
+ * @param {{method?: string, body?: unknown, projectId?: string, auth?: boolean, headers?: Record<string,string>}} [options]
  */
-async function api(path,{method='GET',body,projectId,auth=true}={}){
-  const headers={};
+async function api(path,{method='GET',body,projectId,auth=true,headers:extraHeaders={}}={}){
+  const headers={...extraHeaders};
   if(body!==undefined)headers['Content-Type']='application/json';
   const session=auth?readCloudSession():null;
   if(auth&&!session)throw Object.assign(new Error('请先登录主办方账号'),{status:401});
@@ -216,6 +216,10 @@ export async function deleteCollectEntry(cloudProjectId,entryId){
 }
 export const collectLink=token=>PUBLISHER_ORIGIN+'/collect/?t='+token;
 export const cloudMediaUrl=url=>/^\/media\//.test(url||'')?PUBLISHER_ORIGIN+url:(url||'');
+export async function duplicateCloudProject(sourceProjectId,idempotencyKey){
+  const data=await api('/api/projects/'+encodeURIComponent(sourceProjectId)+'/duplicate',{method:'POST',headers:{'Idempotency-Key':idempotencyKey}});
+  return data.project;
+}
 export async function deleteCloudProject(projectId){
   return api('/api/projects/'+encodeURIComponent(projectId),{method:'DELETE'});
 }

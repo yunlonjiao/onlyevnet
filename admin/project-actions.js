@@ -29,6 +29,8 @@ export function createProjectActions({
   writeLargeState,
   copyCost,
   ensureProject,
+  duplicateProject,
+  setCloudId,
   loadConfig,
   saveConfig,
   hasSession,
@@ -165,10 +167,12 @@ export function createProjectActions({
 
       const sourceKey = projectStorageKey(project);
       const cloudId = cloudIdOf(project);
+      let copiedFromCloud = false;
       let state;
       try {
         if (cloudId && hasSession() && !project.pendingUpload && !await pendingDraft(sourceKey)) {
           state = (await loadConfig(cloudId)).config;
+          copiedFromCloud = Boolean(duplicateProject);
         } else {
           state = await readLocalState(project);
         }
@@ -184,7 +188,7 @@ export function createProjectActions({
       }
       copyCost(project.id, id);
       made.push({
-        project: {id, name, templateId, status: 'draft', siteUrl: '', updatedAt: new Date().toISOString()},
+        project: {id, name, templateId, status: 'draft', siteUrl: '', updatedAt: new Date().toISOString(), ...(copiedFromCloud ? {copySourceCloudId: cloudId, copyRequestKey: 'copy-' + id} : {})},
         state
       });
     }
@@ -197,9 +201,15 @@ export function createProjectActions({
       for (const {project, state} of made) {
         if (state) {
           try {
-            const projectId = await ensureProject({templateId:project.templateId, projectId:project.id, name:project.name});
+            const projectId = project.copySourceCloudId && project.copyRequestKey
+              ? (await duplicateProject(project.copySourceCloudId, project.copyRequestKey)).id
+              : await ensureProject({templateId:project.templateId, projectId:project.id, name:project.name});
+            if (project.copySourceCloudId) setCloudId?.(project.templateId, project.id, projectId);
             await saveImportedProject(project,projectId,state,loadConfig,saveConfig);
             project.cloudProjectId = projectId;
+            delete project.pendingUpload;
+            delete project.copySourceCloudId;
+            delete project.copyRequestKey;
           } catch {
             project.pendingUpload = true;
           }

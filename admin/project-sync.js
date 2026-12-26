@@ -23,6 +23,7 @@ export function createProjectSync({
   loadConfig,
   saveConfig,
   ensureProject,
+  duplicateProject,
   uploadImage = null,
   getCloudId,
   setCloudId,
@@ -76,11 +77,14 @@ export function createProjectSync({
         continue;
       }
       try {
-        const cloudProjectId = await ensureProject({
-          templateId,
-          projectId: project.id,
-          name: project.name || state.eventName || '未命名活动'
-        });
+        const cloudProjectId = duplicateProject && project.copySourceCloudId && project.copyRequestKey
+          ? (await duplicateProject(project.copySourceCloudId, project.copyRequestKey)).id
+          : await ensureProject({
+            templateId,
+            projectId: project.id,
+            name: project.name || state.eventName || '未命名活动'
+          });
+        if(project.copySourceCloudId)setCloudId(templateId,project.id,cloudProjectId);
         if(session()!==account || !getProjects().includes(project))continue;
         const config = await replaceInlineImages({...state, templateId}, cloudProjectId);
         const valid=()=>session()===account && getProjects().includes(project);
@@ -94,6 +98,9 @@ export function createProjectSync({
         project.localProjectId = project.id;
         project.updatedAt = new Date().toISOString();
         setCloudId(templateId, project.id, cloudProjectId);
+        delete project.pendingUpload;
+        delete project.copySourceCloudId;
+        delete project.copyRequestKey;
         removeState?.(project);
         removed.add(project);
         report.uploaded++;

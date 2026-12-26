@@ -123,6 +123,24 @@ test('duplicateProjects reads an uncached cloud project and saves against the ne
   } finally { globalThis.localStorage = previous; }
 });
 
+test('duplicateProjects uses cloud duplicate with a stable idempotency key when server helper is injected', async () => {
+  const previous=globalThis.localStorage;let call=null,mapped=null,saved=null;
+  globalThis.localStorage={getItem:()=>null,setItem:(key,value)=>{}};
+  try{
+    const context=setup({overrides:{
+      hasSession:()=>true,
+      loadConfig:async id=>id==='prj_source'?{config:{booths:[{id:'b'}]},version:'source'}:{config:{booths:[{id:'b'}]},version:'target'},
+      saveConfig:async args=>{saved=args},
+      duplicateProject:async(sourceId,key)=>{call={sourceId,key};return{id:'prj_copy',name:'A 副本'}},
+      setCloudId:(...args)=>{mapped=args},
+      ensureProject:async()=>{throw new Error('ensureProject should not be used for a clean cloud copy')}
+    }});
+    assert.equal(await context.actions.duplicateProjects([{id:'a',cloudProjectId:'prj_source',name:'A'}]),1);
+    assert.equal(call.sourceId,'prj_source');assert.match(call.key,/^copy-copy-id$/);assert.deepEqual(mapped,['01-ip-only','copy-id','prj_copy']);assert.equal(saved.projectId,'prj_copy');
+    const copied=context.projects().find(project=>project.id==='copy-id');assert.equal(copied.cloudProjectId,'prj_copy');assert.equal(copied.copyRequestKey,undefined);assert.equal(copied.pendingUpload,undefined);
+  }finally{globalThis.localStorage=previous}
+});
+
 test('duplicateProjects keeps a large local draft when localStorage is full', async () => {
   const previous = globalThis.localStorage;
   globalThis.localStorage = {setItem(){throw Error('quota')},removeItem(key){assert.ok(writes.has(key))}};

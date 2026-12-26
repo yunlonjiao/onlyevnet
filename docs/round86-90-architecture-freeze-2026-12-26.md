@@ -24,7 +24,7 @@
 
 - 已具备：草稿引用范围筛选、批量读取源 assets/variants；**追加：Asset 与 Variant 的插入已改为一次 D1 batch，变体对象键的 project_media 写入同批，源项目无需逐条 repository 往返**；Asset 复制异常返回500并尽力回滚（前几条提交）。
 - **追加幂等操作记录**：`0014_project_copy_operations.sql` 新增 `(user_id,request_key)` 操作表；`POST /api/projects/:id/duplicate` 支持可选 `Idempotency-Key`。完成请求重复同 key 返回200 `reused:true` 同一副本；处理中返回409 `DUPLICATE_IN_PROGRESS`；回滚失败保留 `rollback_failed` 并返回500 `DUPLICATE_ROLLBACK_FAILED`，之后同key返回409 `DUPLICATE_NEEDS_RECOVERY` 带 targetProjectId。无key旧调用行为保持。
-- 仍未增加：进程崩溃后的自动续跑/取消任务、源项目版本快照、运维恢复界面；copying 行若崩溃会保持处理中状态需人工按 targetProjectId 检查。客户端后台当前复制流程未传幂等键（API能力已具备）；**migration 0014 未应用真实/生产 D1**。
+- 仍未增加：进程崩溃后的自动续跑/取消任务、源项目版本快照、运维恢复界面；copying 行若崩溃会保持处理中状态需人工按 targetProjectId 检查。**追加客户端接入**：后台在线干净项目复制时生成 `copy-<localNewId>` 幂等键并调用云端 duplicate；待上传项目保存源 cloudId/key，由 project-sync 重试时复用同一 key；测试覆盖正常云端复制使用 helper/key/映射。部署前必须先应用 0014；**migration 0014 未应用真实/生产 D1**。
 
 ## Round89–90 错误/日志与开关评审
 

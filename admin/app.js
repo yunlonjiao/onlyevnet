@@ -20,7 +20,7 @@ import {mountCost,copyCost,removeCost} from '/admin/cost.js';
 import {mountDeadlines} from '/admin/deadlines.js';
 import {createCollaborators} from './collaborators.js';
 import {createFormPages} from './form-pages.js';
-import {deleteSite,readCloudSession,loginAccount,registerAccount,registerEmailAccount,requestEmailReset,resetEmailPassword,verifyEmail,updateAccountEmail,recoverAccount,fetchAccount,logoutAccount,listCloudProjects,listCloudTrash,loadCloudConfig,deleteCloudProject,restoreCloudProject,purgeCloudProject,getCloudProjectId,setCloudProjectId,getCloudSite,ensureCloudProjectFor,saveCloudConfig,changeAccountPassword,rotateRecoveryCode,deleteAccount,getOverview,sendFeedback,listFeedback,channelLabel,getProjectStats,getCollect,manageCollect,setCollectEntryStatus,deleteCollectEntry,collectLink,cloudMediaUrl,downloadCloudSiteArchive} from '/studio/publisher.js';
+import {deleteSite,readCloudSession,loginAccount,registerAccount,registerEmailAccount,requestEmailReset,resetEmailPassword,verifyEmail,updateAccountEmail,recoverAccount,fetchAccount,logoutAccount,listCloudProjects,listCloudTrash,loadCloudConfig,deleteCloudProject,restoreCloudProject,purgeCloudProject,getCloudProjectId,setCloudProjectId,getCloudSite,ensureCloudProjectFor,saveCloudConfig,changeAccountPassword,rotateRecoveryCode,deleteAccount,getOverview,sendFeedback,listFeedback,channelLabel,getProjectStats,getCollect,manageCollect,setCollectEntryStatus,deleteCollectEntry,collectLink,cloudMediaUrl,downloadCloudSiteArchive,duplicateCloudProject} from '/studio/publisher.js';
 
 /** @type {(selector:string)=>any} */
 const $=s=>document.querySelector(s);
@@ -105,6 +105,7 @@ const projectSync=createProjectSync({
   loadConfig:loadCloudConfig,
   saveConfig:saveCloudConfig,
   ensureProject:ensureCloudProjectFor,
+  duplicateProject:duplicateCloudProject,
   getCloudId:getCloudProjectId,
   setCloudId:setCloudProjectId,
   readLocalState:readLocalProjectState,
@@ -157,7 +158,8 @@ const actions=createProjectActions({
  daysLeft,recordTrashTime,cloudIdOf,getPublishRecord,publishStorageKey,deleteSite,
  deleteCloudProject,restoreCloudProject,purgeCloudProject,
  readLocalState:readLocalProjectState,writeLargeState:idbWrite,
- purgeLocalData,projectStorageKey,copyCost,ensureProject:ensureCloudProjectFor,
+  purgeLocalData,projectStorageKey,copyCost,ensureProject:ensureCloudProjectFor,
+  duplicateProject:duplicateCloudProject,setCloudId:setCloudProjectId,
  loadConfig:loadCloudConfig,saveConfig:saveCloudConfig,hasSession:()=>!!readCloudSession(),
  uid,defaultTemplateId:DEFAULT_TEMPLATE_ID
 })
