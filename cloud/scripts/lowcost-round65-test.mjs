@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {createEnv} from './fake-env.mjs';
 import worker from '../src/worker.js';
-import {trackViewPrototype} from '../src/stats-lowcost-prototype.js';
+import {trackViewPrototype} from '../../experiments/backend/stats-lowcost-prototype.js';
 import {signUp,newProject,call} from './worker-fixture.mjs';
 
 const slug='lowcost-parity',UA='Mozilla/5.0 (iPhone; CPU iPhone OS 17_0 like Mac OS X) AppleWebKit/605.1.15 Mobile Safari/604.1';

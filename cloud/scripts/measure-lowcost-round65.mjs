@@ -3,7 +3,7 @@
 import {writeFileSync} from 'node:fs';
 import {createEnv} from './fake-env.mjs';
 import worker from '../src/worker.js';
-import {trackViewPrototype} from '../src/stats-lowcost-prototype.js';
+import {trackViewPrototype} from '../../experiments/backend/stats-lowcost-prototype.js';
 import {signUp,newProject,call} from './worker-fixture.mjs';
 
 const scales=(process.argv.find(a=>a.startsWith('--counts='))?.split('=')[1]||'1000').split(',').map(Number);

@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {imageDigest,planImageDedupe} from '../../cloud/src/media/dedupe-prototype.js';
+import {imageDigest,planImageDedupe} from '../../experiments/media/dedupe-prototype.js';
 
 test('same-project identical image bytes share one object while every reference is retained',async()=>{
   const a=new Uint8Array([1,2,3,4]),b=new Uint8Array([9,8,7]);

@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {createAssetRegistryPrototype as create} from '../../cloud/src/media/asset-model-prototype.js';
+import {createAssetRegistryPrototype as create} from '../../experiments/media/asset-model-prototype.js';
 
 const upload=(r,projectId,hash,key='orig-'+hash)=>r.registerOrReuseAsset({projectId,contentHash:hash,originalKey:key,bytes:100,mimeType:'image/png',width:1200,height:800}).asset;
 const ref=(assetId,ownerId='p1',field='image')=>({ownerType:'product',ownerId,field,assetId});

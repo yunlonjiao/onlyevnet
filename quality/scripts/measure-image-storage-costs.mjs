@@ -3,7 +3,7 @@
 // This is not a Cloudflare invoice and assumes no CDN/browser cache hits.
 import {readFileSync,writeFileSync} from 'node:fs';
 import path from 'node:path';
-import {imageDigest,planImageDedupe} from '../../cloud/src/media/dedupe-prototype.js';
+import {imageDigest,planImageDedupe} from '../../experiments/media/dedupe-prototype.js';
 const base=path.resolve('test-results');
 const manifests=[path.join(base,'image-variants/manifest.json'),path.join(base,'image-quality-variants/manifest.json')];
 const sets=manifests.map(file=>{const m=JSON.parse(readFileSync(file,'utf8'));return{name:path.basename(path.dirname(file)),assets:m.assets.length,originalBytes:m.assets.reduce((s,a)=>s+a.originalBytes,0),variantBytes:m.assets.reduce((s,a)=>s+a.variants.reduce((x,v)=>x+v.bytes,0),0)}});

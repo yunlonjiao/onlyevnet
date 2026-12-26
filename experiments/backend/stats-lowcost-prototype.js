@@ -2,9 +2,9 @@
 // tracker view stats without a separate SELECT sites by slug. Each UPSERT
 // resolves the site id from the slug in the same batched statement and
 // RETURNING lets us keep the existing 404 for unknown slugs.
-import {json} from './core/http.js';
-import {bodyJson,cleanSlug} from './core/validation.js';
-import {BOT_UA,chinaDay,deviceOf} from './stats.js';
+import {json} from '../../cloud/src/core/http.js';
+import {bodyJson,cleanSlug} from '../../cloud/src/core/validation.js';
+import {BOT_UA,chinaDay,deviceOf} from '../../cloud/src/stats.js';
 
 export async function trackViewPrototype(req,env){
   const body=await bodyJson(req),slug=cleanSlug(body?.slug);

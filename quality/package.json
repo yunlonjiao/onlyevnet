@@ -9,7 +9,7 @@
     "compare:templates": "node ./scripts/compare-templates.mjs",
     "smoke": "playwright test",
     "smoke:shards": "node ./scripts/run-smoke-shards.mjs",
-    "check": "npm run architecture && npm run css:ratchet && npm run css:baseline:check && npm run css:patch-audit:check && npm run dup:check && npm run typecheck && npm run typecheck:editor && npm run typecheck:cloud && npm run typecheck:shared && npm run typecheck:admin && npm run typecheck:public && npm run contract && npm run unit && npm run smoke:shards",
+    "check": "npm run boundary:check && npm run architecture && npm run css:ratchet && npm run css:baseline:check && npm run css:patch-audit:check && npm run dup:check && npm run typecheck && npm run typecheck:editor && npm run typecheck:cloud && npm run typecheck:shared && npm run typecheck:admin && npm run typecheck:public && npm run contract && npm run unit && npm run smoke:shards",
     "typecheck": "tsc -p ./tsconfig.json",
     "typecheck:editor": "tsc -p ./tsconfig.editor.json",
     "typecheck:cloud": "tsc -p ./tsconfig.cloud.json",
@@ -32,6 +32,7 @@
     "css:patch-audit:check": "node ./scripts/audit-css-patch-layers.mjs --check",
     "dup:check": "node ../tools/check-duplication.mjs",
     "architecture": "node ../tools/check-architecture.mjs",
+    "boundary:check": "node ./scripts/check-experiment-boundary.mjs",
     "build:visitor": "node ../cloud/scripts/build-visitor-runtime.mjs",
     "baseline:visitor": "node ./scripts/capture-visitor-baseline.mjs",
     "smoke:01": "node ./scripts/smoke-01.mjs"
