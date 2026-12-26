@@ -1,8 +1,9 @@
 /* Visit statistics: project picker plus the daily/channel/device/click panels. */
 const csvCell=value=>{const text=String(value??'');return /[",\r\n]/.test(text)?'"'+text.replaceAll('"','""')+'"':text};
+export function yesterdayViews(stats){return stats?.days?.length>=2?Number(stats.days[stats.days.length-2]?.views||0):0}
 export function buildStatsCsv(stats,{projectName='',generatedAt=new Date().toISOString()}={}){
   const rows=[['OnlyEvent 数据统计报告'],['活动',projectName],['导出时间',generatedAt],['口径','访问量是网站打开次数（PV），不是独立访客（UV）；点击热度是点击次数'],[],
-    ['概览','次数'],['今天',stats.today||0],['近7天',stats.last7||0],['近30天',stats.last30||0],['累计',stats.total||0],[],
+    ['概览','次数'],['今天',stats.today||0],['昨天',yesterdayViews(stats)],['近7天',stats.last7||0],['近30天',stats.last30||0],['累计',stats.total||0],[],
     ['近30天每日访问','次数'],...(stats.days||[]).map(day=>[day.day,day.views||0]),[],
     ['近30天访问来源','次数']];
   const channels=stats.channels||[],tagged=channels.reduce((sum,item)=>sum+item.views,0);
@@ -75,6 +76,7 @@ export function createStats({
       }
       if (!stats.published) setMessage('网站当前未上线，以下为历史访问数据。');
       $('#statToday').textContent = stats.today;
+      $('#statYesterday').textContent = yesterdayViews(stats);
       $('#statWeek').textContent = stats.last7;
       $('#statMonth').textContent = stats.last30;
       $('#statTotal').textContent = stats.total;
