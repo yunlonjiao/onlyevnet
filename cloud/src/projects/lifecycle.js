@@ -54,8 +54,46 @@ async function copyAssetResourcesForDuplicate(env,sourceProjectId,newProjectId,c
   }
   await replaceStateAssetReferences(env,{projectId:newProjectId,scope:'draft',scopeId:'current',state:cfg,createdAt:created});
 }
-export async function duplicateProject(req,env,pid){const u=await requireUser(req,env),p=await env.DB.prepare('SELECT p.* FROM projects p LEFT JOIN project_state ps ON ps.project_id=p.id WHERE p.id=? AND p.user_id=? AND (ps.project_id IS NULL OR ps.deleted_at IS NULL)').bind(pid,u.id).first();if(!p)return json({ok:false,error:'活动项目不存在'},404);let cfg={};try{cfg=JSON.parse(p.config_json||'{}')}catch{cfg=seedProject(p.name)};cfg.visitorSiteUrl='';const newId=id('prj'),created=now(),name=cleanText((p.name||'活动')+' - 副本',160);cfg.eventName=name;await env.DB.batch([env.DB.prepare('INSERT INTO projects(id,user_id,name,config_json,created_at,updated_at) VALUES(?,?,?,?,?,?)').bind(newId,u.id,name,JSON.stringify(cfg),created,created),env.DB.prepare('INSERT INTO project_state(project_id,user_id,created_at,updated_at) VALUES(?,?,?,?)').bind(newId,u.id,created,created)]);for(const key of mediaKeysFromValue(cfg))await env.DB.prepare('INSERT OR IGNORE INTO project_media(project_id,object_key,created_at) VALUES(?,?,?)').bind(newId,key,created).run();if(env.ASSET_REGISTRY==='1'){try{await copyAssetResourcesForDuplicate(env,pid,newId,cfg,created)}catch(error){console.warn('[projects] duplicate asset registry copy failed',error?.message||error);try{await env.DB.prepare('DELETE FROM projects WHERE id=?').bind(newId).run()}catch(rollbackError){console.warn('[projects] duplicate rollback failed',rollbackError?.message||rollbackError)}return json({ok:false,code:'DUPLICATE_ASSET_COPY_FAILED',error:'项目复制未完成，请重试。'},500)}}return json({ok:true,project:{id:newId,name}},201)}
-export async function openProject(req,env,pid){const u=await requireUser(req,env),p=await env.DB.prepare(`SELECT p.id,p.name FROM projects p LEFT JOIN project_state ps ON ps.project_id=p.id WHERE p.id=? AND (p.user_id=? OR EXISTS(SELECT 1 FROM project_members m WHERE m.project_id=p.id AND m.user_id=?)) AND (ps.project_id IS NULL OR ps.deleted_at IS NULL)`).bind(pid,u.id,u.id).first();if(!p)return json({ok:false,error:'活动项目不存在'},404);return json({ok:true,project:p},200,{'set-cookie':projectCookie(pid)})}
+const DUPLICATE_SOURCE_SQL = 'SELECT p.* FROM projects p LEFT JOIN project_state ps ON ps.project_id=p.id WHERE p.id=? AND p.user_id=? AND (ps.project_id IS NULL OR ps.deleted_at IS NULL)';
+async function loadDuplicateSource(req,env,pid){
+  const user=await requireUser(req,env),source=await env.DB.prepare(DUPLICATE_SOURCE_SQL).bind(pid,user.id).first();
+  return{user,source};
+}
+function duplicatePlan(source){
+  let cfg={};try{cfg=JSON.parse(source.config_json||'{}')}catch{cfg=seedProject(source.name)}
+  cfg.visitorSiteUrl='';
+  const name=cleanText((source.name||'活动')+' - 副本',160);
+  cfg.eventName=name;
+  return{cfg,name};
+}
+async function insertProjectCopy(env,{user,newId,name,cfg,created}){
+  await env.DB.batch([
+    env.DB.prepare('INSERT INTO projects(id,user_id,name,config_json,created_at,updated_at) VALUES(?,?,?,?,?,?)').bind(newId,user.id,name,JSON.stringify(cfg),created,created),
+    env.DB.prepare('INSERT INTO project_state(project_id,user_id,created_at,updated_at) VALUES(?,?,?,?)').bind(newId,user.id,created,created)
+  ]);
+  const mediaStatements=[...mediaKeysFromValue(cfg)].map(key=>env.DB.prepare('INSERT OR IGNORE INTO project_media(project_id,object_key,created_at) VALUES(?,?,?)').bind(newId,key,created));
+  if(mediaStatements.length)await env.DB.batch(mediaStatements);
+}
+async function rollbackProjectCopy(env,pid){
+  try{await env.DB.prepare('DELETE FROM projects WHERE id=?').bind(pid).run()}
+  catch(error){console.warn('[projects] duplicate rollback failed',error?.message||error)}
+}
+export async function duplicateProject(req,env,pid){
+  const{user,source}=await loadDuplicateSource(req,env,pid);
+  if(!source)return json({ok:false,error:'活动项目不存在'},404);
+  const{cfg,name}=duplicatePlan(source),newId=id('prj'),created=now();
+  await insertProjectCopy(env,{user,newId,name,cfg,created});
+  if(env.ASSET_REGISTRY==='1'){
+    try{await copyAssetResourcesForDuplicate(env,pid,newId,cfg,created)}
+    catch(error){console.warn('[projects] duplicate asset registry copy failed',error?.message||error);await rollbackProjectCopy(env,newId);return json({ok:false,code:'DUPLICATE_ASSET_COPY_FAILED',error:'项目复制未完成，请重试。'},500)}
+  }
+  return json({ok:true,project:{id:newId,name}},201);
+}
+export async function openProject(req,env,pid){
+  const user=await requireUser(req,env),project=await env.DB.prepare(`SELECT p.id,p.name FROM projects p LEFT JOIN project_state ps ON ps.project_id=p.id WHERE p.id=? AND (p.user_id=? OR EXISTS(SELECT 1 FROM project_members m WHERE m.project_id=p.id AND m.user_id=?)) AND (ps.project_id IS NULL OR ps.deleted_at IS NULL)`).bind(pid,user.id,user.id).first();
+  if(!project)return json({ok:false,error:'活动项目不存在'},404);
+  return json({ok:true,project},200,{'set-cookie':projectCookie(pid)});
+}
 export async function deleteProject(req,env,pid){
   const user=await requireUser(req,env);
   const project=await env.DB.prepare('SELECT id,config_json FROM projects WHERE id=? AND user_id=?').bind(pid,user.id).first();
