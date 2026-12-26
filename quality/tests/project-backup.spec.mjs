@@ -33,6 +33,24 @@ test('project backup excludes passwords, sessions and publisher tokens by defaul
  expect(result.withSecret.records[0].publication.cloudProjectId).toBe('prj_secret');
  expect(JSON.stringify(result.withSecret)).not.toContain('SUPER-SECRET-SESSION');
 });
+test('editable project ZIP exports and restores into a fresh independent project in the browser',async({page})=>{
+ await page.goto('/admin/');
+ await expect(page.locator('#exportEditableArchiveBtn')).toHaveCount(1);
+ await expect(page.locator('#importEditableArchiveBtn')).toHaveCount(1);
+ const result=await page.evaluate(async()=>{
+  const {makeEditableProjectArchive,prepareRestoreFromEditableArchive}=await import('/admin/editable-project-archive.js');
+  const {restoreProjectBackup}=await import('/admin/project-backup.js');
+  const {projectStateKey}=await import('/studio/editor/project-keys.js');
+  const original={id:'original',name:'可编辑项目',templateId:'03-creator-market'},values=new Map(),storage={getItem:key=>values.get(key)??null,setItem:(key,value)=>values.set(key,String(value)),removeItem:key=>values.delete(key)};
+  values.set(projectStateKey(original.templateId,original.id),JSON.stringify({eventName:'可编辑项目',templateId:original.templateId,products:[{name:'徽章',image:'/media/uploads/u/a.png',imageThumb:'https://example.com/media/variants/p/a/h1/w480.webp'}]}));
+  const bytes=await makeEditableProjectArchive([original],storage,{loadProjectMedia:async key=>key.includes('variants')?new Uint8Array([82,73,70,70,2]):new Uint8Array([1,2,3])});
+  const prepared=await prepareRestoreFromEditableArchive(bytes);
+  const restored=await restoreProjectBackup(prepared.backup,storage,{existingProjects:[original],allowedTemplateIds:['03-creator-market'],makeId:()=> 'restored-unique'});
+  return{added:restored.added,state:JSON.parse(values.get(projectStateKey(original.templateId,'restored-unique'))),mediaCount:prepared.mediaCount,oldState:JSON.parse(values.get(projectStateKey(original.templateId,original.id)))};
+ });
+ expect(result.mediaCount).toBe(2);expect(result.added.length).toBe(1);expect(result.added[0].id).toBe('restored-unique');
+ expect(result.state.products[0].image).toMatch(/^data:image\/png;base64,/);expect(result.state.products[0].imageThumb).toMatch(/^data:image\/webp;base64,/);expect(result.oldState.products[0].image).toBe('/media/uploads/u/a.png');
+});
 test('restore adds project without overwriting a colliding existing project',async({page})=>{
  await page.goto('/admin/');
  const result=await page.evaluate(async()=>{

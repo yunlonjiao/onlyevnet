@@ -50,3 +50,4 @@ media/variants/<project>/<asset>/<digest>/w480.webp
 - 导入读取 ZIP（当前仅 store 未压缩、ZIP32）、校验 manifest/所有文件哈希/CRC、拒绝私密/凭证标记、拒绝未登记文件；把图片 URL 重映射为内嵌 data URL，再走现有 `restoreProjectBackup` 创建独立新项目，不覆盖已有。
 - 图片内嵌后编辑器可直接读取；后续云端保存/发布会由既有 inline 图片上传逻辑重新上传登记（待真实浏览器验证）。
 - 限制：客户端把全部图片+ZIP放内存，4GB以上或压缩ZIP、ZIP64拒绝；没有后台流式/大项目异步生成；恢复后云端资源重新登记仅依赖现有 inline 上传路径，尚未做真实新账号跨环境验收；项目发布记录/统计/报名私人资料不恢复。
+- 追加浏览器验证：`project-backup.spec.mjs` 8项通过（含浏览器内导出可编辑 ZIP→校验→导入为新独立项目，图片转 data URL，原项目 URL 不变）；仍未验证真实云端重新上传/发布与超大项目。
