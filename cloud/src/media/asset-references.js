@@ -20,3 +20,18 @@ export async function linkStateAssetReferences(env,{projectId,scope,scopeId,stat
   }
   return{linked,unresolved,total:found.length};
 }
+
+// Refresh one scope atomically: stale field references in that exact scope are
+// removed, while assets and other scopes (draft/published/history) are never
+// deleted. Missing/unregistered media are omitted and reported as unresolved.
+export async function replaceStateAssetReferences(env,{projectId,scope,scopeId,state,createdAt}){
+  const found=collectMediaFieldPaths(state),assets=(await env.DB.prepare('SELECT id,original_key FROM assets WHERE project_id=?').bind(projectId).all()).results||[],byKey=new Map(assets.map(asset=>[asset.original_key,asset.id]));
+  const linked=[],unresolved=[],statements=[env.DB.prepare('DELETE FROM asset_references WHERE project_id=? AND scope=? AND scope_id=?').bind(projectId,scope,scopeId)];
+  for(const {path,key} of found){
+    const assetId=byKey.get(key);if(!assetId){unresolved.push({path,key});continue}
+    statements.push(env.DB.prepare('INSERT INTO asset_references(project_id,scope,scope_id,owner_type,owner_id,field,asset_id,created_at) VALUES(?,?,?,?,?,?,?,?)').bind(projectId,scope,scopeId,'field',path,'media',assetId,createdAt));
+    linked.push({projectId,scope,scopeId,ownerType:'field',ownerId:path,field:'media',assetId,createdAt});
+  }
+  await env.DB.batch(statements);
+  return{linked,unresolved,total:found.length};
+}

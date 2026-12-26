@@ -5,7 +5,7 @@ import { requireUser } from '../auth/session.js';
 import { projectFor } from './access.js';
 import { ensureProjectState } from './state.js';
 import { seedProject } from './seed.js';
-import { linkStateAssetReferences } from '../media/asset-references.js';
+import { replaceStateAssetReferences } from '../media/asset-references.js';
 
 const MAX_PROJECT_CONFIG_BYTES = 1900000;
 
@@ -84,7 +84,7 @@ async function persistConfig(env,p,cfg,baseVersion,approvalId=null) {
     return json({ok:false,code:'CONFIG_CONFLICT',error:'另一个用户刚刚更新了这个活动，请刷新页面后重试',version:current?.updated_at||null},409);
   }
   if(env.ASSET_REGISTRY==='1'){
-    try{await linkStateAssetReferences(env,{projectId:p.id,scope:'draft',scopeId:'current',state:cfg,createdAt:updated})}
+    try{await replaceStateAssetReferences(env,{projectId:p.id,scope:'draft',scopeId:'current',state:cfg,createdAt:updated})}
     catch(error){console.warn('[assets] reference linking skipped',error?.message||error)}
   }
   return json({ok:true,config:{...cfg,visitorSiteUrl:saved.url},version:updated});

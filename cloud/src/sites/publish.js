@@ -14,7 +14,7 @@ import { releasePages } from './resources.js';
 
 import { MAX_SITE_HTML_BYTES, prepareStages, stageStatements } from './stages.js';
 import { RESERVED_SUBDOMAINS } from './host.js';
-import { linkStateAssetReferences } from '../media/asset-references.js';
+import { replaceStateAssetReferences } from '../media/asset-references.js';
 export { MAX_SITE_HTML_BYTES };
 
 export function createSite(req, env) {
@@ -123,7 +123,7 @@ async function publish(req, env, siteId) {
       catch (maintenanceError) { console.warn('[publish] history trim failed after commit',maintenanceError); }
     }
     if(env.ASSET_REGISTRY==='1'){
-      try{await linkStateAssetReferences(env,{projectId:project.id,scope:'published',scopeId:targetId,state:JSON.parse(project.config_json),createdAt:time})}
+      try{await replaceStateAssetReferences(env,{projectId:project.id,scope:'published',scopeId:targetId,state:JSON.parse(project.config_json),createdAt:time})}
       catch(referenceError){console.warn('[assets] published reference linking skipped',referenceError?.message||referenceError)}
     }
     const names = new Set([saved.slug]);
