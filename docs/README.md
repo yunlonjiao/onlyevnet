@@ -38,6 +38,8 @@
 - [Cloudflare Worker 部署说明](cloudflare-worker-deploy.md)
 - [GitHub delivery workflow](github-delivery-workflow-2026-12-24.md)
 - [Recovery baseline checkpoint](release-baseline-2026-12-24.md)
+- [Round68 工程质量与 staging 准备](round68-engineering-2026-12-26.md)
+- [分层测试策略](testing-strategy.md)
 
 ## History / Archive
 

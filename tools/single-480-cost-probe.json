@@ -1,0 +1,230 @@
+{
+  "generatedBy": "quality/scripts/compare-single-480.mjs",
+  "scope": "Local synthetic fixtures only; not a production decision by itself",
+  "originalBytes": 352222,
+  "variantBytes": {
+    "400": 27368,
+    "480": 32110,
+    "600": 39962,
+    "800": 54814
+  },
+  "single480Vs400TrafficPercent": 17.3,
+  "storageAt10kUnique": {
+    "originalOnly": {
+      "references": 10000,
+      "objects": 10000,
+      "bytes": 880555000,
+      "storageOverheadPercent": 0,
+      "bytesByWidth": {}
+    },
+    "originalPlus400": {
+      "references": 10000,
+      "objects": 20000,
+      "bytes": 948975000,
+      "storageOverheadPercent": 7.77,
+      "bytesByWidth": {
+        "400": 27368
+      }
+    },
+    "originalPlus480": {
+      "references": 10000,
+      "objects": 20000,
+      "bytes": 960830000,
+      "storageOverheadPercent": 9.12,
+      "bytesByWidth": {
+        "480": 32110
+      }
+    },
+    "originalPlus480and800": {
+      "references": 10000,
+      "objects": 30000,
+      "bytes": 1097865000,
+      "storageOverheadPercent": 24.68,
+      "bytesByWidth": {
+        "480": 32110,
+        "800": 54814
+      }
+    }
+  },
+  "pillowPsnr": {
+    "400": [
+      {
+        "id": "quality_illustration_2400x1600.png",
+        "psnr": 34.31,
+        "alphaDiff": 0
+      },
+      {
+        "id": "quality_opaque_lineart_2000x2400.png",
+        "psnr": 44.71,
+        "alphaDiff": 0
+      },
+      {
+        "id": "quality_price_text_2000x2000.png",
+        "psnr": 37.85,
+        "alphaDiff": 0
+      },
+      {
+        "id": "quality_transparent_lineart_1600x1600.png",
+        "psnr": 31.51,
+        "alphaDiff": 0
+      }
+    ],
+    "480": [
+      {
+        "id": "quality_illustration_2400x1600.png",
+        "psnr": 34.97,
+        "alphaDiff": 0
+      },
+      {
+        "id": "quality_opaque_lineart_2000x2400.png",
+        "psnr": 44.9,
+        "alphaDiff": 0
+      },
+      {
+        "id": "quality_price_text_2000x2000.png",
+        "psnr": 38.52,
+        "alphaDiff": 0
+      },
+      {
+        "id": "quality_transparent_lineart_1600x1600.png",
+        "psnr": 32.23,
+        "alphaDiff": 0
+      }
+    ],
+    "600": [
+      {
+        "id": "quality_illustration_2400x1600.png",
+        "psnr": 34.95,
+        "alphaDiff": 0
+      },
+      {
+        "id": "quality_opaque_lineart_2000x2400.png",
+        "psnr": 45.34,
+        "alphaDiff": 0
+      },
+      {
+        "id": "quality_price_text_2000x2000.png",
+        "psnr": 38.97,
+        "alphaDiff": 0
+      },
+      {
+        "id": "quality_transparent_lineart_1600x1600.png",
+        "psnr": 33.27,
+        "alphaDiff": 0
+      }
+    ],
+    "800": [
+      {
+        "id": "quality_illustration_2400x1600.png",
+        "psnr": 36.25,
+        "alphaDiff": 0
+      },
+      {
+        "id": "quality_opaque_lineart_2000x2400.png",
+        "psnr": 45.93,
+        "alphaDiff": 0
+      },
+      {
+        "id": "quality_price_text_2000x2000.png",
+        "psnr": 39.57,
+        "alphaDiff": 0
+      },
+      {
+        "id": "quality_transparent_lineart_1600x1600.png",
+        "psnr": 34.8,
+        "alphaDiff": 0
+      }
+    ]
+  },
+  "browserPsnr": {
+    "400": [
+      {
+        "id": "quality_illustration_2400x1600.png",
+        "psnr": 33.42,
+        "alphaDiff": 0
+      },
+      {
+        "id": "quality_opaque_lineart_2000x2400.png",
+        "psnr": 36.23,
+        "alphaDiff": 0
+      },
+      {
+        "id": "quality_price_text_2000x2000.png",
+        "psnr": 32.54,
+        "alphaDiff": 0
+      },
+      {
+        "id": "quality_transparent_lineart_1600x1600.png",
+        "psnr": 23.91,
+        "alphaDiff": 0.442
+      }
+    ],
+    "480": [
+      {
+        "id": "quality_illustration_2400x1600.png",
+        "psnr": 34.05,
+        "alphaDiff": 0
+      },
+      {
+        "id": "quality_opaque_lineart_2000x2400.png",
+        "psnr": 36.76,
+        "alphaDiff": 0
+      },
+      {
+        "id": "quality_price_text_2000x2000.png",
+        "psnr": 32.01,
+        "alphaDiff": 0
+      },
+      {
+        "id": "quality_transparent_lineart_1600x1600.png",
+        "psnr": 24.7,
+        "alphaDiff": 0.701
+      }
+    ],
+    "600": [
+      {
+        "id": "quality_illustration_2400x1600.png",
+        "psnr": 34.44,
+        "alphaDiff": 0
+      },
+      {
+        "id": "quality_opaque_lineart_2000x2400.png",
+        "psnr": 37.13,
+        "alphaDiff": 0
+      },
+      {
+        "id": "quality_price_text_2000x2000.png",
+        "psnr": 31.38,
+        "alphaDiff": 0
+      },
+      {
+        "id": "quality_transparent_lineart_1600x1600.png",
+        "psnr": 25.58,
+        "alphaDiff": 0.542
+      }
+    ],
+    "800": [
+      {
+        "id": "quality_illustration_2400x1600.png",
+        "psnr": 35.45,
+        "alphaDiff": 0
+      },
+      {
+        "id": "quality_opaque_lineart_2000x2400.png",
+        "psnr": 38.62,
+        "alphaDiff": 0
+      },
+      {
+        "id": "quality_price_text_2000x2000.png",
+        "psnr": 32.67,
+        "alphaDiff": 0
+      },
+      {
+        "id": "quality_transparent_lineart_1600x1600.png",
+        "psnr": 26.93,
+        "alphaDiff": 0.331
+      }
+    ]
+  },
+  "recommendation": "Prefer validating original + one 480px derivative for storage/simplicity; 480 Pillow quality is slightly above 400, browser-generated 480 transparency/line-art/text still below acceptable evidence. Do not persist variants globally until quality path is chosen."
+}
