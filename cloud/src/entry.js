@@ -17,11 +17,12 @@ export default {
     const startedAt=Date.now();
     try{
       const url=new URL(req.url),path=url.pathname;
+      const apiReply=async handler=>{const response=await withApiRequestId(withCors(req,env,await handler()),requestId);if(response.status>=400)structuredLog(response.status>=500?'error':'warn','api','request',{requestId,status:response.status,durationMs:Date.now()-startedAt,path,method:req.method});return response};
       if(req.method==='OPTIONS'){const origin=corsOrigin(req,env);return new Response(null,{status:204,headers:origin?{'access-control-allow-origin':origin,'access-control-allow-methods':CORS_ALLOW_METHODS,'access-control-allow-headers':CORS_ALLOW_HEADERS,'access-control-max-age':'86400','vary':'Origin'}:{}})}
       if(path==='/health')return json({ok:true,time:now(),mode:'online-saas',version:APP_VERSION,baseDomain:baseDomain(env),host:url.hostname});
       if(path.startsWith('/media/'))return await serveMedia(req,env,decodeURIComponent(path.slice('/media/'.length)));
       // Public, anonymous click counter used by published sites (including custom tenant hosts).
-      if(path==='/api/track')return await withApiRequestId(withCors(req,env,await handleApi(req,env,path)),requestId);
+      if(path==='/api/track')return await apiReply(()=>handleApi(req,env,path));
       if(path.startsWith('/api/')){
         if(!['GET','HEAD','OPTIONS'].includes(req.method)){
           let source=req.headers.get('origin')||'';
@@ -30,7 +31,7 @@ export default {
           const sameOrigin=source===url.origin;
           if(source && !sameOrigin && !allowedOrigin(source,env) && !(publicForm && isTenantOrigin(source,env))) throw new ApiError(403, 'FORBIDDEN', '跨站请求被拒绝');
         }
-        return await withApiRequestId(withCors(req,env,await handleApi(req,env,path)),requestId);
+        return await apiReply(()=>handleApi(req,env,path));
       }
       const hostSlug=getSlugFromHost(req,env);
       if(hostSlug&&path==='/sw.js'&&req.method==='GET')return new Response(VISITOR_SW,{headers:VISITOR_SW_HEADERS});
