@@ -4,7 +4,7 @@ import { now } from './core/ids.js';
 import { APP_VERSION } from './core/version.js';
 import { serveMedia } from './media/upload.js';
 import { serveSlug } from './sites/serve.js';
-import { structuredLog } from './core/log.js';
+import { structuredLog, normalizeLogPath } from './core/log.js';
 import { VISITOR_SW, VISITOR_SW_HEADERS } from './visitor-sw.js';
 import { getSlugFromHost } from './sites/host.js';
 import { handleApi } from './routes/api.js';
@@ -17,7 +17,7 @@ export default {
     const startedAt=Date.now();
     try{
       const url=new URL(req.url),path=url.pathname;
-      const apiReply=async handler=>{const response=await withApiRequestId(withCors(req,env,await handler()),requestId);if(response.status>=400)structuredLog(response.status>=500?'error':'warn','api','request',{requestId,status:response.status,durationMs:Date.now()-startedAt,path,method:req.method});return response};
+      const apiReply=async handler=>{const response=await withApiRequestId(withCors(req,env,await handler()),requestId);if(response.status>=400)structuredLog(response.status>=500?'error':'warn','api','request',{requestId,status:response.status,durationMs:Date.now()-startedAt,path:normalizeLogPath(path),method:req.method});return response};
       if(req.method==='OPTIONS'){const origin=corsOrigin(req,env);return new Response(null,{status:204,headers:origin?{'access-control-allow-origin':origin,'access-control-allow-methods':CORS_ALLOW_METHODS,'access-control-allow-headers':CORS_ALLOW_HEADERS,'access-control-max-age':'86400','vary':'Origin'}:{}})}
       if(path==='/health')return json({ok:true,time:now(),mode:'online-saas',version:APP_VERSION,baseDomain:baseDomain(env),host:url.hostname});
       if(path.startsWith('/media/'))return await serveMedia(req,env,decodeURIComponent(path.slice('/media/'.length)));
@@ -83,6 +83,6 @@ export default {
         return new Response(assetResponse.body,{status:assetResponse.status,statusText:assetResponse.statusText,headers});
       }
       return assetResponse;
-    }catch(e){const out=errorPayload(e);if(!(e instanceof ApiError))structuredLog('error','worker','unhandled',{requestId,code:out.payload?.code||'INTERNAL_ERROR',status:out.status,durationMs:Date.now()-startedAt,path:new URL(req.url).pathname,method:req.method,errorName:e?.name||'Error'});const body=out.payload&&typeof out.payload==='object'?{...out.payload,requestId}:out.payload;return withRequestId(withCors(req,env,json(body,out.status)),requestId)}
+    }catch(e){const out=errorPayload(e);if(!(e instanceof ApiError))structuredLog('error','worker','unhandled',{requestId,code:out.payload?.code||'INTERNAL_ERROR',status:out.status,durationMs:Date.now()-startedAt,path:normalizeLogPath(new URL(req.url).pathname),method:req.method,errorName:e?.name||'Error'});const body=out.payload&&typeof out.payload==='object'?{...out.payload,requestId}:out.payload;return withRequestId(withCors(req,env,json(body,out.status)),requestId)}
   }
 };
