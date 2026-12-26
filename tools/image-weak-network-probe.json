@@ -1,0 +1,86 @@
+{
+  "generatedBy": "quality/scripts/measure-weak-network.mjs",
+  "environment": "Local headless Chromium; images served by local HTTP throttled per-response (aggregate rate ≈ scenario bytes/sec), latency per response; not real mobile radio/CPU/background; 2000×3000 original vs 400px WebP; exact bytes per variant file",
+  "rows": [
+    {
+      "scenario": "4g-like",
+      "mode": "original",
+      "count": 8,
+      "latencyMs": 100,
+      "linkThroughputBytesPerSec": 512000,
+      "ratePerResponseBytesPerSec": 64000,
+      "requestCount": 8,
+      "bytes": 1128752,
+      "wallMs": 7108,
+      "result": {
+        "count": 8,
+        "loaded": 8,
+        "widths": [
+          2000
+        ],
+        "errors": []
+      },
+      "pageErrors": []
+    },
+    {
+      "scenario": "4g-like",
+      "mode": "variant",
+      "count": 8,
+      "latencyMs": 100,
+      "linkThroughputBytesPerSec": 512000,
+      "ratePerResponseBytesPerSec": 64000,
+      "requestCount": 8,
+      "bytes": 78688,
+      "wallMs": 675,
+      "result": {
+        "count": 8,
+        "loaded": 8,
+        "widths": [
+          400
+        ],
+        "errors": []
+      },
+      "pageErrors": []
+    },
+    {
+      "scenario": "slow-3g",
+      "mode": "original",
+      "count": 2,
+      "latencyMs": 300,
+      "linkThroughputBytesPerSec": 51200,
+      "ratePerResponseBytesPerSec": 25600,
+      "requestCount": 2,
+      "bytes": 282188,
+      "wallMs": 8903,
+      "result": {
+        "count": 2,
+        "loaded": 2,
+        "widths": [
+          2000
+        ],
+        "errors": []
+      },
+      "pageErrors": []
+    },
+    {
+      "scenario": "slow-3g",
+      "mode": "variant",
+      "count": 2,
+      "latencyMs": 300,
+      "linkThroughputBytesPerSec": 51200,
+      "ratePerResponseBytesPerSec": 25600,
+      "requestCount": 2,
+      "bytes": 19672,
+      "wallMs": 910,
+      "result": {
+        "count": 2,
+        "loaded": 2,
+        "widths": [
+          400
+        ],
+        "errors": []
+      },
+      "pageErrors": []
+    }
+  ]
+}
