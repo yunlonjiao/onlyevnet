@@ -2,11 +2,8 @@
 // inside one project. Identical bytes share one stored object while each
 // product reference remains explicit. Cross-project sharing is intentionally
 // not performed here; retention/accounting rules need review before wiring.
-export async function imageDigest(bytes){
-  const data=bytes instanceof Uint8Array?bytes:new Uint8Array(bytes);
-  const digest=await crypto.subtle.digest('SHA-256',data);
-  return [...new Uint8Array(digest)].map(byte=>byte.toString(16).padStart(2,'0')).join('');
-}
+export {imageDigest} from '../../cloud/src/media/assets.js';
+import {imageDigest} from '../../cloud/src/media/assets.js';
 
 export function dedupeObjectKey(projectId,hash,ext){
   return 'uploads/dedupe/'+encodeURIComponent(projectId)+'/'+hash+'.'+(ext||'bin');

@@ -1,6 +1,7 @@
 // Official resource metadata repository (Round69, additive/unwired).
 // Existing uploads remain authoritative until upload/cleanup integration is
 // reviewed and exercised in isolated staging. No deletion logic lives here.
+export async function imageDigest(bytes){const data=bytes instanceof Uint8Array?bytes:new Uint8Array(bytes),digest=await crypto.subtle.digest('SHA-256',data);return [...new Uint8Array(digest)].map(byte=>byte.toString(16).padStart(2,'0')).join('')}
 const assetRow=row=>row?{id:row.id,projectId:row.project_id,contentHash:row.content_hash,originalKey:row.original_key,bytes:row.bytes,mimeType:row.mime_type,width:row.width,height:row.height,status:row.status,variantVersion:row.variant_version,createdAt:row.created_at}:null;
 const variantRow=row=>({assetId:row.asset_id,width:row.width,format:row.format,variantVersion:row.variant_version,objectKey:row.object_key,bytes:row.bytes,status:row.status,createdAt:row.created_at,updatedAt:row.updated_at});
 
@@ -9,6 +10,7 @@ export async function createOrReuseAsset(env,{id,projectId,contentHash,originalK
   const row=await env.DB.prepare('SELECT * FROM assets WHERE project_id=? AND content_hash=?').bind(projectId,contentHash).first();
   return assetRow(row);
 }
+export async function findAssetByContent(env,projectId,contentHash){return assetRow(await env.DB.prepare('SELECT * FROM assets WHERE project_id=? AND content_hash=?').bind(projectId,contentHash).first())}
 export async function getAsset(env,projectId,assetId){return assetRow(await env.DB.prepare('SELECT * FROM assets WHERE project_id=? AND id=?').bind(projectId,assetId).first())}
 export async function listAssetVariants(env,projectId,assetId){
   const rows=await env.DB.prepare('SELECT v.* FROM asset_variants v JOIN assets a ON a.id=v.asset_id WHERE a.project_id=? AND v.asset_id=? ORDER BY v.width,v.format').bind(projectId,assetId).all();
