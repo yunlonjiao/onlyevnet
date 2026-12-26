@@ -40,3 +40,5 @@
 - 项目复制串行写批量化和可恢复分批；已发布/历史引用的完整生命周期清理；
 - 业务层/存储层继续重构（lifecycle/zip 可读性、统一错误响应）；
 - 真实 staging、D1/R2恢复、成本、休眠/内容治理政策。
+
+**后续更新（Round88）**：流式 ZIP 已追加 ZIP64 central extra/EOCD64/locator，累计偏移/条目数/中央目录超过32位边界自动切换 ZIP64；详见 `round86-90-architecture-freeze-2026-12-26.md`。单个条目仍需可放入内存（>4GiB 单对象返回 `ZIP64_REQUIRED`）。

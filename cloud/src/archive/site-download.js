@@ -10,6 +10,12 @@ import {createZipStream} from './zip-stream.js';
 const encoder=new TextEncoder();
 const typeFor=key=>key.endsWith('.png')?'image/png':key.endsWith('.jpg')||key.endsWith('.jpeg')?'image/jpeg':key.endsWith('.webp')?'image/webp':key.endsWith('.gif')?'image/gif':key.endsWith('.svg')?'image/svg+xml':'application/octet-stream';
 function hasObject(env,key){return env.SITES.head?env.SITES.head(key):env.SITES.get(key)}
+async function findMissingMedia(env,keys,concurrency=8){
+  const present=new Array(keys.length);let next=0;
+  async function worker(){while(next<keys.length){const index=next++;present[index]=!!await hasObject(env,keys[index])}}
+  await Promise.all(Array.from({length:Math.min(concurrency,keys.length)},worker));
+  return keys.filter((key,index)=>!present[index]);
+}
 
 export async function downloadSiteArchive(req,env,projectId){
   const user=await requireUser(req,env),project=await projectFor(req,env,user);
@@ -17,8 +23,7 @@ export async function downloadSiteArchive(req,env,projectId){
   const site=await currentProjectSite(req,env,user,project);
   if(!site)return json({ok:false,error:'请先发布活动网站，再下载完整离线网站。'},404);
   const page=await env.SITES.get(site.object_key);if(!page)return json({ok:false,error:'当前发布页面文件缺失，请联系维护者处理。'},404);
-  const html=await page.text(),normalized=archiveHtml(html),missing=[];
-  for(const key of normalized.mediaKeys)if(!await hasObject(env,key))missing.push(key);
+  const html=await page.text(),normalized=archiveHtml(html),missing=await findMissingMedia(env,normalized.mediaKeys);
   if(missing.length)return json({ok:false,code:'ARCHIVE_MEDIA_MISSING',error:'离线归档缺少图片文件，暂时无法保证完整下载。',missing},409);
   const createdAt=new Date().toISOString(),indexBytes=encoder.encode(normalized.html),sourceBytes=encoder.encode(html),manifest={format:'onlyevent-offline-archive',version:1,createdAt,sourceName:'public-site-'+site.slug+'.html',entry:'index.html',source:'source.html',files:[
     {path:'index.html',bytes:indexBytes.length,sha256:await sha256Hex(indexBytes),contentType:'text/html; charset=utf-8'},
