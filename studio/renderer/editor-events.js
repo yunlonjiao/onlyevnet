@@ -12,7 +12,7 @@ export function bindEditorEvents({getMode,getState,setDeep,send,router,openGiftL
     const lightboxLabel=e.target.closest?.('.map-image-view>span,[data-product-zoom]');
     if(richImage&&(getMode()!=='edit'||lightboxLabel)){
       e.preventDefault();
-      const srcOf=node=>node?.querySelector?.('img')?.currentSrc||node?.querySelector?.('img')?.src||node?.dataset?.productLightbox;
+      const srcOf=node=>node?.dataset?.productLightbox||node?.querySelector?.('img')?.currentSrc||node?.querySelector?.('img')?.src;
       const srcs=[...document.querySelectorAll('[data-product-lightbox]')].filter(n=>n.getClientRects().length>0&&getComputedStyle(n).visibility!=='hidden').map(srcOf).filter(Boolean);
       const src=srcOf(richImage);if(src&&!srcs.includes(src))srcs.push(src);
       openGiftLightbox(src,srcs);return;

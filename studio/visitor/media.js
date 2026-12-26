@@ -15,7 +15,9 @@ export function createVisitorMedia({doc,$,qa,after,cancelAfter}){
     focusTimer=after(()=>{pin.classList.remove('focused');focusTimer=0},1800);
   }
   function openLightbox(rich){
-    const srcOf=node=>node.querySelector('img')?.currentSrc||node.querySelector('img')?.src||node.dataset.productLightbox;
+    // The explicit lightbox target is authoritative. Cards may display a
+    // thumbnail in their <img>, while the lightbox must still open the original.
+    const srcOf=node=>node.dataset.productLightbox||node.querySelector('img')?.currentSrc||node.querySelector('img')?.src;
     const sources=[...doc.querySelectorAll('[data-product-lightbox]')]
       .filter(node=>node.getClientRects().length>0).map(srcOf).filter(Boolean);
     imageLightbox.open(srcOf(rich),sources);

@@ -1,7 +1,9 @@
 import {buildDirectoryModel} from './directory-model.js';
 import {boothMarkup,productMarkup} from '../templates/component-adapters/directory-markup.js';
+import {productCardImage} from '../shared/image-use-contract.js';
 
 const IMAGE_ERROR="this.hidden=true;var p=this.parentElement;if(p)p.classList.add('image-failed')";
+const IMAGE_FALLBACK="if(this.dataset.fallbackSrc&&!this.dataset.fallbackTried){this.dataset.fallbackTried='1';this.src=this.dataset.fallbackSrc}else{"+IMAGE_ERROR+"}";
 
 function plainField(esc){
   return (path,value,tag='span',cls='')=>'<'+(tag||'span')+(cls?' class="'+cls+'"':'')+'>'+esc(value??'')+'</'+(tag||'span')+'>';
@@ -30,7 +32,8 @@ export function createDirectoryRenderer({state,mode='preview',normalizeSearch,es
 
   const productCard=(booth,product,i,j,savedProducts,search)=>{
     const wished=savedProducts.has(product.id);
-    const imgTag='<img loading="lazy" decoding="async" src="'+esc(product.image)+'" alt="'+esc(product.name||'制品')+'"'+imageError+'>';
+    const cardImage=productCardImage(product),hasFallback=!!(product.image&&product.imageThumb&&cardImage!==product.image),imgError=hasFallback?' onerror="'+IMAGE_FALLBACK+'"':imageError,fallbackSrc=hasFallback?' data-fallback-src="'+esc(product.image)+'"':'';
+    const imgTag='<img loading="lazy" decoding="async" src="'+esc(cardImage)+'" alt="'+esc(product.name||'制品')+'"'+fallbackSrc+imgError+'>';
     const img=product.image?(state.presentationProfile?.productDirectoryLightbox===false?
       '<div class="directory-product-image"'+(visitor?'':' data-oe-image="booths.'+i+'.products.'+j+'.image"')+'>'+imgTag+'</div>':
       '<button class="directory-product-image" data-product-lightbox="'+esc(product.image)+'"'+(visitor?'':' data-oe-image="booths.'+i+'.products.'+j+'.image"')+' type="button" aria-label="查看制品大图">'+imgTag+'<span class="product-image-zoom" data-product-zoom="'+esc(product.image)+'" role="button" tabindex="0" aria-label="放大查看制品图片">↗</span></button>'
