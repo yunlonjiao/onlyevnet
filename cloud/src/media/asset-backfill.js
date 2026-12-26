@@ -18,3 +18,15 @@ export async function planLegacyAssetBackfill(env,projectId,{createdAt=new Date(
   }
   return{projectId,dryRun:true,writesPerformed:false,legacyObjects:media.length,registered:plan.filter(item=>item.action==='registered').length,toRegister:plan.filter(item=>item.action==='register').length,duplicates,missing,plan};
 }
+
+// Explicit opt-in application for an authorized staging/local dataset. It only
+// inserts assets metadata; it never changes project_media, config_json or R2.
+export async function applyLegacyAssetBackfill(env,projectId,{createdAt=new Date().toISOString()}={}){
+  const plan=await planLegacyAssetBackfill(env,projectId,{createdAt}),created=[];
+  for(const item of plan.plan){
+    if(item.action!=='register')continue;
+    const asset=item.asset,result=await env.DB.prepare('INSERT OR IGNORE INTO assets(id,project_id,content_hash,original_key,bytes,mime_type,width,height,status,variant_version,created_at) VALUES(?,?,?,?,?,?,?,?,?,?,?)').bind(asset.id,asset.projectId,asset.contentHash,asset.originalKey,asset.bytes,asset.mimeType,null,null,'ready','v1',createdAt).run();
+    if(result?.success)created.push({assetId:asset.id,objectKey:item.objectKey});
+  }
+  return{projectId,dryRun:false,planOnly:false,created,expectedCreated:plan.toRegister,duplicates:plan.duplicates,missing:plan.missing};
+}
