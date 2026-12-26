@@ -1,0 +1,108 @@
+{
+  "generatedBy": "quality/scripts/calculate-asset-cost-model.mjs",
+  "scope": "Local file-byte/timing arithmetic from 4 synthetic real-dimension fixtures (352,222 original bytes total); NOT R2 pricing/billing, no CDN hits, no DB metadata cost, no production sample of duplicate ratio",
+  "measured": {
+    "realFixtureOriginalBytes": 352222,
+    "realFixtureVariantBytes": {
+      "400": 27368,
+      "480": 32110,
+      "600": 39962,
+      "800": 54814
+    },
+    "browserGenerationAllFourWidthsMs": {
+      "min": 118.6,
+      "max": 150,
+      "rows": [
+        {
+          "id": "quality_illustration_2400x1600.png",
+          "elapsedMs": 150,
+          "outputs": {
+            "400": 13452,
+            "480": 16614,
+            "600": 23010,
+            "800": 31478
+          }
+        },
+        {
+          "id": "quality_opaque_lineart_2000x2400.png",
+          "elapsedMs": 121.4,
+          "outputs": {
+            "400": 13120,
+            "480": 16104,
+            "600": 22072,
+            "800": 32220
+          }
+        },
+        {
+          "id": "quality_price_text_2000x2000.png",
+          "elapsedMs": 118.6,
+          "outputs": {
+            "400": 19168,
+            "480": 26094,
+            "600": 37200,
+            "800": 57360
+          }
+        },
+        {
+          "id": "quality_transparent_lineart_1600x1600.png",
+          "elapsedMs": 136.4,
+          "outputs": {
+            "400": 17738,
+            "480": 38378,
+            "600": 34438,
+            "800": 30298
+          }
+        }
+      ]
+    },
+    "pillowQualityMeasurements": "tools/image-size-matrix-quality.json",
+    "browserQualityMeasurements": "tools/image-browser-quality-probe.json"
+  },
+  "storageAt10kUniqueReferences": {
+    "originalOnly": {
+      "references": 10000,
+      "objects": 10000,
+      "bytes": 880555000
+    },
+    "originalPlus400": {
+      "references": 10000,
+      "objects": 20000,
+      "bytes": 948975000,
+      "variantWidths": [
+        400
+      ],
+      "overheadPercent": 7.77
+    },
+    "originalPlus400And480": {
+      "references": 10000,
+      "objects": 30000,
+      "bytes": 1029250000,
+      "variantWidths": [
+        400,
+        480
+      ],
+      "overheadPercent": 16.89
+    },
+    "originalPlusAllFour": {
+      "references": 10000,
+      "objects": 50000,
+      "bytes": 1266190000,
+      "variantWidths": [
+        400,
+        480,
+        600,
+        800
+      ],
+      "overheadPercent": 43.79
+    }
+  },
+  "costModelNotYetMeasured": [
+    "R2 PUT/GET operations and D1 metadata rows",
+    "CDN hit ratio and egress",
+    "thumbnail generation energy/CPU on low-end phones",
+    "real duplicate ratio and history-version fan-out",
+    "image restore/download/backup bytes",
+    "R2 billing and Workers request billing"
+  ],
+  "decision": "Recommendation from local evidence only: keep 400px for mobile/DPR1, evaluate 480px for desktop DPR2 instead of jumping to 800; keep 800 only as explicit high-DPR candidate. Browser prototype must not ship until transparent/line-art quality and lifecycle wiring are resolved."
+}

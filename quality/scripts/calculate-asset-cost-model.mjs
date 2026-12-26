@@ -1,0 +1,14 @@
+// Round66P: combine measured local bytes/timing into a transparent cost model.
+// No R2/Cloudflare pricing or production cache hit rate is assumed.
+import {readFileSync,writeFileSync} from 'node:fs';
+const real=JSON.parse(readFileSync('test-results/image-variants-multi/manifest.json','utf8'));
+const browser=JSON.parse(readFileSync('tools/browser-thumbnail-probe.json','utf8'));
+const widths=[400,480,600,800];
+const sum=(list,pick)=>list.reduce((total,item)=>total+pick(item),0);
+const originalTotal=sum(real.assets,asset=>asset.originalBytes);
+const variantTotals=Object.fromEntries(widths.map(width=>[width,sum(real.assets,asset=>asset.variants.find(v=>v.width===width).bytes)]));
+const perTenThousand=references=>({references,objects:references,bytes:Math.round(originalTotal*references/real.assets.length)});
+const withVariants=(list,references)=>({references,objects:references*(1+list.length),bytes:Math.round((originalTotal+list.reduce((s,w)=>s+variantTotals[w],0))*references/real.assets.length),variantWidths:list,overheadPercent:Math.round(list.reduce((s,w)=>s+variantTotals[w],0)/originalTotal*10000)/100});
+const timings=browser.assets.map(asset=>({id:asset.id,elapsedMs:asset.elapsedMs,outputs:Object.fromEntries(asset.variants.map(v=>[v.width,v.bytes]))}));
+const report={generatedBy:'quality/scripts/calculate-asset-cost-model.mjs',scope:'Local file-byte/timing arithmetic from 4 synthetic real-dimension fixtures (352,222 original bytes total); NOT R2 pricing/billing, no CDN hits, no DB metadata cost, no production sample of duplicate ratio',measured:{realFixtureOriginalBytes:originalTotal,realFixtureVariantBytes:variantTotals,browserGenerationAllFourWidthsMs:{min:Math.min(...timings.map(t=>t.elapsedMs)),max:Math.max(...timings.map(t=>t.elapsedMs)),rows:timings},pillowQualityMeasurements:'tools/image-size-matrix-quality.json',browserQualityMeasurements:'tools/image-browser-quality-probe.json'},storageAt10kUniqueReferences:{originalOnly:perTenThousand(10000),originalPlus400:withVariants([400],10000),originalPlus400And480:withVariants([400,480],10000),originalPlusAllFour:withVariants(widths,10000)},costModelNotYetMeasured:['R2 PUT/GET operations and D1 metadata rows','CDN hit ratio and egress','thumbnail generation energy/CPU on low-end phones','real duplicate ratio and history-version fan-out','image restore/download/backup bytes','R2 billing and Workers request billing'],decision:'Recommendation from local evidence only: keep 400px for mobile/DPR1, evaluate 480px for desktop DPR2 instead of jumping to 800; keep 800 only as explicit high-DPR candidate. Browser prototype must not ship until transparent/line-art quality and lifecycle wiring are resolved.'};
+writeFileSync('tools/asset-cost-model-round66i-p.json',JSON.stringify(report,null,2)+'\n','utf8');console.log(JSON.stringify(report.storageAt10kUniqueReferences,null,1));

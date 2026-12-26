@@ -92,8 +92,11 @@
       "storageOverheadPercent": 7.77
     },
     "cardTrafficCold": {
-      "originalOnly": 3522220000,
-      "variant": 273680000
+      "referenceCount": 10000,
+      "measuredImagesIncluded": 80,
+      "scale": 125,
+      "originalOnly": 880555000,
+      "variant": 68420000
     }
   }
 }
