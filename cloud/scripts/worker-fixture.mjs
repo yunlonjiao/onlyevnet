@@ -3,8 +3,8 @@ import worker from '../src/worker.js';
 
 const API='https://convention-publisher.onlyevents.workers.dev';
 const PAGES='https://onlyevent-preview.pages.dev';
-async function call(env,path,{method='GET',body,token,project,origin=PAGES,host}={}){
-  const headers={origin};
+async function call(env,path,{method='GET',body,token,project,origin=PAGES,host,headers:extraHeaders={}}={}){
+  const headers={origin,...extraHeaders};
   if(body!==undefined)headers['content-type']='application/json';
   if(token)headers.authorization='Bearer '+token;
   if(project)headers['x-onlyevent-project']=project;

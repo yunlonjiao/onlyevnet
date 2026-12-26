@@ -34,3 +34,8 @@ test('duplicate reports explicit failure and removes half-created project when a
 test('asset variant endpoint is disabled unless ASSET_REGISTRY=1',async()=>{
   const env=createEnv(),{token}=await signUp(env,'variant-off-owner'),project=await newProject(env,token,'Off');const response=await variantUpload(env,token,project,'missing',480);assert.equal(response.status,409);assert.match((await response.json()).error,/尚未启用/);
 });
+test('project duplicate honors Idempotency-Key and returns the same ready copy',async()=>{
+  const env=createEnv(),{token}=await signUp(env,'duplicate-idempotency-owner'),project=await newProject(env,token,'Idempotency source'),headers={'Idempotency-Key':'copy-request-12345'};
+  const first=await call(env,'/api/projects/'+project+'/duplicate',{method:'POST',token,headers}),second=await call(env,'/api/projects/'+project+'/duplicate',{method:'POST',token,headers});
+  assert.equal(first.status,201,JSON.stringify(first.data));assert.equal(second.status,200,JSON.stringify(second.data));assert.equal(second.data.reused,true);assert.equal(second.data.project.id,first.data.project.id);assert.equal((await env.DB.prepare('SELECT COUNT(*) AS n FROM projects').first()).n,2);assert.equal((await env.DB.prepare('SELECT status FROM project_copy_operations WHERE request_key=?').bind('copy-request-12345').first()).status,'ready');
+});

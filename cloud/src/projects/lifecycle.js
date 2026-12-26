@@ -78,18 +78,40 @@ async function insertProjectCopy(env,{user,newId,name,cfg,created}){
   if(mediaStatements.length)await env.DB.batch(mediaStatements);
 }
 async function rollbackProjectCopy(env,pid){
-  try{await env.DB.prepare('DELETE FROM projects WHERE id=?').bind(pid).run()}
-  catch(error){console.warn('[projects] duplicate rollback failed',error?.message||error)}
+  try{await env.DB.prepare('DELETE FROM projects WHERE id=?').bind(pid).run();return true}
+  catch(error){console.warn('[projects] duplicate rollback failed',error?.message||error);return false}
+}
+function duplicateRequestKey(req){const key=String(req.headers.get('idempotency-key')||'').trim();return /^[A-Za-z0-9_.:-]{8,120}$/.test(key)?key:''}
+async function claimCopyOperation(env,{userId,requestKey,targetId,created}){
+  const claim=env.DB.prepare('INSERT OR IGNORE INTO project_copy_operations(user_id,request_key,target_project_id,status,created_at,updated_at) VALUES(?,?,?,?,?,?)').bind(userId,requestKey,targetId,'copying',created,created);
+  await claim.run();
+  const row=await env.DB.prepare('SELECT * FROM project_copy_operations WHERE user_id=? AND request_key=?').bind(userId,requestKey).first();
+  if(row.target_project_id===targetId)return null;
+  if(row.status==='ready'){
+    const existing=await env.DB.prepare('SELECT p.id,p.name FROM projects p JOIN project_state ps ON ps.project_id=p.id WHERE p.id=? AND p.user_id=? AND ps.deleted_at IS NULL').bind(row.target_project_id,userId).first();
+    if(existing)return json({ok:true,project:existing,reused:true},200);
+    await env.DB.prepare('DELETE FROM project_copy_operations WHERE user_id=? AND request_key=? AND target_project_id=?').bind(userId,requestKey,row.target_project_id).run();
+    return claimCopyOperation(env,{userId,requestKey,targetId,created});
+  }
+  if(row.status==='rollback_failed')return json({ok:false,code:'DUPLICATE_NEEDS_RECOVERY',error:'上次项目复制中断且自动回滚未完成，请联系维护者处理。',targetProjectId:row.target_project_id},409);
+  return json({ok:false,code:'DUPLICATE_IN_PROGRESS',error:'该复制请求正在处理中，请稍后重试。'},409);
 }
 export async function duplicateProject(req,env,pid){
   const{user,source}=await loadDuplicateSource(req,env,pid);
   if(!source)return json({ok:false,error:'活动项目不存在'},404);
-  const{cfg,name}=duplicatePlan(source),newId=id('prj'),created=now();
-  await insertProjectCopy(env,{user,newId,name,cfg,created});
-  if(env.ASSET_REGISTRY==='1'){
-    try{await copyAssetResourcesForDuplicate(env,pid,newId,cfg,created)}
-    catch(error){console.warn('[projects] duplicate asset registry copy failed',error?.message||error);await rollbackProjectCopy(env,newId);return json({ok:false,code:'DUPLICATE_ASSET_COPY_FAILED',error:'项目复制未完成，请重试。'},500)}
+  const{cfg,name}=duplicatePlan(source),newId=id('prj'),created=now(),requestKey=duplicateRequestKey(req);
+  if(requestKey){const existing=await claimCopyOperation(env,{userId:user.id,requestKey,targetId:newId,created});if(existing)return existing}
+  try{
+    await insertProjectCopy(env,{user,newId,name,cfg,created});
+    if(env.ASSET_REGISTRY==='1')await copyAssetResourcesForDuplicate(env,pid,newId,cfg,created);
+  }catch(error){
+    console.warn('[projects] duplicate failed',error?.message||error);
+    const rolledBack=await rollbackProjectCopy(env,newId);
+    if(requestKey&&rolledBack)await env.DB.prepare('DELETE FROM project_copy_operations WHERE user_id=? AND request_key=? AND target_project_id=?').bind(user.id,requestKey,newId).run();
+    if(requestKey&&!rolledBack)await env.DB.prepare("UPDATE project_copy_operations SET status='rollback_failed',updated_at=? WHERE user_id=? AND request_key=? AND target_project_id=?").bind(now(),user.id,requestKey,newId).run();
+    return json({ok:false,code:rolledBack?'DUPLICATE_ASSET_COPY_FAILED':'DUPLICATE_ROLLBACK_FAILED',error:rolledBack?'项目复制未完成，请重试。':'项目复制中断且自动回滚未完成，请联系维护者处理。'},500);
   }
+  if(requestKey)await env.DB.prepare("UPDATE project_copy_operations SET status='ready',updated_at=? WHERE user_id=? AND request_key=? AND target_project_id=?").bind(now(),user.id,requestKey,newId).run();
   return json({ok:true,project:{id:newId,name}},201);
 }
 export async function openProject(req,env,pid){
