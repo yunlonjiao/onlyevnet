@@ -1,34 +1,116 @@
 {
   "generatedBy": "quality/scripts/audit-no-js-export.mjs",
-  "environment": "Local Chromium 390x844, gated page-only standalone HTML with all script elements removed",
-  "exportedBytes": 224767,
-  "result": {
-    "title": "静态标题",
-    "meta": {
-      "viewport": "width=device-width,initial-scale=1",
-      "description": "静态描述",
-      "og:type": "website",
-      "og:title": "静态分享标题",
-      "og:description": "静态分享描述",
-      "og:image": "https://example.com/cover.jpg",
-      "og:url": "https://example.com/event"
+  "environment": "Local Chromium 390x844; gated page-only standalone HTML; no-JS uses javaScriptEnabled:false; runtimeFailure injects a throw before the inline runtime starts",
+  "exportedBytes": 227949,
+  "exportedHasNoscriptStyle": true,
+  "noScript": {
+    "result": {
+      "title": "静态标题",
+      "meta": {
+        "viewport": "width=device-width,initial-scale=1",
+        "description": "静态描述",
+        "og:type": "website",
+        "og:title": "静态分享标题",
+        "og:description": "静态分享描述",
+        "og:image": "https://example.com/cover.jpg",
+        "og:url": "https://example.com/event"
+      },
+      "canonical": "https://example.com/event",
+      "hasName": true,
+      "hasDate": true,
+      "hasLocation": true,
+      "hasTagline": true,
+      "ticketLink": "https://example.com/tickets",
+      "heroDesktop": "url(\"data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22600%22 height=%22400%22%3E%3Crect width=%22600%22 height=%22400%22 fill=%22%233366cc%22/%3E%3C/svg%3E\")",
+      "loaderPresent": true,
+      "loaderDisplay": "none",
+      "loaderVisibility": "hidden",
+      "loaderRect": {
+        "w": 0,
+        "h": 0
+      },
+      "loaderCoversViewport": false,
+      "hitInsideLoader": false,
+      "headingVisible": true,
+      "headingText": "BILIBILIONLY",
+      "headingHit": true,
+      "overflowY": "auto",
+      "bodyOverflowY": "auto",
+      "directoryPageOnly": "1",
+      "cards": 3,
+      "entryFallback": false,
+      "boot": "",
+      "visitorReady": "",
+      "noScriptHint": "静态基础信息可正常阅读；目录搜索、收藏与报名需要启用 JavaScript。",
+      "bootHint": ""
     },
-    "canonical": "https://example.com/event",
-    "hasName": true,
-    "hasDate": true,
-    "hasLocation": true,
-    "hasTagline": true,
-    "ticketLink": "https://example.com/tickets",
-    "heroDesktop": "url(\"data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22600%22 height=%22400%22%3E%3Crect width=%22600%22 height=%22400%22 fill=%22%233366cc%22/%3E%3C/svg%3E\")",
-    "loaderPresent": true,
-    "loaderDisplay": "grid",
-    "loaderRect": {
-      "w": 390,
-      "h": 844
+    "pageErrors": [],
+    "checks": {
+      "metadata": true,
+      "links": true,
+      "hero": true,
+      "contentClickable": true,
+      "loaderDismissed": true,
+      "scrollUnlocked": true,
+      "notice": true
     },
-    "loaderCoversViewport": true,
-    "hitInsideLoader": true,
-    "directoryPageOnly": "1",
-    "cards": 3
-  }
+    "passed": true
+  },
+  "runtimeFailure": {
+    "result": {
+      "title": "静态标题",
+      "meta": {
+        "viewport": "width=device-width,initial-scale=1",
+        "description": "静态描述",
+        "og:type": "website",
+        "og:title": "静态分享标题",
+        "og:description": "静态分享描述",
+        "og:image": "https://example.com/cover.jpg",
+        "og:url": "https://example.com/event"
+      },
+      "canonical": "https://example.com/event",
+      "hasName": true,
+      "hasDate": true,
+      "hasLocation": true,
+      "hasTagline": true,
+      "ticketLink": "https://example.com/tickets",
+      "heroDesktop": "url(\"data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22600%22 height=%22400%22%3E%3Crect width=%22600%22 height=%22400%22 fill=%22%233366cc%22/%3E%3C/svg%3E\")",
+      "loaderPresent": true,
+      "loaderDisplay": "none",
+      "loaderVisibility": "hidden",
+      "loaderRect": {
+        "w": 0,
+        "h": 0
+      },
+      "loaderCoversViewport": false,
+      "hitInsideLoader": false,
+      "headingVisible": true,
+      "headingText": "BILIBILIONLY",
+      "headingHit": true,
+      "overflowY": "auto",
+      "bodyOverflowY": "auto",
+      "directoryPageOnly": "1",
+      "cards": 3,
+      "entryFallback": true,
+      "boot": "fallback",
+      "visitorReady": "",
+      "noScriptHint": "",
+      "bootHint": "页面交互暂时不可用，请刷新重试或启用 JavaScript。"
+    },
+    "pageErrors": [
+      "simulated visitor runtime failure"
+    ],
+    "checks": {
+      "metadata": true,
+      "links": true,
+      "hero": true,
+      "contentClickable": true,
+      "loaderDismissed": true,
+      "scrollUnlocked": true,
+      "notice": true
+    },
+    "passed": true,
+    "simulatedFailureMessage": "simulated visitor runtime failure"
+  },
+  "passed": true
 }
