@@ -9,6 +9,7 @@ import { purgeSiteCache } from './cache.js';
 import { stageStatements } from './stages.js';
 import { removeSiteStatements, releasePages } from './resources.js';
 import { scheduleMediaRelease } from '../media/cleanup.js';
+import { linkStateAssetReferences } from '../media/asset-references.js';
 
 export async function listSiteVersions(req,env,siteId){
   const u=await requireUser(req,env),p=await projectFor(req,env,u),site=p?await currentProjectSite(req,env,u,p):null;
@@ -28,6 +29,7 @@ export async function rollbackSite(req,env,siteId,versionId){
   const key = 'sites/' + siteId + '/' + id('page') + '.html';
   const {results:stages} = await env.DB.prepare('SELECT at,object_key FROM site_version_stages WHERE version_id=? ORDER BY idx').bind(versionId).all();
   const t=now();
+  const rollbackArchive={};
   try{
     await env.SITES.put(key,obj.body,{httpMetadata:{contentType:'text/html; charset=utf-8'},customMetadata:{owner:u.id,slug:site.slug,project:p.id}});
     // The rollback writes the same lifecycle-sensitive rows as a publish. Every
@@ -35,7 +37,7 @@ export async function rollbackSite(req,env,siteId,versionId){
     const siteUpdate=env.DB.prepare(`UPDATE sites SET object_key=?,size_bytes=?,status='active',removed_at=NULL,last_viewed_at=?,updated_at=? WHERE id=? AND ${ACTIVE_PROJECT_SQL} RETURNING id`)
       .bind(key,obj.size,t,t,siteId,p.id);
     const statements=[
-      ...archiveStatements(env,site,p.id),
+      ...archiveStatements(env,site,p.id,rollbackArchive),
       ...stageStatements(env,siteId,stages,p.id),
       siteUpdate,
       env.DB.prepare(`INSERT OR IGNORE INTO page_media(site_id,page_key,object_key)
@@ -57,6 +59,12 @@ export async function rollbackSite(req,env,siteId,versionId){
   }
   await purgeSiteCache(req,env,site.slug);
   await trimHistory(env,siteId);
+  if(env.ASSET_REGISTRY==='1'&&rollbackArchive.versionId){
+    try{
+      const archived=await env.DB.prepare('SELECT id FROM site_versions WHERE id=?').bind(rollbackArchive.versionId).first(),previous=archived&&site.object_key?await env.SITES.get(site.object_key):null;
+      if(previous)await linkStateAssetReferences(env,{projectId:p.id,scope:'version',scopeId:rollbackArchive.versionId,state:{html:await previous.text()},createdAt:t});
+    }catch(referenceError){console.warn('[assets] rollback archived version reference linking skipped',referenceError?.message||referenceError)}
+  }
   return json({ok:true,site:{...site,object_key:key,size_bytes:obj.size,staged:!!stages.length,status:'active',updated_at:t,url:publicUrl(env,site.slug,req)},onlineRollback:true})
 }
 export async function deleteSite(req,env,siteId){
