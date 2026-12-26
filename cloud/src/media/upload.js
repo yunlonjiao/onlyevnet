@@ -13,7 +13,7 @@ const EXT_BY_TYPE = {
   'image/gif': 'gif'
 };
 const ALLOWED_EXTENSIONS = new Set(['jpg', 'jpeg', 'png', 'webp', 'gif']);
-const MEDIA_KEY_PATTERN = /^uploads\/[a-zA-Z0-9_\/-]+\.[a-zA-Z0-9]+$/;
+const MEDIA_KEY_PATTERN = /^(?:uploads|variants)\/[a-zA-Z0-9_\/-]+\.[a-zA-Z0-9]+$/;
 
 export function extFromType(type, name = '') {
   if (EXT_BY_TYPE[type]) return EXT_BY_TYPE[type];
