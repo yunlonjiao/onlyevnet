@@ -7,7 +7,8 @@ export function createPreviewFrame({canvas, fitCanvasFrame, origin}) {
   const embedPreview = pageParams.get('embed') === 'preview';
   const rendererParams = new URLSearchParams();
   if (embedPreview) rendererParams.set('visitorPreview', '1');
-  if (pageParams.get('oeDirectoryPageOnly') === '1') rendererParams.set('oeDirectoryPageOnly', '1');
+  const pageOnlyFlag = pageParams.get('oeDirectoryPageOnly');
+  if (pageOnlyFlag === '1' || pageOnlyFlag === '0') rendererParams.set('oeDirectoryPageOnly', pageOnlyFlag);
   const rendererUrl = '/studio/render.html' + (rendererParams.size ? '?' + rendererParams : '');
 
   function mount() {

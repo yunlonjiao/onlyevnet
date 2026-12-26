@@ -133,7 +133,8 @@ body.embed .pv-bar{display:none}
       fail.style.display = 'block';
     }
   }
-  frame.src = '/studio/render.html?template=' + encodeURIComponent(template) + '&project=' + encodeURIComponent(project) + '&visitorPreview=1' + (query.get('oeDirectoryPageOnly') === '1' ? '&oeDirectoryPageOnly=1' : '');
+  const pageOnlyFlag = query.get('oeDirectoryPageOnly');
+  frame.src = '/studio/render.html?template=' + encodeURIComponent(template) + '&project=' + encodeURIComponent(project) + '&visitorPreview=1' + (pageOnlyFlag === '1' || pageOnlyFlag === '0' ? '&oeDirectoryPageOnly=' + pageOnlyFlag : '');
 </script>
 </body>
 </html>
