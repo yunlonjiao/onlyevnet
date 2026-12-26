@@ -19,7 +19,7 @@ async function optimizeUploadBlob(blob){
 
 export function createCroppedImageStore({
   cloudAvailable, getTemplateId, getProjectId, getEventName,
-  ensureCloudProjectFor, uploadCloudImageAsset, uploadCloudAssetVariant, toast, blobToDataUrl
+  ensureCloudProjectFor, uploadCloudImageAsset, uploadCloudImage, uploadCloudAssetVariant, toast, blobToDataUrl
 }) {
   return async function storeCroppedImage(blob,{variant=false}={}) {
     blob=await optimizeUploadBlob(blob);
@@ -30,7 +30,7 @@ export function createCroppedImageStore({
           projectId: getProjectId(),
           name: getEventName()
         });
-        const uploaded=await uploadCloudImageAsset({blob, projectId: cloudProjectId});
+        const uploaded=uploadCloudImageAsset?await uploadCloudImageAsset({blob, projectId: cloudProjectId}):{url:await uploadCloudImage({blob, projectId:cloudProjectId}),assetId:''};
         let imageThumb='';
         if(variant&&uploaded.assetId){
           try{

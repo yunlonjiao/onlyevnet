@@ -2,15 +2,21 @@
 // from project/public state. Does not delete stale references automatically.
 import {putAssetReference} from './assets.js';
 
+async function assetIdsByMediaKey(env,projectId){
+  const assets=(await env.DB.prepare('SELECT id,original_key FROM assets WHERE project_id=?').bind(projectId).all()).results||[],variants=(await env.DB.prepare('SELECT v.object_key,v.asset_id FROM asset_variants v JOIN assets a ON a.id=v.asset_id WHERE a.project_id=?').bind(projectId).all()).results||[],byKey=new Map(assets.map(asset=>[asset.original_key,asset.id]));
+  for(const variant of variants)byKey.set(variant.object_key,variant.asset_id);
+  return byKey;
+}
+
 export function collectMediaFieldPaths(value,path='',out=[]){
-  if(typeof value==='string'){for(const match of value.matchAll(/\/?media\/(uploads\/[a-zA-Z0-9_\/-]+\.[a-zA-Z0-9]+)/g))out.push({path:path||'$',key:match[1]});return out}
+  if(typeof value==='string'){for(const match of value.matchAll(/\/?media\/((?:uploads|variants)\/[a-zA-Z0-9_\/-]+\.[a-zA-Z0-9]+)/g))out.push({path:path||'$',key:match[1]});return out}
   if(Array.isArray(value)){value.forEach((item,index)=>collectMediaFieldPaths(item,path?path+'.'+index:String(index),out));return out}
   if(value&&typeof value==='object'){for(const [key,item] of Object.entries(value))collectMediaFieldPaths(item,path?path+'.'+key:key,out);return out}
   return out;
 }
 
 export async function linkStateAssetReferences(env,{projectId,scope,scopeId,state,createdAt}){
-  const found=collectMediaFieldPaths(state),assets=(await env.DB.prepare('SELECT id,original_key FROM assets WHERE project_id=?').bind(projectId).all()).results||[],byKey=new Map(assets.map(asset=>[asset.original_key,asset.id]));
+  const found=collectMediaFieldPaths(state),byKey=await assetIdsByMediaKey(env,projectId);
   const linked=[],unresolved=[];
   for(const {path,key} of found){
     const assetId=byKey.get(key);
@@ -25,7 +31,7 @@ export async function linkStateAssetReferences(env,{projectId,scope,scopeId,stat
 // removed, while assets and other scopes (draft/published/history) are never
 // deleted. Missing/unregistered media are omitted and reported as unresolved.
 export async function replaceStateAssetReferences(env,{projectId,scope,scopeId,state,createdAt}){
-  const found=collectMediaFieldPaths(state),assets=(await env.DB.prepare('SELECT id,original_key FROM assets WHERE project_id=?').bind(projectId).all()).results||[],byKey=new Map(assets.map(asset=>[asset.original_key,asset.id]));
+  const found=collectMediaFieldPaths(state),byKey=await assetIdsByMediaKey(env,projectId);
   const linked=[],unresolved=[],statements=[env.DB.prepare('DELETE FROM asset_references WHERE project_id=? AND scope=? AND scope_id=?').bind(projectId,scope,scopeId)];
   for(const {path,key} of found){
     const assetId=byKey.get(key);if(!assetId){unresolved.push({path,key});continue}

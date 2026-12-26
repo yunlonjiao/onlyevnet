@@ -9,6 +9,8 @@ import { rateLimit } from '../auth/rate-limit.js';
 import { currentProjectId, projectCookie, emptyProjectCookie } from './access.js';
 import { seedProject } from './seed.js';
 import { mediaKeysFromValue } from '../media/keys.js';
+import { createOrReuseAsset, listAssetVariants, putAssetVariant } from '../media/assets.js';
+import { replaceStateAssetReferences } from '../media/asset-references.js';
 
 
 export async function createProject(req,env) {
@@ -36,7 +38,19 @@ export async function createProject(req,env) {
   return json({ok:true,project,...(reused ? {reused:true} : {config})},reused ? 200 : 201,{'set-cookie':projectCookie(project.id)});
 }
 
-export async function duplicateProject(req,env,pid){const u=await requireUser(req,env),p=await env.DB.prepare('SELECT p.* FROM projects p LEFT JOIN project_state ps ON ps.project_id=p.id WHERE p.id=? AND p.user_id=? AND (ps.project_id IS NULL OR ps.deleted_at IS NULL)').bind(pid,u.id).first();if(!p)return json({ok:false,error:'活动项目不存在'},404);let cfg={};try{cfg=JSON.parse(p.config_json||'{}')}catch{cfg=seedProject(p.name)};cfg.visitorSiteUrl='';const newId=id('prj'),created=now(),name=cleanText((p.name||'活动')+' - 副本',160);cfg.eventName=name;await env.DB.batch([env.DB.prepare('INSERT INTO projects(id,user_id,name,config_json,created_at,updated_at) VALUES(?,?,?,?,?,?)').bind(newId,u.id,name,JSON.stringify(cfg),created,created),env.DB.prepare('INSERT INTO project_state(project_id,user_id,created_at,updated_at) VALUES(?,?,?,?)').bind(newId,u.id,created,created)]);for(const key of mediaKeysFromValue(cfg))await env.DB.prepare('INSERT OR IGNORE INTO project_media(project_id,object_key,created_at) VALUES(?,?,?)').bind(newId,key,created).run();return json({ok:true,project:{id:newId,name}},201)}
+async function copyAssetResourcesForDuplicate(env,sourceProjectId,newProjectId,cfg,created){
+  const sourceAssets=(await env.DB.prepare('SELECT * FROM assets WHERE project_id=?').bind(sourceProjectId).all()).results||[];
+  for(const row of sourceAssets){
+    const copied=await createOrReuseAsset(env,{id:id('asset'),projectId:newProjectId,contentHash:row.content_hash,originalKey:row.original_key,bytes:row.bytes,mimeType:row.mime_type,width:row.width,height:row.height,createdAt:created,status:row.status,variantVersion:row.variant_version});
+    const variants=await listAssetVariants(env,sourceProjectId,row.id);
+    for(const variant of variants){
+      await putAssetVariant(env,newProjectId,copied.id,{width:variant.width,format:variant.format,variantVersion:variant.variantVersion,objectKey:variant.objectKey,bytes:variant.bytes,status:variant.status,updatedAt:created});
+      await env.DB.prepare('INSERT OR IGNORE INTO project_media(project_id,object_key,created_at) VALUES(?,?,?)').bind(newProjectId,variant.objectKey,created).run();
+    }
+  }
+  await replaceStateAssetReferences(env,{projectId:newProjectId,scope:'draft',scopeId:'current',state:cfg,createdAt:created});
+}
+export async function duplicateProject(req,env,pid){const u=await requireUser(req,env),p=await env.DB.prepare('SELECT p.* FROM projects p LEFT JOIN project_state ps ON ps.project_id=p.id WHERE p.id=? AND p.user_id=? AND (ps.project_id IS NULL OR ps.deleted_at IS NULL)').bind(pid,u.id).first();if(!p)return json({ok:false,error:'活动项目不存在'},404);let cfg={};try{cfg=JSON.parse(p.config_json||'{}')}catch{cfg=seedProject(p.name)};cfg.visitorSiteUrl='';const newId=id('prj'),created=now(),name=cleanText((p.name||'活动')+' - 副本',160);cfg.eventName=name;await env.DB.batch([env.DB.prepare('INSERT INTO projects(id,user_id,name,config_json,created_at,updated_at) VALUES(?,?,?,?,?,?)').bind(newId,u.id,name,JSON.stringify(cfg),created,created),env.DB.prepare('INSERT INTO project_state(project_id,user_id,created_at,updated_at) VALUES(?,?,?,?)').bind(newId,u.id,created,created)]);for(const key of mediaKeysFromValue(cfg))await env.DB.prepare('INSERT OR IGNORE INTO project_media(project_id,object_key,created_at) VALUES(?,?,?)').bind(newId,key,created).run();if(env.ASSET_REGISTRY==='1'){try{await copyAssetResourcesForDuplicate(env,pid,newId,cfg,created)}catch(error){console.warn('[projects] duplicate asset registry copy skipped',error?.message||error)}}return json({ok:true,project:{id:newId,name}},201)}
 export async function openProject(req,env,pid){const u=await requireUser(req,env),p=await env.DB.prepare(`SELECT p.id,p.name FROM projects p LEFT JOIN project_state ps ON ps.project_id=p.id WHERE p.id=? AND (p.user_id=? OR EXISTS(SELECT 1 FROM project_members m WHERE m.project_id=p.id AND m.user_id=?)) AND (ps.project_id IS NULL OR ps.deleted_at IS NULL)`).bind(pid,u.id,u.id).first();if(!p)return json({ok:false,error:'活动项目不存在'},404);return json({ok:true,project:p},200,{'set-cookie':projectCookie(pid)})}
 export async function deleteProject(req,env,pid){
   const user=await requireUser(req,env);
