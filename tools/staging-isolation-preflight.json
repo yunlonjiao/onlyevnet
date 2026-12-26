@@ -1,0 +1,73 @@
+{
+  "ok": true,
+  "provisioned": false,
+  "requireProvisioned": false,
+  "checks": [
+    {
+      "name": "worker names differ and staging is named staging",
+      "ok": true,
+      "detail": "convention-publisher vs onlyevent-staging"
+    },
+    {
+      "name": "D1 names differ",
+      "ok": true,
+      "detail": "convention-publisher-db vs onlyevent-staging-db"
+    },
+    {
+      "name": "D1 database_id differs from production",
+      "ok": true,
+      "detail": "staging id is still placeholder"
+    },
+    {
+      "name": "R2 buckets differ",
+      "ok": true,
+      "detail": "convention-publisher-sites vs onlyevent-staging-sites"
+    },
+    {
+      "name": "base domain isolated",
+      "ok": true,
+      "detail": "onlyevent.cn vs staging.onlyevent.cn"
+    },
+    {
+      "name": "allowed origins do not include production origins",
+      "ok": true,
+      "detail": "https://onlyevent-staging-preview.pages.dev,https://*.staging.onlyevent.cn"
+    },
+    {
+      "name": "staging cron list is empty",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "name": "staging crons do not overlap production",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "no secret-like values in staging vars",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "bindings use same binding names but separate resources",
+      "ok": true,
+      "detail": ""
+    }
+  ],
+  "errors": [],
+  "production": {
+    "worker": "convention-publisher",
+    "d1": "convention-publisher-db",
+    "r2": "convention-publisher-sites",
+    "baseDomain": "onlyevent.cn"
+  },
+  "staging": {
+    "worker": "onlyevent-staging",
+    "d1": "onlyevent-staging-db",
+    "r2": "onlyevent-staging-sites",
+    "baseDomain": "staging.onlyevent.cn",
+    "crons": []
+  },
+  "writesPerformed": false,
+  "deploymentPerformed": false
+}

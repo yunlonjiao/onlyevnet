@@ -1,0 +1,35 @@
+// Staging template only. Do NOT deploy until a separate Cloudflare account/zone
+// is authorized and these placeholder IDs are replaced by staging resources.
+// It intentionally shares no D1 database, R2 bucket, domain or cron with prod.
+{
+  "name": "onlyevent-staging",
+  "main": "src/worker.js",
+  "compatibility_date": "2026-09-01",
+  "workers_dev": true,
+  "assets": {
+    "directory": "./web",
+    "binding": "ASSETS",
+    "run_worker_first": true
+  },
+  "vars": {
+    "BASE_DOMAIN": "staging.onlyevent.cn",
+    "SESSION_DAYS": "30",
+    "INACTIVE_DAYS": "60",
+    "ALLOWED_ORIGINS": "https://onlyevent-staging-preview.pages.dev,https://*.staging.onlyevent.cn"
+  },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "onlyevent-staging-db",
+      "database_id": "00000000-0000-4000-8000-000000000000",
+      "remote": true
+    }
+  ],
+  "r2_buckets": [
+    {
+      "binding": "SITES",
+      "bucket_name": "onlyevent-staging-sites"
+    }
+  ],
+  "triggers": { "crons": [] }
+}

@@ -1,0 +1,26 @@
+{
+  "environment": "staging-onlyevent",
+  "authorization": "not granted; real resources/deployments must wait for explicit user approval",
+  "cases": [
+    {"id":"ST01","title":"创建项目","mode":"write","automated":false},
+    {"id":"ST02","title":"上传真实图片","mode":"write","automated":false},
+    {"id":"ST03","title":"保存项目","mode":"write","automated":false},
+    {"id":"ST04","title":"多设备同步","mode":"write","automated":false},
+    {"id":"ST05","title":"发布活动","mode":"write","automated":false},
+    {"id":"ST06","title":"更新发布内容","mode":"write","automated":false},
+    {"id":"ST07","title":"清除旧缓存","mode":"write","automated":false},
+    {"id":"ST08","title":"活动下线","mode":"write","automated":false},
+    {"id":"ST09","title":"恢复活动","mode":"write","automated":false},
+    {"id":"ST10","title":"历史版本恢复","mode":"write","automated":false},
+    {"id":"ST11","title":"项目进入回收站","mode":"write","automated":false},
+    {"id":"ST12","title":"恢复回收站项目","mode":"write","automated":false},
+    {"id":"ST13","title":"报名与征集","mode":"write","automated":false},
+    {"id":"ST14","title":"数据统计","mode":"write","automated":false},
+    {"id":"ST15","title":"数据库备份恢复","mode":"restore","automated":false},
+    {"id":"ST16","title":"R2 图片恢复","mode":"restore","automated":false},
+    {"id":"ST17","title":"Worker 回滚","mode":"ops","automated":false},
+    {"id":"ST18","title":"热点活动并发访问","mode":"load","automated":false},
+    {"id":"ST19","title":"普通活动访问隔离","mode":"load","automated":false},
+    {"id":"ST20","title":"page-only 默认开启及回退","mode":"render","automated":false}
+  ]
+}

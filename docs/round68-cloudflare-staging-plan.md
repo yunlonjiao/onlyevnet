@@ -1,6 +1,6 @@
 # Round 68 独立 Cloudflare staging 准备方案（待审核，未执行）
 
-状态：**只是方案**。没有创建资源、没有运行 wrangler deploy、没有部署或修改生产数据库/R2。
+状态：**只是方案与本地隔离模板**。没有创建资源、没有运行 wrangler deploy、没有部署或修改生产数据库/R2。本轮已补 `cloud/wrangler.staging.jsonc`（placeholder id）、`cloud/scripts/staging-preflight.mjs`、`cloud/staging/acceptance-matrix.json`；`provisioned:false` 时禁止按正式环境使用，真实 ST01–ST20 仍需授权与凭据。
 
 ## 1. 隔离原则
 
