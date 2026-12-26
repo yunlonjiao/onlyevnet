@@ -11,8 +11,16 @@
   "webkit": {
     "coreSuite": ["directory-render-mode-contract.spec.mjs", "image-variants-round66.spec.mjs", "visitor-export-resilience.spec.mjs"],
     "coreResult": "5 passed / 0 failed",
+    "lateRecoverySuite": "visitor-late-recovery-round67d.spec.mjs",
+    "lateRecoveryResult": "2 passed / 0 failed",
+    "total": "7 passed / 0 failed",
     "passed": ["directory full-DOM/page-only contract", "image variants/lightbox/fallback", "no-JS core content", "runtime failure fallback", "normal runtime timer cancellation"],
     "fixtureNote": "Initial WebKit run returned synthetic SVG lazy data-URI naturalWidth/naturalHeight 204/271 instead of 400/533 (Chromium/Firefox passed same SVG). Replaced only the test's synthetic solid-color fixture generator with raster PNG canvas data URLs; WebKit image variant test and whole core suite then passed. This is a test-fixture WebKit SVG quirk, not a production WebKit raster compatibility claim beyond the tested flows.",
     "note": "Firefox and WebKit installs are local test tooling only; no production change. Not real iOS/Android devices."
+  },
+  "thumbnailEngineProbe": {
+    "file": "tools/thumbnail-engine-probe.json",
+    "result": "Chromium/Firefox/WebKit all returned image/webp 400x400 from the synthetic transparent PNG; bytes differ (17738 / 12266 / 17446), so output size and quality need per-engine validation before wiring.",
+    "limitation": "Synthetic fixture only; PSNR/alpha quality for Firefox/WebKit not measured yet."
   }
 }

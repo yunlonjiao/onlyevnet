@@ -1,0 +1,48 @@
+{
+  "generatedBy": "quality/scripts/probe-thumbnail-engines.mjs",
+  "scope": "Local Playwright headless engines; synthetic transparent PNG; prototype module not wired to upload",
+  "rows": [
+    {
+      "engine": "chromium",
+      "ok": true,
+      "originalWidth": 1600,
+      "originalHeight": 1600,
+      "variants": [
+        {
+          "width": 400,
+          "height": 400,
+          "bytes": 17738,
+          "type": "image/webp"
+        }
+      ]
+    },
+    {
+      "engine": "firefox",
+      "ok": true,
+      "originalWidth": 1600,
+      "originalHeight": 1600,
+      "variants": [
+        {
+          "width": 400,
+          "height": 400,
+          "bytes": 12266,
+          "type": "image/webp"
+        }
+      ]
+    },
+    {
+      "engine": "webkit",
+      "ok": true,
+      "originalWidth": 1600,
+      "originalHeight": 1600,
+      "variants": [
+        {
+          "width": 400,
+          "height": 400,
+          "bytes": 17446,
+          "type": "image/webp"
+        }
+      ]
+    }
+  ]
+}
