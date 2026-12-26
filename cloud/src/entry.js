@@ -4,6 +4,7 @@ import { now } from './core/ids.js';
 import { APP_VERSION } from './core/version.js';
 import { serveMedia } from './media/upload.js';
 import { serveSlug } from './sites/serve.js';
+import { structuredLog } from './core/log.js';
 import { VISITOR_SW, VISITOR_SW_HEADERS } from './visitor-sw.js';
 import { getSlugFromHost } from './sites/host.js';
 import { handleApi } from './routes/api.js';
@@ -13,6 +14,7 @@ export default {
   async scheduled(event,env,ctx){ctx.waitUntil(cleanupInactiveSites(env));},
   async fetch(req,env,ctx){
     const requestId=requestIdFor(req);
+    const startedAt=Date.now();
     try{
       const url=new URL(req.url),path=url.pathname;
       if(req.method==='OPTIONS'){const origin=corsOrigin(req,env);return new Response(null,{status:204,headers:origin?{'access-control-allow-origin':origin,'access-control-allow-methods':CORS_ALLOW_METHODS,'access-control-allow-headers':CORS_ALLOW_HEADERS,'access-control-max-age':'86400','vary':'Origin'}:{}})}
@@ -80,6 +82,6 @@ export default {
         return new Response(assetResponse.body,{status:assetResponse.status,statusText:assetResponse.statusText,headers});
       }
       return assetResponse;
-    }catch(e){const out=errorPayload(e);if(!(e instanceof ApiError))console.error('[unhandled]',{requestId,path:req.url,method:req.method,message:e?.message,stack:e?.stack});const body=out.payload&&typeof out.payload==='object'?{...out.payload,requestId}:out.payload;return withRequestId(withCors(req,env,json(body,out.status)),requestId)}
+    }catch(e){const out=errorPayload(e);if(!(e instanceof ApiError))structuredLog('error','worker','unhandled',{requestId,code:out.payload?.code||'INTERNAL_ERROR',status:out.status,durationMs:Date.now()-startedAt,path:new URL(req.url).pathname,method:req.method,errorName:e?.name||'Error'});const body=out.payload&&typeof out.payload==='object'?{...out.payload,requestId}:out.payload;return withRequestId(withCors(req,env,json(body,out.status)),requestId)}
   }
 };
