@@ -33,12 +33,16 @@ export async function linkStateAssetReferences(env,{projectId,scope,scopeId,stat
 // deleted. Missing/unregistered media are omitted and reported as unresolved.
 export async function replaceStateAssetReferences(env,{projectId,scope,scopeId,state,createdAt}){
   const found=collectMediaFieldPaths(state),byKey=await assetIdsByMediaKey(env,projectId);
-  const linked=[],unresolved=[],statements=[env.DB.prepare('DELETE FROM asset_references WHERE project_id=? AND scope=? AND scope_id=?').bind(projectId,scope,scopeId)];
+  const linked=[],unresolved=[],existing=(await env.DB.prepare('SELECT owner_type,owner_id,field,asset_id FROM asset_references WHERE project_id=? AND scope=? AND scope_id=?').bind(projectId,scope,scopeId).all()).results||[],desired=new Map();
   for(const {path,key} of found){
     const assetId=byKey.get(key);if(!assetId){unresolved.push({path,key});continue}
-    statements.push(env.DB.prepare('INSERT INTO asset_references(project_id,scope,scope_id,owner_type,owner_id,field,asset_id,created_at) VALUES(?,?,?,?,?,?,?,?)').bind(projectId,scope,scopeId,'field',path,'media',assetId,createdAt));
+    desired.set('field\u0000'+path+'\u0000media',{path,assetId});
     linked.push({projectId,scope,scopeId,ownerType:'field',ownerId:path,field:'media',assetId,createdAt});
   }
-  await env.DB.batch(statements);
-  return{linked,unresolved,total:found.length};
+  const statements=[],current=new Map(existing.map(row=>[row.owner_type+'\u0000'+row.owner_id+'\u0000'+row.field,row]));
+  for(const [identity,row] of current){if(!desired.has(identity))statements.push(env.DB.prepare('DELETE FROM asset_references WHERE project_id=? AND scope=? AND scope_id=? AND owner_type=? AND owner_id=? AND field=?').bind(projectId,scope,scopeId,row.owner_type,row.owner_id,row.field))}
+  let unchanged=0;
+  for(const [identity,{path,assetId}] of desired){const row=current.get(identity);if(row&&row.asset_id===assetId){unchanged++;continue}statements.push(env.DB.prepare('INSERT INTO asset_references(project_id,scope,scope_id,owner_type,owner_id,field,asset_id,created_at) VALUES(?,?,?,?,?,?,?,?) ON CONFLICT(project_id,scope,scope_id,owner_type,owner_id,field) DO UPDATE SET asset_id=excluded.asset_id,created_at=excluded.created_at').bind(projectId,scope,scopeId,'field',path,'media',assetId,createdAt))}
+  if(statements.length)await env.DB.batch(statements);
+  return{linked,unresolved,total:found.length,unchanged,changed:statements.length,removed:existing.filter(row=>!desired.has(row.owner_type+'\u0000'+row.owner_id+'\u0000'+row.field)).length};
 }
