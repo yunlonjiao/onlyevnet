@@ -1,0 +1,56 @@
+# OnlyEvent 维护入口（当前事实，2026-12-26）
+
+这份文档给维护者一条最短路径；阶段报告和历史审计留在 `docs/archive/`/`docs/round*`，不需要先全部读完。
+
+## 1. 系统边界
+
+- `studio/`：编辑器、游客运行时、共享模板渲染契约（正式前端）。
+- `admin/`：主办方后台工作台（项目、统计、报名/征集管理）。
+- `cloud/src/`：Worker API、D1/R2 存储、发布/归档、资源与统计（正式后端）。
+- `cloud/migrations/`：按序 D1 迁移；`cloud/schema.sql` 是 fresh schema，两者必须一致（`cloud npm test` 校验）。
+- `quality/`：自动测试、性能/架构守卫、质量脚本（不是产品依赖）。
+- `experiments/`：尚未接线原型；正式源码禁止 import（`npm run boundary:check`）。
+- `docs/archive/`：过期历史报告；`docs/round*` 为阶段记录，不覆盖当前架构文档。
+
+依赖方向：templates → shared/renderer；studio/visitor → shared；cloud services → media/projects/sites repositories；experiments → production public APIs only。
+
+## 2. 常用验证
+
+```powershell
+cd quality
+npm run boundary:check
+npm run architecture; npm run typecheck; npm run contract; npm run unit
+npx playwright test --workers=1 --retries=0 ./tests/<related>.spec.mjs
+npm run smoke:shards                  # Chromium 全量，发布候选/合并
+# 双模式全量：先默认，再 $env:OE_PAGE_ONLY_DEFAULT='1' 再跑
+cd ..\cloud; npm test                 # Worker API/migrations/self-test
+```
+
+当前基线（2026-12-26 本轮之前）：Chromium 默认-off/on 各471 passed；Firefox/WebKit 核心+迟到恢复各7；unit284。后续以最新提交验证为准，不把旧数字当新提交结果。
+
+## 3. 数据模型要点
+
+- `projects`：项目配置JSON；`project_state`：发布/回收站状态；`sites/site_versions`：发布站点与历史页面对象。
+- 旧媒体：`project_media`、`page_media`、`media_release`、`document_media` 仍负责上传引用与延迟释放。
+- 新 Asset（Additive，`ASSET_REGISTRY=1` 才接线）：`assets`（项目内contentHash唯一）、`asset_variants`（assetId+width+format+version）、`asset_references`（draft/published/version scope）。正式仓储 `cloud/src/media/assets.js`，引用扫描 `asset-references.js`；未与旧清理自动合并前不要启用生产 flag。
+- 变体：当前正式入口只接受480 WebP；浏览器生成480质量仍有画稿评审阻断；图片卡/灯箱/离线归档已知道如何取变体/原图。
+
+## 4. 模板与运营
+
+- 模板开发见 `docs/template-references.md` 与 `docs/TEMPLATE_GUIDE` 规则；八套模板美术、动画与编辑能力不因资源/架构改动改变。
+- 发布：`cloud/src/sites/publish.js`；历史/回滚：`history.js/manage.js`；归档：`cloud/src/archive/site-archive.js` + `zip.js`；命令行写入/verify/restore：`quality/scripts/offline-archive-directory.mjs`。
+- 运维探针：`cloud/scripts/health-probe.mjs`（只读 GET /health）；告警/值班/内容治理/保留政策仍待产品审核，未启用。
+
+## 5. 恢复与数据独立
+
+- 离线网站：公开 HTML + 原图 + manifest/SHA-256；主办方后端“下载离线网站”走 `/api/projects/:id/archive` ZIP。
+- 离线归档本地写/验/恢复：不对非空目录覆盖；缺失媒体失败；篡改检测；仅公开HTML/引用媒体，不含私有报名数据。
+- Cloud D1/R2 恢复、staging ST01–ST20、Worker 回滚尚未执行；只存在于 `docs/round68-cloudflare-staging-plan.md` 与 staging 模板/预检脚本。无授权不得部署或修改生产。
+- 自动删除、配额、休眠、收费、内容限制均未启用；生命周期/60天休眠需单独审批。
+
+## 6. 长期决策与当前产品状态
+
+- 保持：共享目录 controller/卡片渲染、page-only 显式 gated 默认关闭、模板自治、原图灯箱、项目备份 JSON、离线网站 ZIP、统计 CSV（已有数据）。
+- 新增产品能力：后台卡片“下载离线网站”、统计页“下载统计报告”、项目卡“复制为下一届”、上传受控 Asset/480变体接线。
+- 不作为当前重点：继续堆测试/性能探针/虚拟列表/框架迁移/全仓微调。正常修改保留相关回归。
+- 产品缺口：真实 staging/真机封闭验收、480真实画稿质量、历史版本/旧媒体与新Asset统一回收、项目备份含图片二进制、编辑器操作体验与手机编辑、内容治理/长期保留政策。任何新规则先文档评审。

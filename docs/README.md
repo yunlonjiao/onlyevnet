@@ -40,6 +40,7 @@
 - [Recovery baseline checkpoint](release-baseline-2026-12-24.md)
 - [Round68 工程质量与 staging 准备](round68-engineering-2026-12-26.md)
 - [分层测试策略](testing-strategy.md)
+- [维护入口（当前系统边界/验证/数据/恢复/决策）](MAINTENANCE.md)
 
 ## History / Archive
 
