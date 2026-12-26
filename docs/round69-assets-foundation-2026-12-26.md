@@ -22,6 +22,7 @@
 
 - `quality/tests/assets-repository.test.mjs` 3 passed：同项目去重、跨项目隔离、变体pending回退原图、ready后返回变体、引用存在时数据库拒绝删除资产。
 - `quality/tests/assets-references.test.mjs` 2 passed：字段路径/imageThumb递归提取、已知资产登记、缺失资产报告；仍未接上传/发布/清理调用方。
+- **旧媒体迁移只读规划（追加）**：`cloud/src/media/asset-backfill.js` 的 `planLegacyAssetBackfill` 读取旧 `project_media` 与 R2 对象，计算 bytes/SHA-256，列出 registered / toRegister / duplicate-content / missing-object 计划；严格 dry-run，不写任何 D1/R2。`assets-backfill-plan.test.mjs` 验证不会修改 project_media，重复内容被识别而不是重复登记，缺失对象明确报告；最终 unit271、boundary971/0违规。
 - `quality/tests/assets-upload-integration.test.mjs` 1 passed：flag开启时同项目相同字节两次上传共享URL/assetId且R2/project_media各只新增一次，不同内容生成新Asset；flag关闭默认两次上传仍各自独立、assets表为空。
 - 更新后的 upload integration test 还验证开启 flag 的草稿保存写入 `asset_references`，指向正确 uploaded asset 与 `booths.0.products.0.image` 字段；`cloud npm test`、`typecheck:cloud`、boundary、unit270通过。
 - **受控发布引用（追加）**：`publish` 成功提交后在 `ASSET_REGISTRY==='1'` 时按发布时的 `project.config_json` 写入 `asset_references(scope='published',scopeId=siteId)`；失败只 warning 不影响已提交发布（后续可重试回填）。flag关闭默认流程不变。测试已验证发布后 published scope 引用指向 uploaded asset；**历史 site_versions/project version 的引用尚未建，引用清理仍禁用**。
