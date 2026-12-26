@@ -1,10 +1,10 @@
 import {test,expect} from './fixtures.mjs';
 
-const dataImage=(width,height,color)=>'data:image/svg+xml;charset=utf-8,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="'+width+'" height="'+height+'"><rect width="'+width+'" height="'+height+'" fill="'+color+'"/></svg>');
+const dataImage=(page,width,height,color)=>page.evaluate(({width,height,color})=>{const canvas=document.createElement('canvas');canvas.width=width;canvas.height=height;const ctx=canvas.getContext('2d');ctx.fillStyle=color;ctx.fillRect(0,0,width,height);return canvas.toDataURL('image/png')},{width,height,color});
 
 test('product cards can use a thumbnail while the visitor lightbox still opens the original with legacy fallback',async({page})=>{
   const project='round66-variant-render',key='oe-preview-state:01-ip-only:'+project;
-  const original1=dataImage(1200,1600,'#cc4466'),thumb1=dataImage(400,533,'#44aa66'),original2=dataImage(1200,1600,'#3355cc'),original3=dataImage(1600,900,'#ee8822'),same=dataImage(800,800,'#996633');
+  const original1=await dataImage(page,1200,1600,'#cc4466'),thumb1=await dataImage(page,400,533,'#44aa66'),original2=await dataImage(page,1200,1600,'#3355cc'),original3=await dataImage(page,1600,900,'#ee8822'),same=await dataImage(page,800,800,'#996633');
   const failedRequests={thumb2:0,thumb4:0,original4:0};
   await page.route('**/missing-round66-thumb-p2.svg',route=>{failedRequests.thumb2++;return route.fulfill({status:404,body:''})});
   await page.route('**/missing-round66-thumb-p4.svg',route=>{failedRequests.thumb4++;return route.fulfill({status:404,body:''})});

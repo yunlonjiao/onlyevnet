@@ -10,10 +10,9 @@
   },
   "webkit": {
     "coreSuite": ["directory-render-mode-contract.spec.mjs", "image-variants-round66.spec.mjs", "visitor-export-resilience.spec.mjs"],
-    "coreResult": "4 passed / 1 failed",
-    "passed": ["directory full-DOM/page-only contract", "no-JS core content", "runtime failure fallback", "normal runtime timer cancellation"],
-    "failed": "image-variants-round66.spec.mjs",
-    "failure": "WebKit returned synthetic SVG lazy data-URI naturalWidth/naturalHeight 204/271 instead of expected 400/533 on repeated rerun (Chromium passes); test fixture/browser SVG intrinsic-size quirk, not yet proven as a production raster failure. Do not claim WebKit image variant compatibility.",
-    "note": "Firefox and WebKit installs are local test tooling only; no production change."
+    "coreResult": "5 passed / 0 failed",
+    "passed": ["directory full-DOM/page-only contract", "image variants/lightbox/fallback", "no-JS core content", "runtime failure fallback", "normal runtime timer cancellation"],
+    "fixtureNote": "Initial WebKit run returned synthetic SVG lazy data-URI naturalWidth/naturalHeight 204/271 instead of 400/533 (Chromium/Firefox passed same SVG). Replaced only the test's synthetic solid-color fixture generator with raster PNG canvas data URLs; WebKit image variant test and whole core suite then passed. This is a test-fixture WebKit SVG quirk, not a production WebKit raster compatibility claim beyond the tested flows.",
+    "note": "Firefox and WebKit installs are local test tooling only; no production change. Not real iOS/Android devices."
   }
 }
