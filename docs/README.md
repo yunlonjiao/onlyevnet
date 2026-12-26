@@ -47,4 +47,4 @@
 - [第三阶段最终评审](onlyevent-architecture-review-2026-12-23.md)
 - [早期最终评审](onlyevent-architecture-final-review-2026-12-22.md)
 - [交接评审](onlyevent-handover-review.md)
-- 其余根目录 `CLAUDE_*`、`*_REVIEW`、`*_AUDIT`、`OnlyEvent-*` 文档按发布日期作为历史资料，待确认引用后再逐步迁入 `docs/archive/`。
+- [历史报告归档索引](archive/README.md)：已迁入9份根目录早期评审/交接报告，以及2份被新实测取代的阶段性性能/验收报告；归档内容不是当前规范。

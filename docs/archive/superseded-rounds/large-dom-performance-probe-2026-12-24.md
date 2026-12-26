@@ -1,5 +1,7 @@
 # 55A 大型活动真实 DOM/浏览器探针（2026-12-24）
 
+> **已归档（2026-12-26）：历史探针，不是当前性能结论。** 后续 page-only 目录与导出架构、Round64/66 实测已取代本报告；保留原文用于追溯。
+
 范围：本地 headless Chromium，390x844，template01 preview，真实 visitor runtime；
 使用合成摊位/制品，图片字段为空（只测 DOM/runtime，不测图片下载/解码）。
 脚本：`quality/scripts/measure-large-dom.mjs`（`npm run measure:large-dom`）
