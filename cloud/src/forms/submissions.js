@@ -9,15 +9,16 @@ export function insertSignupForm(db, projectId, kind, config, limit) {
   ).bind(id('sf'), projectId, kind, JSON.stringify(config), token, now(), projectId, limit).first();
 }
 
-export function insertSignup(db, formId, data, limit, revision=0) {
+export function insertSignup(db, formId, data, limit, revision=0, requestKey='') {
   const full = "(SELECT COUNT(*) FROM signup_entries WHERE form_id=f.id AND status='approved') >= json_extract(f.config_json,'$.admissionLimit')";
   return db.prepare(
     'INSERT INTO signup_entries(id,form_id,data_json,status,created_at) ' +
     "SELECT ?,f.id,json_set(?,'$.waitlisted',COALESCE((" + full + "),0)),?,? FROM signup_forms f WHERE f.id=? AND f.open=1 AND f.revision=? " +
     'AND (SELECT COUNT(*) FROM signup_entries WHERE form_id=f.id) < ? ' +
+    "AND (?='' OR NOT EXISTS (SELECT 1 FROM signup_entries e WHERE e.form_id=f.id AND json_extract(e.data_json,'$.requestId')=?)) " +
     "AND (json_extract(f.config_json,'$.allowWaitlist')=1 OR NOT COALESCE((" + full + "),0)) " +
     "RETURNING id,json_extract(data_json,'$.waitlisted') AS waitlisted"
-  ).bind(id('se'), JSON.stringify(data), 'pending', now(), formId, revision, limit).first();
+  ).bind(id('se'), JSON.stringify(data), 'pending', now(), formId, revision, limit,requestKey,requestKey).first();
 }
 
 export function insertCollection(db, projectId, data, limit) {
