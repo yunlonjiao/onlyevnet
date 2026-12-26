@@ -1,5 +1,5 @@
 import { ApiError, errorPayload } from './core/errors.js';
-import { CORS_ALLOW_HEADERS, CORS_ALLOW_METHODS, CONTENT_SECURITY_POLICY, baseDomain, allowedOrigin, isTenantOrigin, corsOrigin, withCors, withRequestId, requestIdFor, json, redirect } from './core/http.js';
+import { CORS_ALLOW_HEADERS, CORS_ALLOW_METHODS, CONTENT_SECURITY_POLICY, baseDomain, allowedOrigin, isTenantOrigin, corsOrigin, withCors, withRequestId, withApiRequestId, requestIdFor, json, redirect } from './core/http.js';
 import { now } from './core/ids.js';
 import { APP_VERSION } from './core/version.js';
 import { serveMedia } from './media/upload.js';
@@ -19,7 +19,7 @@ export default {
       if(path==='/health')return json({ok:true,time:now(),mode:'online-saas',version:APP_VERSION,baseDomain:baseDomain(env),host:url.hostname});
       if(path.startsWith('/media/'))return await serveMedia(req,env,decodeURIComponent(path.slice('/media/'.length)));
       // Public, anonymous click counter used by published sites (including custom tenant hosts).
-      if(path==='/api/track')return withRequestId(withCors(req,env,await handleApi(req,env,path)),requestId);
+      if(path==='/api/track')return await withApiRequestId(withCors(req,env,await handleApi(req,env,path)),requestId);
       if(path.startsWith('/api/')){
         if(!['GET','HEAD','OPTIONS'].includes(req.method)){
           let source=req.headers.get('origin')||'';
@@ -28,7 +28,7 @@ export default {
           const sameOrigin=source===url.origin;
           if(source && !sameOrigin && !allowedOrigin(source,env) && !(publicForm && isTenantOrigin(source,env))) throw new ApiError(403, 'FORBIDDEN', '跨站请求被拒绝');
         }
-        return withRequestId(withCors(req,env,await handleApi(req,env,path)),requestId);
+        return await withApiRequestId(withCors(req,env,await handleApi(req,env,path)),requestId);
       }
       const hostSlug=getSlugFromHost(req,env);
       if(hostSlug&&path==='/sw.js'&&req.method==='GET')return new Response(VISITOR_SW,{headers:VISITOR_SW_HEADERS});

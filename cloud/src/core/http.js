@@ -62,6 +62,23 @@ export function withRequestId(res, requestId) {
   return new Response(res.body, { status: res.status, statusText: res.statusText, headers });
 }
 
+// API middleware: attach the id to the header of every response. For JSON
+// error envelopes also add it to the body used by organizer-facing clients.
+export async function withApiRequestId(res, requestId) {
+  if (res.status >= 400 && String(res.headers.get('content-type') || '').startsWith('application/json')) {
+    try {
+      const data = await res.json();
+      if (data && typeof data === 'object' && !Array.isArray(data) && data.ok === false) {
+        const headers = new Headers(res.headers);
+        headers.set('x-request-id', requestId);
+        headers.delete('content-length');
+        return new Response(JSON.stringify({ ...data, requestId }), { status: res.status, statusText: res.statusText, headers });
+      }
+    } catch { /* fall through to header-only response */ }
+  }
+  return withRequestId(res, requestId);
+}
+
 export function json(data, status = 200, extra = {}) {
   if (data && data.ok === false && data.error && !data.code) data = { ...data, code: codeForStatus(status), message: data.message || data.error };
   return new Response(JSON.stringify(data), { status, headers: { ...JSON_HEADERS, ...extra } });
