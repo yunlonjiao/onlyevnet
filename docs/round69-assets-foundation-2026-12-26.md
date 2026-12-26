@@ -1,0 +1,29 @@
+# Round69 Asset 资源管理起步（2026-12-26）
+
+范围：仅新增可合并的正式表结构/仓储模块并在本地 fake D1 验证；**未对生产 D1 执行迁移，未接上传/删除/发布流程，未启用任何资源限制**。
+
+## 正式数据基础
+
+- `cloud/migrations/0013_assets.sql`（additive）与 `cloud/schema.sql` 同步增加：
+  - `assets`：assetId、projectId、contentHash（同项目唯一）、originalKey、bytes、mime、width/height、status、variantVersion、createdAt；
+  - `asset_variants`：assetId/width/format/variantVersion 主键、objectKey、bytes、status、时间；变体可缺失/失败而不影响原图；
+  - `asset_references`：projectId + scope + scopeId + ownerType/ownerId/field → assetId，外键禁止引用不存在的资产；`ON DELETE RESTRICT` 防止被引用资产被直接删除。
+- `cloud/src/media/assets.js` 是正式源码仓储层（不是 experiments）：
+  - `createOrReuseAsset`：同项目相同内容复用已有资产，不同项目隔离；
+  - `putAssetVariant` / `listAssetVariants`：显式记录待生成/就绪/失败状态；
+  - `resolveAssetForUse`：仅 `ready` 变体返回派生 URL，否则回退原图；
+  - `putAssetReference`：拒绝跨项目或不存在资产引用。
+- 旧 `project_media/page_media/media_release/document_media` 清理链保持原样，本轮没有改变删除规则；新表尚未进入 Worker 路由或上传流程，没有数据回填。
+
+## 验证
+
+- `quality/tests/assets-repository.test.mjs` 3 passed：同项目去重、跨项目隔离、变体pending回退原图、ready后返回变体、引用存在时数据库拒绝删除资产。
+- 更新 `cloud/schema.sql` 后 `cloud npm test`（含 migrations-test 校验 ordered migrations 与 fresh schema）全部通过。
+- 之前 Round68 全部 Chromium 双模式回归 471+471、unit258、boundary0违规仍为基线；本轮新增迁移后只跑了上述资产测试和 cloud 全量套件，未重跑浏览器全量。
+
+## 下一步（尚未完成）
+
+- 上传端点接入内容hash/原图登记；单份480质量未通过前不自动持久化变体；
+- 从项目草稿/发布快照/历史版本生成 asset_references，并保留旧媒体清理兼容；
+- 资源回收仍只允许显式审核的流程；自动删除、配额、休眠等业务政策未启用；
+- 独立 staging 上执行真实迁移、上传、历史恢复、去重、备份恢复演练需授权。
