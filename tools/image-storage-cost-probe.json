@@ -1,0 +1,99 @@
+{
+  "generatedBy": "quality/scripts/measure-image-storage-costs.mjs",
+  "scope": "Local file-size arithmetic only; not R2 pricing/billing, no cache-hit assumption, synthetic fixtures",
+  "sets": [
+    {
+      "name": "image-variants",
+      "assets": 4,
+      "originalBytes": 352222,
+      "variantBytes": 27368,
+      "overheadPercent": 7.77
+    },
+    {
+      "name": "image-quality-variants",
+      "assets": 4,
+      "originalBytes": 7868213,
+      "variantBytes": 77614,
+      "overheadPercent": 0.99
+    }
+  ],
+  "dedupe": {
+    "references": 10000,
+    "uniqueContent": 4,
+    "naiveObjects": 10000,
+    "naiveBytes": 880555000,
+    "dedupedObjects": 4,
+    "dedupedOriginalBytes": 352222,
+    "dedupedVariantBytes": 27368,
+    "dedupedBytesIncludingVariants": 379590,
+    "savedObjects": 9996,
+    "savedBytes": 880175410
+  },
+  "traffic": {
+    "measured20CardTotalOriginal": 7044440,
+    "measured20CardTotalVariant": 547360,
+    "cardByteReductionPercent": 92.2,
+    "perSize": [
+      {
+        "size": "800x800",
+        "originalCardBytes": 459020,
+        "variantCardBytes": 94680,
+        "savedPercent": 79.4,
+        "originalLightboxBytes": 22951,
+        "variantLightboxBytes": 22951,
+        "lightboxSame": true,
+        "originalLightboxWidth": 800,
+        "variantLightboxWidth": 800
+      },
+      {
+        "size": "1200x1600",
+        "originalCardBytes": 1029720,
+        "variantCardBytes": 139880,
+        "savedPercent": 86.4,
+        "originalLightboxBytes": 51486,
+        "variantLightboxBytes": 51486,
+        "lightboxSame": true,
+        "originalLightboxWidth": 1200,
+        "variantLightboxWidth": 1200
+      },
+      {
+        "size": "2000x3000",
+        "originalCardBytes": 2821880,
+        "variantCardBytes": 196720,
+        "savedPercent": 93,
+        "originalLightboxBytes": 141094,
+        "variantLightboxBytes": 141094,
+        "lightboxSame": true,
+        "originalLightboxWidth": 2000,
+        "variantLightboxWidth": 2000
+      },
+      {
+        "size": "3000x2000",
+        "originalCardBytes": 2733820,
+        "variantCardBytes": 116080,
+        "savedPercent": 95.8,
+        "originalLightboxBytes": 136691,
+        "variantLightboxBytes": 136691,
+        "lightboxSame": true,
+        "originalLightboxWidth": 3000,
+        "variantLightboxWidth": 3000
+      }
+    ],
+    "projection": "Multiply by directory-page views only if every page is unique and caches are cold; lightbox opens are additional original-byte traffic."
+  },
+  "tenThousandUniqueReferences": {
+    "originalOnly": {
+      "objects": 10000,
+      "bytes": 880555000
+    },
+    "originalPlusVariant": {
+      "objects": 20000,
+      "bytes": 948975000,
+      "storageOverheadPercent": 7.77
+    },
+    "cardTrafficCold": {
+      "originalOnly": 3522220000,
+      "variant": 273680000
+    }
+  }
+}

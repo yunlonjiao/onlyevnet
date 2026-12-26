@@ -1,281 +1,1457 @@
 {
   "generatedBy": "quality/scripts/measure-image-loading.mjs",
-  "environment": "Local headless Chromium 390x844 hasTouch; gated page-only template01; deterministic JPEG fixtures generated locally; original vs 400px-wide thumbnail response (app code unchanged)",
-  "limitations": [
-    "No real Android/iPhone available; Chromium desktop engine only",
-    "Decoded image native/GPU memory is not exposed by browser APIs; JS heap after forced GC is reported separately",
-    "JPEG fixtures are gradients and smaller in bytes than typical camera photos"
-  ],
+  "environment": "Local headless Chromium; gated page-only template01; originals=800–3000px JPEG; variants=400px-wide WebP produced by generate-image-variants.py",
+  "methodology": {
+    "cardWindow": "click products until all card images loaded and img.decode settled",
+    "lightboxWindow": "separate reset request/byte window, opens original via data-product-lightbox",
+    "errors": "load/decode errors are recorded; valid=false on failure",
+    "notMeasured": [
+      "real Android/iPhone",
+      "native/GPU decoded image memory",
+      "real camera/user artwork"
+    ]
+  },
+  "layout": {
+    "mobile": {
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "dpr": 2,
+      "imageCssWidth": 154,
+      "requiredDevicePixels": 308
+    },
+    "desktop": {
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "dpr": 1,
+      "visibleImageCssWidths": [
+        204
+      ],
+      "firstPageCards": 20
+    }
+  },
   "rows": [
     {
       "size": "800x800",
-      "variant": "original",
-      "products": 20,
+      "mode": "original",
       "tag": "first-page",
-      "readyMs": 98,
-      "downloadCount": 21,
-      "downloadBytes": 481971,
-      "image": {
+      "products": 20,
+      "cardWallMs": 73,
+      "cardDownloadCount": 20,
+      "cardDownloadBytes": 459020,
+      "cardRequests": [
+        "original_800x800.jpg",
+        "original_800x800.jpg",
+        "original_800x800.jpg",
+        "original_800x800.jpg",
+        "original_800x800.jpg",
+        "original_800x800.jpg",
+        "original_800x800.jpg",
+        "original_800x800.jpg",
+        "original_800x800.jpg",
+        "original_800x800.jpg",
+        "original_800x800.jpg",
+        "original_800x800.jpg",
+        "original_800x800.jpg",
+        "original_800x800.jpg",
+        "original_800x800.jpg",
+        "original_800x800.jpg",
+        "original_800x800.jpg",
+        "original_800x800.jpg",
+        "original_800x800.jpg",
+        "original_800x800.jpg"
+      ],
+      "card": {
         "count": 20,
         "loaded": 20,
-        "width": 800,
-        "height": 800
+        "decoded": 20,
+        "errors": [],
+        "all": true,
+        "widths": [
+          800
+        ],
+        "heights": [
+          800
+        ],
+        "cardCssWidth": 174,
+        "imageCssWidth": 154,
+        "lightboxTargets": [
+          "/__real-img/original_800x800.jpg?p=0",
+          "/__real-img/original_800x800.jpg?p=1"
+        ]
       },
-      "domNodes": 736,
-      "heapBeforeLightboxMB": 3.6,
-      "heapAfterLightboxMB": 4.1,
+      "heapAfterCardMB": 3.7,
+      "lightboxWallMs": 18,
+      "lightboxDownloadCount": 1,
+      "lightboxDownloadBytes": 22951,
+      "lightboxRequests": [
+        "original_800x800.jpg"
+      ],
       "lightbox": {
         "open": true,
-        "width": 800
+        "loaded": true,
+        "decoded": true,
+        "width": 800,
+        "height": 800,
+        "src": "/__real-img/original_800x800.jpg?p=0",
+        "errors": []
       },
+      "heapAfterLightboxMB": 4.2,
+      "domNodes": 736,
       "longTaskTotal": 1,
-      "longTaskTotalMs": 74,
+      "longTaskTotalMs": 69,
       "continuous": null,
-      "errors": []
+      "pageErrors": [],
+      "errors": [],
+      "allDecoded": true,
+      "protocolValid": true
     },
     {
       "size": "800x800",
-      "variant": "thumb",
-      "products": 20,
+      "mode": "variants",
       "tag": "first-page",
-      "readyMs": 58,
-      "downloadCount": 21,
-      "downloadBytes": 184317,
-      "image": {
+      "products": 20,
+      "cardWallMs": 61,
+      "cardDownloadCount": 20,
+      "cardDownloadBytes": 94680,
+      "cardRequests": [
+        "original_800x800_w400.webp",
+        "original_800x800_w400.webp",
+        "original_800x800_w400.webp",
+        "original_800x800_w400.webp",
+        "original_800x800_w400.webp",
+        "original_800x800_w400.webp",
+        "original_800x800_w400.webp",
+        "original_800x800_w400.webp",
+        "original_800x800_w400.webp",
+        "original_800x800_w400.webp",
+        "original_800x800_w400.webp",
+        "original_800x800_w400.webp",
+        "original_800x800_w400.webp",
+        "original_800x800_w400.webp",
+        "original_800x800_w400.webp",
+        "original_800x800_w400.webp",
+        "original_800x800_w400.webp",
+        "original_800x800_w400.webp",
+        "original_800x800_w400.webp",
+        "original_800x800_w400.webp"
+      ],
+      "card": {
         "count": 20,
         "loaded": 20,
-        "width": 400,
-        "height": 400
+        "decoded": 20,
+        "errors": [],
+        "all": true,
+        "widths": [
+          400
+        ],
+        "heights": [
+          400
+        ],
+        "cardCssWidth": 174,
+        "imageCssWidth": 154,
+        "lightboxTargets": [
+          "/__real-img/original_800x800.jpg?p=0",
+          "/__real-img/original_800x800.jpg?p=1"
+        ]
       },
-      "domNodes": 736,
-      "heapBeforeLightboxMB": 3.6,
-      "heapAfterLightboxMB": 4.1,
+      "heapAfterCardMB": 3.7,
+      "lightboxWallMs": 21,
+      "lightboxDownloadCount": 1,
+      "lightboxDownloadBytes": 22951,
+      "lightboxRequests": [
+        "original_800x800.jpg"
+      ],
       "lightbox": {
         "open": true,
-        "width": 400
+        "loaded": true,
+        "decoded": true,
+        "width": 800,
+        "height": 800,
+        "src": "/__real-img/original_800x800.jpg?p=0",
+        "errors": []
       },
-      "longTaskTotal": 0,
-      "longTaskTotalMs": 0,
-      "continuous": null,
-      "errors": []
-    },
-    {
-      "size": "1200x1600",
-      "variant": "original",
-      "products": 20,
-      "tag": "first-page",
-      "readyMs": 288,
-      "downloadCount": 21,
-      "downloadBytes": 1081206,
-      "image": {
-        "count": 20,
-        "loaded": 20,
-        "width": 1200,
-        "height": 1600
-      },
-      "domNodes": 736,
-      "heapBeforeLightboxMB": 3.6,
-      "heapAfterLightboxMB": 4.1,
-      "lightbox": {
-        "open": true,
-        "width": 1200
-      },
-      "longTaskTotal": 0,
-      "longTaskTotalMs": 0,
-      "continuous": null,
-      "errors": []
-    },
-    {
-      "size": "1200x1600",
-      "variant": "thumb",
-      "products": 20,
-      "tag": "first-page",
-      "readyMs": 66,
-      "downloadCount": 21,
-      "downloadBytes": 219261,
-      "image": {
-        "count": 20,
-        "loaded": 20,
-        "width": 400,
-        "height": 533
-      },
-      "domNodes": 736,
-      "heapBeforeLightboxMB": 3.6,
-      "heapAfterLightboxMB": 4.1,
-      "lightbox": {
-        "open": true,
-        "width": 400
-      },
-      "longTaskTotal": 0,
-      "longTaskTotalMs": 0,
-      "continuous": null,
-      "errors": []
-    },
-    {
-      "size": "2000x3000",
-      "variant": "original",
-      "products": 20,
-      "tag": "first-page",
-      "readyMs": 228,
-      "downloadCount": 21,
-      "downloadBytes": 2962974,
-      "image": {
-        "count": 20,
-        "loaded": 20,
-        "width": 2000,
-        "height": 3000
-      },
-      "domNodes": 736,
-      "heapBeforeLightboxMB": 3.6,
-      "heapAfterLightboxMB": 4.1,
-      "lightbox": {
-        "open": true,
-        "width": 2000
-      },
-      "longTaskTotal": 0,
-      "longTaskTotalMs": 0,
-      "continuous": null,
-      "errors": []
-    },
-    {
-      "size": "2000x3000",
-      "variant": "thumb",
-      "products": 20,
-      "tag": "first-page",
-      "readyMs": 60,
-      "downloadCount": 21,
-      "downloadBytes": 237531,
-      "image": {
-        "count": 20,
-        "loaded": 20,
-        "width": 400,
-        "height": 600
-      },
-      "domNodes": 736,
-      "heapBeforeLightboxMB": 3.6,
-      "heapAfterLightboxMB": 4.1,
-      "lightbox": {
-        "open": true,
-        "width": 400
-      },
-      "longTaskTotal": 1,
-      "longTaskTotalMs": 50,
-      "continuous": null,
-      "errors": []
-    },
-    {
-      "size": "3000x2000",
-      "variant": "original",
-      "products": 20,
-      "tag": "first-page",
-      "readyMs": 214,
-      "downloadCount": 21,
-      "downloadBytes": 2870511,
-      "image": {
-        "count": 20,
-        "loaded": 20,
-        "width": 3000,
-        "height": 2000
-      },
-      "domNodes": 736,
-      "heapBeforeLightboxMB": 3.7,
       "heapAfterLightboxMB": 4.2,
+      "domNodes": 736,
+      "longTaskTotal": 0,
+      "longTaskTotalMs": 0,
+      "continuous": null,
+      "pageErrors": [],
+      "errors": [],
+      "allDecoded": true,
+      "protocolValid": true
+    },
+    {
+      "size": "1200x1600",
+      "mode": "original",
+      "tag": "first-page",
+      "products": 20,
+      "cardWallMs": 172,
+      "cardDownloadCount": 20,
+      "cardDownloadBytes": 1029720,
+      "cardRequests": [
+        "original_1200x1600.jpg",
+        "original_1200x1600.jpg",
+        "original_1200x1600.jpg",
+        "original_1200x1600.jpg",
+        "original_1200x1600.jpg",
+        "original_1200x1600.jpg",
+        "original_1200x1600.jpg",
+        "original_1200x1600.jpg",
+        "original_1200x1600.jpg",
+        "original_1200x1600.jpg",
+        "original_1200x1600.jpg",
+        "original_1200x1600.jpg",
+        "original_1200x1600.jpg",
+        "original_1200x1600.jpg",
+        "original_1200x1600.jpg",
+        "original_1200x1600.jpg",
+        "original_1200x1600.jpg",
+        "original_1200x1600.jpg",
+        "original_1200x1600.jpg",
+        "original_1200x1600.jpg"
+      ],
+      "card": {
+        "count": 20,
+        "loaded": 20,
+        "decoded": 20,
+        "errors": [],
+        "all": true,
+        "widths": [
+          1200
+        ],
+        "heights": [
+          1600
+        ],
+        "cardCssWidth": 174,
+        "imageCssWidth": 154,
+        "lightboxTargets": [
+          "/__real-img/original_1200x1600.jpg?p=0",
+          "/__real-img/original_1200x1600.jpg?p=1"
+        ]
+      },
+      "heapAfterCardMB": 3.7,
+      "lightboxWallMs": 32,
+      "lightboxDownloadCount": 1,
+      "lightboxDownloadBytes": 51486,
+      "lightboxRequests": [
+        "original_1200x1600.jpg"
+      ],
       "lightbox": {
         "open": true,
-        "width": 3000
+        "loaded": true,
+        "decoded": true,
+        "width": 1200,
+        "height": 1600,
+        "src": "/__real-img/original_1200x1600.jpg?p=0",
+        "errors": []
       },
+      "heapAfterLightboxMB": 4.2,
+      "domNodes": 736,
       "longTaskTotal": 1,
-      "longTaskTotalMs": 54,
+      "longTaskTotalMs": 52,
       "continuous": null,
-      "errors": []
+      "pageErrors": [],
+      "errors": [],
+      "allDecoded": true,
+      "protocolValid": true
+    },
+    {
+      "size": "1200x1600",
+      "mode": "variants",
+      "tag": "first-page",
+      "products": 20,
+      "cardWallMs": 66,
+      "cardDownloadCount": 20,
+      "cardDownloadBytes": 139880,
+      "cardRequests": [
+        "original_1200x1600_w400.webp",
+        "original_1200x1600_w400.webp",
+        "original_1200x1600_w400.webp",
+        "original_1200x1600_w400.webp",
+        "original_1200x1600_w400.webp",
+        "original_1200x1600_w400.webp",
+        "original_1200x1600_w400.webp",
+        "original_1200x1600_w400.webp",
+        "original_1200x1600_w400.webp",
+        "original_1200x1600_w400.webp",
+        "original_1200x1600_w400.webp",
+        "original_1200x1600_w400.webp",
+        "original_1200x1600_w400.webp",
+        "original_1200x1600_w400.webp",
+        "original_1200x1600_w400.webp",
+        "original_1200x1600_w400.webp",
+        "original_1200x1600_w400.webp",
+        "original_1200x1600_w400.webp",
+        "original_1200x1600_w400.webp",
+        "original_1200x1600_w400.webp"
+      ],
+      "card": {
+        "count": 20,
+        "loaded": 20,
+        "decoded": 20,
+        "errors": [],
+        "all": true,
+        "widths": [
+          400
+        ],
+        "heights": [
+          533
+        ],
+        "cardCssWidth": 174,
+        "imageCssWidth": 154,
+        "lightboxTargets": [
+          "/__real-img/original_1200x1600.jpg?p=0",
+          "/__real-img/original_1200x1600.jpg?p=1"
+        ]
+      },
+      "heapAfterCardMB": 3.7,
+      "lightboxWallMs": 27,
+      "lightboxDownloadCount": 1,
+      "lightboxDownloadBytes": 51486,
+      "lightboxRequests": [
+        "original_1200x1600.jpg"
+      ],
+      "lightbox": {
+        "open": true,
+        "loaded": true,
+        "decoded": true,
+        "width": 1200,
+        "height": 1600,
+        "src": "/__real-img/original_1200x1600.jpg?p=0",
+        "errors": []
+      },
+      "heapAfterLightboxMB": 4.2,
+      "domNodes": 736,
+      "longTaskTotal": 1,
+      "longTaskTotalMs": 51,
+      "continuous": null,
+      "pageErrors": [],
+      "errors": [],
+      "allDecoded": true,
+      "protocolValid": true
+    },
+    {
+      "size": "2000x3000",
+      "mode": "original",
+      "tag": "first-page",
+      "products": 20,
+      "cardWallMs": 226,
+      "cardDownloadCount": 20,
+      "cardDownloadBytes": 2821880,
+      "cardRequests": [
+        "original_2000x3000.jpg",
+        "original_2000x3000.jpg",
+        "original_2000x3000.jpg",
+        "original_2000x3000.jpg",
+        "original_2000x3000.jpg",
+        "original_2000x3000.jpg",
+        "original_2000x3000.jpg",
+        "original_2000x3000.jpg",
+        "original_2000x3000.jpg",
+        "original_2000x3000.jpg",
+        "original_2000x3000.jpg",
+        "original_2000x3000.jpg",
+        "original_2000x3000.jpg",
+        "original_2000x3000.jpg",
+        "original_2000x3000.jpg",
+        "original_2000x3000.jpg",
+        "original_2000x3000.jpg",
+        "original_2000x3000.jpg",
+        "original_2000x3000.jpg",
+        "original_2000x3000.jpg"
+      ],
+      "card": {
+        "count": 20,
+        "loaded": 20,
+        "decoded": 11,
+        "errors": [
+          {
+            "src": "/__real-img/original_2000x3000.jpg?p=11",
+            "error": "EncodingError: The source image cannot be decoded."
+          },
+          {
+            "src": "/__real-img/original_2000x3000.jpg?p=12",
+            "error": "EncodingError: The source image cannot be decoded."
+          },
+          {
+            "src": "/__real-img/original_2000x3000.jpg?p=13",
+            "error": "EncodingError: The source image cannot be decoded."
+          },
+          {
+            "src": "/__real-img/original_2000x3000.jpg?p=14",
+            "error": "EncodingError: The source image cannot be decoded."
+          },
+          {
+            "src": "/__real-img/original_2000x3000.jpg?p=15",
+            "error": "EncodingError: The source image cannot be decoded."
+          },
+          {
+            "src": "/__real-img/original_2000x3000.jpg?p=16",
+            "error": "EncodingError: The source image cannot be decoded."
+          },
+          {
+            "src": "/__real-img/original_2000x3000.jpg?p=17",
+            "error": "EncodingError: The source image cannot be decoded."
+          },
+          {
+            "src": "/__real-img/original_2000x3000.jpg?p=18",
+            "error": "EncodingError: The source image cannot be decoded."
+          },
+          {
+            "src": "/__real-img/original_2000x3000.jpg?p=19",
+            "error": "EncodingError: The source image cannot be decoded."
+          }
+        ],
+        "all": false,
+        "widths": [
+          2000
+        ],
+        "heights": [
+          3000
+        ],
+        "cardCssWidth": 174,
+        "imageCssWidth": 154,
+        "lightboxTargets": [
+          "/__real-img/original_2000x3000.jpg?p=0",
+          "/__real-img/original_2000x3000.jpg?p=1"
+        ]
+      },
+      "heapAfterCardMB": 3.7,
+      "lightboxWallMs": 40,
+      "lightboxDownloadCount": 1,
+      "lightboxDownloadBytes": 141094,
+      "lightboxRequests": [
+        "original_2000x3000.jpg"
+      ],
+      "lightbox": {
+        "open": true,
+        "loaded": true,
+        "decoded": true,
+        "width": 2000,
+        "height": 3000,
+        "src": "/__real-img/original_2000x3000.jpg?p=0",
+        "errors": []
+      },
+      "heapAfterLightboxMB": 4.2,
+      "domNodes": 736,
+      "longTaskTotal": 1,
+      "longTaskTotalMs": 52,
+      "continuous": null,
+      "pageErrors": [],
+      "errors": [
+        "card:EncodingError: The source image cannot be decoded.",
+        "card:EncodingError: The source image cannot be decoded.",
+        "card:EncodingError: The source image cannot be decoded.",
+        "card:EncodingError: The source image cannot be decoded.",
+        "card:EncodingError: The source image cannot be decoded.",
+        "card:EncodingError: The source image cannot be decoded.",
+        "card:EncodingError: The source image cannot be decoded.",
+        "card:EncodingError: The source image cannot be decoded.",
+        "card:EncodingError: The source image cannot be decoded."
+      ],
+      "allDecoded": false,
+      "protocolValid": true
+    },
+    {
+      "size": "2000x3000",
+      "mode": "variants",
+      "tag": "first-page",
+      "products": 20,
+      "cardWallMs": 75,
+      "cardDownloadCount": 20,
+      "cardDownloadBytes": 196720,
+      "cardRequests": [
+        "original_2000x3000_w400.webp",
+        "original_2000x3000_w400.webp",
+        "original_2000x3000_w400.webp",
+        "original_2000x3000_w400.webp",
+        "original_2000x3000_w400.webp",
+        "original_2000x3000_w400.webp",
+        "original_2000x3000_w400.webp",
+        "original_2000x3000_w400.webp",
+        "original_2000x3000_w400.webp",
+        "original_2000x3000_w400.webp",
+        "original_2000x3000_w400.webp",
+        "original_2000x3000_w400.webp",
+        "original_2000x3000_w400.webp",
+        "original_2000x3000_w400.webp",
+        "original_2000x3000_w400.webp",
+        "original_2000x3000_w400.webp",
+        "original_2000x3000_w400.webp",
+        "original_2000x3000_w400.webp",
+        "original_2000x3000_w400.webp",
+        "original_2000x3000_w400.webp"
+      ],
+      "card": {
+        "count": 20,
+        "loaded": 20,
+        "decoded": 20,
+        "errors": [],
+        "all": true,
+        "widths": [
+          400
+        ],
+        "heights": [
+          600
+        ],
+        "cardCssWidth": 174,
+        "imageCssWidth": 154,
+        "lightboxTargets": [
+          "/__real-img/original_2000x3000.jpg?p=0",
+          "/__real-img/original_2000x3000.jpg?p=1"
+        ]
+      },
+      "heapAfterCardMB": 3.7,
+      "lightboxWallMs": 42,
+      "lightboxDownloadCount": 1,
+      "lightboxDownloadBytes": 141094,
+      "lightboxRequests": [
+        "original_2000x3000.jpg"
+      ],
+      "lightbox": {
+        "open": true,
+        "loaded": true,
+        "decoded": true,
+        "width": 2000,
+        "height": 3000,
+        "src": "/__real-img/original_2000x3000.jpg?p=0",
+        "errors": []
+      },
+      "heapAfterLightboxMB": 4.2,
+      "domNodes": 736,
+      "longTaskTotal": 1,
+      "longTaskTotalMs": 53,
+      "continuous": null,
+      "pageErrors": [],
+      "errors": [],
+      "allDecoded": true,
+      "protocolValid": true
     },
     {
       "size": "3000x2000",
-      "variant": "thumb",
-      "products": 20,
+      "mode": "original",
       "tag": "first-page",
-      "readyMs": 66,
-      "downloadCount": 21,
-      "downloadBytes": 131796,
-      "image": {
+      "products": 20,
+      "cardWallMs": 236,
+      "cardDownloadCount": 20,
+      "cardDownloadBytes": 2733820,
+      "cardRequests": [
+        "original_3000x2000.jpg",
+        "original_3000x2000.jpg",
+        "original_3000x2000.jpg",
+        "original_3000x2000.jpg",
+        "original_3000x2000.jpg",
+        "original_3000x2000.jpg",
+        "original_3000x2000.jpg",
+        "original_3000x2000.jpg",
+        "original_3000x2000.jpg",
+        "original_3000x2000.jpg",
+        "original_3000x2000.jpg",
+        "original_3000x2000.jpg",
+        "original_3000x2000.jpg",
+        "original_3000x2000.jpg",
+        "original_3000x2000.jpg",
+        "original_3000x2000.jpg",
+        "original_3000x2000.jpg",
+        "original_3000x2000.jpg",
+        "original_3000x2000.jpg",
+        "original_3000x2000.jpg"
+      ],
+      "card": {
         "count": 20,
         "loaded": 20,
-        "width": 400,
-        "height": 266
+        "decoded": 11,
+        "errors": [
+          {
+            "src": "/__real-img/original_3000x2000.jpg?p=11",
+            "error": "EncodingError: The source image cannot be decoded."
+          },
+          {
+            "src": "/__real-img/original_3000x2000.jpg?p=12",
+            "error": "EncodingError: The source image cannot be decoded."
+          },
+          {
+            "src": "/__real-img/original_3000x2000.jpg?p=13",
+            "error": "EncodingError: The source image cannot be decoded."
+          },
+          {
+            "src": "/__real-img/original_3000x2000.jpg?p=14",
+            "error": "EncodingError: The source image cannot be decoded."
+          },
+          {
+            "src": "/__real-img/original_3000x2000.jpg?p=15",
+            "error": "EncodingError: The source image cannot be decoded."
+          },
+          {
+            "src": "/__real-img/original_3000x2000.jpg?p=16",
+            "error": "EncodingError: The source image cannot be decoded."
+          },
+          {
+            "src": "/__real-img/original_3000x2000.jpg?p=17",
+            "error": "EncodingError: The source image cannot be decoded."
+          },
+          {
+            "src": "/__real-img/original_3000x2000.jpg?p=18",
+            "error": "EncodingError: The source image cannot be decoded."
+          },
+          {
+            "src": "/__real-img/original_3000x2000.jpg?p=19",
+            "error": "EncodingError: The source image cannot be decoded."
+          }
+        ],
+        "all": false,
+        "widths": [
+          3000
+        ],
+        "heights": [
+          2000
+        ],
+        "cardCssWidth": 174,
+        "imageCssWidth": 154,
+        "lightboxTargets": [
+          "/__real-img/original_3000x2000.jpg?p=0",
+          "/__real-img/original_3000x2000.jpg?p=1"
+        ]
       },
-      "domNodes": 736,
-      "heapBeforeLightboxMB": 3.6,
-      "heapAfterLightboxMB": 4.1,
+      "heapAfterCardMB": 3.7,
+      "lightboxWallMs": 63,
+      "lightboxDownloadCount": 1,
+      "lightboxDownloadBytes": 136691,
+      "lightboxRequests": [
+        "original_3000x2000.jpg"
+      ],
       "lightbox": {
         "open": true,
-        "width": 400
+        "loaded": true,
+        "decoded": true,
+        "width": 3000,
+        "height": 2000,
+        "src": "/__real-img/original_3000x2000.jpg?p=0",
+        "errors": []
       },
+      "heapAfterLightboxMB": 4.2,
+      "domNodes": 736,
       "longTaskTotal": 1,
-      "longTaskTotalMs": 79,
+      "longTaskTotalMs": 54,
       "continuous": null,
-      "errors": []
+      "pageErrors": [],
+      "errors": [
+        "card:EncodingError: The source image cannot be decoded.",
+        "card:EncodingError: The source image cannot be decoded.",
+        "card:EncodingError: The source image cannot be decoded.",
+        "card:EncodingError: The source image cannot be decoded.",
+        "card:EncodingError: The source image cannot be decoded.",
+        "card:EncodingError: The source image cannot be decoded.",
+        "card:EncodingError: The source image cannot be decoded.",
+        "card:EncodingError: The source image cannot be decoded.",
+        "card:EncodingError: The source image cannot be decoded."
+      ],
+      "allDecoded": false,
+      "protocolValid": true
+    },
+    {
+      "size": "3000x2000",
+      "mode": "variants",
+      "tag": "first-page",
+      "products": 20,
+      "cardWallMs": 56,
+      "cardDownloadCount": 20,
+      "cardDownloadBytes": 116080,
+      "cardRequests": [
+        "original_3000x2000_w400.webp",
+        "original_3000x2000_w400.webp",
+        "original_3000x2000_w400.webp",
+        "original_3000x2000_w400.webp",
+        "original_3000x2000_w400.webp",
+        "original_3000x2000_w400.webp",
+        "original_3000x2000_w400.webp",
+        "original_3000x2000_w400.webp",
+        "original_3000x2000_w400.webp",
+        "original_3000x2000_w400.webp",
+        "original_3000x2000_w400.webp",
+        "original_3000x2000_w400.webp",
+        "original_3000x2000_w400.webp",
+        "original_3000x2000_w400.webp",
+        "original_3000x2000_w400.webp",
+        "original_3000x2000_w400.webp",
+        "original_3000x2000_w400.webp",
+        "original_3000x2000_w400.webp",
+        "original_3000x2000_w400.webp",
+        "original_3000x2000_w400.webp"
+      ],
+      "card": {
+        "count": 20,
+        "loaded": 20,
+        "decoded": 20,
+        "errors": [],
+        "all": true,
+        "widths": [
+          400
+        ],
+        "heights": [
+          267
+        ],
+        "cardCssWidth": 174,
+        "imageCssWidth": 154,
+        "lightboxTargets": [
+          "/__real-img/original_3000x2000.jpg?p=0",
+          "/__real-img/original_3000x2000.jpg?p=1"
+        ]
+      },
+      "heapAfterCardMB": 3.7,
+      "lightboxWallMs": 38,
+      "lightboxDownloadCount": 1,
+      "lightboxDownloadBytes": 136691,
+      "lightboxRequests": [
+        "original_3000x2000.jpg"
+      ],
+      "lightbox": {
+        "open": true,
+        "loaded": true,
+        "decoded": true,
+        "width": 3000,
+        "height": 2000,
+        "src": "/__real-img/original_3000x2000.jpg?p=0",
+        "errors": []
+      },
+      "heapAfterLightboxMB": 4.2,
+      "domNodes": 736,
+      "longTaskTotal": 1,
+      "longTaskTotalMs": 53,
+      "continuous": null,
+      "pageErrors": [],
+      "errors": [],
+      "allDecoded": true,
+      "protocolValid": true
     },
     {
       "size": "1200x1600",
-      "variant": "original",
-      "products": 420,
+      "mode": "original",
       "tag": "continuous",
-      "readyMs": 167,
-      "downloadCount": 421,
-      "downloadBytes": 21675606,
-      "image": {
+      "products": 420,
+      "cardWallMs": 209,
+      "cardDownloadCount": 20,
+      "cardDownloadBytes": 1029720,
+      "cardRequests": [
+        "original_1200x1600.jpg",
+        "original_1200x1600.jpg",
+        "original_1200x1600.jpg",
+        "original_1200x1600.jpg",
+        "original_1200x1600.jpg",
+        "original_1200x1600.jpg",
+        "original_1200x1600.jpg",
+        "original_1200x1600.jpg",
+        "original_1200x1600.jpg",
+        "original_1200x1600.jpg",
+        "original_1200x1600.jpg",
+        "original_1200x1600.jpg",
+        "original_1200x1600.jpg",
+        "original_1200x1600.jpg",
+        "original_1200x1600.jpg",
+        "original_1200x1600.jpg",
+        "original_1200x1600.jpg",
+        "original_1200x1600.jpg",
+        "original_1200x1600.jpg",
+        "original_1200x1600.jpg"
+      ],
+      "card": {
         "count": 20,
         "loaded": 20,
-        "width": 1200,
-        "height": 1600
+        "decoded": 20,
+        "errors": [],
+        "all": true,
+        "widths": [
+          1200
+        ],
+        "heights": [
+          1600
+        ],
+        "cardCssWidth": 174,
+        "imageCssWidth": 154,
+        "lightboxTargets": [
+          "/__real-img/original_1200x1600.jpg?p=0",
+          "/__real-img/original_1200x1600.jpg?p=1"
+        ]
       },
-      "domNodes": 739,
-      "heapBeforeLightboxMB": 4.1,
-      "heapAfterLightboxMB": 4.6,
+      "heapAfterCardMB": 4.1,
+      "lightboxWallMs": 29,
+      "lightboxDownloadCount": 1,
+      "lightboxDownloadBytes": 51486,
+      "lightboxRequests": [
+        "original_1200x1600.jpg"
+      ],
       "lightbox": {
         "open": true,
-        "width": 1200
+        "loaded": true,
+        "decoded": true,
+        "width": 1200,
+        "height": 1600,
+        "src": "/__real-img/original_1200x1600.jpg?p=0",
+        "errors": []
       },
+      "heapAfterLightboxMB": 4.6,
+      "domNodes": 739,
+      "longTaskTotal": 1,
+      "longTaskTotalMs": 55,
+      "continuous": {
+        "flips": 20,
+        "page": "21",
+        "flipRequests": 400,
+        "flipBytes": 20594400,
+        "decodeErrors": [
+          {
+            "flip": 2,
+            "error": "EncodingError: The source image cannot be decoded."
+          },
+          {
+            "flip": 3,
+            "error": "EncodingError: The source image cannot be decoded."
+          },
+          {
+            "flip": 3,
+            "error": "EncodingError: The source image cannot be decoded."
+          },
+          {
+            "flip": 3,
+            "error": "EncodingError: The source image cannot be decoded."
+          },
+          {
+            "flip": 3,
+            "error": "EncodingError: The source image cannot be decoded."
+          },
+          {
+            "flip": 3,
+            "error": "EncodingError: The source image cannot be decoded."
+          },
+          {
+            "flip": 3,
+            "error": "EncodingError: The source image cannot be decoded."
+          },
+          {
+            "flip": 3,
+            "error": "EncodingError: The source image cannot be decoded."
+          },
+          {
+            "flip": 3,
+            "error": "EncodingError: The source image cannot be decoded."
+          },
+          {
+            "flip": 3,
+            "error": "EncodingError: The source image cannot be decoded."
+          },
+          {
+            "flip": 3,
+            "error": "EncodingError: The source image cannot be decoded."
+          },
+          {
+            "flip": 3,
+            "error": "EncodingError: The source image cannot be decoded."
+          },
+          {
+            "flip": 4,
+            "error": "EncodingError: The source image cannot be decoded."
+          },
+          {
+            "flip": 4,
+            "error": "EncodingError: The source image cannot be decoded."
+          },
+          {
+            "flip": 4,
+            "error": "EncodingError: The source image cannot be decoded."
+          },
+          {
+            "flip": 4,
+            "error": "EncodingError: The source image cannot be decoded."
+          },
+          {
+            "flip": 4,
+            "error": "EncodingError: The source image cannot be decoded."
+          },
+          {
+            "flip": 4,
+            "error": "EncodingError: The source image cannot be decoded."
+          },
+          {
+            "flip": 4,
+            "error": "EncodingError: The source image cannot be decoded."
+          },
+          {
+            "flip": 4,
+            "error": "EncodingError: The source image cannot be decoded."
+          },
+          {
+            "flip": 4,
+            "error": "EncodingError: The source image cannot be decoded."
+          },
+          {
+            "flip": 4,
+            "error": "EncodingError: The source image cannot be decoded."
+          },
+          {
+            "flip": 4,
+            "error": "EncodingError: The source image cannot be decoded."
+          },
+          {
+            "flip": 4,
+            "error": "EncodingError: The source image cannot be decoded."
+          },
+          {
+            "flip": 4,
+            "error": "EncodingError: The source image cannot be decoded."
+          },
+          {
+            "flip": 4,
+            "error": "EncodingError: The source image cannot be decoded."
+          },
+          {
+            "flip": 4,
+            "error": "EncodingError: The source image cannot be decoded."
+          },
+          {
+            "flip": 6,
+            "error": "EncodingError: The source image cannot be decoded."
+          },
+          {
+            "flip": 6,
+            "error": "EncodingError: The source image cannot be decoded."
+          },
+          {
+            "flip": 6,
+            "error": "EncodingError: The source image cannot be decoded."
+          },
+          {
+            "flip": 6,
+            "error": "EncodingError: The source image cannot be decoded."
+          },
+          {
+            "flip": 6,
+            "error": "EncodingError: The source image cannot be decoded."
+          },
+          {
+            "flip": 6,
+            "error": "EncodingError: The source image cannot be decoded."
+          },
+          {
+            "flip": 6,
+            "error": "EncodingError: The source image cannot be decoded."
+          },
+          {
+            "flip": 6,
+            "error": "EncodingError: The source image cannot be decoded."
+          },
+          {
+            "flip": 6,
+            "error": "EncodingError: The source image cannot be decoded."
+          },
+          {
+            "flip": 7,
+            "error": "EncodingError: The source image cannot be decoded."
+          },
+          {
+            "flip": 7,
+            "error": "EncodingError: The source image cannot be decoded."
+          },
+          {
+            "flip": 7,
+            "error": "EncodingError: The source image cannot be decoded."
+          },
+          {
+            "flip": 9,
+            "error": "EncodingError: The source image cannot be decoded."
+          },
+          {
+            "flip": 9,
+            "error": "EncodingError: The source image cannot be decoded."
+          },
+          {
+            "flip": 9,
+            "error": "EncodingError: The source image cannot be decoded."
+          },
+          {
+            "flip": 9,
+            "error": "EncodingError: The source image cannot be decoded."
+          },
+          {
+            "flip": 9,
+            "error": "EncodingError: The source image cannot be decoded."
+          },
+          {
+            "flip": 9,
+            "error": "EncodingError: The source image cannot be decoded."
+          },
+          {
+            "flip": 9,
+            "error": "EncodingError: The source image cannot be decoded."
+          },
+          {
+            "flip": 9,
+            "error": "EncodingError: The source image cannot be decoded."
+          },
+          {
+            "flip": 10,
+            "error": "EncodingError: The source image cannot be decoded."
+          },
+          {
+            "flip": 10,
+            "error": "EncodingError: The source image cannot be decoded."
+          },
+          {
+            "flip": 10,
+            "error": "EncodingError: The source image cannot be decoded."
+          },
+          {
+            "flip": 10,
+            "error": "EncodingError: The source image cannot be decoded."
+          },
+          {
+            "flip": 12,
+            "error": "EncodingError: The source image cannot be decoded."
+          },
+          {
+            "flip": 12,
+            "error": "EncodingError: The source image cannot be decoded."
+          },
+          {
+            "flip": 12,
+            "error": "EncodingError: The source image cannot be decoded."
+          },
+          {
+            "flip": 12,
+            "error": "EncodingError: The source image cannot be decoded."
+          },
+          {
+            "flip": 12,
+            "error": "EncodingError: The source image cannot be decoded."
+          },
+          {
+            "flip": 12,
+            "error": "EncodingError: The source image cannot be decoded."
+          },
+          {
+            "flip": 12,
+            "error": "EncodingError: The source image cannot be decoded."
+          },
+          {
+            "flip": 12,
+            "error": "EncodingError: The source image cannot be decoded."
+          },
+          {
+            "flip": 12,
+            "error": "EncodingError: The source image cannot be decoded."
+          },
+          {
+            "flip": 12,
+            "error": "EncodingError: The source image cannot be decoded."
+          },
+          {
+            "flip": 12,
+            "error": "EncodingError: The source image cannot be decoded."
+          },
+          {
+            "flip": 14,
+            "error": "EncodingError: The source image cannot be decoded."
+          },
+          {
+            "flip": 14,
+            "error": "EncodingError: The source image cannot be decoded."
+          },
+          {
+            "flip": 14,
+            "error": "EncodingError: The source image cannot be decoded."
+          },
+          {
+            "flip": 14,
+            "error": "EncodingError: The source image cannot be decoded."
+          },
+          {
+            "flip": 14,
+            "error": "EncodingError: The source image cannot be decoded."
+          },
+          {
+            "flip": 14,
+            "error": "EncodingError: The source image cannot be decoded."
+          },
+          {
+            "flip": 14,
+            "error": "EncodingError: The source image cannot be decoded."
+          },
+          {
+            "flip": 14,
+            "error": "EncodingError: The source image cannot be decoded."
+          },
+          {
+            "flip": 14,
+            "error": "EncodingError: The source image cannot be decoded."
+          },
+          {
+            "flip": 14,
+            "error": "EncodingError: The source image cannot be decoded."
+          },
+          {
+            "flip": 14,
+            "error": "EncodingError: The source image cannot be decoded."
+          },
+          {
+            "flip": 14,
+            "error": "EncodingError: The source image cannot be decoded."
+          },
+          {
+            "flip": 14,
+            "error": "EncodingError: The source image cannot be decoded."
+          },
+          {
+            "flip": 15,
+            "error": "EncodingError: The source image cannot be decoded."
+          },
+          {
+            "flip": 15,
+            "error": "EncodingError: The source image cannot be decoded."
+          },
+          {
+            "flip": 15,
+            "error": "EncodingError: The source image cannot be decoded."
+          },
+          {
+            "flip": 15,
+            "error": "EncodingError: The source image cannot be decoded."
+          },
+          {
+            "flip": 15,
+            "error": "EncodingError: The source image cannot be decoded."
+          },
+          {
+            "flip": 15,
+            "error": "EncodingError: The source image cannot be decoded."
+          },
+          {
+            "flip": 17,
+            "error": "EncodingError: The source image cannot be decoded."
+          },
+          {
+            "flip": 17,
+            "error": "EncodingError: The source image cannot be decoded."
+          },
+          {
+            "flip": 17,
+            "error": "EncodingError: The source image cannot be decoded."
+          },
+          {
+            "flip": 17,
+            "error": "EncodingError: The source image cannot be decoded."
+          },
+          {
+            "flip": 17,
+            "error": "EncodingError: The source image cannot be decoded."
+          },
+          {
+            "flip": 17,
+            "error": "EncodingError: The source image cannot be decoded."
+          },
+          {
+            "flip": 17,
+            "error": "EncodingError: The source image cannot be decoded."
+          },
+          {
+            "flip": 17,
+            "error": "EncodingError: The source image cannot be decoded."
+          },
+          {
+            "flip": 17,
+            "error": "EncodingError: The source image cannot be decoded."
+          },
+          {
+            "flip": 17,
+            "error": "EncodingError: The source image cannot be decoded."
+          },
+          {
+            "flip": 19,
+            "error": "EncodingError: The source image cannot be decoded."
+          },
+          {
+            "flip": 19,
+            "error": "EncodingError: The source image cannot be decoded."
+          },
+          {
+            "flip": 19,
+            "error": "EncodingError: The source image cannot be decoded."
+          },
+          {
+            "flip": 19,
+            "error": "EncodingError: The source image cannot be decoded."
+          },
+          {
+            "flip": 19,
+            "error": "EncodingError: The source image cannot be decoded."
+          },
+          {
+            "flip": 19,
+            "error": "EncodingError: The source image cannot be decoded."
+          },
+          {
+            "flip": 19,
+            "error": "EncodingError: The source image cannot be decoded."
+          },
+          {
+            "flip": 19,
+            "error": "EncodingError: The source image cannot be decoded."
+          },
+          {
+            "flip": 19,
+            "error": "EncodingError: The source image cannot be decoded."
+          },
+          {
+            "flip": 19,
+            "error": "EncodingError: The source image cannot be decoded."
+          },
+          {
+            "flip": 19,
+            "error": "EncodingError: The source image cannot be decoded."
+          },
+          {
+            "flip": 19,
+            "error": "EncodingError: The source image cannot be decoded."
+          },
+          {
+            "flip": 20,
+            "error": "EncodingError: The source image cannot be decoded."
+          },
+          {
+            "flip": 20,
+            "error": "EncodingError: The source image cannot be decoded."
+          },
+          {
+            "flip": 20,
+            "error": "EncodingError: The source image cannot be decoded."
+          },
+          {
+            "flip": 20,
+            "error": "EncodingError: The source image cannot be decoded."
+          },
+          {
+            "flip": 20,
+            "error": "EncodingError: The source image cannot be decoded."
+          },
+          {
+            "flip": 20,
+            "error": "EncodingError: The source image cannot be decoded."
+          }
+        ],
+        "firstFlip": {
+          "count": 20,
+          "widths": [
+            1200
+          ]
+        },
+        "heapBeforeMB": 4.6,
+        "heapAfterMB": 4.8
+      },
+      "pageErrors": [],
+      "errors": [
+        "flip:EncodingError: The source image cannot be decoded.",
+        "flip:EncodingError: The source image cannot be decoded.",
+        "flip:EncodingError: The source image cannot be decoded.",
+        "flip:EncodingError: The source image cannot be decoded.",
+        "flip:EncodingError: The source image cannot be decoded.",
+        "flip:EncodingError: The source image cannot be decoded.",
+        "flip:EncodingError: The source image cannot be decoded.",
+        "flip:EncodingError: The source image cannot be decoded.",
+        "flip:EncodingError: The source image cannot be decoded.",
+        "flip:EncodingError: The source image cannot be decoded.",
+        "flip:EncodingError: The source image cannot be decoded.",
+        "flip:EncodingError: The source image cannot be decoded.",
+        "flip:EncodingError: The source image cannot be decoded.",
+        "flip:EncodingError: The source image cannot be decoded.",
+        "flip:EncodingError: The source image cannot be decoded.",
+        "flip:EncodingError: The source image cannot be decoded.",
+        "flip:EncodingError: The source image cannot be decoded.",
+        "flip:EncodingError: The source image cannot be decoded.",
+        "flip:EncodingError: The source image cannot be decoded.",
+        "flip:EncodingError: The source image cannot be decoded.",
+        "flip:EncodingError: The source image cannot be decoded.",
+        "flip:EncodingError: The source image cannot be decoded.",
+        "flip:EncodingError: The source image cannot be decoded.",
+        "flip:EncodingError: The source image cannot be decoded.",
+        "flip:EncodingError: The source image cannot be decoded.",
+        "flip:EncodingError: The source image cannot be decoded.",
+        "flip:EncodingError: The source image cannot be decoded.",
+        "flip:EncodingError: The source image cannot be decoded.",
+        "flip:EncodingError: The source image cannot be decoded.",
+        "flip:EncodingError: The source image cannot be decoded.",
+        "flip:EncodingError: The source image cannot be decoded.",
+        "flip:EncodingError: The source image cannot be decoded.",
+        "flip:EncodingError: The source image cannot be decoded.",
+        "flip:EncodingError: The source image cannot be decoded.",
+        "flip:EncodingError: The source image cannot be decoded.",
+        "flip:EncodingError: The source image cannot be decoded.",
+        "flip:EncodingError: The source image cannot be decoded.",
+        "flip:EncodingError: The source image cannot be decoded.",
+        "flip:EncodingError: The source image cannot be decoded.",
+        "flip:EncodingError: The source image cannot be decoded.",
+        "flip:EncodingError: The source image cannot be decoded.",
+        "flip:EncodingError: The source image cannot be decoded.",
+        "flip:EncodingError: The source image cannot be decoded.",
+        "flip:EncodingError: The source image cannot be decoded.",
+        "flip:EncodingError: The source image cannot be decoded.",
+        "flip:EncodingError: The source image cannot be decoded.",
+        "flip:EncodingError: The source image cannot be decoded.",
+        "flip:EncodingError: The source image cannot be decoded.",
+        "flip:EncodingError: The source image cannot be decoded.",
+        "flip:EncodingError: The source image cannot be decoded.",
+        "flip:EncodingError: The source image cannot be decoded.",
+        "flip:EncodingError: The source image cannot be decoded.",
+        "flip:EncodingError: The source image cannot be decoded.",
+        "flip:EncodingError: The source image cannot be decoded.",
+        "flip:EncodingError: The source image cannot be decoded.",
+        "flip:EncodingError: The source image cannot be decoded.",
+        "flip:EncodingError: The source image cannot be decoded.",
+        "flip:EncodingError: The source image cannot be decoded.",
+        "flip:EncodingError: The source image cannot be decoded.",
+        "flip:EncodingError: The source image cannot be decoded.",
+        "flip:EncodingError: The source image cannot be decoded.",
+        "flip:EncodingError: The source image cannot be decoded.",
+        "flip:EncodingError: The source image cannot be decoded.",
+        "flip:EncodingError: The source image cannot be decoded.",
+        "flip:EncodingError: The source image cannot be decoded.",
+        "flip:EncodingError: The source image cannot be decoded.",
+        "flip:EncodingError: The source image cannot be decoded.",
+        "flip:EncodingError: The source image cannot be decoded.",
+        "flip:EncodingError: The source image cannot be decoded.",
+        "flip:EncodingError: The source image cannot be decoded.",
+        "flip:EncodingError: The source image cannot be decoded.",
+        "flip:EncodingError: The source image cannot be decoded.",
+        "flip:EncodingError: The source image cannot be decoded.",
+        "flip:EncodingError: The source image cannot be decoded.",
+        "flip:EncodingError: The source image cannot be decoded.",
+        "flip:EncodingError: The source image cannot be decoded.",
+        "flip:EncodingError: The source image cannot be decoded.",
+        "flip:EncodingError: The source image cannot be decoded.",
+        "flip:EncodingError: The source image cannot be decoded.",
+        "flip:EncodingError: The source image cannot be decoded.",
+        "flip:EncodingError: The source image cannot be decoded.",
+        "flip:EncodingError: The source image cannot be decoded.",
+        "flip:EncodingError: The source image cannot be decoded.",
+        "flip:EncodingError: The source image cannot be decoded.",
+        "flip:EncodingError: The source image cannot be decoded.",
+        "flip:EncodingError: The source image cannot be decoded.",
+        "flip:EncodingError: The source image cannot be decoded.",
+        "flip:EncodingError: The source image cannot be decoded.",
+        "flip:EncodingError: The source image cannot be decoded.",
+        "flip:EncodingError: The source image cannot be decoded.",
+        "flip:EncodingError: The source image cannot be decoded.",
+        "flip:EncodingError: The source image cannot be decoded.",
+        "flip:EncodingError: The source image cannot be decoded.",
+        "flip:EncodingError: The source image cannot be decoded.",
+        "flip:EncodingError: The source image cannot be decoded.",
+        "flip:EncodingError: The source image cannot be decoded.",
+        "flip:EncodingError: The source image cannot be decoded.",
+        "flip:EncodingError: The source image cannot be decoded.",
+        "flip:EncodingError: The source image cannot be decoded.",
+        "flip:EncodingError: The source image cannot be decoded.",
+        "flip:EncodingError: The source image cannot be decoded.",
+        "flip:EncodingError: The source image cannot be decoded.",
+        "flip:EncodingError: The source image cannot be decoded.",
+        "flip:EncodingError: The source image cannot be decoded.",
+        "flip:EncodingError: The source image cannot be decoded.",
+        "flip:EncodingError: The source image cannot be decoded.",
+        "flip:EncodingError: The source image cannot be decoded.",
+        "flip:EncodingError: The source image cannot be decoded.",
+        "flip:EncodingError: The source image cannot be decoded."
+      ],
+      "allDecoded": false,
+      "protocolValid": true
+    },
+    {
+      "size": "1200x1600",
+      "mode": "variants",
+      "tag": "continuous",
+      "products": 420,
+      "cardWallMs": 77,
+      "cardDownloadCount": 20,
+      "cardDownloadBytes": 139880,
+      "cardRequests": [
+        "original_1200x1600_w400.webp",
+        "original_1200x1600_w400.webp",
+        "original_1200x1600_w400.webp",
+        "original_1200x1600_w400.webp",
+        "original_1200x1600_w400.webp",
+        "original_1200x1600_w400.webp",
+        "original_1200x1600_w400.webp",
+        "original_1200x1600_w400.webp",
+        "original_1200x1600_w400.webp",
+        "original_1200x1600_w400.webp",
+        "original_1200x1600_w400.webp",
+        "original_1200x1600_w400.webp",
+        "original_1200x1600_w400.webp",
+        "original_1200x1600_w400.webp",
+        "original_1200x1600_w400.webp",
+        "original_1200x1600_w400.webp",
+        "original_1200x1600_w400.webp",
+        "original_1200x1600_w400.webp",
+        "original_1200x1600_w400.webp",
+        "original_1200x1600_w400.webp"
+      ],
+      "card": {
+        "count": 20,
+        "loaded": 20,
+        "decoded": 20,
+        "errors": [],
+        "all": true,
+        "widths": [
+          400
+        ],
+        "heights": [
+          533
+        ],
+        "cardCssWidth": 174,
+        "imageCssWidth": 154,
+        "lightboxTargets": [
+          "/__real-img/original_1200x1600.jpg?p=0",
+          "/__real-img/original_1200x1600.jpg?p=1"
+        ]
+      },
+      "heapAfterCardMB": 4.2,
+      "lightboxWallMs": 33,
+      "lightboxDownloadCount": 1,
+      "lightboxDownloadBytes": 51486,
+      "lightboxRequests": [
+        "original_1200x1600.jpg"
+      ],
+      "lightbox": {
+        "open": true,
+        "loaded": true,
+        "decoded": true,
+        "width": 1200,
+        "height": 1600,
+        "src": "/__real-img/original_1200x1600.jpg?p=0",
+        "errors": []
+      },
+      "heapAfterLightboxMB": 4.7,
+      "domNodes": 739,
       "longTaskTotal": 1,
       "longTaskTotalMs": 54,
       "continuous": {
         "flips": 20,
-        "heapBeforeMB": 4.6,
-        "heapAfterMB": 4.8,
-        "page": "21"
+        "page": "21",
+        "flipRequests": 400,
+        "flipBytes": 2797600,
+        "decodeErrors": [],
+        "firstFlip": {
+          "count": 20,
+          "widths": [
+            400
+          ]
+        },
+        "heapBeforeMB": 4.7,
+        "heapAfterMB": 4.9
       },
-      "errors": []
-    },
-    {
-      "size": "1200x1600",
-      "variant": "thumb",
-      "products": 420,
-      "tag": "continuous",
-      "readyMs": 79,
-      "downloadCount": 421,
-      "downloadBytes": 4395661,
-      "image": {
-        "count": 20,
-        "loaded": 20,
-        "width": 400,
-        "height": 533
-      },
-      "domNodes": 739,
-      "heapBeforeLightboxMB": 4.1,
-      "heapAfterLightboxMB": 4.6,
-      "lightbox": {
-        "open": true,
-        "width": 400
-      },
-      "longTaskTotal": 1,
-      "longTaskTotalMs": 94,
-      "continuous": {
-        "flips": 20,
-        "heapBeforeMB": 4.6,
-        "heapAfterMB": 4.8,
-        "page": "21"
-      },
-      "errors": []
+      "pageErrors": [],
+      "errors": [],
+      "allDecoded": true,
+      "protocolValid": true
     }
   ]
 }
