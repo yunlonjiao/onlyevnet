@@ -1,4 +1,5 @@
 import {canvasToBlob} from './studio-canvas-download.js';
+import {generateBrowserThumbnailVariants} from '../shared/image-thumbnail.js';
 
 async function optimizeUploadBlob(blob){
   if(!(blob instanceof Blob)||blob.size<=600*1024)return blob;
@@ -18,9 +19,9 @@ async function optimizeUploadBlob(blob){
 
 export function createCroppedImageStore({
   cloudAvailable, getTemplateId, getProjectId, getEventName,
-  ensureCloudProjectFor, uploadCloudImage, toast, blobToDataUrl
+  ensureCloudProjectFor, uploadCloudImageAsset, uploadCloudAssetVariant, toast, blobToDataUrl
 }) {
-  return async function storeCroppedImage(blob) {
+  return async function storeCroppedImage(blob,{variant=false}={}) {
     blob=await optimizeUploadBlob(blob);
     if (cloudAvailable()) {
       try {
@@ -29,7 +30,15 @@ export function createCroppedImageStore({
           projectId: getProjectId(),
           name: getEventName()
         });
-        return await uploadCloudImage({blob, projectId: cloudProjectId});
+        const uploaded=await uploadCloudImageAsset({blob, projectId: cloudProjectId});
+        let imageThumb='';
+        if(variant&&uploaded.assetId){
+          try{
+            const generated=await generateBrowserThumbnailVariants(blob,{widths:[480],quality:.82,type:'image/webp'}),card=generated.variants[0];
+            const result=await uploadCloudAssetVariant({blob:card.blob,projectId:cloudProjectId,assetId:uploaded.assetId,width:480});imageThumb=result.url;
+          }catch(error){console.warn('[OnlyEvent card thumbnail]',error);toast('缩略图生成失败，将使用原图');}
+        }
+        return variant?{url:uploaded.url,imageThumb}:uploaded.url;
       } catch (err) {
         console.warn('[OnlyEvent image upload]', err);
         toast('云端上传失败，图片已保存在本机');

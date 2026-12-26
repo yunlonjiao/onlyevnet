@@ -5,12 +5,11 @@
     "cloud/src",
     "cloud/web"
   ],
-  "productionFileCount": 970,
+  "productionFileCount": 975,
   "experiments": [
     "experiments/backend/stats-lowcost-prototype.js",
     "experiments/media/asset-model-prototype.js",
-    "experiments/media/dedupe-prototype.js",
-    "experiments/media/image-thumbnail-prototype.js"
+    "experiments/media/dedupe-prototype.js"
   ],
   "violations": [],
   "allowedDirection": "experiments -> production public APIs only; never production -> experiments"

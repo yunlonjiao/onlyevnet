@@ -218,7 +218,7 @@ export async function deleteCloudProject(projectId){
   return api('/api/projects/'+encodeURIComponent(projectId),{method:'DELETE'});
 }
 /* Uploads an image to R2 and returns its absolute, publicly cacheable URL. */
-export async function uploadCloudImage({blob,projectId,filename='image.webp'}){
+export async function uploadCloudImageAsset({blob,projectId,filename='image.webp'}){
   const session=readCloudSession();
   if(!session)throw Object.assign(new Error('请先登录主办方账号'),{status:401});
   const form=new FormData();form.append('file',blob,filename);
@@ -229,7 +229,16 @@ export async function uploadCloudImage({blob,projectId,filename='image.webp'}){
   catch(err){if(err?.name==='AbortError')throw Object.assign(new Error('图片上传超时，请检查网络后重试'),{status:0,timeout:true});throw err}
   finally{clearTimeout(timer)}
   const data=await readJson(response);
-  return PUBLISHER_ORIGIN+data.url;
+  return {url:PUBLISHER_ORIGIN+data.url,assetId:data.assetId||''};
+}
+export async function uploadCloudImage(options){return (await uploadCloudImageAsset(options)).url}
+
+/** Upload a 480px WebP card variant for an existing cloud asset. */
+export async function uploadCloudAssetVariant({blob,projectId,assetId,width=480}){
+  const session=readCloudSession();if(!session)throw Object.assign(new Error('请先登录主办方账号'),{status:401});
+  const form=new FormData();form.append('width',String(width));form.append('file',blob,'w'+width+'.webp');
+  const response=await fetch(PUBLISHER_ORIGIN+'/api/projects/'+encodeURIComponent(projectId)+'/assets/'+encodeURIComponent(assetId)+'/variants',{method:'POST',headers:{Authorization:'Bearer '+session.token,'X-OnlyEvent-Project':projectId},body:form});
+  const data=await readJson(response);return{url:PUBLISHER_ORIGIN+data.url,assetId:data.assetId,width:data.width};
 }
 
 /** Download the current published site as a self-contained offline ZIP. */

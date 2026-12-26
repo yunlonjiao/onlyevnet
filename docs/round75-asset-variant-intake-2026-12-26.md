@@ -1,6 +1,6 @@
 # Round75 正式图片资源链路推进：480px 变体受控接入端点（2026-12-26）
 
-状态：后端正式模块/端点 + 本地 Worker 集成测试通过；**尚未接编辑器自动生成上传，默认 flag 关闭**，不是用户可见功能完成。
+状态：后端正式模块/端点 + 编辑器裁剪上传受控接线 + 本地测试通过；**`ASSET_REGISTRY` 默认关闭，480质量仍需真实画稿评审**。
 
 ## 已实现
 
@@ -24,4 +24,14 @@
 
 边界：现有原图/变体清理、发布引用转换、导出器图片路径重写、客户端裁剪上传自动生成尚未接；variants 路径目前没有进入离线归档/媒体清理，所以不能开启生产。480质量仍以之前真实画稿结论为阻断。
 
-后续（下一步）：把图像裁剪上传流程在 flag 下接入生成480→上传变体→将 imageThumb 写回字段；补客户端进度/失败回退/导出归档变体处理；仍保持灯箱原图。
+## 客户端受控接线（追加）
+
+- `studio/shared/image-thumbnail.js` 从 experiments 迁入正式共享模块（浏览器 canvas WebP 480，不修改原 Blob）；boundary 审计现为 975 production files / 3 experiment files / 0 violations。
+- `studio/publisher.js`：`uploadCloudImageAsset` 返回 `{url,assetId}`（旧 `uploadCloudImage` 仍只返回 URL，兼容其他调用）；新增 `uploadCloudAssetVariant` multipart上传至新端点。
+- 图片裁剪存储 `studio-cropped-image.js`：仅对制品主图路径 `booths.N.products.M.image` 请求 `{variant:true}`；云端开启资产返回 assetId 时，在浏览器生成480 WebP并经变体端点上传，成功返回 `{url,imageThumb}`；失败只 warning/toast并用原图，不阻断裁剪上传。非制品路径/未启用flag仍返回字符串，旧行为不变。
+- `studio-image-cropper.js`：保存制品主图时写回原图 URL，并同步设置/清空对应 `imageThumb`（若新变体失败清空旧缩略图，渲染回退原图）；单写盘一次仍由既有保存流程处理。
+- 离线归档：`archiveHtml` 现在同时识别并改写 `/media/variants/...` 到 `./assets/variants/...`，ZIP 会包含被 HTML 引用的变体字节；旧上传 key 提取/清理 `mediaKeysFromValue` 未改，避免未准备的清理链误删变体。灯箱仍用 `product.image` 原图。
+
+验证追加：offline archive tests 10 passed incl variants；typecheck editor/shared/cloud全部通过；boundary 975/3/0；未自动运行完整浏览器回归（下一步应跑裁剪上传相关回归）。仍不默认生成变体，旧项目无imageThumb仍用原图。
+
+后续：真实裁剪上传浏览器回归、缺变体/上传失败 UI 状态、清理回收对 variants 的管理、真实画稿质量评审后再决定启用。

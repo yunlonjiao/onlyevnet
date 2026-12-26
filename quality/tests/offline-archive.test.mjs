@@ -15,13 +15,14 @@ test('offline archive includes public HTML, original media bytes, rewritten rela
 });
 
 test('relative and protocol-relative media URLs are extracted and rewritten consistently',()=>{
-  const html='<img src="media/uploads/a.jpg"><img src="//cdn.example/media/uploads/b.png"><img src="https://example.com/media/uploads/c.webp"><img src="https://example.com/media/uploads/d.jpg?w=1">';
+  const html='<img src="media/uploads/a.jpg"><img src="//cdn.example/media/uploads/b.png"><img src="https://example.com/media/uploads/c.webp"><img src="https://example.com/media/uploads/d.jpg?w=1"><img src="/media/variants/p/a/w480.webp">';
   const result=archiveHtml(html);
-  assert.deepEqual([...result.mediaKeys].sort(),['uploads/a.jpg','uploads/b.png','uploads/c.webp','uploads/d.jpg']);
+  assert.deepEqual([...result.mediaKeys].sort(),['uploads/a.jpg','uploads/b.png','uploads/c.webp','uploads/d.jpg','variants/p/a/w480.webp']);
   assert.ok(result.html.includes('src="./assets/uploads/a.jpg"'));
   assert.ok(result.html.includes('src="./assets/uploads/b.png"'));
   assert.ok(result.html.includes('src="./assets/uploads/c.webp"'));
   assert.ok(result.html.includes('src="./assets/uploads/d.jpg?w=1"'));
+  assert.ok(result.html.includes('src="./assets/variants/p/a/w480.webp"'));
   assert.ok(!result.html.includes('cdn.example'));
 });
 

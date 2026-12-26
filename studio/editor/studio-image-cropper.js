@@ -149,8 +149,11 @@ async function apply(){
    const cropped=await selection.$toCanvas({width,height});
    const canvas=document.createElement('canvas');canvas.width=width;canvas.height=height;const cx=canvas.getContext('2d');cx.fillStyle='#fff';cx.fillRect(0,0,width,height);cx.drawImage(cropped,0,0,width,height);
    const blob=await canvasToBlob(canvas,'image/webp',.9);
-   const data=await storeCroppedImage(blob);
-   checkpoint();setDeep(cropContext.path,data);
+    const productImage=/^booths\.\d+\.products\.\d+\.image$/.test(cropContext.path);
+    const stored=await storeCroppedImage(blob,{variant:productImage});
+    const data=typeof stored==='string'?stored:stored.url;
+    checkpoint();setDeep(cropContext.path,data);
+    if(productImage&&typeof stored==='object')setDeep(cropContext.path.replace(/\.image$/,'.imageThumb'),stored.imageThumb||'');
    const twinPath=imageTwinPath(cropContext.path);
    if(twinPath&&!readStatePath(getState(),twinPath)){
      try{

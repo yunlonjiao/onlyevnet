@@ -6,7 +6,6 @@
 
 - `media/asset-model-prototype.js`：Asset/Variant/Reference 关系与生命周期模型，不写 D1/R2。
 - `media/dedupe-prototype.js`：同项目 content-hash 去重计划，不写 R2。
-- `media/image-thumbnail-prototype.js`：浏览器 canvas WebP 缩略图生成原型，不接上传。
 - `backend/stats-lowcost-prototype.js`：Tracker 视图统计的低成本 SQL 原型，不接 Worker。
 
 规则由 `quality/scripts/check-experiment-boundary.mjs`（`npm run boundary:check`）守卫：

@@ -15,7 +15,7 @@ try{
   const assets=[];
   for(const asset of manifest.assets){
     const result=await page.evaluate(async name=>{
-      const {generateBrowserThumbnailVariants}=await import('/experiments/media/image-thumbnail-prototype.js?v=browser-thumb-probe');
+      const {generateBrowserThumbnailVariants}=await import('/studio/shared/image-thumbnail.js?v=browser-thumb-probe');
       const blob=await (await fetch('/__browser-thumb-src/'+name)).blob(),started=performance.now();
       const generated=await generateBrowserThumbnailVariants(blob,{widths:[400,480,600,800],quality:.82,type:'image/webp'});
       const elapsedMs=performance.now()-started,variants=[];

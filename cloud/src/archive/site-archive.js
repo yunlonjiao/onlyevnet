@@ -1,8 +1,6 @@
 // Official offline archive primitives (Round70 foundation). Input must be the
 // public exported HTML only; this module never reads project drafts, account
 // data, collect private fields, or database tables.
-import {mediaKeysFromValue} from '../media/keys.js';
-
 const encoder=new TextEncoder();
 const typeFor=key=>key.endsWith('.png')?'image/png':key.endsWith('.jpg')||key.endsWith('.jpeg')?'image/jpeg':key.endsWith('.webp')?'image/webp':key.endsWith('.gif')?'image/gif':key.endsWith('.svg')?'image/svg+xml':'application/octet-stream';
 export async function sha256Hex(bytes){
@@ -12,9 +10,8 @@ export async function sha256Hex(bytes){
 }
 
 export function archiveHtml(html){
-  const keys=[...mediaKeysFromValue(html)];
-  const local=html.replace(/(?<![A-Za-z0-9_-])(?:(?:https?:)?\/\/[a-z0-9.-]+)?\/?media\/(uploads\/[a-zA-Z0-9_\/-]+\.[a-zA-Z0-9]+)/gi,'./assets/$1');
-  return{html:local,mediaKeys:keys};
+  const keys=new Set(),local=html.replace(/(?<![A-Za-z0-9_-])(?:(?:https?:)?\/\/[a-z0-9.-]+)?\/?media\/((?:uploads|variants)\/[a-zA-Z0-9_\/-]+\.[a-zA-Z0-9]+)/gi,(match,key)=>{keys.add(key);return'./assets/'+key});
+  return{html:local,mediaKeys:[...keys]};
 }
 
 export async function buildSiteArchive({html,getObject,createdAt=new Date().toISOString(),sourceName='public-export.html'}){

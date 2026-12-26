@@ -10,7 +10,7 @@ try{
   await page.goto(origin+'/studio/render.html');const rows=[];
   for(const file of files){
     const result=await page.evaluate(async name=>{
-      const {generateBrowserThumbnailVariants}=await import('/experiments/media/image-thumbnail-prototype.js?v=edge-probe');
+      const {generateBrowserThumbnailVariants}=await import('/studio/shared/image-thumbnail.js?v=edge-probe');
       const url='/__edge-img/'+name,img=new Image();img.src=url;await new Promise((resolve,reject)=>{img.onload=resolve;img.onerror=reject});
       const measure=async(blob,size,w,h)=>{const bitmap=await createImageBitmap(blob);const canvas=typeof OffscreenCanvas!=='undefined'?new OffscreenCanvas(w,h):Object.assign(document.createElement('canvas'),{width:w,height:h});const ctx=canvas.getContext('2d');ctx.drawImage(bitmap,0,0,w,h);const center=[...ctx.getImageData(Math.floor(w/2),Math.floor(h/2),1,1).data];const top=[...ctx.getImageData(Math.floor(w/2),Math.min(8,h-1),1,1).data];bitmap.close?.();return{size,center,top}};
       const originalBlob=await (await fetch(url)).blob(),generated=await generateBrowserThumbnailVariants(originalBlob,{widths:[400,480],quality:.82,type:'image/webp'}),out=[];

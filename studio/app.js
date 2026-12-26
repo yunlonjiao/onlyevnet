@@ -15,7 +15,7 @@ import {createPageNavigation} from '/studio/editor/studio-page-navigation.js';
 import {startMobileEditorRuntime} from '/studio/editor/studio-mobile-bootstrap.js';
 import {bindRendererMessages} from '/studio/editor/studio-renderer-messages.js';
 import {renderInspector,syncStudioIdentity as renderStudioIdentity} from '/studio/editor/studio-chrome.js';
-import {ensureCloudProjectFor,uploadCloudImage,PROMO_CHANNELS} from '/studio/publisher.js';
+import {ensureCloudProjectFor,uploadCloudImageAsset,uploadCloudAssetVariant,PROMO_CHANNELS} from '/studio/publisher.js';
 import {createDraftSession} from '/studio/editor/studio-draft-session.js';
 import {createStudioPublishing} from '/studio/editor/studio-publishing.js';
 import {CUSTOM_PAGE_LAYOUTS} from '/studio/editor/studio-constants.js';
@@ -110,9 +110,9 @@ function save(){saveImpl()}
 const projectStore=createProjectStore({getState:()=>state,replaceState:next=>{state=next},save,send,syncContentCounts,getEditorSession:()=>({projectId,activePage:currentPage,workspace:inspectorShell.getWorkspace(),preview:!!(desktopControls?.getPreview?.()??embedPreview),embedPreview}),getSyncState:()=>({...getCloudSyncState(),dirty:boot.hasLocalDirty()}),getPublication:()=>publishRecord});
 const storeCroppedImageImpl=createCroppedImageStore({
   cloudAvailable:cloudSyncAvailable, getTemplateId:()=>activeTemplate.id, getProjectId:()=>projectId, getEventName:()=>state.eventName,
-  ensureCloudProjectFor, uploadCloudImage, toast, blobToDataUrl
+  ensureCloudProjectFor, uploadCloudImageAsset, uploadCloudAssetVariant, toast, blobToDataUrl
 });
-async function storeCroppedImage(blob){return storeCroppedImageImpl(blob)}
+async function storeCroppedImage(blob,options){return storeCroppedImageImpl(blob,options)}
 function openItemInspector(collection,index){return ensureSelectionInspectors().then(x=>x.itemInspectorUi.open(collection,index))}
 function openProductInspector(boothIndex,productIndex,opts){return ensureSelectionInspectors().then(x=>x.productUi.product(boothIndex,productIndex,opts))}
 function openBoothProductManager(boothIndex){return ensureSelectionInspectors().then(x=>x.productUi.booth(boothIndex))}

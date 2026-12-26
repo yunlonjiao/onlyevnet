@@ -10,7 +10,7 @@ for(const [name,type] of [['chromium',chromium],['firefox',firefox],['webkit',we
     browser=await type.launch();const page=await browser.newPage();
     await page.route('**/__engine-thumb/**',route=>route.fulfill({status:200,contentType:'image/png',body:readFileSync(file)}));
     await page.goto(origin+'/studio/render.html');
-    const result=await page.evaluate(async()=>{try{const {generateBrowserThumbnailVariants}=await import('/experiments/media/image-thumbnail-prototype.js?v=engine-probe');const blob=await (await fetch('/__engine-thumb/source.png')).blob();const out=await generateBrowserThumbnailVariants(blob,{widths:[400],quality:.82,type:'image/webp'});return{ok:true,originalWidth:out.originalWidth,originalHeight:out.originalHeight,variants:out.variants.map(v=>({width:v.width,height:v.height,bytes:v.bytes,type:v.type}))}}catch(error){return{ok:false,errorName:error?.name||'',errorMessage:error?.message||String(error)}}});
+    const result=await page.evaluate(async()=>{try{const {generateBrowserThumbnailVariants}=await import('/studio/shared/image-thumbnail.js?v=engine-probe');const blob=await (await fetch('/__engine-thumb/source.png')).blob();const out=await generateBrowserThumbnailVariants(blob,{widths:[400],quality:.82,type:'image/webp'});return{ok:true,originalWidth:out.originalWidth,originalHeight:out.originalHeight,variants:out.variants.map(v=>({width:v.width,height:v.height,bytes:v.bytes,type:v.type}))}}catch(error){return{ok:false,errorName:error?.name||'',errorMessage:error?.message||String(error)}}});
     rows.push({engine:name,...result});
   }catch(error){rows.push({engine:name,ok:false,launchError:String(error?.message||error).split('\n')[0]})}finally{await browser?.close()}
 }
