@@ -22,6 +22,7 @@
     "readBackConfig": "200 with version",
     "uploadPng": "201 (staging R2 only)",
     "d1BaselineExport": "downloaded local ignored backup 20872 bytes; contains staging smoke user/project",
+    "r2ObjectBackup": "downloaded staging uploads key to local ignored file (68 bytes, sha256 431ced6916a2a21a156e38701afe55bbd7f88969fbbfc56d7fe099d47f265460), matches uploaded smoke PNG hash",
     "notTested": ["publish/visits", "backup restore into staging", "R2 restore", "rollback"]
   },
   "productionSafety": "No production deployment, migration or write was issued. Before the exact staging route was added, the existing wildcard route sent two validation GETs (/health, /admin) to production; both were read-only. Exact staging route was then added and health confirmed staging baseDomain.",
