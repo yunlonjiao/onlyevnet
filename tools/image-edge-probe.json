@@ -1,0 +1,204 @@
+{
+  "generatedBy": "quality/scripts/probe-image-edge-cases.mjs",
+  "environment": "Local headless Chromium; synthetic EXIF-orientation6 JPEG, embedded sRGB and Display-P3 fixtures; first frame only, canvas defaults to sRGB output",
+  "rows": [
+    {
+      "file": "edge_exif_orientation6_1200x800.jpg",
+      "imgNaturalWidth": 800,
+      "imgNaturalHeight": 1200,
+      "generatedOriginalWidth": 800,
+      "generatedOriginalHeight": 1200,
+      "originalPixels": {
+        "size": "original",
+        "center": [
+          32,
+          73,
+          135,
+          255
+        ],
+        "top": [
+          53,
+          197,
+          112,
+          255
+        ]
+      },
+      "variants": [
+        {
+          "width": 400,
+          "height": 600,
+          "bytes": 1890,
+          "type": "image/webp",
+          "pixels": {
+            "size": 400,
+            "center": [
+              31,
+              73,
+              134,
+              255
+            ],
+            "top": [
+              53,
+              197,
+              112,
+              255
+            ]
+          }
+        },
+        {
+          "width": 480,
+          "height": 720,
+          "bytes": 2604,
+          "type": "image/webp",
+          "pixels": {
+            "size": 480,
+            "center": [
+              31,
+              73,
+              134,
+              255
+            ],
+            "top": [
+              53,
+              197,
+              112,
+              255
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "file": "edge_srgb_patches_1200x800.png",
+      "imgNaturalWidth": 1200,
+      "imgNaturalHeight": 800,
+      "generatedOriginalWidth": 1200,
+      "generatedOriginalHeight": 800,
+      "originalPixels": {
+        "size": "original",
+        "center": [
+          204,
+          51,
+          102,
+          255
+        ],
+        "top": [
+          255,
+          59,
+          48,
+          255
+        ]
+      },
+      "variants": [
+        {
+          "width": 400,
+          "height": 267,
+          "bytes": 962,
+          "type": "image/webp",
+          "pixels": {
+            "size": 400,
+            "center": [
+              205,
+              50,
+              102,
+              255
+            ],
+            "top": [
+              255,
+              59,
+              48,
+              255
+            ]
+          }
+        },
+        {
+          "width": 480,
+          "height": 320,
+          "bytes": 996,
+          "type": "image/webp",
+          "pixels": {
+            "size": 480,
+            "center": [
+              205,
+              50,
+              102,
+              255
+            ],
+            "top": [
+              255,
+              59,
+              48,
+              255
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "file": "edge_p3_patches_1200x800.png",
+      "imgNaturalWidth": 1200,
+      "imgNaturalHeight": 800,
+      "generatedOriginalWidth": 1200,
+      "generatedOriginalHeight": 800,
+      "originalPixels": {
+        "size": "original",
+        "center": [
+          222,
+          24,
+          101,
+          255
+        ],
+        "top": [
+          255,
+          12,
+          24,
+          255
+        ]
+      },
+      "variants": [
+        {
+          "width": 400,
+          "height": 267,
+          "bytes": 1062,
+          "type": "image/webp",
+          "pixels": {
+            "size": 400,
+            "center": [
+              223,
+              24,
+              100,
+              255
+            ],
+            "top": [
+              255,
+              12,
+              24,
+              255
+            ]
+          }
+        },
+        {
+          "width": 480,
+          "height": 320,
+          "bytes": 1086,
+          "type": "image/webp",
+          "pixels": {
+            "size": 480,
+            "center": [
+              223,
+              24,
+              100,
+              255
+            ],
+            "top": [
+              255,
+              12,
+              24,
+              255
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

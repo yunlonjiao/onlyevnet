@@ -1,0 +1,187 @@
+{
+  "generatedBy": "quality/scripts/measure-browser-thumbnails.mjs",
+  "environment": "Local headless Chromium; synthetic representative fixtures; prototype module not wired to upload; timings not low-end phone benchmarks",
+  "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/140.0.7339.16 Safari/537.36",
+  "assets": [
+    {
+      "id": "quality_illustration_2400x1600.png",
+      "original": "quality_illustration_2400x1600.png",
+      "originalBytes": 7226579,
+      "originalWidth": 2400,
+      "originalHeight": 1600,
+      "elapsedMs": 150,
+      "outputTypes": [
+        "image/webp"
+      ],
+      "variants": [
+        {
+          "width": 400,
+          "file": "quality_illustration_2400x1600_browser_w400.webp",
+          "bytes": 13452,
+          "encodedWidth": 400,
+          "encodedHeight": 267,
+          "mode": "RGBA"
+        },
+        {
+          "width": 480,
+          "file": "quality_illustration_2400x1600_browser_w480.webp",
+          "bytes": 16614,
+          "encodedWidth": 480,
+          "encodedHeight": 320,
+          "mode": "RGBA"
+        },
+        {
+          "width": 600,
+          "file": "quality_illustration_2400x1600_browser_w600.webp",
+          "bytes": 23010,
+          "encodedWidth": 600,
+          "encodedHeight": 400,
+          "mode": "RGBA"
+        },
+        {
+          "width": 800,
+          "file": "quality_illustration_2400x1600_browser_w800.webp",
+          "bytes": 31478,
+          "encodedWidth": 800,
+          "encodedHeight": 533,
+          "mode": "RGBA"
+        }
+      ]
+    },
+    {
+      "id": "quality_opaque_lineart_2000x2400.png",
+      "original": "quality_opaque_lineart_2000x2400.png",
+      "originalBytes": 84924,
+      "originalWidth": 2000,
+      "originalHeight": 2400,
+      "elapsedMs": 121.4,
+      "outputTypes": [
+        "image/webp"
+      ],
+      "variants": [
+        {
+          "width": 400,
+          "file": "quality_opaque_lineart_2000x2400_browser_w400.webp",
+          "bytes": 13120,
+          "encodedWidth": 400,
+          "encodedHeight": 480,
+          "mode": "RGBA"
+        },
+        {
+          "width": 480,
+          "file": "quality_opaque_lineart_2000x2400_browser_w480.webp",
+          "bytes": 16104,
+          "encodedWidth": 480,
+          "encodedHeight": 576,
+          "mode": "RGBA"
+        },
+        {
+          "width": 600,
+          "file": "quality_opaque_lineart_2000x2400_browser_w600.webp",
+          "bytes": 22072,
+          "encodedWidth": 600,
+          "encodedHeight": 720,
+          "mode": "RGBA"
+        },
+        {
+          "width": 800,
+          "file": "quality_opaque_lineart_2000x2400_browser_w800.webp",
+          "bytes": 32220,
+          "encodedWidth": 800,
+          "encodedHeight": 960,
+          "mode": "RGBA"
+        }
+      ]
+    },
+    {
+      "id": "quality_price_text_2000x2000.png",
+      "original": "quality_price_text_2000x2000.png",
+      "originalBytes": 509206,
+      "originalWidth": 2000,
+      "originalHeight": 2000,
+      "elapsedMs": 118.6,
+      "outputTypes": [
+        "image/webp"
+      ],
+      "variants": [
+        {
+          "width": 400,
+          "file": "quality_price_text_2000x2000_browser_w400.webp",
+          "bytes": 19168,
+          "encodedWidth": 400,
+          "encodedHeight": 400,
+          "mode": "RGBA"
+        },
+        {
+          "width": 480,
+          "file": "quality_price_text_2000x2000_browser_w480.webp",
+          "bytes": 26094,
+          "encodedWidth": 480,
+          "encodedHeight": 480,
+          "mode": "RGBA"
+        },
+        {
+          "width": 600,
+          "file": "quality_price_text_2000x2000_browser_w600.webp",
+          "bytes": 37200,
+          "encodedWidth": 600,
+          "encodedHeight": 600,
+          "mode": "RGBA"
+        },
+        {
+          "width": 800,
+          "file": "quality_price_text_2000x2000_browser_w800.webp",
+          "bytes": 57360,
+          "encodedWidth": 800,
+          "encodedHeight": 800,
+          "mode": "RGBA"
+        }
+      ]
+    },
+    {
+      "id": "quality_transparent_lineart_1600x1600.png",
+      "original": "quality_transparent_lineart_1600x1600.png",
+      "originalBytes": 47504,
+      "originalWidth": 1600,
+      "originalHeight": 1600,
+      "elapsedMs": 136.4,
+      "outputTypes": [
+        "image/webp"
+      ],
+      "variants": [
+        {
+          "width": 400,
+          "file": "quality_transparent_lineart_1600x1600_browser_w400.webp",
+          "bytes": 17738,
+          "encodedWidth": 400,
+          "encodedHeight": 400,
+          "mode": "RGBA"
+        },
+        {
+          "width": 480,
+          "file": "quality_transparent_lineart_1600x1600_browser_w480.webp",
+          "bytes": 38378,
+          "encodedWidth": 480,
+          "encodedHeight": 480,
+          "mode": "RGBA"
+        },
+        {
+          "width": 600,
+          "file": "quality_transparent_lineart_1600x1600_browser_w600.webp",
+          "bytes": 34438,
+          "encodedWidth": 600,
+          "encodedHeight": 600,
+          "mode": "RGBA"
+        },
+        {
+          "width": 800,
+          "file": "quality_transparent_lineart_1600x1600_browser_w800.webp",
+          "bytes": 30298,
+          "encodedWidth": 800,
+          "encodedHeight": 800,
+          "mode": "RGBA"
+        }
+      ]
+    }
+  ]
+}

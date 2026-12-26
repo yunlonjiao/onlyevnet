@@ -6,7 +6,7 @@ import {pruneVisitorObjectState} from '../../studio/shared/visitor-object-contra
 test('image use contract keeps originals for lightbox/backup and uses a derivative only for cards',()=>{
   const product={image:'https://cdn.test/original.png',imageThumb:'https://cdn.test/w400.webp'};
   assert.equal(IMAGE_USES['product-card'].kind,'derived');
-  assert.deepEqual(IMAGE_USES['product-card'].widths,[400,800]);
+  assert.deepEqual(IMAGE_USES['product-card'].widths,[400,480,800]);
   assert.equal(IMAGE_USES['product-card'].fallback,'original');
   assert.equal(IMAGE_USES.lightbox.kind,'original');
   assert.equal(IMAGE_USES['project-backup'].kind,'original');
@@ -17,7 +17,8 @@ test('image use contract keeps originals for lightbox/backup and uses a derivati
   assert.equal(imageForUse('project-backup',product),product.image);
   assert.equal(imageWidthForViewport('product-card',154,2),400);
   assert.equal(imageWidthForViewport('product-card',204,1),400);
-  assert.equal(imageWidthForViewport('product-card',204,2),800);
+  assert.equal(imageWidthForViewport('product-card',204,2),480);
+  assert.equal(imageWidthForViewport('product-card',204,3),800);
   assert.equal(imageWidthForViewport('lightbox',204,3),null);
   assert.equal(imageWidthForViewport('project-backup',204,3),null);
 });

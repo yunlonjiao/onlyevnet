@@ -1,0 +1,510 @@
+{
+  "generatedBy": "quality/scripts/measure-image-size-options.mjs",
+  "scope": "Local headless Chromium, same 2000×3000 synthetic original, actual page-only product cards, 20 unique URLs per run; variants generated offline Pillow q82. Timings are one local run, not real-device benchmarks.",
+  "layout": {
+    "mobile": {
+      "viewport": 390,
+      "deviceScaleFactor": 2
+    },
+    "desktop": {
+      "viewport": 1440,
+      "deviceScaleFactor": 2
+    }
+  },
+  "rows": [
+    {
+      "width": 400,
+      "mobile": {
+        "width": 400,
+        "viewport": {
+          "width": 390,
+          "height": 844
+        },
+        "dpr": 2,
+        "devicePixelRatio": 2,
+        "requested": 20,
+        "bytes": 196720,
+        "wallMs": 100,
+        "result": {
+          "count": 20,
+          "decoded": 20,
+          "widths": [
+            400
+          ],
+          "heights": [
+            600
+          ],
+          "errors": [],
+          "imageCssWidth": 154,
+          "cardCssWidth": 174
+        },
+        "pageErrors": []
+      },
+      "desktop": {
+        "width": 400,
+        "viewport": {
+          "width": 1440,
+          "height": 900
+        },
+        "dpr": 2,
+        "devicePixelRatio": 2,
+        "requested": 20,
+        "bytes": 196720,
+        "wallMs": 75,
+        "result": {
+          "count": 20,
+          "decoded": 20,
+          "widths": [
+            400
+          ],
+          "heights": [
+            600
+          ],
+          "errors": [],
+          "imageCssWidth": 204,
+          "cardCssWidth": 224
+        },
+        "pageErrors": []
+      }
+    },
+    {
+      "width": 480,
+      "mobile": {
+        "width": 480,
+        "viewport": {
+          "width": 390,
+          "height": 844
+        },
+        "dpr": 2,
+        "devicePixelRatio": 2,
+        "requested": 20,
+        "bytes": 234440,
+        "wallMs": 89,
+        "result": {
+          "count": 20,
+          "decoded": 20,
+          "widths": [
+            480
+          ],
+          "heights": [
+            720
+          ],
+          "errors": [],
+          "imageCssWidth": 154,
+          "cardCssWidth": 174
+        },
+        "pageErrors": []
+      },
+      "desktop": {
+        "width": 480,
+        "viewport": {
+          "width": 1440,
+          "height": 900
+        },
+        "dpr": 2,
+        "devicePixelRatio": 2,
+        "requested": 20,
+        "bytes": 234440,
+        "wallMs": 82,
+        "result": {
+          "count": 20,
+          "decoded": 20,
+          "widths": [
+            480
+          ],
+          "heights": [
+            720
+          ],
+          "errors": [],
+          "imageCssWidth": 204,
+          "cardCssWidth": 224
+        },
+        "pageErrors": []
+      }
+    },
+    {
+      "width": 600,
+      "mobile": {
+        "width": 600,
+        "viewport": {
+          "width": 390,
+          "height": 844
+        },
+        "dpr": 2,
+        "devicePixelRatio": 2,
+        "requested": 20,
+        "bytes": 287040,
+        "wallMs": 99,
+        "result": {
+          "count": 20,
+          "decoded": 20,
+          "widths": [
+            600
+          ],
+          "heights": [
+            900
+          ],
+          "errors": [],
+          "imageCssWidth": 154,
+          "cardCssWidth": 174
+        },
+        "pageErrors": []
+      },
+      "desktop": {
+        "width": 600,
+        "viewport": {
+          "width": 1440,
+          "height": 900
+        },
+        "dpr": 2,
+        "devicePixelRatio": 2,
+        "requested": 20,
+        "bytes": 287040,
+        "wallMs": 97,
+        "result": {
+          "count": 20,
+          "decoded": 20,
+          "widths": [
+            600
+          ],
+          "heights": [
+            900
+          ],
+          "errors": [],
+          "imageCssWidth": 204,
+          "cardCssWidth": 224
+        },
+        "pageErrors": []
+      }
+    },
+    {
+      "width": 800,
+      "mobile": {
+        "width": 800,
+        "viewport": {
+          "width": 390,
+          "height": 844
+        },
+        "dpr": 2,
+        "devicePixelRatio": 2,
+        "requested": 20,
+        "bytes": 387040,
+        "wallMs": 138,
+        "result": {
+          "count": 20,
+          "decoded": 20,
+          "widths": [
+            800
+          ],
+          "heights": [
+            1200
+          ],
+          "errors": [],
+          "imageCssWidth": 154,
+          "cardCssWidth": 174
+        },
+        "pageErrors": []
+      },
+      "desktop": {
+        "width": 800,
+        "viewport": {
+          "width": 1440,
+          "height": 900
+        },
+        "dpr": 2,
+        "devicePixelRatio": 2,
+        "requested": 20,
+        "bytes": 387040,
+        "wallMs": 132,
+        "result": {
+          "count": 20,
+          "decoded": 20,
+          "widths": [
+            800
+          ],
+          "heights": [
+            1200
+          ],
+          "errors": [],
+          "imageCssWidth": 204,
+          "cardCssWidth": 224
+        },
+        "pageErrors": []
+      }
+    }
+  ],
+  "qualityRows": [
+    {
+      "id": "quality_illustration_2400x1600.png",
+      "file": "quality_illustration_2400x1600_w400.webp",
+      "originalBytes": 7226579,
+      "variantBytes": 13392,
+      "byteRatio": 0.0019,
+      "originalWidth": 2400,
+      "originalHeight": 1600,
+      "variantWidth": 400,
+      "variantHeight": 267,
+      "aspectErrorPx": 2.996,
+      "psnrDbVsDownscaledOriginal": 34.31,
+      "hasTransparency": false,
+      "alphaMeanAbsDiff": 0,
+      "originalOpaqueFraction": 1,
+      "variantOpaqueFraction": 1
+    },
+    {
+      "id": "quality_illustration_2400x1600.png",
+      "file": "quality_illustration_2400x1600_w480.webp",
+      "originalBytes": 7226579,
+      "variantBytes": 17104,
+      "byteRatio": 0.0024,
+      "originalWidth": 2400,
+      "originalHeight": 1600,
+      "variantWidth": 480,
+      "variantHeight": 320,
+      "aspectErrorPx": 0,
+      "psnrDbVsDownscaledOriginal": 34.97,
+      "hasTransparency": false,
+      "alphaMeanAbsDiff": 0,
+      "originalOpaqueFraction": 1,
+      "variantOpaqueFraction": 1
+    },
+    {
+      "id": "quality_illustration_2400x1600.png",
+      "file": "quality_illustration_2400x1600_w600.webp",
+      "originalBytes": 7226579,
+      "variantBytes": 22978,
+      "byteRatio": 0.0032,
+      "originalWidth": 2400,
+      "originalHeight": 1600,
+      "variantWidth": 600,
+      "variantHeight": 400,
+      "aspectErrorPx": 0,
+      "psnrDbVsDownscaledOriginal": 34.95,
+      "hasTransparency": false,
+      "alphaMeanAbsDiff": 0,
+      "originalOpaqueFraction": 1,
+      "variantOpaqueFraction": 1
+    },
+    {
+      "id": "quality_illustration_2400x1600.png",
+      "file": "quality_illustration_2400x1600_w800.webp",
+      "originalBytes": 7226579,
+      "variantBytes": 32534,
+      "byteRatio": 0.0045,
+      "originalWidth": 2400,
+      "originalHeight": 1600,
+      "variantWidth": 800,
+      "variantHeight": 533,
+      "aspectErrorPx": 1.501,
+      "psnrDbVsDownscaledOriginal": 36.25,
+      "hasTransparency": false,
+      "alphaMeanAbsDiff": 0,
+      "originalOpaqueFraction": 1,
+      "variantOpaqueFraction": 1
+    },
+    {
+      "id": "quality_opaque_lineart_2000x2400.png",
+      "file": "quality_opaque_lineart_2000x2400_w400.webp",
+      "originalBytes": 84924,
+      "variantBytes": 13018,
+      "byteRatio": 0.1533,
+      "originalWidth": 2000,
+      "originalHeight": 2400,
+      "variantWidth": 400,
+      "variantHeight": 480,
+      "aspectErrorPx": 0,
+      "psnrDbVsDownscaledOriginal": 44.71,
+      "hasTransparency": false,
+      "alphaMeanAbsDiff": 0,
+      "originalOpaqueFraction": 1,
+      "variantOpaqueFraction": 1
+    },
+    {
+      "id": "quality_opaque_lineart_2000x2400.png",
+      "file": "quality_opaque_lineart_2000x2400_w480.webp",
+      "originalBytes": 84924,
+      "variantBytes": 16108,
+      "byteRatio": 0.1897,
+      "originalWidth": 2000,
+      "originalHeight": 2400,
+      "variantWidth": 480,
+      "variantHeight": 576,
+      "aspectErrorPx": 0,
+      "psnrDbVsDownscaledOriginal": 44.9,
+      "hasTransparency": false,
+      "alphaMeanAbsDiff": 0,
+      "originalOpaqueFraction": 1,
+      "variantOpaqueFraction": 1
+    },
+    {
+      "id": "quality_opaque_lineart_2000x2400.png",
+      "file": "quality_opaque_lineart_2000x2400_w600.webp",
+      "originalBytes": 84924,
+      "variantBytes": 22178,
+      "byteRatio": 0.2612,
+      "originalWidth": 2000,
+      "originalHeight": 2400,
+      "variantWidth": 600,
+      "variantHeight": 720,
+      "aspectErrorPx": 0,
+      "psnrDbVsDownscaledOriginal": 45.34,
+      "hasTransparency": false,
+      "alphaMeanAbsDiff": 0,
+      "originalOpaqueFraction": 1,
+      "variantOpaqueFraction": 1
+    },
+    {
+      "id": "quality_opaque_lineart_2000x2400.png",
+      "file": "quality_opaque_lineart_2000x2400_w800.webp",
+      "originalBytes": 84924,
+      "variantBytes": 32970,
+      "byteRatio": 0.3882,
+      "originalWidth": 2000,
+      "originalHeight": 2400,
+      "variantWidth": 800,
+      "variantHeight": 960,
+      "aspectErrorPx": 0,
+      "psnrDbVsDownscaledOriginal": 45.93,
+      "hasTransparency": false,
+      "alphaMeanAbsDiff": 0,
+      "originalOpaqueFraction": 1,
+      "variantOpaqueFraction": 1
+    },
+    {
+      "id": "quality_price_text_2000x2000.png",
+      "file": "quality_price_text_2000x2000_w400.webp",
+      "originalBytes": 509206,
+      "variantBytes": 19526,
+      "byteRatio": 0.0383,
+      "originalWidth": 2000,
+      "originalHeight": 2000,
+      "variantWidth": 400,
+      "variantHeight": 400,
+      "aspectErrorPx": 0,
+      "psnrDbVsDownscaledOriginal": 37.85,
+      "hasTransparency": false,
+      "alphaMeanAbsDiff": 0,
+      "originalOpaqueFraction": 1,
+      "variantOpaqueFraction": 1
+    },
+    {
+      "id": "quality_price_text_2000x2000.png",
+      "file": "quality_price_text_2000x2000_w480.webp",
+      "originalBytes": 509206,
+      "variantBytes": 26590,
+      "byteRatio": 0.0522,
+      "originalWidth": 2000,
+      "originalHeight": 2000,
+      "variantWidth": 480,
+      "variantHeight": 480,
+      "aspectErrorPx": 0,
+      "psnrDbVsDownscaledOriginal": 38.52,
+      "hasTransparency": false,
+      "alphaMeanAbsDiff": 0,
+      "originalOpaqueFraction": 1,
+      "variantOpaqueFraction": 1
+    },
+    {
+      "id": "quality_price_text_2000x2000.png",
+      "file": "quality_price_text_2000x2000_w600.webp",
+      "originalBytes": 509206,
+      "variantBytes": 38120,
+      "byteRatio": 0.0749,
+      "originalWidth": 2000,
+      "originalHeight": 2000,
+      "variantWidth": 600,
+      "variantHeight": 600,
+      "aspectErrorPx": 0,
+      "psnrDbVsDownscaledOriginal": 38.97,
+      "hasTransparency": false,
+      "alphaMeanAbsDiff": 0,
+      "originalOpaqueFraction": 1,
+      "variantOpaqueFraction": 1
+    },
+    {
+      "id": "quality_price_text_2000x2000.png",
+      "file": "quality_price_text_2000x2000_w800.webp",
+      "originalBytes": 509206,
+      "variantBytes": 60540,
+      "byteRatio": 0.1189,
+      "originalWidth": 2000,
+      "originalHeight": 2000,
+      "variantWidth": 800,
+      "variantHeight": 800,
+      "aspectErrorPx": 0,
+      "psnrDbVsDownscaledOriginal": 39.57,
+      "hasTransparency": false,
+      "alphaMeanAbsDiff": 0,
+      "originalOpaqueFraction": 1,
+      "variantOpaqueFraction": 1
+    },
+    {
+      "id": "quality_transparent_lineart_1600x1600.png",
+      "file": "quality_transparent_lineart_1600x1600_w400.webp",
+      "originalBytes": 47504,
+      "variantBytes": 31678,
+      "byteRatio": 0.6668,
+      "originalWidth": 1600,
+      "originalHeight": 1600,
+      "variantWidth": 400,
+      "variantHeight": 400,
+      "aspectErrorPx": 0,
+      "psnrDbVsDownscaledOriginal": 31.51,
+      "hasTransparency": true,
+      "alphaMeanAbsDiff": 0,
+      "originalOpaqueFraction": 0.04026,
+      "variantOpaqueFraction": 0.04026
+    },
+    {
+      "id": "quality_transparent_lineart_1600x1600.png",
+      "file": "quality_transparent_lineart_1600x1600_w480.webp",
+      "originalBytes": 47504,
+      "variantBytes": 40570,
+      "byteRatio": 0.854,
+      "originalWidth": 1600,
+      "originalHeight": 1600,
+      "variantWidth": 480,
+      "variantHeight": 480,
+      "aspectErrorPx": 0,
+      "psnrDbVsDownscaledOriginal": 32.23,
+      "hasTransparency": true,
+      "alphaMeanAbsDiff": 0,
+      "originalOpaqueFraction": 0.04504,
+      "variantOpaqueFraction": 0.04504
+    },
+    {
+      "id": "quality_transparent_lineart_1600x1600.png",
+      "file": "quality_transparent_lineart_1600x1600_w600.webp",
+      "originalBytes": 47504,
+      "variantBytes": 51198,
+      "byteRatio": 1.0778,
+      "originalWidth": 1600,
+      "originalHeight": 1600,
+      "variantWidth": 600,
+      "variantHeight": 600,
+      "aspectErrorPx": 0,
+      "psnrDbVsDownscaledOriginal": 33.27,
+      "hasTransparency": true,
+      "alphaMeanAbsDiff": 0,
+      "originalOpaqueFraction": 0.05083,
+      "variantOpaqueFraction": 0.05083
+    },
+    {
+      "id": "quality_transparent_lineart_1600x1600.png",
+      "file": "quality_transparent_lineart_1600x1600_w800.webp",
+      "originalBytes": 47504,
+      "variantBytes": 55776,
+      "byteRatio": 1.1741,
+      "originalWidth": 1600,
+      "originalHeight": 1600,
+      "variantWidth": 800,
+      "variantHeight": 800,
+      "aspectErrorPx": 0,
+      "psnrDbVsDownscaledOriginal": 34.8,
+      "hasTransparency": true,
+      "alphaMeanAbsDiff": 0,
+      "originalOpaqueFraction": 0.05675,
+      "variantOpaqueFraction": 0.05675
+    }
+  ]
+}

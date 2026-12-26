@@ -2,7 +2,7 @@
 // fallback rules, not an upload policy: existing originals stay untouched and
 // missing derivatives always fall back to the original URL.
 export const IMAGE_USES=Object.freeze({
-  'product-card':Object.freeze({kind:'derived',widths:[400,800],source:'original',fallback:'original',preserveAspect:true,usage:'制品目录卡片缩略图；不用于阅读细小文字'}),
+  'product-card':Object.freeze({kind:'derived',widths:[400,480,800],source:'original',fallback:'original',preserveAspect:true,usage:'制品目录卡片缩略图；实测桌面DPR2用480足够，400用于移动/DPR1，800仅高DPR；不用于阅读细小文字'}),
   'booth-logo':Object.freeze({kind:'derived',widths:[96,192],source:'original',fallback:'original',preserveAspect:true,usage:'摊位标识；按显示尺寸和设备像素比选择'}),
   'product-detail':Object.freeze({kind:'medium-preview',widths:[800,1200],source:'original',fallback:'original',preserveAspect:true,usage:'详情弹窗中等预览，正式中图生成后再接入'}),
   'lightbox':Object.freeze({kind:'original',widths:[],source:'original',fallback:'none',preserveAspect:true,usage:'高清灯箱必须使用原图，禁止降级到缩略图'}),
