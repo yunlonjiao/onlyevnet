@@ -8,14 +8,14 @@
 |---|---|---|
 | 页面标题/描述/canonical | **已有** | `studio/renderer/export-document.js` 使用 `seo.pageTitle/metaDescription/canonical` |
 | Open Graph 标题/描述/图片 | **已有基础** | 输出 og:type/title/description/image/url；ogImage 默认 seo.ogImage→heroImage→mobileHeroImage |
-| Twitter/X card | 未发现专门 `twitter:card` 输出；待核验平台抓取兼容 | 可后续补，不需新规则 |
+| Twitter/X card | **已补基础输出（2026-12-27）**：`twitter:card` 有图时 summary_large_image、无图 summary，及 twitter:title/description/image；同时补 `og:site_name=OnlyEvent` | 仍需真实公开 URL 的爬虫预览验收；没有改分享设置字段 |
 | 分享面板 | **已有** | `studio/editor/studio-share-dialog.js` / html，可复制链接、设置 SEO |
 | 活动网站二维码 | **已实现并可下载 SVG** | `studio-qr.js`、vendor/qrcode.js、`shareQrSave` 下载 `<活动名>-二维码.svg` |
 | 渠道推广参数 | **已有基础** | tracker 从 `?from=` 取渠道；后台统计渠道/设备/点击；分享面板能力需进一步核实每个渠道链接是否自动带参 |
 | 社交分享封面自动生成 | **有默认回退图**；没有自动作图/裁切 | 需确保分享图绝对 URL、尺寸、合法格式；OG image 为空时可能无图 |
 | 活动结束状态 SEO/分享 | 状态类已有；具体 ended meta 未核验 | 后续补分享摘要与 ended 文案审核 |
 
-**结论：不是从零建 SEO，主要补 Twitter card、分享图绝对 URL/默认美术、二维码视觉与渠道短链体验。**
+**结论：不是从零建 SEO；基础 Twitter card 输出已补，后续仍需检查分享图绝对 URL/默认美术、二维码视觉与渠道短链体验。**
 
 ## 主办方批量操作
 

@@ -16,7 +16,12 @@ export function visitorDocument({state,clone,eventStatus,guideLabel,previewStyle
       '<meta property="og:title" content="'+esc(ogTitle)+'">',
       ogDescription?'<meta property="og:description" content="'+esc(ogDescription)+'">':'',
       ogImage?'<meta property="og:image" content="'+esc(ogImage)+'">':'',
-      canonical?'<meta property="og:url" content="'+esc(canonical)+'">':''
+      canonical?'<meta property="og:url" content="'+esc(canonical)+'">':'',
+      '<meta property="og:site_name" content="OnlyEvent">',
+      '<meta name="twitter:card" content="'+(ogImage?'summary_large_image':'summary')+'">',
+      '<meta name="twitter:title" content="'+esc(ogTitle)+'">',
+      ogDescription?'<meta name="twitter:description" content="'+esc(ogDescription)+'">':'',
+      ogImage?'<meta name="twitter:image" content="'+esc(ogImage)+'">':''
     ].join('');
     const bodyAttrs=state.presentationProfile?.guestHome===true?' data-oe-template="'+esc(state.templateId||'')+'" data-oe-hero-mode="wide"':'';
     // The static HTML already carries the core event content and SEO metadata.
