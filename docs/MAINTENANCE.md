@@ -11,7 +11,8 @@
 - `quality/`：自动测试、性能/架构守卫、质量脚本（不是产品依赖）。
 - `experiments/`：尚未接线原型；正式源码禁止 import（`npm run boundary:check`）。
 - `docs/archive/`：过期历史报告；`docs/round*` 为阶段记录，不覆盖当前架构文档。
-- 完整可编辑项目备份与公开离线网站的区别、拟议格式见 `docs/editable-project-backup-design-2026-12-26.md`（设计未实现）。
+- 完整可编辑项目备份客户端 ZIP 初版已实现，格式/恢复边界/大型项目限制见 `docs/editable-project-backup-design-2026-12-26.md`；大型逐资源 IndexedDB 恢复仍未实现。
+- 当前真实生产/staging 状态、已验证恢复项与未完成项见 `docs/ENVIRONMENTS.md`；源码交付安全见 `docs/SOURCE-DELIVERY.md`。
 
 依赖方向：templates → shared/renderer；studio/visitor → shared；cloud services → media/projects/sites repositories；experiments → production public APIs only。
 
