@@ -33,3 +33,5 @@
 **后续（Round98）**：统计卡片和 CSV 报告新增“昨天（次）”，直接取现有近30天序列倒数第二天，不新增埋点/查询/写入；`admin-stats.spec.mjs` 4 passed、CSV单测通过。自定义日期范围、渠道对比表和内容热度排行仍未实现。
 
 **后续（2026-12-27 数据契约）**：`GET /api/projects/:id/stats` 向后兼容追加 `yesterday` 与 `comparison`：今日/昨日 delta、最近7天/此前7天 current/previous/delta、last30DirectViews（last30减去带渠道标签访问，最低0）。完全由现有连续30天序列和渠道聚合派生，没有新增SQL/埋点/写入；前端/CSV可继续用原字段。自定义日期范围、渠道占比和热度排行仍未实现。
+
+**后续（统计范围查询）**：`GET /api/projects/:id/stats?from=YYYY-MM-DD&to=YYYY-MM-DD` 支持最多366天的闭区间；无参数继续保持最近30天。日期校验为真实日历日、开始不晚于结束；连续自然日补零，结束日可为历史日期。查询增加 `range:{from,to,days}`。`today` 在自定义范围内是结束日计数，`last7/last30` 是所选范围末段；`total` 仍为活动累计。后台日期选择器/对比图界面未做。

@@ -57,7 +57,17 @@ export function siteTracker(slug){
 export async function projectStats(req,env,pid){
   const p=await ownedProject(req,env,pid);
   const link=await env.DB.prepare('SELECT s.id,s.slug,s.status FROM project_sites ps JOIN sites s ON s.id=ps.site_id WHERE ps.project_id=?').bind(pid).first();
-  const days=[];for(let i=29;i>=0;i--)days.push({day:chinaDay(Date.now()-i*86400000),views:0});
+  const params=new URL(req.url).searchParams,from=params.get('from'),to=params.get('to');
+  let end=chinaDay(),length=30;
+  if(from||to){
+    const valid=value=>/^\d{4}-\d{2}-\d{2}$/.test(value||'')&&new Date(Date.parse(value+'T00:00:00Z')).toISOString().slice(0,10)===value;
+    const start=from||to,endValue=to||chinaDay();
+    if(!valid(start)||!valid(endValue)||start>endValue)return json({ok:false,error:'统计日期范围无效，请使用 YYYY-MM-DD 且开始日期不晚于结束日期。'},400);
+    const count=Math.round((Date.parse(endValue+'T00:00:00Z')-Date.parse(start+'T00:00:00Z'))/86400000)+1;
+    if(count>366)return json({ok:false,error:'统计日期范围最多支持366天。'},400);
+    length=count;end=endValue;
+  }
+  const days=[],endMs=Date.parse(end+'T00:00:00Z');for(let i=length-1;i>=0;i--)days.push({day:new Date(endMs-i*86400000).toISOString().slice(0,10),views:0});
   if(!link)return json({ok:true,published:false,name:p.name,days,today:0,last7:0,last30:0,total:0,channels:[],devices:['mobile','tablet','desktop'].map(device=>({device,views:0})),clicks:{booth:[],product:[],ticket:[]}});
   const {results=[]}=await env.DB.prepare('SELECT day,views FROM site_stats WHERE site_id=? AND day>=?').bind(link.id,days[0].day).all();
   const byDay=new Map(results.map(r=>[r.day,Number(r.views)||0]));for(const d of days)d.views=byDay.get(d.day)||0;
@@ -89,5 +99,5 @@ export async function projectStats(req,env,pid){
     clicks[target]?.push({key,label:label||key,views:Number(views)||0});
   }
   const today=days[days.length-1].views,yesterday=days.length>1?days[days.length-2].views:0,last7=sum(days.slice(-7)),previous7=sum(days.slice(-14,-7)),last30=sum(days),tagged=channels.reduce((total,channel)=>total+channel.views,0);
-  return json({ok:true,published:link.status!=='paused',name:p.name,slug:link.slug,days,today,yesterday,last7,last30,total:Number(total?.n)||0,channels,devices,clicks,comparison:{yesterday:{current:today,previous:yesterday,delta:today-yesterday},last7:{current:last7,previous:previous7,delta:last7-previous7},last30DirectViews:Math.max(0,last30-tagged)}});
+  return json({ok:true,published:link.status!=='paused',name:p.name,slug:link.slug,range:{from:days[0].day,to:days[days.length-1].day,days:days.length},days,today,yesterday,last7,last30,total:Number(total?.n)||0,channels,devices,clicks,comparison:{yesterday:{current:today,previous:yesterday,delta:today-yesterday},last7:{current:last7,previous:previous7,delta:last7-previous7},last30DirectViews:Math.max(0,last30-tagged)}});
 }
