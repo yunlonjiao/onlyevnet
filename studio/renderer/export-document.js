@@ -7,7 +7,8 @@ export function visitorDocument({state,clone,eventStatus,guideLabel,previewStyle
     const canonical=String(seo.canonical||'').trim();
     const ogTitle=String(seo.ogTitle||title).trim();
     const ogDescription=String(seo.ogDescription||description).trim();
-    const ogImage=String(seo.ogImage||state.heroImage||state.mobileHeroImage||'').trim();
+    const cover=/^0[1-8]-/.test(String(state.templateId||''))?'/admin/covers/template-'+String(state.templateId).slice(0,2)+'.png':'';
+    const ogImage=String(seo.ogImage||state.heroImage||state.mobileHeroImage||cover||'').trim();
     const meta=[
       '<title>'+esc(title)+'</title>',
       description?'<meta name="description" content="'+esc(description)+'">':'',

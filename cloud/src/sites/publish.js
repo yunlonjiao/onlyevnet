@@ -17,6 +17,13 @@ import { RESERVED_SUBDOMAINS } from './host.js';
 import { linkStateAssetReferences,replaceStateAssetReferences } from '../media/asset-references.js';
 export { MAX_SITE_HTML_BYTES };
 
+export function absoluteSocialMetadata(html,siteUrl,assetBase=siteUrl){
+  const absolute=value=>{try{return new URL(value,value.startsWith('/admin/')?assetBase:siteUrl).href}catch{return value}};
+  return String(html)
+    .replace(/(<meta\s+(?:property|name)="(?:og:image|og:url|twitter:image)"\s+content=")([^"]*)(")/gi,(_,before,value,after)=>value&&!value.startsWith('data:')?before+absolute(value)+after:_)
+    .replace(/(<link\s+rel="canonical"\s+href=")([^"]*)(")/gi,(_,before,value,after)=>before+absolute(value)+after);
+}
+
 export function createSite(req, env) {
   return publish(req, env, null);
 }
@@ -55,9 +62,10 @@ async function publish(req, env, siteId) {
   const replacePage = !current || current.status==='paused' || body.html !== undefined;
   const key = replacePage ? 'sites/' + targetId + '/' + id('page') + '.html' : current.object_key;
   let size = current?.size_bytes;
-  const html = replacePage ? preparePage(String(body.html || '')) : '';
+  let html = replacePage ? preparePage(String(body.html || '')) : '';
   if (replacePage) {
     if (!html.trim()) return json({ok:false,error:'网站 HTML 不能为空'},400);
+    html=absoluteSocialMetadata(html,publicUrl(env,slug,req),new URL(req.url).origin);
     size = new TextEncoder().encode(html).byteLength;
     if (size > MAX_SITE_HTML_BYTES) return json({ok:false,error:'网站文件超过 25MB，请压缩图片后再发布'},413);
   }

@@ -1,8 +1,8 @@
 import { json } from '../core/http.js';
 import { now } from '../core/ids.js';
-import { requireUser } from '../auth/session.js';
+import { requireUser, authUser } from '../auth/session.js';
 import { rateLimit } from '../auth/rate-limit.js';
-import { projectFor } from '../projects/access.js';
+import { projectFor, projectWithAccess } from '../projects/access.js';
 import { createOrReuseAsset, findAssetByContent, imageDigest } from './assets.js';
 import { isMediaKey } from './keys.js';
 
@@ -87,11 +87,26 @@ export async function uploadImage(req, env) {
 
 export async function serveMedia(req, env, key) {
   if (!isMediaKey(key)) return new Response('Not found', { status: 404 });
+  let privateAccess = false;
+  if (env.MEDIA_PRIVATE_DRAFTS === '1') {
+    const published = await env.DB.prepare("SELECT 1 AS ok FROM page_media pm JOIN sites s ON s.id=pm.site_id WHERE pm.object_key=? AND s.status='active' LIMIT 1").bind(key).first();
+    if (!published) {
+      const user = await authUser(req, env);
+      if (!user) return new Response('Not found', { status: 404 });
+      let projectId = '';
+      for (const query of ['SELECT project_id FROM project_media WHERE object_key=? LIMIT 1', 'SELECT project_id FROM assets WHERE original_key=? LIMIT 1', 'SELECT a.project_id FROM asset_variants v JOIN assets a ON a.id=v.asset_id WHERE v.object_key=? LIMIT 1']) {
+        const row = await env.DB.prepare(query).bind(key).first();
+        if (row?.project_id) { projectId = row.project_id; break; }
+      }
+      if (!projectId || !await projectWithAccess(env, user, projectId)) return new Response('Not found', { status: 404 });
+      privateAccess = true;
+    }
+  }
   const object = await env.SITES.get(key);
   if (!object) return new Response('Not found', { status: 404 });
   const headers = new Headers();
   object.writeHttpMetadata(headers);
-  headers.set('cache-control', 'public,max-age=31536000,immutable');
+  headers.set('cache-control', privateAccess ? 'private,no-store' : 'public,max-age=31536000,immutable');
   headers.set('x-content-type-options', 'nosniff');
   return new Response(object.body, { headers });
 }

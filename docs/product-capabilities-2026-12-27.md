@@ -12,7 +12,7 @@
 | 分享面板 | **已有** | `studio/editor/studio-share-dialog.js` / html，可复制链接、设置 SEO |
 | 活动网站二维码 | **已实现并可下载 SVG** | `studio-qr.js`、vendor/qrcode.js、`shareQrSave` 下载 `<活动名>-二维码.svg` |
 | 渠道推广参数 | **已有基础** | tracker 从 `?from=` 取渠道；后台统计渠道/设备/点击；分享面板能力需进一步核实每个渠道链接是否自动带参 |
-| 社交分享封面自动生成 | **有默认回退图**；没有自动作图/裁切 | 需确保分享图绝对 URL、尺寸、合法格式；OG image 为空时可能无图 |
+| 社交分享封面自动生成 | **已有默认回退**：用户分享封面→主视觉→手机主视觉→当前模板的 `/admin/covers/template-01…08.png`；发布时服务端把相对 OG/Twitter image、og:url、canonical 转绝对 URL，默认模板封面使用发布 API 的资产 origin | 仍需真实社交爬虫预览与图片尺寸验收 |
 | 活动结束状态 SEO/分享 | 状态类已有；具体 ended meta 未核验 | 后续补分享摘要与 ended 文案审核 |
 
 **结论：不是从零建 SEO；基础 Twitter card 输出已补，后续仍需检查分享图绝对 URL/默认美术、二维码视觉与渠道短链体验。**

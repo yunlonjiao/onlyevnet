@@ -5,7 +5,7 @@
 ## 已确认的防护
 
 - **项目访问**：`projects/access.js#projectWithAccess` 要求所有者或 `project_members` 记录；列表按 owner/member 过滤；删除回收站(PURGE)、永久删除项目、成员增删均 owner-only；复制项目 owner-only。移除协作者后每次请求重新查成员表，无 D1 角色缓存。
-- **协作者当前职责**：`role='editor'` 但有 `projectFor` 的路径可修改配置、上传、发布/更新/回滚站点；成员管理 owner-only。是否允许协作者下线/回滚站点属于权限模型选择，当前代码未细分。
+- **协作者当前职责（复核更正）**：`role='editor'` 可修改配置/上传、查看站点历史元数据；`sites/publish.js` 与 `sites/manage.js` 的发布、回滚、删除入口都有 `project.user_id !== user.id →403` owner 检查。因此不存在“协作者可发布/下线”的漏洞；待改进的是界面/文档未集中说明此角色矩阵。
 - **公开与私人业务**：signup/collect 管理、报名列表、统计使用 owner-only `ownedProject`；公开报名/征集只返回表定义与少量计数，不返回报名记录数组；`signupEntries`/`collectOverview` 的答案需所有者权限。
 - **公开离线网站/完整项目包**：公开离线 ZIP只读当前发布页面+被引用媒体；可编辑项目 ZIP读取项目配置+引用图片，默认不含 `publication` 发布凭证/密码/session；不打包报名/征集条目。源码包只读 Git 跟踪白名单，已排除 test-results、备份和 .env。
 - **会话**：Bearer 或 HttpOnly/Secure/SameSite cookie；数据库仅存 token 的 SHA-256，带 expires_at；登出按 hash 删除；过期会话读取时清除。
@@ -14,18 +14,19 @@
 
 ## 发现与建议（需产品/安全审核后再改）
 
-### SEC-01 P1：草稿图片与未公开附件可被任何人凭 URL 访问
+### SEC-01 P1：草稿图片与未公开附件可被任何人凭 URL 访问（已实现受控修复，staging 待启用）
 
 - 证据：`media/upload.js#serveMedia` 仅校验 key 形如 `uploads/...` 或 `variants/...`，随后直接读取 R2 返回；不检查站点是否发布、项目 memo。
 - 影响：报名/征集/编辑器上传但尚未发布、已删除仍待回收、或项目私密草稿的图片知道 URL 即可下载；不可猜 UUID 是唯一保护，不是访问控制。URL 可能经浏览器历史、日志、分享误发泄露。
-- 建议：未发布图片走 authenticated owner/member route 或短期签名 URL；公开页面只允许引用已发布站点媒体；保留公开图片 CDN 缓存。此修改会影响图片URL/缓存/备份，需单独批准，不在本轮改。
+- 建议：未发布图片走 authenticated owner/member route 或短期签名 URL；公开页面只允许引用已发布站点媒体；保留公开图片 CDN 缓存。此修改会影响图片URL/缓存/备份，需以显式 flag 隔离后再启用。
 - 不需立即改：已发布公开图片缓存本来就是公开数据。
+- **实现状态（2026-12-27）**：`serveMedia` 增加显式 flag `MEDIA_PRIVATE_DRAFTS='1'`；开启后只有 `page_media` 关联的 active published site 引用可匿名读取，否则要求登录且是该项目 owner/member；草稿响应 `private,no-store`，公开仍 immutable。默认关闭保持旧部署兼容；`media-private-drafts.test.mjs` 已覆盖匿名/无关账号404、成员200、发布后匿名200。**未在真实 staging启用/部署验证**。
 
-### SEC-02 P1：协作者权限边界未业务化/界面提示不足
+### SEC-02 文档级：协作者权限边界说明不足（复核后降级，无越权证据）
 
-- 证据：`projects/access.js#projectFor` 所有 owner/member 均可走 `/api/config`、上传、`sites/publish.js`、`sites/manage.js` 的更新/回滚/deleteSite；forms/stats/成员只 owner。
-- 影响：邀请“协作编辑”的人实际上可发布/删除站点，但可能以为是可编辑成员；若被移除，后续API访问即失效（好），此前已下载配置/图片无法撤回（本地缓存固有）。
-- 建议：明确正式角色矩阵：editor是否可发布/回滚/下线、是否能读报名私人数据；前端协作者面板写明能力；涉及权限收紧需审核，不在本轮改。
+- 证据（复核）：publishSite/updateSite 在 `publish.js`、rollbackSite/deleteSite 在 `manage.js` 都明确 owner-only；成员管理 owner-only；forms/stats/answers 使用 owner-only `ownedProject`；`projectFor` 仅让协作者访问配置/上传等协作编辑路径和站点版本元数据。移除成员后后续请求重新查表即失效；已下载配置/图片无法撤回是本地缓存固有。
+- 影响：现有代码没有越权证据；之前报告“协作者可发布/删除”是初审遗漏了函数开头 owner 检查，已更正。邀请者可能仍不清楚协作者能编辑内容/上传、但不能发布/看报名，这是 UI 文案改进不是权限漏洞。
+- 建议：在协作者面板/帮助中写清权限矩阵；是否需要允许协作者读统计或报名由产品后续决定。**无需收紧现有权限。**
 
 ### SEC-03 P1：完整 D1 SQL 备份含密码哈希、邮箱与私人表单数据
 
