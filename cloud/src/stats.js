@@ -88,5 +88,6 @@ export async function projectStats(req,env,pid){
   for(const {target,key,label,views} of ck.results||[]){
     clicks[target]?.push({key,label:label||key,views:Number(views)||0});
   }
-  return json({ok:true,published:link.status!=='paused',name:p.name,slug:link.slug,days,today:days[days.length-1].views,last7:sum(days.slice(-7)),last30:sum(days),total:Number(total?.n)||0,channels,devices,clicks});
+  const today=days[days.length-1].views,yesterday=days.length>1?days[days.length-2].views:0,last7=sum(days.slice(-7)),previous7=sum(days.slice(-14,-7)),last30=sum(days),tagged=channels.reduce((total,channel)=>total+channel.views,0);
+  return json({ok:true,published:link.status!=='paused',name:p.name,slug:link.slug,days,today,yesterday,last7,last30,total:Number(total?.n)||0,channels,devices,clicks,comparison:{yesterday:{current:today,previous:yesterday,delta:today-yesterday},last7:{current:last7,previous:previous7,delta:last7-previous7},last30DirectViews:Math.max(0,last30-tagged)}});
 }
