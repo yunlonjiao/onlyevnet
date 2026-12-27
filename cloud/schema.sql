@@ -173,6 +173,7 @@ CREATE TABLE IF NOT EXISTS collect_entries (
   FOREIGN KEY(project_id) REFERENCES projects(id) ON DELETE CASCADE
 );
 CREATE INDEX IF NOT EXISTS idx_collect_entries_project ON collect_entries(project_id,created_at);
+CREATE INDEX IF NOT EXISTS idx_collect_entries_request_id ON collect_entries(project_id, json_extract(data_json,'$.requestId')) WHERE json_extract(data_json,'$.requestId') IS NOT NULL;
 
 -- Page views of visitor sites, one counter per site and day (China time). No visitor data is stored.
 CREATE TABLE IF NOT EXISTS site_stats (
@@ -277,6 +278,7 @@ CREATE TABLE IF NOT EXISTS signup_entries (
   FOREIGN KEY(form_id) REFERENCES signup_forms(id) ON DELETE CASCADE
 );
 CREATE INDEX IF NOT EXISTS idx_signup_entries_form ON signup_entries(form_id,created_at);
+CREATE INDEX IF NOT EXISTS idx_signup_entries_request_id ON signup_entries(form_id, json_extract(data_json,'$.requestId')) WHERE json_extract(data_json,'$.requestId') IS NOT NULL;
 
 CREATE TABLE IF NOT EXISTS media_release (
   object_key TEXT PRIMARY KEY,
