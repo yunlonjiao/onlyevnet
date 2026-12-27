@@ -17,7 +17,7 @@
   - `https://staging.onlyevent.cn`
   - wildcard 访客站点：`https://<slug>.staging.onlyevent.cn`
   - 路由：`staging.onlyevent.cn/*`、`*.staging.onlyevent.cn/*` 指向 staging Worker
-- D1：`onlyevent-staging-db`（APAC，ID `131863c3-8ab6-4661-9bab-0c8901a8944a`），14 个迁移已应用（含 0013/0014）
+- D1：`onlyevent-staging-db`（APAC，ID `131863c3-8ab6-4661-9bab-0c8901a8944a`），15 个迁移已应用（含 0013/0014/0015）；0015 的 signup/collect requestId 部分表达式索引已在 staging 核对存在
 - R2：`onlyevent-staging-sites`（APAC）
 - DNS：`*.staging.onlyevent.cn` 为代理占位 A 记录，由 staging wildcard 路由接管
 - Cron：`[]`
