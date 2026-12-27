@@ -1,0 +1,14 @@
+{
+  "url": "https://staging.onlyevent.cn/media/uploads/usr_6359fc12f4284db39376ef359902d8d7/e79f338f-cf93-4dee-9279-06db009c240a.png",
+  "publishedSite": "https://review-draft-my57mqme.staging.onlyevent.cn/",
+  "draft": {
+    "anonymous": 404,
+    "member": 200,
+    "otherAccount": 404,
+    "cache": "private,no-store"
+  },
+  "afterPublish": {
+    "anonymous": 200,
+    "cache": "public,max-age=31536000,immutable"
+  }
+}

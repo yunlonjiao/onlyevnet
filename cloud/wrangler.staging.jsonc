@@ -19,6 +19,7 @@
     "BASE_DOMAIN": "staging.onlyevent.cn",
     "SESSION_DAYS": "30",
     "INACTIVE_DAYS": "60",
+    "MEDIA_PRIVATE_DRAFTS": "1",
     "ALLOWED_ORIGINS": "https://onlyevent-staging-preview.pages.dev,https://*.staging.onlyevent.cn"
   },
   "d1_databases": [
