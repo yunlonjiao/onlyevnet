@@ -33,6 +33,7 @@
 - 证据：staging `d1 export` 包含 users.password_hash/salt/email、projects JSON、signup/collect 数据；本次文件已存放在忽略目录，未提交 Git；staging smoke 账号已删除。
 - 建议：备份只存受控加密存储/限制权限，传输加密，保留期/销毁记录，禁止进源码包或聊天；D1管理账号 MFA。备份恢复库也需隔离，不用于一般开发。
 - 源码包白名单已阻止 `test-results/*`，需每次正式交付前跑脚本+清单核对。
+- **实现状态（2026-12-27）**：新增离线 `scripts/encrypt-backup.mjs encrypt|decrypt <input> <output>`；口令只读 `ONLYEVENT_BACKUP_PASSPHRASE` 环境变量，不写入文件/日志；scrypt 派生密钥+AES-256-GCM 认证加密，随机盐/IV，密文不含明文；输出默认 `wx` 拒绝覆盖；错误口令/被篡改密文认证失败且不产生明文文件。已实测往返 SHA 一致、篡改末字节被拒、无明文输出。**这是备份存储环节工具，不自动调用/不自动上传/不自动删除，D1 实时导出仍需操作者加密；密钥保管与权限/保留期仍属运营责任。**
 
 ### SEC-04 P2：登录限流读取后写入不是原子固定窗口
 

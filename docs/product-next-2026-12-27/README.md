@@ -8,7 +8,7 @@
   - **真实 staging 已验证（2026-12-27）**：新上传但尚未发布的草稿图匿名 GET=404、无关账号 GET=404、所有者 Bearer GET=200 且 `cache-control: private,no-store`；发布到 active site 后被 page_media 引用，匿名 GET=200 且 `public,max-age=31536000,immutable`。证据 `staging-media-privacy.json`。flag 仅在 `wrangler.staging.jsonc` 开启，生产未部署。
   - **尚缺**：未在真实 staging 浏览器走完“编辑器显示草稿图/跨域 Pages 预览/保存后重载” UI 路径；本地代码通过同源 cookie/Bearer 模型，仍需产品浏览器验收。
 - **SEC-02 已审核并更正**：复查表明 publish/update/rollback/delete 已经是 owner-only；协作者仅编辑配置/上传、查看版本元数据，未发现越权。报告已改为文案/角色矩阵改进，无需收紧权限。完整说明在 `docs/security-privacy-audit-2026-12-27.md`。未修改权限。
-- **SEC-03**：仅落实操作要求到安全报告（D1 导出含敏感数据，加密存储/最小权限/保留销毁）；尚未自动加密备份工具，不应声称已自动加密。
+- **SEC-03**：新增 `scripts/encrypt-backup.mjs` AES-256-GCM 离线加密备份工具（口令只读环境变量、不落盘；scrypt盐、随机IV、认证加密、拒绝覆盖、篡改/错口令不产出明文）。已实测往返一致和篡改拒绝。它是手动离线工具，**不会自动导出/上传/删除备份**，实际 D1 导出仍需人工运行加密并保管口令、权限和保留期。
 
 ## 2. CSV 批量导入
 
