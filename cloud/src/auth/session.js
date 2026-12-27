@@ -1,8 +1,9 @@
-﻿import { ApiError } from '../core/errors.js';
+import { ApiError } from '../core/errors.js';
 import { cookie, json } from '../core/http.js';
 import { randomToken, sha256 } from '../core/crypto.js';
 
-export const SESSION_COOKIE = 'onlyevent_session';
+// __Host- prevents a tenant subdomain from tossing a Domain-scoped cookie with the same name.
+export const SESSION_COOKIE = '__Host-onlyevent_session';
 
 export function sessionDays(env) {
   const n = Number(env.SESSION_DAYS || 30);
@@ -49,11 +50,13 @@ export async function issueSession(env, userId, username, status = 200, extra = 
   const token = randomToken(36), tokenHash = await sha256(token), days = sessionDays(env);
   const exp = new Date(Date.now() + days * 86400000).toISOString();
   await env.DB.prepare('INSERT INTO sessions(token_hash,user_id,expires_at,created_at) VALUES(?,?,?,?)').bind(tokenHash, userId, exp, new Date().toISOString()).run();
-  return json({ ok: true, token, user: { id: userId, username }, username, expiresAt: exp, ...extra }, status, { 'set-cookie': cookie(SESSION_COOKIE, token, { maxAge: days * 86400 }) });
+  const body={ ok: true, user: { id: userId, username }, username, expiresAt: exp, ...extra };
+  if(env.COOKIE_SESSION_ONLY!=='1')body.token=token;
+  return json(body,status,{'set-cookie':cookie(SESSION_COOKIE,token,{maxAge:days*86400,sameSite:'Strict'})});
 }
 
 export async function logout(req, env) {
   const token = await tokenFromReq(req);
   if (token) await env.DB.prepare('DELETE FROM sessions WHERE token_hash=?').bind(await sha256(token)).run();
-  return json({ ok: true }, 200, { 'set-cookie': cookie(SESSION_COOKIE, '', { maxAge: 0 }) });
+  return json({ ok: true }, 200, { 'set-cookie': cookie(SESSION_COOKIE, '', { maxAge: 0, sameSite:'Strict' }) });
 }

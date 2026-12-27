@@ -93,8 +93,8 @@ export function redirect(location, status = 302, extra = {}) {
   return new Response(null, { status, headers: { location, ...extra } });
 }
 
-export function cookie(name, value, { maxAge = null, httpOnly = true } = {}) {
-  let s = `${name}=${encodeURIComponent(value)}; Path=/; Secure; SameSite=Lax`;
+export function cookie(name, value, { maxAge = null, httpOnly = true, sameSite = 'Lax' } = {}) {
+  let s = `${name}=${encodeURIComponent(value)}; Path=/; Secure; SameSite=${sameSite}`;
   if (httpOnly) s += '; HttpOnly';
   if (maxAge !== null) s += `; Max-Age=${maxAge}`;
   return s;

@@ -12,7 +12,8 @@
     "BASE_DOMAIN": "onlyevent.cn",
     "SESSION_DAYS": "30",
     "INACTIVE_DAYS": "60",
-    "ALLOWED_ORIGINS": "https://onlyevent-preview.pages.dev"
+    "ALLOWED_ORIGINS": "https://onlyevent-preview.pages.dev",
+    "COOKIE_SESSION_ONLY": "1"
   },
   "d1_databases": [
     {

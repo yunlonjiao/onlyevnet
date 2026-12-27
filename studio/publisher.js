@@ -11,10 +11,10 @@ export const PUBLISHER_ORIGIN=typeof location!=='undefined'&&SAME_ORIGIN_HOSTS.t
 export const CLOUD_SESSION_KEY='onlyevent-cloud-session-v1';
 
 export function readCloudSession(){
-  try{const s=JSON.parse(localStorage.getItem(CLOUD_SESSION_KEY)||'null');return s?.token?s:null}catch{return null}
+  try{const s=JSON.parse(localStorage.getItem(CLOUD_SESSION_KEY)||'null');return s&&(s.token||s.username||s.userId)?s:null}catch{return null}
 }
 function writeCloudSession(data){
-  const session={token:data.token,username:data.user?.username||data.username||'',userId:data.user?.id||'',expiresAt:data.expiresAt||''};
+  const session={token:data.token||'',username:data.user?.username||data.username||'',userId:data.user?.id||'',expiresAt:data.expiresAt||''};
   localStorage.setItem(CLOUD_SESSION_KEY,JSON.stringify(session));
   return session;
 }
@@ -50,7 +50,7 @@ async function api(path,{method='GET',body,projectId,auth=true,headers:extraHead
   const controller=new AbortController();
   const timer=setTimeout(()=>controller.abort(),25000);
   let response;
-  try{response=await fetch(PUBLISHER_ORIGIN+path,{method,headers:/** @type {Record<string,string>} */ (/** @type {unknown} */ (headers)),body:body===undefined?undefined:JSON.stringify(body),signal:controller.signal});}
+  try{response=await fetch(PUBLISHER_ORIGIN+path,{method,headers:/** @type {Record<string,string>} */ (/** @type {unknown} */ (headers)),body:body===undefined?undefined:JSON.stringify(body),credentials:session?.token?'omit':'include',signal:controller.signal});}
   catch(err){if(err?.name==='AbortError')throw Object.assign(new Error('网络请求超时，请检查网络后重试'),{status:0,timeout:true});throw err}
   finally{clearTimeout(timer)}
   return readJson(response);

@@ -33,6 +33,15 @@ test('SEC-04: no default admin; only explicitly configured stable user id is aut
   assert.equal((await call(env,'/api/feedback',{token:adminLike.token})).status,403);
 });
 
+test('SEC-03: cookie-only mode returns no bearer token; __Host HttpOnly Strict cookie authenticates',async()=>{
+  const env=createEnv();env.COOKIE_SESSION_ONLY='1';
+  const reg=await call(env,'/api/account/register',{method:'POST',body:{username:'cookie-owner',password:'secret-123'}});
+  assert.equal(reg.status,201);assert.equal(reg.data.token,undefined);
+  const set=reg.headers.get('set-cookie')||'';assert.match(set,/^__Host-onlyevent_session=/);assert.match(set,/HttpOnly/);assert.match(set,/SameSite=Strict/);assert.match(set,/Secure/);
+  const cookie=set.split(';')[0];
+  const me=await call(env,'/api/me',{headers:{cookie}});assert.equal(me.status,200);assert.equal(me.data.user.username,'cookie-owner');
+});
+
 test('DATA-01: removed reset endpoint cannot be used by collaborator or owner',async()=>{
   const env=createEnv(),owner=await signUp(env,'reset-owner'),collab=await signUp(env,'reset-collab'),pid=await newProject(env,owner.token,'Reset checks');
   const add=await call(env,'/api/projects/'+pid+'/members',{method:'POST',token:owner.token,body:{username:'reset-collab'}});assert.equal(add.status,200,JSON.stringify(add.data));
