@@ -6,6 +6,7 @@ import {renderStudioCollectionRows} from './studio-collections.js';
 import {usesCatalogueGuide} from '../templates/editor-policy.js';
 import {sidebarSearchHtml} from './studio-search-field.js';
 import {editorContractFor} from './studio-template-editor.js';
+import {parseCatalogCsv,confirmCsvPreview,templateCsv} from '../shared/csv-import.js';
 
 export function createCollectionPanel({ $, getState, contentManagerMeta, collectionArray, setInspector, setPageContentActive, esc, openItemInspector, checkpoint, uid, save, send, GUIDE_PRESETS, PARTICIPATION_PRESETS, setLast, syncContentCounts, syncModuleControls, mutateItem }){
 function addPresetItem(collection,key){
@@ -59,6 +60,14 @@ function openCollectionManager(collection,selectedIndex=-1,inspect=true){
  panel.querySelectorAll('[data-open-item]').forEach(btn=>btn.onclick=()=>{const i=Number(btn.dataset.openItem);panel.querySelectorAll('[data-open-item]').forEach(x=>x.classList.toggle('active',x===btn));if(collection==='booths'){const id=arr[i]?.id;if(id!==undefined)send(revealDirectoryCommand('booths',id));}openItemInspector(collection,i)});
  panel.querySelectorAll('[data-add-preset]').forEach(btn=>btn.onclick=()=>addPresetItem(collection,btn.dataset.addPreset));
  panel.querySelector('[data-sidebar-content-add]')?.addEventListener('click',()=>mutateItem(collection,arr.length-1,'add'));
+ if(collection==='booths'){
+  const csvTools=document.createElement('div');csvTools.className='sidebar-content-add';csvTools.style.cssText='display:flex;gap:6px;padding:6px 0;background:transparent;border:0';
+  csvTools.innerHTML='<button type="button" class="ghost" data-csv-import>批量导入摊位 CSV</button><button type="button" class="ghost" data-csv-template>下载模板</button><input type="file" accept=".csv,text/csv" hidden>';
+  panel.append(csvTools);const fileInput=csvTools.querySelector('input');
+  csvTools.querySelector('[data-csv-template]').onclick=()=>{const url=URL.createObjectURL(new Blob([templateCsv('booths')],{type:'text/csv;charset=utf-8'}));const a=document.createElement('a');a.href=url;a.download='onlyevent-摊位导入模板.csv';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)};
+  csvTools.querySelector('[data-csv-import]').onclick=()=>fileInput.click();
+  fileInput.onchange=async()=>{const file=fileInput.files?.[0];if(!file)return;try{const parsed=parseCatalogCsv('booths',await file.text());if(!confirmCsvPreview('booths',parsed))return;checkpoint();const added=parsed.rows.map(r=>({id:uid('b'),no:r.no||'',name:r.name,logo:'',street:r.street||'',type:r.type||'',intro:r.intro||'',products:[]}));arr.push(...added);save();send(replaceStateCommand(getState()));openCollectionManager('booths',arr.length-added.length,true)}catch(err){alert('无法读取 CSV：'+err.message)}finally{fileInput.value=''}};
+ }
  panel.querySelector('[data-sidebar-content-search]')?.addEventListener('input',e=>{const q=e.target.value.trim().toLowerCase();panel.querySelectorAll('[data-open-item]').forEach(row=>row.hidden=!!q&&!String(row.dataset.search||'').includes(q))});if(inspect&&selectedIndex>=0)openItemInspector(collection,selectedIndex);
 }
 
