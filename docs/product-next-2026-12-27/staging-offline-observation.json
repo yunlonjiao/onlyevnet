@@ -1,0 +1,26 @@
+{
+  "url": "https://review-offline-my57kjtd.staging.onlyevent.cn/",
+  "online": {
+    "title": "分享与弱网验收",
+    "imgs": 1,
+    "sw": {
+      "controller": true,
+      "reg": true,
+      "keys": []
+    }
+  },
+  "offline": {
+    "title": "分享与弱网验收",
+    "text": "分享与弱网验收 |  | 真实 staging 发布站点 · OnlyEvent |  | 断网后仍能查看本页与图片。",
+    "imgsLoaded": 1,
+    "controller": true,
+    "keys": [
+      "oe-visitor-v3",
+      "oe-visitor-images-v3"
+    ]
+  },
+  "errs": [
+    "Failed to load resource: net::ERR_INTERNET_DISCONNECTED",
+    "Failed to load resource: net::ERR_INTERNET_DISCONNECTED"
+  ]
+}

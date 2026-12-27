@@ -7,7 +7,8 @@
   "workers_dev": true,
   "routes": [
     { "pattern": "staging.onlyevent.cn/*", "zone_name": "onlyevent.cn" },
-    { "pattern": "staging.onlyevent.cn", "custom_domain": true }
+    { "pattern": "staging.onlyevent.cn", "custom_domain": true },
+    { "pattern": "*.staging.onlyevent.cn/*", "zone_name": "onlyevent.cn" }
   ],
   "assets": {
     "directory": "./web",

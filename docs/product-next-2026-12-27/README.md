@@ -1,0 +1,55 @@
+# OnlyEvent 四项后续交付证据（2026-12-27）
+
+仅使用隔离 staging 做在线验证；没有部署生产、没有修改生产数据。staging Worker 当前版本 `c748f36f-ce45-450d-865e-f3c768289b7a`。
+
+## 1. SEC-01/02/03
+
+- **SEC-01 已实现但未开启**：`MEDIA_PRIVATE_DRAFTS=1` 时，未发布媒体只允许已登录项目 owner/member；已发布 site 的 `page_media` 引用仍公开。`private,no-store` 仅用于草稿认证响应。单测 `media-private-drafts.test.mjs` 覆盖匿名404、无关账号404、成员200、发布后匿名200。
+  - **尚缺**：未把 staging 的 flag 打开，也未在真实 staging 编辑器/跨域预览验证图片是否都能带会话加载；不擅自宣告私有草稿已上线生效。默认关闭避免测试/历史部署回归。
+- **SEC-02 已审核并更正**：复查表明 publish/update/rollback/delete 已经是 owner-only；协作者仅编辑配置/上传、查看版本元数据，未发现越权。报告已改为文案/角色矩阵改进，无需收紧权限。完整说明在 `docs/security-privacy-audit-2026-12-27.md`。
+- **SEC-03**：仅落实操作要求到安全报告（D1 导出含敏感数据，加密存储/最小权限/保留销毁）；尚未自动加密备份工具，不应声称已自动加密。
+
+## 2. CSV 批量导入
+
+代码提交 `35e28fe4`：
+
+- 摊位集合：`批量导入摊位 CSV` + `下载模板`
+- 单摊位制品管理：`批量导入 CSV` + `模板`
+- 支持 UTF-8 BOM、逗号、双引号内的逗号和换行、双引号转义
+- 中文或英文表头：摊位 `编号/街道/名称/分类/简介`；制品 `名称/标签/价格/说明`
+- 导入前显示数量+最多8条样例；错误文件（缺名称列、空名称等）在改状态前整批拒绝
+- 一次导入是一个检查点，可撤销；制品名称/标签/价格/说明保留
+- **不处理图片批量上传/文件名匹配**，也不导入图片；摊位导入制品列表为空；仅当前摊位制品，不支持跨摊位一个 CSV；不提供 Excel .xlsx 解析（需另存 CSV）。
+- 验证：`quality/tests/csv-batch-import.spec.mjs` **2 passed**；有效导入新增2制品，错误CSV不改变列表；`node --check`通过；全量单元 **299 passed**。
+
+## 3. 真实断网 Service Worker
+
+真实 staging 租户 URL（公开测试站点，独立测试账号创建，仅含一张封面图/文本）：
+`https://review-offline-my57kjtd.staging.onlyevent.cn/`
+
+验证步骤：Chromium 390×844 mobile 在线打开→`serviceWorker` ready + controller→缓存 `oe-visitor-v3`、`oe-visitor-images-v3`→`context.setOffline(true)`→`reload`。
+
+观测：
+
+- 在线：标题“分享与弱网验收”，1张图片，SW controller true，无 pageerror
+- 离线 reload：仍显示活动标题/正文，**图片1张 naturalWidth>0**，controller true，缓存仍在，无失败页
+- 证据：`staging-visitor-online-mobile.png`、`staging-visitor-offline-reload.png`、`staging-offline-observation.json`
+- 说明：这是真实 staging 同步/离线浏览器网络模拟，不是实体手机或运营商弱网；仅验证首页+图片。没有测试场地图/收藏/心愿单/日程专有缓存、缓存淘汰、网络恢复提示；当前 SW 不缓存跨域/opaque图片且仅缓存导航 `/` 与图片请求，其他子页/JS依赖浏览器通常缓存。未新增 SW 代码，仅完成验收。
+
+注意：首次 deploy 将 staging 的临时 wildcard route 覆盖掉了，导致新租户 URL 返回主站 admin；已把 `*.staging.onlyevent.cn/*` 持久加入 `cloud/wrangler.staging.jsonc` 并重新部署确认租户路由返回 staging 站点。生产 untouched。
+
+## 4. 社交分享/默认封面/绝对 URL
+
+- 默认封面回退：用户分享封面→heroImage→mobileHeroImage→当前模板 `admin/covers/template-01…08.png`
+- 发布时 server 将 og:image、twitter:image、og:url、canonical 相对值改绝对；模板默认封面使用发布 API 的资产 origin（不落到访客子域不存在的 /admin 路径）
+- 已添加 `og:site_name=OnlyEvent`、`twitter:card/title/description/image`
+- 真实 staging HTML 文件 `staging-share.html` 实测：HTTP200，`og:site_name=OnlyEvent`，`og:image` 与 `twitter:image` 都为 `https://staging.onlyevent.cn/admin/covers/template-01.png`，canonical 为 `https://<slug>.staging.onlyevent.cn/`。
+- 该发布探针用手写HTML+真实 Worker发布路径验证 meta 绝对化；产品导出器的默认/OG/Twitter meta 由 `production-features.spec.mjs` 6 passed兜底；**未在本轮完成实际模板浏览器点击发布到公网页面，也未调用微信/X/Twitter真实爬虫验证卡片渲染**。`og:url` 在该手写探针未设置，不能声称实测；生产未验证。
+
+## 回归
+
+- Cloud suite：通过
+- Quality unit：299 passed
+- `production-features.spec.mjs`：6 passed
+- `csv-batch-import.spec.mjs`：2 passed
+- `media-private-drafts.test.mjs`：1 passed
