@@ -2,7 +2,10 @@
 function documentKeys(payload) {
   const keys = new Set();
   const scan = text => {
-    for (const match of text.matchAll(/uploads\/[a-zA-Z0-9_/-]+\.[a-zA-Z0-9]+/g)) keys.add(match[0]);
+    // Original uploads and immutable card variants share the same reference
+    // lifecycle. Missing variants here would let indexed cleanup ignore a key
+    // that the unified media parser still protects.
+    for (const match of text.matchAll(/(?:uploads|variants)\/[a-zA-Z0-9_/-]+\.[a-zA-Z0-9]+/g)) keys.add(match[0]);
   };
   if (payload) {
     scan(payload);

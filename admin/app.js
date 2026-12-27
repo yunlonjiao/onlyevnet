@@ -210,10 +210,10 @@ function paintSettingsEmail(account){
   const email=account?.email||'',pending=account?.pendingEmail||'',verified=!!account?.emailVerified;
   const box=$('#settingsEmailStatus'),resend=$('#settingsResendEmailBtn');
   if(box){
-    if(pending)box.textContent=(email?('当前邮箱：'+email+(verified?'（已验证）':'（未验证）')+'。'):'')+'新邮箱 '+pending+' 待确认；确认前原邮箱仍用于找回，新邮箱尚未生效。';
-    else if(!email)box.textContent='尚未设置用于找回密码的邮箱。';
-    else if(verified)box.textContent='当前邮箱：'+email+'（已验证），可用于接收密码重置邮件。';
-    else box.textContent='当前邮箱：'+email+'（未验证）。验证后才能用邮箱找回密码，仍可登录和使用找回码。';
+    if(pending)box.textContent=(email?('当前邮箱：'+email+(verified?'（已验证）':'（未验证）')+'。'):'')+'新邮箱 '+pending+' 待确认；原邮箱仍可找回。';
+    else if(!email)box.textContent='尚未设置邮箱。';
+    else if(verified)box.textContent='当前邮箱：'+email+'（已验证）。';
+    else box.textContent='当前邮箱：'+email+'（未验证）；验证后可用邮箱找回。';
   }
   if(resend)resend.hidden=!pending&&!(email&&!verified);
 }
@@ -482,14 +482,14 @@ $('#recoveryEmailForm').addEventListener('submit',async e=>{
     $('#settingsEmail').value=result.pendingEmail||result.email||$('#settingsEmail').value;
     $('#settingsEmailPassword').value='';
     paintSettingsEmail(result);
-    if(result.unchanged)authSetMessage('settingsEmailMessage','这个邮箱已验证，无需修改。','ok');
+    if(result.unchanged)authSetMessage('settingsEmailMessage','邮箱已验证。','ok');
     else if(result.pendingEmail&&result.pendingEmail!==result.email){
-      if(result.emailSent)authSetMessage('settingsEmailMessage','确认邮件已发送至 '+result.pendingEmail+'。确认前，原邮箱 '+result.email+' 仍用于找回；新邮箱尚未生效。','ok');
-      else if(result.devLink)authSetMessage('settingsEmailMessage','已保存待确认邮箱；本地模拟模式未真实发信，请打开验证链接确认。确认前原邮箱仍用于找回。','ok');
-      else authSetMessage('settingsEmailMessage','已保存待确认邮箱，但确认邮件未发出。可点击「重新发送验证邮件」。确认前原邮箱仍用于找回。','error');
-    }else if(result.emailSent)authSetMessage('settingsEmailMessage','验证邮件已发送至 '+result.email+'。完成验证前不能用邮箱找回密码，仍可正常登录和使用找回码。','ok');
-    else if(result.devLink)authSetMessage('settingsEmailMessage','本地模拟模式未真实发信，请打开验证链接完成验证。','ok');
-    else authSetMessage('settingsEmailMessage','验证邮件未发出，可点击「重新发送验证邮件」。未验证前不能用邮箱找回密码。','error');
+      if(result.emailSent)authSetMessage('settingsEmailMessage','确认邮件已发送至 '+result.pendingEmail+'；原邮箱 '+result.email+' 仍可找回。','ok');
+      else if(result.devLink)authSetMessage('settingsEmailMessage','已保存待确认邮箱；本地模拟未发信，请打开链接确认，原邮箱仍可找回。','ok');
+      else authSetMessage('settingsEmailMessage','已保存待确认邮箱，但邮件未发出；请重发，原邮箱仍可找回。','error');
+    }else if(result.emailSent)authSetMessage('settingsEmailMessage','验证邮件已发送至 '+result.email+'；验证后可用邮箱找回。','ok');
+    else if(result.devLink)authSetMessage('settingsEmailMessage','本地模拟未发信，请打开链接验证。','ok');
+    else authSetMessage('settingsEmailMessage','验证邮件未发出，请重试；验证后可邮箱找回。','error');
   }catch(err){authSetMessage('settingsEmailMessage',authNetworkMessage(err),'error')}
   finally{btn.disabled=false}
 });
@@ -499,7 +499,7 @@ $('#settingsResendEmailBtn').addEventListener('click',async e=>{
     const result=await resendEmailVerification();
     paintSettingsEmail(result);
     if(result.emailSent)authSetMessage('settingsEmailMessage','验证邮件已重新发送至 '+(result.pendingEmail||result.email)+'。','ok');
-    else if(result.devLink)authSetMessage('settingsEmailMessage','本地模拟模式未真实发信，请打开验证链接完成验证。','ok');
+    else if(result.devLink)authSetMessage('settingsEmailMessage','本地模拟未发信，请打开链接验证。','ok');
     else if(result.alreadyVerified)authSetMessage('settingsEmailMessage','当前邮箱已验证，无需重发。','ok');
     else authSetMessage('settingsEmailMessage','验证邮件未发出，请稍后再试。','error');
   }catch(err){authSetMessage('settingsEmailMessage',authNetworkMessage(err),'error')}

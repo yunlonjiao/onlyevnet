@@ -137,6 +137,15 @@ test('SEC-03 real browser: Strict cookie is not sent cross-site; logout revokes 
 
     await page.bringToFront();
     await expect(page.locator('#adminShell')).toBeVisible();
+    await page.route('**/api/logout',route=>route.abort('failed'));
+    await page.locator('#authLogoutBtn').click();
+    await expect(page.locator('#authGlobalNotice')).toBeVisible();
+    await expect(page.locator('#authGlobalNotice')).toContainText('登录状态可能仍然有效');
+    await expect(page.locator('#adminShell')).toBeVisible();
+    expect(await page.evaluate(key=>JSON.parse(localStorage.getItem(key)),SESSION_KEY)).toMatchObject({mode:'cookie'});
+    expect(await sessionCookie(context,harness.url)).toBeTruthy();
+    expect((await call(env,'/api/me',{headers:{cookie:'__Host-onlyevent_session='+before.value}})).status).toBe(200);
+    await page.unroute('**/api/logout');
     await page.locator('#authLogoutBtn').click();
     await expect(page.locator('#authShell')).toBeVisible();
     expect(await sessionCookie(context,harness.url)).toBeUndefined();
@@ -153,6 +162,43 @@ test('SEC-03 real browser: Strict cookie is not sent cross-site; logout revokes 
     if(other){other.closeAllConnections?.();await new Promise(resolve=>other.close(resolve));}
     await harness.close();
   }
+});
+
+test('SEC-03 real browser: a failed legacy-session retirement keeps the working old credential and retries before switching to cookie mode',async({page,context})=>{
+  const env=createEnv();env.COOKIE_SESSION_ONLY='0';
+  const legacy=await call(env,'/api/account/register',{method:'POST',body:{username:'撤销失败主办方',password:'qa-password-01'}});
+  env.COOKIE_SESSION_ONLY='1';const harness=await startHarness(env);
+  try{
+    const oldSession={token:legacy.data.token,username:'撤销失败主办方',userId:legacy.data.user.id,expiresAt:legacy.data.expiresAt};
+    await page.addInitScript(({key,value})=>{if(!localStorage.getItem(key))localStorage.setItem(key,JSON.stringify(value))},{key:SESSION_KEY,value:oldSession});
+    const retireAttempts=[];page.on('request',request=>{if(new URL(request.url()).pathname==='/api/session/retire-legacy')retireAttempts.push(request)});
+    await page.route('**/api/session/retire-legacy',route=>route.abort('failed'));
+    await page.goto(harness.url+'/admin/');
+    await expect(page.locator('#adminShell')).toBeVisible();
+    await expect(page.locator('#authCurrentUser')).toHaveText('撤销失败主办方');
+    await expect.poll(()=>retireAttempts.length).toBeGreaterThan(0);
+    const pending=await page.evaluate(key=>JSON.parse(localStorage.getItem(key)),SESSION_KEY);
+    expect(pending.mode).not.toBe('cookie');expect(pending.token).toBe(legacy.data.token);
+    expect(await sessionCookie(context,harness.url)).toBeTruthy();
+    expect((await call(env,'/api/me',{token:legacy.data.token})).status).toBe(200,'old session is still live, so local credential must not be dropped');
+    const exchangeCount=harness.apiRequests.filter(item=>item.path==='/api/session/exchange').length;
+    expect(exchangeCount).toBe(1);
+    // Ordinary authenticated operations keep working through the retained legacy credential.
+    expect((await page.evaluate(async()=> (await fetch('/api/me')).json())).user.username).toBe('撤销失败主办方');
+    expect(harness.apiRequests.filter(item=>item.path==='/api/session/exchange').length).toBe(1,'cookie is already present; only retirement is retried');
+
+    await page.unroute('**/api/session/retire-legacy');
+    await page.reload();
+    await expect(page.locator('#authCurrentUser')).toHaveText('撤销失败主办方');
+    await expect.poll(async()=>{
+      const stored=await page.evaluate(key=>JSON.parse(localStorage.getItem(key)||'null'),SESSION_KEY);
+      return stored?.mode;
+    }).toBe('cookie');
+    const migrated=await page.evaluate(key=>JSON.parse(localStorage.getItem(key)),SESSION_KEY);
+    expect(migrated).not.toHaveProperty('token');
+    await expect.poll(()=>harness.apiRequests.filter(item=>item.path==='/api/session/retire-legacy').length).toBeGreaterThan(0);
+    expect((await call(env,'/api/me',{token:legacy.data.token})).status).toBe(401,'old session is revoked once retirement succeeds');
+  }finally{await page.unroute('**/api/session/retire-legacy').catch(()=>{});await page.unroute('**/api/logout').catch(()=>{});await harness.close()}
 });
 
 test('SEC-03 real browser: a failed cookie exchange keeps the working legacy credential and recovers on reload',async({page,context})=>{
@@ -175,6 +221,10 @@ test('SEC-03 real browser: a failed cookie exchange keeps the working legacy cre
     await page.reload();
     await expect(page.locator('#adminShell')).toBeVisible();
     await expect.poll(async()=>Boolean(await sessionCookie(context,harness.url))).toBe(true);
+    await expect.poll(async()=>{
+      const stored=await page.evaluate(key=>JSON.parse(localStorage.getItem(key)||'null'),SESSION_KEY);
+      return stored?.mode;
+    }).toBe('cookie');
     const migrated=await page.evaluate(key=>JSON.parse(localStorage.getItem(key)),SESSION_KEY);
     expect(migrated.mode).toBe('cookie');expect(migrated).not.toHaveProperty('token');
     expect((await call(env,'/api/me',{token:legacy.data.token})).status).toBe(401);

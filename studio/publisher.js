@@ -17,6 +17,9 @@ function newEpoch(){
   try{return globalThis.crypto?.randomUUID?.()||('e'+Date.now().toString(36)+Math.random().toString(36).slice(2))}catch{return 'e'+Date.now().toString(36)+Math.random().toString(36).slice(2)}
 }
 function legacyTokenOf(session){return session&&typeof session.token==='string'?session.token:''}
+function notifySessionChanged(){
+  try{if(typeof window!=='undefined')window.dispatchEvent(new CustomEvent('onlyevent-cloud-session-changed'))}catch{}
+}
 export function readCloudSession(){
   try{
     const s=JSON.parse(localStorage.getItem(CLOUD_SESSION_KEY)||'null');
@@ -42,7 +45,7 @@ function writeCookieUser(user,expiresAt=''){
   localStorage.setItem(CLOUD_SESSION_KEY,JSON.stringify(session));
   return session;
 }
-export function clearCloudSession(){try{localStorage.removeItem(CLOUD_SESSION_KEY)}catch{}}
+export function clearCloudSession(){try{localStorage.removeItem(CLOUD_SESSION_KEY)}catch{}notifySessionChanged()}
 export function sessionEpoch(){
   const s=readCloudSession();
   return s?(s.epoch||legacyTokenOf(s)||s.userId||s.username||''):'';
@@ -56,19 +59,29 @@ async function readCookieAccount(){
   return {status:response.status,ok:response.ok&&data?.ok!==false,data};
 }
 async function retireLegacyToken(token){
-  if(!token||!isSameOriginPublisher())return;
-  try{await fetch(PUBLISHER_ORIGIN+'/api/session/retire-legacy',{method:'POST',headers:{'content-type':'application/json',Authorization:'Bearer '+token},body:'{}',credentials:'include'});}catch{}
+  if(!token||!isSameOriginPublisher())return false;
+  try{
+    const response=await fetch(PUBLISHER_ORIGIN+'/api/session/retire-legacy',{method:'POST',headers:{'content-type':'application/json',Authorization:'Bearer '+token},body:'{}',credentials:'include'});
+    if(!response.ok)return false;
+    const data=await response.json().catch(()=>null);
+    return data?.ok===true&&typeof data.revoked==='boolean';
+  }catch{return false}
 }
 let migrationPromise=null;
+async function finishLegacyMigration(user,initial,oldToken){
+  if(!await retireLegacyToken(oldToken)){
+    console.warn('[auth] legacy retirement pending; retry later');
+    return {status:'retire-pending',session:initial};
+  }
+  return {status:'cookie',session:writeCookieUser(user)};
+}
 async function migrateLegacyUnlocked(){
   const initial=readCloudSession(),oldToken=legacyTokenOf(initial);
   if(!oldToken)return {status:initial?'cookie':'anonymous',session:initial};
   let me=await readCookieAccount();
   if(me.ok&&me.data?.user){
     if(initial.userId&&me.data.user.id&&initial.userId!==me.data.user.id)return {status:'conflict',session:initial};
-    const session=writeCookieUser(me.data.user);
-    await retireLegacyToken(oldToken);
-    return {status:'cookie',session};
+    return finishLegacyMigration(me.data.user,initial,oldToken);
   }
   if(me.network||me.status>=500)return {status:'unavailable',session:readCloudSession()};
   let exchanged;
@@ -79,9 +92,7 @@ async function migrateLegacyUnlocked(){
     const verified=await readCookieAccount();
     if(verified.ok&&verified.data?.user){
       if(initial.userId&&verified.data.user.id&&initial.userId!==verified.data.user.id)return {status:'conflict',session:readCloudSession()};
-      const session=writeCookieUser(verified.data.user);
-      await retireLegacyToken(oldToken);
-      return {status:'cookie',session};
+      return finishLegacyMigration(verified.data.user,initial,oldToken);
     }
     // Never remove the still-working old credential until the browser proves it
     // stored and returned the new HttpOnly cookie.
@@ -109,7 +120,7 @@ export async function restoreCloudSession(){
   const migrated=await migrateLegacySession();
   if(migrated.status==='conflict')throw Object.assign(new Error('浏览器中存在两个不同的登录账号，请退出后重新登录。'),{status:409,code:'AUTH_CONFLICT'});
   if(migrated.status==='cookie')return migrated.session;
-  if(migrated.status==='legacy'||migrated.status==='unavailable')return migrated.session;
+  if(migrated.status==='legacy'||migrated.status==='unavailable'||migrated.status==='retire-pending')return migrated.session;
   const me=await readCookieAccount();
   if(me.ok&&me.data?.user){
     const current=readCloudSession();
@@ -217,9 +228,17 @@ export async function fetchAccount(){
 }
 export async function logoutAccount(){
   const legacy=legacyTokenOf(readCloudSession());
-  try{await fetch(PUBLISHER_ORIGIN+'/api/logout',{method:'POST',headers:{'content-type':'application/json',...(legacy?{Authorization:'Bearer '+legacy}:{})},body:'{}',credentials:isSameOriginPublisher()?'include':'omit'})}
-  catch{}
-  finally{clearCloudSession()}
+  let response;
+  try{
+    response=await fetch(PUBLISHER_ORIGIN+'/api/logout',{method:'POST',headers:{'content-type':'application/json',...(legacy?{Authorization:'Bearer '+legacy}:{})},body:'{}',credentials:isSameOriginPublisher()?'include':'omit'});
+  }catch{
+    throw Object.assign(new Error('无法确认退出：网络不可用，登录状态可能仍然有效，请重试。'),{status:0,code:'LOGOUT_UNCONFIRMED'});
+  }
+  if(!response.ok){
+    throw Object.assign(new Error('无法确认退出（服务返回 '+response.status+'），登录状态可能仍然有效，请重试。'),{status:response.status,code:'LOGOUT_UNCONFIRMED'});
+  }
+  clearCloudSession();
+  return {ok:true};
 }
 
 /* Local project -> cloud project mapping, shared by sync, uploads and publishing. */

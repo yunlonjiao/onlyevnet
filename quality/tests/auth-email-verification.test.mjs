@@ -126,3 +126,60 @@ test('AUTH-01: confirmation detects an address conflict without consuming the pe
   assert.equal(token.used_at,null,'failed confirmation is rolled back and retryable after the address is freed');
   const me=await call(env,'/api/me',{token:a.token});assert.equal(me.data.user.email,'a@example.com');assert.equal(me.data.user.emailVerified,true);assert.equal(me.data.user.pendingEmail,'shared@example.com');
 });
+
+test('AUTH-01: pre-upgrade tokens without a target email are rejected with a clear re-request message',async()=>{
+  const env=localEnv(),data=await register(env,'legacy-link-owner','legacy@example.com');
+  const expires=new Date(Date.now()+3600000).toISOString(),created=new Date().toISOString();
+  const oldVerify='legacy-verify-link-token',oldReset='legacy-reset-link-token';
+  await env.DB.prepare("INSERT INTO auth_email_tokens(token_hash,user_id,kind,target_email,expires_at,created_at) VALUES(?,?,?,?,?,?)")
+    .bind(await hashEmailToken(oldVerify),data.user.id,'verify',null,expires,created).run();
+  const legacyVerify=await post(env,'/api/account/verify-email',{token:oldVerify});
+  assert.equal(legacyVerify.status,400);assert.match(legacyVerify.data.error,/旧版邮箱验证链接已失效/);
+  assert.equal((await env.DB.prepare('SELECT email_verified_at FROM users WHERE id=?').bind(data.user.id).first()).email_verified_at,null);
+  assert.equal((await post(env,'/api/account/verify-email',{token:linkToken(data.devLink)})).status,200);
+  await env.DB.prepare("INSERT INTO auth_email_tokens(token_hash,user_id,kind,target_email,expires_at,created_at) VALUES(?,?,?,?,?,?)")
+    .bind(await hashEmailToken(oldReset),data.user.id,'reset',null,expires,created).run();
+  const legacyReset=await post(env,'/api/account/reset-password',{token:oldReset,newPassword:'should-not-apply'});
+  assert.equal(legacyReset.status,400);assert.match(legacyReset.data.error,/旧版重置链接已失效/);
+  assert.equal((await post(env,'/api/account/login',{username:'legacy-link-owner',password:'secret-123'})).status,200);
+});
+
+test('AUTH-01: email password reset revokes sibling reset links and all pending email-change links atomically',async()=>{
+  const env=localEnv(),data=await register(env,'reset-revoke-owner','revoke@example.com');
+  assert.equal((await post(env,'/api/account/verify-email',{token:linkToken(data.devLink)})).status,200);
+  const reset1=linkToken((await resetRequest(env,'revoke@example.com')).data.devLink,'reset');
+  const reset2=linkToken((await resetRequest(env,'revoke@example.com')).data.devLink,'reset');
+  const changed=await post(env,'/api/account/email',{email:'next-revoke@example.com',password:'secret-123'},data.token);
+  const changeToken=linkToken(changed.data.devLink);
+  assert.equal((await post(env,'/api/account/reset-password',{token:reset1,newPassword:'reset-once-1'})).status,200);
+  assert.equal((await post(env,'/api/account/reset-password',{token:reset2,newPassword:'reset-once-2'})).status,400);
+  assert.equal((await post(env,'/api/account/verify-email',{token:changeToken})).status,400);
+  assert.equal((await post(env,'/api/account/login',{username:'reset-revoke-owner',password:'reset-once-1'})).status,200);
+  assert.equal((await post(env,'/api/account/login',{username:'reset-revoke-owner',password:'reset-once-2'})).status,401);
+});
+
+test('AUTH-01: change-password and recovery-code recovery both revoke outstanding reset and email-change links',async()=>{
+  const env=localEnv();
+  // Authenticated change-password keeps this session but revokes pending links.
+  const owner=await register(env,'password-revoke-owner','password-revoke@example.com');
+  await post(env,'/api/account/verify-email',{token:linkToken(owner.devLink)});
+  const reset=linkToken((await resetRequest(env,'password-revoke@example.com')).data.devLink,'reset');
+  const change=await post(env,'/api/account/email',{email:'password-next@example.com',password:'secret-123'},owner.token);
+  const changed=await post(env,'/api/account/password',{oldPassword:'secret-123',newPassword:'changed-password'},owner.token);
+  assert.equal(changed.status,200,JSON.stringify(changed.data));
+  assert.equal((await post(env,'/api/account/reset-password',{token:reset,newPassword:'should-not-work'})).status,400);
+  assert.equal((await post(env,'/api/account/verify-email',{token:linkToken(change.data.devLink)})).status,400);
+  assert.equal((await call(env,'/api/me',{token:owner.token})).status,200);
+
+  // Recovery-code password recovery also revokes every outstanding link and session.
+  const recovered=await register(env,'recovery-revoke-owner','recovery-revoke@example.com');
+  await post(env,'/api/account/verify-email',{token:linkToken(recovered.devLink)});
+  const resetRecovered=linkToken((await resetRequest(env,'recovery-revoke@example.com')).data.devLink,'reset');
+  const changeRecovered=await post(env,'/api/account/email',{email:'recovery-next@example.com',password:'secret-123'},recovered.token);
+  const byCode=await post(env,'/api/account/recover',{username:'recovery-revoke-owner',recoveryCode:recovered.recoveryCode,newPassword:'recovered-password'});
+  assert.equal(byCode.status,200,JSON.stringify(byCode.data));
+  assert.equal((await post(env,'/api/account/reset-password',{token:resetRecovered,newPassword:'should-not-work'})).status,400);
+  assert.equal((await post(env,'/api/account/verify-email',{token:linkToken(changeRecovered.data.devLink)})).status,400);
+  assert.equal((await call(env,'/api/me',{token:recovered.token})).status,401);
+  assert.equal((await post(env,'/api/account/login',{username:'recovery-revoke-owner',password:'recovered-password'})).status,200);
+});

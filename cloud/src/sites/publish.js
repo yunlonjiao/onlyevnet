@@ -14,7 +14,7 @@ import { releasePages } from './resources.js';
 
 import { MAX_SITE_HTML_BYTES, prepareStages, stageStatements } from './stages.js';
 import { RESERVED_SUBDOMAINS } from './host.js';
-import { linkStateAssetReferences,replaceStateAssetReferences } from '../media/asset-references.js';
+import { planStateAssetReferences } from '../media/asset-references.js';
 export { MAX_SITE_HTML_BYTES };
 
 export function absoluteSocialMetadata(html,siteUrl,assetBase=siteUrl){
@@ -117,6 +117,18 @@ async function publish(req, env, siteId) {
     if (replacePage) statements.push(...pageMediaStatements(env,targetId,key,html));
     if (stages) statements.push(...stageStatements(env,targetId,stages,project.id));
     statements.push(...await publicationStatements(env,project,targetId,publicUrlParts(env,req),time,replacePage));
+    if(env.ASSET_REGISTRY==='1'){
+      const siteGuard={sql:"EXISTS (SELECT 1 FROM sites WHERE id=? AND updated_at=? AND object_key=? AND status='active')",params:[targetId,time,key]};
+      const publishedPlan=await planStateAssetReferences(env,{projectId:project.id,scope:'published',scopeId:targetId,state:JSON.parse(project.config_json),createdAt:time,guard:siteGuard});
+      statements.push(...publishedPlan.statements);
+      if(archiveMeta.versionId&&current?.object_key){
+        const previous=await env.SITES.get(current.object_key);
+        if(previous){
+          const versionPlan=await planStateAssetReferences(env,{projectId:project.id,scope:'version',scopeId:archiveMeta.versionId,state:{html:await previous.text()},createdAt:time,guard:{sql:'EXISTS (SELECT 1 FROM site_versions WHERE id=? AND site_id=?)',params:[archiveMeta.versionId,targetId]}});
+          statements.push(...versionPlan.statements);
+        }
+      }
+    }
     statements.push(env.DB.prepare(`SELECT slug,title,size_bytes,status,last_viewed_at,updated_at,created_at FROM sites WHERE id=? AND ${ACTIVE_PROJECT_SQL}`).bind(targetId,project.id));
     const committed = await env.DB.batch(statements);
     const saved = committed.at(-1).results[0];
@@ -127,30 +139,20 @@ async function publish(req, env, siteId) {
     // The new page/version is already committed. History trimming and cache
     // purging are post-commit maintenance and must not turn that success into
     // a reported publish failure; log them for follow-up instead.
+    const maintenance=[];
     if (current) {
       try { await trimHistory(env,targetId); }
-      catch (maintenanceError) { console.warn('[publish] history trim failed after commit',maintenanceError); }
-    }
-    if(env.ASSET_REGISTRY==='1'&&archiveMeta.versionId){
-      try{
-        const version=await env.DB.prepare('SELECT id FROM site_versions WHERE id=?').bind(archiveMeta.versionId).first();
-        const previous=version&&current?.object_key?await env.SITES.get(current.object_key):null;
-        if(previous)await linkStateAssetReferences(env,{projectId:project.id,scope:'version',scopeId:archiveMeta.versionId,state:{html:await previous.text()},createdAt:time});
-      }catch(referenceError){console.warn('[assets] archived version reference linking skipped',referenceError?.message||referenceError)}
-    }
-    if(env.ASSET_REGISTRY==='1'){
-      try{await replaceStateAssetReferences(env,{projectId:project.id,scope:'published',scopeId:targetId,state:JSON.parse(project.config_json),createdAt:time})}
-      catch(referenceError){console.warn('[assets] published reference linking skipped',referenceError?.message||referenceError)}
+      catch (maintenanceError) { maintenance.push('history-trim'); console.warn('[publish] history trim failed after commit',maintenanceError); }
     }
     const names = new Set([saved.slug]);
     if (aliasIndex !== undefined) {
       for (const row of committed[aliasIndex].results) names.add(row.old_slug);
     }
     try { await Promise.all([...names].map(name => purgeSiteCache(req,env,name))); }
-    catch (maintenanceError) { console.warn('[publish] cache purge failed after commit',maintenanceError); }
+    catch (maintenanceError) { maintenance.push('cache-purge'); console.warn('[publish] cache purge failed after commit',maintenanceError); }
     return json({ok:true,site:{
       id:targetId, project_id:project.id, ...saved, url:publicUrl(env,saved.slug,req)
-    }},current ? 200 : 201);
+    },...(maintenance.length?{maintenance:{failed:maintenance}}:{})},current ? 200 : 201);
   } catch (error) {
     await releasePages(env,uploaded).catch(cleanupError => console.warn('[publish] release failed',cleanupError));
     throw error;

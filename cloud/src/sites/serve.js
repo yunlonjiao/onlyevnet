@@ -4,15 +4,19 @@ import { now } from '../core/ids.js';
 import { cleanSlug } from '../core/validation.js';
 import { siteTracker } from '../stats.js';
 import { askTarget, askWidget } from '../forms/questions.js';
-import { SITE_CACHE_CONTROL, siteCache, siteCacheKey } from './cache.js';
+import { SITE_CACHE_CONTROL, siteCache, siteCacheKey, siteCacheVersion } from './cache.js';
 import { requireCompatibleSchema } from '../core/schema.js';
 
 // Read the publication and its active stage from the same database snapshot.
 function currentSite(env, slug) {
   return env.DB.prepare(
     'SELECT s.id,s.slug,s.object_key,s.status,' +
+    's.updated_at,COALESCE(CASE WHEN ps.project_id IS NOT NULL AND st.project_id IS NOT NULL THEN a.enabled ELSE 0 END,0) AS ask_enabled,' +
     '(SELECT object_key FROM site_stages WHERE site_id=s.id AND at<=? ' +
-    'ORDER BY at DESC,idx DESC LIMIT 1) AS stage_key FROM sites s WHERE s.slug=? COLLATE NOCASE'
+    'ORDER BY at DESC,idx DESC LIMIT 1) AS stage_key FROM sites s ' +
+    'LEFT JOIN project_sites ps ON ps.site_id=s.id ' +
+    'LEFT JOIN project_state st ON st.project_id=ps.project_id AND st.deleted_at IS NULL ' +
+    'LEFT JOIN ask_settings a ON a.project_id=ps.project_id WHERE s.slug=? COLLATE NOCASE'
   ).bind(now(),slug).first();
 }
 
@@ -42,9 +46,17 @@ export async function serveSlug(req, env, slug, ctx) {
   slug = cleanSlug(slug);
   if (!slug) return html('网站不存在',404);
   const readOnly = req.method === 'GET' || req.method === 'HEAD';
+  const unavailable = await requireCompatibleSchema(env);
+  if (unavailable) return unavailable;
+  const site = await currentSite(env,slug);
+  if (!site) return resolveAlias(req,env,slug);
+  if (site.status === 'paused') return html('活动网站已下线',404);
+  if (site.status === 'inactive') {
+    return html('<!doctype html><meta charset=utf-8><title>网站暂时下线</title><style>body{font-family:system-ui;padding:40px;max-width:720px;margin:auto}</style><h1>网站暂时下线</h1><p>该网站长时间没有访问，公开版本已自动休眠。主办方重新发布即可恢复，编辑数据不会删除。</p>',410,{'cache-control':'no-store'});
+  }
   const cache = readOnly ? siteCache() : null;
   const cacheKey = cache && typeof cache.match === 'function' && typeof cache.put === 'function'
-    ? siteCacheKey(env, slug, req) : null;
+    ? siteCacheKey(env, slug, req, siteCacheVersion(site)) : null;
   if (cacheKey) {
     try {
       const cached = await cache.match(cacheKey);
@@ -56,14 +68,6 @@ export async function serveSlug(req, env, slug, ctx) {
     } catch (error) {
       console.warn('[cache] match failed', error?.message || error);
     }
-  }
-  const unavailable = await requireCompatibleSchema(env);
-  if (unavailable) return unavailable;
-  const site = await currentSite(env,slug);
-  if (!site) return resolveAlias(req,env,slug);
-  if (site.status === 'paused') return html('活动网站已下线',404);
-  if (site.status === 'inactive') {
-    return html('<!doctype html><meta charset=utf-8><title>网站暂时下线</title><style>body{font-family:system-ui;padding:40px;max-width:720px;margin:auto}</style><h1>网站暂时下线</h1><p>该网站长时间没有访问，公开版本已自动休眠。主办方重新发布即可恢复，编辑数据不会删除。</p>',410,{'cache-control':'no-store'});
   }
   const page = await activePage(env,site);
   if (!page) return html('网站文件不存在',404);

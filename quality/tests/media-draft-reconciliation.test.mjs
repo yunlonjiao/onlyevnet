@@ -7,6 +7,7 @@ import {call,signUp,newProject} from '../../cloud/scripts/worker-fixture.mjs';
 import {cleanupInactiveSites} from '../../cloud/src/cleanup.js';
 import {mediaKeysFromValue} from '../../cloud/src/media/keys.js';
 import {draftMediaStatements} from '../../cloud/src/media/project-media.js';
+import {indexPendingMedia} from '../../cloud/src/media/documents.js';
 
 async function saveConfig(env,{token,project,config}){
   const current=await call(env,'/api/config',{token,project});
@@ -141,4 +142,16 @@ test('PERF-01: query plans index release candidates and project registrations, w
     assert.match(insert.detail,/SEARCH m USING COVERING INDEX .*project_media/);
     assert.match(remove.detail,/SEARCH project_media USING COVERING INDEX .*project_media/);
   }finally{raw.close()}
+});
+
+test('PERF-01: indexed document references include immutable variants as well as original uploads',async()=>{
+  const env=createEnv(),{token}=await signUp(env,'variant-index-owner'),project=await newProject(env,token,'Variant index');
+  const original='uploads/'+project+'/original.png',variant='variants/'+project+'/asset-1/h123/w480.webp';
+  await saveConfig(env,{token,project,config:{logo:'/media/'+original,card:'https://example.cn/media/'+variant}});
+  await indexPendingMedia(env);
+  const rows=(await env.DB.prepare('SELECT object_key FROM document_media ORDER BY object_key').all()).results.map(row=>row.object_key);
+  assert.deepEqual(rows,[original,variant]);
+  await saveConfig(env,{token,project,config:{logo:'/media/'+original,card:''}});
+  await indexPendingMedia(env);
+  assert.deepEqual((await env.DB.prepare('SELECT object_key FROM document_media ORDER BY object_key').all()).results.map(row=>row.object_key),[original]);
 });

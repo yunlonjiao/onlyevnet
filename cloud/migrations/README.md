@@ -12,12 +12,12 @@ Add a new numbered migration instead:
 0003_add_example_index.sql
 ```
 
-Commands (Wrangler 4 syntax may differ in this environment; verify before remote use):
+Local bootstrap commands only (never use ad-hoc remote `apply`; use the release
+gate and inspect first):
 
 ```bash
 npx wrangler d1 migrations create DB add_example
 npx wrangler d1 migrations apply DB --local
-npx wrangler d1 migrations apply DB --remote
 ```
 
 Deployment order (DB-03):
@@ -32,23 +32,102 @@ Deployment order (DB-03):
    visitor page.
 
 Use `npm run deploy` (production) or `npm run deploy:staging`; both go through
-`scripts/release.mjs`, which applies migrations and verifies the schema before
-uploading. Never run `wrangler deploy` directly. Every new migration must raise
-the number and upsert `app_schema.version` in the same SQL file.
+`scripts/release.mjs`, which first runs a **read-only inventory** of the target,
+applies migrations, and verifies the schema before uploading. Never run
+`wrangler deploy` directly. Every new migration must raise the number and upsert
+`app_schema.version` in the same SQL file.
 
-An existing database initialized from the old `schema.sql` may not have
-Wrangler's `d1_migrations` history. Do not blindly run `migrations apply` or
-stamp history: first back up, inspect the real schema/history read-only, adopt
-the verified baseline, then apply the pending numbered files. Until then the
-Worker health check returns 503 `SCHEMA_MISMATCH` rather than serving with an
-unknown schema.
+The inventory is read-only (`SELECT` only; `migrations list` is not used because
+it creates Wrangler's history table). It compares actual tables/columns with a
+local replay of the recorded prefix and checks `app_schema`:
+
+- `fresh`: truly empty schema (or an empty `d1_migrations`) → all files pending.
+- `managed`: recorded history is a known contiguous prefix, actual schema and
+  `app_schema` match that prefix → pending files may be applied.
+- `unmanaged-legacy`: business tables exist without trustworthy history. The
+  check reports an exact historical match as a hint only and **stops**; it never
+  stamps `d1_migrations`, writes schema, applies migrations or deploys.
+- `unknown-history` / `schema-drift` / `marker-mismatch`: stop and investigate.
+
+Read-only inspection before any migration (does not write D1; requires operator
+Cloudflare credentials):
+
+```powershell
+npm run db:inspect:staging
+npm run db:inspect:prod
+```
+
+### Existing database without migration history
+
+Never run `migrations apply` blindly against a database initialized from the old
+`schema.sql`: replaying `0004` fails with `duplicate column name: email`, and
+Cloudflare does not wrap the whole sequence in one rollback transaction.
+
+1. Back up/export first and save its hash.
+2. Run the read-only inspect. Record tables/columns, history rows and candidate
+   baseline. Do not accept the hint as proof by itself.
+3. Preferred: create a new D1, let Wrangler apply all numbered migrations, import
+   the verified business data, validate counts/foreign keys, then switch the
+   binding under a maintenance window.
+4. If retaining the existing D1, an authorized operator must verify the real
+   schema against a replay of the candidate prefix (including indexes/triggers)
+   and follow a separate change ticket for baseline adoption. This repository
+   deliberately provides no automatic stamp/repair command. After adoption the
+   normal inspect/apply/verify/deploy gate must pass.
+
+Until history is reconciled the Worker health check returns 503
+`SCHEMA_MISMATCH` rather than serving with an unknown schema.
+
+### Interrupted migration recovery
+
+Re-run the read-only inspect first; do not edit already-applied migration files.
+
+- Before 0016 completes: old Worker remains compatible; retry the gate.
+- After 0016 but before new Worker: old Worker continues with conservative
+  retention (see below); resume with the new Worker or restore the previous
+  Worker and return to normal release later.
+- 0016 file: `DROP TRIGGER IF EXISTS`, safe to retry if history did not record it.
+- 0017 file: two additive `ALTER TABLE`s. If a crash left only one column, the
+  inspect reports `schema-drift`; do not rerun the file. Restore from backup or
+  have an operator add the missing column in a reviewed forward repair, then
+  reconcile Wrangler history under an approved procedure.
+- 0018 file: creates `app_schema` and upserts version 18. If it is pending or
+  partially applied, inspect blocks mismatch; operator repairs forward and reruns
+  the gate. The final `verify-schema` step must show required 18 before deploy.
 
 Migration 0016 (`DROP TRIGGER draft_media_release`) is intentionally safe to
 apply before the Worker update: an old Worker rolling during that short window
 only keeps some draft `project_media` registrations (protected media, delayed
-release), never deletes early. After rollout, unbound projects with such
-rollout-window registrations should be reconciled using the Worker helper
-`releaseDraftUnreferencedMedia`; owner/project/user deletion paths still clean
-up their registrations.
+release), never deletes early. Projects already bound to a site retained those
+registrations under the old trigger as well.
+
+To compensate precisely, capture a read-only snapshot **before applying 0016**:
+
+```powershell
+node ./scripts/media-reconciliation.mjs capture staging --out ./media-before.json
+```
+
+After the new Worker is active, plan from the snapshot and a fresh read-only
+inventory. Only keys that were registered+referenced in the snapshot, belong to a
+project with no site then or now, and are still registered but absent from the
+current config become candidates. Uploads that were never saved are never
+candidates; re-added keys and site-bound/deleted projects are skipped.
+
+```powershell
+node ./scripts/media-reconciliation.mjs plan staging --snapshot ./media-before.json --out ./media-plan.json
+# Review every candidate and its count, then explicitly apply:
+node ./scripts/media-reconciliation.mjs apply staging --snapshot ./media-before.json --confirm <候选数量> --apply
+```
+
+The apply SQL is guarded by the exact current project config and absence of a
+site. It only moves registrations into the existing delayed `media_release`
+queue; it never deletes R2 objects and never schedules immediate physical
+deletion. The normal cron applies the existing 7-day grace. If no pre-0016
+snapshot exists, do not guess from timestamps—leave rows conservatively or use a
+separately reviewed migration plan.
+
+ASSET_REGISTRY stays off by default. Draft/published/archived `asset_references`
+are now written in the same guarded D1 batch as their content; enabling the
+registry still requires isolated staging validation first.
 
 `schema.sql` remains for local bootstrap; new changes belong in numbered migrations.

@@ -50,10 +50,16 @@ under `uploads/`; deployment never deletes R2 data.
    migrations with `--remote --config <target>`, verifies `app_schema.version` equals
    `REQUIRED_SCHEMA_VERSION`, and only then uploads the Worker. Never run plain
    `wrangler deploy` or accept a Worker that checks schema before the migration succeeded.
-3. **First-time legacy database:** if D1 was bootstrapped from `schema.sql` and has no
-   `d1_migrations` history, stop. Back up, inspect the real schema/history read-only, and
-   explicitly adopt the verified baseline before running the gate. Blindly replaying `0004`
-   and later `ALTER TABLE` files against an already-current schema will fail.
+3. **First-time legacy database:** the release gate first runs a read-only inventory and
+   blocks `unmanaged-legacy` / `unknown-history` / `schema-drift` / `marker-mismatch`
+   databases before any apply/deploy. For an old `schema.sql` database with no
+   `d1_migrations` history, run `cd cloud; npm run db:inspect:prod` (staging equivalent
+   `db:inspect:staging`), back up, and follow `cloud/migrations/README.md`. History is
+   never stamped or repaired automatically; preferred adoption is a new D1 built from
+   numbered migrations plus verified data import. Blind replay fails at `0004`.
+   Before applying `0016`, capture the read-only rollout-window snapshot with
+   `scripts/media-reconciliation.mjs`; after rollout use `plan` then explicit confirmed
+   `apply` to compensate only verified candidates without deleting R2.
 4. **Smoke test after deployment** (read-only `/health` plus a throwaway public test site):
    - `/health` and `/api/health` return `schema.status` `ready` with current = required.
    - Register/sign in, create a project, publish a smoke slug, open it, update, take it down.

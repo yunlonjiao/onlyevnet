@@ -21,8 +21,8 @@ const SAVED_DRAFT_GUARD = `EXISTS (
       CASE WHEN json_valid(?) THEN COALESCE(json_extract(?,'$.visitorSiteUrl'),'') ELSE '' END)
 )`;
 
-function savedDraftGuardParams(projectId, updatedAt, nextConfigJson, previousConfigJson) {
-  return [projectId, updatedAt, nextConfigJson, previousConfigJson, previousConfigJson];
+export function savedDraftGuard({projectId, updatedAt, nextConfigJson, previousConfigJson}) {
+  return {sql: SAVED_DRAFT_GUARD, params: [projectId, updatedAt, nextConfigJson, previousConfigJson, previousConfigJson]};
 }
 
 // Replace only the reference bookkeeping previously done by draft_media_release.
@@ -35,7 +35,7 @@ export function draftMediaStatements(env, { projectId, previousConfigJson, nextC
   const removed = [...previousKeys].filter(key => !nextKeys.has(key));
   const statements = [];
   const guard = SAVED_DRAFT_GUARD;
-  const guardParams = savedDraftGuardParams(projectId, updatedAt, nextConfigJson, previousConfigJson);
+  const guardParams = savedDraftGuard({projectId, updatedAt, nextConfigJson, previousConfigJson}).params;
   if (nextKeys.size) {
     statements.push(env.DB.prepare(
       'UPDATE media_release SET unreferenced_at=NULL,deleting_at=NULL ' +

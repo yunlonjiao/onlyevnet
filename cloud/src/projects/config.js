@@ -5,8 +5,8 @@ import { requireUser } from '../auth/session.js';
 import { projectFor } from './access.js';
 import { ensureProjectState } from './state.js';
 import { seedProject } from './seed.js';
-import { replaceStateAssetReferences } from '../media/asset-references.js';
-import { draftMediaStatements } from '../media/project-media.js';
+import { planStateAssetReferences } from '../media/asset-references.js';
+import { draftMediaStatements, savedDraftGuard } from '../media/project-media.js';
 
 const MAX_PROJECT_CONFIG_BYTES = 1900000;
 
@@ -65,6 +65,13 @@ async function persistConfig(env,p,cfg,baseVersion,approvalId=null) {
     nextConfigJson: configJson,
     updatedAt: updated
   });
+  if(env.ASSET_REGISTRY==='1'){
+    const assetPlan=await planStateAssetReferences(env,{
+      projectId:p.id,scope:'draft',scopeId:'current',state:cfg,createdAt:updated,
+      guard:savedDraftGuard({projectId:p.id,updatedAt:updated,nextConfigJson:configJson,previousConfigJson:p.config_json})
+    });
+    mediaStatements.push(...assetPlan.statements);
+  }
   if (approvalId === null) {
     const [draft] = await env.DB.batch([
       env.DB.prepare(sql + returning).bind(...params),
@@ -94,10 +101,6 @@ async function persistConfig(env,p,cfg,baseVersion,approvalId=null) {
       }
     }
     return json({ok:false,code:'CONFIG_CONFLICT',error:'另一个用户刚刚更新了这个活动，请刷新页面后重试',version:current?.updated_at||null},409);
-  }
-  if(env.ASSET_REGISTRY==='1'){
-    try{await replaceStateAssetReferences(env,{projectId:p.id,scope:'draft',scopeId:'current',state:cfg,createdAt:updated})}
-    catch(error){console.warn('[assets] reference linking skipped',error?.message||error)}
   }
   return json({ok:true,config:{...cfg,visitorSiteUrl:saved.url},version:updated});
 }

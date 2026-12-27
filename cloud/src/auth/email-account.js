@@ -73,7 +73,11 @@ export async function verifyEmail(req, env) {
   const proof = await env.DB.prepare(`SELECT kind,user_id,target_email FROM auth_email_tokens
     WHERE token_hash=? AND kind IN ('verify','change_email') AND used_at IS NULL AND expires_at>? AND target_email IS NOT NULL`)
     .bind(tokenHash, at).first();
-  if (!proof) return invalidEmailToken();
+  if (!proof) {
+    const legacy = await env.DB.prepare("SELECT 1 AS x FROM auth_email_tokens WHERE token_hash=? AND kind IN ('verify','change_email') AND target_email IS NULL").bind(tokenHash).first();
+    if (legacy) return json({ok: false, error: '旧版邮箱验证链接已失效，请登录后在「账号设置」中重新发送验证邮件。'}, 400);
+    return invalidEmailToken();
+  }
   if (proof.kind === 'verify') {
     const [updated] = await env.DB.batch([
       env.DB.prepare(`UPDATE users SET email_verified_at=?
@@ -82,9 +86,9 @@ export async function verifyEmail(req, env) {
         RETURNING id,email`)
         .bind(at, proof.user_id, proof.target_email, tokenHash, at),
       env.DB.prepare(`UPDATE auth_email_tokens SET used_at=?
-        WHERE token_hash=? AND kind='verify' AND used_at IS NULL
+        WHERE user_id=? AND kind='verify' AND used_at IS NULL
         AND EXISTS (SELECT 1 FROM users WHERE id=? AND email=? COLLATE NOCASE AND email_verified_at=?)`)
-        .bind(at, tokenHash, proof.user_id, proof.target_email, at)
+        .bind(at, proof.user_id, proof.user_id, proof.target_email, at)
     ]);
     if (!updated.results?.length) return invalidEmailToken();
     return json({ok: true, verified: true, emailChanged: false, email: proof.target_email});
@@ -97,9 +101,9 @@ export async function verifyEmail(req, env) {
         RETURNING id,email`)
         .bind(at, proof.user_id, proof.target_email, tokenHash, at),
       env.DB.prepare(`UPDATE auth_email_tokens SET used_at=?
-        WHERE token_hash=? AND kind='change_email' AND used_at IS NULL
+        WHERE user_id=? AND used_at IS NULL AND kind IN ('change_email','reset')
         AND EXISTS (SELECT 1 FROM users WHERE id=? AND email=? COLLATE NOCASE AND email_verified_at=? AND pending_email IS NULL)`)
-        .bind(at, tokenHash, proof.user_id, proof.target_email, at)
+        .bind(at, proof.user_id, proof.user_id, proof.target_email, at)
     ]);
     if (!updated.results?.length) return invalidEmailToken();
     return json({ok: true, verified: true, emailChanged: true, email: proof.target_email});
@@ -205,18 +209,17 @@ export async function resetEmailPassword(req, env) {
       RETURNING id`)
       .bind(passwordHash, salt, tokenHash, at, tokenHash),
     env.DB.prepare(`UPDATE auth_email_tokens SET used_at=?
-      WHERE token_hash=? AND kind='reset' AND used_at IS NULL AND expires_at>? AND target_email IS NOT NULL
-        AND EXISTS (SELECT 1 FROM users u WHERE u.id=auth_email_tokens.user_id
-          AND u.email COLLATE NOCASE = auth_email_tokens.target_email AND u.email_verified_at IS NOT NULL
-          AND u.password_hash=? AND u.password_salt=?)`)
-      .bind(at, tokenHash, at, passwordHash, salt),
+      WHERE user_id=(SELECT id FROM users WHERE password_hash=? AND password_salt=? AND email_verified_at IS NOT NULL)
+        AND used_at IS NULL AND kind IN ('reset','change_email')`)
+      .bind(at, passwordHash, salt),
     env.DB.prepare(`DELETE FROM sessions
-      WHERE EXISTS (SELECT 1 FROM auth_email_tokens t JOIN users u ON u.id=t.user_id
-        WHERE t.token_hash=? AND t.kind='reset' AND t.used_at=? AND t.target_email IS NOT NULL
-          AND u.id=sessions.user_id AND u.email COLLATE NOCASE = t.target_email AND u.email_verified_at IS NOT NULL
-          AND u.password_hash=? AND u.password_salt=?)`)
-      .bind(tokenHash, at, passwordHash, salt)
+      WHERE user_id=(SELECT id FROM users WHERE password_hash=? AND password_salt=? AND email_verified_at IS NOT NULL)`)
+      .bind(passwordHash, salt)
   ]);
-  if (!updated.results?.length) return json({ok: false, error: '重置链接无效或已过期'}, 400);
+  if (!updated.results?.length) {
+    const legacy = await env.DB.prepare("SELECT 1 AS x FROM auth_email_tokens WHERE token_hash=? AND kind='reset' AND target_email IS NULL").bind(tokenHash).first();
+    if (legacy) return json({ok: false, error: '旧版重置链接已失效，请返回登录页重新申请密码重置。'}, 400);
+    return json({ok: false, error: '重置链接无效或已过期'}, 400);
+  }
   return json({ok: true});
 }

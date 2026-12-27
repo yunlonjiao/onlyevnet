@@ -9,8 +9,9 @@ import { purgeSiteCache } from './cache.js';
 import { stageStatements } from './stages.js';
 import { removeSiteStatements, releasePages } from './resources.js';
 import { scheduleMediaRelease } from '../media/cleanup.js';
-import { linkStateAssetReferences } from '../media/asset-references.js';
+import { planStateAssetReferences } from '../media/asset-references.js';
 import { releaseDraftUnreferencedMedia } from '../media/project-media.js';
+import { runPostCommit } from '../core/maintenance.js';
 
 export async function listSiteVersions(req,env,siteId){
   const u=await requireUser(req,env),p=await projectFor(req,env,u),site=p?await currentProjectSite(req,env,u,p):null;
@@ -48,6 +49,13 @@ export async function rollbackSite(req,env,siteId,versionId){
         .bind(t,t,p.id,u.id,p.id),
       env.DB.prepare(`INSERT INTO project_publications(project_id,draft_version) SELECT ?,? FROM sites WHERE id=? AND ${ACTIVE_PROJECT_SQL} ON CONFLICT(project_id) DO UPDATE SET draft_version=excluded.draft_version`).bind(p.id,'',siteId,p.id)
     ];
+    if(env.ASSET_REGISTRY==='1'&&rollbackArchive.versionId&&site.object_key){
+      const previous=await env.SITES.get(site.object_key);
+      if(previous){
+        const versionPlan=await planStateAssetReferences(env,{projectId:p.id,scope:'version',scopeId:rollbackArchive.versionId,state:{html:await previous.text()},createdAt:t,guard:{sql:'EXISTS (SELECT 1 FROM site_versions WHERE id=? AND site_id=?)',params:[rollbackArchive.versionId,siteId]}});
+        statements.push(...versionPlan.statements);
+      }
+    }
     const committed=await env.DB.batch(statements);
     const applied=committed[statements.indexOf(siteUpdate)];
     if(!applied?.results?.length){
@@ -58,15 +66,13 @@ export async function rollbackSite(req,env,siteId,versionId){
     await releasePages(env,[key]).catch(cleanupError=>console.warn('[rollback] release failed',cleanupError));
     throw error;
   }
-  await purgeSiteCache(req,env,site.slug);
-  await trimHistory(env,siteId);
-  if(env.ASSET_REGISTRY==='1'&&rollbackArchive.versionId){
-    try{
-      const archived=await env.DB.prepare('SELECT id FROM site_versions WHERE id=?').bind(rollbackArchive.versionId).first(),previous=archived&&site.object_key?await env.SITES.get(site.object_key):null;
-      if(previous)await linkStateAssetReferences(env,{projectId:p.id,scope:'version',scopeId:rollbackArchive.versionId,state:{html:await previous.text()},createdAt:t});
-    }catch(referenceError){console.warn('[assets] rollback archived version reference linking skipped',referenceError?.message||referenceError)}
-  }
-  return json({ok:true,site:{...site,object_key:key,size_bytes:obj.size,staged:!!stages.length,status:'active',updated_at:t,url:publicUrl(env,site.slug,req)},onlineRollback:true})
+  const maintenance = [];
+  const failed = await runPostCommit([
+    {name:'cache-purge',warning:'[rollback] cache purge failed after commit',run:async()=>{await purgeSiteCache(req,env,site.slug);return true}},
+    {name:'history-trim',warning:'[rollback] history trim failed after commit',run:()=>trimHistory(env,siteId)}
+  ]);
+  maintenance.push(...failed);
+  return json({ok:true,site:{...site,object_key:key,size_bytes:obj.size,staged:!!stages.length,status:'active',updated_at:t,url:publicUrl(env,site.slug,req)},onlineRollback:true,...(maintenance.length?{maintenance:{failed:maintenance}}:{})})
 }
 export async function deleteSite(req,env,siteId){
   const u=await requireUser(req,env),p=await projectFor(req,env,u);
@@ -84,11 +90,14 @@ export async function deleteSite(req,env,siteId){
     env.DB.prepare("UPDATE projects SET config_json=json_set(config_json,'$.visitorSiteUrl','') WHERE id=? AND user_id=?").bind(p.id,u.id),
     env.DB.prepare('UPDATE project_state SET published_at=NULL,published_config_json=NULL,updated_at=? WHERE project_id=? AND user_id=?').bind(t,p.id,u.id)]);
   const pages=batchResults[lifecycleAssetRefs.length];
-  await purgeSiteCache(req,env,site.slug);
-  // The site (including its history) is gone. Release registrations that the
-  // current draft does not reference; any concurrent newer save wins the guard.
-  if (!await releaseDraftUnreferencedMedia(env,p.id)) console.warn('[sites] draft media reconciliation deferred after site deletion',p.id);
-  await scheduleMediaRelease(env,new Date());
-  await releasePages(env,pages.results.map(row=>row.object_key));
-  return json({ok:true});
+  // The site (including its history) is already gone. Cache invalidation and
+  // media/page maintenance are independent post-commit tasks: each is attempted
+  // and failures are returned as degraded maintenance, never as a false 500.
+  const failed = await runPostCommit([
+    {name:'cache-purge',warning:'[sites] cache purge failed after commit',run:async()=>{await purgeSiteCache(req,env,site.slug);return true}},
+    {name:'draft-media',warning:'[sites] draft media reconciliation deferred after site deletion',run:()=>releaseDraftUnreferencedMedia(env,p.id)},
+    {name:'media-release',warning:'[sites] media release scheduling failed after commit',run:()=>scheduleMediaRelease(env,new Date())},
+    {name:'page-release',warning:'[sites] page object release failed after commit',run:()=>releasePages(env,pages.results.map(row=>row.object_key))}
+  ]);
+  return json({ok:true,...(failed.length?{maintenance:{failed}}:{})});
 }

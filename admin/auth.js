@@ -304,11 +304,20 @@ const $ = selector => document.querySelector(selector);
       })();
     }
 
-    $('#authLogoutBtn')?.addEventListener('click', async () => {
-      await logout().catch(() => {});
-      showGate();
-      showPage('login');
-      $('#authLoginPassword').value = '';
+    $('#authLogoutBtn')?.addEventListener('click', async event => {
+      const button = event.currentTarget;
+      button.disabled = true;
+      try {
+        await logout();
+        setGlobalNotice('', '');
+        showGate();
+        showPage('login');
+        $('#authLoginPassword').value = '';
+      } catch (err) {
+        setGlobalNotice(err?.message || networkMessage(err), 'error');
+      } finally {
+        button.disabled = false;
+      }
     });
   }
 
@@ -369,11 +378,12 @@ const $ = selector => document.querySelector(selector);
         refreshCloud();
       }
     });
-    window.addEventListener('storage', event => {
-      if (event.key !== 'onlyevent-cloud-session-v1') return;
+    const syncSession = () => {
       syncView();
       if (readSession()) { restoreCloudProjects(); syncCloudTrash(); }
-    });
+    };
+    window.addEventListener('storage', event => { if (event.key === 'onlyevent-cloud-session-v1') syncSession(); });
+    window.addEventListener('onlyevent-cloud-session-changed', syncSession);
   }
 
   return {boot, setMessage, networkMessage, showAdmin, showGate, showPage};
