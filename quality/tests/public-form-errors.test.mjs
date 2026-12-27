@@ -35,6 +35,7 @@ for(const form of ['collect','signup'])test(form+' does not confirm a malformed 
   }
   runInNewContext(script,{
     location:{search:'?t=01234567890123456789'},document:{querySelector,querySelectorAll:()=>[]},
+    crypto:{randomUUID:()=> '00000000-0000-4000-8000-000000000000'},
     fetch:async(url,options)=>options?new Response('invalid'):Response.json({ok:true,open:true,fields:[],revision:0})
   });
   await new Promise(resolve=>setImmediate(resolve));

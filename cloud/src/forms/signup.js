@@ -127,8 +127,14 @@ export async function signupInfo(req,env,token){
 export async function signupSubmit(req,env,token){
   await rateLimit(env,'signup:'+clientIp(req),20,3600);
   const f=await signupPublicForm(env,token);if(!f)return json({ok:false,error:'这个报名链接无效'},404);
+  const findExisting=async key=>env.DB.prepare("SELECT id,status,data_json,json_extract(data_json,'$.waitlisted') AS waitlisted FROM signup_entries WHERE form_id=? AND json_extract(data_json,'$.requestId')=?").bind(f.id,key).first();
+  const confirmExisting=(existing,values)=>{let data={};try{data=JSON.parse(existing.data_json)}catch{}const saved=new Map((data.answers||[]).map(answer=>[answer.fieldId,answer.value])),incoming=new Map(Object.entries(values||{}).map(([key,value])=>[key,collectText(value,500)]));for(const key of new Set([...saved.keys(),...incoming.keys()]))if((saved.get(key)||'')!==(incoming.get(key)||''))return json({ok:false,code:'IDEMPOTENCY_KEY_REUSED',error:'这个提交编号已被另一份不同的填写内容使用，请重新提交新的报名。'},409);return json({ok:true,duplicate:true,waitlisted:!!existing.waitlisted},200)};
+  const headerKey=String(req.headers.get('idempotency-key')||'').trim().slice(0,120);
+  if(headerKey){const existing=await findExisting(headerKey);if(existing)return confirmExisting(existing,(await bodyJson(req)).values||{})}
   if(!f.open)return json({ok:false,error:'报名已经关闭'},403);
   const body=await bodyJson(req);
+  const requestKey=headerKey||String(body.requestId||'').trim().slice(0,120);
+  if(requestKey&&!headerKey){const existing=await findExisting(requestKey);if(existing)return confirmExisting(existing,body.values||{})}
   // The page sends the revision it rendered. A config change in between must
   // not be interpreted as the old questions in new positions.
   if(Number(body.revision)!==Number(f.revision))
@@ -139,7 +145,6 @@ export async function signupSubmit(req,env,token){
     if(field.required&&!value)return json({ok:false,error:'请填写：'+field.label},400);
     answers.push({fieldId:field.key,label:field.label,value});
   }
-  const requestKey=String(req.headers.get('idempotency-key')||body.requestId||'').trim().slice(0,120);
   const snapshot={answers,fields:config.fields.map(field=>({id:field.key,label:field.label})),...(requestKey?{requestId:requestKey}:{})};
   const inserted=await insertSignup(env.DB,f.id,snapshot,SIGNUP_MAX_ENTRIES,Number(f.revision)||0,requestKey);
   if(!inserted){
