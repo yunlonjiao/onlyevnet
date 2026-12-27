@@ -1,10 +1,10 @@
 # OnlyEvent 四项后续交付证据（2026-12-27）
 
-仅使用隔离 staging 做在线验证；没有部署生产、没有修改生产数据。最终 staging Worker 版本 `a4e20dc8-b2a9-4278-9fb5-3b57040fb549`（staging 已显式开启 `MEDIA_PRIVATE_DRAFTS=1`）。
+仅使用隔离 staging 做在线验证；没有部署生产、没有修改生产数据。最终 staging Worker 版本 `a4e20dc8-b2a9-4278-9fb5-3b57040fb549`（staging 已显式开启 `MEDIA_DRAFT_ACCESS=1`）。
 
 ## 1. SEC-01/02/03
 
-- **SEC-01 已实现但未开启**：`MEDIA_PRIVATE_DRAFTS=1` 时，未发布媒体只允许已登录项目 owner/member；已发布 site 的 `page_media` 引用仍公开。`private,no-store` 仅用于草稿认证响应。单测 `media-private-drafts.test.mjs` 覆盖匿名404、无关账号404、成员200、发布后匿名200。
+- **SEC-01 已实现但未开启**：`MEDIA_DRAFT_ACCESS=1` 时，未发布媒体只允许已登录项目 owner/member；已发布 site 的 `page_media` 引用仍公开。`private,no-store` 仅用于草稿认证响应。单测 `media-private-drafts.test.mjs` 覆盖匿名404、无关账号404、成员200、发布后匿名200。
   - **真实 staging 已验证（2026-12-27）**：新上传但尚未发布的草稿图匿名 GET=404、无关账号 GET=404、所有者 Bearer GET=200 且 `cache-control: private,no-store`；发布到 active site 后被 page_media 引用，匿名 GET=200 且 `public,max-age=31536000,immutable`。证据 `staging-media-privacy.json`。flag 仅在 `wrangler.staging.jsonc` 开启，生产未部署。
   - **尚缺**：未在真实 staging 浏览器走完“编辑器显示草稿图/跨域 Pages 预览/保存后重载” UI 路径；本地代码通过同源 cookie/Bearer 模型，仍需产品浏览器验收。
 - **SEC-02 已审核并更正**：复查表明 publish/update/rollback/delete 已经是 owner-only；协作者仅编辑配置/上传、查看版本元数据，未发现越权。报告已改为文案/角色矩阵改进，无需收紧权限。完整说明在 `docs/security-privacy-audit-2026-12-27.md`。未修改权限。

@@ -62,6 +62,8 @@ test('organizer can register, publish, update and take down a visitor site',asyn
   const updated=await call(env,'/api/sites/'+site.id,{method:'PUT',token,project:projectId,body:{html:'<!doctype html><h1>v2</h1>',title:'STARDUST ONLY',slug:'stardust-only'}});
   assert.equal(updated.status,200);
   visit=await call(env,'/s/stardust-only');
+  assert.equal(visit.status,301);
+  visit=await call(env,'/',{host:'stardust-only.onlyevent.cn'});
   assert.match(visit.data,/v2/);
 
   const removed=await call(env,'/api/sites/'+site.id,{method:'DELETE',token,project:projectId});
@@ -1343,9 +1345,9 @@ test('sign-up field ids survive edits and a stale page cannot submit into new qu
   const {exportCsv}=await import('../../admin/signup-export.js');
   const lines=exportCsv(next,entries).replace(/^\uFEFF/,'').split('\r\n');
   assert.match(lines[0],/"提交时间","姓名","角色","联系方式","作品链接","状态"/);
-  assert.match(lines.find(line=>line.includes('小明')),/"小明","兔子","\twx"/);
+  assert.match(lines.find(line=>line.includes('小明')),/"小明","兔子","wx"/);
   const latestLine=lines.find(line=>line.includes('link'));
-  assert.match(latestLine,/"","兔子","\twx","link","待审核"$/);
+  assert.match(latestLine,/"","兔子","wx","link","待审核"$/);
 });
 
 test('waitlisted signups are distinguishable on the stored entry',async()=>{

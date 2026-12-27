@@ -6,7 +6,7 @@ import { now } from '../core/ids.js';
 import { bodyJson } from '../core/validation.js';
 import { ownedProject } from '../projects/access.js';
 import { rateLimit, clientIp } from '../auth/rate-limit.js';
-import { extFromType } from '../media/upload.js';
+import { sniffImageType } from '../media/upload.js';
 
 /* ---- circle collection: public form for circle leaders, review queue for the organizer ---- */
 const COLLECT_MAX_ENTRIES=300,COLLECT_MAX_PRODUCTS=8;
@@ -58,9 +58,9 @@ export async function collectImage(req,env,token){
   const form=await req.formData(),file=[...form.values()].find(v=>v instanceof File);
   if(!file)return json({ok:false,error:'没有收到图片文件'},400);
   if(file.size>5*1024*1024)return json({ok:false,error:'图片不能超过 5MB'},413);
-  const ext=extFromType(file.type,file.name);if(!['jpg','jpeg','png','webp','gif'].includes(ext))return json({ok:false,error:'仅支持 JPG、PNG、WebP、GIF 图片'},415);
-  const key='uploads/collect/'+f.project_id+'/'+crypto.randomUUID()+'.'+ext;
-  await env.SITES.put(key,await file.arrayBuffer(),{httpMetadata:{contentType:file.type||'application/octet-stream'},customMetadata:{project:f.project_id,source:'collect'}});
+  const bytes=await file.arrayBuffer(),image=sniffImageType(bytes);if(!image)return json({ok:false,error:'文件内容不是受支持的 JPG、PNG、WebP 或 GIF 图片'},415);
+  const key='uploads/collect/'+f.project_id+'/'+crypto.randomUUID()+'.'+image.ext;
+  await env.SITES.put(key,bytes,{httpMetadata:{contentType:image.mime},customMetadata:{project:f.project_id,source:'collect'}});
   await env.DB.prepare('INSERT OR IGNORE INTO project_media(project_id,object_key,created_at) VALUES(?,?,?)').bind(f.project_id,key,now()).run();
   return json({ok:true,url:'/media/'+key},201);
 }

@@ -89,10 +89,3 @@ async function persistConfig(env,p,cfg,baseVersion,approvalId=null) {
   }
   return json({ok:true,config:{...cfg,visitorSiteUrl:saved.url},version:updated});
 }
-
-export async function resetConfig(req,env) {
-  const user = await requireUser(req,env);
-  const project = await projectFor(req,env,user);
-  if (!project) return json({ok:false,error:'请先创建一个漫展'},404);
-  return persistConfig(env,project,seedProject(project.name,'',''),project.updated_at);
-}

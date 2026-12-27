@@ -1,7 +1,7 @@
+import {csvCell} from './csv-safe.js';
 /* Pure sign-up export helpers. Field identity is the permanent field key stored
    with every answer since migration 0008; legacy answers retain unmatched fields separately. */
 export const SIGNUP_STATUS={pending:'待审核',approved:'已通过',rejected:'已拒绝',cancelled:'已取消'};
-const csvCell=v=>'"'+String(v??'').replace(/"/g,'""')+'"';
 /** @typedef {import('../studio/shared/contracts.js').SignupForm} SignupForm */
 /** @typedef {import('../studio/shared/contracts.js').SignupEntry} SignupEntry */
 
@@ -54,17 +54,13 @@ function resolveAnswers(entry,columns){
  */
 export function exportCsv(form,entries){
   const columns=signupExportColumns(form,entries);
-  const textColumns=columns.map(column=>/联系|QQ|微信|手机|电话|账号|ID/i.test(column.label));
   const withWaitlist=entries.some(entry=>entry.waitlisted);
   const rows=[['提交时间',...columns.map(column=>column.label),...(withWaitlist?['提交时是否候补']:[]),'状态']];
   for(const entry of entries){
     const values=new Map(resolveAnswers(entry,columns).map(({key,value})=>[key,value]));
     rows.push([
       entry.createdAt,
-      ...columns.map((column,index)=>{
-        const value=values.get(column.key)??'';
-        return textColumns[index]&&value!==''?'\t'+value:value;
-      }),
+      ...columns.map(column=>values.get(column.key)??''),
       ...(withWaitlist?[entry.waitlisted?'是':'否']:[]),
       SIGNUP_STATUS[entry.status]||entry.status
     ]);

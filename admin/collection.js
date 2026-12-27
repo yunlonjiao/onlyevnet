@@ -1,3 +1,4 @@
+import {csvCell} from './csv-safe.js';
 import {pendingDraft,writeProjectState} from '../studio/editor/studio-storage.js';
 /* Circle collection: organizer-side form, review queue and booth approval. */
 export function createCollection({
@@ -254,11 +255,6 @@ export function createCollection({
     }
     const boothNumber = collectionNumbers(state?.booths || [], snapshot);
     const labels = {pending: '待审核', approved: '已通过', rejected: '未通过'};
-    const cell = value => {
-      const text = String(value ?? '');
-      return /[",\n\r]/.test(text) ? '"' + text.replace(/"/g, '""') + '"' : text;
-    };
-    const contactText = value => value === '' || value == null ? '' : '\t' + value;
     const rows = [['摊位号', '社团名称', '类型', '介绍', '联系方式', '制品', '状态', '提交时间']];
     snapshot
       .sort((a, b) => (a.status === 'approved' ? 0 : 1) - (b.status === 'approved' ? 0 : 1) || String(a.createdAt).localeCompare(String(b.createdAt)))
@@ -269,13 +265,13 @@ export function createCollection({
           data.name,
           data.type,
           data.intro,
-          contactText(data.contact),
+          data.contact,
           (data.products || []).map(product => product.name + (product.price ? ' ' + product.price : '')).join('，'),
           labels[entry.status] || entry.status,
           formatTime(entry.createdAt)
         ]);
       });
-    const blob = new Blob(['\ufeff' + rows.map(row => row.map(cell).join(',')).join('\r\n')], {type: 'text/csv;charset=utf-8'});
+    const blob = new Blob(['\ufeff' + rows.map(row => row.map(csvCell).join(',')).join('\r\n')], {type: 'text/csv;charset=utf-8'});
     const link = document.createElement('a');
     link.href = URL.createObjectURL(blob);
     link.download = (current.name || '活动') + '-社团名单.csv';

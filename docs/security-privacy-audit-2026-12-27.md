@@ -20,7 +20,7 @@
 - 影响：报名/征集/编辑器上传但尚未发布、已删除仍待回收、或项目私密草稿的图片知道 URL 即可下载；不可猜 UUID 是唯一保护，不是访问控制。URL 可能经浏览器历史、日志、分享误发泄露。
 - 建议：未发布图片走 authenticated owner/member route 或短期签名 URL；公开页面只允许引用已发布站点媒体；保留公开图片 CDN 缓存。此修改会影响图片URL/缓存/备份，需以显式 flag 隔离后再启用。
 - 不需立即改：已发布公开图片缓存本来就是公开数据。
-- **实现状态（2026-12-27）**：`serveMedia` 增加显式 flag `MEDIA_PRIVATE_DRAFTS='1'`；开启后只有 `page_media` 关联的 active published site 引用可匿名读取，否则要求登录且是该项目 owner/member；草稿响应 `private,no-store`，公开仍 immutable。默认关闭保持旧部署兼容；`media-private-drafts.test.mjs` 已覆盖匿名/无关账号404、成员200、发布后匿名200。**未在真实 staging启用/部署验证**。
+- **实现状态（2026-12-27）**：`serveMedia` 增加显式 flag `MEDIA_DRAFT_ACCESS='1'`；开启后只有 `page_media` 关联的 active published site 引用可匿名读取，否则要求登录且是该项目 owner/member；草稿响应 `private,no-store`，公开仍 immutable。默认关闭保持旧部署兼容；`media-private-drafts.test.mjs` 已覆盖匿名/无关账号404、成员200、发布后匿名200。**未在真实 staging启用/部署验证**。
 
 ### SEC-02 文档级：协作者权限边界说明不足（复核后降级，无越权证据）
 

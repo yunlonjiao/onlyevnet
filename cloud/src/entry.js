@@ -1,5 +1,5 @@
 import { ApiError, errorPayload } from './core/errors.js';
-import { CORS_ALLOW_HEADERS, CORS_ALLOW_METHODS, CONTENT_SECURITY_POLICY, baseDomain, allowedOrigin, isTenantOrigin, corsOrigin, withCors, withRequestId, withApiRequestId, requestIdFor, json, redirect } from './core/http.js';
+import { CORS_ALLOW_HEADERS, CORS_ALLOW_METHODS, CONTENT_SECURITY_POLICY, baseDomain, allowedOrigin, isTenantOrigin, corsOrigin, withCors, withRequestId, withApiRequestId, requestIdFor, json, redirect, publicUrl } from './core/http.js';
 import { now } from './core/ids.js';
 import { APP_VERSION } from './core/version.js';
 import { serveMedia } from './media/upload.js';
@@ -38,7 +38,9 @@ export default {
       if(hostSlug&&path==='/robots.txt')return new Response('User-agent: *\nAllow: /\n',{headers:{'content-type':'text/plain; charset=utf-8','cache-control':'public,max-age=3600'}});
       if(hostSlug&&path==='/favicon.ico')return new Response(null,{status:204,headers:{'cache-control':'public,max-age=86400'}});
       if(hostSlug)return await serveSlug(req,env,hostSlug,ctx);
-      const sp=path.match(/^\/s\/([a-zA-Z0-9_-]+)\/?$/);if(sp&&req.method==='GET')return await serveSlug(req,env,sp[1],ctx);
+      // Never render untrusted published HTML on the trusted main origin. Keep old links
+      // working by sending them to the isolated tenant host.
+      const sp=path.match(/^\/s\/([a-zA-Z0-9_-]+)\/?$/);if(sp&&['GET','HEAD'].includes(req.method))return redirect(publicUrl(env,sp[1],req),301);
       if(path==='/'&&(url.searchParams.has('template')||url.searchParams.has('project'))){
         const editorUrl=new URL('/studio/',url);editorUrl.search='';
         const editorResponse=await env.ASSETS.fetch(new Request(editorUrl.toString(),req));

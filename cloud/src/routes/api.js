@@ -7,7 +7,7 @@ import { accountStatus, sessionInfo } from '../auth/status.js';
 import { listProjects } from '../projects/list.js';
 import { createProject, duplicateProject, openProject, deleteProject, restoreProject } from '../projects/lifecycle.js';
 import { purgeProject } from '../projects/purge.js';
-import { getConfig, putConfig, resetConfig } from '../projects/config.js';
+import { getConfig, putConfig } from '../projects/config.js';
 import { listProjectMembers, addProjectMember, removeProjectMember } from '../projects/members.js';
 import { uploadImage } from '../media/upload.js';
 import { createSite, updateSite } from '../sites/publish.js';
@@ -55,7 +55,6 @@ const endpoints = new Map(Object.entries({
   '/api/config': {GET:getConfig, PUT:putConfig},
   // Legacy alias. Same signed-in project and session as /api/config.
   '/api/public/config': {GET:getConfig},
-  '/api/reset': {POST:resetConfig},
   '/api/upload': {POST:uploadImage},
   '/api/system/links': {GET:systemLinks},
   '/api/sites': {GET:listSites, POST:createSite}

@@ -11,7 +11,7 @@ const check=(ok,msg)=>{console.log((ok?'✓ ':'✗ ')+msg);if(!ok)failed++};
 check(/APP_VERSION='7\.\d+\.\d+'/.test(source),'Worker declares a version');
 for(const t of ['users','sessions','account_recovery','projects','sites','project_state','site_versions','site_aliases','project_sites','project_media','rate_limits'])check(schema.includes('CREATE TABLE IF NOT EXISTS '+t),'schema table '+t);
 check(schema.includes('project_id TEXT PRIMARY KEY')&&schema.includes('site_id TEXT NOT NULL UNIQUE'),'one project <-> one site constraints');
-check(source.includes("!['jpg','jpeg','png','webp','gif'].includes(ext)"),'SVG upload is rejected');
+check(source.includes('function sniffImageType')&&source.includes("ascii(8,12)==='WEBP'")&&source.includes('return null;'),'JPEG/GIF/PNG/WebP are magic-byte checked; unknown content is rejected');
 check(source.includes('这个网站不属于当前活动项目'),'site ownership checks');
 check(source.includes('site_versions')&&source.includes('rollbackSite'),'online version history / rollback');
 check(source.includes('site_aliases')&&source.includes('301'),'old slug redirect support');

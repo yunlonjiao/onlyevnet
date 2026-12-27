@@ -1,5 +1,5 @@
 /* Visit statistics: project picker plus the daily/channel/device/click panels. */
-const csvCell=value=>{const text=String(value??'');return /[",\r\n]/.test(text)?'"'+text.replaceAll('"','""')+'"':text};
+import {csvCell} from './csv-safe.js';
 export function yesterdayViews(stats){return stats?.days?.length>=2?Number(stats.days[stats.days.length-2]?.views||0):0}
 export function buildStatsCsv(stats,{projectName='',generatedAt=new Date().toISOString()}={}){
   const rows=[['OnlyEvent 数据统计报告'],['活动',projectName],['导出时间',generatedAt],['口径','访问量是网站打开次数（PV），不是独立访客（UV）；点击热度是点击次数'],[],

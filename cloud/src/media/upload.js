@@ -21,20 +21,29 @@ export function extFromType(type, name = '') {
   return match ? match[1] : '';
 }
 
+// Trust the bytes, not the browser-supplied name or MIME. Only raster image formats are accepted.
+export function sniffImageType(input) {
+  const b=input instanceof Uint8Array?input:new Uint8Array(input);
+  const ascii=(start,end)=>String.fromCharCode(...b.subarray(start,end));
+  if(b.length>=8&&b[0]===0x89&&b[1]===0x50&&b[2]===0x4E&&b[3]===0x47&&b[4]===0x0D&&b[5]===0x0A&&b[6]===0x1A&&b[7]===0x0A)return {mime:'image/png',ext:'png'};
+  if(b.length>=3&&b[0]===0xFF&&b[1]===0xD8&&b[2]===0xFF)return {mime:'image/jpeg',ext:'jpg'};
+  if(b.length>=6&&(ascii(0,6)==='GIF87a'||ascii(0,6)==='GIF89a'))return {mime:'image/gif',ext:'gif'};
+  if(b.length>=12&&ascii(0,4)==='RIFF'&&ascii(8,12)==='WEBP')return {mime:'image/webp',ext:'webp'};
+  return null;
+}
+
 async function readImageUpload(req) {
   const form = await req.formData();
   const file = [...form.values()].find(value => value instanceof File);
   if (!file) return { response: json({ ok: false, error: '没有收到图片文件' }, 400) };
   if (file.size > MAX_IMAGE_BYTES) return { response: json({ ok: false, error: '图片不能超过 12MB' }, 413) };
-  const ext = extFromType(file.type, file.name);
-  if (!ALLOWED_EXTENSIONS.has(ext)) return { response: json({ ok: false, error: '仅支持 JPG、PNG、WebP、GIF 图片' }, 415) };
-  return { file, ext };
+  return { file };
 }
 
-async function putOriginalImage(env, { ownerId, projectId, file, bytes, ext }) {
+async function putOriginalImage(env, { ownerId, projectId, mime, bytes, ext }) {
   const key = `uploads/${ownerId}/${crypto.randomUUID()}.${ext}`;
   await env.SITES.put(key, bytes, {
-    httpMetadata: { contentType: file.type || 'application/octet-stream' },
+    httpMetadata: { contentType: mime },
     customMetadata: { owner: ownerId, project: projectId }
   });
   return key;
@@ -46,14 +55,14 @@ async function rememberProjectMedia(env, projectId, key) {
     .run();
 }
 
-async function registerUploadedAsset(env, { projectId, key, hash, bytes, file }) {
+async function registerUploadedAsset(env, { projectId, key, hash, bytes, mime }) {
   return createOrReuseAsset(env, {
     id: 'asset-' + crypto.randomUUID(),
     projectId,
     contentHash: hash,
     originalKey: key,
     bytes: bytes.byteLength,
-    mimeType: file.type || 'application/octet-stream',
+    mimeType: mime,
     createdAt: now()
   });
 }
@@ -66,8 +75,11 @@ export async function uploadImage(req, env) {
 
   const parsed = await readImageUpload(req);
   if (parsed.response) return parsed.response;
-  const { file, ext } = parsed;
+  const { file } = parsed;
   const bytes = await file.arrayBuffer();
+  const image=sniffImageType(bytes);
+  if(!image)return json({ok:false,error:'文件内容不是受支持的 JPG、PNG、WebP 或 GIF 图片'},415);
+  const {ext,mime}=image;
   const hash = env.ASSET_REGISTRY === '1' ? await imageDigest(new Uint8Array(bytes)) : null;
 
   if (hash) {
@@ -75,11 +87,11 @@ export async function uploadImage(req, env) {
     if (existing) return json({ ok: true, url: `/media/${existing.originalKey}`, assetId: existing.id, deduped: true }, 201);
   }
 
-  const key = await putOriginalImage(env, { ownerId: user.id, projectId: project.id, file, bytes, ext });
+  const key = await putOriginalImage(env, { ownerId: user.id, projectId: project.id, mime, bytes, ext });
   await rememberProjectMedia(env, project.id, key);
 
   if (hash) {
-    const asset = await registerUploadedAsset(env, { projectId: project.id, key, hash, bytes, file });
+    const asset = await registerUploadedAsset(env, { projectId: project.id, key, hash, bytes, mime });
     return json({ ok: true, url: `/media/${key}`, assetId: asset.id }, 201);
   }
   return json({ ok: true, url: `/media/${key}` }, 201);
@@ -88,7 +100,7 @@ export async function uploadImage(req, env) {
 export async function serveMedia(req, env, key) {
   if (!isMediaKey(key)) return new Response('Not found', { status: 404 });
   let privateAccess = false;
-  if (env.MEDIA_PRIVATE_DRAFTS === '1') {
+  if (env.MEDIA_DRAFT_ACCESS === '1') {
     const published = await env.DB.prepare("SELECT 1 AS ok FROM page_media pm JOIN sites s ON s.id=pm.site_id WHERE pm.object_key=? AND s.status='active' LIMIT 1").bind(key).first();
     if (!published) {
       const user = await authUser(req, env);
@@ -108,5 +120,6 @@ export async function serveMedia(req, env, key) {
   object.writeHttpMetadata(headers);
   headers.set('cache-control', privateAccess ? 'private,no-store' : 'public,max-age=31536000,immutable');
   headers.set('x-content-type-options', 'nosniff');
+  headers.set('content-security-policy', "default-src 'none'; sandbox");
   return new Response(object.body, { headers });
 }

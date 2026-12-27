@@ -16,7 +16,7 @@ test('CSV keeps old answers under their original field after a field is deleted'
   const rows=exportCsv(form,[newer,older]).replace(/^\uFEFF/,'').split('\r\n');
   assert.equal(rows[0],'"提交时间","姓名","角色","联系方式","备注","状态"');
   assert.match(rows[1],/^"[^"]+","","兔子","","新问题","待审核"$/,'the newer entry is not shifted by the deleted first field');
-  assert.match(rows[2],/"小明","兔子","\twx-old","","已通过"$/);
+  assert.match(rows[2],/"小明","兔子","wx-old","","已通过"$/);
 });
 
 test('CSV follows a renamed field to its latest label without losing old columns',()=>{
@@ -35,7 +35,7 @@ test('legacy answers without field ids still match surviving labels by name',()=
   const form={config:{fields:[{key:'f3',label:'角色'},{key:'f4',label:'联系方式'}]}};
   const rows=exportCsv(form,[legacy]).replace(/^\uFEFF/,'').split('\r\n');
   assert.equal(rows[0],'"提交时间","角色","联系方式","状态"');
-  assert.match(rows[1],/"兔子","\twx","已通过"$/);
+  assert.match(rows[1],/"兔子","wx","已通过"$/);
 });
 
 test('deleted and renamed legacy questions keep their answers outside new columns',()=>{
@@ -44,7 +44,7 @@ test('deleted and renamed legacy questions keep their answers outside new column
   ]);
   const form={config:{fields:[{key:'role',label:'角色'},{key:'phone',label:'手机'}]}};
   const rows=exportCsv(form,[legacy]).split('\r\n');
-  assert.match(rows[1],/"主唱","","Alice","\t123","已通过"$/);
+  assert.match(rows[1],/"主唱","","Alice","123","已通过"$/);
 });
 
 test('CSV separates original waitlist placement from the final review status',()=>{
