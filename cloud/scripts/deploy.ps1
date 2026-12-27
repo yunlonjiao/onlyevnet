@@ -2,7 +2,7 @@
 # 用法（在仓库任意位置）：
 #   .\cloud\scripts\deploy.ps1 -Step Verify      # 只检查线上，不改任何东西
 #   .\cloud\scripts\deploy.ps1 -Step Backup      # 只备份线上 D1
-#   .\cloud\scripts\deploy.ps1 -Step Deploy      # 备份 + 检查 + 测试 + 部署 + 验证（部署前要求输入 yes）
+#   .\cloud\scripts\deploy.ps1 -Step Deploy      # 备份 + 测试 + 先应用迁移并校验 schema + 部署 + 验证（部署前要求输入 yes）
 #   .\cloud\scripts\deploy.ps1 -Step Rollback    # 回滚到部署前记录的版本（要求输入 yes）
 # 完整输出写在 %TEMP%\oe-*.log，屏幕上只显示结果；失败时才显示最后几行。
 param(
@@ -71,6 +71,14 @@ function Verify-Live {
   Info "== 验证 https://$domain（只读请求，不登录）=="
   $health = curl.exe -s -m 20 "https://$domain/health"
   if ($health -match '"version":"([^"]+)"') { Ok "Worker 版本 $($Matches[1])（这是后端版本号，不是编辑器版本）" } else { Bad "/health 没有返回版本：$health" }
+  try {
+    $healthObject = (($health -join "`n") | ConvertFrom-Json)
+    if ($healthObject.schema -and @('ready','newer') -contains $healthObject.schema.status -and [int]$healthObject.schema.current -ge [int]$healthObject.schema.required) {
+      Ok "D1 schema $($healthObject.schema.current) / Worker 要求 $($healthObject.schema.required)（$($healthObject.schema.status)）"
+    } else {
+      Bad "D1 schema 不可用：required=$($healthObject.schema.required) current=$($healthObject.schema.current) status=$($healthObject.schema.status)"
+    }
+  } catch { Bad '/health 没有返回可解析的 schema 状态' }
 
   $admin = curl.exe -s -m 20 "https://$domain/admin/"
   if ($admin -match 'authQuickName') { Ok '/admin/ 是新的 Studio 后台（含注册表单）' } else { Bad '/admin/ 看起来还是旧后台' }
@@ -113,8 +121,8 @@ switch ($Step) {
     New-Item -ItemType Directory -Force $backups | Out-Null
     @{ previousVersion = $prev; backup = $bk; time = (Get-Date).ToString('s') } | ConvertTo-Json | Set-Content $stateFile -Encoding UTF8
 
-    Info '== 检查、测试、部署 =='
-    if (-not (Run 'npm run deploy（检查 + 测试 + wrangler deploy）' 'npm run deploy')) { Write-Host '部署失败：线上没有变化（失败发生在检查/测试，或上传阶段，请看上面日志）。' -ForegroundColor Red; break }
+    Info '== 测试、应用 D1 迁移、校验 schema、部署 Worker =='
+    if (-not (Run 'npm run deploy（测试 + 远端迁移 + schema 校验 + wrangler deploy）' 'npm run deploy')) { Write-Host '部署失败：若失败发生在迁移/校验阶段，Worker 没有上传；D1 可能已前向迁移，请勿手工回退表结构，查看上面日志。' -ForegroundColor Red; break }
     $now = Get-LiveVersion
     if ($now) { Ok "新的线上版本：$now" }
     Verify-Live

@@ -43,29 +43,32 @@ under `uploads/`; deployment never deletes R2 data.
 - CI on `preview/guide-sakura-access` @ `528b6f6`: green.
 
 ## Deploy steps (in this order)
-1. **Fresh backup** (command above).
-2. **Add the new table first.** The new Worker needs `rate_limits`; the old Worker ignores it,
-   so this step is safe on its own and easy to roll back by simply not continuing.
-   ```powershell
-   npx wrangler d1 execute convention-publisher-db --remote --command "CREATE TABLE IF NOT EXISTS rate_limits (key TEXT PRIMARY KEY, window_start TEXT NOT NULL, count INTEGER NOT NULL DEFAULT 0); CREATE INDEX IF NOT EXISTS idx_rate_limits_window ON rate_limits(window_start);"
-   ```
-   (`npm run db:remote` runs the whole `schema.sql`; every statement is `IF NOT EXISTS`, so that is also safe.)
-3. **Deploy the Worker.**
-   ```powershell
-   npm run check
-   npx wrangler deploy
-   ```
-4. **Smoke test production** (a throwaway slug; remove it afterwards):
-   - `https://onlyevent.cn/health` shows `"version":"7.26.0"`.
-   - Register a test organizer from the v8 editor on the Pages preview, publish `smoke-test`,
-     open `https://smoke-test.onlyevent.cn`, update, take down, confirm 404.
-   - Sign in on a second browser and confirm the project appears.
-5. **Remove the test account's data** (the account can stay; delete its project and site in the UI).
+1. **Fresh backup first** (command above). Do not run `schema.sql` against an existing database
+   as a migration.
+2. **Use the single release gate:** `cd cloud; npm run deploy` (production) or
+   `npm run deploy:staging` (isolated staging). It runs tests, applies all pending numbered D1
+   migrations with `--remote --config <target>`, verifies `app_schema.version` equals
+   `REQUIRED_SCHEMA_VERSION`, and only then uploads the Worker. Never run plain
+   `wrangler deploy` or accept a Worker that checks schema before the migration succeeded.
+3. **First-time legacy database:** if D1 was bootstrapped from `schema.sql` and has no
+   `d1_migrations` history, stop. Back up, inspect the real schema/history read-only, and
+   explicitly adopt the verified baseline before running the gate. Blindly replaying `0004`
+   and later `ALTER TABLE` files against an already-current schema will fail.
+4. **Smoke test after deployment** (read-only `/health` plus a throwaway public test site):
+   - `/health` and `/api/health` return `schema.status` `ready` with current = required.
+   - Register/sign in, create a project, publish a smoke slug, open it, update, take it down.
+   - A new same-origin login sets `__Host-onlyevent_session` (HttpOnly/Secure/SameSite=Strict)
+     and returns no bearer token. A legacy localStorage session exchanges then retires its old
+     bearer. Do not use a Pages preview origin for cookie-only acceptance.
+5. **Remove the smoke account/site** in the normal UI when the test is finished.
 
 ## Rollback
-- Worker: `npx wrangler rollback` (restores the previous version; v7.25.0 ignores `rate_limits`).
-- D1: nothing destructive runs, so no restore is needed. If it ever is, import the backup into a
-  new D1 database and point the binding at it; do not import over the live one.
+- Worker: `.\scripts\deploy.ps1 -Step Rollback` (or targeted `-RollbackTo`). A schema behind
+  the Worker is rejected with 503, so rollback only works while the older Worker's minimum
+  schema requirement is still satisfied. Never reverse a migration automatically.
+- D1: restore by importing the backup into a new D1 database and pointing the binding at it;
+  do not import over the live database. Migration 0016 can remain applied when rolling back
+  to the immediately previous Worker: that Worker only retains draft registrations.
 
 ## Things deployment does not change
 - `/admin/`, `/v8/`, `/collect/` and `/signup/` are served by the Worker itself from
@@ -140,7 +143,8 @@ another install. Check `(Get-Command node).Source` when a similar error shows up
 - `-Step Verify`: read-only checks of onlyevent.cn (version, new admin UI, headers, robots, 404s).
 - `-Step Backup`: exports production D1 to `Documents\OnlyEvent-backups\<date>\`.
 - `-Step Deploy`: needs a clean git tree, records the live version, asks for `yes`, backs up D1,
-  runs `npm run deploy` (front-end build + checks + tests + wrangler deploy), then verifies.
+  runs `npm run deploy` (build/checks/tests → remote migrations → schema verification →
+  wrangler deploy), then verifies the live version and `/health` schema status.
   `-Force` skips the prompt and the clean-tree stop.
 - `-Step Rollback`: returns to the version recorded before the last deploy (asks for `yes`;
   `-Force` skips it, `-RollbackTo <version-id>` targets a specific one).

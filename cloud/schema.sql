@@ -7,6 +7,7 @@ CREATE TABLE IF NOT EXISTS users (
   password_salt TEXT NOT NULL,
   email TEXT,
   email_verified_at TEXT,
+  pending_email TEXT,
   created_at TEXT NOT NULL
 );
 CREATE UNIQUE INDEX IF NOT EXISTS idx_users_email ON users(email COLLATE NOCASE) WHERE email IS NOT NULL;
@@ -31,6 +32,7 @@ CREATE TABLE IF NOT EXISTS auth_email_tokens (
   token_hash TEXT PRIMARY KEY,
   user_id TEXT NOT NULL,
   kind TEXT NOT NULL,
+  target_email TEXT,
   expires_at TEXT NOT NULL,
   used_at TEXT,
   created_at TEXT NOT NULL,
@@ -286,20 +288,6 @@ CREATE TABLE IF NOT EXISTS media_release (
   deleting_at TEXT
 );
 
--- A live site can still use the previous draft's images in its archived pages.
-CREATE TRIGGER IF NOT EXISTS draft_media_release AFTER UPDATE OF config_json ON projects
-WHEN OLD.config_json <> NEW.config_json
-BEGIN
-  UPDATE media_release SET unreferenced_at=NULL, deleting_at=NULL WHERE instr(NEW.config_json, object_key)>0;
-  INSERT OR IGNORE INTO media_release(object_key)
-    SELECT object_key FROM project_media WHERE project_id=NEW.id
-    AND instr(OLD.config_json,object_key)>0 AND instr(NEW.config_json,object_key)=0
-    AND NOT EXISTS(SELECT 1 FROM project_sites WHERE project_id=NEW.id);
-  DELETE FROM project_media WHERE project_id=NEW.id
-    AND instr(OLD.config_json,object_key)>0 AND instr(NEW.config_json,object_key)=0
-    AND NOT EXISTS(SELECT 1 FROM project_sites WHERE project_id=NEW.id);
-END;
-
 -- Immutable HTML keys are shared by live pages and archived versions.
 CREATE TABLE IF NOT EXISTS page_media (
   site_id TEXT NOT NULL REFERENCES sites(id) ON DELETE CASCADE,
@@ -473,3 +461,11 @@ CREATE TABLE IF NOT EXISTS project_copy_operations (
   PRIMARY KEY(user_id, request_key)
 );
 CREATE INDEX IF NOT EXISTS idx_project_copy_operations_target ON project_copy_operations(target_project_id);
+
+-- Application schema contract used by the Worker compatibility gate (DB-03).
+CREATE TABLE IF NOT EXISTS app_schema (
+  id INTEGER PRIMARY KEY CHECK (id = 1),
+  version INTEGER NOT NULL CHECK (version >= 1)
+);
+INSERT INTO app_schema(id, version) VALUES (1, 18)
+ON CONFLICT(id) DO UPDATE SET version = excluded.version;

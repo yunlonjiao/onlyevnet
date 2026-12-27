@@ -1,8 +1,7 @@
-import { json, baseDomain } from '../core/http.js';
-import { APP_VERSION } from '../core/version.js';
-import { requireUser, logout } from '../auth/session.js';
+import { json } from '../core/http.js';
+import { requireUser, logout, exchangeLegacySession, retireLegacySession } from '../auth/session.js';
 import { register, login, recoverAccount, rotateRecoveryCode, changePassword, deleteAccount } from '../auth/account.js';
-import { registerEmail, verifyEmail, requestEmailReset, resetEmailPassword, updateAccountEmail } from '../auth/email-account.js';
+import { registerEmail, verifyEmail, requestEmailReset, resetEmailPassword, updateAccountEmail, resendVerificationEmail } from '../auth/email-account.js';
 import { accountStatus, sessionInfo } from '../auth/status.js';
 import { listProjects } from '../projects/list.js';
 import { createProject, duplicateProject, openProject, deleteProject, restoreProject } from '../projects/lifecycle.js';
@@ -21,20 +20,22 @@ import { projectStats, trackClick } from '../stats.js';
 import { listFeedback, sendFeedback, accountOverview } from '../overview.js';
 import { downloadSiteArchive } from '../archive/site-download.js';
 import { uploadAssetVariant } from '../media/asset-variants.js';
+import { healthResponse } from '../core/schema.js';
 
 async function currentUser(req, env) {
-  const {id, username, email} = await requireUser(req, env);
-  return json({ok:true, user:{id, username, email:email || ''}});
+  const {id, username, email, emailVerified, pendingEmail} = await requireUser(req, env);
+  return json({ok:true, user:{id, username, email:email || '', emailVerified:!!emailVerified, pendingEmail:pendingEmail || ''}});
 }
 
 const endpoints = new Map(Object.entries({
-  '/api/health': {GET: (_, env) => json({ok:true, version:APP_VERSION, app:'onlyevent', baseDomain:baseDomain(env)})},
+  '/api/health': {GET: (req, env) => healthResponse(env, new URL(req.url), {app:true})},
   '/api/track': {POST:trackClick},
   '/api/account/status': {GET:accountStatus},
   '/api/account/register': {POST:register},
   '/api/auth/register': {POST:register},
   '/api/account/register-email': {POST:registerEmail},
   '/api/account/verify-email': {POST:verifyEmail},
+  '/api/account/verify-email/resend': {POST:resendVerificationEmail},
   '/api/account/email': {POST:updateAccountEmail},
   '/api/account/request-reset': {POST:requestEmailReset},
   '/api/account/reset-password': {POST:resetEmailPassword},
@@ -45,6 +46,8 @@ const endpoints = new Map(Object.entries({
   '/api/account/password': {POST:changePassword},
   '/api/account/delete': {POST:deleteAccount},
   '/api/logout': {POST:logout},
+  '/api/session/exchange': {POST:exchangeLegacySession},
+  '/api/session/retire-legacy': {POST:retireLegacySession},
   '/api/auth/logout': {POST:logout},
   '/api/me': {GET:currentUser},
   '/api/session': {GET:sessionInfo},

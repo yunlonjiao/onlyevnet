@@ -6,6 +6,7 @@ import { projectFor } from './access.js';
 import { ensureProjectState } from './state.js';
 import { seedProject } from './seed.js';
 import { replaceStateAssetReferences } from '../media/asset-references.js';
+import { draftMediaStatements } from '../media/project-media.js';
 
 const MAX_PROJECT_CONFIG_BYTES = 1900000;
 
@@ -58,8 +59,18 @@ async function persistConfig(env,p,cfg,baseVersion,approvalId=null) {
   const returning = " RETURNING json_extract(config_json,'$.visitorSiteUrl') AS url";
   const params = [name,configJson,updated,p.id,baseVersion];
   let saved;
+  const mediaStatements = draftMediaStatements(env, {
+    projectId: p.id,
+    previousConfigJson: p.config_json,
+    nextConfigJson: configJson,
+    updatedAt: updated
+  });
   if (approvalId === null) {
-    saved = await env.DB.prepare(sql + returning).bind(...params).first();
+    const [draft] = await env.DB.batch([
+      env.DB.prepare(sql + returning).bind(...params),
+      ...mediaStatements
+    ]);
+    saved = draft.results[0];
   } else {
     // Both statements require the same draft revision and submission in one D1 transaction.
     const [,draft] = await env.DB.batch([
@@ -67,7 +78,8 @@ async function persistConfig(env,p,cfg,baseVersion,approvalId=null) {
         "AND EXISTS (SELECT 1 FROM projects WHERE id=? AND updated_at=?)")
         .bind(p.id,approvalId,p.id,baseVersion),
       env.DB.prepare(sql + " AND EXISTS (SELECT 1 FROM collect_entries WHERE project_id=? AND id=?)" + returning)
-        .bind(...params,p.id,approvalId)
+        .bind(...params,p.id,approvalId),
+      ...mediaStatements
     ]);
     saved = draft.results[0];
   }

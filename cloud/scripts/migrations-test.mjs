@@ -2,30 +2,13 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { DatabaseSync } from 'node:sqlite';
 import { readFileSync, readdirSync } from 'node:fs';
+import { REQUIRED_SCHEMA_VERSION } from '../src/core/schema.js';
 
 function checkDraftMediaRelease(db) {
-  const key='uploads/project/cover.png';
-  db.exec(`
-    INSERT INTO users(id,username,password_hash,password_salt,created_at)
-      VALUES('owner','Owner','fixture','fixture','2026-01-01');
-    INSERT INTO projects(id,user_id,name,config_json,created_at,updated_at)
-      VALUES('project','owner','Event','{}','2026-01-01','2026-01-01');
-  `);
-  db.prepare('INSERT INTO project_media(project_id,object_key,created_at) VALUES(?,?,?)')
-    .run('project',key,'2026-01-01');
-  const update=db.prepare("UPDATE projects SET config_json=? WHERE id='project'");
-  const reference=JSON.stringify({cover:key});
-  const linked=()=>db.prepare("SELECT object_key FROM project_media WHERE project_id='project'").get();
-  const release=()=>db.prepare('SELECT unreferenced_at FROM media_release WHERE object_key=?').get(key);
-  update.run(reference);
-  assert.equal(linked().object_key,key);
-  assert.equal(release(),undefined);
-  update.run('{}');
-  assert.equal(linked(),undefined);
-  assert.equal(release().unreferenced_at,null);
-  db.prepare('UPDATE media_release SET unreferenced_at=? WHERE object_key=?').run('2026-01-02',key);
-  update.run(reference);
-  assert.equal(release().unreferenced_at,null);
+  const trigger=db.prepare("SELECT sql FROM sqlite_schema WHERE type='trigger' AND name='draft_media_release'").get();
+  assert.equal(trigger,undefined,'draft reference bookkeeping belongs to the optimistically guarded Worker batch');
+  const scans=db.prepare("SELECT name,sql FROM sqlite_schema WHERE type='trigger' AND upper(sql) LIKE '%INSTR(%'").all();
+  assert.deepEqual(scans,[],'no trigger may rescan JSON with instr on the draft save path');
 }
 
 function describeDatabase(files) {
@@ -38,6 +21,7 @@ function describeDatabase(files) {
     const relations = db.prepare('SELECT "table","from","to",on_update,on_delete FROM pragma_foreign_key_list(?) ORDER BY "from"');
     const indexes = db.prepare('SELECT name,sql FROM sqlite_schema WHERE type=\'index\' AND tbl_name=? AND sql IS NOT NULL ORDER BY name');
     checkDraftMediaRelease(db);
+    assert.equal(db.prepare('SELECT version FROM app_schema WHERE id=1').get()?.version,REQUIRED_SCHEMA_VERSION,'migration and Worker must advertise the same schema version');
     const triggers=db.prepare("SELECT sql FROM sqlite_schema WHERE type='trigger' AND tbl_name=? ORDER BY name");
     return tables.map(({name})=>({
       name,columns:columns.all(name),relations:relations.all(name),
@@ -52,6 +36,10 @@ function describeDatabase(files) {
 test('ordered migrations match fresh schema columns, foreign keys, named indexes and media triggers',()=>{
   const directory = new URL('../migrations/',import.meta.url);
   const files = readdirSync(directory).filter(name=>/^\d+.*\.sql$/.test(name)).sort();
+  const numbers=files.map(name=>Number(/^(\d+)/.exec(name)?.[1]));
+  assert.ok(numbers.every(number=>Number.isInteger(number)&&number>0));
+  assert.deepEqual(numbers,[...new Set(numbers)].sort((a,b)=>a-b),'migration numbers must be unique and increasing');
+  assert.equal(Math.max(...numbers),REQUIRED_SCHEMA_VERSION,'REQUIRED_SCHEMA_VERSION must equal the highest migration number');
   const migrated = describeDatabase(files.map(name=>new URL(name,directory)));
   assert.deepEqual(migrated,describeDatabase([new URL('../schema.sql',import.meta.url)]));
 });

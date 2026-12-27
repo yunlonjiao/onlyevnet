@@ -4,6 +4,8 @@ import { now } from '../core/ids.js';
 import { cleanSlug } from '../core/validation.js';
 import { siteTracker } from '../stats.js';
 import { askTarget, askWidget } from '../forms/questions.js';
+import { SITE_CACHE_CONTROL, siteCache, siteCacheKey } from './cache.js';
+import { requireCompatibleSchema } from '../core/schema.js';
 
 // Read the publication and its active stage from the same database snapshot.
 function currentSite(env, slug) {
@@ -39,6 +41,24 @@ async function renderPage(env, site, object) {
 export async function serveSlug(req, env, slug, ctx) {
   slug = cleanSlug(slug);
   if (!slug) return html('网站不存在',404);
+  const readOnly = req.method === 'GET' || req.method === 'HEAD';
+  const cache = readOnly ? siteCache() : null;
+  const cacheKey = cache && typeof cache.match === 'function' && typeof cache.put === 'function'
+    ? siteCacheKey(env, slug, req) : null;
+  if (cacheKey) {
+    try {
+      const cached = await cache.match(cacheKey);
+      if (cached) {
+        const headers = new Headers(cached.headers);
+        headers.set('x-onlyevent-cache', 'HIT');
+        return new Response(req.method === 'HEAD' ? null : cached.body, {status: cached.status, statusText: cached.statusText, headers});
+      }
+    } catch (error) {
+      console.warn('[cache] match failed', error?.message || error);
+    }
+  }
+  const unavailable = await requireCompatibleSchema(env);
+  if (unavailable) return unavailable;
   const site = await currentSite(env,slug);
   if (!site) return resolveAlias(req,env,slug);
   if (site.status === 'paused') return html('活动网站已下线',404);
@@ -52,9 +72,16 @@ export async function serveSlug(req, env, slug, ctx) {
   if (ctx?.waitUntil) ctx.waitUntil(track);
   else await track;
   const headers = new Headers(HTML_HEADERS);
-  headers.set('cache-control','public, max-age=0, s-maxage=15, stale-while-revalidate=15');
+  headers.set('cache-control',SITE_CACHE_CONTROL);
   headers.set('x-onlyevent-site',slug);
   headers.set('x-content-type-options','nosniff');
   headers.set('referrer-policy','strict-origin-when-cross-origin');
-  return new Response(await renderPage(env,site,page),{headers});
+  const response = new Response(await renderPage(env,site,page),{headers});
+  if (!cacheKey) return response;
+  const store = cache.put(cacheKey, response.clone()).catch(error => console.warn('[cache] put failed', error?.message || error));
+  if (ctx?.waitUntil) ctx.waitUntil(store);
+  else await store;
+  const outputHeaders = new Headers(response.headers);
+  outputHeaders.set('x-onlyevent-cache','MISS');
+  return new Response(req.method === 'HEAD' ? null : response.body, {status: response.status, statusText: response.statusText, headers: outputHeaders});
 }

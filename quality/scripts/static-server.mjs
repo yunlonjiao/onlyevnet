@@ -31,7 +31,7 @@ export function createStaticServer(directory = root) {
   return http.createServer((req,res) => serveStatic(req,res,directory));
 }
 
-function serveStatic(req, res, root) {
+export function serveStatic(req, res, root) {
   let pathname;
   try {
     pathname = decodeURIComponent(new URL(req.url || '/', 'http://localhost').pathname);

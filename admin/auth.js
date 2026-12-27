@@ -1,12 +1,14 @@
 /* Organizer accounts: auth screens, session checks and post-login sync. */
 export function createAuth({
   readSession,
+  restoreSession,
   login,
   register,
   registerEmail,
   requestEmailReset,
   resetEmailPassword,
   verifyEmail,
+  onEmailVerified,
   recover,
   logout,
   fetchAccount,
@@ -64,6 +66,14 @@ const $ = selector => document.querySelector(selector);
     }
     ['authLoginMessage', 'authQuickMessage', 'authEmailMessage', 'authRecoveryMessage', 'authRecoveryEmailMessage', 'authEmailResetMessage']
       .forEach(id => setMessage(id, ''));
+  }
+
+  function setGlobalNotice(text, type = '') {
+    const element = $('#authGlobalNotice');
+    if (!element) return;
+    element.textContent = text || '';
+    element.className = 'auth-message' + (type ? ' ' + type : '');
+    element.hidden = !text;
   }
 
   function setRegisterMode(mode) {
@@ -137,6 +147,8 @@ const $ = selector => document.querySelector(selector);
         const confirm = $('#authQuickPassword2').value;
         if (password !== confirm) throw Object.assign(new Error('两次输入的密码不一致。'), {status: 400});
         const {recoveryCode} = await register({username: normalizeName($('#authQuickName').value), password});
+        $('#authRecoveryEmailNotice').textContent='';
+        $('#authRecoveryEmailNotice').className='auth-message';
         $('#authRecoveryCodeValue').textContent = recoveryCode;
         document.querySelectorAll('[data-auth-panel]').forEach(panel => { panel.hidden = true; });
         $('#authRecoveryCodeResult').hidden = false;
@@ -158,7 +170,23 @@ const $ = selector => document.querySelector(selector);
         if (password.length < 6) throw Object.assign(new Error('密码至少 6 位。'), {status: 400});
         if (password !== confirm) throw Object.assign(new Error('两次输入的密码不一致。'), {status: 400});
         const result = await registerEmail({username: normalizeName($('#authEmailName').value), email: $('#authEmailAddress').value.trim(), password});
-        setMessage('authEmailMessage', '注册成功。邮箱仅用于找回密码，可随时在账号设置中修改。', 'ok');
+        const email = result.email || $('#authEmailAddress').value.trim();
+        const notice = result.devLink
+          ? '账号已创建；本地模拟模式不会真实发信，验证链接已显示在开发流程中。验证前仍可登录和使用找回码。'
+          : result.emailSent
+            ? '账号已创建；验证邮件已发送至 ' + email + '。完成验证前仍可登录和使用找回码，但不能用邮箱找回密码。'
+            : '账号已创建，但验证邮件未发出。仍可登录和使用找回码；进入后台后请在「账号设置」重新发送验证邮件。';
+        const noticeBox = $('#authRecoveryEmailNotice');
+        noticeBox.textContent = notice;
+        noticeBox.className = 'auth-message' + (result.emailSent ? ' ok' : '');
+        if (result.devLink) {
+          const link = document.createElement('a');
+          link.href = result.devLink;
+          link.target = '_blank';
+          link.rel = 'noopener';
+          link.textContent = '打开本地模拟验证链接 →';
+          noticeBox.append(document.createElement('br'), link);
+        }
         if (result.recoveryCode) {
           $('#authRecoveryCodeValue').textContent = result.recoveryCode;
           document.querySelectorAll('[data-auth-panel]').forEach(panel => { panel.hidden = true; });
@@ -217,7 +245,7 @@ const $ = selector => document.querySelector(selector);
       button.disabled = true;
       try {
         const result = await requestEmailReset({email: $('#authRecoveryEmail').value.trim()});
-        setMessage('authRecoveryEmailMessage', '如果该邮箱已注册并通过验证，重置邮件会发送。', 'ok');
+        setMessage('authRecoveryEmailMessage', '如果该邮箱已注册并通过验证，重置邮件会发送。未验证邮箱不能通过邮件找回，可先登录并完成验证。', 'ok');
         if (result.devLink) showDemoMail(result.devLink, '重置密码');
       } catch (err) {
         setMessage('authRecoveryEmailMessage', networkMessage(err), 'error');
@@ -252,11 +280,28 @@ const $ = selector => document.querySelector(selector);
     const verify = params.get('verify');
     if (reset) showEmailReset(reset);
     if (verify) {
-      verifyEmail({token: verify}).then(() => {
-        showPage('login');
-        setMessage('authLoginMessage', '邮箱已验证，请登录。', 'ok');
-      }).catch(err => setMessage('authLoginMessage', networkMessage(err), 'error'));
-      history.replaceState({}, '', location.pathname);
+      (async () => {
+        try {
+          const result = await verifyEmail({token: verify});
+          history.replaceState({}, '', location.pathname);
+          const text = result?.emailChanged ? '新邮箱已验证并生效，之后可用于找回密码。' : '邮箱已验证，之后可用于找回密码。';
+          const session = readSession() || await restoreSession?.();
+          if (session) {
+            showAdmin(session);
+            setGlobalNotice(text, 'ok');
+            onEmailVerified?.();
+            restoreCloudProjects();
+          } else {
+            showGate();
+            showPage('login');
+            setMessage('authLoginMessage', text + '请登录。', 'ok');
+          }
+        } catch (err) {
+          history.replaceState({}, '', location.pathname);
+          if (readSession()) setGlobalNotice(networkMessage(err), 'error');
+          else { showGate(); showPage('login'); setMessage('authLoginMessage', networkMessage(err), 'error'); }
+        }
+      })();
     }
 
     $('#authLogoutBtn')?.addEventListener('click', async () => {
@@ -286,16 +331,31 @@ const $ = selector => document.querySelector(selector);
   }
 
   async function verifySession() {
-    if (!readSession()) return;
     try {
-      await fetchAccount();
-    } catch (err) {
-      if (err?.status === 401) {
-        syncView();
+      const session = restoreSession ? await restoreSession() : readSession();
+      if (!session) {
+        showGate();
+        showPage('login');
         return;
       }
+      showAdmin(session);
+      // Cross-origin legacy Bearer still needs the /api/me probe; same-origin
+      // restore has already verified the cookie or completed the exchange.
+      await fetchAccount();
+      restoreCloudProjects();
+      syncCloudTrash();
+    } catch (err) {
+      if (err?.status === 401) {
+        showGate();
+        showPage('login');
+      } else if (err?.status === 409) {
+        showGate();
+        showPage('login');
+        setMessage('authLoginMessage', '浏览器中同时存在两个不同的登录账号。请刷新页面或退出后重新登录。', 'error');
+      } else {
+        console.warn('[auth] session restore failed', err);
+      }
     }
-    restoreCloudProjects();
   }
 
   function boot() {
@@ -308,6 +368,11 @@ const $ = selector => document.querySelector(selector);
         syncView();
         refreshCloud();
       }
+    });
+    window.addEventListener('storage', event => {
+      if (event.key !== 'onlyevent-cloud-session-v1') return;
+      syncView();
+      if (readSession()) { restoreCloudProjects(); syncCloudTrash(); }
     });
   }
 

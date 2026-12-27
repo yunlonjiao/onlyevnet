@@ -9,6 +9,16 @@ import {createEnv} from './fake-env.mjs';
 
 import {API,PAGES,call,signUp,newProject} from './worker-fixture.mjs';
 
+async function putConfigViaApi(env,{token,project,config}) {
+  const current=await call(env,'/api/config',{token,project});
+  assert.equal(current.status,200,JSON.stringify(current.data));
+  const saved=await call(env,'/api/config',{method:'PUT',token,project,body:{
+    config:{...current.data.config,...config},baseVersion:current.data.version
+  }});
+  assert.equal(saved.status,200,JSON.stringify(saved.data));
+  return saved.data;
+}
+
 test('CORS preflight allows the Pages CMS and rejects unknown origins',async()=>{
   const env=createEnv();
   for(const origin of [PAGES,'https://fix-branch.onlyevent-preview.pages.dev','https://onlyevent.cn','http://127.0.0.1:4173']){
@@ -1137,7 +1147,7 @@ test('draft image reuse restarts the release period and trash expires after 30 d
   const key='uploads/'+project+'/a.png';
   await env.SITES.put(key,'image');
   await env.DB.prepare('INSERT INTO project_media VALUES(?,?,?)').bind(project,key,'2026-01-01').run();
-  const update=logo=>env.DB.prepare('UPDATE projects SET config_json=? WHERE id=?').bind(JSON.stringify({logo}),project).run();
+  const update=logo=>putConfigViaApi(env,{token,project,config:{logo}});
   await update('/media/'+key);
   await update('');
   await cleanupInactiveSites(env);
@@ -1158,7 +1168,7 @@ test('trash then restore keeps a referenced draft image before any later purge',
   const key='uploads/'+project+'/restore.png';
   await env.SITES.put(key,'image');
   await env.DB.prepare('INSERT INTO project_media(project_id,object_key,created_at) VALUES(?,?,?)').bind(project,key,'2026-01-01').run();
-  await env.DB.prepare('UPDATE projects SET config_json=? WHERE id=?').bind(JSON.stringify({logo:'/media/'+key}),project).run();
+  await putConfigViaApi(env,{token,project,config:{logo:'/media/'+key}});
   const path='/api/projects/'+project;
   const request=(url,method='GET')=>call(env,url,{method,token,project});
   await cleanupInactiveSites(env);
@@ -1240,7 +1250,7 @@ test('a media object referenced again while its storage delete runs is restored'
   const key='uploads/'+project+'/cover.png';
   await env.SITES.put(key,'cover');
   await env.DB.prepare('INSERT INTO project_media(project_id,object_key,created_at) VALUES(?,?,?)').bind(project,key,'2026-01-01').run();
-  const setLogo=url=>env.DB.prepare('UPDATE projects SET config_json=? WHERE id=?').bind(JSON.stringify({logo:url}),project).run();
+  const setLogo=url=>putConfigViaApi(env,{token,project,config:{logo:url}});
   await setLogo('/media/'+key);
   await setLogo('');
   await env.DB.prepare("UPDATE media_release SET unreferenced_at='2000-01-01'").run();
@@ -1275,7 +1285,7 @@ test('deleting a site releases draft media that was kept only for its archive',a
   const key='uploads/'+project+'/draft-only.png';
   await env.SITES.put(key,'image');
   await env.DB.prepare('INSERT INTO project_media(project_id,object_key,created_at) VALUES(?,?,?)').bind(project,key,'2026-01-01').run();
-  const setLogo=url=>env.DB.prepare('UPDATE projects SET config_json=? WHERE id=?').bind(JSON.stringify({eventName:'Site media',logo:url}),project).run();
+  const setLogo=url=>putConfigViaApi(env,{token,project,config:{eventName:'Site media',logo:url}});
   await setLogo('/media/'+key);
   await setLogo('');
   assert.equal((await env.DB.prepare('SELECT COUNT(*) AS n FROM media_release WHERE object_key=?').bind(key).first()).n,0,'bound site keeps the registration');
@@ -1458,7 +1468,7 @@ test('account deletion retains media referenced by another organizer until the l
   const key='uploads/'+source+'/shared.png';
   await env.SITES.put(key,'shared');
   await env.DB.prepare('INSERT INTO project_media(project_id,object_key,created_at) VALUES(?,?,?)').bind(source,key,'2026-01-01').run();
-  await env.DB.prepare('UPDATE projects SET config_json=? WHERE id=?').bind(JSON.stringify({logo:'/media/'+key}),other).run();
+  await putConfigViaApi(env,{token:b.token,project:other,config:{logo:'/media/'+key}});
   const result=await call(env,'/api/account/delete',{method:'POST',token:a.token,body:{password:'secret-123'}});
   assert.equal(result.status,200);
   assert.ok(env.SITES.objects.has(key));
@@ -1466,7 +1476,7 @@ test('account deletion retains media referenced by another organizer until the l
   assert.equal(row.unreferenced_at,null);
   assert.equal(row.deleting_at,null);
 
-  await env.DB.prepare("UPDATE projects SET config_json='{}' WHERE id=?").bind(other).run();
+  await putConfigViaApi(env,{token:b.token,project:other,config:{logo:''}});
   await cleanupInactiveSites(env);
   assert.ok(env.SITES.objects.has(key));
   await env.DB.prepare("UPDATE media_release SET unreferenced_at='2000-01-01' WHERE object_key=?").bind(key).run();

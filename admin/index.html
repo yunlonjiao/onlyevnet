@@ -18,6 +18,7 @@
       <button id="authLogoutBtn" class="quiet" type="button">退出</button>
     </div>
   </header>
+  <p class="auth-message" id="authGlobalNotice" role="status" hidden></p>
 
 
   <main class="auth-shell" id="authShell" hidden>
@@ -51,7 +52,7 @@
         <div class="auth-panel-head"><h2>创建主办方账号</h2><p>选择最适合你的注册方式。</p></div>
         <div class="auth-method-tabs">
           <button class="active" type="button" data-register-mode="quick"><b>快速注册</b><small>名称 + 密码</small></button>
-          <button type="button" data-register-mode="email"><b>邮箱注册</b><small>方便找回密码</small></button>
+          <button type="button" data-register-mode="email"><b>邮箱注册</b><small>验证后可用邮件找回</small></button>
         </div>
 
         <form id="authQuickRegisterForm" class="auth-form" data-register-panel="quick">
@@ -112,6 +113,7 @@
       <section class="auth-panel recovery-success" id="authRecoveryCodeResult" hidden>
         <span class="auth-success-icon">✓</span>
         <div class="auth-panel-head"><h2>账号创建完成</h2><p>这是你的找回码。请截图、抄下来或保存到密码管理器。</p></div>
+        <p class="auth-message" id="authRecoveryEmailNotice" role="status"></p>
         <div class="auth-code-display"><small>找回码</small><strong id="authRecoveryCodeValue">—</strong></div>
         <div class="auth-code-warning"><b>只显示这一次</b><span>忘记密码时，用主办方名称加这串找回码重设密码。</span></div>
         <div class="auth-result-actions"><button id="authCopyRecoveryCode" class="quiet" type="button">复制找回码</button><button id="authEnterAdmin" class="primary" type="button">我已保存，进入后台</button></div>
@@ -363,12 +365,13 @@
             </form>
           </section>
           <section class="settings-card">
-            <h2>找回邮箱</h2>
-            <p>仅用于忘记密码时接收重置邮件，不会发送验证邮件。填错可随时在这里修改。</p>
+            <h2>邮箱验证与找回</h2>
+            <p>邮箱验证后，忘记密码时才能接收重置邮件。修改邮箱会先向新地址发送确认链接；确认前，原已验证邮箱仍可用于找回，新邮箱尚未生效。</p>
             <form id="recoveryEmailForm" class="auth-form">
               <label><span>邮箱</span><input id="settingsEmail" type="email" autocomplete="email" placeholder="name@example.com"></label>
               <label><span>当前密码</span><input id="settingsEmailPassword" type="password" autocomplete="current-password" required></label>
-              <button class="primary" type="submit">保存邮箱</button>
+              <div class="auth-result-actions"><button class="primary" type="submit">保存并验证邮箱</button><button class="quiet" id="settingsResendEmailBtn" type="button" hidden>重新发送验证邮件</button></div>
+              <p class="auth-message" id="settingsEmailStatus"></p>
               <p class="auth-message" id="settingsEmailMessage"></p>
             </form>
           </section>
@@ -428,7 +431,7 @@
         <details><summary>怎么让网站下线</summary><p>在活动卡片上点「取消发布」，游客就打不开了。内容还在，之后可以重新发布。</p></details>
         <details><summary>删掉的活动能找回吗</summary><p>删除的活动先进「回收站」，在那里可以恢复。超过期限会自动清除。</p></details>
         <details><summary>能用自己的域名吗</summary><p>目前不能，游客网站固定是 名字.onlyevent.cn。</p></details>
-        <details><summary>忘记密码</summary><p>登录页有「找回密码」，用注册时保存的恢复码重设。恢复码丢了就没办法找回，请把它存好。</p></details>
+        <details><summary>忘记密码</summary><p>登录页有「找回密码」：可用注册时保存的恢复码重设；也可以使用已经验证的邮箱接收重置邮件。邮箱注册后请到「账号设置」完成验证或重新发送验证邮件。验证前仍可正常登录和使用恢复码。</p></details>
       </div>
     </div>
   </dialog>

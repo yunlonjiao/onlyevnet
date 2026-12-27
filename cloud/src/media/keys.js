@@ -1,5 +1,8 @@
 const MEDIA_KEY_SOURCE = '(?:uploads|variants)\\/[a-zA-Z0-9_\\/-]+\\.[a-zA-Z0-9]+';
 const MEDIA_PATH = new RegExp('(?<![A-Za-z0-9_-])\\/?media\\/(' + MEDIA_KEY_SOURCE + ')', 'g');
+// Older drafts and embedded CSS can contain the storage key without the /media/
+// URL prefix. The old SQL instr() check also protected those references.
+const BARE_MEDIA_KEY = new RegExp('(?<![A-Za-z0-9_\\/-])((?:uploads|variants)\\/[a-zA-Z0-9_\\/-]+\\.[a-zA-Z0-9]+)', 'g');
 const MEDIA_REFERENCE = new RegExp('(?<![A-Za-z0-9_-])(?:(?:https?:)?\\/\\/[a-z0-9.-]+)?\\/?media\\/(' + MEDIA_KEY_SOURCE + ')', 'gi');
 
 export function parseMediaReference(value) {
@@ -20,6 +23,7 @@ export function collectMediaReferences(value, out = new Set()) {
   }
   if (typeof value === 'string') {
     for (const match of value.matchAll(MEDIA_PATH)) out.add(match[1]);
+    for (const match of value.matchAll(BARE_MEDIA_KEY)) out.add(match[1]);
   }
   return out;
 }

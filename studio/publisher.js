@@ -1,7 +1,7 @@
 /* Client for the convention-publisher Worker (cloud/src/worker.js).
-   Organizer accounts live in D1; the session token is sent as a Bearer header so the
-   CMS can run on Pages, the Worker domain or onlyevent.cn without third-party cookies.
-   Every site belongs to one cloud project, selected with the X-OnlyEvent-Project header. */
+   New same-origin sessions use an HttpOnly cookie; legacy Bearer tokens remain
+   accepted only as a migration credential. Every site belongs to one cloud
+   project, selected with the X-OnlyEvent-Project header. */
 const WORKER_ORIGIN='https://convention-publisher.onlyevents.workers.dev';
 // On onlyevent.cn (and the Worker's own address) the editor and the API share one origin; anywhere else
 // (Pages previews, local servers) it calls the Worker cross-origin.
@@ -10,27 +10,134 @@ const SAME_ORIGIN_HOSTS=/^(?:www\.)?onlyevent\.(?:cn|localhost)$|^convention-pub
 export const PUBLISHER_ORIGIN=typeof location!=='undefined'&&SAME_ORIGIN_HOSTS.test(location.hostname)?location.origin:WORKER_ORIGIN;
 export const CLOUD_SESSION_KEY='onlyevent-cloud-session-v1';
 
+export function isSameOriginPublisher(){
+  return typeof location!=='undefined'&&location.origin===PUBLISHER_ORIGIN;
+}
+function newEpoch(){
+  try{return globalThis.crypto?.randomUUID?.()||('e'+Date.now().toString(36)+Math.random().toString(36).slice(2))}catch{return 'e'+Date.now().toString(36)+Math.random().toString(36).slice(2)}
+}
+function legacyTokenOf(session){return session&&typeof session.token==='string'?session.token:''}
 export function readCloudSession(){
-  try{const s=JSON.parse(localStorage.getItem(CLOUD_SESSION_KEY)||'null');return s&&(s.token||s.username||s.userId)?s:null}catch{return null}
+  try{
+    const s=JSON.parse(localStorage.getItem(CLOUD_SESSION_KEY)||'null');
+    if(!s||typeof s!=='object')return null;
+    if(legacyTokenOf(s))return s;
+    if(s.mode==='bearer')return null;
+    if(s.mode==='cookie'||s.username||s.userId)return s.mode==='cookie'?s:{...s,mode:'cookie'};
+    return null;
+  }catch{return null}
 }
 function writeCloudSession(data){
-  const session={token:data.token||'',username:data.user?.username||data.username||'',userId:data.user?.id||'',expiresAt:data.expiresAt||''};
+  const token=typeof data.token==='string'?data.token:'';
+  if(!token&&!isSameOriginPublisher())throw Object.assign(new Error('当前预览来源不能保存安全登录，请到 onlyevent.cn 主办方后台登录或迁移会话。'),{status:401,code:'COOKIE_REQUIRES_SAME_ORIGIN'});
+  const base={username:data.user?.username||data.username||'',userId:data.user?.id||'',expiresAt:data.expiresAt||'',epoch:newEpoch()};
+  const session=token?{...base,mode:'bearer',token}:{...base,mode:'cookie'};
   localStorage.setItem(CLOUD_SESSION_KEY,JSON.stringify(session));
   return session;
 }
-export function clearCloudSession(){localStorage.removeItem(CLOUD_SESSION_KEY)}
+function writeCookieUser(user,expiresAt=''){
+  const previous=readCloudSession();
+  if(previous&&!legacyTokenOf(previous)&&previous.userId===user.id)return previous;
+  const session={mode:'cookie',username:user?.username||user?.name||'',userId:user?.id||'',expiresAt,epoch:newEpoch()};
+  localStorage.setItem(CLOUD_SESSION_KEY,JSON.stringify(session));
+  return session;
+}
+export function clearCloudSession(){try{localStorage.removeItem(CLOUD_SESSION_KEY)}catch{}}
+export function sessionEpoch(){
+  const s=readCloudSession();
+  return s?(s.epoch||legacyTokenOf(s)||s.userId||s.username||''):'';
+}
 
-async function readJson(response){
+async function readCookieAccount(){
+  let response;
+  try{response=await fetch(PUBLISHER_ORIGIN+'/api/me',{method:'GET',headers:{accept:'application/json'},credentials:'include'});}
+  catch(error){return {status:0,ok:false,network:true,error,data:{}}}
+  let data={};try{data=await response.json()}catch{}
+  return {status:response.status,ok:response.ok&&data?.ok!==false,data};
+}
+async function retireLegacyToken(token){
+  if(!token||!isSameOriginPublisher())return;
+  try{await fetch(PUBLISHER_ORIGIN+'/api/session/retire-legacy',{method:'POST',headers:{'content-type':'application/json',Authorization:'Bearer '+token},body:'{}',credentials:'include'});}catch{}
+}
+let migrationPromise=null;
+async function migrateLegacyUnlocked(){
+  const initial=readCloudSession(),oldToken=legacyTokenOf(initial);
+  if(!oldToken)return {status:initial?'cookie':'anonymous',session:initial};
+  let me=await readCookieAccount();
+  if(me.ok&&me.data?.user){
+    if(initial.userId&&me.data.user.id&&initial.userId!==me.data.user.id)return {status:'conflict',session:initial};
+    const session=writeCookieUser(me.data.user);
+    await retireLegacyToken(oldToken);
+    return {status:'cookie',session};
+  }
+  if(me.network||me.status>=500)return {status:'unavailable',session:readCloudSession()};
+  let exchanged;
+  try{
+    exchanged=await fetch(PUBLISHER_ORIGIN+'/api/session/exchange',{method:'POST',headers:{'content-type':'application/json',Authorization:'Bearer '+oldToken},body:'{}',credentials:'include'});
+  }catch{return {status:'unavailable',session:readCloudSession()}}
+  if(exchanged.ok){
+    const verified=await readCookieAccount();
+    if(verified.ok&&verified.data?.user){
+      if(initial.userId&&verified.data.user.id&&initial.userId!==verified.data.user.id)return {status:'conflict',session:readCloudSession()};
+      const session=writeCookieUser(verified.data.user);
+      await retireLegacyToken(oldToken);
+      return {status:'cookie',session};
+    }
+    // Never remove the still-working old credential until the browser proves it
+    // stored and returned the new HttpOnly cookie.
+    return {status:'unavailable',session:readCloudSession()};
+  }
+  if(exchanged.status===401||exchanged.status===403){
+    if(legacyTokenOf(readCloudSession())===oldToken)clearCloudSession();
+    return {status:'anonymous',session:null};
+  }
+  if(exchanged.status===404||exchanged.status===405)return {status:'legacy',session:readCloudSession()};
+  return {status:'unavailable',session:readCloudSession()};
+}
+export async function migrateLegacySession(){
+  if(!isSameOriginPublisher())return {status:'legacy',session:readCloudSession()};
+  const run=()=>migrateLegacyUnlocked();
+  if(typeof navigator!=='undefined'&&navigator.locks?.request)return navigator.locks.request('onlyevent-cloud-session-migration',run);
+  if(migrationPromise)return migrationPromise;
+  migrationPromise=run().finally(()=>{migrationPromise=null});
+  return migrationPromise;
+}
+// Admin calls this on boot, including when localStorage is empty but a valid
+// HttpOnly cookie remains. Studio stays local-first and only calls it on demand.
+export async function restoreCloudSession(){
+  if(!isSameOriginPublisher())return readCloudSession();
+  const migrated=await migrateLegacySession();
+  if(migrated.status==='conflict')throw Object.assign(new Error('浏览器中存在两个不同的登录账号，请退出后重新登录。'),{status:409,code:'AUTH_CONFLICT'});
+  if(migrated.status==='cookie')return migrated.session;
+  if(migrated.status==='legacy'||migrated.status==='unavailable')return migrated.session;
+  const me=await readCookieAccount();
+  if(me.ok&&me.data?.user){
+    const current=readCloudSession();
+    if(current&&legacyTokenOf(current))return current;
+    return writeCookieUser(me.data.user);
+  }
+  if(me.status===401){
+    const current=readCloudSession();
+    if(current&&!legacyTokenOf(current))clearCloudSession();
+    return null;
+  }
+  return readCloudSession();
+}
+
+async function readJson(response,{auth=false,epoch=''}={}){
   const text=await response.text();
   let data={};
   try{data=text?JSON.parse(text):{}}catch{data={message:text}}
   if(!response.ok||data?.ok===false){
     const requestId=data?.requestId||response.headers?.get?.('x-request-id')||'';
-    const error=/** @type {Error & {status:number,data:any,requestId:string}} */ (new Error((data?.error||data?.message||('发布服务返回 '+response.status))+(requestId?'（错误编号 '+requestId+'）':'')));
+    const detail=data?.error||data?.message||('发布服务返回 '+response.status);
+    // Keep support IDs on unexpected server failures; ordinary validation/auth
+    // messages stay in the concise form the organizer-facing UI expects.
+    const error=/** @type {Error & {status:number,data:any,requestId:string}} */ (new Error(detail+(requestId&&response.status>=500?'（错误编号 '+requestId+'）':'')));
     error.status=response.status;
     error.data=data;
     error.requestId=requestId;
-    if(response.status===401)clearCloudSession();
+    if(response.status===401&&auth&&sessionEpoch()===epoch)clearCloudSession();
     throw error;
   }
   return data;
@@ -38,22 +145,39 @@ async function readJson(response){
 
 /**
  * @param {string} path
+ * @param {{method?: string, body?: unknown, projectId?: string, auth?: boolean, headers?: Record<string,string>, timeoutMs?: number, timeoutMessage?: string}} [options]
+ */
+async function request(path,{method='GET',body,projectId,auth=true,headers:extraHeaders={},timeoutMs=25000,timeoutMessage='网络请求超时，请检查网络后重试'}={}){
+  const sameOrigin=isSameOriginPublisher();
+  if(auth&&sameOrigin&&legacyTokenOf(readCloudSession())){
+    const migrated=await migrateLegacySession();
+    if(migrated.status==='conflict')throw Object.assign(new Error('浏览器中存在两个不同的登录账号，请退出后重新登录。'),{status:409,code:'AUTH_CONFLICT'});
+  }
+  const session=readCloudSession(),legacy=auth?legacyTokenOf(session):'';
+  if(auth&&!session)throw Object.assign(new Error('请先登录主办方账号'),{status:401});
+  if(auth&&!sameOrigin&&!legacy)throw Object.assign(new Error('当前预览来源不能使用安全 Cookie，请到 onlyevent.cn 主办方后台登录。'),{status:401,code:'COOKIE_REQUIRES_SAME_ORIGIN'});
+  const headers={...extraHeaders};
+  const isForm=typeof FormData!=='undefined'&&body instanceof FormData;
+  if(body!==undefined&&!isForm)headers['Content-Type']='application/json';
+  if(legacy)headers.Authorization='Bearer '+legacy;
+  if(projectId)headers['X-OnlyEvent-Project']=projectId;
+  const controller=new AbortController();
+  const timer=setTimeout(()=>controller.abort(),timeoutMs);
+  let response;
+  const epoch=auth?sessionEpoch():'';
+  try{response=await fetch(PUBLISHER_ORIGIN+path,{method,headers:/** @type {Record<string,string>} */ (/** @type {unknown} */ (headers)),body:body===undefined?undefined:isForm?body:JSON.stringify(body),credentials:sameOrigin?'include':'omit',signal:controller.signal});}
+  catch(err){if(err?.name==='AbortError')throw Object.assign(new Error(timeoutMessage),{status:0,timeout:true});throw err}
+  finally{clearTimeout(timer)}
+  if(response.status===401&&auth&&sessionEpoch()===epoch)clearCloudSession();
+  return {response,epoch};
+}
+/**
+ * @param {string} path
  * @param {{method?: string, body?: unknown, projectId?: string, auth?: boolean, headers?: Record<string,string>}} [options]
  */
 async function api(path,{method='GET',body,projectId,auth=true,headers:extraHeaders={}}={}){
-  const headers={...extraHeaders};
-  if(body!==undefined)headers['Content-Type']='application/json';
-  const session=auth?readCloudSession():null;
-  if(auth&&!session)throw Object.assign(new Error('请先登录主办方账号'),{status:401});
-  if(session)headers.Authorization='Bearer '+session.token;
-  if(projectId)headers['X-OnlyEvent-Project']=projectId;
-  const controller=new AbortController();
-  const timer=setTimeout(()=>controller.abort(),25000);
-  let response;
-  try{response=await fetch(PUBLISHER_ORIGIN+path,{method,headers:/** @type {Record<string,string>} */ (/** @type {unknown} */ (headers)),body:body===undefined?undefined:JSON.stringify(body),credentials:session?.token?'omit':'include',signal:controller.signal});}
-  catch(err){if(err?.name==='AbortError')throw Object.assign(new Error('网络请求超时，请检查网络后重试'),{status:0,timeout:true});throw err}
-  finally{clearTimeout(timer)}
-  return readJson(response);
+  const {response,epoch}=await request(path,{method,body,projectId,auth,headers:extraHeaders});
+  return readJson(response,{auth,epoch});
 }
 
 export async function registerAccount({username,password}){
@@ -62,7 +186,7 @@ export async function registerAccount({username,password}){
 }
 export async function registerEmailAccount({username,email,password}){
   const data=await api('/api/account/register-email',{method:'POST',body:{username,email,password},auth:false});
-  return {session:writeCloudSession(data),recoveryCode:data.recoveryCode||''};
+  return {session:writeCloudSession(data),recoveryCode:data.recoveryCode||'',email:data.email||'',emailSent:!!data.emailSent,devLink:data.devLink||''};
 }
 export async function updateAccountEmail({email,password}){
   return api('/api/account/email',{method:'POST',body:{email,password}});
@@ -75,6 +199,9 @@ export async function resetEmailPassword({token,newPassword}){
 }
 export async function verifyEmail({token}){
   return api('/api/account/verify-email',{method:'POST',body:{token},auth:false});
+}
+export async function resendEmailVerification(){
+  return api('/api/account/verify-email/resend',{method:'POST',body:{}});
 }
 export async function loginAccount({username,password}){
   return writeCloudSession(await api('/api/account/login',{method:'POST',body:{username,password},auth:false}));
@@ -89,7 +216,9 @@ export async function fetchAccount(){
   return (await api('/api/me')).user;
 }
 export async function logoutAccount(){
-  try{if(readCloudSession())await api('/api/logout',{method:'POST',body:{}})}
+  const legacy=legacyTokenOf(readCloudSession());
+  try{await fetch(PUBLISHER_ORIGIN+'/api/logout',{method:'POST',headers:{'content-type':'application/json',...(legacy?{Authorization:'Bearer '+legacy}:{})},body:'{}',credentials:isSameOriginPublisher()?'include':'omit'})}
+  catch{}
   finally{clearCloudSession()}
 }
 
@@ -225,36 +354,23 @@ export async function deleteCloudProject(projectId){
 }
 /* Uploads an image to R2 and returns its absolute, publicly cacheable URL. */
 export async function uploadCloudImageAsset({blob,projectId,filename='image.webp'}){
-  const session=readCloudSession();
-  if(!session)throw Object.assign(new Error('请先登录主办方账号'),{status:401});
   const form=new FormData();form.append('file',blob,filename);
-  const controller=new AbortController();
-  const timer=setTimeout(()=>controller.abort(),60000);
-  let response;
-  try{response=await fetch(PUBLISHER_ORIGIN+'/api/upload',{method:'POST',headers:{Authorization:'Bearer '+session.token,'X-OnlyEvent-Project':projectId},body:form,signal:controller.signal});}
-  catch(err){if(err?.name==='AbortError')throw Object.assign(new Error('图片上传超时，请检查网络后重试'),{status:0,timeout:true});throw err}
-  finally{clearTimeout(timer)}
-  const data=await readJson(response);
+  const {response,epoch}=await request('/api/upload',{method:'POST',projectId,body:form,timeoutMs:60000,timeoutMessage:'图片上传超时，请检查网络后重试'});
+  const data=await readJson(response,{auth:true,epoch});
   return {url:PUBLISHER_ORIGIN+data.url,assetId:data.assetId||''};
 }
 export async function uploadCloudImage(options){return (await uploadCloudImageAsset(options)).url}
 
 /** Upload a 480px WebP card variant for an existing cloud asset. */
 export async function uploadCloudAssetVariant({blob,projectId,assetId,width=480}){
-  const session=readCloudSession();if(!session)throw Object.assign(new Error('请先登录主办方账号'),{status:401});
   const form=new FormData();form.append('width',String(width));form.append('file',blob,'w'+width+'.webp');
-  const response=await fetch(PUBLISHER_ORIGIN+'/api/projects/'+encodeURIComponent(projectId)+'/assets/'+encodeURIComponent(assetId)+'/variants',{method:'POST',headers:{Authorization:'Bearer '+session.token,'X-OnlyEvent-Project':projectId},body:form});
-  const data=await readJson(response);return{url:PUBLISHER_ORIGIN+data.url,assetId:data.assetId,width:data.width};
+  const {response,epoch}=await request('/api/projects/'+encodeURIComponent(projectId)+'/assets/'+encodeURIComponent(assetId)+'/variants',{method:'POST',projectId,body:form});
+  const data=await readJson(response,{auth:true,epoch});return{url:PUBLISHER_ORIGIN+data.url,assetId:data.assetId,width:data.width};
 }
 
 /** Download the current published site as a self-contained offline ZIP. */
 export async function downloadCloudSiteArchive(projectId){
-  const session=readCloudSession();if(!session)throw Object.assign(new Error('请先登录主办方账号'),{status:401});
-  const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),120000);
-  let response;
-  try{response=await fetch(PUBLISHER_ORIGIN+'/api/projects/'+encodeURIComponent(projectId)+'/archive',{headers:{Authorization:'Bearer '+session.token,'X-OnlyEvent-Project':projectId},signal:controller.signal})}
-  catch(error){if(error?.name==='AbortError')throw Object.assign(new Error('离线网站打包超时，请稍后重试'),{status:0,timeout:true});throw error}
-  finally{clearTimeout(timer)}
+  const {response}=await request('/api/projects/'+encodeURIComponent(projectId)+'/archive',{projectId,timeoutMs:120000,timeoutMessage:'离线网站打包超时，请稍后重试'});
   if(!response.ok){let data={};try{data=JSON.parse(await response.text())}catch{}const error=Object.assign(new Error(data?.error||('下载失败（'+response.status+'）')),{status:response.status,data});throw error}
   const disposition=response.headers.get('content-disposition')||'',match=/filename="([^"]+\.zip)"/i.exec(disposition),filename=match?match[1]:'onlyevent-offline-site.zip';
   return{blob:await response.blob(),filename};

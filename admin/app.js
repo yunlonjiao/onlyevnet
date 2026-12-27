@@ -21,7 +21,7 @@ import {mountCost,copyCost,removeCost} from '/admin/cost.js';
 import {mountDeadlines} from '/admin/deadlines.js';
 import {createCollaborators} from './collaborators.js';
 import {createFormPages} from './form-pages.js';
-import {deleteSite,readCloudSession,loginAccount,registerAccount,registerEmailAccount,requestEmailReset,resetEmailPassword,verifyEmail,updateAccountEmail,recoverAccount,fetchAccount,logoutAccount,listCloudProjects,listCloudTrash,loadCloudConfig,deleteCloudProject,restoreCloudProject,purgeCloudProject,getCloudProjectId,setCloudProjectId,getCloudSite,ensureCloudProjectFor,saveCloudConfig,changeAccountPassword,rotateRecoveryCode,deleteAccount,getOverview,sendFeedback,listFeedback,channelLabel,getProjectStats,getCollect,manageCollect,setCollectEntryStatus,deleteCollectEntry,collectLink,cloudMediaUrl,downloadCloudSiteArchive,duplicateCloudProject,PUBLISHER_ORIGIN} from '/studio/publisher.js';
+import {deleteSite,readCloudSession,sessionEpoch,restoreCloudSession,loginAccount,registerAccount,registerEmailAccount,requestEmailReset,resetEmailPassword,verifyEmail,updateAccountEmail,resendEmailVerification,recoverAccount,fetchAccount,logoutAccount,listCloudProjects,listCloudTrash,loadCloudConfig,deleteCloudProject,restoreCloudProject,purgeCloudProject,getCloudProjectId,setCloudProjectId,getCloudSite,ensureCloudProjectFor,saveCloudConfig,changeAccountPassword,rotateRecoveryCode,deleteAccount,getOverview,sendFeedback,listFeedback,channelLabel,getProjectStats,getCollect,manageCollect,setCollectEntryStatus,deleteCollectEntry,collectLink,cloudMediaUrl,downloadCloudSiteArchive,duplicateCloudProject,PUBLISHER_ORIGIN} from '/studio/publisher.js';
 
 /** @type {(selector:string)=>any} */
 const $=s=>document.querySelector(s);
@@ -86,14 +86,14 @@ function writeTrash(next){trash=next;localStorage.setItem(TRASH_KEY,JSON.stringi
 const cloudIdOf=project=>project.cloudProjectId||getCloudProjectId(project.templateId||DEFAULT_TEMPLATE_ID,project.id)||'';
 const {record:recordTrashTime,daysLeft}=createTrashClock(cloudIdOf);
 async function listTimedTrash(){
-  const token=readCloudSession()?.token;
+  const epoch=sessionEpoch();
  const rows=await listCloudTrash();
- if(token!==readCloudSession()?.token)return [];
+  if(epoch!==sessionEpoch())return [];
   for(const row of rows)recordTrashTime(row.id,row);
   return rows;
 }
 const projectSync=createProjectSync({
-  session:()=>readCloudSession()?.token,
+  session:()=>sessionEpoch(),
   getProjects:()=>projects,
   commitProjects:writeProjects,
   getTrash:()=>trash,
@@ -165,7 +165,8 @@ const actions=createProjectActions({
  uid,defaultTemplateId:DEFAULT_TEMPLATE_ID
 })
 const auth=createAuth({
- readSession:readCloudSession,login:loginAccount,register:registerAccount,registerEmail:registerEmailAccount,requestEmailReset,resetEmailPassword,verifyEmail,recover:recoverAccount,
+ readSession:readCloudSession,restoreSession:restoreCloudSession,login:loginAccount,register:registerAccount,registerEmail:registerEmailAccount,requestEmailReset,resetEmailPassword,verifyEmail,recover:recoverAccount,
+ onEmailVerified:()=>{if(!$('[data-page-panel="settings"]')?.hidden)renderSettings()},
  logout:logoutAccount,fetchAccount,restoreCloudProjects:()=>restoreCloudProjects(),syncCloudTrash:()=>syncCloudTrash()
 })
 const overview=createOverview({
@@ -203,11 +204,24 @@ function renderStatsProjects(){stats.renderProjects()}
 function renderCollectProjects(){collection.renderProjects()}
 async function loadCollect(){return collection.load()}
 
-function renderSettings(){const session=readCloudSession();$('#settingsUsername').textContent=session?.username||'';$('#newRecoveryBox').hidden=true;authSetMessage('changePasswordMessage','');authSetMessage('rotateRecoveryMessage','');authSetMessage('settingsEmailMessage','');fetchAccount().then(account=>{$('#settingsEmail').value=account.email||''}).catch(()=>{})}
+let settingsAccount=null;
+function paintSettingsEmail(account){
+  settingsAccount=account||null;
+  const email=account?.email||'',pending=account?.pendingEmail||'',verified=!!account?.emailVerified;
+  const box=$('#settingsEmailStatus'),resend=$('#settingsResendEmailBtn');
+  if(box){
+    if(pending)box.textContent=(email?('当前邮箱：'+email+(verified?'（已验证）':'（未验证）')+'。'):'')+'新邮箱 '+pending+' 待确认；确认前原邮箱仍用于找回，新邮箱尚未生效。';
+    else if(!email)box.textContent='尚未设置用于找回密码的邮箱。';
+    else if(verified)box.textContent='当前邮箱：'+email+'（已验证），可用于接收密码重置邮件。';
+    else box.textContent='当前邮箱：'+email+'（未验证）。验证后才能用邮箱找回密码，仍可登录和使用找回码。';
+  }
+  if(resend)resend.hidden=!pending&&!(email&&!verified);
+}
+function renderSettings(){const session=readCloudSession();$('#settingsUsername').textContent=session?.username||'';$('#newRecoveryBox').hidden=true;authSetMessage('changePasswordMessage','');authSetMessage('rotateRecoveryMessage','');authSetMessage('settingsEmailMessage','');paintSettingsEmail(null);fetchAccount().then(account=>{if(account){$('#settingsEmail').value=account.pendingEmail||account.email||'';paintSettingsEmail(account)}}).catch(()=>{})}
 /* Projects saved in the cloud on another device appear here after signing in. */
 async function syncCloudTrash(){await projectSync.pullTrash();renderBin()}
 async function runCloudImport(token){
- if(!token||token!==readCloudSession()?.token)return;
+ if(!token||token!==sessionEpoch())return;
  loadOverview();
  cloudImporting=true;
  const ep=$('#emptyProjects'),eb=ep?.querySelector('b'),epP=ep?.querySelector('p');
@@ -215,11 +229,11 @@ async function runCloudImport(token){
  try{
   const previous=projects;
   const {added,switched,publications}=await projectSync.pullProjects();
-  if(token!==readCloudSession()?.token)return;
+  if(token!==sessionEpoch())return;
   const remapped=remapSelection(selected,projects);
   if(previous!==projects||added||remapped||switched||publications){renderProjects($('#projectSearch').value);try{const active=document.querySelector('[data-admin-page].active')?.dataset.adminPage;if(active&&active!=='projects')showPage(active)}catch(e){}}
  }catch(err){console.warn('[admin] cloud pull failed',err)}
- if(token!==readCloudSession()?.token)return;
+ if(token!==sessionEpoch())return;
  cloudImporting=false;
  document.body.dataset.cloudImport='done';
  if(eb)eb.textContent='还没有活动项目';if(epP)epP.textContent='还没有活动，先去模板库挑一个模板。';
@@ -252,7 +266,7 @@ async function retryUpload(project){
   renderProjects($('#projectSearch').value);
  }
 }
-const restoreCloudProjects=shareRefresh(()=>readCloudSession()?.token,runCloudImport);
+const restoreCloudProjects=shareRefresh(()=>sessionEpoch(),runCloudImport);
 function migrateLegacyProject(){
   if(projects.length)return;
   let state=null;
@@ -465,9 +479,29 @@ $('#recoveryEmailForm').addEventListener('submit',async e=>{
   const btn=e.submitter;btn.disabled=true;
   try{
     const result=await updateAccountEmail({email:$('#settingsEmail').value.trim(),password:$('#settingsEmailPassword').value});
-    $('#settingsEmail').value=result.email||$('#settingsEmail').value;
+    $('#settingsEmail').value=result.pendingEmail||result.email||$('#settingsEmail').value;
     $('#settingsEmailPassword').value='';
-    authSetMessage('settingsEmailMessage','找回邮箱已更新。','ok');
+    paintSettingsEmail(result);
+    if(result.unchanged)authSetMessage('settingsEmailMessage','这个邮箱已验证，无需修改。','ok');
+    else if(result.pendingEmail&&result.pendingEmail!==result.email){
+      if(result.emailSent)authSetMessage('settingsEmailMessage','确认邮件已发送至 '+result.pendingEmail+'。确认前，原邮箱 '+result.email+' 仍用于找回；新邮箱尚未生效。','ok');
+      else if(result.devLink)authSetMessage('settingsEmailMessage','已保存待确认邮箱；本地模拟模式未真实发信，请打开验证链接确认。确认前原邮箱仍用于找回。','ok');
+      else authSetMessage('settingsEmailMessage','已保存待确认邮箱，但确认邮件未发出。可点击「重新发送验证邮件」。确认前原邮箱仍用于找回。','error');
+    }else if(result.emailSent)authSetMessage('settingsEmailMessage','验证邮件已发送至 '+result.email+'。完成验证前不能用邮箱找回密码，仍可正常登录和使用找回码。','ok');
+    else if(result.devLink)authSetMessage('settingsEmailMessage','本地模拟模式未真实发信，请打开验证链接完成验证。','ok');
+    else authSetMessage('settingsEmailMessage','验证邮件未发出，可点击「重新发送验证邮件」。未验证前不能用邮箱找回密码。','error');
+  }catch(err){authSetMessage('settingsEmailMessage',authNetworkMessage(err),'error')}
+  finally{btn.disabled=false}
+});
+$('#settingsResendEmailBtn').addEventListener('click',async e=>{
+  e.preventDefault();authSetMessage('settingsEmailMessage','');const btn=e.currentTarget;btn.disabled=true;
+  try{
+    const result=await resendEmailVerification();
+    paintSettingsEmail(result);
+    if(result.emailSent)authSetMessage('settingsEmailMessage','验证邮件已重新发送至 '+(result.pendingEmail||result.email)+'。','ok');
+    else if(result.devLink)authSetMessage('settingsEmailMessage','本地模拟模式未真实发信，请打开验证链接完成验证。','ok');
+    else if(result.alreadyVerified)authSetMessage('settingsEmailMessage','当前邮箱已验证，无需重发。','ok');
+    else authSetMessage('settingsEmailMessage','验证邮件未发出，请稍后再试。','error');
   }catch(err){authSetMessage('settingsEmailMessage',authNetworkMessage(err),'error')}
   finally{btn.disabled=false}
 });

@@ -9,9 +9,14 @@ import { VISITOR_SW, VISITOR_SW_HEADERS } from './visitor-sw.js';
 import { getSlugFromHost } from './sites/host.js';
 import { handleApi } from './routes/api.js';
 import { cleanupInactiveSites } from './cleanup.js';
+import { healthResponse, requireCompatibleSchema, schemaCompatible, schemaState } from './core/schema.js';
 
 export default {
-  async scheduled(event,env,ctx){ctx.waitUntil(cleanupInactiveSites(env));},
+  async scheduled(event,env,ctx){
+    const schema=await schemaState(env);
+    if(!schemaCompatible(schema)){console.warn('[worker] scheduled cleanup skipped: schema not ready',schema.status);return;}
+    ctx.waitUntil(cleanupInactiveSites(env));
+  },
   async fetch(req,env,ctx){
     const requestId=requestIdFor(req);
     const startedAt=Date.now();
@@ -19,10 +24,21 @@ export default {
       const url=new URL(req.url),path=url.pathname;
       const apiReply=async handler=>{const response=await withApiRequestId(withCors(req,env,await handler()),requestId);if(response.status>=400)structuredLog(response.status>=500?'error':'warn','api','request',{requestId,code:response.headers.get('x-onlyevent-error-code')||undefined,status:response.status,durationMs:Date.now()-startedAt,path:normalizeLogPath(path),method:req.method});return response};
       if(req.method==='OPTIONS'){const origin=corsOrigin(req,env);return new Response(null,{status:204,headers:origin?{'access-control-allow-origin':origin,'access-control-allow-methods':CORS_ALLOW_METHODS,'access-control-allow-headers':CORS_ALLOW_HEADERS,'access-control-max-age':'86400','vary':'Origin'}:{}})}
-      if(path==='/health')return json({ok:true,time:now(),mode:'online-saas',version:APP_VERSION,baseDomain:baseDomain(env),host:url.hostname});
-      if(path.startsWith('/media/'))return await serveMedia(req,env,decodeURIComponent(path.slice('/media/'.length)));
+      if(path==='/health')return await healthResponse(env,url);
+      if(path==='/api/health')return await apiReply(()=>healthResponse(env,url,{app:true}));
+      if(path.startsWith('/media/')){
+        if(env.MEDIA_DRAFT_ACCESS==='1'){
+          const unavailable=await requireCompatibleSchema(env);
+          if(unavailable)return withRequestId(withCors(req,env,unavailable),requestId);
+        }
+        return await serveMedia(req,env,decodeURIComponent(path.slice('/media/'.length)));
+      }
       // Public, anonymous click counter used by published sites (including custom tenant hosts).
-      if(path==='/api/track')return await apiReply(()=>handleApi(req,env,path));
+      if(path==='/api/track'){
+        const unavailable=await requireCompatibleSchema(env);
+        if(unavailable)return await apiReply(()=>unavailable);
+        return await apiReply(()=>handleApi(req,env,path));
+      }
       if(path.startsWith('/api/')){
         if(!['GET','HEAD','OPTIONS'].includes(req.method)){
           let source=req.headers.get('origin')||'';
@@ -31,6 +47,8 @@ export default {
           const sameOrigin=source===url.origin;
           if(source && !sameOrigin && !allowedOrigin(source,env) && !(publicForm && isTenantOrigin(source,env))) throw new ApiError(403, 'FORBIDDEN', '跨站请求被拒绝');
         }
+        const unavailable=await requireCompatibleSchema(env);
+        if(unavailable)return await apiReply(()=>unavailable);
         return await apiReply(()=>handleApi(req,env,path));
       }
       const hostSlug=getSlugFromHost(req,env);
