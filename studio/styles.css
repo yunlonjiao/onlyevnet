@@ -2176,7 +2176,7 @@ body.m-native-open{overflow:hidden}
 /* Palette field follows the same card height as a normal text row on mobile. */
 @media(max-width:820px){
   #mNativeApp .inspector-body .palette-field{padding:10px 14px;gap:4px}
-  #mNativeApp .inspector-body .palette-field .palette-picker input[type=color]{height:30px;min-height:30px}
+  #mNativeApp .inspector-body label.palette-field .palette-picker input[type=color]{flex:0 0 46px;width:46px;min-width:46px;height:36px;min-height:36px}
 }
 
 
