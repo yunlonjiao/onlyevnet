@@ -18,6 +18,6 @@ export function applyLoadedProjectCompatibility(state,{
     if(!cloudBoot?.error)markLocalDirty();
     if(!writeJson(STORAGE,state))console.warn('[OnlyEvent]','project state not saved');
   }
-  state=migrateProjectState({state,template:activeTemplate,storageKey:STORAGE,writeJson:storagePending?()=>false:writeJson,uid,customPageLayouts});
+  state=migrateProjectState({state,template:activeTemplate,uid,customPageLayouts});
   return state;
 }
