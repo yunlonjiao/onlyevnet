@@ -51,16 +51,6 @@ export function prepareEmailToken(kind, ttlMinutes, targetEmail) {
   }));
 }
 
-export async function consumeEmailToken(env, token, kind) {
-  const tokenHash = await hashEmailToken(token);
-  const now = new Date().toISOString();
-  const row = await env.DB.prepare(`UPDATE auth_email_tokens SET used_at=?
-    WHERE token_hash=? AND kind=? AND used_at IS NULL AND expires_at>? AND target_email IS NOT NULL
-    RETURNING user_id,target_email`).bind(now, tokenHash, kind, now).first();
-  if (!row) return null;
-  return { userId: row.user_id, targetEmail: row.target_email };
-}
-
 export function emailDevMode(env) {
   if (String(env.EMAIL_DEV_MODE || '') !== '1') return false;
   const base = String(env.BASE_DOMAIN || '');

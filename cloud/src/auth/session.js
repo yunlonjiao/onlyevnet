@@ -32,10 +32,6 @@ export function cookieToken(req) {
   return parseCookies(req)[SESSION_COOKIE] || '';
 }
 
-export async function tokenFromReq(req) {
-  return bearerToken(req) || cookieToken(req);
-}
-
 async function userForToken(env, token) {
   if (!token) return null;
   const th = await sha256(token);

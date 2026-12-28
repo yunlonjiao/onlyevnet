@@ -1,6 +1,5 @@
 import { ensureProjectState, trashRetentionMs, trashTiming } from './state.js';
 import { currentProjectSite } from '../sites/access.js';
-import { purgeSiteCache } from '../sites/cache.js';
 import { json } from '../core/http.js';
 import { now, id } from '../core/ids.js';
 import { bodyJson, cleanText } from '../core/validation.js';
@@ -10,7 +9,6 @@ import { currentProjectId, projectCookie, emptyProjectCookie } from './access.js
 import { seedProject } from './seed.js';
 import { mediaKeysFromValue } from '../media/keys.js';
 import { collectMediaFieldPaths, replaceStateAssetReferences } from '../media/asset-references.js';
-import { runPostCommit } from '../core/maintenance.js';
 
 
 export async function createProject(req,env) {
@@ -134,8 +132,7 @@ export async function deleteProject(req,env,pid){
   ];
   if(site)changes.push(env.DB.prepare("UPDATE sites SET status='paused',updated_at=? WHERE id=?").bind(time,site.id));
   const [removed]=await env.DB.batch(changes);
-  const failed=site?await runPostCommit([{name:'cache-purge',warning:'[projects] cache purge failed after commit',run:async()=>{await purgeSiteCache(req,env,site.slug);return true}}]):[];
-  return json({ok:true,deletedAt:removed.results[0].deleted_at,...trashTiming(removed.results[0].deleted_at,time),...(failed.length?{maintenance:{failed}}:{})},200,currentProjectId(req)===pid?{'set-cookie':emptyProjectCookie()}:{});
+  return json({ok:true,deletedAt:removed.results[0].deleted_at,...trashTiming(removed.results[0].deleted_at,time)},200,currentProjectId(req)===pid?{'set-cookie':emptyProjectCookie()}:{});
 }
 export async function restoreProject(req,env,pid){
   const user=await requireUser(req,env);

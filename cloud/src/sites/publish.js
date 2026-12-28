@@ -1,5 +1,4 @@
 import { pageMediaStatements } from './page-media.js';
-import { purgeSiteCache } from './cache.js';
 import { preparePage } from './page.js';
 import { json, publicUrl, publicUrlParts } from '../core/http.js';
 import { now, id } from '../core/ids.js';
@@ -86,11 +85,9 @@ async function publish(req, env, siteId) {
     const time = now();
     const archiveMeta={};
     const statements = replacePage || stages ? archiveStatements(env,current,project.id,archiveMeta) : [];
-    let aliasIndex;
     if (current) {
       const rename = slug !== current.slug;
       if (rename) {
-        aliasIndex = statements.length;
         statements.push(env.DB.prepare(`INSERT INTO site_aliases(old_slug,site_id,created_at)
           SELECT slug,id,? FROM sites WHERE id=? AND slug<>? AND ${ACTIVE_PROJECT_SQL}
           ON CONFLICT(old_slug) DO UPDATE SET site_id=excluded.site_id,created_at=excluded.created_at
@@ -136,20 +133,14 @@ async function publish(req, env, siteId) {
       await releasePages(env,uploaded);
       return json({ok:false,code:'PROJECT_STATE_CHANGED',error:'项目刚刚被移入回收站或已发生变化，请刷新后重试。'},409);
     }
-    // The new page/version is already committed. History trimming and cache
-    // purging are post-commit maintenance and must not turn that success into
-    // a reported publish failure; log them for follow-up instead.
+    // The new page/version is already committed. History trimming is
+    // post-commit maintenance and must not turn that success into a reported
+    // publish failure; report it as degraded maintenance instead.
     const maintenance=[];
     if (current) {
       try { await trimHistory(env,targetId); }
       catch (maintenanceError) { maintenance.push('history-trim'); console.warn('[publish] history trim failed after commit',maintenanceError); }
     }
-    const names = new Set([saved.slug]);
-    if (aliasIndex !== undefined) {
-      for (const row of committed[aliasIndex].results) names.add(row.old_slug);
-    }
-    try { await Promise.all([...names].map(name => purgeSiteCache(req,env,name))); }
-    catch (maintenanceError) { maintenance.push('cache-purge'); console.warn('[publish] cache purge failed after commit',maintenanceError); }
     return json({ok:true,site:{
       id:targetId, project_id:project.id, ...saved, url:publicUrl(env,saved.slug,req)
     },...(maintenance.length?{maintenance:{failed:maintenance}}:{})},current ? 200 : 201);

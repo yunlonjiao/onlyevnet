@@ -4,7 +4,7 @@ import {createEnv} from '../../cloud/scripts/fake-env.mjs';
 import {call,signUp,newProject} from '../../cloud/scripts/worker-fixture.mjs';
 import worker from '../../cloud/src/worker.js';
 
-function memoryCache({deleteError=null}={}){
+function memoryCache(){
   const entries=new Map();
   let holdNext=false,releaseHeld=null,waiters=[];
   const cache={
@@ -27,8 +27,7 @@ function memoryCache({deleteError=null}={}){
         await gate;
       }
       entries.set(key,record);
-    },
-    async delete(request){if(deleteError)throw new Error(deleteError);return entries.delete(new Request(request).url)}
+    }
   };
   return cache;
 }
@@ -42,7 +41,7 @@ function visit(env,host,path='/',method='GET',extra={}){
 }
 const API_ORIGIN='https://convention-publisher.onlyevents.workers.dev';
 
-test('PERF-02: one canonical edge entry serves path/query/HEAD hits and publish/rename/delete purge it',async()=>{
+test('PERF-02: one canonical versioned entry serves path/query/HEAD hits and publish/rename/delete make old versions unreachable',async()=>{
   const env=createEnv(),{token}=await signUp(env,'edge-cache-owner'),project=await newProject(env,token,'Edge cache');
   const cache=memoryCache(),restore=installCache(cache);
   try{
@@ -116,56 +115,11 @@ test('PERF-02: a delayed cache.put for V1 cannot overwrite the published V2 entr
   }finally{restore()}
 });
 
-test('PERF-02: post-commit cache purge failure still deletes the site, releases media and reports degraded maintenance',async()=>{
-  const env=createEnv(),{token}=await signUp(env,'delete-maintenance-owner'),project=await newProject(env,token,'Delete maintenance');
-  const cache=memoryCache({deleteError:'edge delete temporarily unavailable'});
-  const warnings=[],originalWarn=console.warn,restore=installCache(cache);
-  console.warn=(...args)=>warnings.push(args.map(String).join(' '));
-  try{
-    const created=await call(env,'/api/sites',{method:'POST',token,project,body:{slug:'delete-maintenance',html:'<h1>delete me</h1>'}});
-    assert.equal(created.status,201,JSON.stringify(created.data));const site='/api/sites/'+created.data.site.id;
-    const key='uploads/'+project+'/archive-only.png';await env.SITES.put(key,'image');
-    await env.DB.prepare('INSERT INTO project_media(project_id,object_key,created_at) VALUES(?,?,?)').bind(project,key,'2026-01-01').run();
-    const removed=await call(env,site,{method:'DELETE',token,project});
-    assert.equal(removed.status,200,JSON.stringify(removed.data));assert.equal(removed.data.ok,true);
-    assert.ok(removed.data.maintenance.failed.includes('cache-purge'));
-    assert.equal((await env.DB.prepare('SELECT COUNT(*) AS n FROM sites WHERE id=?').bind(created.data.site.id).first()).n,0,'database deletion is committed and reported accurately');
-    assert.equal(await env.DB.prepare('SELECT 1 AS x FROM project_media WHERE project_id=? AND object_key=?').bind(project,key).first(),null,'draft media reconciliation still ran after purge failure');
-    const release=await env.DB.prepare('SELECT unreferenced_at FROM media_release WHERE object_key=?').bind(key).first();
-    assert.ok(release?.unreferenced_at,'delayed release was scheduled despite cache failure');
-    assert.ok(warnings.some(line=>line.includes('cache purge failed after commit')&&line.includes('edge delete temporarily unavailable')));
-    assert.ok(warnings.every(line=>!line.includes('skipped')));
-  }finally{console.warn=originalWarn;restore()}
-});
-
-test('PERF-02: rollback and project trash also return the committed result when cache purge fails',async()=>{
-  const env=createEnv(),{token}=await signUp(env,'post-commit-owner'),project=await newProject(env,token,'Post commit');
-  const cache=memoryCache();const warnings=[],originalWarn=console.warn,restore=installCache(cache);
-  console.warn=(...args)=>warnings.push(args.map(String).join(' '));
-  try{
-    const created=await call(env,'/api/sites',{method:'POST',token,project,body:{slug:'post-commit-rollback',html:'<h1>first edition</h1>'}});
-    assert.equal(created.status,201);const site='/api/sites/'+created.data.site.id;
-    assert.equal((await call(env,site,{method:'PUT',token,project,body:{html:'<h1>second edition</h1>',stages:[]}})).status,200);
-    const version=(await call(env,site+'/versions',{token,project})).data.versions[0];
-    cache.failDelete='purge unavailable';
-    const originalDelete=cache.delete;cache.delete=async()=>{throw new Error(cache.failDelete)};
-    const rollback=await call(env,site+'/rollback/'+version.id,{method:'POST',token,project,body:{}});
-    assert.equal(rollback.status,200,JSON.stringify(rollback.data));assert.equal(rollback.data.ok,true);assert.ok(rollback.data.maintenance.failed.includes('cache-purge'));
-    assert.match(await (await visit(env,'post-commit-rollback.onlyevent.cn')).text(),/first edition/);
-    const trashed=await call(env,'/api/projects/'+project,{method:'DELETE',token});
-    assert.equal(trashed.status,200,JSON.stringify(trashed.data));assert.equal(trashed.data.ok,true);assert.ok(trashed.data.maintenance.failed.includes('cache-purge'));
-    assert.equal((await env.DB.prepare('SELECT status FROM sites WHERE id=?').bind(created.data.site.id).first()).status,'paused');
-    assert.ok(warnings.some(line=>line.includes('[rollback] cache purge failed after commit')&&line.includes('purge unavailable')));
-    assert.ok(warnings.some(line=>line.includes('[projects] cache purge failed after commit')&&line.includes('purge unavailable')));
-    cache.delete=originalDelete;
-  }finally{console.warn=originalWarn;restore()}
-});
-
 test('PERF-02: cache failures and schema mismatch never break or poison the visitor response',async()=>{
   const env=createEnv(),{token}=await signUp(env,'edge-cache-failure'),project=await newProject(env,token,'Edge cache failure');
   assert.equal((await call(env,'/api/sites',{method:'POST',token,project,body:{slug:'edge-cache-fail',html:'<h1>still available</h1>'}})).status,201);
   const warnings=[],originalWarn=console.warn;
-  const restore=installCache({async match(){throw new Error('match down')},async put(){throw new Error('put down')},async delete(){return false}});
+  const restore=installCache({async match(){throw new Error('match down')},async put(){throw new Error('put down')}});
   console.warn=(...args)=>warnings.push(args.map(String).join(' '));
   try{
     const r=await visit(env,'edge-cache-fail.onlyevent.cn');

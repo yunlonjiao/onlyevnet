@@ -5,7 +5,6 @@ import { projectFor } from '../projects/access.js';
 import { ACTIVE_PROJECT_SQL } from '../projects/state.js';
 import { currentProjectSite } from './access.js';
 import { archiveStatements, trimHistory } from './history.js';
-import { purgeSiteCache } from './cache.js';
 import { stageStatements } from './stages.js';
 import { removeSiteStatements, releasePages } from './resources.js';
 import { scheduleMediaRelease } from '../media/cleanup.js';
@@ -66,13 +65,10 @@ export async function rollbackSite(req,env,siteId,versionId){
     await releasePages(env,[key]).catch(cleanupError=>console.warn('[rollback] release failed',cleanupError));
     throw error;
   }
-  const maintenance = [];
   const failed = await runPostCommit([
-    {name:'cache-purge',warning:'[rollback] cache purge failed after commit',run:async()=>{await purgeSiteCache(req,env,site.slug);return true}},
     {name:'history-trim',warning:'[rollback] history trim failed after commit',run:()=>trimHistory(env,siteId)}
   ]);
-  maintenance.push(...failed);
-  return json({ok:true,site:{...site,object_key:key,size_bytes:obj.size,staged:!!stages.length,status:'active',updated_at:t,url:publicUrl(env,site.slug,req)},onlineRollback:true,...(maintenance.length?{maintenance:{failed:maintenance}}:{})})
+  return json({ok:true,site:{...site,object_key:key,size_bytes:obj.size,staged:!!stages.length,status:'active',updated_at:t,url:publicUrl(env,site.slug,req)},onlineRollback:true,...(failed.length?{maintenance:{failed}}:{})})
 }
 export async function deleteSite(req,env,siteId){
   const u=await requireUser(req,env),p=await projectFor(req,env,u);
@@ -90,11 +86,10 @@ export async function deleteSite(req,env,siteId){
     env.DB.prepare("UPDATE projects SET config_json=json_set(config_json,'$.visitorSiteUrl','') WHERE id=? AND user_id=?").bind(p.id,u.id),
     env.DB.prepare('UPDATE project_state SET published_at=NULL,published_config_json=NULL,updated_at=? WHERE project_id=? AND user_id=?').bind(t,p.id,u.id)]);
   const pages=batchResults[lifecycleAssetRefs.length];
-  // The site (including its history) is already gone. Cache invalidation and
-  // media/page maintenance are independent post-commit tasks: each is attempted
-  // and failures are returned as degraded maintenance, never as a false 500.
+  // The site (including its history) is already gone. Media/page maintenance
+  // tasks are independent: each is attempted and failures are returned as
+  // degraded maintenance, never as a false 500.
   const failed = await runPostCommit([
-    {name:'cache-purge',warning:'[sites] cache purge failed after commit',run:async()=>{await purgeSiteCache(req,env,site.slug);return true}},
     {name:'draft-media',warning:'[sites] draft media reconciliation deferred after site deletion',run:()=>releaseDraftUnreferencedMedia(env,p.id)},
     {name:'media-release',warning:'[sites] media release scheduling failed after commit',run:()=>scheduleMediaRelease(env,new Date())},
     {name:'page-release',warning:'[sites] page object release failed after commit',run:()=>releasePages(env,pages.results.map(row=>row.object_key))}

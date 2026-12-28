@@ -23,11 +23,6 @@ export function siteCacheKey(env, slug, req, version = '') {
   return new Request(url.toString(), {method: 'GET'});
 }
 
-// Deleting the legacy unversioned entry is hygiene only. Versioned entries are
-// never read again after a publish/rename/delete; old physical entries expire
-// by s-maxage. Cache API deletes are per-colo and must not gate business writes.
-export async function purgeSiteCache(req, env, slug) {
-  const cache = siteCache();
-  if (!cache || typeof cache.delete !== 'function') return false;
-  return await cache.delete(siteCacheKey(env, slug, req));
-}
+// No explicit delete/purge path exists: versioned entries become unreachable
+// when the D1 version changes and expire physically by s-maxage. Cache API
+// deletes are per-colo and cannot be part of correctness.
