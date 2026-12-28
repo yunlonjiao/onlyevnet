@@ -18,6 +18,7 @@ OnlyEvent 目前仍是内部开发/测试阶段，尚未公开推广。测试账
 - [architecture.md](architecture.md)：正式架构目标及各模块状态。
 - [keep-retire.md](keep-retire.md)：保留清单、已淘汰与待淘汰清单。
 - [data-migration.md](data-migration.md)：新数据库、媒体资源与有价值项目迁移方案。
+- [targeted-review-2026-12-28.md](targeted-review-2026-12-28.md)：对照成熟实践后的范围收束决定，以及暂不能切旧清理的理由。
 
 ## 执行顺序
 
