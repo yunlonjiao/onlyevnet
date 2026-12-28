@@ -19,7 +19,7 @@
       "binding": "DB",
       "database_name": "convention-publisher-db",
       "database_id": "e0369f12-529b-43a0-bbc0-47ecf52d0acf",
-      "migrations_dir": "migrations",
+      "migrations_dir": "db/legacy/v0/migrations",
       "remote": true
     }
   ],

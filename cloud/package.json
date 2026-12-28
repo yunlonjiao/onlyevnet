@@ -8,13 +8,17 @@
     "check": "node ./scripts/sync-web.mjs && node ./scripts/check-budgets.mjs && node ./scripts/check-config.mjs && node --check ./src/worker.js",
     "db:inspect:prod": "node ./scripts/release.mjs inspect production",
     "db:inspect:staging": "node ./scripts/release.mjs inspect staging",
+    "db:schema:verify": "node ./scripts/db-baseline.mjs verify",
+    "db:v1:inspect": "node ./scripts/v1-database.mjs inspect --config ./wrangler.v1.jsonc",
+    "db:v1:bootstrap": "node ./scripts/v1-database.mjs bootstrap --config ./wrangler.v1.jsonc --apply",
+    "db:v1:release": "node ./scripts/v1-database.mjs release --config ./wrangler.v1.jsonc --apply",
     "media:audit": "node ./scripts/media-audit.mjs",
     "deploy": "npm test && node ./scripts/release.mjs production",
     "deploy:staging": "npm test && node ./scripts/release.mjs staging",
     "dev": "node ./scripts/sync-web.mjs && wrangler dev",
     "measure:request-cost": "node ./scripts/measure-request-cost.mjs",
     "measure:r2-duplication": "node ./scripts/measure-r2-duplication.mjs",
-    "test": "npm run check && node --test scripts/api-test.mjs scripts/migrations-test.mjs && node ./scripts/self-test.mjs"
+    "test": "npm run check && npm run db:schema:verify && node --test scripts/api-test.mjs scripts/migrations-test.mjs && node ./scripts/self-test.mjs"
   },
   "devDependencies": {
     "esbuild": "0.28.2",

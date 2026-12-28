@@ -27,7 +27,7 @@
       "binding": "DB",
       "database_name": "onlyevent-staging-db",
       "database_id": "131863c3-8ab6-4661-9bab-0c8901a8944a",
-      "migrations_dir": "migrations",
+      "migrations_dir": "db/legacy/v0/migrations",
       "remote": true
     }
   ],

@@ -15,7 +15,7 @@
 - 操作员显式创建一个**新的 D1 ID**，先 staging 候选，不重用 production/staging 旧 ID，不覆盖旧库。
 - 用正式冻结的 `0018_v1_baseline.sql` 由零初始化：新 `d1_migrations` 只有基线一条，`app_schema.version=18`，业务表为空。
 - 验证 38 张表/所需索引/触发器/视图、marker、`foreign_key_check`、`integrity_check`；不能把 marker 18 当成新旧库可互换。
-- 正式基线/双 catalog/release gate 是待实施的 [architecture.md](architecture.md) 第 2 节方案；在此之前不要对真实旧库套新目录或自动初始化。
+- 正式基线与 V1 离线校验/候选配置发布门已按 [architecture.md](architecture.md) 第 2 节落地但仍未对真实库执行；旧库只会被 v1 工具归为 `legacy-v0`/拒绝，不要对旧库套新目录或自动初始化。
 
 ### 阶段 2：选择性导入价值数据
 

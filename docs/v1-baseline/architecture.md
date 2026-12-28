@@ -43,7 +43,7 @@ cloud/db/legacy/v0/README.md + SHA256SUMS
 - 新目标声明独立 D1 ID、配置和迁移目录；旧 production/staging D1 ID 进入明确拒绝名单，未填真实新 ID 的占位配置拒绝任何远程动作。
 - 备份目标必须随新库 ID 更新；不能“备份旧库、迁移新库”。发布后再次全量核对 schema，而不只看版本数字。
 
-**状态**：仅方案，未实施目录迁移、未创建新 D1、未修改远端。当前 release gate 仍是 v0 历史模型，继续只读检查；不要与本文目标混淆。
+**状态**：离线部分已落地——旧 0001–0018 已归档到 `db/legacy/v0/migrations`，旧 production/staging 配置显式只指向该归档；`cloud/db/migrations/0018_v1_baseline.sql` 冻结并由 `db:schema:verify` 验证；`scripts/v1-database.mjs` 对新候选配置提供 V1 catalog、只读 inspect、显式 fresh-only bootstrap 和 managed-v1 post-apply 完整校验发布门，旧 ID/占位 ID/旧配置名被拒绝。**未创建新 D1、未导入数据、未修改远端、未部署；旧库仍由 v0 发布门服务。**
 
 ## 3. 图片资源：逻辑资产、派生表示、物理对象、使用引用、回收任务分开
 

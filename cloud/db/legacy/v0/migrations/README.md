@@ -1,4 +1,8 @@
-# D1 migrations
+# OnlyEvent v0 旧迁移归档（只读取证）
+
+> **自正式 V1 基线起，此目录只保留旧库历史与取证，不再是新库入口，也不要将其用于新库或修改已应用文件。**
+> 新库只使用 `cloud/db/migrations/0018_v1_baseline.sql` 与后续增量；v1 工具读取新目录，旧 production/staging 配置继续指向本归档以服务旧库。
+> 下文为旧 v0 操作记录；其中“新库从编号迁移初始化”的流程已被 V1 baseline 取代。
 
 `0001_init.sql` captures the initial database. The current schema is in ../schema.sql.
 The local npm test command compares the ordered migrations with a fresh schema in memory.

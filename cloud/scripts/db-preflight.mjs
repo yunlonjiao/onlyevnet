@@ -6,7 +6,8 @@ import {fileURLToPath} from 'node:url';
 import {DatabaseSync} from 'node:sqlite';
 
 const scriptsDir=path.dirname(fileURLToPath(import.meta.url));
-export const migrationsDir=path.resolve(scriptsDir,'../migrations');
+// Frozen v0 history: kept read-only for existing databases and evidence, never used to bootstrap V1.
+export const migrationsDir=path.resolve(scriptsDir,'../db/legacy/v0/migrations');
 
 export function migrationCatalog(directory=migrationsDir){
   return readdirSync(directory).filter(name=>/^\d+.*\.sql$/.test(name)).sort().map(name=>({name,number:Number(/^(\d+)/.exec(name)[1])}));

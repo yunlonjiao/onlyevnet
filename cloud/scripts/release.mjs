@@ -36,7 +36,7 @@ function targetSpec(target){
   const spec=RELEASE_TARGETS[target];
   if(!spec)throw new Error('release target must be production or staging');
   const config=readConfig(spec.config),db=config.d1_databases?.find(binding=>binding.binding==='DB');
-  if(config.name!==spec.worker||db?.database_name!==spec.database||db?.database_id!==spec.databaseId||db?.migrations_dir!=='migrations'){
+  if(config.name!==spec.worker||db?.database_name!==spec.database||db?.database_id!==spec.databaseId||db?.migrations_dir!=='db/legacy/v0/migrations'){
     throw new Error('release target config does not match its allow-listed Worker/D1/migrations_dir');
   }
   return{...spec,common:['--remote','--config',spec.config]};
@@ -122,7 +122,7 @@ export function runRelease(target,{runner=defaultRunner}={}){
       preflight=inspected.classification;
       if(preflight.status!=='fresh'&&preflight.status!=='managed'){
         const hint=preflight.status==='unmanaged-legacy'
-          ?' Run "node scripts/release.mjs inspect <target>" (read-only) and follow migrations/README.md. History is never stamped or repaired automatically.'
+          ?' Run "node scripts/release.mjs inspect <target>" (read-only) and follow db/legacy/v0/migrations/README.md. History is never stamped or repaired automatically.'
           :' Inspect/restore the database manually; automatic migration and deploy are blocked.';
         throw new Error(`database migration preflight blocked: ${preflight.status}: ${preflight.message}.${hint}`);
       }
