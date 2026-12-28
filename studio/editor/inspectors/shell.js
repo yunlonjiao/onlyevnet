@@ -15,9 +15,7 @@ export function createInspectorShell({inspector, escapeHtml, fitMobileInspectorT
     if (inspector && document.querySelector('#canvas')?.classList.contains('mobile')) {
       const rename = [
         ['item-media', 'mn-media'], ['item-media-row', 'mn-media-row'], ['item-media-empty', 'mn-media-empty'],
-        ['item-media-thumb', 'mn-media-thumb'], ['item-media-remove', 'mn-media-remove'], ['item-fields', 'mn-fields'],
-        ['reference-panel', 'mn-reference-panel'], ['reference-list', 'mn-reference-list'], ['item-actions', 'mn-field-actions'],
-        ['item-inspector-head', 'mn-inspector-head'], ['item-tools', 'mn-tools']
+        ['item-media-thumb', 'mn-media-thumb'], ['item-media-remove', 'mn-media-remove']
       ];
       inspector.querySelectorAll('.item-media,.item-media-row,.item-media-empty,.item-media-thumb,.item-media-remove,.item-fields,.reference-panel,.reference-list,.item-actions,.item-inspector-head,.item-tools').forEach(el => {
         rename.forEach(([from, to]) => {
