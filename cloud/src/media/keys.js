@@ -33,6 +33,30 @@ export function mediaKeysFromValue(value, out = new Set()) {
   return collectMediaReferences(value, out);
 }
 
+// Ordered occurrence list for the unified media-reference model. Unlike the
+// legacy Set helper this preserves repeated references and their position in a
+// single field string (for example an HTML block containing several images).
+export function collectMediaOccurrences(value, out = []) {
+  if (Array.isArray(value)) {
+    for (const item of value) collectMediaOccurrences(item, out);
+    return out;
+  }
+  if (value && typeof value === 'object') {
+    for (const item of Object.values(value)) collectMediaOccurrences(item, out);
+    return out;
+  }
+  if (typeof value === 'string') {
+    const matches = [];
+    MEDIA_PATH.lastIndex = 0;
+    for (const match of value.matchAll(MEDIA_PATH)) matches.push({ index: match.index, key: match[1] });
+    BARE_MEDIA_KEY.lastIndex = 0;
+    for (const match of value.matchAll(BARE_MEDIA_KEY)) matches.push({ index: match.index, key: match[1] });
+    matches.sort((a, b) => a.index - b.index);
+    for (const match of matches) out.push({ key: match.key, index: match.index });
+  }
+  return out;
+}
+
 export function rewriteMediaReferences(text, prefix = './assets/') {
   return String(text).replace(MEDIA_REFERENCE, (match, key) => prefix + key);
 }

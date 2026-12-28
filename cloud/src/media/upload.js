@@ -5,6 +5,7 @@ import { rateLimit } from '../auth/rate-limit.js';
 import { projectFor, projectWithAccess } from '../projects/access.js';
 import { createOrReuseAsset, findAssetByContent, imageDigest } from './assets.js';
 import { isMediaKey } from './keys.js';
+import { mediaObjectUpsertStatement } from './model.js';
 
 const MAX_IMAGE_BYTES = 12 * 1024 * 1024;
 const EXT_BY_TYPE = {
@@ -49,10 +50,13 @@ async function putOriginalImage(env, { ownerId, projectId, mime, bytes, ext }) {
   return key;
 }
 
-async function rememberProjectMedia(env, projectId, key) {
-  await env.DB.prepare('INSERT OR IGNORE INTO project_media(project_id,object_key,created_at) VALUES(?,?,?)')
-    .bind(projectId, key, now())
-    .run();
+async function rememberProjectMedia(env, projectId, key, { kind='original', contentHash=null, bytes=0, mime=null }={}) {
+  const at=now();
+  await env.DB.batch([
+    env.DB.prepare('INSERT OR IGNORE INTO project_media(project_id,object_key,created_at) VALUES(?,?,?)')
+      .bind(projectId, key, at),
+    mediaObjectUpsertStatement(env,{objectKey:key,kind,contentHash,bytes,mime,at})
+  ]);
 }
 
 async function registerUploadedAsset(env, { projectId, key, hash, bytes, mime }) {
@@ -84,11 +88,14 @@ export async function uploadImage(req, env) {
 
   if (hash) {
     const existing = await findAssetByContent(env, project.id, hash);
-    if (existing) return json({ ok: true, url: `/media/${existing.originalKey}`, assetId: existing.id, deduped: true }, 201);
+    if (existing) {
+      await mediaObjectUpsertStatement(env,{objectKey:existing.originalKey,kind:'original',contentHash:existing.contentHash||hash,bytes:existing.bytes||0,mime:existing.mimeType||mime,at:now()}).run();
+      return json({ ok: true, url: `/media/${existing.originalKey}`, assetId: existing.id, deduped: true }, 201);
+    }
   }
 
   const key = await putOriginalImage(env, { ownerId: user.id, projectId: project.id, mime, bytes, ext });
-  await rememberProjectMedia(env, project.id, key);
+  await rememberProjectMedia(env, project.id, key, { kind:'original', contentHash:hash, bytes:bytes.byteLength, mime });
 
   if (hash) {
     const asset = await registerUploadedAsset(env, { projectId: project.id, key, hash, bytes, mime });

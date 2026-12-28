@@ -7,6 +7,7 @@ import { bodyJson } from '../core/validation.js';
 import { ownedProject } from '../projects/access.js';
 import { rateLimit, clientIp } from '../auth/rate-limit.js';
 import { sniffImageType } from '../media/upload.js';
+import { mediaObjectUpsertStatement } from '../media/model.js';
 
 /* ---- circle collection: public form for circle leaders, review queue for the organizer ---- */
 const COLLECT_MAX_ENTRIES=300,COLLECT_MAX_PRODUCTS=8;
@@ -61,7 +62,11 @@ export async function collectImage(req,env,token){
   const bytes=await file.arrayBuffer(),image=sniffImageType(bytes);if(!image)return json({ok:false,error:'文件内容不是受支持的 JPG、PNG、WebP 或 GIF 图片'},415);
   const key='uploads/collect/'+f.project_id+'/'+crypto.randomUUID()+'.'+image.ext;
   await env.SITES.put(key,bytes,{httpMetadata:{contentType:image.mime},customMetadata:{project:f.project_id,source:'collect'}});
-  await env.DB.prepare('INSERT OR IGNORE INTO project_media(project_id,object_key,created_at) VALUES(?,?,?)').bind(f.project_id,key,now()).run();
+  const at=now();
+  await env.DB.batch([
+    env.DB.prepare('INSERT OR IGNORE INTO project_media(project_id,object_key,created_at) VALUES(?,?,?)').bind(f.project_id,key,at),
+    mediaObjectUpsertStatement(env,{objectKey:key,kind:'collect',bytes:bytes.byteLength,mime:image.mime,at})
+  ]);
   return json({ok:true,url:'/media/'+key},201);
 }
 export async function collectSubmit(req,env,token){

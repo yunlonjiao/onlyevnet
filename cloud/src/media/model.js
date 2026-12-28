@@ -1,0 +1,63 @@
+// Unified V1 media model foundation. These helpers only maintain metadata in
+// media_objects/media_object_references; legacy cleanup remains the sole
+// deletion authority until backfill, dual-write verification and an explicit
+// authority switch are complete.
+import { collectMediaOccurrences } from './keys.js';
+
+export function mediaObjectUpsertStatement(env, { objectKey, kind, contentHash = null, bytes = 0, mime = null, at }) {
+  return env.DB.prepare(`INSERT INTO media_objects
+    (object_key,kind,storage_state,content_hash,bytes,mime,created_at,updated_at)
+    VALUES(?,?,'present',?,?,?,?,?)
+    ON CONFLICT(object_key) DO UPDATE SET
+      kind=excluded.kind,
+      storage_state='present',
+      content_hash=COALESCE(excluded.content_hash,media_objects.content_hash),
+      bytes=CASE WHEN excluded.bytes>0 THEN excluded.bytes ELSE media_objects.bytes END,
+      mime=COALESCE(excluded.mime,media_objects.mime),
+      updated_at=excluded.updated_at`)
+    .bind(objectKey, kind, contentHash, bytes, mime, at, at);
+}
+
+// Produce ordered descriptors for draft config fields. A single string field
+// can contain many /media/ keys and each gets its own occurrence number.
+export function draftMediaObjectReferences(config) {
+  const out = [];
+  const walk = (value, path) => {
+    if (value && typeof value === 'object') {
+      for (const [key, child] of Object.entries(value)) walk(child, path ? path + '.' + key : key);
+      return;
+    }
+    if (typeof value !== 'string') return;
+    const matches = collectMediaOccurrences(value);
+    for (let occurrence = 0; occurrence < matches.length; occurrence++) {
+      out.push({ ownerKind: 'field', ownerPath: path, occurrence, objectKey: matches[occurrence].key });
+    }
+  };
+  walk(config, '');
+  return out;
+}
+
+// Append draft reference maintenance to the same D1 batch as the guarded draft
+// update. Only already-registered physical objects are referenced (FK-safe);
+// unknown/old keys are skipped so this shadow index never invents ownership.
+export function planDraftMediaObjectReferences(env, { projectId, scopeId = 'current', state, createdAt, guard }) {
+  const desired = draftMediaObjectReferences(state);
+  const statements = [
+    env.DB.prepare(
+      "DELETE FROM media_object_references WHERE project_id=? AND scope='draft' AND scope_id=? AND " + guard.sql
+    ).bind(projectId, scopeId, ...guard.params)
+  ];
+  if (desired.length) {
+    statements.push(env.DB.prepare(`INSERT INTO media_object_references
+      (project_id,scope,scope_id,owner_kind,owner_path,occurrence,object_key,created_at)
+      SELECT ?, 'draft', ?, json_extract(d.value,'$.ownerKind'), json_extract(d.value,'$.ownerPath'),
+        CAST(json_extract(d.value,'$.occurrence') AS INTEGER), json_extract(d.value,'$.objectKey'), ?
+      FROM json_each(?) AS d
+      WHERE EXISTS (SELECT 1 FROM media_objects mo WHERE mo.object_key=json_extract(d.value,'$.objectKey'))
+        AND ${guard.sql}
+      ON CONFLICT(project_id,scope,scope_id,owner_kind,owner_path,occurrence)
+      DO UPDATE SET object_key=excluded.object_key,created_at=excluded.created_at`)
+      .bind(projectId, scopeId, createdAt, JSON.stringify(desired), ...guard.params));
+  }
+  return statements;
+}

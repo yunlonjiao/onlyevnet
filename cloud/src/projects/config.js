@@ -7,6 +7,7 @@ import { ensureProjectState } from './state.js';
 import { seedProject } from './seed.js';
 import { planStateAssetReferences } from '../media/asset-references.js';
 import { draftMediaStatements, savedDraftGuard } from '../media/project-media.js';
+import { planDraftMediaObjectReferences } from '../media/model.js';
 
 const MAX_PROJECT_CONFIG_BYTES = 1900000;
 
@@ -59,16 +60,28 @@ async function persistConfig(env,p,cfg,baseVersion,approvalId=null) {
   const returning = " RETURNING json_extract(config_json,'$.visitorSiteUrl') AS url";
   const params = [name,configJson,updated,p.id,baseVersion];
   let saved;
+  let previousConfigJson=p.config_json;
+  if(typeof previousConfigJson!=='string'){
+    const previous=await env.DB.prepare('SELECT config_json FROM projects WHERE id=?').bind(p.id).first();
+    previousConfigJson=previous?.config_json||'';
+  }
   const mediaStatements = draftMediaStatements(env, {
     projectId: p.id,
-    previousConfigJson: p.config_json,
+    previousConfigJson,
     nextConfigJson: configJson,
     updatedAt: updated
   });
+  let guard=savedDraftGuard({projectId:p.id,updatedAt:updated,nextConfigJson:configJson,previousConfigJson});
+  if(approvalId!==null){
+    guard={sql:guard.sql+" AND EXISTS (SELECT 1 FROM collect_entries WHERE project_id=? AND id=? AND status='approved')",params:[...guard.params,p.id,approvalId]};
+  }
+  mediaStatements.push(...planDraftMediaObjectReferences(env,{
+    projectId:p.id,scopeId:'current',state:cfg,createdAt:updated,guard
+  }));
   if(env.ASSET_REGISTRY==='1'){
     const assetPlan=await planStateAssetReferences(env,{
       projectId:p.id,scope:'draft',scopeId:'current',state:cfg,createdAt:updated,
-      guard:savedDraftGuard({projectId:p.id,updatedAt:updated,nextConfigJson:configJson,previousConfigJson:p.config_json})
+      guard
     });
     mediaStatements.push(...assetPlan.statements);
   }
