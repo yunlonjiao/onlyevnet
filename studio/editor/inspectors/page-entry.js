@@ -56,7 +56,7 @@ export function createSimpleInspectors({
       box.innerHTML = '<span>配色方案</span><div class="palette-picker">' +
         '<input type="color" data-palette-color value="' + current + '" aria-label="选择配色颜色">' +
         '<b data-palette-value>' + (state.paletteColor || '原色') + '</b>' +
-        '<button type="button" data-palette-reset>原色</button></div>';
+        '<button type="button" data-palette-reset aria-label="重置配色方案" title="重置配色方案">重置</button></div>';
       const body = inspector.querySelector('.inspector-body') || inspector;
       const note = body.querySelector(':scope > .inspector-note');
       if (note) body.insertBefore(box, note); else body.appendChild(box);
