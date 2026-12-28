@@ -595,13 +595,9 @@ body.previewing .canvas-stage:before{display:none}
 .crop-foot{padding:14px 24px 18px}.crop-actions{gap:12px}.crop-actions button{min-width:128px}.crop-actions .primary{background:#59aee8;border-color:#59aee8}.crop-actions .primary:hover{background:#439edb}
 .crop-tools button{background:#fafafd}
 @media(max-width:820px){
- .image-crop-dialog{width:calc(100vw - 12px)}
  .crop-shell{grid-template-rows:auto auto auto;min-height:0;max-height:94vh;overflow:auto}
  .crop-workspace{grid-template-columns:1fr;padding:14px}
- .crop-stage{min-height:360px;height:54vh}
- .crop-preview-shell{min-height:160px}
  .crop-head{padding:14px 16px}.crop-head b{font-size:15px}
- .crop-foot{padding:12px 14px;position:sticky;bottom:0;background:#fff}
 }
 
 
@@ -976,7 +972,6 @@ body.previewing .canvas-stage:before{display:none}
   .mobile-edit-group{display:flex}
   .studio-topbar{z-index:130}
   .studio-shell{display:block}
-  .canvas-wrap{padding:10px}
   #mNativeApp .sidebar{border:1px solid #e3e3e9}
   .sidebar,.inspector{
     display:flex;
@@ -993,19 +988,6 @@ body.previewing .canvas-stage:before{display:none}
     opacity:0;
     visibility:hidden;
     pointer-events:none;
-  }
-  .sidebar{
-    left:0;
-    right:auto;
-    transform:translateX(-104%);
-    border-radius:0 16px 16px 0;
-    overflow:auto;
-  }
-  .inspector{
-    left:auto;
-    right:0;
-    transform:translateX(104%);
-    border-radius:16px 0 0 16px;
   }
   
 
@@ -1279,7 +1261,6 @@ html.embed-preview body.previewing .canvas:not(.mobile){height:100%}
   }
   .studio-topbar .top-actions::-webkit-scrollbar{display:none}
   .studio-topbar #shareBtn{display:inline-flex}
-  .studio-topbar .icon-button,.studio-topbar .mobile-edit-group button{width:40px;height:40px;min-width:40px}
   .studio-topbar #previewBtn{height:40px;padding:0 10px}
   .studio-topbar #publishBtn{height:40px;min-height:40px;padding:0 12px;font-size:13px;flex:none;position:sticky;right:0;z-index:3}
   .page-nav button,.page-tree-row button,#pageContentNav button{min-height:44px}
@@ -1298,14 +1279,12 @@ html.embed-preview body.previewing .canvas:not(.mobile){height:100%}
   .publish-dialog input,.publish-dialog textarea{font-size:16px}
   .inspector button{min-height:40px}
   .sidebar,.inspector{top:auto}
-  .sidebar{top:64px;height:calc(100dvh - 64px)}
 }
 
 /* mobile P0b: equal toolbar targets, no visible overlap under publish */
 @media(max-width:820px){
   .studio-topbar .top-actions{gap:4px}
   .studio-topbar #shareBtn,.studio-topbar #previewBtn{min-width:40px;width:auto;height:40px;padding:0 8px;display:inline-flex;align-items:center;justify-content:center}
-  .studio-topbar #publishBtn{box-shadow:-14px 0 18px 6px #f9f9fb}
 }
 
 /* mobile P0c: publish sits outside the scrolling action rail */
@@ -1334,9 +1313,6 @@ html.embed-preview body.previewing .canvas:not(.mobile){height:100%}
 .publish-dialog:not([open]){display:none}
 @media(max-width:820px){
   .canvas-wrap{padding-left:8px;padding-right:8px}
-  .back-admin-btn{width:40px;height:40px}
-  .publish-head>button{width:40px;height:40px}
-  .publish-body button,.publish-foot button{min-height:40px}
 }
 
 /* mobile 44px targets */
