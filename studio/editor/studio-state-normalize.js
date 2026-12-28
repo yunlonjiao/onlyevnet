@@ -1,5 +1,5 @@
 export function normalizeProjectState({state,template,uid,customPageLayouts}){
-if(state.edition===undefined||state.edition==='首届')state.edition=template.defaults.edition;
+if(state.edition===undefined)state.edition=template.defaults.edition;
 if(state.navigationUrl===undefined)state.navigationUrl=template.defaults.navigationUrl;
 if(!state.guide||!Array.isArray(state.guide.items))state.guide=structuredClone(template.defaults.guide);
  state.guide.items=(state.guide.items||[]).map((x,i)=>{
@@ -14,7 +14,6 @@ if(state.ticketLinkLabel===undefined)state.ticketLinkLabel=template.defaults.tic
 if(!Array.isArray(state.ribbonItems))state.ribbonItems=structuredClone(template.defaults.ribbonItems||[]);
 if(!Array.isArray(state.participation))state.participation=structuredClone(template.defaults.participation);
 if(!Array.isArray(state.guests))state.guests=[];
-if(!state.guestTypeVersion){state.guests=(state.guests||[]).map(g=>({guestType:g.guestType||'person',...g}));state.guestTypeVersion=1;}
 
 state.guests=(state.guests||[]).map(g=>{
  const links=Array.isArray(g.socialLinks)?g.socialLinks.filter(x=>String(x?.url||'').trim()).map(x=>({id:x.id||uid('gl'),url:String(x.url||'').trim()})):[];
@@ -51,7 +50,7 @@ state.venueMap.links=(state.venueMap.links||[]).map((link,i)=>{
    else target='activities';
  }
  return {id:link.id||('ml'+(i+1)),label:label||'继续探索',target,itemType:link.itemType||'page',itemId:link.itemId||''};
-}).filter(link=>!['痛车区','COS 区','COS区'].includes(String(link.label||'').trim()));
+});
 delete state.venueMap.points;
 
 state.participation=(state.participation||[]).map(item=>{
@@ -90,16 +89,11 @@ state.modules??={};
 for(const k of ['booths','activities','guide','freewalk','itasha','ribbon','guests','community','sponsors']){
  if(state.modules[k]===undefined)state.modules[k]=template.defaults.modules?.[k]!==false;
 }
-if(!state.venueMap)state.venueMap=structuredClone(template.defaults.venueMap);
 if(!Array.isArray(state.updates))state.updates=structuredClone(template.defaults.updates);
  state.updates=(state.updates||[]).map(item=>({...item,target:item.target||'top'}));
 
 if(!Array.isArray(state.socialLinks))state.socialLinks=structuredClone(template.defaults.socialLinks);
 if(!Array.isArray(state.sponsors))state.sponsors=structuredClone(template.defaults.sponsors);
-if(state.sponsors.length===1){
- const x=state.sponsors[0]||{};
- if(String(x.name||'').trim()==='合作伙伴'&&String(x.level||'').trim()==='合作伙伴'&&!String(x.url||'').trim()&&!String(x.logo||'').trim())state.sponsors=[];
-}
  state.booths=(state.booths||[]).map(b=>{const next={id:b.id||uid('b'),no:b.no||'',name:b.name||'',logo:b.logo||'',type:b.type||'',intro:b.intro||'',...b,products:Array.isArray(b.products)?b.products:[]};next.products=(next.products||[]).map(p=>({id:p.id||uid('p'),name:p.name||'',tag:'',price:p.price||'',note:p.note||'',image:p.image||'',...p}));return next});
 state.guests=(state.guests||[]).map(g=>({id:g.id||uid('g'),guestType:g.guestType||'person',name:g.name||'',role:g.role||'',works:g.works||'',intro:g.intro||'',image:g.image||'',socialLinks:Array.isArray(g.socialLinks)?g.socialLinks:[],...g}));
  state.schedule=(state.schedule||[]).map(a=>{const next={id:a.id||uid('s'),day:a.day||'DAY 1',time:a.time||'',endTime:a.endTime||'',title:a.title||'',stage:a.stage||'',detail:a.detail||'',category:a.category||'',guestIds:Array.isArray(a.guestIds)?a.guestIds:[],participationId:a.participationId||'',registrationUrl:a.registrationUrl||'',...a};next.guestIds=Array.isArray(a.guestIds)?a.guestIds:[];next.participationId=a.participationId||'';return next});
