@@ -732,7 +732,6 @@ body.previewing .canvas-stage:before{display:none}
 #mNativeApp .inspector-body [data-remove-media],
 #mNativeApp .inspector-body [data-hero-image-remove],
 #mNativeApp .inspector-body #removeImage{flex:1 1 auto;width:100%;text-align:center;justify-content:center;color:#d14343;background:transparent;border:0;padding:0 6px;min-height:var(--media-remove-height,36px);font-weight:700;box-shadow:none}
-#mNativeApp #testNavigation{width:100%;max-width:none;flex:0 0 auto;height:44px;min-height:44px;padding:0 16px;border:1px solid #e7e7ec;border-radius:10px;background:#fff;color:#1b1b22;font-size:14px;font-weight:800;box-shadow:0 1px 4px #1a1a2e10;display:inline-flex;align-items:center;justify-content:center}
 
 
 /* Studio 8.33.39 — crop preview height follows the actual preview image */
@@ -1693,7 +1692,7 @@ body.m-native-open .studio-topbar{display:none}
 /* force white field surfaces */
 #mNativeApp .inspector-body *:not(#mNativeApp .inspector-body label textarea):not(.mn-media):not(.mn-media *):not(:where(
   .entry-enabled-row,.entry-switch i,.street-list-row,.street-add,.street-back,
-  .lifecycle-grid button,#testNavigation,.product-editor,.product-manager-entry,
+  .lifecycle-grid button,#testNavigation,#testTicketUrl,.product-editor,.product-manager-entry,
   .map-link-edit,#addMapLink,.street-member-chip,
   .mn-fields>label,.inspector-body>label.oe-inspector-row,.mn-reference-panel,.item-media
 )){background:transparent;box-shadow:none}
@@ -1981,14 +1980,6 @@ body.m-native-open{overflow:hidden}
 .share-body .item-media-row:not(:has(img))>div:last-child{
   display:block;width:100%;min-width:0
 }
-.inspector-body .item-media-row:not(:has(img)):not([data-more-map]) .media-action-upload,
-.share-body .item-media-row:not(:has(img)) .media-action-upload{
-  font-weight:700
-}
-.inspector-body .item-media-row:not(:has(img)):not([data-more-map]) .media-action-upload:before,
-.share-body .item-media-row:not(:has(img)) .media-action-upload:before{
-  line-height:1;text-indent:0
-}
 /* More venue maps have their own row structure, never the single-image media row. */
 .more-maps-editor .more-map-row{display:grid;grid-template-columns:72px minmax(0,1fr);gap:10px;align-items:start;margin-top:10px}
 .more-maps-editor .more-map-row:not(:has(img)){grid-template-columns:minmax(0,1fr)}
@@ -2011,23 +2002,6 @@ body.m-native-open{overflow:hidden}
 #mNativeApp .mn-media-row>div:last-child{display:flex;align-items:center;gap:8px;min-width:0;flex:1 1 auto}
 #mNativeApp .mn-media-row:not(:has(img)) .mn-media-empty{display:none}
 #mNativeApp .mn-media-row:not(:has(img))>div:last-child{display:block;width:100%}
-.inspector-body .item-media-row:not(:has(img)):not([data-more-map]) button,
-.share-body .item-media-row:not(:has(img)) button,
-#mNativeApp .mn-media-row:not(:has(img)) button{
-  width:100%;height:44px;min-height:44px;padding:0 14px;border:0;border-radius:12px;
-  background:#eef3f8;color:transparent;font-size:0;display:flex;align-items:center;justify-content:center;box-shadow:none
-}
-.inspector-body .item-media-row:not(:has(img)):not([data-more-map]) button:before,
-.share-body .item-media-row:not(:has(img)) button:before,
-#mNativeApp .mn-media-row:not(:has(img)) button:before{
-  content:'＋ 上传';color:#3f5f7a;font-size:13px;font-weight:700;display:block
-}
-#mNativeApp .inspector-body .mn-media-row:not(:has(img)) button.media-action-upload{
-  width:100%;min-width:0;height:44px;min-height:44px;padding:0 14px;border:0;border-radius:12px;
-  background:#eef3f8;color:transparent;font-size:0;line-height:normal;text-indent:0;overflow:visible;
-  display:flex;align-items:center;justify-content:center;box-shadow:none;position:relative
-}
-#mNativeApp .inspector-body .mn-media-row:not(:has(img)) button.media-action-upload::after{content:none;display:none}
 #mNativeApp .mn-fields{display:flex;flex-direction:column;gap:12px;width:100%;margin:0}
 #mNativeApp .mn-fields>label,#mNativeApp .inspector-body .mn-fields>label,#mNativeApp .inspector-body>label.oe-inspector-row{display:grid;grid-template-columns:minmax(0,1fr);gap:6px;width:100%;min-height:80px;margin:0;padding:12px 14px;background:#fff;border:0;border-radius:14px;box-shadow:0 1px 4px #1a1a2e10}
 #mNativeApp .mn-reference-panel{width:100%;margin:0;padding:12px 14px;background:#fff;border:0;border-radius:14px;box-shadow:0 1px 4px #1a1a2e10}
@@ -2046,7 +2020,7 @@ body.m-native-open{overflow:hidden}
 .inspector-body .lifecycle-grid{margin-top:12px}
 .item-inspector-head{margin-top:12px}.inspector-body .item-fields{display:grid;gap:12px;margin:12px 0 0}.inspector-body .item-fields>label.oe-inspector-row:has(>input:not([type=checkbox]):not([type=radio])),.inspector-body .item-fields>label.oe-inspector-row:has(>select),.inspector-body .item-fields>label.oe-inspector-row:has(>textarea),.inspector-body>label.oe-inspector-row:has(>input:not([type=checkbox]):not([type=radio])),.inspector-body>label.oe-inspector-row:has(>select),.inspector-body>label.oe-inspector-row:has(>textarea){display:grid;gap:6px;margin:0;padding:12px;background:#fff;border:1px solid #e7e7ec;border-radius:13px;box-shadow:none}.inspector-body .item-fields>label.oe-inspector-row>input,.inspector-body .item-fields>label.oe-inspector-row>select,.inspector-body .item-fields>label.oe-inspector-row>textarea,.inspector-body>label.oe-inspector-row>input,.inspector-body>label.oe-inspector-row>select,.inspector-body>label.oe-inspector-row>textarea{border:0;background:transparent;padding:0;min-height:22px;box-shadow:none}.inspector-body .item-media{width:auto;margin:12px 0 0;padding:12px;background:#fff;border:1px solid #e7e7ec;border-radius:13px;box-shadow:none}.inspector-body .reference-panel{margin:12px 0 0;padding:12px;background:#fff;border:1px solid #e7e7ec;border-radius:13px;box-shadow:none}.inspector-body .featured-image-field{margin:12px 0 0;padding:12px;background:#fff;border:1px solid #e7e7ec;border-radius:13px;box-shadow:none;display:grid;gap:8px}.inspector-body .entry-enabled-row{margin:12px 0 0;padding:12px;background:#fff;border:1px solid #e7e7ec;border-radius:13px;box-shadow:none;display:flex;align-items:center;justify-content:space-between}.inspector-body .item-fields>label.featured-image-field{padding:12px;margin:0}.inspector-body>label.oe-inspector-row:has(>input:not([type=checkbox]):not([type=radio])),.inspector-body>label.oe-inspector-row:has(>select),.inspector-body>label.oe-inspector-row:has(>textarea){margin:12px 0 0}.inspector-body .nav-open-row{margin:12px 0 0;padding:0}.inspector-body .nav-open-row #testNavigation{width:100%;max-width:none;min-height:44px;height:44px;padding:0 16px;border:1px solid #e7e7ec;border-radius:10px;background:#fff;justify-content:center}.inspector-body>.row:has(#testTicketUrl){margin:12px 0 0;padding:0;background:transparent;border:0;box-shadow:none}.inspector-body>.row #testTicketUrl{width:100%;min-height:44px;padding:12px;border:1px solid #e7e7ec;border-radius:13px;background:#fff;justify-content:center}
 #mNativeApp .inspector-body>.row:has(#testTicketUrl){margin-top:12px}
-#mNativeApp #testTicketUrl{min-height:56px;padding:0 16px;border-radius:12px;font-size:14px;font-weight:800}.inspector-body .reference-list .check-row,.inspector-body .item-fields .check-row{margin:0;padding:4px 0;background:transparent;border:0;border-radius:0;box-shadow:none}
+.inspector-body .reference-list .check-row,.inspector-body .item-fields .check-row{margin:0;padding:4px 0;background:transparent;border:0;border-radius:0;box-shadow:none}
 @media(min-width:821px){.studio-desktop #inspector .check-row{display:flex;flex-direction:row;align-items:center;justify-content:space-between;gap:12px}.studio-desktop #inspector .check-row>input[type=checkbox]{order:2;flex:0 0 16px;margin-left:auto}
  .studio-desktop #inspector .check-row>span{order:1;flex:1 1 auto;min-width:0}
 }.inspector-body .item-media-row{gap:12px}.inspector-body .item-actions{margin-top:12px;padding-top:0}.inspector-body .item-media-row:has(img)>div:last-child{display:flex;align-items:center;justify-content:center;width:100%}
@@ -2234,17 +2208,6 @@ body.m-native-open{overflow:hidden}
 
 
 
-/* Mobile ticket link test. */
-
-#mNativeApp #testTicketUrl{width:100%;max-width:none;height:56px;min-height:56px;padding:0 16px;border:0;border-radius:12px;background:#fff;color:#17151b;font-size:14px;font-weight:800;box-shadow:0 1px 4px #1a1a2e10;display:inline-flex;align-items:center;justify-content:center}
-#mNativeApp #testTicketUrl{background:#fff !important;box-shadow:0 1px 4px #1a1a2e10 !important}
-#mNativeApp .inspector-body #testNavigation,#mNativeApp #testTicketUrl{width:100%;max-width:none;height:56px;min-height:56px;padding:0 16px;border:0;border-radius:12px;background:#fff;color:#17151b;font-size:14px;font-weight:800;box-shadow:0 1px 4px #1a1a2e10;display:inline-flex;align-items:center;justify-content:center}
-
-
-
-
-
-
 
 /* Keep the more-map remove action vertically centered with its image. */
 .more-maps-editor .more-map-row:has(img){align-items:center}
@@ -2287,7 +2250,15 @@ body.m-native-open{overflow:hidden}
 #mNativeApp .inspector-body .palette-picker [data-palette-reset]{min-height:44px;padding:0 12px;border-radius:10px}
 
 /* Empty inspector upload and external-link actions: shared across templates. */
+.inspector-body .item-media-row:not(:has(img)):not([data-more-map]) .media-action-upload,
+.share-body .item-media-row:not(:has(img)) .media-action-upload{font-weight:700}
+.inspector-body .item-media-row:not(:has(img)):not([data-more-map]) .media-action-upload:before,
+.share-body .item-media-row:not(:has(img)) .media-action-upload:before{line-height:1;text-indent:0}
+.inspector-body .item-media-row:not(:has(img)):not([data-more-map]) button,
+.share-body .item-media-row:not(:has(img)) button{width:100%;height:44px;min-height:44px;padding:0 14px;border:0;border-radius:12px;background:#eef3f8;color:transparent;font-size:0;display:flex;align-items:center;justify-content:center;box-shadow:none}
+.inspector-body .item-media-row:not(:has(img)):not([data-more-map]) button:before,
+.share-body .item-media-row:not(:has(img)) button:before{content:'＋ 上传';color:#3f5f7a;font-size:13px;font-weight:700;display:block}
 #mNativeApp .inspector-body .mn-media-row:not(:has(img)) button.media-action-upload{width:100%;min-width:0;height:44px;min-height:44px;padding:0 14px;border:0;border-radius:12px;background:#eef3f8;color:transparent;font-size:0;line-height:normal;text-indent:0;overflow:visible;display:flex;align-items:center;justify-content:center;box-shadow:none;position:relative}
+#mNativeApp .inspector-body .mn-media-row:not(:has(img)) button.media-action-upload::before{content:'＋ 上传';color:#3f5f7a;font-size:13px;font-weight:700;display:block}
 #mNativeApp .inspector-body .mn-media-row:not(:has(img)) button.media-action-upload::after{content:none;display:none}
 #mNativeApp .inspector-body #testNavigation,#mNativeApp #testTicketUrl{width:100%;max-width:none;height:56px;min-height:56px;padding:0 16px;border:0;border-radius:12px;background:#fff;color:#17151b;font-size:14px;font-weight:800;box-shadow:0 1px 4px #1a1a2e10;display:inline-flex;align-items:center;justify-content:center}
-#mNativeApp #testTicketUrl{background:#fff !important;box-shadow:0 1px 4px #1a1a2e10 !important}
