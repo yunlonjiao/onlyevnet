@@ -64,6 +64,9 @@ export function planMediaObjectReferencesForScope(env, { projectId, scope, scope
       ON CONFLICT(project_id,scope,scope_id,owner_kind,owner_path,occurrence)
       DO UPDATE SET object_key=excluded.object_key,created_at=excluded.created_at`)
       .bind(projectId, scope, scopeId, createdAt, JSON.stringify(desired), ...guard.params));
+    statements.push(env.DB.prepare(`UPDATE media_release SET unreferenced_at=NULL,deleting_at=NULL
+      WHERE object_key IN (SELECT json_extract(value,'$.objectKey') FROM json_each(?)) AND ${guard.sql}`)
+      .bind(JSON.stringify(desired),...guard.params));
   }
   return statements;
 }
