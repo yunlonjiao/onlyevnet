@@ -5,11 +5,11 @@ import {readFileSync,writeFileSync,mkdirSync,readdirSync} from 'node:fs';
 import path from 'node:path';
 import {fileURLToPath,pathToFileURL} from 'node:url';
 import {DatabaseSync} from 'node:sqlite';
-import {REQUIRED_SCHEMA_VERSION} from '../src/core/schema.js';
 
 const scriptsDir=path.dirname(fileURLToPath(import.meta.url));
 export const cloudDir=path.resolve(scriptsDir,'..');
 export const baselineName='0018_v1_baseline.sql';
+export const FROZEN_BASELINE_VERSION=18;
 export const officialMigrationsDir=path.join(cloudDir,'db','migrations');
 export const baselinePath=path.join(officialMigrationsDir,baselineName);
 export const legacyMigrationsDir=path.join(cloudDir,'db','legacy','v0','migrations');
@@ -30,7 +30,7 @@ export function deriveBaselineFromSchema(source,{provenance='316a754b' }={}){
   if(!/INSERT INTO app_schema\(id, version\) VALUES \(1, 18\);/.test(sql))throw new Error('baseline app_schema seed missing');
   const header=[
     '-- OnlyEvent 1.0 frozen database baseline.',
-    '-- Source: final v0 schema (commit '+provenance+'), schema version '+REQUIRED_SCHEMA_VERSION+'.',
+    '-- Source: final v0 schema (commit '+provenance+'), schema version '+FROZEN_BASELINE_VERSION+'.',
     '-- Generated once for a NEW empty database. Do not edit and do not apply to an old database.',
     '-- Future schema changes are additive files 0019+ in this directory; v0 history stays in db/legacy/v0/migrations.',
     ''
@@ -78,7 +78,7 @@ export function verifyBaseline({sql=readFileSync(baselinePath,'utf8'),legacyDire
   const errors=[];
   if(baseline.integrity.join(',')!=='ok')errors.push('baseline integrity_check failed: '+baseline.integrity.join(','));
   if(baseline.foreignKeys.length)errors.push('baseline foreign_key_check reported '+baseline.foreignKeys.length+' violations');
-  if(baseline.marker!==REQUIRED_SCHEMA_VERSION)errors.push(`baseline marker ${baseline.marker} != required ${REQUIRED_SCHEMA_VERSION}`);
+  if(baseline.marker!==FROZEN_BASELINE_VERSION)errors.push(`baseline marker ${baseline.marker} != frozen baseline ${FROZEN_BASELINE_VERSION}`);
   if(baseline.nonEmpty.length)errors.push('baseline seeded business rows: '+JSON.stringify(baseline.nonEmpty.slice(0,5)));
   if(JSON.stringify(baseline.tables)!==JSON.stringify(legacy.tables))errors.push('baseline tables/columns/FKs/indexes/triggers do not match semantic replay of '+files.length+' v0 migrations');
   if(JSON.stringify(baseline.views)!==JSON.stringify(legacy.views))errors.push('baseline views do not match v0 replay');

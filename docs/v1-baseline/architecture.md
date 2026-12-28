@@ -21,17 +21,17 @@
 
 ```text
 cloud/db/migrations/0018_v1_baseline.sql      正式唯一基线，未来只读
-cloud/db/migrations/0019_<future-change>.sql   将来才追加
+cloud/db/migrations/0019_media_model_foundation.sql  统一媒体模型的 additively 基础表
 cloud/db/legacy/v0/migrations/0001...0018      旧脚本原样归档，不再配置给可发布环境
 cloud/db/legacy/v0/README.md + SHA256SUMS
 ```
 
 ### 版本规则
 
-- 新库应用 `0018_v1_baseline.sql` 后，Wrangler `d1_migrations` 只有这一条，`app_schema.version` 仍为 **18**。V1 是产品/数据库基线标签，不把内部版本降回 1。
+- 新库先应用 `0018_v1_baseline.sql`：此时 marker 为 **18**；再应用正式增量 `0019_media_model_foundation.sql` 后 marker 为 **19**，Worker 当前 `REQUIRED_SCHEMA_VERSION=19`。V1 是产品/数据库基线标签，不把内部版本降回 1。
 - 基线内容来自现有最终结构：表、列、FK、CHECK、索引、触发器、视图、默认值；去掉只对旧库升级有意义的数据回填与 `IF NOT EXISTS`/`ON CONFLICT` 降级写入，`app_schema` 用普通初始插入。
 - 旧 0001–0018 原样保留并计算摘要，永不编辑、改名后在新环境重放；新库不会把旧历史认作自己的前缀。
-- 以后修改先新增 `0019+` 迁移，并同步升 Worker 要求的 `app_schema.version`；基线本身冻结，不能悄悄改。
+- 当前正式增量是 0019（仅新增全球对象登记与多值引用基础表，不切换回收）；以后修改继续新增 `0020+` 并同步升 Worker 要求版本；基线本身冻结，不能悄悄改。
 - `schema.sql` 只是测试/最新结构镜像，不是可对旧库执行的迁移，也不能作为新库的唯一初始化证据。
 
 ### 发布门
@@ -73,7 +73,7 @@ cloud/db/legacy/v0/README.md + SHA256SUMS
 - 投稿上传尚未接入 Asset 链；变体写入既没有完整租约/补偿，又存在项目副本写入旧 `project_media` 后与共享对象不一致的问题。
 - `ASSET_REGISTRY` 开关同时控制“写新引用”和“删新引用”，不是可随时翻转的安全灰度开关。
 
-**状态**：目标模型尚未实施。当前仍保留旧链为唯一回收权威，`ASSET_REGISTRY` 默认关闭；不能宣称统一图片生命周期已完成。
+**状态**：已落地 additively 基础：0019 新增 `media_objects`（全局 object_key 物理登记）与 `media_object_references`（同字段/同页多 occurrence、按项目级联引用、对象删除 RESTRICT），Worker/schema 当前版本 19，并通过约束/迁移一致性测试。运行时上传、发布、阶段、历史、投稿、删除尚未写入这两张表；未做回填/影子/双写/切换。当前仍保留旧链为唯一回收权威，`ASSET_REGISTRY` 默认关闭；不能宣称统一图片生命周期已完成。
 
 ## 4. 渲染：page-only 为新默认，完整 DOM 暂作回退
 

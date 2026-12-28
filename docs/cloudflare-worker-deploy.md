@@ -48,6 +48,10 @@ under `uploads/`; deployment never deletes R2 data.
 2. **Choose the database lineage explicitly:** existing v0 production/staging configs still
    point only at `db/legacy/v0/migrations`; `cd cloud; npm run deploy` / `npm run deploy:staging`
    retain the v0 release gate for those old D1 IDs. They do not initialize or convert to V1.
+   Because current Worker requires official schema 19 while frozen v0 history ends at 18, the
+   repository v0 deploy path cannot deploy the new Worker to those old IDs (post-apply check
+   blocks); already-running old deployments are untouched. Deploy current code only to the
+   new V1 database after explicit migration/approval.
    For a clean official V1 baseline, follow `cloud/db/README.md`: create a *new* isolated D1/R2
    with explicit approval, copy `wrangler.v1.example.jsonc` to a candidate config and fill its
    new `database_id`; `npm run db:v1:inspect` is read-only, `db:v1:bootstrap` only initializes

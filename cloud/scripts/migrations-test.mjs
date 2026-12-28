@@ -33,8 +33,8 @@ function describeDatabase(files) {
   }
 }
 
-test('ordered migrations match fresh schema columns, foreign keys, named indexes and media triggers',()=>{
-  const directory = new URL('../db/legacy/v0/migrations/',import.meta.url);
+test('official V1 baseline plus increments match fresh schema columns, foreign keys, named indexes and media triggers',()=>{
+  const directory = new URL('../db/migrations/',import.meta.url);
   const files = readdirSync(directory).filter(name=>/^\d+.*\.sql$/.test(name)).sort();
   const numbers=files.map(name=>Number(/^(\d+)/.exec(name)?.[1]));
   assert.ok(numbers.every(number=>Number.isInteger(number)&&number>0));

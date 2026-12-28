@@ -6,7 +6,7 @@ import { APP_VERSION } from './version.js';
 // frozen 0018 baseline starts that official V1 lineage; future changes add 0019+.
 // advances the marker in the same SQL file, so a partial migration cannot claim
 // the new version. migrations-test enforces both invariants.
-export const REQUIRED_SCHEMA_VERSION = 18;
+export const REQUIRED_SCHEMA_VERSION = 19;
 
 export async function schemaState(env) {
   const base = { required: REQUIRED_SCHEMA_VERSION };

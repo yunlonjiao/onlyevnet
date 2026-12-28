@@ -462,10 +462,38 @@ CREATE TABLE IF NOT EXISTS project_copy_operations (
 );
 CREATE INDEX IF NOT EXISTS idx_project_copy_operations_target ON project_copy_operations(target_project_id);
 
+-- V1 unified media model foundation. Metadata only for now: old cleanup still
+-- decides retention until the staged migration switches authority.
+CREATE TABLE IF NOT EXISTS media_objects (
+  object_key TEXT PRIMARY KEY,
+  kind TEXT NOT NULL CHECK (kind IN ('original','variant','collect','other')),
+  storage_state TEXT NOT NULL DEFAULT 'present' CHECK (storage_state IN ('present','missing','deleting')),
+  content_hash TEXT,
+  bytes INTEGER NOT NULL DEFAULT 0 CHECK (bytes >= 0),
+  mime TEXT,
+  created_at TEXT NOT NULL,
+  updated_at TEXT NOT NULL
+);
+CREATE INDEX IF NOT EXISTS idx_media_objects_state ON media_objects(storage_state);
+CREATE INDEX IF NOT EXISTS idx_media_objects_hash ON media_objects(content_hash) WHERE content_hash IS NOT NULL;
+CREATE TABLE IF NOT EXISTS media_object_references (
+  project_id TEXT NOT NULL REFERENCES projects(id) ON DELETE CASCADE,
+  scope TEXT NOT NULL CHECK (scope IN ('draft','published','version','stage','collect')),
+  scope_id TEXT NOT NULL,
+  owner_kind TEXT NOT NULL CHECK (owner_kind IN ('field','html','content')),
+  owner_path TEXT NOT NULL,
+  occurrence INTEGER NOT NULL CHECK (occurrence >= 0),
+  object_key TEXT NOT NULL REFERENCES media_objects(object_key) ON DELETE RESTRICT,
+  created_at TEXT NOT NULL,
+  PRIMARY KEY (project_id, scope, scope_id, owner_kind, owner_path, occurrence)
+);
+CREATE INDEX IF NOT EXISTS idx_media_object_references_key ON media_object_references(object_key);
+CREATE INDEX IF NOT EXISTS idx_media_object_references_scope ON media_object_references(project_id, scope, scope_id);
+
 -- Application schema contract used by the Worker compatibility gate (DB-03).
 CREATE TABLE IF NOT EXISTS app_schema (
   id INTEGER PRIMARY KEY CHECK (id = 1),
   version INTEGER NOT NULL CHECK (version >= 1)
 );
-INSERT INTO app_schema(id, version) VALUES (1, 18)
+INSERT INTO app_schema(id, version) VALUES (1, 19)
 ON CONFLICT(id) DO UPDATE SET version = excluded.version;

@@ -6,7 +6,7 @@ import path from 'node:path';
 import {fileURLToPath} from 'node:url';
 import {DatabaseSync} from 'node:sqlite';
 import {
-  baselinePath,legacyMigrationsDir,deriveBaselineFromSchema,verifyBaseline
+  baselinePath,legacyMigrationsDir,officialMigrationsDir,verifyBaseline
 } from '../../cloud/scripts/db-baseline.mjs';
 import {
   v1MigrationCatalog,classifyV1Inventory,validateV1Config,bootstrapV1,runV1Release,expectedV1Schema
@@ -23,12 +23,19 @@ function freshSnapshot({history=false}={}){
   if(history)db.exec('CREATE TABLE d1_migrations (id INTEGER PRIMARY KEY AUTOINCREMENT,name TEXT UNIQUE,applied_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP NOT NULL)');
   return snapshotFromDatabase(db);
 }
-function officialSnapshot({history=true,marker=18,historyName=baselineName}={}){
+function officialDatabase(through=2,{history=true}={}){
   const db=new DatabaseSync(':memory:');
   if(history)db.exec('CREATE TABLE d1_migrations (id INTEGER PRIMARY KEY AUTOINCREMENT,name TEXT UNIQUE,applied_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP NOT NULL)');
-  db.exec(readFileSync(baselinePath,'utf8'));
-  if(history)db.prepare('INSERT INTO d1_migrations(name) VALUES(?)').run(historyName);
-  if(marker!==18)db.prepare('UPDATE app_schema SET version=? WHERE id=1').run(marker);
+  const files=v1MigrationCatalog().slice(0,through);
+  for(const file of files){
+    db.exec(readFileSync(path.join(officialMigrationsDir,file.name),'utf8'));
+    if(history)db.prepare('INSERT INTO d1_migrations(name) VALUES(?)').run(file.name);
+  }
+  return db;
+}
+function officialSnapshot({through=2,marker=undefined}={}){
+  const db=officialDatabase(through);
+  if(marker!==undefined)db.prepare('UPDATE app_schema SET version=? WHERE id=1').run(marker);
   return snapshotFromDatabase(db);
 }
 function legacySnapshot(){
@@ -74,8 +81,6 @@ function tempConfig(){
 }
 
 test('V1 baseline is frozen from the final schema and exactly equivalent to the archived v0 replay',()=>{
-  const derived=deriveBaselineFromSchema(readFileSync(schemaPath,'utf8'),{provenance:'316a754b'});
-  assert.equal(readFileSync(baselinePath,'utf8'),derived,'baseline is deterministic and unchanged');
   const result=verifyBaseline();
   assert.deepEqual(result,{ok:true,context:'offline node:sqlite only; no remote connection',marker:18,tables:38,indexes:37,triggers:11,views:2,legacyMigrations:18});
   const db=new DatabaseSync(':memory:');db.exec(readFileSync(baselinePath,'utf8'));
@@ -86,7 +91,7 @@ test('V1 baseline is frozen from the final schema and exactly equivalent to the 
   assert.throws(()=>db.exec(readFileSync(baselinePath,'utf8')),/already exists/);
   const broken=readFileSync(baselinePath,'utf8').replace("VALUES('draft',NEW.id,NEW.id)","VALUES('draft',NEW.id,COALESCE(NEW.id,'wrong'))");
   assert.throws(()=>verifyBaseline({sql:broken}),/do not match semantic replay/);
-  assert.equal(v1MigrationCatalog().length,1);
+  assert.deepEqual(v1MigrationCatalog().map(file=>file.name),['0018_v1_baseline.sql','0019_media_model_foundation.sql']);
 });
 
 test('V1 classifier accepts only official baseline lineage and rejects old/fresh/drift histories',()=>{
@@ -95,7 +100,9 @@ test('V1 classifier accepts only official baseline lineage and rejects old/fresh
   assert.equal(classifyV1Inventory(snapshotFromDatabase(new DatabaseSync(':memory:'))).status,'fresh');
   const official=officialSnapshot();
   const managed=classifyV1Inventory(official);
-  assert.equal(managed.status,'managed-v1');assert.deepEqual(managed.pending,[]);assert.equal(managed.applied,1);
+  assert.equal(managed.status,'managed-v1');assert.deepEqual(managed.pending,[]);assert.equal(managed.applied,2);
+  const baselineOnly=classifyV1Inventory(officialSnapshot({through:1}));
+  assert.equal(baselineOnly.status,'managed-v1');assert.deepEqual(baselineOnly.pending,['0019_media_model_foundation.sql']);
   assert.equal(classifyV1Inventory({...official,migrations:[]}).status,'unmanaged-legacy','empty history with business tables is not fresh or managed');
   const legacy=classifyV1Inventory(legacySnapshot());
   assert.equal(legacy.status,'legacy-v0','old 18 migrations stay old even though marker is 18');
@@ -108,16 +115,14 @@ test('V1 classifier accepts only official baseline lineage and rejects old/fresh
   driftDb.exec('CREATE INDEX unexpected_index ON projects(updated_at)');
   assert.equal(classifyV1Inventory(snapshotFromDatabase(driftDb)).status,'unmanaged-legacy');
   // With official history plus a changed trigger body it is specifically drift.
-  const drift=new DatabaseSync(':memory:');
-  drift.exec('CREATE TABLE d1_migrations (id INTEGER PRIMARY KEY AUTOINCREMENT,name TEXT UNIQUE,applied_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP NOT NULL)');
-  drift.exec(readFileSync(baselinePath,'utf8'));
-  drift.prepare('INSERT INTO d1_migrations(name) VALUES(?)').run(baselineName);
+  const drift=officialDatabase(2);
   drift.exec('DROP TRIGGER clear_missing_page; CREATE TRIGGER clear_missing_page AFTER INSERT ON indexed_pages BEGIN DELETE FROM missing_pages WHERE 0; END;');
   assert.equal(classifyV1Inventory(snapshotFromDatabase(drift)).status,'schema-drift');
   assert.equal(classifyV1Inventory({...official,schemaVersion:17}).status,'marker-mismatch');
   const unmanaged=new DatabaseSync(':memory:');unmanaged.exec(readFileSync(schemaPath,'utf8'));
   assert.equal(classifyV1Inventory(snapshotFromDatabase(unmanaged)).status,'unmanaged-legacy');
   assert.equal(expectedV1Schema(1).schemaVersion,18);
+  assert.equal(expectedV1Schema(2).schemaVersion,19);
 });
 
 test('V1 candidate config rejects old IDs, placeholder IDs, legacy config names and wrong migration directory',()=>{

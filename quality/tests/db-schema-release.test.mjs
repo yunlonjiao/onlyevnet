@@ -115,7 +115,7 @@ test('DB-03: release plan is fixed to isolated targets, applies migrations first
   assert.deepEqual(mismatched,['inspect-db','inspect-columns','apply-migrations','verify-schema'],'schema mismatch blocks Worker upload');
 
   const ok=runRelease('production',{runner:fresh()});
-  assert.equal(ok.schemaVersion,18);assert.equal(ok.preflight.status,'fresh');assert.deepEqual(ok.steps,['inspect-db','apply-migrations','verify-schema','deploy']);
+  assert.equal(ok.schemaVersion,REQUIRED_SCHEMA_VERSION);assert.equal(ok.preflight.status,'fresh');assert.deepEqual(ok.steps,['inspect-db','apply-migrations','verify-schema','deploy']);
 });
 
 test('DB-03 preflight: fresh and managed databases pass; exact historical schema without d1_migrations history is blocked',()=>{

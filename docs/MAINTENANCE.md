@@ -7,7 +7,7 @@
 - `studio/`：编辑器、游客运行时、共享模板渲染契约（正式前端）。
 - `admin/`：主办方后台工作台（项目、统计、报名/征集管理）。
 - `cloud/src/`：Worker API、D1/R2 存储、发布/归档、资源与统计（正式后端）。
-- `cloud/db/migrations/`：V1 正式基线及后续增量（当前仅冻结的 `0018_v1_baseline.sql`）；`cloud/db/legacy/v0/migrations/`：仅用于现有 v0 库的旧 0001–0018 归档，不再作为新库入口；`cloud/schema.sql` 是 fresh schema 镜像，与 v0 重放语义一致，由测试校验。
+- `cloud/db/migrations/`：V1 正式基线及后续增量（冻结的 `0018_v1_baseline.sql` + 当前 `0019_media_model_foundation.sql`，Worker 要求版本 19）；`cloud/db/legacy/v0/migrations/`：仅用于现有 v0 库的旧 0001–0018 归档，不再作为新库入口；`cloud/schema.sql` 是 latest fresh schema 镜像，与正式迁移重放语义一致，由测试校验。
 - `quality/`：自动测试、性能/架构守卫、质量脚本（不是产品依赖）。
 - `experiments/`：尚未接线原型；正式源码禁止 import（`npm run boundary:check`）。
 - `docs/archive/`：过期历史报告；`docs/round*` 为阶段记录，不覆盖当前架构文档。

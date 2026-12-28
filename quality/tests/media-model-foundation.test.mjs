@@ -1,0 +1,30 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {createEnv} from '../../cloud/scripts/fake-env.mjs';
+import {signUp,newProject} from '../../cloud/scripts/worker-fixture.mjs';
+
+test('V1 media foundation stores global objects and multiple reference occurrences without switching legacy cleanup',async()=>{
+  const env=createEnv(),owner=await signUp(env,'media-foundation-owner'),project=await newProject(env,owner.token,'Media foundation');
+  const now='2026-12-28T00:00:00.000Z';
+  const insertObject=env.DB.prepare('INSERT INTO media_objects(object_key,kind,storage_state,content_hash,bytes,mime,created_at,updated_at) VALUES(?,?,?,?,?,?,?,?)');
+  await insertObject.bind('uploads/u/a.png','original','present','hash-a',123,'image/png',now,now).run();
+  await insertObject.bind('variants/p/a/a1/w480.webp','variant','present',null,45,'image/webp',now,now).run();
+  const insertRef=env.DB.prepare('INSERT INTO media_object_references(project_id,scope,scope_id,owner_kind,owner_path,occurrence,object_key,created_at) VALUES(?,?,?,?,?,?,?,?)');
+  await insertRef.bind(project,'draft',project,'field','cover',0,'uploads/u/a.png',now).run();
+  await insertRef.bind(project,'version','version-1','html','html',0,'uploads/u/a.png',now).run();
+  await insertRef.bind(project,'version','version-1','html','html',1,'variants/p/a/a1/w480.webp',now).run();
+  await insertRef.bind(project,'version','version-1','html','html',2,'uploads/u/a.png',now).run();
+  const rows=await env.DB.prepare("SELECT occurrence,object_key FROM media_object_references WHERE project_id=? AND scope='version' ORDER BY occurrence").bind(project).all();
+  assert.deepEqual(rows.results.map(row=>[row.occurrence,row.object_key]),[[0,'uploads/u/a.png'],[1,'variants/p/a/a1/w480.webp'],[2,'uploads/u/a.png']]);
+  await assert.rejects(()=>insertRef.bind(project,'version','version-1','html','html',3,'uploads/u/missing.png',now).run(),/FOREIGN KEY/);
+  await assert.rejects(()=>insertRef.bind(project,'version','version-1','html','html',1,'uploads/u/a.png',now).run(),/UNIQUE|PRIMARY KEY/,'one occurrence cannot silently replace the object stored at that position');
+  await assert.rejects(()=>env.DB.prepare('DELETE FROM media_objects WHERE object_key=?').bind('uploads/u/a.png').run(),/FOREIGN KEY/,'referenced physical objects cannot be deleted through the new registry');
+  await assert.rejects(()=>insertObject.bind('uploads/u/bad.png','original','unknown','',0,'image/png',now,now).run(),/CHECK|constraint/i);
+  await env.DB.prepare('DELETE FROM projects WHERE id=?').bind(project).run();
+  assert.equal((await env.DB.prepare('SELECT COUNT(*) AS n FROM media_object_references WHERE project_id=?').bind(project).first()).n,0,'project deletion cascades logical references');
+  assert.equal((await env.DB.prepare('SELECT COUNT(*) AS n FROM media_objects').first()).n,2,'global physical object metadata is not deleted by a project cascade');
+  const freshEnv=createEnv(),fresh=await signUp(freshEnv,'media-not-wired-yet'),freshProject=await newProject(freshEnv,fresh.token,'No new writes yet');
+  assert.equal((await freshEnv.DB.prepare('SELECT COUNT(*) AS n FROM media_objects').first()).n,0,'no runtime upload is wired to the new registry in this additive stage');
+  assert.equal((await freshEnv.DB.prepare('SELECT COUNT(*) AS n FROM media_object_references WHERE project_id=?').bind(freshProject).first()).n,0);
+  assert.equal((await freshEnv.DB.prepare('SELECT version FROM app_schema WHERE id=1').first()).version,19);
+});
