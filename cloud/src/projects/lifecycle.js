@@ -9,6 +9,7 @@ import { currentProjectId, projectCookie, emptyProjectCookie } from './access.js
 import { seedProject } from './seed.js';
 import { mediaKeysFromValue } from '../media/keys.js';
 import { collectMediaFieldPaths, replaceStateAssetReferences } from '../media/asset-references.js';
+import { planDraftMediaObjectReferences } from '../media/model.js';
 
 
 export async function createProject(req,env) {
@@ -74,6 +75,9 @@ async function insertProjectCopy(env,{user,newId,name,cfg,created}){
     env.DB.prepare('INSERT INTO project_state(project_id,user_id,created_at,updated_at) VALUES(?,?,?,?)').bind(newId,user.id,created,created)
   ]);
   const mediaStatements=[...mediaKeysFromValue(cfg)].map(key=>env.DB.prepare('INSERT OR IGNORE INTO project_media(project_id,object_key,created_at) VALUES(?,?,?)').bind(newId,key,created));
+  mediaStatements.push(...planDraftMediaObjectReferences(env,{
+    projectId:newId,state:cfg,createdAt:created,guard:{sql:'EXISTS (SELECT 1 FROM projects WHERE id=? AND updated_at=?)',params:[newId,created]}
+  }));
   if(mediaStatements.length)await env.DB.batch(mediaStatements);
 }
 async function rollbackProjectCopy(env,pid){

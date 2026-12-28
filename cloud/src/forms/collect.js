@@ -1,13 +1,13 @@
 import { collectText } from './text.js';
 import { saveDraft } from '../projects/config.js';
 import { json } from '../core/http.js';
-import { insertCollection } from './submissions.js';
-import { now } from '../core/ids.js';
+import { collectionInsertStatement } from './submissions.js';
+import { now, id } from '../core/ids.js';
 import { bodyJson } from '../core/validation.js';
 import { ownedProject } from '../projects/access.js';
 import { rateLimit, clientIp } from '../auth/rate-limit.js';
 import { sniffImageType } from '../media/upload.js';
-import { mediaObjectUpsertStatement } from '../media/model.js';
+import { mediaObjectUpsertStatement, planCollectMediaObjectReferences } from '../media/model.js';
 
 /* ---- circle collection: public form for circle leaders, review queue for the organizer ---- */
 const COLLECT_MAX_ENTRIES=300,COLLECT_MAX_PRODUCTS=8;
@@ -34,7 +34,13 @@ export async function collectManage(req,env,pid){
 }
 export async function collectEntryUpdate(req,env,pid,eid){
   const project=await ownedProject(req,env,pid);
-  if(req.method==='DELETE'){await env.DB.prepare('DELETE FROM collect_entries WHERE id=? AND project_id=?').bind(eid,pid).run();return json({ok:true})}
+  if(req.method==='DELETE'){
+    await env.DB.batch([
+      env.DB.prepare('DELETE FROM collect_entries WHERE id=? AND project_id=?').bind(eid,pid),
+      env.DB.prepare("DELETE FROM media_object_references WHERE project_id=? AND scope='collect' AND scope_id=?").bind(pid,eid)
+    ]);
+    return json({ok:true});
+  }
   const body=await bodyJson(req);
   const status=String(body.status||'');
   if(!['pending','approved','rejected'].includes(status))return json({ok:false,error:'状态不正确'},400);
@@ -83,7 +89,12 @@ export async function collectSubmit(req,env,token){
     const name=collectText(p?.name,40);if(!name)continue;
     data.products.push({name,price:collectText(p.price,20),note:collectText(p.note,60),image:img(p.image)});
   }
-  const inserted=await insertCollection(env.DB,f.project_id,data,COLLECT_MAX_ENTRIES,requestKey);
-  if(!inserted){if(requestKey){const existing=await env.DB.prepare("SELECT id FROM collect_entries WHERE project_id=? AND json_extract(data_json,'$.requestId')=?").bind(f.project_id,requestKey).first();if(existing)return json({ok:true,duplicate:true},200)}return json({ok:false,error:'提交数量已达上限，请联系主办方'},429)}
+  const entryId=id('ce');
+  const refs=planCollectMediaObjectReferences(env,{
+    projectId:f.project_id,entryId,data,createdAt:now(),
+    guard:{sql:'EXISTS (SELECT 1 FROM collect_entries WHERE id=? AND project_id=?)',params:[entryId,f.project_id]}
+  });
+  const [inserted]=await env.DB.batch([collectionInsertStatement(env.DB,entryId,f.project_id,data,COLLECT_MAX_ENTRIES,requestKey),...refs]);
+  if(!inserted?.results?.length){if(requestKey){const existing=await env.DB.prepare("SELECT id FROM collect_entries WHERE project_id=? AND json_extract(data_json,'$.requestId')=?").bind(f.project_id,requestKey).first();if(existing)return json({ok:true,duplicate:true},200)}return json({ok:false,error:'提交数量已达上限，请联系主办方'},429)}
   return json({ok:true},201);
 }

@@ -163,3 +163,30 @@ test('V1 runtime metadata: stage pages write and replace stage refs on publish, 
   assert.equal(removed.status,200,JSON.stringify(removed.data));
   assert.equal((await stageRefs()).length,0,'deleting site removes all stage shadow references');
 });
+
+test('V1 runtime metadata: collect submissions own multi-value refs through insert and deletion; duplicate gets its own draft refs',async()=>{
+  const env=createEnv(),{token}=await signUp(env,'media-collect-ref-owner'),project=await newProject(env,token,'Collect refs');
+  const on=await call(env,'/api/projects/'+project+'/collect',{method:'POST',token,body:{action:'enable'}}),collectToken=on.data.form.token;
+  async function collectUpload(n){
+    const fd=new FormData();fd.append('file',new File([new Uint8Array([71,73,70,56,57,97,50+n])],'c.gif',{type:'image/gif'}));
+    const res=await worker.fetch(new Request(API+'/api/collect/'+collectToken+'/image',{method:'POST',body:fd}),env),data=await res.json();
+    assert.equal(res.status,201,JSON.stringify(data));return {url:data.url,key:data.url.slice('/media/'.length)};
+  }
+  const logo=await collectUpload(1),productImage=await collectUpload(2);
+  const submitted=await call(env,'/api/collect/'+collectToken,{method:'POST',body:{name:'影子收集',contact:'QQ 123',logo:logo.url,products:[{name:'画集',price:'20',image:productImage.url}]}});
+  assert.equal(submitted.status,201,JSON.stringify(submitted.data));
+  const entry=(await env.DB.prepare('SELECT id FROM collect_entries WHERE project_id=?').bind(project).first());
+  let refs=(await env.DB.prepare("SELECT owner_path,occurrence,object_key FROM media_object_references WHERE project_id=? AND scope='collect' AND scope_id=? ORDER BY owner_path,occurrence").bind(project,entry.id).all()).results;
+  assert.deepEqual(refs.map(row=>[row.owner_path,row.occurrence,row.object_key]),[['logo',0,logo.key],['products.0.image',0,productImage.key]]);
+  const removed=await call(env,'/api/projects/'+project+'/collect/entries/'+entry.id,{method:'DELETE',token});
+  assert.equal(removed.status,200);
+  assert.equal((await env.DB.prepare("SELECT COUNT(*) AS n FROM media_object_references WHERE project_id=? AND scope='collect'").bind(project).first()).n,0);
+
+  const original=await upload(env,token,project,[71,73,70,56,57,97,61]);
+  const initial=(await call(env,'/api/config',{token,project})).data;
+  assert.equal((await call(env,'/api/config',{method:'PUT',token,project,body:{baseVersion:initial.version,config:{...initial.config,cover:original.url,eventName:'Duplicate source'}}})).status,200);
+  const duplicated=await call(env,'/api/projects/'+project+'/duplicate',{method:'POST',token});
+  assert.equal(duplicated.status,201,JSON.stringify(duplicated.data));const copyId=duplicated.data.project.id;
+  const copyRefs=(await env.DB.prepare("SELECT owner_path,occurrence,object_key FROM media_object_references WHERE project_id=? AND scope='draft' AND scope_id='current'").bind(copyId).all()).results;
+  assert.deepEqual(copyRefs.map(row=>[row.owner_path,row.occurrence,row.object_key]),[['cover',0,original.key]]);
+});

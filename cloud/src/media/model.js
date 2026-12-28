@@ -90,3 +90,9 @@ export function planStageMediaObjectReferences(env, { projectId, stages, created
   }
   return statements;
 }
+
+export function planCollectMediaObjectReferences(env, { projectId, entryId, data, createdAt, guard }) {
+  return planMediaObjectReferencesForScope(env, {
+    projectId, scope:'collect', scopeId:entryId, references:draftMediaObjectReferences(data), createdAt, guard
+  });
+}

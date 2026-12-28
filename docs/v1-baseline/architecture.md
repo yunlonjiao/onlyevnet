@@ -73,7 +73,7 @@ cloud/db/legacy/v0/README.md + SHA256SUMS
 - 投稿上传尚未接入 Asset 链；变体写入既没有完整租约/补偿，又存在项目副本写入旧 `project_media` 后与共享对象不一致的问题。
 - `ASSET_REGISTRY` 开关同时控制“写新引用”和“删新引用”，不是可随时翻转的安全灰度开关。
 
-**状态**：已落地 additively 基础：0019 新增 `media_objects`（全局 object_key 物理登记）与 `media_object_references`（同字段/同页多 occurrence、按项目级联引用、对象删除 RESTRICT），Worker/schema 当前版本 19，并通过约束/迁移一致性测试。运行时已接入**影子元数据写入**：原始上传、变体上传、投稿上传登记 `media_objects`（同一 D1 batch 保留旧 project_media/asset 登记）；草稿保存按受保护的同一 batch 把新配置中已登记对象写成多 occurrence `draft` 引用，未知 key 跳过、旧引用替换、过期/失败审核请求不改赢家引用；新发布 HTML、被归档旧页面真实 HTML、回滚恢复的在线页面及回滚归档页面也在同一 D1 batch 维护 `published`/`version` 引用，历史裁剪同步删除版本引用；当前阶段页面的实际 HTML 在发布、直接阶段更新、回滚中维护 `stage` 多值引用，替换/回滚/删站会清理旧阶段引用。投稿条目引用、项目副本草稿引用、旧数据回填、独立对账、旧表停写和回收权威切换尚未做；当前仍保留旧链为唯一回收权威，`ASSET_REGISTRY` 默认关闭；不能宣称统一图片生命周期已完成。
+**状态**：已落地 additively 基础：0019 新增 `media_objects`（全局 object_key 物理登记）与 `media_object_references`（同字段/同页多 occurrence、按项目级联引用、对象删除 RESTRICT），Worker/schema 当前版本 19，并通过约束/迁移一致性测试。运行时已接入**影子元数据写入**：原始上传、变体上传、投稿上传登记 `media_objects`（同一 D1 batch 保留旧 project_media/asset 登记）；草稿保存与项目副本把新配置中已登记对象写成多 occurrence `draft` 引用，未知 key 跳过、旧引用替换、过期/失败审核请求不改赢家引用；新发布 HTML、被归档旧页面真实 HTML、回滚恢复的在线页面及回滚归档页面在同一 D1 batch 维护 `published`/`version` 引用，历史裁剪同步删除版本引用；当前阶段页面的实际 HTML 在发布、直接阶段更新、回滚中维护 `stage` 多值引用，替换/回滚/删站会清理旧阶段引用；投稿提交与条目引用同批写入 `collect` 多值引用，删除投稿会清理对应引用。旧数据回填、独立对账、旧清理删除后的状态同步、旧表停写和回收权威切换尚未做；当前仍保留旧链为唯一回收权威，`ASSET_REGISTRY` 默认关闭；不能宣称统一图片生命周期已完成。
 
 ## 4. 渲染：page-only 为新默认，完整 DOM 暂作回退
 
