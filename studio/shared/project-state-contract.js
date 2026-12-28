@@ -2,10 +2,10 @@
 // object; this module makes the ownership explicit so new fields cannot silently
 // join the wrong concern, and gives new code a split/assemble view to migrate to.
 export const PROJECT_DOCUMENT_KEYS=Object.freeze([
-  'activityPresetVersion','booths','customPages','customPagesReset','date','edition','eventEndDateTime','eventName','eventStartDateTime','eventStatus',
+  'booths','customPages','date','edition','eventEndDateTime','eventName','eventStartDateTime','eventStatus',
   'eventStatusMode','featuredActivities','freewalk','guests','guide','itasha','location','modules',
   'navigationUrl','participation','projectId','ribbonItems','schedule','socialLinks','sponsors','tagline',
-  'ticketLinkLabel','ticketUrl','tickets','updates','venueMap','guideSeedVersion','guestSeedVersion','guestTypeVersion',
+  'ticketLinkLabel','ticketUrl','tickets','updates','venueMap',
   'highlights','streetOrder','streets'
 ]);
 export const PRESENTATION_KEYS=Object.freeze([
@@ -14,18 +14,14 @@ export const PRESENTATION_KEYS=Object.freeze([
   'presentationProfile','seo','sticker1','sticker2','sticker3','templateAppearance','templateId','theme'
 ]);
 export const SEPARATE_STATE_GROUPS=Object.freeze(['editorSession','syncState','publication','visitorState']);
-// Known legacy aliases kept for old projects; normalize before public snapshots.
-export const LEGACY_PROJECT_KEYS=Object.freeze(['ribbon1','ribbon2','ribbon3','ribbon4']);
 export const VISITOR_PUBLIC_GROUPS=Object.freeze(['projectDocument','presentation']);
 
 export function splitProjectState(state={},runtimeGroups={}){
   const documentKeys=new Set(PROJECT_DOCUMENT_KEYS),presentationKeys=new Set(PRESENTATION_KEYS);
-  const legacyKeys=new Set(LEGACY_PROJECT_KEYS);
-  const groups={projectDocument:{},presentation:{},editorSession:{},syncState:{},publication:{},visitorState:{},legacy:{},extras:{}};
+  const groups={projectDocument:{},presentation:{},editorSession:{},syncState:{},publication:{},visitorState:{},extras:{}};
   for(const [key,value] of Object.entries(state||{})){
     if(documentKeys.has(key))groups.projectDocument[key]=value;
     else if(presentationKeys.has(key))groups.presentation[key]=value;
-    else if(legacyKeys.has(key))groups.legacy[key]=value;
     else groups.extras[key]=value;
   }
   // 21C: these four groups are owned outside the persisted flat project JSON.
@@ -36,7 +32,7 @@ export function splitProjectState(state={},runtimeGroups={}){
 }
 
 export function assembleProjectState(groups={}){
-  return {...(groups.projectDocument||{}),...(groups.presentation||{}),...(groups.legacy||{}),...(groups.extras||{})};
+  return {...(groups.projectDocument||{}),...(groups.presentation||{}),...(groups.extras||{})};
 }
 
 export function assembleVisitorState(groups={}){
