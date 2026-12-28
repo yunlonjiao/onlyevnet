@@ -1,6 +1,5 @@
-// 20A: the single import boundary for legacy project compatibility. Boot code
-// consumes this facade so old-format migrations stay separate from new-domain
-// controllers and can be audited without scanning the whole editor.
+// Single import boundary for persisted-project normalization. Boot code
+// consumes this facade so state normalization stays separate from controllers.
 import {openTemplateDraft} from '../templates/open-draft.js';
 import {normalizeTemplateState} from './studio-startup-state.js';
 import {migrateDeviceImageTwins} from './studio-image-variants.js';
@@ -8,7 +7,7 @@ import {migrateProjectState} from './studio-state-migration.js';
 
 export {openTemplateDraft,normalizeTemplateState,migrateDeviceImageTwins,migrateProjectState};
 
-// Runs every persisted-project compatibility step in one fixed order. The
+// Runs persisted-project normalization steps in one fixed order. The
 // storage callbacks stay supplied by boot so this boundary never writes by itself.
 export function applyLoadedProjectCompatibility(state,{
   activeTemplate,projectId,hasSavedProject,initialProjectName,storagePending,cloudBoot,
@@ -20,8 +19,5 @@ export function applyLoadedProjectCompatibility(state,{
     if(!writeJson(STORAGE,state))console.warn('[OnlyEvent]','project state not saved');
   }
   state=migrateProjectState({state,template:activeTemplate,storageKey:STORAGE,writeJson:storagePending?()=>false:writeJson,uid,customPageLayouts});
-  for(const guest of state.guests||[])delete guest.attendanceNote;
-  /* Older editors use this marker to identify migrated projects. */
-  if(Number(state.customPagesReset||0)<1)state.customPagesReset=1;
   return state;
 }

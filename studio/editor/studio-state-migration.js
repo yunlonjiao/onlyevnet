@@ -14,11 +14,6 @@ if(state.ticketLinkLabel===undefined)state.ticketLinkLabel=template.defaults.tic
 if(!Array.isArray(state.ribbonItems))state.ribbonItems=structuredClone(template.defaults.ribbonItems||[]);
 if(!Array.isArray(state.participation))state.participation=structuredClone(template.defaults.participation);
 if(!Array.isArray(state.guests))state.guests=[];
-if(!state.guestSeedVersion){
- // New projects already inherit template defaults before saved state is merged.
- // If an older saved project explicitly has guests: [], preserve that user choice.
- state.guestSeedVersion=1;
-}
 if(!state.guestTypeVersion){state.guests=(state.guests||[]).map(g=>({guestType:g.guestType||'person',...g}));state.guestTypeVersion=1;}
 
 state.guests=(state.guests||[]).map(g=>{
