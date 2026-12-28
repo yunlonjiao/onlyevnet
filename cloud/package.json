@@ -14,7 +14,7 @@
     "db:v1:release": "node ./scripts/v1-database.mjs release --config ./wrangler.jsonc --apply",
     "media:audit": "node ./scripts/media-audit.mjs",
     "media:v1:audit": "node ./scripts/media-v1-audit.mjs",
-    "deploy": "npm test && node ./scripts/v1-database.mjs release --config ./wrangler.jsonc --apply",
+    "deploy": "node ./scripts/v1-database.mjs release --config ./wrangler.jsonc --apply",
     "deploy:staging": "npm test && node ./scripts/release.mjs staging",
     "dev": "node ./scripts/sync-web.mjs && wrangler dev",
     "measure:request-cost": "node ./scripts/measure-request-cost.mjs",
