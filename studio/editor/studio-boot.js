@@ -7,7 +7,7 @@ import {loadPublishRecord} from '/studio/editor/studio-publish-record.js';
 import {resolveCloudProject,loadSwitchedDraft} from '/studio/editor/studio-cloud-bootstrap.js';
 import {uid} from '/studio/editor/studio-text-utils.js';
 import {openTemplateDraft,applyLoadedProjectCompatibility} from '/studio/editor/history-compat.js';
-import {GUIDE_OLD_PLACEHOLDER_TEXT,CUSTOM_PAGE_LAYOUTS} from '/studio/editor/studio-constants.js';
+import {CUSTOM_PAGE_LAYOUTS} from '/studio/editor/studio-constants.js';
 import {markBoot} from '/studio/editor/boot-state.js';
 
 /* Resolves the initial project before any Studio controller is constructed:
@@ -98,7 +98,7 @@ export async function loadStudioBoot(){
     if(bookmark||remoteTemplateId===activeTemplate.id)next.searchParams.set('template',activeTemplate.id);
     if(next.href!==location.href)history.replaceState(null,'',next.href);
   }
-  state=applyLoadedProjectCompatibility(state,{activeTemplate,projectId,hasSavedProject,initialProjectName,storagePending,cloudBoot,markLocalDirty,writeJson,STORAGE,uid,customPageLayouts:CUSTOM_PAGE_LAYOUTS,guideOldPlaceholderText:GUIDE_OLD_PLACEHOLDER_TEXT});
+  state=applyLoadedProjectCompatibility(state,{activeTemplate,projectId,hasSavedProject,initialProjectName,storagePending,cloudBoot,markLocalDirty,writeJson,STORAGE,uid,customPageLayouts:CUSTOM_PAGE_LAYOUTS});
   publishRecord=loadPublishRecord(PUBLISH_STORAGE);
   markBoot('state-ready');
   return {

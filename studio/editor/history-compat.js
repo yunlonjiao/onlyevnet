@@ -12,14 +12,14 @@ export {openTemplateDraft,normalizeTemplateState,migrateDeviceImageTwins,migrate
 // storage callbacks stay supplied by boot so this boundary never writes by itself.
 export function applyLoadedProjectCompatibility(state,{
   activeTemplate,projectId,hasSavedProject,initialProjectName,storagePending,cloudBoot,
-  markLocalDirty,writeJson,STORAGE,uid,customPageLayouts,guideOldPlaceholderText
+  markLocalDirty,writeJson,STORAGE,uid,customPageLayouts
 }){
   state=normalizeTemplateState(state,{activeTemplate,projectId,hasSavedProject,initialProjectName});
   if(migrateDeviceImageTwins(state)&&!storagePending){
     if(!cloudBoot?.error)markLocalDirty();
     if(!writeJson(STORAGE,state))console.warn('[OnlyEvent]','project state not saved');
   }
-  state=migrateProjectState({state,template:activeTemplate,storageKey:STORAGE,writeJson:storagePending?()=>false:writeJson,uid,customPageLayouts,guideOldPlaceholderText});
+  state=migrateProjectState({state,template:activeTemplate,storageKey:STORAGE,writeJson:storagePending?()=>false:writeJson,uid,customPageLayouts});
   for(const guest of state.guests||[])delete guest.attendanceNote;
   /* Older editors use this marker to identify migrated projects. */
   if(Number(state.customPagesReset||0)<1)state.customPagesReset=1;
