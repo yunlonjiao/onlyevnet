@@ -1,6 +1,5 @@
-// V1 clean-baseline database gate. This is deliberately separate from the v0
-// release gate still used by existing production/staging D1 IDs. Nothing here
-// converts, stamps or repairs an old database. `inspect` is read-only;
+// V1 clean-baseline database gate for the only production database lineage.
+// Nothing here converts, stamps or repairs an old database. `inspect` is read-only;
 // `bootstrap`/`release` require an explicit --apply and a validated new D1 config.
 import {existsSync,readFileSync,readdirSync} from 'node:fs';
 import path from 'node:path';
@@ -8,8 +7,7 @@ import {spawnSync} from 'node:child_process';
 import {fileURLToPath,pathToFileURL} from 'node:url';
 import {DatabaseSync} from 'node:sqlite';
 import {REQUIRED_SCHEMA_VERSION} from '../src/core/schema.js';
-import {parseWranglerRows} from './release.mjs';
-import {officialMigrationsDir,legacyMigrationsDir,baselineName,verifyBaseline} from './db-baseline.mjs';
+import {officialMigrationsDir,baselineName,verifyBaseline} from './db-baseline.mjs';
 
 const scriptsDir=path.dirname(fileURLToPath(import.meta.url));
 const cloudDir=path.resolve(scriptsDir,'..');
@@ -30,7 +28,12 @@ export function v1MigrationCatalog(directory=officialMigrationsDir){
   if(!files.every((file,index)=>Number.isInteger(file.number)&&(index===0||file.number>files[index-1].number)))throw new Error('official V1 migration numbers must be unique and increasing');
   return files;
 }
-export function legacyMigrationCatalog(){return readdirSync(legacyMigrationsDir).filter(name=>/^\d+.*\.sql$/.test(name)).sort().map(name=>({name}));}
+export function parseWranglerRows(stdout){
+  const text=String(stdout||'').trim(),start=text.indexOf('[');
+  if(start<0)throw new Error('Wrangler returned no JSON');
+  let data;try{data=JSON.parse(text.slice(start))}catch{throw new Error('Wrangler returned invalid JSON')}
+  const rows=[];const visit=value=>{if(Array.isArray(value)){for(const item of value)visit(item);return}if(!value||typeof value!=='object')return;if(Array.isArray(value.results))for(const row of value.results)if(row&&typeof row==='object'&&!Array.isArray(row))rows.push(row)};visit(data);return rows;
+}
 
 function readConfigFile(configPath){
   const text=readFileSync(configPath,'utf8').replace(/\/\*[\s\S]*?\*\//g,'').replace(/^\s*\/\/.*$/gm,'');
@@ -80,19 +83,14 @@ export function expectedV1Schema(count,files=v1MigrationCatalog()){
   }finally{db.close()}
 }
 const same=a=>JSON.stringify(a);
-function legacyPrefix(names,legacy){
-  return names.length<=legacy.length&&names.every((name,index)=>name===legacy[index].name);
-}
 
 // - fresh: no business objects; only explicit bootstrap-v1 may initialize it.
 // - managed-v1: official history starts at the frozen baseline, schema matches exactly.
-// - legacy-v0: recorded history is the archived old lineage; never auto-upgraded.
-export function classifyV1Inventory(inventory,{files=v1MigrationCatalog(),legacy=legacyMigrationCatalog()}={}){
+export function classifyV1Inventory(inventory,{files=v1MigrationCatalog()}={}){
   const raw=inventory.objects||[],actual=normalizedInventory(inventory);
   const tables=new Set(raw.filter(row=>row?.type==='table'&&!String(row.name).startsWith('sqlite_')).map(row=>String(row.name)));
   const rows=tables.has('d1_migrations')&&Array.isArray(inventory.migrations)?inventory.migrations:null;
   const names=rows?rows.map(row=>String(row.name||'')):[];
-  if(names.length&&legacyPrefix(names,legacy))return {status:'legacy-v0',applied:names.length,pending:null,allowed:false,message:'archived v0 migration history: this is an old database and is never converted or stamped as V1'};
   if(names.length>0){
     const officialNames=files.map(file=>file.name);
     if(names.length>files.length||!names.every((name,index)=>name===officialNames[index]))return {status:'unknown-history',applied:0,pending:null,allowed:false,message:'d1_migrations is not a strict ordered prefix of official V1 migrations'};

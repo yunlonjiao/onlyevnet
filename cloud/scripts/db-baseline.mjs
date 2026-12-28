@@ -12,7 +12,6 @@ export const baselineName='0018_v1_baseline.sql';
 export const FROZEN_BASELINE_VERSION=18;
 export const officialMigrationsDir=path.join(cloudDir,'db','migrations');
 export const baselinePath=path.join(officialMigrationsDir,baselineName);
-export const legacyMigrationsDir=path.join(cloudDir,'db','legacy','v0','migrations');
 
 export function deriveBaselineFromSchema(source,{provenance='316a754b' }={}){
   let sql=String(source).replace(/^\uFEFF/,'').replace(/\r\n/g,'\n');
@@ -32,7 +31,7 @@ export function deriveBaselineFromSchema(source,{provenance='316a754b' }={}){
     '-- OnlyEvent 1.0 frozen database baseline.',
     '-- Source: final v0 schema (commit '+provenance+'), schema version '+FROZEN_BASELINE_VERSION+'.',
     '-- Generated once for a NEW empty database. Do not edit and do not apply to an old database.',
-    '-- Future schema changes are additive files 0019+ in this directory; v0 history stays in db/legacy/v0/migrations.',
+    '-- Future schema changes are additive files 0019+ in this directory; v0 history is retired to external archive/Git history.',
     ''
   ].join('\n');
   return header+sql.trim()+'\n';
@@ -67,22 +66,13 @@ export function describeDatabase(sqlText){
   }finally{db.close()}
 }
 
-function legacySqlFiles(directory=legacyMigrationsDir){
-  return readdirSync(directory).filter(name=>/^\d+.*\.sql$/.test(name)).sort().map(name=>({name,path:path.join(directory,name)}));
-}
-
-export function verifyBaseline({sql=readFileSync(baselinePath,'utf8'),legacyDirectory=legacyMigrationsDir}={}){
+export function verifyBaseline({sql=readFileSync(baselinePath,'utf8')}={}){
   const baseline=describeDatabase(sql);
-  const files=legacySqlFiles(legacyDirectory);
-  const legacy=describeDatabase(files.map(file=>readFileSync(file.path,'utf8')).join('\n'));
   const errors=[];
   if(baseline.integrity.join(',')!=='ok')errors.push('baseline integrity_check failed: '+baseline.integrity.join(','));
   if(baseline.foreignKeys.length)errors.push('baseline foreign_key_check reported '+baseline.foreignKeys.length+' violations');
   if(baseline.marker!==FROZEN_BASELINE_VERSION)errors.push(`baseline marker ${baseline.marker} != frozen baseline ${FROZEN_BASELINE_VERSION}`);
   if(baseline.nonEmpty.length)errors.push('baseline seeded business rows: '+JSON.stringify(baseline.nonEmpty.slice(0,5)));
-  if(JSON.stringify(baseline.tables)!==JSON.stringify(legacy.tables))errors.push('baseline tables/columns/FKs/indexes/triggers do not match semantic replay of '+files.length+' v0 migrations');
-  if(JSON.stringify(baseline.views)!==JSON.stringify(legacy.views))errors.push('baseline views do not match v0 replay');
-  if(legacy.marker!==baseline.marker)errors.push('legacy replay marker does not match baseline');
   if(errors.length)throw new Error('V1 baseline verification failed:\n- '+errors.join('\n- '));
   // The baseline is first-install only: repeating it must fail, not silently
   // no-op or reset app_schema.
@@ -93,7 +83,7 @@ export function verifyBaseline({sql=readFileSync(baselinePath,'utf8'),legacyDire
     try{repeated.exec(sql)}catch{failed=true}
     if(!failed)throw new Error('V1 baseline verification failed: a second execution unexpectedly succeeded');
   }finally{repeated.close()}
-  return {ok:true,context:'offline node:sqlite only; no remote connection',marker:baseline.marker,tables:baseline.tables.length,indexes:baseline.tables.reduce((sum,table)=>sum+table.indexes.length,0),triggers:baseline.tables.reduce((sum,table)=>sum+table.triggers.length,0),views:baseline.views.length,legacyMigrations:files.length};
+  return {ok:true,context:'offline node:sqlite only; no remote connection',marker:baseline.marker,tables:baseline.tables.length,indexes:baseline.tables.reduce((sum,table)=>sum+table.indexes.length,0),triggers:baseline.tables.reduce((sum,table)=>sum+table.triggers.length,0),views:baseline.views.length};
 }
 
 if(process.argv[1]&&pathToFileURL(path.resolve(process.argv[1])).href===import.meta.url){

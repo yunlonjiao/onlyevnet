@@ -7,12 +7,12 @@
 - `studio/`：编辑器、游客运行时、共享模板渲染契约（正式前端）。
 - `admin/`：主办方后台工作台（项目、统计、报名/征集管理）。
 - `cloud/src/`：Worker API、D1/R2 存储、发布/归档、资源与统计（正式后端）。
-- `cloud/db/migrations/`：V1 正式基线及后续增量（冻结的 `0018_v1_baseline.sql` + 当前 `0019_media_model_foundation.sql`，Worker 要求版本 19）；`cloud/db/legacy/v0/migrations/`：仅用于现有 v0 库的旧 0001–0018 归档，不再作为新库入口；`cloud/schema.sql` 是 latest fresh schema 镜像，与正式迁移重放语义一致，由测试校验。
+- `cloud/db/migrations/`：唯一正式迁移线，当前为冻结的 `0018_v1_baseline.sql` + `0019_media_model_foundation.sql`，Worker 要求版本 19；旧 v0 迁移和旧发布/ staging 工具已归档到仓库外 `OnlyEvent-archive/2026-12-28-v0-retired/`，不再维护双轨；`cloud/schema.sql` 是 latest fresh schema 镜像。
 - `quality/`：自动测试、性能/架构守卫、质量脚本（不是产品依赖）。
 - `experiments/`：尚未接线原型；正式源码禁止 import（`npm run boundary:check`）。
 - `docs/archive/`：过期历史报告；`docs/round*` 为阶段记录，不覆盖当前架构文档。
 - 完整可编辑项目备份客户端 ZIP 初版已实现，格式/恢复边界/大型项目限制见 `docs/editable-project-backup-design-2026-12-26.md`；大型逐资源 IndexedDB 恢复仍未实现。
-- 当前真实生产/staging 状态、已验证恢复项与未完成项见 `docs/ENVIRONMENTS.md`；源码交付安全见 `docs/SOURCE-DELIVERY.md`。
+- 当前生产状态与回退见 `docs/ENVIRONMENTS.md`。
 
 依赖方向：templates → shared/renderer；studio/visitor → shared；cloud services → media/projects/sites repositories；experiments → production public APIs only。
 

@@ -45,30 +45,15 @@ under `uploads/`; deployment never deletes R2 data.
 ## Deploy steps (in this order)
 1. **Fresh backup first** (command above). Do not run `schema.sql` against an existing database
    as a migration.
-2. **Choose the database lineage explicitly:** existing v0 production/staging configs still
-   point only at `db/legacy/v0/migrations`; `cd cloud; npm run deploy` / `npm run deploy:staging`
-   retain the v0 release gate for those old D1 IDs. They do not initialize or convert to V1.
-   Because current Worker requires official schema 19 while frozen v0 history ends at 18, the
-   repository v0 deploy path cannot deploy the new Worker to those old IDs (post-apply check
-   blocks); already-running old deployments are untouched. Deploy current code only to the
-   new V1 database after explicit migration/approval.
-   For a clean official V1 baseline, follow `cloud/db/README.md`: create a *new* isolated D1/R2
-   with explicit approval, copy `wrangler.v1.example.jsonc` to a candidate config and fill its
-   new `database_id`; `npm run db:v1:inspect` is read-only, `db:v1:bootstrap` only initializes
-   a confirmed fresh database without deploying, and `db:v1:release` accepts only
-   `managed-v1`, verifies the full schema again after apply, then deploys that candidate.
-   Never run plain `wrangler deploy`, point the old IDs at the V1 directory, or accept a Worker
-   before its migration and post-apply verification succeeded.
-3. **First-time legacy database:** the release gate first runs a read-only inventory and
-   blocks `unmanaged-legacy` / `unknown-history` / `schema-drift` / `marker-mismatch`
-   databases before any apply/deploy. For an old `schema.sql` database with no
-   `d1_migrations` history, run `cd cloud; npm run db:inspect:prod` (staging equivalent
-   `db:inspect:staging`), back up, and follow `cloud/db/legacy/v0/migrations/README.md`. History is
-   never stamped or repaired automatically; preferred adoption is a new isolated D1 built from
-   the frozen V1 baseline plus verified selective data import. Blind replay fails at `0004`.
-   Before applying `0016`, capture the read-only rollout-window snapshot with
-   `scripts/media-reconciliation.mjs`; after rollout use `plan` then explicit confirmed
-   `apply` to compensate only verified candidates without deleting R2.
+2. **Single V1 production path:** `cd cloud; npm run deploy` uses `v1-database.mjs` against
+   `wrangler.jsonc` → `onlyevent-production-v1-db` / `onlyevent-production-v1-sites` and the
+   official `db/migrations` directory. It runs read-only schema/history inspection, applies
+   pending official increments, verifies the full schema again, then deploys. The test suite is
+   intentionally not run before deploy per product decision.
+3. **Retired v0 path:** old 0001–0018 migrations, v0 release/staging configs and compensation
+   tools were moved outside the repo to `Documents/OnlyEvent-archive/2026-12-28-v0-retired/`.
+   They remain in Git history and backups, but are not release targets. Never run `schema.sql`
+   or old release tools against the current V1 production database.
 4. **Smoke test after deployment** (read-only `/health` plus a throwaway public test site):
    - `/health` and `/api/health` return `schema.status` `ready` with current = required.
    - Register/sign in, create a project, publish a smoke slug, open it, update, take it down.
