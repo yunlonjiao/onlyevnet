@@ -1,6 +1,6 @@
 import {mergeDraft,chooseDraftValue} from './draft-merge.js';
 
-export function createDraftResolver({button,key,loadCloudConfig,toast,snapshot,revision,apply,useTemplate,choose=chooseDraftValue}){
+export function createDraftResolver({button,key,loadCloudConfig,toast,snapshot,revision,apply,choose=chooseDraftValue}){
   let base;
   const storageKey=key+':mergeBase';
   try{base=JSON.parse(sessionStorage.getItem(storageKey))}catch{}
@@ -30,7 +30,7 @@ export function createDraftResolver({button,key,loadCloudConfig,toast,snapshot,r
         }
         if(start!==revision()){toast('草稿又有修改，请重新处理冲突');return}
         if(config.templateId&&config.templateId!==local.templateId){
-          await useTemplate(structuredClone(config),remote.version);
+          toast('云端草稿使用了其他模板，当前版本不支持切换模板');
           return;
         }
         remember(remote.version,remote.config);

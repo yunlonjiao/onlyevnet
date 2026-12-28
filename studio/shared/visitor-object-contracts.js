@@ -1,6 +1,6 @@
 // 31A follow-up: explicit object shapes for the visitor boundary. These are
 // built from template defaults + editor writers (studio-item-mutations.js,
-// studio-custom-pages.js, template-draft.js) + renderer readers + migrations.
+// studio-custom-pages.js) + renderer readers + migrations.
 // Only visitor snapshots are pruned; the source project object is untouched.
 export const SPONSOR_FIELDS=Object.freeze(['id','name','level','url','logo']);
 export const CUSTOM_PAGE_FIELDS=Object.freeze(['id','preset','layout','title','eyebrow','intro','ratio','items']);

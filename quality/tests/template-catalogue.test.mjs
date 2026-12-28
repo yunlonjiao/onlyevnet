@@ -1,31 +1,9 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {TEMPLATE_INFO} from '../../studio/templates/template-catalogue.js';
-import {templateIds,listTemplates} from '../../studio/templates/lazy-registry.js';
-import {bindTemplateSwitch} from '../../studio/editor/template-switch.js';
+import {templateIds} from '../../studio/templates/lazy-registry.js';
 import {communityHtml} from '../../studio/renderer/community.js';
 import {communityLinks,hasCommunity} from '../../studio/shared/community-links.js';
-
-test('opening and cancelling the template dialog twice loads no template definitions',t=>{
-  const dialogs=[];
-  const previous=globalThis.document;
-  globalThis.document={
-    body:{append:dialog=>dialogs.push(dialog)},
-    createElement:()=>({dataset:{},style:{},children:[],append(...nodes){this.children.push(...nodes)},
-      showModal(){},remove(){},close(){this.onclose()}})
-  };
-  t.after(()=>{if(previous)globalThis.document=previous;else delete globalThis.document});
-  const button={};
-  bindTemplateSwitch({button,activeTemplate:{id:templateIds[0]}});
-  for(let i=0;i<2;i++){
-    button.onclick();
-    const choices=dialogs[i].children.filter(node=>node.dataset.template);
-    assert.deepEqual(choices.map(node=>node.textContent),templateIds.map(id=>TEMPLATE_INFO[id].name));
-    assert.equal(choices.filter(node=>node.disabled).length,1);
-    dialogs[i].close();
-    assert.deepEqual(listTemplates(),[]);
-  }
-});
 
 test('all eight definitions match the lightweight catalogue and retain their starter links',async()=>{
   assert.deepEqual(Object.keys(TEMPLATE_INFO),templateIds);

@@ -3,19 +3,19 @@ import assert from 'node:assert/strict';
 import {createDraftResolver} from '../../studio/editor/draft-resolver.js';
 import * as storage from '../../studio/editor/studio-storage.js';
 
-test('cross-template resolution carries the chosen snapshot and the remote baseline',async()=>{
+test('a remote draft for another template is refused without switching the current editor template',async()=>{
   const base={templateId:'a',title:'old',city:'old'};
-  let received;
+  let applied=false;const messages=[];
   const button={};
-  const resolver=createDraftResolver({button,choose:async()=> 'remote',key:'test',toast:()=>{},
+  const resolver=createDraftResolver({button,choose:async()=> 'remote',key:'test',toast:message=>messages.push(message),
     revision:()=>1,snapshot:()=>({...base,title:'local'}),
     loadCloudConfig:async()=>({config:{...base,templateId:'b',city:'remote'},version:'v2'}),
-    useTemplate:(...args)=>{received=args}});
+    apply:()=>{applied=true}});
   resolver.remember('v1',base);
   await resolver.reconcile('p','v1',()=>{});
-  assert.equal(received,undefined);
   await button.onclick();
-  assert.deepEqual(received,[{templateId:'b',title:'old',city:'remote'},'v2']);
+  assert.equal(applied,false);
+  assert.ok(messages.includes('云端草稿使用了其他模板，当前版本不支持切换模板'));
 });
 
 test('an earlier tab cannot clear a later local save',async()=>{

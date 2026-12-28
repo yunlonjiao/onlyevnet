@@ -1552,7 +1552,6 @@ body.previewing-safe .top-actions{width:auto}
   min-height:34px;border:0;border-radius:10px;padding:6px 10px;
   font-size:12px;letter-spacing:0;color:#5143a6;background:#f0edff
 }
-.mn-project-bar .workspace-template::after{content:"  ▾"}
 .mn-project-bar .save-status{display:flex;flex-wrap:wrap;gap:5px;font-size:11px;color:#686579}
 .mn-project-bar #resolveDraft{background:#5143a6;color:#fff}
 

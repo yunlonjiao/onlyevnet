@@ -4,7 +4,6 @@ import {readFileSync} from 'node:fs';
 import {visitorSnapshot} from '../../studio/shared/visitor-snapshot.js';
 import {OFFICIAL_TEMPLATE_IDS} from '../../studio/templates/template-manifest.js';
 import {pruneVisitorObjectState} from '../../studio/shared/visitor-object-contracts.js';
-import {switchDraftTemplate} from '../../studio/editor/template-draft.js';
 
 test('visitorSnapshot is the single normalized public state entry', () => {
   const links = [{id: 'a',kind: 'booth',label: '摊位'},{id: 'b',kind: 'general',label: '群'}];
@@ -68,26 +67,4 @@ test('known visitor object fields survive while unknown nested fields are pruned
   assert.equal('templateAppearance' in state,false);
   assert.deepEqual(source,before,'project state and all unknown fields remain untouched');
   assert.equal(pruneVisitorObjectState(null),null);
-});
-
-test('visitor appearance is current-only while switching back restores every template and keeps latest edits', async () => {
-  const a=Object.values(await import('../../studio/templates/01-ip-only.js'))[0];
-  const b=Object.values(await import('../../studio/templates/03-creator-market.js'))[0];
-  const red={...structuredClone(a.defaults),templateId:a.id,theme:'red',paletteColor:'#aa1111'};
-  const onB=switchDraftTemplate(red,a.id,b);
-  const blue={...onB,theme:'blue',paletteColor:'#1122aa'};
-  const onBGreen={...blue,theme:'green'};
-  const visitorGreen=visitorSnapshot(onBGreen,'live').state;
-  assert.equal(visitorGreen.theme,'green');
-  assert.equal(visitorGreen.paletteColor,blue.paletteColor);
-  assert.equal('templateAppearance' in visitorGreen,false);
-  assert.equal(onBGreen.templateAppearance[a.id].theme,'red','project keeps other-template history');
-  const backA=switchDraftTemplate(onBGreen,b.id,a);
-  assert.equal(backA.templateId,a.id);
-  assert.equal(backA.theme,'red','template01 red is restored');
-  const backB=switchDraftTemplate({...backA,eventName:'最新正文'},a.id,b);
-  assert.equal(backB.templateId,b.id);
-  assert.equal(backB.theme,'green','latest template03 green survives a round trip');
-  assert.equal(backB.eventName,'最新正文');
-  assert.equal('templateAppearance' in visitorSnapshot(backB,'live').state,false);
 });
