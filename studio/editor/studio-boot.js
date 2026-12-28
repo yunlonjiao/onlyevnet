@@ -37,11 +37,11 @@ export async function loadStudioBoot(){
   let {state:STORAGE,publish:PUBLISH_STORAGE}=studioKeys(activeTemplate.id,projectId,embedPreview);
   if(bookmark?.storageKey)STORAGE=bookmark.storageKey;
   ownedMarker=readText(dirtyStorageKey());
-  const LEGACY_STORAGE='onlyevent-studio-v8:01:iframe',ORIGIN=location.origin;
+  const ORIGIN=location.origin;
   let state=structuredClone(activeTemplate.defaults),publishRecord={};
   let hasSavedProject=false;
   // Storage migration and loading live in studio-storage; boot only consumes the result.
-  const storedProject=bookmark?.snapshot??await loadStudioProjectAsync({storageKey:STORAGE,legacyDefaultKey:'onlyevent-studio-v8:'+activeTemplate.id+':default:iframe',legacyStorageKey:LEGACY_STORAGE,projectId,templateId:activeTemplate.id,defaultTemplateId:DEFAULT_TEMPLATE_ID,embedPreview});
+  const storedProject=bookmark?.snapshot??await loadStudioProjectAsync({storageKey:STORAGE,projectId,templateId:activeTemplate.id,defaultTemplateId:DEFAULT_TEMPLATE_ID,embedPreview});
   let storagePending=storedProject.source==='pending';
   if(storedProject.source==='indexeddb')largePending=await pendingDraft(STORAGE);
   if(storedProject.raw && readText('onlyevent-studio-dirty')==='1'){
