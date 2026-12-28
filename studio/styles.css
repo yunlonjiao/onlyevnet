@@ -1642,16 +1642,7 @@ body.m-native-open .studio-topbar{display:none}
 
 #mNativeApp .sidebar-content-rows{display:flex;flex-direction:column;gap:8px;margin:0;padding:0}
 
-/* force white field surfaces */
-#mNativeApp .inspector-body *:not(#mNativeApp .inspector-body label textarea):not(.mn-media):not(.mn-media *):not(:where(
-  .entry-enabled-row,.entry-switch i,.street-list-row,.street-add,.street-back,
-  .lifecycle-grid button,#testNavigation,#testTicketUrl,.product-editor,.product-manager-entry,
-  .map-link-edit,#addMapLink,.street-member-chip,
-  .mn-fields>label,.inspector-body>label.oe-inspector-row,.mn-reference-panel,.item-media
-)){background:transparent;box-shadow:none}
-#mNativeApp .inspector-body label,#mNativeApp .inspector-body input:not([type=checkbox]):not([type=radio]),#mNativeApp .inspector-body textarea:not(label textarea),#mNativeApp .inspector-body select,#mNativeApp .inspector-body button{background:#fff}
-
-/* textarea inside label white */
+/* textarea inside label */
 #mNativeApp .inspector-body label input:not([type=checkbox]):not([type=radio]),#mNativeApp .inspector-body label select{border-radius:0;box-shadow:none}
 
 /* label must stack vertically, never wrap into a second column */
@@ -2209,3 +2200,4 @@ body.m-native-open{overflow:hidden}
 #mNativeApp .inspector-body .mn-media-row:not(:has(img)) button.media-action-upload::before{content:'＋ 上传';color:#3f5f7a;font-size:13px;font-weight:700;display:block}
 #mNativeApp .inspector-body .mn-media-row:not(:has(img)) button.media-action-upload::after{content:none;display:none}
 #mNativeApp .inspector-body #testNavigation,#mNativeApp #testTicketUrl{width:100%;max-width:none;height:56px;min-height:56px;padding:0 16px;border:0;border-radius:12px;background:#fff;color:#17151b;font-size:14px;font-weight:800;box-shadow:0 1px 4px #1a1a2e10;display:inline-flex;align-items:center;justify-content:center}
+#mNativeApp .inspector-body>.row:has(#testTicketUrl){background:transparent;box-shadow:none}
