@@ -13,6 +13,7 @@
     "db:v1:bootstrap": "node ./scripts/v1-database.mjs bootstrap --config ./wrangler.v1.jsonc --apply",
     "db:v1:release": "node ./scripts/v1-database.mjs release --config ./wrangler.v1.jsonc --apply",
     "media:audit": "node ./scripts/media-audit.mjs",
+    "media:v1:audit": "node ./scripts/media-v1-audit.mjs",
     "deploy": "npm test && node ./scripts/release.mjs production",
     "deploy:staging": "npm test && node ./scripts/release.mjs staging",
     "dev": "node ./scripts/sync-web.mjs && wrangler dev",
