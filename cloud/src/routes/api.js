@@ -53,8 +53,6 @@ const endpoints = new Map(Object.entries({
   '/api/overview': {GET:accountOverview},
   '/api/feedback': {GET:listFeedback, POST:sendFeedback},
   '/api/config': {GET:getConfig, PUT:putConfig},
-  // Legacy alias. Same signed-in project and session as /api/config.
-  '/api/public/config': {GET:getConfig},
   '/api/upload': {POST:uploadImage},
   '/api/system/links': {GET:systemLinks},
   '/api/sites': {GET:listSites, POST:createSite}

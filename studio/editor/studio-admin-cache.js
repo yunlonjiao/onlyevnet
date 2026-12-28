@@ -1,5 +1,5 @@
 import {readJson,writeJson,readText,writeText,pendingDraft,loadStudioProjectAsync} from './studio-storage.js';
-import {legacyStateKey,sharedStateKey,activeTemplateKey} from './project-keys.js';
+import {templateStateKey,sharedStateKey,activeTemplateKey} from './project-keys.js';
 
 const ADMIN_PROJECTS_KEY='onlyevent-admin-projects-v1';
 
@@ -7,20 +7,20 @@ const ADMIN_PROJECTS_KEY='onlyevent-admin-projects-v1';
 export async function bookmarkedDraft(projectId,requestedId){
   if(projectId==='default')return null;
   const load=templateId=>loadStudioProjectAsync({
-    storageKey:legacyStateKey(templateId,projectId),templateId,projectId,embedPreview:false
+    storageKey:templateStateKey(templateId,projectId),templateId,projectId,embedPreview:false
   });
   const bodyKey=sharedStateKey(projectId);
   const body=await loadStudioProjectAsync({storageKey:bodyKey,templateId:requestedId,projectId,embedPreview:false});
   const cached=readText(activeTemplateKey(projectId));
   if(body.source==='pending'){
-    if(!cached && readText(legacyStateKey(requestedId,projectId)))return null;
+    if(!cached && readText(templateStateKey(requestedId,projectId)))return null;
     return {templateId:cached||requestedId,storageKey:bodyKey,snapshot:body};
   }
   const active=body.raw && JSON.parse(body.raw).templateId;
   if(active){
     if(active!==cached)writeText(activeTemplateKey(projectId),active);
     if(requestedId!==active){
-      const storageKey=legacyStateKey(requestedId,projectId);
+      const storageKey=templateStateKey(requestedId,projectId);
       const snapshot=await load(requestedId);
       if(snapshot.raw && await pendingDraft(storageKey))return {templateId:requestedId,storageKey,snapshot};
     }
@@ -30,7 +30,7 @@ export async function bookmarkedDraft(projectId,requestedId){
   const current=rows.find(row=>row.id===projectId)?.templateId;
   if(!current || current===requestedId)return null;
   const original=await load(requestedId);
-  if(original.source==='pending' || (original.raw && await pendingDraft(legacyStateKey(requestedId,projectId)))){
+  if(original.source==='pending' || (original.raw && await pendingDraft(templateStateKey(requestedId,projectId)))){
     return {templateId:requestedId,snapshot:original};
   }
   const snapshot=await load(current);

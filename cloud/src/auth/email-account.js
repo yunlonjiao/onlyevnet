@@ -74,8 +74,6 @@ export async function verifyEmail(req, env) {
     WHERE token_hash=? AND kind IN ('verify','change_email') AND used_at IS NULL AND expires_at>? AND target_email IS NOT NULL`)
     .bind(tokenHash, at).first();
   if (!proof) {
-    const legacy = await env.DB.prepare("SELECT 1 AS x FROM auth_email_tokens WHERE token_hash=? AND kind IN ('verify','change_email') AND target_email IS NULL").bind(tokenHash).first();
-    if (legacy) return json({ok: false, error: '旧版邮箱验证链接已失效，请登录后在「账号设置」中重新发送验证邮件。'}, 400);
     return invalidEmailToken();
   }
   if (proof.kind === 'verify') {
@@ -217,8 +215,6 @@ export async function resetEmailPassword(req, env) {
       .bind(passwordHash, salt)
   ]);
   if (!updated.results?.length) {
-    const legacy = await env.DB.prepare("SELECT 1 AS x FROM auth_email_tokens WHERE token_hash=? AND kind='reset' AND target_email IS NULL").bind(tokenHash).first();
-    if (legacy) return json({ok: false, error: '旧版重置链接已失效，请返回登录页重新申请密码重置。'}, 400);
     return json({ok: false, error: '重置链接无效或已过期'}, 400);
   }
   return json({ok: true});

@@ -5,7 +5,7 @@
  * managing a restored site still requires signing in to the owning organizer account.
  */
 import {readProjectSnapshot} from '../studio/editor/studio-storage.js';
-import {projectStateKey,projectPublishKey,legacyStateKey,sharedStateKey,activeTemplateKey} from '../studio/editor/project-keys.js';
+import {projectStateKey,projectPublishKey,templateStateKey,sharedStateKey,activeTemplateKey} from '../studio/editor/project-keys.js';
 export {projectStateKey, projectPublishKey};
 export const BACKUP_KIND='onlyevent-project-backup';
 export const BACKUP_VERSION=1;
@@ -40,7 +40,7 @@ export async function exportProjectBackup(projects,storage,{includePublisherCred
   for (const project of projects) {
     const body=sharedStateKey(project.id);
     const shared=project.id==='default'?null:await readProjectSnapshot(body,storage.getItem(body));
-    const key=shared?.raw ? body : legacyStateKey(project.templateId,project.id);
+    const key=shared?.raw ? body : templateStateKey(project.templateId,project.id);
     const snapshot=shared?.raw ? shared : await readProjectSnapshot(key,storage.getItem(key));
     let {raw,source,baseVersion} = snapshot;
     if (raw === null && loadRemote) {

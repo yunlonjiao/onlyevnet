@@ -19,17 +19,10 @@ function cleanSignupConfig(c,previous=null){
   c=c&&typeof c==='object'?c:{};
   const fields=[];
   const incoming=Array.isArray(c.fields)?c.fields.slice(0,SIGNUP_MAX_FIELDS):[];
-  const legacy=previous && incoming.every(field=>field?.key===undefined);
   for(const f of incoming){
     const label=collectText(f?.label,30);if(!label)continue;
     const raw=typeof f?.key==='string'&&FIELD_KEY.test(f.key)?f.key:'';
     let key=raw && (!previous||previous.some(x=>x.key===raw)) && !fields.some(x=>x.key===raw)?raw:'';
-    // Keyless legacy clients can preserve a unique question, never a slot.
-    if(legacy){
-      const matches=previous.filter(field=>field.label===label);
-      if(matches.length===1 && incoming.filter(field=>collectText(field?.label,30)===label).length===1)
-        key=matches[0].key;
-    }
     if(!key)key=previous?newFieldKey():'f'+(fields.length+1);
     while(fields.some(x=>x.key===key))key=newFieldKey();
     fields.push({key,label,required:!!f.required,long:!!f.long});

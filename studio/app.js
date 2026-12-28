@@ -44,7 +44,7 @@ import {createEntryAnimationInspector} from '/studio/editor/studio-entry-animati
 import {bindStudioScale} from '/studio/editor/studio-scale.js';
 import {loadStudioBoot} from '/studio/editor/studio-boot.js';
 import {startDesktopEditorControls} from '/studio/editor/studio-desktop-bootstrap.js';
-import {bindLegacyPanelCleanup} from '/studio/editor/studio-legacy-panels.js';
+import {bindTemplatePanelCleanup} from '/studio/editor/studio-panel-cleanup.js';
 import {createCanvasSelection} from '/studio/editor/studio-canvas-selection.js';
 import {blobToDataUrl} from '/studio/editor/studio-blob.js';
 import {imageSlotConfigBaseFor} from '/studio/editor/studio-image-slot-config.js';
@@ -258,6 +258,6 @@ setStudioPage('home');if(!hasSavedProject&&!embedPreview&&!storagePending&&!clou
 /* Shared mobile drawers, identical across every template. */
 restorePublishFromCloud();
 
-bindLegacyPanelCleanup(document,()=>state.templateId);
+bindTemplatePanelCleanup(document,()=>state.templateId);
 
 startMobileEditorRuntime({getState:()=>state,send,openCollectionManager,refreshPublishChecks,stageRowRefresh});

@@ -1,5 +1,5 @@
 import {pendingDraft,readProjectSnapshot,writeProjectState} from './studio-storage.js';
-import {openTemplateDraft} from './history-compat.js';
+import {openTemplateDraft} from './project-state-normalize.js';
 
 // A bookmarked URL can point at a template that another device has replaced.
 export async function loadSwitchedDraft(key,template,boot) {

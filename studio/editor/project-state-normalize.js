@@ -3,13 +3,13 @@
 import {openTemplateDraft} from '../templates/open-draft.js';
 import {normalizeTemplateState} from './studio-startup-state.js';
 import {migrateDeviceImageTwins} from './studio-image-variants.js';
-import {migrateProjectState} from './studio-state-migration.js';
+import {normalizeProjectState} from './studio-state-normalize.js';
 
-export {openTemplateDraft,normalizeTemplateState,migrateDeviceImageTwins,migrateProjectState};
+export {openTemplateDraft,normalizeTemplateState,migrateDeviceImageTwins,normalizeProjectState};
 
 // Runs persisted-project normalization steps in one fixed order. The
 // storage callbacks stay supplied by boot so this boundary never writes by itself.
-export function applyLoadedProjectCompatibility(state,{
+export function applyLoadedProjectNormalization(state,{
   activeTemplate,projectId,hasSavedProject,initialProjectName,storagePending,cloudBoot,
   markLocalDirty,writeJson,STORAGE,uid,customPageLayouts
 }){
@@ -18,6 +18,6 @@ export function applyLoadedProjectCompatibility(state,{
     if(!cloudBoot?.error)markLocalDirty();
     if(!writeJson(STORAGE,state))console.warn('[OnlyEvent]','project state not saved');
   }
-  state=migrateProjectState({state,template:activeTemplate,uid,customPageLayouts});
+  state=normalizeProjectState({state,template:activeTemplate,uid,customPageLayouts});
   return state;
 }

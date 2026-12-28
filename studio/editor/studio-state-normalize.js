@@ -1,4 +1,4 @@
-export function migrateProjectState({state,template,uid,customPageLayouts}){
+export function normalizeProjectState({state,template,uid,customPageLayouts}){
 if(state.edition===undefined||state.edition==='首届')state.edition=template.defaults.edition;
 if(state.navigationUrl===undefined)state.navigationUrl=template.defaults.navigationUrl;
 if(!state.guide||!Array.isArray(state.guide.items))state.guide=structuredClone(template.defaults.guide);

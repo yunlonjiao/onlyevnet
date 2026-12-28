@@ -8,7 +8,7 @@ export function createImageCropper({ $, getState, send, setDeep, checkpoint, sav
 let activeCropper=null,cropContext=null,cropStageObserver=null;
 const getCropperModule=loadStudioCropper;
 async function prepareCropFile(file,cfg){
- // Old-CMS fast path: most files enter the cropper immediately without re-encoding.
+ // Current CMS fast path: most files enter the cropper immediately without re-encoding.
  const directLimit=10*1024*1024;
  if(file.size<=directLimit)return {url:URL.createObjectURL(file),optimized:false};
  try{

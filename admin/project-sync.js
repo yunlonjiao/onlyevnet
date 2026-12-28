@@ -1,7 +1,7 @@
 import {forEachProject,shareRefresh} from './project-refresh.js';
 import {pendingDraft,writeProjectState} from '../studio/editor/studio-storage.js';
 import {saveImportedProject} from './project-upload.js';
-import {projectStateKey,legacyStateKey,sharedStateKey,activeTemplateKey} from '../studio/editor/project-keys.js';
+import {projectStateKey,templateStateKey,sharedStateKey,activeTemplateKey} from '../studio/editor/project-keys.js';
 /*
  * Project sync: one place for local -> cloud uploads and trash pulls.
  *
@@ -270,7 +270,7 @@ export function createProjectSync({
         const templateId = config.templateId || item.templateId;
         if (!templateIds.has(templateId) || templateId === local.templateId) return;
         // Legacy projects can still write to the source key during the download.
-        const keys=new Set([legacyStateKey(templateId,local.id),target,source]);
+        const keys=new Set([templateStateKey(templateId,local.id),target,source]);
         for(const key of keys)if(await pendingDraft(key))return;
         if(!valid())return;
         await writeProjectState(target,{...config,projectId:local.id,templateId});

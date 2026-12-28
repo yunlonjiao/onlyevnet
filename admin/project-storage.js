@@ -1,5 +1,5 @@
 import {idbRead,readJson,writeText} from '../studio/editor/studio-storage.js';
-import {projectStateKey,projectPublishKey,sharedStateKey,legacyStateKey,activeTemplateKey} from '../studio/editor/project-keys.js';
+import {projectStateKey,projectPublishKey,sharedStateKey,templateStateKey,activeTemplateKey} from '../studio/editor/project-keys.js';
 
 export function createProjectStorage(defaultTemplate) {
   const projectStorageKey = p => projectStateKey(p.templateId || defaultTemplate, p.id);
@@ -15,7 +15,7 @@ export function createProjectStorage(defaultTemplate) {
         return current;
       }
     }
-    const key = legacyStateKey(project.templateId || defaultTemplate,project.id);
+    const key = templateStateKey(project.templateId || defaultTemplate,project.id);
     const direct = readJson(key);
     if (direct && typeof direct === 'object') return direct;
     const large = await idbRead(key);
