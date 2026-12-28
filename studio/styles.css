@@ -2176,4 +2176,5 @@ body.m-native-open{overflow:hidden}
 #mNativeApp .inspector-body #testNavigation,#mNativeApp #testTicketUrl{width:100%;max-width:none;height:56px;min-height:56px;padding:0 16px;border:0;border-radius:12px;background:#fff;color:#17151b;font-size:14px;font-weight:800;box-shadow:0 1px 4px #1a1a2e10;display:inline-flex;align-items:center;justify-content:center}
 #mNativeApp .inspector-body>.row:has(#testTicketUrl){background:transparent;box-shadow:none}
 #mNativeApp .inspector-body .oe-inspector-row:focus-within,
-.studio-desktop .inspector-body .oe-inspector-row:focus-within{border-color:#a895ff;box-shadow:0 0 0 3px #7c5cff1a}
+.studio-desktop .inspector-body .oe-inspector-row:focus-within,
+#inspector .oe-inspector-row:focus-within{border-color:#a895ff;box-shadow:0 0 0 3px #7c5cff1a}
