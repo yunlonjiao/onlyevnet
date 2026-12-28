@@ -18,11 +18,10 @@ export const VISITOR_PUBLIC_GROUPS=Object.freeze(['projectDocument','presentatio
 
 export function splitProjectState(state={},runtimeGroups={}){
   const documentKeys=new Set(PROJECT_DOCUMENT_KEYS),presentationKeys=new Set(PRESENTATION_KEYS);
-  const groups={projectDocument:{},presentation:{},editorSession:{},syncState:{},publication:{},visitorState:{},extras:{}};
+  const groups={projectDocument:{},presentation:{},editorSession:{},syncState:{},publication:{},visitorState:{}};
   for(const [key,value] of Object.entries(state||{})){
     if(documentKeys.has(key))groups.projectDocument[key]=value;
     else if(presentationKeys.has(key))groups.presentation[key]=value;
-    else groups.extras[key]=value;
   }
   // 21C: these four groups are owned outside the persisted flat project JSON.
   // They are populated only from their explicit runtime view, never inferred
@@ -32,7 +31,7 @@ export function splitProjectState(state={},runtimeGroups={}){
 }
 
 export function assembleProjectState(groups={}){
-  return {...(groups.projectDocument||{}),...(groups.presentation||{}),...(groups.extras||{})};
+  return {...(groups.projectDocument||{}),...(groups.presentation||{})};
 }
 
 export function assembleVisitorState(groups={}){

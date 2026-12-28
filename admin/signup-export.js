@@ -30,21 +30,14 @@ export function signupExportColumns(form,entries){
   return [...columns.values()];
 }
 
-// Never use the current form position to identify a historical answer.
 function resolveAnswers(entry,columns){
   const answers=entry.answers||[];
-  const counts=new Map();
-  for(const {label} of answers)counts.set(label,(counts.get(label)||0)+1);
-  return answers.map((answer,index)=>{
-    const field=entry.fields?.[index];
-    const label=answer.label||field?.label||'未命名';
-    const id=answer.fieldId||field?.id;
+  return answers.map(answer=>{
+    const label=answer.label||'未命名';
+    const id=answer.fieldId;
     const value=String(answer.value??'');
-    if(id)return {key:id,label,value};
-    const hits=columns.filter(c=>!c.key.startsWith('legacy:')&&c.label===label);
-    if(hits.length===1&&counts.get(label)===1)return {key:hits[0].key,label,value};
-    return {key:'legacy:'+index+':'+label,label:'历史第'+(index+1)+'项 · '+label,value};
-  });
+    return id?{key:id,label,value}:null;
+  }).filter(Boolean);
 }
 
 /**
