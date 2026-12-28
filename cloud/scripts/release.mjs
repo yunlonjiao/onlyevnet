@@ -16,7 +16,6 @@ const cloudDir=path.resolve(scriptsDir,'..');
 const wranglerBin=path.join(cloudDir,'node_modules','wrangler','bin','wrangler.js');
 
 export const RELEASE_TARGETS=Object.freeze({
-  production:{config:'wrangler.jsonc',worker:'convention-publisher',database:'convention-publisher-db',databaseId:'e0369f12-529b-43a0-bbc0-47ecf52d0acf'},
   staging:{config:'wrangler.staging.jsonc',worker:'onlyevent-staging',database:'onlyevent-staging-db',databaseId:'131863c3-8ab6-4661-9bab-0c8901a8944a'}
 });
 
@@ -34,7 +33,7 @@ function readConfig(name){
 
 function targetSpec(target){
   const spec=RELEASE_TARGETS[target];
-  if(!spec)throw new Error('release target must be production or staging');
+  if(!spec)throw new Error('legacy release target must be staging; production uses v1-database.mjs');
   const config=readConfig(spec.config),db=config.d1_databases?.find(binding=>binding.binding==='DB');
   if(config.name!==spec.worker||db?.database_name!==spec.database||db?.database_id!==spec.databaseId||db?.migrations_dir!=='db/legacy/v0/migrations'){
     throw new Error('release target config does not match its allow-listed Worker/D1/migrations_dir');

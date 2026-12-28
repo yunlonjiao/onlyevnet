@@ -88,15 +88,15 @@ test('DB-03: missing or unreadable schema metadata returns a fixed 503 without l
 });
 
 test('DB-03: release plan is fixed to isolated targets, applies migrations first, and blocks deploy on apply or schema failure',()=>{
-  assert.deepEqual(Object.keys(RELEASE_TARGETS).sort(),['production','staging']);
-  for(const target of ['production','staging']){
+  assert.deepEqual(Object.keys(RELEASE_TARGETS),['staging']);
+  for(const target of ['staging']){
     const steps=releasePlan(target);
     assert.deepEqual(steps.map(step=>step.name),['inspect-db','apply-migrations','verify-schema','deploy']);
     assert.ok(steps[0].args.includes('--remote'));assert.ok(steps[0].args.includes(RELEASE_TARGETS[target].config));
     assert.equal(steps[3].args.at(-1),RELEASE_TARGETS[target].config);
     assert.ok(!steps.some(step=>step.args.includes('--local')));
   }
-  assert.notEqual(releasePlan('production')[3].args.at(-1),releasePlan('staging')[3].args.at(-1));
+  assert.throws(()=>releasePlan('production'),/production uses v1-database/);
   assert.throws(()=>releasePlan('local'));
   assert.equal(parseSchemaVersion('wrangler notice\n[{"results":[{"version":18}]}]'),18);
   assert.throws(()=>parseSchemaVersion('[{"results":[]}]'));
@@ -107,14 +107,14 @@ test('DB-03: release plan is fixed to isolated targets, applies migrations first
     return{status:0,stdout:''};
   };
   const calls=[];
-  assert.throws(()=>runRelease('production',{runner:step=>{calls.push(step.name);if(step.query==='objects'||step.query==='columns')return{status:0,stdout:rowsJson([])};return {status:step.name==='apply-migrations'?1:0,stdout:''}}}),/apply-migrations failed/);
+  assert.throws(()=>runRelease('staging',{runner:step=>{calls.push(step.name);if(step.query==='objects'||step.query==='columns')return{status:0,stdout:rowsJson([])};return {status:step.name==='apply-migrations'?1:0,stdout:''}}}),/apply-migrations failed/);
   assert.deepEqual(calls,['inspect-db','inspect-columns','apply-migrations'],'deploy is never reached when migrations fail');
 
   const mismatched=[];
   assert.throws(()=>runRelease('staging',{runner:step=>{mismatched.push(step.name);if(step.query==='objects'||step.query==='columns')return{status:0,stdout:rowsJson([])};if(step.name==='verify-schema')return{status:0,stdout:rowsJson([{version:17}])};return{status:0,stdout:''}}}),/does not match Worker requirement/);
   assert.deepEqual(mismatched,['inspect-db','inspect-columns','apply-migrations','verify-schema'],'schema mismatch blocks Worker upload');
 
-  const ok=runRelease('production',{runner:fresh()});
+  const ok=runRelease('staging',{runner:fresh()});
   assert.equal(ok.schemaVersion,REQUIRED_SCHEMA_VERSION);assert.equal(ok.preflight.status,'fresh');assert.deepEqual(ok.steps,['inspect-db','apply-migrations','verify-schema','deploy']);
 });
 
@@ -171,11 +171,11 @@ test('DB-03 preflight: release gate runs only read-only inspection for an unmana
   const called=[];
   let output;
   try{
-    output=inspectDatabase('production',{runner:remoteRunner(legacy.snapshot)});
+    output=inspectDatabase('staging',{runner:remoteRunner(legacy.snapshot)});
     assert.equal(output.classification.status,'unmanaged-legacy');assert.equal(output.classification.candidateBaseline,'0018_app_schema_version.sql');
     assert.deepEqual(output.classification.pending,null);
   }finally{legacy.db.close()}
-  assert.throws(()=>runRelease('production',{runner:remoteRunner(legacy.snapshot,step=>called.push(step.name))}),/unmanaged-legacy.*manual adoption|unmanaged-legacy.*never stamped/s);
+  assert.throws(()=>runRelease('staging',{runner:remoteRunner(legacy.snapshot,step=>called.push(step.name))}),/unmanaged-legacy.*manual adoption|unmanaged-legacy.*never stamped/s);
   assert.deepEqual(called,['inspect-db','inspect-columns','inspect-schema-version'],'no migrations.apply or deploy ran before the preflight stopped');
 
   const managed=simulateRemote({recorded:15}),managedCalls=[];

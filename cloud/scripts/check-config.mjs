@@ -5,7 +5,7 @@ const c=JSON.parse(cleaned);
 const fail=m=>{console.error('✗ '+m);process.exitCode=1};
 const ok=m=>console.log('✓ '+m);
 const d=c.d1_databases?.find(x=>x.binding==='DB');
-if(!d)fail('D1 binding 必须为 DB'); else if(!/^[0-9a-f-]{36}$/i.test(d.database_id||''))fail('D1 database_id 无效'); else if(d.migrations_dir!=='db/legacy/v0/migrations')fail('现有 v0 配置必须只指向归档目录 db/legacy/v0/migrations'); else ok('D1 database_id / DB binding / legacy v0 migrations_dir');
+if(!d)fail('D1 binding 必须为 DB'); else if(!/^[0-9a-f-]{36}$/i.test(d.database_id||''))fail('D1 database_id 无效'); else if(d.database_id==='e0369f12-529b-43a0-bbc0-47ecf52d0acf'||d.migrations_dir!=='db/migrations')fail('正式生产配置必须使用新的 V1 D1 与官方 db/migrations 目录'); else ok('D1 database_id / DB binding / official V1 migrations_dir');
 const r=c.r2_buckets?.find(x=>x.binding==='SITES');if(!r)fail('R2 binding 必须为 SITES');else ok('R2 SITES binding');
 if(c.assets?.binding!=='ASSETS')fail('静态资源 binding 必须为 ASSETS');else ok('ASSETS');
 if(c.vars?.BASE_DOMAIN!=='onlyevent.cn')fail('BASE_DOMAIN 应为 onlyevent.cn');else ok('BASE_DOMAIN');

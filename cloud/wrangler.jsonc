@@ -17,16 +17,16 @@
   "d1_databases": [
     {
       "binding": "DB",
-      "database_name": "convention-publisher-db",
-      "database_id": "e0369f12-529b-43a0-bbc0-47ecf52d0acf",
-      "migrations_dir": "db/legacy/v0/migrations",
+      "database_name": "onlyevent-production-v1-db",
+      "database_id": "02c24e77-38f7-4332-806e-8c386738d809",
+      "migrations_dir": "db/migrations",
       "remote": true
     }
   ],
   "r2_buckets": [
     {
       "binding": "SITES",
-      "bucket_name": "convention-publisher-sites"
+      "bucket_name": "onlyevent-production-v1-sites"
     }
   ],
   "triggers": { "crons": ["17 3 * * *"] }

@@ -22,8 +22,6 @@ export const LEGACY_DATABASE_IDS=Object.freeze([
   '131863c3-8ab6-4661-9bab-0c8901a8944a'
 ]);
 const LEGACY_DATABASE_NAMES=Object.freeze(['convention-publisher-db','onlyevent-staging-db']);
-const LEGACY_WORKER_NAMES=Object.freeze(['convention-publisher','onlyevent-staging']);
-const LEGACY_CONFIG_NAMES=Object.freeze(['wrangler.jsonc','wrangler.staging.jsonc']);
 const OFFICIAL_DIR='db/migrations';
 
 export function v1MigrationCatalog(directory=officialMigrationsDir){
@@ -41,8 +39,6 @@ function readConfigFile(configPath){
 export function validateV1Config(config,{configName='' ,legacyIds=LEGACY_DATABASE_IDS}={}){
   const db=config.d1_databases?.find(item=>item.binding==='DB');
   if(!config.name)throw new Error('V1 config needs a Worker name');
-  if(LEGACY_WORKER_NAMES.includes(config.name))throw new Error('V1 bootstrap/release must use a new candidate Worker name, not an existing legacy Worker');
-  if(LEGACY_CONFIG_NAMES.includes(path.basename(configName)))throw new Error('V1 bootstrap/release must use a new candidate config, not the old production/staging config');
   if(!db)throw new Error('V1 config needs a D1 DB binding');
   if(!/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(db.database_id||''))throw new Error('V1 config must contain a real newly-created D1 database_id, not a placeholder');
   if(legacyIds.includes(db.database_id)||LEGACY_DATABASE_NAMES.includes(db.database_name))throw new Error('V1 bootstrap/release refuses old v0 D1 database identity');
@@ -60,7 +56,6 @@ export function loadV1Target(configArg,{legacyIds=LEGACY_DATABASE_IDS}={}){
 
 const INVENTORY_SQL=Object.freeze({
   objects:"SELECT type,name,tbl_name,sql FROM sqlite_schema WHERE name NOT LIKE 'sqlite_%' ORDER BY type,name",
-  columns:"SELECT m.name AS table_name,p.cid,p.name,p.type,p.\"notnull\" AS \"notnull\",p.dflt_value,p.pk FROM sqlite_schema m JOIN pragma_table_info(m.name) p WHERE m.type='table' AND m.name NOT LIKE 'sqlite_%' ORDER BY m.name,p.cid",
   migrations:'SELECT name FROM d1_migrations ORDER BY id',
   schemaVersion:'SELECT version FROM app_schema WHERE id=1'
 });
@@ -102,7 +97,7 @@ export function classifyV1Inventory(inventory,{files=v1MigrationCatalog(),legacy
     const officialNames=files.map(file=>file.name);
     if(names.length>files.length||!names.every((name,index)=>name===officialNames[index]))return {status:'unknown-history',applied:0,pending:null,allowed:false,message:'d1_migrations is not a strict ordered prefix of official V1 migrations'};
     const expected=expectedV1Schema(names.length,files);
-    if(same(expected.objects)!==same(actual.objects)||same(expected.columns)!==same(actual.columns))return {status:'schema-drift',applied:names.length,pending:null,allowed:false,message:'actual full schema does not match replay of official V1 migration prefix'};
+    if(same(expected.objects)!==same(actual.objects))return {status:'schema-drift',applied:names.length,pending:null,allowed:false,message:'actual full schema does not match replay of official V1 migration prefix'};
     if((expected.schemaVersion??null)!==(inventory.schemaVersion??null))return {status:'marker-mismatch',applied:names.length,pending:null,allowed:false,message:`app_schema version ${inventory.schemaVersion??'<missing>'} does not match expected ${expected.schemaVersion??'<missing>'}`};
     return {status:'managed-v1',applied:names.length,pending:files.slice(names.length).map(file=>file.name),allowed:true};
   }
@@ -128,14 +123,15 @@ export function inspectV1(configArg,{runner=defaultRunner,legacyIds=LEGACY_DATAB
   const spec=typeof configArg==='string'?loadV1Target(configArg,{legacyIds}):configArg;
   const objects=parseWranglerRows(runStep(readOnlyStep(spec,'objects'),runner).stdout);
   const tables=new Set(objects.filter(row=>row.type==='table'&&!String(row.name).startsWith('sqlite_')).map(row=>String(row.name)));
-  const columns=parseWranglerRows(runStep(readOnlyStep(spec,'columns','inspect-columns'),runner).stdout);
   const migrations=tables.has('d1_migrations')?parseWranglerRows(runStep(readOnlyStep(spec,'migrations','inspect-migrations'),runner).stdout):null;
   let schemaVersion=null;
   if(tables.has('app_schema')){
     const row=parseWranglerRows(runStep(readOnlyStep(spec,'schemaVersion','inspect-schema-version'),runner).stdout)[0];
     schemaVersion=row?.version===undefined?null:Number(row.version);
   }
-  const inventory={objects,columns,migrations,schemaVersion};
+  // D1 remote forbids PRAGMA table_info. The full normalized CREATE SQL in
+  // sqlite_schema already contains all column definitions and constraints.
+  const inventory={objects,columns:[],migrations,schemaVersion};
   return {inventory,classification:classifyV1Inventory(inventory)};
 }
 export function v1ReleasePlan(configArg){const spec=typeof configArg==='string'?loadV1Target(configArg):configArg;return [readOnlyStep(spec,'objects'),applyStep(spec),{name:'verify-schema'},deployStep(spec)];}

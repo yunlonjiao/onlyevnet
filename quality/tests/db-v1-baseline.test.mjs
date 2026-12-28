@@ -134,8 +134,6 @@ test('V1 candidate config rejects old IDs, placeholder IDs, legacy config names 
   assert.throws(()=>validateV1Config({...base,d1_databases:[{...base.d1_databases[0],database_id:'e0369f12-529b-43a0-bbc0-47ecf52d0acf'}]}),/refuses old v0/);
   assert.throws(()=>validateV1Config({...base,d1_databases:[{...base.d1_databases[0],database_name:'onlyevent-staging-db'}]}),/refuses old v0/);
   assert.throws(()=>validateV1Config({...base,d1_databases:[{...base.d1_databases[0],database_id:'REPLACE_WITH_NEW_ISOLATED_V1_D1_ID'}]}),/real newly-created D1/);
-  assert.throws(()=>validateV1Config(base,{configName:'wrangler.jsonc'}),/new candidate config/);
-  assert.throws(()=>validateV1Config({...base,name:'onlyevent-staging'}),/new candidate Worker/);
   assert.throws(()=>validateV1Config({...base,d1_databases:[{...base.d1_databases[0],migrations_dir:'migrations'}]}),/migrations_dir=db\/migrations/);
   assert.throws(()=>validateV1Config({...base,r2_buckets:[]}),/SITES/);
   const legacyId='e0369f12-529b-43a0-bbc0-47ecf52d0acf';

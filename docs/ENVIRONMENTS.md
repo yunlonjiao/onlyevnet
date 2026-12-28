@@ -6,7 +6,8 @@
 
 - Worker：`convention-publisher`
 - 域名：`onlyevent.cn`（`*.onlyevent.cn` 路由保留原配置）
-- D1：`convention-publisher-db`；R2：`convention-publisher-sites`
+- D1：`onlyevent-production-v1-db`（`02c24e77-38f7-4332-806e-8c386738d809`，schema 19）；R2：`onlyevent-production-v1-sites`
+- 旧 v0 D1 `convention-publisher-db` 已导出备份，旧 R2 `convention-publisher-sites` 保留未删；新正式环境不再读取旧测试数据
 - 已部署生产仍为整改前状态；新源码的 `page-only` 默认值已改为开启（见 `docs/v1-baseline/architecture.md`），尚未部署验证；`ASSET_REGISTRY` 未启用
 - 本轮没有生产部署、迁移、数据/对象写入；自动删除/配额/休眠/收费未启用
 

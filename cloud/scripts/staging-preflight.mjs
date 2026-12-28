@@ -21,7 +21,7 @@ export function auditStagingIsolation({production=path.join(repo,'cloud/wrangler
   check('staging crons do not overlap production',!(stage.triggers?.crons||[]).some(cron=>(prod.triggers?.crons||[]).includes(cron)));
   const secretLike=Object.keys(stage.vars||{}).filter(key=>/SECRET|TOKEN|PASSWORD|PRIVATE|API_KEY/i.test(key));check('no secret-like values in staging vars',secretLike.length===0,secretLike.join(','));
   check('bindings use same binding names but separate resources',sd.binding==='DB'&&sr.binding==='SITES'&&prod.d1_databases?.[0]?.binding==='DB'&&prod.r2_buckets?.[0]?.binding==='SITES');
-  check('legacy configs use only the frozen v0 archive directory',pd.migrations_dir==='db/legacy/v0/migrations'&&sd.migrations_dir==='db/legacy/v0/migrations',`${pd.migrations_dir} / ${sd.migrations_dir}`);
+  check('production uses official V1 migrations and staging stays on frozen v0 archive',pd.migrations_dir==='db/migrations'&&sd.migrations_dir==='db/legacy/v0/migrations',`${pd.migrations_dir} / ${sd.migrations_dir}`);
   if(requireProvisioned&&placeholder)errors.push('staging D1 placeholder is not provisioned; do not deploy');
   return{ok:errors.length===0&&!!sd.database_id&&stage.name!==prod.name,provisioned:!placeholder&&sd.database_id!==pd.database_id,requireProvisioned,checks,errors,production:{worker:prod.name,d1:pd.database_name,r2:pr.bucket_name,baseDomain:prod.vars?.BASE_DOMAIN},staging:{worker:stage.name,d1:sd.database_name,r2:sr.bucket_name,baseDomain:stage.vars?.BASE_DOMAIN,crons:stage.triggers?.crons||[]},writesPerformed:false,deploymentPerformed:false};
 }
