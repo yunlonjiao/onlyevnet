@@ -2,7 +2,7 @@ import { pageMediaStatements } from './page-media.js';
 import { preparePage } from './page.js';
 import { json } from '../core/http.js';
 import { ApiError } from '../core/errors.js';
-import { id } from '../core/ids.js';
+import { id, now } from '../core/ids.js';
 import { bodyJson } from '../core/validation.js';
 import { requireUser } from '../auth/session.js';
 import { rateLimit } from '../auth/rate-limit.js';
@@ -10,6 +10,7 @@ import { projectFor } from '../projects/access.js';
 import { ACTIVE_PROJECT_SQL } from '../projects/state.js';
 import { currentProjectSite } from './access.js';
 import { releasePages } from './resources.js';
+import { planStageMediaObjectReferences } from '../media/model.js';
 
 export const MAX_STAGES = 6;
 export const MAX_SITE_HTML_BYTES = 25 * 1024 * 1024;
@@ -57,7 +58,7 @@ export async function prepareStages(env, siteId, project, list) {
       await releasePages(env, [...stages.map(stage => stage.object_key), key]);
       throw error;
     }
-    stages.push({at,object_key:key,mediaStatements:pageMediaStatements(env,siteId,key,html)});
+    stages.push({at,object_key:key,html,mediaStatements:pageMediaStatements(env,siteId,key,html)});
   }
   return stages;
 }
@@ -71,9 +72,13 @@ export async function putSiteStages(req,env,siteId) {
   if (!site || site.id!==siteId) return json({ok:false,error:'这个网站不属于当前活动项目'},403);
   const body = await bodyJson(req);
   const stages = await prepareStages(env,siteId,project,body.stages);
+  const stageRefs=planStageMediaObjectReferences(env,{
+    projectId:project.id,stages,createdAt:now(),
+    guard:{sql:`EXISTS (SELECT 1 FROM sites WHERE id=? AND updated_at=? AND status='active' AND ${ACTIVE_PROJECT_SQL})`,params:[site.id,site.updated_at,project.id]}
+  });
   let old;
   try {
-    [old] = await env.DB.batch(stageStatements(env,siteId,stages,project.id));
+    [old] = await env.DB.batch([...stageStatements(env,siteId,stages,project.id),...stageRefs]);
   } catch (error) {
     await releasePages(env,stages.map(stage => stage.object_key));
     throw error;

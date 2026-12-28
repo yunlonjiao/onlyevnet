@@ -128,3 +128,38 @@ test('V1 runtime metadata: publish, archive, rollback and history trim maintain 
   const leftover=await env.DB.prepare("SELECT COUNT(*) AS n FROM media_object_references WHERE project_id=? AND scope IN ('published','version')").bind(project).first();
   assert.equal(leftover.n,0,'deleting the site removes its online and history shadow references');
 });
+
+test('V1 runtime metadata: stage pages write and replace stage refs on publish, direct stage update and rollback',async()=>{
+  const env=createEnv(),{token}=await signUp(env,'media-stage-ref-owner'),project=await newProject(env,token,'Stage refs');
+  const first=await upload(env,token,project,[71,73,70,56,57,97,41]),second=await upload(env,token,project,[71,73,70,56,57,97,42]);
+  const initial=(await call(env,'/api/config',{token,project})).data;
+  assert.equal((await call(env,'/api/config',{method:'PUT',token,project,body:{baseVersion:initial.version,config:{...initial.config,cover:first.url}}})).status,200);
+  const html1='<img src="'+first.url+'">',html2='<img src="'+second.url+'">';
+  const created=await call(env,'/api/sites',{method:'POST',token,project,body:{slug:'media-stage-refs',html:html1+html2,stages:[{at:'2099-01-01T00:00:00.000Z',html:html1+html2},{at:'2098-01-01T00:00:00.000Z',html:html2}]}});
+  assert.equal(created.status,201,JSON.stringify(created.data));const site='/api/sites/'+created.data.site.id;
+  const stageKeys=async()=> (await env.DB.prepare('SELECT object_key FROM site_stages WHERE site_id=? ORDER BY idx').bind(created.data.site.id).all()).results.map(row=>row.object_key);
+  const stageRefs=async()=> (await env.DB.prepare("SELECT scope_id,occurrence,object_key FROM media_object_references WHERE project_id=? AND scope='stage' ORDER BY scope_id,occurrence").bind(project).all()).results;
+  let keys=await stageKeys();assert.equal(keys.length,2);
+  let refs=await stageRefs();
+  assert.deepEqual(refs.filter(row=>row.scope_id===keys[0]).map(row=>row.object_key),[second.key]);
+  assert.deepEqual(refs.filter(row=>row.scope_id===keys[1]).map(row=>row.object_key),[first.key,second.key]);
+
+  const stageUpdate=await call(env,site+'/stages',{method:'PUT',token,project,body:{stages:[{at:'2097-01-01T00:00:00.000Z',html:html2}]}});
+  assert.equal(stageUpdate.status,200,JSON.stringify(stageUpdate.data));
+  keys=await stageKeys();assert.equal(keys.length,1);refs=await stageRefs();
+  assert.deepEqual(refs.map(row=>[row.scope_id,row.object_key]),[[keys[0],second.key]],'replacing stages removes old stage references');
+
+  const updated=await call(env,site,{method:'PUT',token,project,body:{html:html2,stages:[{at:'2096-01-01T00:00:00.000Z',html:html1}]}});
+  assert.equal(updated.status,200,JSON.stringify(updated.data));
+  keys=await stageKeys();assert.equal(keys.length,1);refs=await stageRefs();
+  assert.deepEqual(refs.map(row=>[row.scope_id,row.object_key]),[[keys[0],first.key]]);
+  const archived=(await call(env,site+'/versions',{token,project})).data.versions[0];
+  const rolled=await call(env,site+'/rollback/'+archived.id,{method:'POST',token,project,body:{}});
+  assert.equal(rolled.status,200,JSON.stringify(rolled.data));
+  const restoredKeys=await stageKeys();assert.equal(restoredKeys.length,1);
+  refs=await stageRefs();
+  assert.deepEqual(refs.map(row=>[row.scope_id,row.object_key]),[[restoredKeys[0],second.key]],'rollback restores archived stage refs and removes refs for newly created stages');
+  const removed=await call(env,site,{method:'DELETE',token,project});
+  assert.equal(removed.status,200,JSON.stringify(removed.data));
+  assert.equal((await stageRefs()).length,0,'deleting site removes all stage shadow references');
+});

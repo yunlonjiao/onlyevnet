@@ -14,7 +14,7 @@ import { releasePages } from './resources.js';
 import { MAX_SITE_HTML_BYTES, prepareStages, stageStatements } from './stages.js';
 import { RESERVED_SUBDOMAINS } from './host.js';
 import { planStateAssetReferences } from '../media/asset-references.js';
-import { htmlMediaObjectReferences, planMediaObjectReferencesForScope } from '../media/model.js';
+import { htmlMediaObjectReferences, planMediaObjectReferencesForScope, planStageMediaObjectReferences } from '../media/model.js';
 export { MAX_SITE_HTML_BYTES };
 
 export function absoluteSocialMetadata(html,siteUrl,assetBase=siteUrl){
@@ -119,7 +119,10 @@ async function publish(req, env, siteId) {
       );
     }
     if (replacePage) statements.push(...pageMediaStatements(env,targetId,key,html));
-    if (stages) statements.push(...stageStatements(env,targetId,stages,project.id));
+    if (stages) {
+      statements.push(...stageStatements(env,targetId,stages,project.id));
+      statements.push(...planStageMediaObjectReferences(env,{projectId:project.id,stages,createdAt:time,guard:siteGuard}));
+    }
     statements.push(...await publicationStatements(env,project,targetId,publicUrlParts(env,req),time,replacePage));
     if(replacePage){
       statements.push(...planMediaObjectReferencesForScope(env,{

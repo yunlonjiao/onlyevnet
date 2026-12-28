@@ -11,7 +11,7 @@ import { scheduleMediaRelease } from '../media/cleanup.js';
 import { planStateAssetReferences } from '../media/asset-references.js';
 import { releaseDraftUnreferencedMedia } from '../media/project-media.js';
 import { runPostCommit } from '../core/maintenance.js';
-import { htmlMediaObjectReferences, planMediaObjectReferencesForScope } from '../media/model.js';
+import { htmlMediaObjectReferences, planMediaObjectReferencesForScope, planStageMediaObjectReferences } from '../media/model.js';
 
 export async function listSiteVersions(req,env,siteId){
   const u=await requireUser(req,env),p=await projectFor(req,env,u),site=p?await currentProjectSite(req,env,u,p):null;
@@ -31,6 +31,10 @@ export async function rollbackSite(req,env,siteId,versionId){
   const targetHtml=await obj.text();
   const key = 'sites/' + siteId + '/' + id('page') + '.html';
   const {results:stages} = await env.DB.prepare('SELECT at,object_key FROM site_version_stages WHERE version_id=? ORDER BY idx').bind(versionId).all();
+  for(const stage of stages){
+    const archived=await env.SITES.get(stage.object_key);
+    if(archived)stage.html=await archived.text();
+  }
   const t=now();
   const siteGuard={sql:"EXISTS (SELECT 1 FROM sites WHERE id=? AND updated_at=? AND object_key=? AND status='active')",params:[siteId,t,key]};
   const rollbackArchive={};
@@ -54,6 +58,7 @@ export async function rollbackSite(req,env,siteId,versionId){
     statements.push(...planMediaObjectReferencesForScope(env,{
       projectId:p.id,scope:'published',scopeId:siteId,references:htmlMediaObjectReferences(targetHtml),createdAt:t,guard:siteGuard
     }));
+    statements.push(...planStageMediaObjectReferences(env,{projectId:p.id,stages,createdAt:t,guard:siteGuard}));
     let previousHtml='';
     if(rollbackArchive.versionId&&site.object_key){
       const previous=await env.SITES.get(site.object_key);
@@ -94,7 +99,7 @@ export async function deleteSite(req,env,siteId){
     env.DB.prepare("DELETE FROM asset_references WHERE project_id=? AND scope='published' AND scope_id=?").bind(p.id,siteId),
     env.DB.prepare("DELETE FROM asset_references WHERE project_id=? AND scope='version' AND scope_id IN (SELECT id FROM site_versions WHERE site_id=?)").bind(p.id,siteId)
   ]:[];
-  const shadowRefs=env.DB.prepare("DELETE FROM media_object_references WHERE project_id=? AND ((scope='published' AND scope_id=?) OR (scope='version' AND scope_id IN (SELECT id FROM site_versions WHERE site_id=?)))").bind(p.id,siteId,siteId);
+  const shadowRefs=env.DB.prepare("DELETE FROM media_object_references WHERE project_id=? AND (scope='stage' OR (scope='published' AND scope_id=?) OR (scope='version' AND scope_id IN (SELECT id FROM site_versions WHERE site_id=?)))").bind(p.id,siteId,siteId);
   const batchResults=await env.DB.batch([...lifecycleAssetRefs,
     shadowRefs,
     ...removeSiteStatements(env,siteId,u.id),

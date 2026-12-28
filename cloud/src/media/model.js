@@ -73,3 +73,20 @@ export function planDraftMediaObjectReferences(env, { projectId, scopeId = 'curr
     projectId, scope:'draft', scopeId, references:draftMediaObjectReferences(state), createdAt, guard
   });
 }
+
+// Stages are replaced as a whole for a site. Each stage's immutable R2 key is
+// its scope id; all stage refs for the project are replaced under one guard.
+export function planStageMediaObjectReferences(env, { projectId, stages, createdAt, guard }) {
+  const statements = [
+    env.DB.prepare("DELETE FROM media_object_references WHERE project_id=? AND scope='stage' AND " + guard.sql)
+      .bind(projectId, ...guard.params)
+  ];
+  for (const stage of stages || []) {
+    if (!stage?.html || !stage.object_key) continue;
+    statements.push(...planMediaObjectReferencesForScope(env, {
+      projectId, scope:'stage', scopeId:stage.object_key,
+      references:htmlMediaObjectReferences(stage.html), createdAt, guard
+    }));
+  }
+  return statements;
+}
