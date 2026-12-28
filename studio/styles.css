@@ -1482,7 +1482,6 @@ body.previewing-safe .top-actions{width:auto}
 /* checkerboard stage paint */
 #cropStage,#cropStage cropper-canvas,cropper-canvas{background-color:#fff;background-image:repeating-conic-gradient(#e6e6ec 0 25%,#fff 0 50%);background-size:24px 24px;background-position:0 0}
 
-/* ===== mobile-native shell merged ===== */
 /* Dedicated mobile editor shell */
 
 #mNativeApp[hidden]{display:none}
@@ -1497,8 +1496,6 @@ body.previewing-safe .top-actions{width:auto}
 .mn-project-bar #resolveDraft{background:#5143a6;color:#fff}
 
 
-
-/* moved native components */
 
 #mNativeApp .page-content-block{display:block;padding:0;border:0;background:transparent}
 #mNativeApp .page-content-title{display:none}
@@ -1698,7 +1695,6 @@ body.m-native-view .canvas-stage,body.m-native-view .canvas{height:100%;margin:0
 /* featured media cleanup */
 
 
-/* remove old desktop topbar on phones */
 @media(max-width:820px){.studio-topbar{display:none}body.previewing-safe .studio-topbar{display:none}}
 
 /* batch visual 554 */
@@ -1723,7 +1719,6 @@ body.m-native-view .canvas-stage,body.m-native-view .canvas{height:100%;margin:0
 #mNativeApp .product-manager-name-row .sidebar-content-copy{flex:1 1 auto;width:auto;max-width:none;min-width:0;display:block}
 #mNativeApp .product-manager-name-row b{display:block;width:100%;max-width:none;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 
-/* consolidated duplicate selectors */
 #mNativeApp .inspector-body{flex:1 1 auto;overflow:auto;padding-left:0;padding-bottom:calc(28px + env(safe-area-inset-bottom));padding-right:12px;background:#f7f7f8;height:auto;max-height:none;min-height:0;width:100%;box-sizing:border-box;scrollbar-width:none}
 #mNativeApp .page-content-nav{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;background:transparent;border-radius:0;overflow:visible;padding:0 0 10px;grid-auto-flow:row;grid-template-rows:none;grid-auto-columns:calc((100% - 24px)/4);overflow-x:hidden;overflow-y:auto;scroll-snap-type:none;grid-auto-rows:62px}
 #mNativeApp .page-content-nav button{width:100%;min-height:62px;display:flex;align-items:center;justify-content:center;text-align:center;padding:6px 2px;font-size:10px;font-weight:500;background:transparent;border:0;border-radius:12px;border-bottom:0;gap:5px;position:relative;flex-direction:column;height:62px;color:#2b2b31;line-height:1.25;scroll-snap-align:none}
@@ -1733,7 +1728,6 @@ body.m-native-view .canvas-stage,body.m-native-view .canvas{height:100%;margin:0
 #mNativeApp .page-content-nav button:before{content:attr(data-mn-icon);font-size:23px;line-height:1;color:#16161a;font-family:"Segoe UI Symbol","Noto Sans Symbols 2","Noto Sans Symbols","Arial Unicode MS",-apple-system,BlinkMacSystemFont,"PingFang SC",sans-serif;font-weight:400;font-variant-emoji:text}
 #mNativeApp .page-content-nav button b{background:transparent;color:#9a9aa4;font-weight:600;font-size:10px;border-radius:999px;padding:0;position:absolute;top:2px;right:4px}
 
-/* consolidated remaining duplicates */
 #mNativeApp{position:fixed;inset:0;z-index:300;display:flex;flex-direction:column;background:#f6f6f9;color:#17171c;font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;top:auto;bottom:0;left:0;right:0;border-radius:18px 18px 0 0;box-shadow:0 -10px 30px rgba(0,0,0,.12);overflow:hidden;height:32vh;height:32dvh}
 .mn-head{flex:0 0 auto;min-height:44px;display:flex;align-items:center;gap:4px;padding:2px 10px 4px;background:#fff;border-bottom:0}
 .mn-back{flex:none;width:32px;height:32px;border:0;border-radius:10px;background:transparent;font-size:22px;line-height:1;color:#17171c;cursor:pointer}
