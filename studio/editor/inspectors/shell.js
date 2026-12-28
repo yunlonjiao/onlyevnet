@@ -12,17 +12,6 @@ export function createInspectorShell({inspector, escapeHtml, fitMobileInspectorT
       inspector.scrollTop=previousTitle===title?previousScroll:0;
       const body=inspector.querySelector('.inspector-body');if(body)body.scrollTop=previousTitle===title?previousBodyScroll:0;
     }
-    if (inspector && document.querySelector('#canvas')?.classList.contains('mobile')) {
-      const rename = [
-        ['item-media', 'mn-media'], ['item-media-row', 'mn-media-row'], ['item-media-empty', 'mn-media-empty'],
-        ['item-media-thumb', 'mn-media-thumb'], ['item-media-remove', 'mn-media-remove']
-      ];
-      inspector.querySelectorAll('.item-media,.item-media-row,.item-media-empty,.item-media-thumb,.item-media-remove,.item-fields,.reference-panel,.reference-list,.item-actions,.item-inspector-head,.item-tools').forEach(el => {
-        rename.forEach(([from, to]) => {
-          if (el.classList.contains(from)) el.classList.replace(from, to);
-        });
-      });
-    }
     stripMediaActions(inspector);
     inspector?.querySelectorAll('button').forEach(btn => btn.classList.add('oe-inspector-action'));
     inspector?.querySelectorAll('.inspector-body label').forEach(el => el.classList.add('oe-inspector-row'));
