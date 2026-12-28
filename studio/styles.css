@@ -440,7 +440,7 @@ background:#f4f2f7;border:0;border-left:0}
 .palette-picker [data-palette-reset]{margin-left:auto;flex:none;min-height:30px;padding:0 10px;border:1px solid #e3e3e9;border-radius:8px;background:#fff;color:#55525f;font-size:11px;font-weight:700;cursor:pointer}
 #mNativeApp .palette-field{padding:12px 14px;background:#fff;border-radius:14px;margin:0}
 #mNativeApp .palette-picker input[type=color]{width:46px;min-width:46px;height:36px;min-height:36px;flex-basis:46px}
-#mNativeApp .palette-picker [data-palette-reset]{min-height:36px}
+  #mNativeApp .palette-picker [data-palette-reset]{min-height:44px;padding:0 12px;border-radius:10px}
 .inspector textarea:focus,.inspector input:focus{
   background:#fff;
 }
@@ -2252,6 +2252,7 @@ body.m-native-open{overflow:hidden}
 
 #mNativeApp #testTicketUrl{width:100%;max-width:none;height:56px;min-height:56px;padding:0 16px;border:0;border-radius:12px;background:#fff;color:#17151b;font-size:14px;font-weight:800;box-shadow:0 1px 4px #1a1a2e10;display:inline-flex;align-items:center;justify-content:center}
 #mNativeApp #testTicketUrl{background:#fff !important;box-shadow:0 1px 4px #1a1a2e10 !important}
+#mNativeApp .inspector-body #testNavigation,#mNativeApp #testTicketUrl{width:100%;max-width:none;height:56px;min-height:56px;padding:0 16px;border:0;border-radius:12px;background:#fff;color:#17151b;font-size:14px;font-weight:800;box-shadow:0 1px 4px #1a1a2e10;display:inline-flex;align-items:center;justify-content:center}
 
 
 
