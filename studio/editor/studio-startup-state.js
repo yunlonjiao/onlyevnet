@@ -1,7 +1,6 @@
 /* Normalizes a loaded template state before the Studio mounts. */
-export function normalizeTemplateState(state,{activeTemplate,projectId,hasSavedProject,initialProjectName,migrateDemoEventName}){
+export function normalizeTemplateState(state,{activeTemplate,projectId,hasSavedProject,initialProjectName}){
 if(!hasSavedProject&&initialProjectName)state.eventName=initialProjectName;
-migrateDemoEventName(state,projectId);
 state.templateId=activeTemplate.id;
 state.projectId=projectId;
 state.presentationProfile={...structuredClone(activeTemplate.defaults.presentationProfile||{}),...(state.presentationProfile||{})};

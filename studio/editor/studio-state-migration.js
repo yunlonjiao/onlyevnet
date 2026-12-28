@@ -1,19 +1,6 @@
-/* Upgrade earlier sample titles only for unscoped demo templates. User-created
-   project names are never rewritten. */
-export function migrateDemoEventName(state,projectId){
-if(projectId!=='default'||!state)return state;
-const old=String(state.eventName||'');
-if(old==='STARDUST ONLY 2026'||old==='同人创作展'){
- state.eventName='STARDUST ONLY';
- if(old==='STARDUST ONLY 2026'&&state.heroTitle1==='STAR'&&state.heroTitle2==='BEAT'&&state.heroTitle3==='ONLY')state.heroTitle2='DUST';
-}
-return state;
-}
-
 export function migrateProjectState({state,template,storageKey,writeJson,uid,customPageLayouts,guideOldPlaceholderText}){
 if(state.edition===undefined||state.edition==='首届')state.edition=template.defaults.edition;
 if(state.navigationUrl===undefined)state.navigationUrl=template.defaults.navigationUrl;
-if(state.modules?.activities===undefined&&state.modules?.stage!==undefined){state.modules.activities=state.modules.stage;delete state.modules.stage}
 if(!state.guide||!Array.isArray(state.guide.items))state.guide=structuredClone(template.defaults.guide);
 const shouldSeedGuide=!state.guideSeedVersion;
 state.guide.items=(state.guide.items||[]).map((x,i)=>{
@@ -31,12 +18,7 @@ if(shouldSeedGuide)state.guideSeedVersion=1;
 if(!Array.isArray(state.tickets))state.tickets=structuredClone(template.defaults.tickets);
 if(state.ticketUrl===undefined)state.ticketUrl=template.defaults.ticketUrl;
 if(state.ticketLinkLabel===undefined)state.ticketLinkLabel=template.defaults.ticketLinkLabel;
-if(!Array.isArray(state.ribbonItems)){
- const legacy=[state.ribbon1,state.ribbon2,state.ribbon3,state.ribbon4].map(x=>String(x||'').trim()).filter(Boolean);
- state.ribbonItems=(legacy.length?legacy:template.defaults.ribbonItems.map(x=>x.text)).map((text,i)=>({id:'rb'+(i+1),text}));
-}
-delete state.ribbon1;delete state.ribbon2;delete state.ribbon3;delete state.ribbon4;
-if(state.modules&&'passport' in state.modules)delete state.modules.passport;
+if(!Array.isArray(state.ribbonItems))state.ribbonItems=structuredClone(template.defaults.ribbonItems||[]);
 if(!Array.isArray(state.participation))state.participation=structuredClone(template.defaults.participation);
 if(!Array.isArray(state.guests))state.guests=[];
 if(!state.guestSeedVersion){
@@ -44,20 +26,11 @@ if(!state.guestSeedVersion){
  // If an older saved project explicitly has guests: [], preserve that user choice.
  state.guestSeedVersion=1;
 }
-if(!state.guestTypeVersion){
- const oldNames=['星野 澪','林 夏','KUROHA','Aoi'];
- const isOldSample=(state.guests||[]).length===4&&(state.guests||[]).every((g,i)=>g?.name===oldNames[i]&&!g?.guestType);
- if(isOldSample)state.guests=structuredClone(template.defaults.guests||[]);
- else state.guests=(state.guests||[]).map(g=>({guestType:g.guestType||'person',...g}));
- state.guestTypeVersion=1;
-}
+if(!state.guestTypeVersion){state.guests=(state.guests||[]).map(g=>({guestType:g.guestType||'person',...g}));state.guestTypeVersion=1;}
 
 state.guests=(state.guests||[]).map(g=>{
- const legacyUrl=String(g.socialUrl||'').trim();
- const links=Array.isArray(g.socialLinks)?g.socialLinks.filter(x=>String(x?.url||'').trim()).map(x=>({id:x.id||uid('gl'),url:String(x.url||'').trim()})):(legacyUrl?[{id:uid('gl'),url:legacyUrl}]:[]);
- const next={...g,socialLinks:links};
- delete next.socialLabel;delete next.socialUrl;
- return next;
+ const links=Array.isArray(g.socialLinks)?g.socialLinks.filter(x=>String(x?.url||'').trim()).map(x=>({id:x.id||uid('gl'),url:String(x.url||'').trim()})):[];
+ return {...g,socialLinks:links};
 });
 if(!Array.isArray(state.customPages))state.customPages=structuredClone(template.defaults.customPages||[]);
 const normalizePageText=value=>String(value??'').replace(/[ \t]+$/gm,'').replace(/\n{3,}/g,'\n\n').replace(/^\s*\n+/,'').replace(/\n+\s*$/,'').trim();
