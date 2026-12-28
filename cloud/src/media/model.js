@@ -1,21 +1,31 @@
-// Unified V1 media model foundation. These helpers only maintain metadata in
-// media_objects/media_object_references; legacy cleanup remains the sole
-// deletion authority until backfill, dual-write verification and an explicit
-// authority switch are complete.
+// Unified media model. media_objects/media_object_references are the only
+// persistent ownership and cleanup authority.
 import { collectMediaOccurrences } from './keys.js';
 
-export function mediaObjectUpsertStatement(env, { objectKey, kind, contentHash = null, bytes = 0, mime = null, at }) {
+export function mediaObjectUpsertStatement(env, { objectKey, kind, projectId = null, contentHash = null, bytes = 0, mime = null, at }) {
   return env.DB.prepare(`INSERT INTO media_objects
-    (object_key,kind,storage_state,content_hash,bytes,mime,created_at,updated_at)
-    VALUES(?,?,'present',?,?,?,?,?)
+    (object_key,kind,storage_state,project_id,content_hash,bytes,mime,created_at,updated_at)
+    VALUES(?,?,'present',?,?,?,?,?,?)
     ON CONFLICT(object_key) DO UPDATE SET
       kind=excluded.kind,
       storage_state='present',
+      project_id=COALESCE(excluded.project_id,media_objects.project_id),
       content_hash=COALESCE(excluded.content_hash,media_objects.content_hash),
       bytes=CASE WHEN excluded.bytes>0 THEN excluded.bytes ELSE media_objects.bytes END,
       mime=COALESCE(excluded.mime,media_objects.mime),
       updated_at=excluded.updated_at`)
-    .bind(objectKey, kind, contentHash, bytes, mime, at, at);
+    .bind(objectKey, kind, projectId, contentHash, bytes, mime, at, at);
+}
+
+export const SAVED_DRAFT_GUARD = `EXISTS (
+  SELECT 1 FROM projects
+  WHERE id=? AND updated_at=?
+    AND config_json=json_set(?, '$.visitorSiteUrl',
+      CASE WHEN json_valid(?) THEN COALESCE(json_extract(?,'$.visitorSiteUrl'),'') ELSE '' END)
+)`;
+
+export function savedDraftGuard({projectId, updatedAt, nextConfigJson, previousConfigJson}) {
+  return {sql: SAVED_DRAFT_GUARD, params: [projectId, updatedAt, nextConfigJson, previousConfigJson, previousConfigJson]};
 }
 
 // Produce ordered descriptors for draft config fields. A single string field

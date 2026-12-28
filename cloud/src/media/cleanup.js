@@ -1,4 +1,4 @@
-// V1 media cleanup authority. Only media_object_references protect objects.
+// Unified media cleanup authority. Only media_object_references protect objects.
 // media_release remains the delay/claim/recovery queue; media_objects.storage_state
 // records the physical result. No legacy page/project/document reference table
 // participates in deletion.

@@ -14,8 +14,7 @@ export async function purgeProject(req, env, pid) {
   if (!project) return json({ok:false,error:'回收站中没有这个项目'},404);
 
   const site = await currentProjectSite(req,env,user,project);
-  const [, pages] = await env.DB.batch([
-    env.DB.prepare('INSERT OR IGNORE INTO media_release(object_key) SELECT object_key FROM project_media WHERE project_id=?').bind(pid),
+  const [pages] = await env.DB.batch([
     ...(site ? removeSiteStatements(env,site.id,user.id) : []),
     env.DB.prepare('DELETE FROM projects WHERE id=? AND user_id=?').bind(pid,user.id)
   ]);

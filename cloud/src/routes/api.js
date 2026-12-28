@@ -19,7 +19,6 @@ import { askPublic, askSubmit, askOverview, askManage, askQuestionUpdate } from 
 import { projectStats, trackClick } from '../stats.js';
 import { listFeedback, sendFeedback, accountOverview } from '../overview.js';
 import { downloadSiteArchive } from '../archive/site-download.js';
-import { uploadAssetVariant } from '../media/asset-variants.js';
 import { healthResponse } from '../core/schema.js';
 
 async function currentUser(req, env) {
@@ -81,7 +80,6 @@ const resourceRoutes = [
   [/^\/api\/projects\/([^/]+)\/restore$/, {POST:restoreProject}],
   [/^\/api\/projects\/([^/]+)\/purge$/, {DELETE:purgeProject}],
   [/^\/api\/projects\/([^/]+)\/archive$/, {GET:downloadSiteArchive}],
-  [/^\/api\/projects\/([^/]+)\/assets\/([^/]+)\/variants$/, {POST:uploadAssetVariant}],
   [/^\/api\/projects\/([^/]+)\/members$/, {GET:listProjectMembers, POST:addProjectMember}],
   [/^\/api\/projects\/([^/]+)\/members\/([^/]+)$/, {DELETE:removeProjectMember}],
   [/^\/api\/projects\/([^/]+)$/, {DELETE:deleteProject}],

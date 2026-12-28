@@ -5,9 +5,7 @@ import { requireUser } from '../auth/session.js';
 import { projectFor } from './access.js';
 import { ensureProjectState } from './state.js';
 import { seedProject } from './seed.js';
-import { planStateAssetReferences } from '../media/asset-references.js';
-import { draftMediaStatements, savedDraftGuard } from '../media/project-media.js';
-import { planDraftMediaObjectReferences } from '../media/model.js';
+import { planDraftMediaObjectReferences, savedDraftGuard } from '../media/model.js';
 
 const MAX_PROJECT_CONFIG_BYTES = 1900000;
 
@@ -65,12 +63,7 @@ async function persistConfig(env,p,cfg,baseVersion,approvalId=null) {
     const previous=await env.DB.prepare('SELECT config_json FROM projects WHERE id=?').bind(p.id).first();
     previousConfigJson=previous?.config_json||'';
   }
-  const mediaStatements = draftMediaStatements(env, {
-    projectId: p.id,
-    previousConfigJson,
-    nextConfigJson: configJson,
-    updatedAt: updated
-  });
+  const mediaStatements = [];
   let guard=savedDraftGuard({projectId:p.id,updatedAt:updated,nextConfigJson:configJson,previousConfigJson});
   if(approvalId!==null){
     guard={sql:guard.sql+" AND EXISTS (SELECT 1 FROM collect_entries WHERE project_id=? AND id=? AND status='approved')",params:[...guard.params,p.id,approvalId]};
@@ -78,13 +71,6 @@ async function persistConfig(env,p,cfg,baseVersion,approvalId=null) {
   mediaStatements.push(...planDraftMediaObjectReferences(env,{
     projectId:p.id,scopeId:'current',state:cfg,createdAt:updated,guard
   }));
-  if(env.ASSET_REGISTRY==='1'){
-    const assetPlan=await planStateAssetReferences(env,{
-      projectId:p.id,scope:'draft',scopeId:'current',state:cfg,createdAt:updated,
-      guard
-    });
-    mediaStatements.push(...assetPlan.statements);
-  }
   if (approvalId === null) {
     const [draft] = await env.DB.batch([
       env.DB.prepare(sql + returning).bind(...params),

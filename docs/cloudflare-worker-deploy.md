@@ -45,7 +45,7 @@ under `uploads/`; deployment never deletes R2 data.
 ## Deploy steps (in this order)
 1. **Fresh backup first** (command above). Do not run `schema.sql` against an existing database
    as a migration.
-2. **Single V1 production path:** `cd cloud; npm run deploy` uses `v1-database.mjs` against
+2. **Single production path:** `cd cloud; npm run deploy` uses `database.mjs` against
    `wrangler.jsonc` → `onlyevent-production-v1-db` / `onlyevent-production-v1-sites` and the
    official `db/migrations` directory. It runs read-only schema/history inspection, applies
    pending official increments, verifies the full schema again, then deploys. The test suite is
@@ -53,7 +53,7 @@ under `uploads/`; deployment never deletes R2 data.
 3. **Retired v0 path:** old 0001–0018 migrations, v0 release/staging configs and compensation
    tools were moved outside the repo to `Documents/OnlyEvent-archive/2026-12-28-v0-retired/`.
    They remain in Git history and backups, but are not release targets. Never run `schema.sql`
-   or old release tools against the current V1 production database.
+   or old release tools against the current production database.
 4. **Smoke test after deployment** (read-only `/health` plus a throwaway public test site):
    - `/health` and `/api/health` return `schema.status` `ready` with current = required.
    - Register/sign in, create a project, publish a smoke slug, open it, update, take it down.

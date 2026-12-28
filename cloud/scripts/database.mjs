@@ -1,4 +1,4 @@
-// V1 clean-baseline database gate for the only production database lineage.
+// Production database release gate (clean baseline plus official increments).
 // Nothing here converts, stamps or repairs an old database. `inspect` is read-only;
 // `bootstrap`/`release` require an explicit --apply and a validated new D1 config.
 import {existsSync,readFileSync,readdirSync} from 'node:fs';
@@ -15,17 +15,17 @@ const wranglerBin=path.join(cloudDir,'node_modules','wrangler','bin','wrangler.j
 
 // Identity is only accepted from a new explicit config file. Known v0 D1 IDs
 // are permanently rejected here so a copied old config cannot cross lineages.
-export const LEGACY_DATABASE_IDS=Object.freeze([
+export const RETIRED_DATABASE_IDS=Object.freeze([
   'e0369f12-529b-43a0-bbc0-47ecf52d0acf',
   '131863c3-8ab6-4661-9bab-0c8901a8944a'
 ]);
-const LEGACY_DATABASE_NAMES=Object.freeze(['convention-publisher-db','onlyevent-staging-db']);
+const RETIRED_DATABASE_NAMES=Object.freeze(['convention-publisher-db','onlyevent-staging-db']);
 const OFFICIAL_DIR='db/migrations';
 
-export function v1MigrationCatalog(directory=officialMigrationsDir){
+export function migrationCatalog(directory=officialMigrationsDir){
   const files=readdirSync(directory).filter(name=>/^\d+.*\.sql$/.test(name)).sort().map(name=>({name,number:Number(/^(\d+)/.exec(name)[1])}));
-  if(files[0]?.name!==baselineName)throw new Error(`official V1 migrations must start with ${baselineName}`);
-  if(!files.every((file,index)=>Number.isInteger(file.number)&&(index===0||file.number>files[index-1].number)))throw new Error('official V1 migration numbers must be unique and increasing');
+  if(files[0]?.name!==baselineName)throw new Error(`official migrations must start with ${baselineName}`);
+  if(!files.every((file,index)=>Number.isInteger(file.number)&&(index===0||file.number>files[index-1].number)))throw new Error('official migration numbers must be unique and increasing');
   return files;
 }
 export function parseWranglerRows(stdout){
@@ -39,22 +39,22 @@ function readConfigFile(configPath){
   const text=readFileSync(configPath,'utf8').replace(/\/\*[\s\S]*?\*\//g,'').replace(/^\s*\/\/.*$/gm,'');
   return JSON.parse(text);
 }
-export function validateV1Config(config,{configName='' ,legacyIds=LEGACY_DATABASE_IDS}={}){
+export function validateConfig(config,{configName='' ,legacyIds=RETIRED_DATABASE_IDS}={}){
   const db=config.d1_databases?.find(item=>item.binding==='DB');
-  if(!config.name)throw new Error('V1 config needs a Worker name');
-  if(!db)throw new Error('V1 config needs a D1 DB binding');
-  if(!/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(db.database_id||''))throw new Error('V1 config must contain a real newly-created D1 database_id, not a placeholder');
-  if(legacyIds.includes(db.database_id)||LEGACY_DATABASE_NAMES.includes(db.database_name))throw new Error('V1 bootstrap/release refuses old v0 D1 database identity');
-  if(db.migrations_dir!==OFFICIAL_DIR)throw new Error(`V1 config must explicitly use migrations_dir=${OFFICIAL_DIR}`);
-  if(!config.r2_buckets?.some(item=>item.binding==='SITES'&&item.bucket_name))throw new Error('V1 config needs a SITES R2 bucket binding for later staging/release verification');
+  if(!config.name)throw new Error('Database config needs a Worker name');
+  if(!db)throw new Error('Database config needs a D1 DB binding');
+  if(!/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(db.database_id||''))throw new Error('Database config must contain a real newly-created D1 database_id, not a placeholder');
+  if(legacyIds.includes(db.database_id)||RETIRED_DATABASE_NAMES.includes(db.database_name))throw new Error('Database release refuses retired v0 D1 database identity');
+  if(db.migrations_dir!==OFFICIAL_DIR)throw new Error(`Database config must explicitly use migrations_dir=${OFFICIAL_DIR}`);
+  if(!config.r2_buckets?.some(item=>item.binding==='SITES'&&item.bucket_name))throw new Error('Database config needs a SITES R2 bucket binding for later staging/release verification');
   return {worker:config.name,database:db.database_name,databaseId:db.database_id,migrationsDir:db.migrations_dir};
 }
-export function loadV1Target(configArg,{legacyIds=LEGACY_DATABASE_IDS}={}){
-  if(!configArg)throw new Error('--config <new isolated V1 wrangler config> is required');
+export function loadTarget(configArg,{legacyIds=RETIRED_DATABASE_IDS}={}){
+  if(!configArg)throw new Error('--config <wrangler config> is required');
   const configPath=path.isAbsolute(configArg)?configArg:path.resolve(cloudDir,configArg);
-  if(!existsSync(configPath))throw new Error('V1 config not found: '+configPath+' (copy an approved example to a new local config first)');
+  if(!existsSync(configPath))throw new Error('Database config not found: '+configPath+' ');
   const config=readConfigFile(configPath);
-  return {configPath,...validateV1Config(config,{configName:configPath,legacyIds}),common:['--remote','--config',configPath]};
+  return {configPath,...validateConfig(config,{configName:configPath,legacyIds}),common:['--remote','--config',configPath]};
 }
 
 const INVENTORY_SQL=Object.freeze({
@@ -70,7 +70,7 @@ function normalizedInventory(inventory){
   return {objects,columns,schemaVersion:inventory.schemaVersion??null};
 }
 const expectedV1Cache=new Map();
-export function expectedV1Schema(count,files=v1MigrationCatalog()){
+export function expectedSchema(count,files=migrationCatalog()){
   const key=files.map(file=>file.name).join('\n')+'\n'+count;
   if(expectedV1Cache.has(key))return expectedV1Cache.get(key);
   const db=new DatabaseSync(':memory:');
@@ -85,22 +85,22 @@ export function expectedV1Schema(count,files=v1MigrationCatalog()){
 const same=a=>JSON.stringify(a);
 
 // - fresh: no business objects; only explicit bootstrap-v1 may initialize it.
-// - managed-v1: official history starts at the frozen baseline, schema matches exactly.
-export function classifyV1Inventory(inventory,{files=v1MigrationCatalog()}={}){
+// - managed: official history starts at the frozen baseline, schema matches exactly.
+export function classifyInventory(inventory,{files=migrationCatalog()}={}){
   const raw=inventory.objects||[],actual=normalizedInventory(inventory);
   const tables=new Set(raw.filter(row=>row?.type==='table'&&!String(row.name).startsWith('sqlite_')).map(row=>String(row.name)));
   const rows=tables.has('d1_migrations')&&Array.isArray(inventory.migrations)?inventory.migrations:null;
   const names=rows?rows.map(row=>String(row.name||'')):[];
   if(names.length>0){
     const officialNames=files.map(file=>file.name);
-    if(names.length>files.length||!names.every((name,index)=>name===officialNames[index]))return {status:'unknown-history',applied:0,pending:null,allowed:false,message:'d1_migrations is not a strict ordered prefix of official V1 migrations'};
-    const expected=expectedV1Schema(names.length,files);
-    if(same(expected.objects)!==same(actual.objects))return {status:'schema-drift',applied:names.length,pending:null,allowed:false,message:'actual full schema does not match replay of official V1 migration prefix'};
+    if(names.length>files.length||!names.every((name,index)=>name===officialNames[index]))return {status:'unknown-history',applied:0,pending:null,allowed:false,message:'d1_migrations is not a strict ordered prefix of official migrations'};
+    const expected=expectedSchema(names.length,files);
+    if(same(expected.objects)!==same(actual.objects))return {status:'schema-drift',applied:names.length,pending:null,allowed:false,message:'actual full schema does not match replay of official migration prefix'};
     if((expected.schemaVersion??null)!==(inventory.schemaVersion??null))return {status:'marker-mismatch',applied:names.length,pending:null,allowed:false,message:`app_schema version ${inventory.schemaVersion??'<missing>'} does not match expected ${expected.schemaVersion??'<missing>'}`};
-    return {status:'managed-v1',applied:names.length,pending:files.slice(names.length).map(file=>file.name),allowed:true};
+    return {status:'managed',applied:names.length,pending:files.slice(names.length).map(file=>file.name),allowed:true};
   }
-  if(actual.objects.length===0)return {status:'fresh',applied:0,pending:files.map(file=>file.name),allowed:true,bootstrapOnly:true,message:'empty database: explicit bootstrap-v1 only; ordinary release will not initialize it'};
-  return {status:'unmanaged-legacy',applied:null,pending:null,allowed:false,message:'business schema without trustworthy official V1 history; manual inspection/restore only'};
+  if(actual.objects.length===0)return {status:'fresh',applied:0,pending:files.map(file=>file.name),allowed:true,bootstrapOnly:true,message:'empty database: explicit explicit bootstrap only; ordinary release will not initialize it'};
+  return {status:'unmanaged-legacy',applied:null,pending:null,allowed:false,message:'business schema without trustworthy official history; manual inspection/restore only'};
 }
 
 const readOnlyStep=(spec,query,name='inspect-db')=>({name,query,args:['d1','execute','DB',...spec.common,'--json','--command',INVENTORY_SQL[query]],capture:true});
@@ -117,8 +117,8 @@ function runStep(step,runner){
   if(result.status!==0){if(result.stderr)process.stderr.write(String(result.stderr).slice(0,2000));throw new Error(`V1 step ${step.name} failed with exit code ${result.status}`);}
   return result;
 }
-export function inspectV1(configArg,{runner=defaultRunner,legacyIds=LEGACY_DATABASE_IDS}={}){
-  const spec=typeof configArg==='string'?loadV1Target(configArg,{legacyIds}):configArg;
+export function inspectDatabase(configArg,{runner=defaultRunner,legacyIds=RETIRED_DATABASE_IDS}={}){
+  const spec=typeof configArg==='string'?loadTarget(configArg,{legacyIds}):configArg;
   const objects=parseWranglerRows(runStep(readOnlyStep(spec,'objects'),runner).stdout);
   const tables=new Set(objects.filter(row=>row.type==='table'&&!String(row.name).startsWith('sqlite_')).map(row=>String(row.name)));
   const migrations=tables.has('d1_migrations')?parseWranglerRows(runStep(readOnlyStep(spec,'migrations','inspect-migrations'),runner).stdout):null;
@@ -130,31 +130,31 @@ export function inspectV1(configArg,{runner=defaultRunner,legacyIds=LEGACY_DATAB
   // D1 remote forbids PRAGMA table_info. The full normalized CREATE SQL in
   // sqlite_schema already contains all column definitions and constraints.
   const inventory={objects,columns:[],migrations,schemaVersion};
-  return {inventory,classification:classifyV1Inventory(inventory)};
+  return {inventory,classification:classifyInventory(inventory)};
 }
-export function v1ReleasePlan(configArg){const spec=typeof configArg==='string'?loadV1Target(configArg):configArg;return [readOnlyStep(spec,'objects'),applyStep(spec),{name:'verify-schema'},deployStep(spec)];}
-export function v1BootstrapPlan(configArg){const spec=typeof configArg==='string'?loadV1Target(configArg):configArg;return [readOnlyStep(spec,'objects'),applyStep(spec),{name:'verify-schema'}];}
+export function releasePlan(configArg){const spec=typeof configArg==='string'?loadTarget(configArg):configArg;return [readOnlyStep(spec,'objects'),applyStep(spec),{name:'verify-schema'},deployStep(spec)];}
+export function bootstrapPlan(configArg){const spec=typeof configArg==='string'?loadTarget(configArg):configArg;return [readOnlyStep(spec,'objects'),applyStep(spec),{name:'verify-schema'}];}
 
-export function bootstrapV1(configArg,{runner=defaultRunner,legacyIds=LEGACY_DATABASE_IDS}={}){
-  const spec=loadV1Target(configArg,{legacyIds});
+export function bootstrapDatabase(configArg,{runner=defaultRunner,legacyIds=RETIRED_DATABASE_IDS}={}){
+  const spec=loadTarget(configArg,{legacyIds});
   verifyBaseline();
-  const before=inspectV1(spec,{runner});
+  const before=inspectDatabase(spec,{runner});
   if(before.classification.status!=='fresh')throw new Error(`V1 bootstrap blocked: ${before.classification.status}: ${before.classification.message||'target is not a fresh database'}`);
   runStep(applyStep(spec),runner);
-  const after=inspectV1(spec,{runner});
-  if(after.classification.status!=='managed-v1'||after.classification.pending.length)throw new Error('V1 bootstrap post-apply full schema verification failed');
-  return {ok:true,action:'bootstrap-v1',databaseId:spec.databaseId,schemaVersion:REQUIRED_SCHEMA_VERSION,preflight:before.classification,after:after.classification};
+  const after=inspectDatabase(spec,{runner});
+  if(after.classification.status!=='managed'||after.classification.pending.length)throw new Error('Bootstrap post-apply full schema verification failed');
+  return {ok:true,action:'bootstrap',databaseId:spec.databaseId,schemaVersion:REQUIRED_SCHEMA_VERSION,preflight:before.classification,after:after.classification};
 }
-export function runV1Release(configArg,{runner=defaultRunner,legacyIds=LEGACY_DATABASE_IDS}={}){
-  const spec=loadV1Target(configArg,{legacyIds});
+export function runRelease(configArg,{runner=defaultRunner,legacyIds=RETIRED_DATABASE_IDS}={}){
+  const spec=loadTarget(configArg,{legacyIds});
   verifyBaseline();
-  const before=inspectV1(spec,{runner});
-  if(before.classification.status!=='managed-v1')throw new Error(`V1 release blocked: ${before.classification.status}: ${before.classification.message||'ordinary release accepts only managed-v1; fresh needs explicit bootstrap'}`);
+  const before=inspectDatabase(spec,{runner});
+  if(before.classification.status!=='managed')throw new Error(`Release blocked: ${before.classification.status}: ${before.classification.message||'ordinary release accepts only managed; fresh needs explicit bootstrap'}`);
   runStep(applyStep(spec),runner);
-  const after=inspectV1(spec,{runner});
-  if(after.classification.status!=='managed-v1'||after.classification.pending.length)throw new Error('V1 release post-apply full schema verification failed; deploy blocked');
+  const after=inspectDatabase(spec,{runner});
+  if(after.classification.status!=='managed'||after.classification.pending.length)throw new Error('Release post-apply full schema verification failed; deploy blocked');
   runStep(deployStep(spec),runner);
-  return {ok:true,action:'release-v1',databaseId:spec.databaseId,schemaVersion:REQUIRED_SCHEMA_VERSION,preflight:before.classification,after:after.classification,steps:['inspect-db','apply-migrations','verify-schema','deploy']};
+  return {ok:true,action:'release',databaseId:spec.databaseId,schemaVersion:REQUIRED_SCHEMA_VERSION,preflight:before.classification,after:after.classification,steps:['inspect-db','apply-migrations','verify-schema','deploy']};
 }
 
 if(process.argv[1]&&pathToFileURL(path.resolve(process.argv[1])).href===import.meta.url){
@@ -163,12 +163,12 @@ if(process.argv[1]&&pathToFileURL(path.resolve(process.argv[1])).href===import.m
     if(command==='verify-local'){console.log(JSON.stringify(verifyBaseline(),null,2));}
     else{
       const configArg=args[args.indexOf('--config')+1];
-      if(command==='inspect')console.log(JSON.stringify(inspectV1(configArg).classification,null,2));
+      if(command==='inspect')console.log(JSON.stringify(inspectDatabase(configArg).classification,null,2));
       else if(command==='bootstrap'||command==='release'){
         if(!args.includes('--apply'))throw new Error(`${command} requires explicit --apply; inspect first`);
-        const result=command==='bootstrap'?bootstrapV1(configArg):runV1Release(configArg);
+        const result=command==='bootstrap'?bootstrapDatabase(configArg):runRelease(configArg);
         console.log(JSON.stringify(result,null,2));
-      }else throw new Error('usage: v1-database.mjs inspect|bootstrap|release --config <new-v1-config> [--apply]');
+      }else throw new Error('usage: database.mjs inspect|bootstrap|release --config <wrangler-config> [--apply]');
     }
   }catch(error){console.error(error?.message||error);process.exitCode=1;}
 }

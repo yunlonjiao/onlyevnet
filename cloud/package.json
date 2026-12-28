@@ -6,9 +6,9 @@
   "scripts": {
     "sync": "node ./scripts/sync-web.mjs",
     "check": "node ./scripts/sync-web.mjs && node ./scripts/check-config.mjs && node --check ./src/worker.js",
-    "db:inspect": "node ./scripts/v1-database.mjs inspect --config ./wrangler.jsonc",
+    "db:inspect": "node ./scripts/database.mjs inspect --config ./wrangler.jsonc",
     "db:schema:verify": "node ./scripts/db-baseline.mjs verify",
-    "deploy": "node ./scripts/v1-database.mjs release --config ./wrangler.jsonc --apply",
+    "deploy": "node ./scripts/database.mjs release --config ./wrangler.jsonc --apply",
     "dev": "node ./scripts/sync-web.mjs && wrangler dev",
     "measure:request-cost": "node ./scripts/measure-request-cost.mjs",
     "measure:r2-duplication": "node ./scripts/measure-r2-duplication.mjs"

@@ -7,8 +7,6 @@ import { requireUser } from '../auth/session.js';
 import { rateLimit } from '../auth/rate-limit.js';
 import { currentProjectId, projectCookie, emptyProjectCookie } from './access.js';
 import { seedProject } from './seed.js';
-import { mediaKeysFromValue } from '../media/keys.js';
-import { collectMediaFieldPaths, replaceStateAssetReferences } from '../media/asset-references.js';
 import { planDraftMediaObjectReferences } from '../media/model.js';
 
 
@@ -37,26 +35,6 @@ export async function createProject(req,env) {
   return json({ok:true,project,...(reused ? {reused:true} : {config})},reused ? 200 : 201,{'set-cookie':projectCookie(project.id)});
 }
 
-async function copyAssetResourcesForDuplicate(env,sourceProjectId,newProjectId,cfg,created){
-  const wanted=new Set(collectMediaFieldPaths(cfg).map(item=>item.key));
-  const sourceAssets=(await env.DB.prepare('SELECT * FROM assets WHERE project_id=?').bind(sourceProjectId).all()).results||[];
-  const allVariants=(await env.DB.prepare('SELECT v.* FROM asset_variants v JOIN assets a ON a.id=v.asset_id WHERE a.project_id=?').bind(sourceProjectId).all()).results||[];
-  const variantsByAsset=new Map();for(const row of allVariants){if(!variantsByAsset.has(row.asset_id))variantsByAsset.set(row.asset_id,[]);variantsByAsset.get(row.asset_id).push(row)}
-  const assetInserts=[],variantInserts=[],variantMedia=new Map(),nowCreated=created;
-  for(const row of sourceAssets){
-    const wantedVariants=(variantsByAsset.get(row.id)||[]).filter(variant=>wanted.has(variant.object_key));
-    if(!wanted.has(row.original_key)&&!wantedVariants.length)continue;
-    const newAssetId=id('asset');
-    assetInserts.push(env.DB.prepare('INSERT OR IGNORE INTO assets(id,project_id,content_hash,original_key,bytes,mime_type,width,height,status,variant_version,created_at) VALUES(?,?,?,?,?,?,?,?,?,?,?)').bind(newAssetId,newProjectId,row.content_hash,row.original_key,row.bytes,row.mime_type,row.width,row.height,row.status,row.variant_version,nowCreated));
-    for(const variant of wantedVariants){
-      variantInserts.push(env.DB.prepare('INSERT OR IGNORE INTO asset_variants(asset_id,width,format,variant_version,object_key,bytes,status,created_at,updated_at) VALUES(?,?,?,?,?,?,?,?,?)').bind(newAssetId,variant.width,variant.format,variant.variant_version,variant.object_key,variant.bytes,variant.status,nowCreated,nowCreated));
-      variantMedia.set(variant.object_key,variant.object_key);
-    }
-  }
-  const writes=[...assetInserts,...variantInserts,...[...variantMedia.keys()].map(key=>env.DB.prepare('INSERT OR IGNORE INTO project_media(project_id,object_key,created_at) VALUES(?,?,?)').bind(newProjectId,key,nowCreated))];
-  if(writes.length)await env.DB.batch(writes);
-  await replaceStateAssetReferences(env,{projectId:newProjectId,scope:'draft',scopeId:'current',state:cfg,createdAt:created});
-}
 const DUPLICATE_SOURCE_SQL = 'SELECT p.* FROM projects p LEFT JOIN project_state ps ON ps.project_id=p.id WHERE p.id=? AND p.user_id=? AND (ps.project_id IS NULL OR ps.deleted_at IS NULL)';
 async function loadDuplicateSource(req,env,pid){
   const user=await requireUser(req,env),source=await env.DB.prepare(DUPLICATE_SOURCE_SQL).bind(pid,user.id).first();
@@ -74,10 +52,9 @@ async function insertProjectCopy(env,{user,newId,name,cfg,created}){
     env.DB.prepare('INSERT INTO projects(id,user_id,name,config_json,created_at,updated_at) VALUES(?,?,?,?,?,?)').bind(newId,user.id,name,JSON.stringify(cfg),created,created),
     env.DB.prepare('INSERT INTO project_state(project_id,user_id,created_at,updated_at) VALUES(?,?,?,?)').bind(newId,user.id,created,created)
   ]);
-  const mediaStatements=[...mediaKeysFromValue(cfg)].map(key=>env.DB.prepare('INSERT OR IGNORE INTO project_media(project_id,object_key,created_at) VALUES(?,?,?)').bind(newId,key,created));
-  mediaStatements.push(...planDraftMediaObjectReferences(env,{
+  const mediaStatements=[...planDraftMediaObjectReferences(env,{
     projectId:newId,state:cfg,createdAt:created,guard:{sql:'EXISTS (SELECT 1 FROM projects WHERE id=? AND updated_at=?)',params:[newId,created]}
-  }));
+  })];
   if(mediaStatements.length)await env.DB.batch(mediaStatements);
 }
 async function rollbackProjectCopy(env,pid){
@@ -106,7 +83,6 @@ export async function duplicateProject(req,env,pid){
   if(requestKey){const existing=await claimCopyOperation(env,{userId:user.id,requestKey,targetId:newId,created});if(existing)return existing}
   try{
     await insertProjectCopy(env,{user,newId,name,cfg,created});
-    if(env.ASSET_REGISTRY==='1')await copyAssetResourcesForDuplicate(env,pid,newId,cfg,created);
   }catch(error){
     console.warn('[projects] duplicate failed',error?.message||error);
     const rolledBack=await rollbackProjectCopy(env,newId);

@@ -1,4 +1,3 @@
-import { pageMediaStatements } from './page-media.js';
 import { preparePage } from './page.js';
 import { json, publicUrl, publicUrlParts } from '../core/http.js';
 import { now, id } from '../core/ids.js';
@@ -13,7 +12,6 @@ import { releasePages } from './resources.js';
 
 import { MAX_SITE_HTML_BYTES, prepareStages, stageStatements } from './stages.js';
 import { RESERVED_SUBDOMAINS } from './host.js';
-import { planStateAssetReferences } from '../media/asset-references.js';
 import { htmlMediaObjectReferences, planMediaObjectReferencesForScope, planStageMediaObjectReferences } from '../media/model.js';
 export { MAX_SITE_HTML_BYTES };
 
@@ -118,7 +116,6 @@ async function publish(req, env, siteId) {
           .bind(project.id,targetId,user.id,time,time,project.id)
       );
     }
-    if (replacePage) statements.push(...pageMediaStatements(env,targetId,key,html));
     if (stages) {
       statements.push(...stageStatements(env,targetId,stages,project.id));
       statements.push(...planStageMediaObjectReferences(env,{projectId:project.id,siteId:targetId,stages,createdAt:time,guard:siteGuard}));
@@ -134,14 +131,6 @@ async function publish(req, env, siteId) {
       statements.push(...planMediaObjectReferencesForScope(env,{
         projectId:project.id,scope:'version',scopeId:archiveMeta.versionId,references:htmlMediaObjectReferences(previousHtml),createdAt:time,guard:versionGuard
       }));
-    }
-    if(env.ASSET_REGISTRY==='1'){
-      const publishedPlan=await planStateAssetReferences(env,{projectId:project.id,scope:'published',scopeId:targetId,state:JSON.parse(project.config_json),createdAt:time,guard:siteGuard});
-      statements.push(...publishedPlan.statements);
-      if(previousHtml){
-        const versionPlan=await planStateAssetReferences(env,{projectId:project.id,scope:'version',scopeId:archiveMeta.versionId,state:{html:previousHtml},createdAt:time,guard:{sql:'EXISTS (SELECT 1 FROM site_versions WHERE id=? AND site_id=?)',params:[archiveMeta.versionId,targetId]}});
-        statements.push(...versionPlan.statements);
-      }
     }
     statements.push(env.DB.prepare(`SELECT slug,title,size_bytes,status,last_viewed_at,updated_at,created_at FROM sites WHERE id=? AND ${ACTIVE_PROJECT_SQL}`).bind(targetId,project.id));
     const committed = await env.DB.batch(statements);

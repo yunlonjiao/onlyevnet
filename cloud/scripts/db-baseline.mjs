@@ -1,4 +1,4 @@
-// Offline tools for the frozen OnlyEvent V1 database baseline.
+// Offline tools for the frozen OnlyEvent database baseline.
 // This module never connects to Cloudflare. `verify` is read-only; `--write`
 // is a one-time generation helper and is never called by tests or deploy.
 import {readFileSync,writeFileSync,mkdirSync,readdirSync} from 'node:fs';
@@ -16,7 +16,7 @@ export const baselinePath=path.join(officialMigrationsDir,baselineName);
 export function deriveBaselineFromSchema(source,{provenance='316a754b' }={}){
   let sql=String(source).replace(/^\uFEFF/,'').replace(/\r\n/g,'\n');
   // These three statements only seed the media index for already-existing old
-  // rows. A fresh V1 database has no old rows; keeping them would make the
+  // rows. A fresh database has no old rows; keeping them would make the
   // baseline look like an upgrade script.
   const before=sql;
   sql=sql.replace(/^INSERT OR IGNORE INTO media_documents\b[\s\S]*?;\n/gm,'');
@@ -73,7 +73,7 @@ export function verifyBaseline({sql=readFileSync(baselinePath,'utf8')}={}){
   if(baseline.foreignKeys.length)errors.push('baseline foreign_key_check reported '+baseline.foreignKeys.length+' violations');
   if(baseline.marker!==FROZEN_BASELINE_VERSION)errors.push(`baseline marker ${baseline.marker} != frozen baseline ${FROZEN_BASELINE_VERSION}`);
   if(baseline.nonEmpty.length)errors.push('baseline seeded business rows: '+JSON.stringify(baseline.nonEmpty.slice(0,5)));
-  if(errors.length)throw new Error('V1 baseline verification failed:\n- '+errors.join('\n- '));
+  if(errors.length)throw new Error('Database baseline verification failed:\n- '+errors.join('\n- '));
   // The baseline is first-install only: repeating it must fail, not silently
   // no-op or reset app_schema.
   const repeated=new DatabaseSync(':memory:');
@@ -81,7 +81,7 @@ export function verifyBaseline({sql=readFileSync(baselinePath,'utf8')}={}){
     repeated.exec(sql);
     let failed=false;
     try{repeated.exec(sql)}catch{failed=true}
-    if(!failed)throw new Error('V1 baseline verification failed: a second execution unexpectedly succeeded');
+    if(!failed)throw new Error('Database baseline verification failed: a second execution unexpectedly succeeded');
   }finally{repeated.close()}
   return {ok:true,context:'offline node:sqlite only; no remote connection',marker:baseline.marker,tables:baseline.tables.length,indexes:baseline.tables.reduce((sum,table)=>sum+table.indexes.length,0),triggers:baseline.tables.reduce((sum,table)=>sum+table.triggers.length,0),views:baseline.views.length};
 }
@@ -93,7 +93,7 @@ if(process.argv[1]&&pathToFileURL(path.resolve(process.argv[1])).href===import.m
       const source=readFileSync(path.join(cloudDir,'schema.sql'),'utf8');
       const output=deriveBaselineFromSchema(source,{provenance:process.argv.find(arg=>arg.startsWith('--provenance='))?.slice(13)||'316a754b'});
       writeFileSync(baselinePath,output,{encoding:'utf8',flag:'wx'});
-      console.log('wrote frozen V1 baseline: '+path.relative(cloudDir,baselinePath));
+      console.log('wrote frozen baseline: '+path.relative(cloudDir,baselinePath));
     }else{
       console.log(JSON.stringify(verifyBaseline(),null,2));
     }

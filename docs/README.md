@@ -11,7 +11,7 @@
 - [开发约定](../CONTRIBUTING.md)
 - [模块依赖约定](../DEPENDENCIES.md)
 - [后端与前端模块边界](frontend-modules.md)
-- [当前完整架构与阶段状态](v1-baseline/architecture.md)
+- [当前完整架构与阶段状态](database-baseline/architecture.md)
 
 ## 当前文档
 
@@ -29,11 +29,11 @@
 
 ## 正式 V1 基线
 
-- [V1 说明与执行顺序](v1-baseline/README.md)
-- [正式架构目标](v1-baseline/architecture.md)
-- [保留与淘汰清单](v1-baseline/keep-retire.md)
-- [数据迁移方案](v1-baseline/data-migration.md)
-- [2026-12-28 对照审查与范围冻结](v1-baseline/targeted-review-2026-12-28.md)
+- [V1 说明与执行顺序](database-baseline/README.md)
+- [正式架构目标](database-baseline/architecture.md)
+- [保留与淘汰清单](database-baseline/keep-retire.md)
+- [数据迁移方案](database-baseline/data-migration.md)
+- [2026-12-28 对照审查与范围冻结](database-baseline/targeted-review-2026-12-28.md)
 
 ## 仓库根目录的当前契约
 

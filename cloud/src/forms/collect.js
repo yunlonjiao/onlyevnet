@@ -69,10 +69,7 @@ export async function collectImage(req,env,token){
   const key='uploads/collect/'+f.project_id+'/'+crypto.randomUUID()+'.'+image.ext;
   await env.SITES.put(key,bytes,{httpMetadata:{contentType:image.mime},customMetadata:{project:f.project_id,source:'collect'}});
   const at=now();
-  await env.DB.batch([
-    env.DB.prepare('INSERT OR IGNORE INTO project_media(project_id,object_key,created_at) VALUES(?,?,?)').bind(f.project_id,key,at),
-    mediaObjectUpsertStatement(env,{objectKey:key,kind:'collect',bytes:bytes.byteLength,mime:image.mime,at})
-  ]);
+  await mediaObjectUpsertStatement(env,{objectKey:key,kind:'collect',projectId:f.project_id,bytes:bytes.byteLength,mime:image.mime,at}).run();
   return json({ok:true,url:'/media/'+key},201);
 }
 export async function collectSubmit(req,env,token){

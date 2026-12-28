@@ -3,7 +3,6 @@ import { now } from '../core/ids.js';
 import { requireUser, authUser } from '../auth/session.js';
 import { rateLimit } from '../auth/rate-limit.js';
 import { projectFor, projectWithAccess } from '../projects/access.js';
-import { createOrReuseAsset, findAssetByContent, imageDigest } from './assets.js';
 import { isMediaKey } from './keys.js';
 import { mediaObjectUpsertStatement } from './model.js';
 
@@ -50,25 +49,9 @@ async function putOriginalImage(env, { ownerId, projectId, mime, bytes, ext }) {
   return key;
 }
 
-async function rememberProjectMedia(env, projectId, key, { kind='original', contentHash=null, bytes=0, mime=null }={}) {
+async function rememberProjectMedia(env, projectId, key, { kind='original', bytes=0, mime=null }={}) {
   const at=now();
-  await env.DB.batch([
-    env.DB.prepare('INSERT OR IGNORE INTO project_media(project_id,object_key,created_at) VALUES(?,?,?)')
-      .bind(projectId, key, at),
-    mediaObjectUpsertStatement(env,{objectKey:key,kind,contentHash,bytes,mime,at})
-  ]);
-}
-
-async function registerUploadedAsset(env, { projectId, key, hash, bytes, mime }) {
-  return createOrReuseAsset(env, {
-    id: 'asset-' + crypto.randomUUID(),
-    projectId,
-    contentHash: hash,
-    originalKey: key,
-    bytes: bytes.byteLength,
-    mimeType: mime,
-    createdAt: now()
-  });
+  await mediaObjectUpsertStatement(env,{objectKey:key,kind,projectId,bytes,mime,at}).run();
 }
 
 export async function uploadImage(req, env) {
@@ -84,23 +67,8 @@ export async function uploadImage(req, env) {
   const image=sniffImageType(bytes);
   if(!image)return json({ok:false,error:'文件内容不是受支持的 JPG、PNG、WebP 或 GIF 图片'},415);
   const {ext,mime}=image;
-  const hash = env.ASSET_REGISTRY === '1' ? await imageDigest(new Uint8Array(bytes)) : null;
-
-  if (hash) {
-    const existing = await findAssetByContent(env, project.id, hash);
-    if (existing) {
-      await mediaObjectUpsertStatement(env,{objectKey:existing.originalKey,kind:'original',contentHash:existing.contentHash||hash,bytes:existing.bytes||0,mime:existing.mimeType||mime,at:now()}).run();
-      return json({ ok: true, url: `/media/${existing.originalKey}`, assetId: existing.id, deduped: true }, 201);
-    }
-  }
-
   const key = await putOriginalImage(env, { ownerId: user.id, projectId: project.id, mime, bytes, ext });
-  await rememberProjectMedia(env, project.id, key, { kind:'original', contentHash:hash, bytes:bytes.byteLength, mime });
-
-  if (hash) {
-    const asset = await registerUploadedAsset(env, { projectId: project.id, key, hash, bytes, mime });
-    return json({ ok: true, url: `/media/${key}`, assetId: asset.id }, 201);
-  }
+  await rememberProjectMedia(env, project.id, key, { kind:'original', bytes:bytes.byteLength, mime });
   return json({ ok: true, url: `/media/${key}` }, 201);
 }
 
@@ -108,15 +76,13 @@ export async function serveMedia(req, env, key) {
   if (!isMediaKey(key)) return new Response('Not found', { status: 404 });
   let privateAccess = false;
   if (env.MEDIA_DRAFT_ACCESS === '1') {
-    const published = await env.DB.prepare("SELECT 1 AS ok FROM page_media pm JOIN sites s ON s.id=pm.site_id WHERE pm.object_key=? AND s.status='active' LIMIT 1").bind(key).first();
+    const published = await env.DB.prepare("SELECT 1 AS ok FROM media_object_references r JOIN sites s ON r.scope='published' AND r.scope_id=s.id WHERE r.object_key=? AND s.status='active' LIMIT 1").bind(key).first();
     if (!published) {
       const user = await authUser(req, env);
       if (!user) return new Response('Not found', { status: 404 });
-      let projectId = '';
-      for (const query of ['SELECT project_id FROM project_media WHERE object_key=? LIMIT 1', 'SELECT project_id FROM assets WHERE original_key=? LIMIT 1', 'SELECT a.project_id FROM asset_variants v JOIN assets a ON a.id=v.asset_id WHERE v.object_key=? LIMIT 1']) {
-        const row = await env.DB.prepare(query).bind(key).first();
-        if (row?.project_id) { projectId = row.project_id; break; }
-      }
+      const owner = await env.DB.prepare('SELECT project_id FROM media_objects WHERE object_key=?').bind(key).first();
+      const ref = owner?.project_id ? null : await env.DB.prepare('SELECT project_id FROM media_object_references WHERE object_key=? LIMIT 1').bind(key).first();
+      const projectId = owner?.project_id || ref?.project_id || '';
       if (!projectId || !await projectWithAccess(env, user, projectId)) return new Response('Not found', { status: 404 });
       privateAccess = true;
     }
