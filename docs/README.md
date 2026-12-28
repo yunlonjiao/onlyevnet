@@ -1,6 +1,8 @@
 # OnlyEvent 文档入口
 
-这是当前源码的阅读地图。历史重构日志保留用于追溯，不是上手必读。
+这里只保留当前有效文档。历史评审报告、阶段审计、截图与旧原型已移出仓库，保存在本地
+`C:\Users\32224\Documents\OnlyEvent-archive\2026-12-28-docs-cleanup\`，其中 `manifest.json`
+记录原始路径与 SHA-256；它们不再作为当前规范。
 
 ## 开始
 
@@ -8,46 +10,38 @@
 - [当前架构规范](../ARCHITECTURE.md)
 - [开发约定](../CONTRIBUTING.md)
 - [模块依赖约定](../DEPENDENCIES.md)
-- [当前架构索引](onlyevent-architecture-current-2026-12-23.md)
+- [后端与前端模块边界](frontend-modules.md)
+- [当前完整架构与阶段状态](v1-baseline/architecture.md)
 
-## 架构与数据
+## 当前文档
 
-- [项目数据字段审计](project-state-visitor-snapshot-audit-2026-12-23.md)
-- [游客嵌套数据边界](visitor-nested-data-boundary-2026-12-23.md)
-- [媒体生命周期审计](media-lifecycle-audit-2026-12-23.md)
-- [媒体生命周期后续复核](media-lifecycle-followup-2026-12-23.md)
-- [报名与征集业务复审](registration-collection-business-review-2026-12-23.md)
-- [架构美学 Phase 41A](architecture-aesthetics-phase41-audit-2026-12-24.md)
-- [架构美学 Phase 42–44](architecture-aesthetics-phase42-44-audit-2026-12-24.md)
-- [架构美学 Phase 45–46](architecture-aesthetics-phase45-46-audit-2026-12-24.md)
-
-## 模板与视觉
-
+- [Cloudflare 部署与数据库发布说明](cloudflare-worker-deploy.md)
+- [环境与开关状态](ENVIRONMENTS.md)
+- [维护入口：边界、验证、数据、恢复](MAINTENANCE.md)
+- [媒体与数据保留政策](media-policy.md)
+- [媒体生命周期审计 CLI](media-lifecycle-audit-cli.md)
+- [报名提交重试确认](signup-retry-confirmation.md)
+- [游客运行时说明](visitor-runtime.md)
 - [模板开发参考](template-references.md)
-- [动画审计](animation-audit-2026-12-23.md)
-- [跨浏览器验证记录](cross-browser-verification-2026-12-23.md)
+- [可编辑项目备份设计](editable-project-backup-design-2026-12-26.md)
+- [内容治理与历史保留政策设计](content-governance-history-policy-design-2026-12-24.md)
+- [测试策略](testing-strategy.md)
+- [界面修复流程](UI-FIX-SOP.md)
 
-## 验证与工程
+## 正式 V1 基线
 
-- [质量检查入口](../quality/package.json)
-- [测试体系与构建记录](onlyevent-architecture-review-2026-12-23.md)
-- [动画/CLS/对象契约验收索引](onlyevent-architecture-closing-2026-12-19.md)
+- [V1 说明与执行顺序](v1-baseline/README.md)
+- [正式架构目标](v1-baseline/architecture.md)
+- [保留与淘汰清单](v1-baseline/keep-retire.md)
+- [数据迁移方案](v1-baseline/data-migration.md)
+- [2026-12-28 对照审查与范围冻结](v1-baseline/targeted-review-2026-12-28.md)
 
-## 部署
+## 仓库根目录的当前契约
 
-- [Cloudflare Worker 部署说明](cloudflare-worker-deploy.md)
-- [GitHub delivery workflow](github-delivery-workflow-2026-12-24.md)
-- [Recovery baseline checkpoint](release-baseline-2026-12-24.md)
-- [Round68 工程质量与 staging 准备](round68-engineering-2026-12-26.md)
-- [分层测试策略](testing-strategy.md)
-- [维护入口（当前系统边界/验证/数据/恢复/决策）](MAINTENANCE.md)
+- [渲染与内容契约](../content-rendering-contract.md)
+- [IP-ONLY 模板功能契约](../ip-only-functional-contract.md)
+- [模板 QA 清单](../template-qa-checklist.md)
+- [动效资源](../motion-resources.md)
+- [设计参考](../design-references.md)
 
-## History / Archive
-
-以下为历史评审/复盘资料，保留原文用于追溯，不是当前规范：
-
-- [第三阶段收口日志](onlyevent-architecture-closing-2026-12-19.md)
-- [第三阶段最终评审](onlyevent-architecture-review-2026-12-23.md)
-- [早期最终评审](onlyevent-architecture-final-review-2026-12-22.md)
-- [交接评审](onlyevent-handover-review.md)
-- [历史报告归档索引](archive/README.md)：已迁入9份根目录早期评审/交接报告，以及2份被新实测取代的阶段性性能/验收报告；归档内容不是当前规范。
+旧架构/数据快照、Round 记录、安全与性能审计、阶段 UI 截图、离线原型不再保留在当前源码树中；需要查历史时使用仓库外归档清单。
