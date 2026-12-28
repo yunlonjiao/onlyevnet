@@ -14,6 +14,7 @@ import { releasePages } from './resources.js';
 import { MAX_SITE_HTML_BYTES, prepareStages, stageStatements } from './stages.js';
 import { RESERVED_SUBDOMAINS } from './host.js';
 import { planStateAssetReferences } from '../media/asset-references.js';
+import { htmlMediaObjectReferences, planMediaObjectReferencesForScope } from '../media/model.js';
 export { MAX_SITE_HTML_BYTES };
 
 export function absoluteSocialMetadata(html,siteUrl,assetBase=siteUrl){
@@ -83,8 +84,14 @@ async function publish(req, env, siteId) {
     }
 
     const time = now();
+    const siteGuard={sql:"EXISTS (SELECT 1 FROM sites WHERE id=? AND updated_at=? AND object_key=? AND status='active')",params:[targetId,time,key]};
     const archiveMeta={};
     const statements = replacePage || stages ? archiveStatements(env,current,project.id,archiveMeta) : [];
+    let previousHtml='';
+    if(archiveMeta.versionId&&current?.object_key){
+      const previous=await env.SITES.get(current.object_key);
+      if(previous)previousHtml=await previous.text();
+    }
     if (current) {
       const rename = slug !== current.slug;
       if (rename) {
@@ -114,16 +121,23 @@ async function publish(req, env, siteId) {
     if (replacePage) statements.push(...pageMediaStatements(env,targetId,key,html));
     if (stages) statements.push(...stageStatements(env,targetId,stages,project.id));
     statements.push(...await publicationStatements(env,project,targetId,publicUrlParts(env,req),time,replacePage));
+    if(replacePage){
+      statements.push(...planMediaObjectReferencesForScope(env,{
+        projectId:project.id,scope:'published',scopeId:targetId,references:htmlMediaObjectReferences(html),createdAt:time,guard:siteGuard
+      }));
+    }
+    if(previousHtml){
+      const versionGuard={sql:'EXISTS (SELECT 1 FROM site_versions WHERE id=? AND site_id=?)',params:[archiveMeta.versionId,targetId]};
+      statements.push(...planMediaObjectReferencesForScope(env,{
+        projectId:project.id,scope:'version',scopeId:archiveMeta.versionId,references:htmlMediaObjectReferences(previousHtml),createdAt:time,guard:versionGuard
+      }));
+    }
     if(env.ASSET_REGISTRY==='1'){
-      const siteGuard={sql:"EXISTS (SELECT 1 FROM sites WHERE id=? AND updated_at=? AND object_key=? AND status='active')",params:[targetId,time,key]};
       const publishedPlan=await planStateAssetReferences(env,{projectId:project.id,scope:'published',scopeId:targetId,state:JSON.parse(project.config_json),createdAt:time,guard:siteGuard});
       statements.push(...publishedPlan.statements);
-      if(archiveMeta.versionId&&current?.object_key){
-        const previous=await env.SITES.get(current.object_key);
-        if(previous){
-          const versionPlan=await planStateAssetReferences(env,{projectId:project.id,scope:'version',scopeId:archiveMeta.versionId,state:{html:await previous.text()},createdAt:time,guard:{sql:'EXISTS (SELECT 1 FROM site_versions WHERE id=? AND site_id=?)',params:[archiveMeta.versionId,targetId]}});
-          statements.push(...versionPlan.statements);
-        }
+      if(previousHtml){
+        const versionPlan=await planStateAssetReferences(env,{projectId:project.id,scope:'version',scopeId:archiveMeta.versionId,state:{html:previousHtml},createdAt:time,guard:{sql:'EXISTS (SELECT 1 FROM site_versions WHERE id=? AND site_id=?)',params:[archiveMeta.versionId,targetId]}});
+        statements.push(...versionPlan.statements);
       }
     }
     statements.push(env.DB.prepare(`SELECT slug,title,size_bytes,status,last_viewed_at,updated_at,created_at FROM sites WHERE id=? AND ${ACTIVE_PROJECT_SQL}`).bind(targetId,project.id));

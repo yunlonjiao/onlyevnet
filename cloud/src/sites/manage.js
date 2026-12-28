@@ -11,6 +11,7 @@ import { scheduleMediaRelease } from '../media/cleanup.js';
 import { planStateAssetReferences } from '../media/asset-references.js';
 import { releaseDraftUnreferencedMedia } from '../media/project-media.js';
 import { runPostCommit } from '../core/maintenance.js';
+import { htmlMediaObjectReferences, planMediaObjectReferencesForScope } from '../media/model.js';
 
 export async function listSiteVersions(req,env,siteId){
   const u=await requireUser(req,env),p=await projectFor(req,env,u),site=p?await currentProjectSite(req,env,u,p):null;
@@ -27,12 +28,14 @@ export async function rollbackSite(req,env,siteId,versionId){
   if(!ver)return json({ok:false,error:'历史版本不存在'},404);
   const obj=await env.SITES.get(ver.object_key);
   if(!obj)return json({ok:false,error:'历史版本文件不存在'},404);
+  const targetHtml=await obj.text();
   const key = 'sites/' + siteId + '/' + id('page') + '.html';
   const {results:stages} = await env.DB.prepare('SELECT at,object_key FROM site_version_stages WHERE version_id=? ORDER BY idx').bind(versionId).all();
   const t=now();
+  const siteGuard={sql:"EXISTS (SELECT 1 FROM sites WHERE id=? AND updated_at=? AND object_key=? AND status='active')",params:[siteId,t,key]};
   const rollbackArchive={};
   try{
-    await env.SITES.put(key,obj.body,{httpMetadata:{contentType:'text/html; charset=utf-8'},customMetadata:{owner:u.id,slug:site.slug,project:p.id}});
+    await env.SITES.put(key,targetHtml,{httpMetadata:{contentType:'text/html; charset=utf-8'},customMetadata:{owner:u.id,slug:site.slug,project:p.id}});
     // The rollback writes the same lifecycle-sensitive rows as a publish. Every
     // statement is conditional on the project still being live at commit time.
     const siteUpdate=env.DB.prepare(`UPDATE sites SET object_key=?,size_bytes=?,status='active',removed_at=NULL,last_viewed_at=?,updated_at=? WHERE id=? AND ${ACTIVE_PROJECT_SQL} RETURNING id`)
@@ -48,10 +51,21 @@ export async function rollbackSite(req,env,siteId,versionId){
         .bind(t,t,p.id,u.id,p.id),
       env.DB.prepare(`INSERT INTO project_publications(project_id,draft_version) SELECT ?,? FROM sites WHERE id=? AND ${ACTIVE_PROJECT_SQL} ON CONFLICT(project_id) DO UPDATE SET draft_version=excluded.draft_version`).bind(p.id,'',siteId,p.id)
     ];
-    if(env.ASSET_REGISTRY==='1'&&rollbackArchive.versionId&&site.object_key){
+    statements.push(...planMediaObjectReferencesForScope(env,{
+      projectId:p.id,scope:'published',scopeId:siteId,references:htmlMediaObjectReferences(targetHtml),createdAt:t,guard:siteGuard
+    }));
+    let previousHtml='';
+    if(rollbackArchive.versionId&&site.object_key){
       const previous=await env.SITES.get(site.object_key);
-      if(previous){
-        const versionPlan=await planStateAssetReferences(env,{projectId:p.id,scope:'version',scopeId:rollbackArchive.versionId,state:{html:await previous.text()},createdAt:t,guard:{sql:'EXISTS (SELECT 1 FROM site_versions WHERE id=? AND site_id=?)',params:[rollbackArchive.versionId,siteId]}});
+      if(previous)previousHtml=await previous.text();
+    }
+    if(previousHtml){
+      const versionGuard={sql:'EXISTS (SELECT 1 FROM site_versions WHERE id=? AND site_id=?)',params:[rollbackArchive.versionId,siteId]};
+      statements.push(...planMediaObjectReferencesForScope(env,{
+        projectId:p.id,scope:'version',scopeId:rollbackArchive.versionId,references:htmlMediaObjectReferences(previousHtml),createdAt:t,guard:versionGuard
+      }));
+      if(env.ASSET_REGISTRY==='1'){
+        const versionPlan=await planStateAssetReferences(env,{projectId:p.id,scope:'version',scopeId:rollbackArchive.versionId,state:{html:previousHtml},createdAt:t,guard:versionGuard});
         statements.push(...versionPlan.statements);
       }
     }
@@ -80,12 +94,14 @@ export async function deleteSite(req,env,siteId){
     env.DB.prepare("DELETE FROM asset_references WHERE project_id=? AND scope='published' AND scope_id=?").bind(p.id,siteId),
     env.DB.prepare("DELETE FROM asset_references WHERE project_id=? AND scope='version' AND scope_id IN (SELECT id FROM site_versions WHERE site_id=?)").bind(p.id,siteId)
   ]:[];
+  const shadowRefs=env.DB.prepare("DELETE FROM media_object_references WHERE project_id=? AND ((scope='published' AND scope_id=?) OR (scope='version' AND scope_id IN (SELECT id FROM site_versions WHERE site_id=?)))").bind(p.id,siteId,siteId);
   const batchResults=await env.DB.batch([...lifecycleAssetRefs,
+    shadowRefs,
     ...removeSiteStatements(env,siteId,u.id),
     env.DB.prepare('DELETE FROM project_publications WHERE project_id=?').bind(p.id),
     env.DB.prepare("UPDATE projects SET config_json=json_set(config_json,'$.visitorSiteUrl','') WHERE id=? AND user_id=?").bind(p.id,u.id),
     env.DB.prepare('UPDATE project_state SET published_at=NULL,published_config_json=NULL,updated_at=? WHERE project_id=? AND user_id=?').bind(t,p.id,u.id)]);
-  const pages=batchResults[lifecycleAssetRefs.length];
+  const pages=batchResults[lifecycleAssetRefs.length+1];
   // The site (including its history) is already gone. Media/page maintenance
   // tasks are independent: each is attempted and failures are returned as
   // degraded maintenance, never as a false 500.

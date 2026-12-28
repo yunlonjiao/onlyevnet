@@ -84,3 +84,47 @@ test('V1 runtime metadata: failure while writing new draft references rolls back
   assert.equal(retried.status,200,JSON.stringify(retried.data));
   assert.equal((await env.DB.prepare('SELECT COUNT(*) AS n FROM media_object_references WHERE project_id=?').bind(project).first()).n,2);
 });
+
+test('V1 runtime metadata: publish, archive, rollback and history trim maintain actual published/version HTML references',async()=>{
+  const env=createEnv(),{token}=await signUp(env,'media-page-ref-owner'),project=await newProject(env,token,'Media page refs');
+  const first=await upload(env,token,project,[71,73,70,56,57,97,31]),second=await upload(env,token,project,[71,73,70,56,57,97,32]);
+  const initial=(await call(env,'/api/config',{token,project})).data;
+  assert.equal((await call(env,'/api/config',{method:'PUT',token,project,body:{baseVersion:initial.version,config:{...initial.config,cover:first.url}}})).status,200);
+  const oldHtml='<img src="'+first.url+'"><img src="'+second.url+'"><img src="'+first.url+'">';
+  const created=await call(env,'/api/sites',{method:'POST',token,project,body:{slug:'media-page-refs',html:oldHtml}});
+  assert.equal(created.status,201,JSON.stringify(created.data));const site='/api/sites/'+created.data.site.id;
+  const refs=async(scope,scopeId)=> (await env.DB.prepare('SELECT owner_kind,owner_path,occurrence,object_key FROM media_object_references WHERE project_id=? AND scope=? AND scope_id=? ORDER BY occurrence').bind(project,scope,scopeId).all()).results;
+  assert.deepEqual((await refs('published',created.data.site.id)).map(row=>[row.owner_kind,row.owner_path,row.occurrence,row.object_key]),[
+    ['html','html',0,first.key],['html','html',1,second.key],['html','html',2,first.key]
+  ]);
+
+  const newHtml='<img src="'+second.url+'">';
+  const updated=await call(env,site,{method:'PUT',token,project,body:{html:newHtml,stages:[]}});
+  assert.equal(updated.status,200,JSON.stringify(updated.data));
+  const versions=(await call(env,site+'/versions',{token,project})).data.versions;
+  assert.ok(versions.length>=1);
+  const archivedId=versions[0].id;
+  assert.deepEqual((await refs('version',archivedId)).map(row=>row.object_key),[first.key,second.key,first.key]);
+  assert.deepEqual((await refs('published',created.data.site.id)).map(row=>row.object_key),[second.key]);
+
+  const rolled=await call(env,site+'/rollback/'+archivedId,{method:'POST',token,project,body:{}});
+  assert.equal(rolled.status,200,JSON.stringify(rolled.data));
+  assert.deepEqual((await refs('published',created.data.site.id)).map(row=>row.object_key),[first.key,second.key,first.key],'rollback rebuilds current published refs from restored actual HTML');
+  const latest=await env.DB.prepare('SELECT id FROM site_versions WHERE site_id=? ORDER BY created_at DESC,rowid DESC LIMIT 1').bind(created.data.site.id).first();
+  assert.deepEqual((await refs('version',latest.id)).map(row=>row.object_key),[second.key],'rollback archives the displaced current page with its own refs');
+
+  for(let i=0;i<6;i++){
+    const response=await call(env,site,{method:'PUT',token,project,body:{html:'<img src="'+second.url+'">edition '+i,stages:[]}});
+    assert.equal(response.status,200,JSON.stringify(response.data));
+  }
+  const orphaned=await env.DB.prepare("SELECT COUNT(*) AS n FROM media_object_references r WHERE r.scope='version' AND NOT EXISTS(SELECT 1 FROM site_versions v WHERE v.id=r.scope_id)").first();
+  assert.equal(orphaned.n,0,'trimming history removes corresponding version references');
+  const remaining=await env.DB.prepare("SELECT COUNT(DISTINCT scope_id) AS n FROM media_object_references WHERE project_id=? AND scope='version'").bind(project).first();
+  const versionsNow=await env.DB.prepare('SELECT COUNT(*) AS n FROM site_versions WHERE site_id=?').bind(created.data.site.id).first();
+  assert.equal(remaining.n,versionsNow.n);assert.equal(versionsNow.n,5);
+  assert.deepEqual((await refs('published',created.data.site.id)).map(row=>row.object_key),[second.key]);
+  const removed=await call(env,site,{method:'DELETE',token,project});
+  assert.equal(removed.status,200,JSON.stringify(removed.data));
+  const leftover=await env.DB.prepare("SELECT COUNT(*) AS n FROM media_object_references WHERE project_id=? AND scope IN ('published','version')").bind(project).first();
+  assert.equal(leftover.n,0,'deleting the site removes its online and history shadow references');
+});

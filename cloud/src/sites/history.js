@@ -49,7 +49,8 @@ export async function trimHistory(env,siteId) {
   const ids = JSON.stringify(results.map(version => version.id));
   const statements=[
     env.DB.prepare('DELETE FROM site_version_stages WHERE version_id IN (SELECT value FROM json_each(?)) RETURNING object_key').bind(ids),
-    env.DB.prepare('DELETE FROM site_versions WHERE id IN (SELECT value FROM json_each(?)) RETURNING object_key').bind(ids)
+    env.DB.prepare('DELETE FROM site_versions WHERE id IN (SELECT value FROM json_each(?)) RETURNING object_key').bind(ids),
+    env.DB.prepare("DELETE FROM media_object_references WHERE scope='version' AND scope_id IN (SELECT value FROM json_each(?))").bind(ids)
   ];
   if(env.ASSET_REGISTRY==='1')statements.push(env.DB.prepare("DELETE FROM asset_references WHERE scope='version' AND scope_id IN (SELECT value FROM json_each(?))").bind(ids));
   const [stages,pages] = await env.DB.batch(statements);

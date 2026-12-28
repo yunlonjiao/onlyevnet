@@ -37,27 +37,39 @@ export function draftMediaObjectReferences(config) {
   return out;
 }
 
-// Append draft reference maintenance to the same D1 batch as the guarded draft
-// update. Only already-registered physical objects are referenced (FK-safe);
-// unknown/old keys are skipped so this shadow index never invents ownership.
-export function planDraftMediaObjectReferences(env, { projectId, scopeId = 'current', state, createdAt, guard }) {
-  const desired = draftMediaObjectReferences(state);
+export function htmlMediaObjectReferences(html, { ownerKind = 'html', ownerPath = 'html' } = {}) {
+  return collectMediaOccurrences(String(html || '')).map((match, occurrence) => ({
+    ownerKind, ownerPath, occurrence, objectKey: match.key
+  }));
+}
+
+// Replace one scope's shadow references in the same guarded D1 batch as the
+// owning business change. Only already-registered physical objects are
+// referenced; unknown/old keys are skipped so this never invents ownership.
+export function planMediaObjectReferencesForScope(env, { projectId, scope, scopeId, references, createdAt, guard }) {
+  const desired = references;
   const statements = [
     env.DB.prepare(
-      "DELETE FROM media_object_references WHERE project_id=? AND scope='draft' AND scope_id=? AND " + guard.sql
-    ).bind(projectId, scopeId, ...guard.params)
+      "DELETE FROM media_object_references WHERE project_id=? AND scope=? AND scope_id=? AND " + guard.sql
+    ).bind(projectId, scope, scopeId, ...guard.params)
   ];
   if (desired.length) {
     statements.push(env.DB.prepare(`INSERT INTO media_object_references
       (project_id,scope,scope_id,owner_kind,owner_path,occurrence,object_key,created_at)
-      SELECT ?, 'draft', ?, json_extract(d.value,'$.ownerKind'), json_extract(d.value,'$.ownerPath'),
+      SELECT ?, ?, ?, json_extract(d.value,'$.ownerKind'), json_extract(d.value,'$.ownerPath'),
         CAST(json_extract(d.value,'$.occurrence') AS INTEGER), json_extract(d.value,'$.objectKey'), ?
       FROM json_each(?) AS d
       WHERE EXISTS (SELECT 1 FROM media_objects mo WHERE mo.object_key=json_extract(d.value,'$.objectKey'))
         AND ${guard.sql}
       ON CONFLICT(project_id,scope,scope_id,owner_kind,owner_path,occurrence)
       DO UPDATE SET object_key=excluded.object_key,created_at=excluded.created_at`)
-      .bind(projectId, scopeId, createdAt, JSON.stringify(desired), ...guard.params));
+      .bind(projectId, scope, scopeId, createdAt, JSON.stringify(desired), ...guard.params));
   }
   return statements;
+}
+
+export function planDraftMediaObjectReferences(env, { projectId, scopeId = 'current', state, createdAt, guard }) {
+  return planMediaObjectReferencesForScope(env, {
+    projectId, scope:'draft', scopeId, references:draftMediaObjectReferences(state), createdAt, guard
+  });
 }
