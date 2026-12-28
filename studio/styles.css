@@ -2039,6 +2039,7 @@ body.m-native-open{overflow:hidden}
   background:#eef3f8;color:transparent;font-size:0;line-height:normal;text-indent:0;overflow:visible;
   display:flex;align-items:center;justify-content:center;box-shadow:none;position:relative
 }
+#mNativeApp .inspector-body .mn-media-row:not(:has(img)) button.media-action-upload::after{content:none;display:none}
 #mNativeApp .mn-fields{display:flex;flex-direction:column;gap:12px;width:100%;margin:0}
 #mNativeApp .mn-fields>label,#mNativeApp .inspector-body .mn-fields>label,#mNativeApp .inspector-body>label.oe-inspector-row{display:grid;grid-template-columns:minmax(0,1fr);gap:6px;width:100%;min-height:80px;margin:0;padding:12px 14px;background:#fff;border:0;border-radius:14px;box-shadow:0 1px 4px #1a1a2e10}
 #mNativeApp .mn-reference-panel{width:100%;margin:0;padding:12px 14px;background:#fff;border:0;border-radius:14px;box-shadow:0 1px 4px #1a1a2e10}
