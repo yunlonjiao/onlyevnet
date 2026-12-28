@@ -1,5 +1,5 @@
 import { json } from '../core/http.js';
-import { requireUser, logout, exchangeLegacySession, retireLegacySession } from '../auth/session.js';
+import { requireUser, logout } from '../auth/session.js';
 import { register, login, recoverAccount, rotateRecoveryCode, changePassword, deleteAccount } from '../auth/account.js';
 import { registerEmail, verifyEmail, requestEmailReset, resetEmailPassword, updateAccountEmail, resendVerificationEmail } from '../auth/email-account.js';
 import { accountStatus, sessionInfo } from '../auth/status.js';
@@ -46,8 +46,6 @@ const endpoints = new Map(Object.entries({
   '/api/account/password': {POST:changePassword},
   '/api/account/delete': {POST:deleteAccount},
   '/api/logout': {POST:logout},
-  '/api/session/exchange': {POST:exchangeLegacySession},
-  '/api/session/retire-legacy': {POST:retireLegacySession},
   '/api/auth/logout': {POST:logout},
   '/api/me': {GET:currentUser},
   '/api/session': {GET:sessionInfo},

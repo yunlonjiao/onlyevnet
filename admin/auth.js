@@ -348,8 +348,8 @@ const $ = selector => document.querySelector(selector);
         return;
       }
       showAdmin(session);
-      // Cross-origin legacy Bearer still needs the /api/me probe; same-origin
-      // restore has already verified the cookie or completed the exchange.
+      // restoreSession has probed the HttpOnly cookie; fetchAccount then checks
+      // the authenticated account endpoint and keeps the UI identity fresh.
       await fetchAccount();
       restoreCloudProjects();
       syncCloudTrash();

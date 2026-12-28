@@ -4,7 +4,7 @@ import {createEnv} from './fake-env.mjs';
 import worker from '../src/worker.js';
 import {API,call,signUp,newProject} from './worker-fixture.mjs';
 const env=createEnv(),{token}=await signUp(env,'r2-cost-owner'),project=await newProject(env,token,'R2 cost probe');
-async function upload(){const bytes=new Uint8Array([71,73,70,56,57,97,1,2,3,4]);const fd=new FormData();fd.append('file',new File([bytes],'same.gif',{type:'image/gif'}));const res=await worker.fetch(new Request(API+'/api/upload',{method:'POST',body:fd,headers:{authorization:'Bearer '+token,'x-onlyevent-project':project}}),env);return {status:res.status,data:await res.json()}}
+async function upload(){const bytes=new Uint8Array([71,73,70,56,57,97,1,2,3,4]);const fd=new FormData();fd.append('file',new File([bytes],'same.gif',{type:'image/gif'}));const res=await worker.fetch(new Request(API+'/api/upload',{method:'POST',body:fd,headers:{cookie:token,'x-onlyevent-project':project}}),env);return {status:res.status,data:await res.json()}}
 const before=[...env.SITES.objects.keys()].filter(key=>key.startsWith('uploads/')).length;
 const uploads=[];for(let i=0;i<3;i++)uploads.push(await upload());
 const uploadKeys=[...env.SITES.objects.keys()].filter(key=>key.startsWith('uploads/'));

@@ -1,7 +1,7 @@
 /**
- * Page-only is still gated. A test/staging harness may set an explicit default
- * flag before templates load; production builds never set it. URL opt-in and
- * the per-box data attribute remain supported for focused probes.
+ * V1 defaults to page-only. The explicit URL opt-out, a false test default and
+ * an already rendered full-DOM box remain temporary rollback paths until the
+ * new rendering has passed staging and real-device acceptance.
  * @param {any} box
  */
 export function directoryPageOnlyRequested(box){
@@ -13,6 +13,10 @@ export function directoryPageOnlyRequested(box){
       if(explicit==='1')return true;
     }
   }catch(error){console.warn('[OnlyEvent]',error)}
-  try{if(globalThis.__OE_DIRECTORY_PAGE_ONLY_DEFAULT__===true)return true}catch(error){console.warn('[OnlyEvent]',error)}
-  return false;
+  try{
+    const fallback=globalThis.__OE_DIRECTORY_PAGE_ONLY_DEFAULT__;
+    if(fallback===true)return true;
+    if(fallback===false)return false;
+  }catch(error){console.warn('[OnlyEvent]',error)}
+  return true;
 }

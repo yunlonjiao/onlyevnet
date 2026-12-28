@@ -483,7 +483,7 @@ await run('flow: booth product delete + directory favorites', async () => {
 await run('flow: staged publish record survives reopen', async () => {
   const context = await browser.newContext({ viewport: { width: 393, height: 852 }, isMobile: true, hasTouch: true, deviceScaleFactor: 2 });
   await context.addInitScript(() => {
-    localStorage.setItem('onlyevent-cloud-session-v1', JSON.stringify({ token: 'flow-token', username: 'flow-owner' }));
+    localStorage.setItem('onlyevent-cloud-session-v1', JSON.stringify({ mode: 'cookie', username: 'flow-owner', userId: 'flow-user', epoch: 'flow-epoch' }));
   });
   const page = await context.newPage();
   page.setDefaultTimeout(30000);

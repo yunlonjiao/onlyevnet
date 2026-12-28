@@ -64,8 +64,9 @@ under `uploads/`; deployment never deletes R2 data.
    - `/health` and `/api/health` return `schema.status` `ready` with current = required.
    - Register/sign in, create a project, publish a smoke slug, open it, update, take it down.
    - A new same-origin login sets `__Host-onlyevent_session` (HttpOnly/Secure/SameSite=Strict)
-     and returns no bearer token. A legacy localStorage session exchanges then retires its old
-     bearer. Do not use a Pages preview origin for cookie-only acceptance.
+     and returns no bearer token. Legacy localStorage bearer values are ignored/removed and
+     test accounts sign in again through Cookie-only. Do not use a Pages preview origin for
+     cookie-only acceptance.
 5. **Remove the smoke account/site** in the normal UI when the test is finished.
 
 ## Rollback

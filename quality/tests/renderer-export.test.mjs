@@ -29,7 +29,9 @@ function fixture(t,templateId){
   const clone={innerHTML:'<main>访客</main>',querySelector:()=>null,querySelectorAll:()=>[]};
   const document={documentElement:{dataset:{oeTemplate:templateId}},body:{cloneNode:()=>clone},
     createTreeWalker:()=>({nextNode:()=>false}),querySelector:s=>s==='#oeBoothDetail'?dialog:null};
-  install(t,{document,NodeFilter:{SHOW_COMMENT:128},innerWidth:1440});
+  // This unit fixture exercises the temporary full-DOM fallback with a tiny
+  // synthetic DOM (no page-only grids). Production now defaults to page-only.
+  install(t,{document,NodeFilter:{SHOW_COMMENT:128},innerWidth:1440,__OE_DIRECTORY_PAGE_ONLY_DEFAULT__:false});
   return {state,dialog,detail,document};
 }
 for(const id of OFFICIAL_TEMPLATE_IDS)test(id+' preview and serialized booth dialogs show the same products',t=>{

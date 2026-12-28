@@ -6,7 +6,7 @@ import {API,call,signUp,newProject} from '../../cloud/scripts/worker-fixture.mjs
 
 async function upload(env,token,project,bytes,name='asset.gif'){
   const fd=new FormData();fd.append('file',new File([bytes],name,{type:'image/gif'}));
-  const res=await worker.fetch(new Request(API+'/api/upload',{method:'POST',body:fd,headers:{authorization:'Bearer '+token,'x-onlyevent-project':project}}),env);
+  const res=await worker.fetch(new Request(API+'/api/upload',{method:'POST',body:fd,headers:{cookie:token,'x-onlyevent-project':project}}),env);
   return{status:res.status,data:await res.json()};
 }
 test('gated upload registry dedupes identical bytes in one project while default upload stays unchanged',async()=>{

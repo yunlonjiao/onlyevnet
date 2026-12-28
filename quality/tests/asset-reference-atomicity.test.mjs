@@ -8,7 +8,7 @@ import {savedDraftGuard} from '../../cloud/src/media/project-media.js';
 
 async function upload(env,token,project){
   const fd=new FormData();fd.append('file',new File([new Uint8Array([71,73,70,56,57,97,1,2,3,4])],'asset.gif',{type:'image/gif'}));
-  const response=await worker.fetch(new Request(API+'/api/upload',{method:'POST',body:fd,headers:{authorization:'Bearer '+token,'x-onlyevent-project':project}}),env);
+  const response=await worker.fetch(new Request(API+'/api/upload',{method:'POST',body:fd,headers:{cookie:token,'x-onlyevent-project':project}}),env);
   assert.equal(response.status,201);return response.json();
 }
 

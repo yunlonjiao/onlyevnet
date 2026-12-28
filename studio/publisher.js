@@ -1,54 +1,38 @@
 /* Client for the convention-publisher Worker (cloud/src/worker.js).
-   New same-origin sessions use an HttpOnly cookie; legacy Bearer tokens remain
-   accepted only as a migration credential. Every site belongs to one cloud
-   project, selected with the X-OnlyEvent-Project header. */
-const WORKER_ORIGIN='https://convention-publisher.onlyevents.workers.dev';
-// On onlyevent.cn (and the Worker's own address) the editor and the API share one origin; anywhere else
-// (Pages previews, local servers) it calls the Worker cross-origin.
-// onlyevent.localhost only exists on a developer machine (the Worker run locally with BASE_DOMAIN=onlyevent.localhost).
-const SAME_ORIGIN_HOSTS=/^(?:www\.)?onlyevent\.(?:cn|localhost)$|^convention-publisher\.onlyevents\.workers\.dev$/;
-export const PUBLISHER_ORIGIN=typeof location!=='undefined'&&SAME_ORIGIN_HOSTS.test(location.hostname)?location.origin:WORKER_ORIGIN;
+   Authentication is same-origin HttpOnly Cookie only; no bearer token is stored
+   or sent by browser code. Every site belongs to one cloud project selected by
+   the X-OnlyEvent-Project header. */
+const NODE_WORKER_ORIGIN='https://convention-publisher.onlyevents.workers.dev';
+export const PUBLISHER_ORIGIN=typeof location!=='undefined'?location.origin:NODE_WORKER_ORIGIN;
 export const CLOUD_SESSION_KEY='onlyevent-cloud-session-v1';
 
-export function isSameOriginPublisher(){
-  return typeof location!=='undefined'&&location.origin===PUBLISHER_ORIGIN;
-}
 function newEpoch(){
   try{return globalThis.crypto?.randomUUID?.()||('e'+Date.now().toString(36)+Math.random().toString(36).slice(2))}catch{return 'e'+Date.now().toString(36)+Math.random().toString(36).slice(2)}
 }
-function legacyTokenOf(session){return session&&typeof session.token==='string'?session.token:''}
 function notifySessionChanged(){
   try{if(typeof window!=='undefined')window.dispatchEvent(new CustomEvent('onlyevent-cloud-session-changed'))}catch{}
 }
-export function readCloudSession(){
-  try{
-    const s=JSON.parse(localStorage.getItem(CLOUD_SESSION_KEY)||'null');
-    if(!s||typeof s!=='object')return null;
-    if(legacyTokenOf(s))return s;
-    if(s.mode==='bearer')return null;
-    if(s.mode==='cookie'||s.username||s.userId)return s.mode==='cookie'?s:{...s,mode:'cookie'};
-    return null;
-  }catch{return null}
+function storedCloudSession(){
+  try{const value=JSON.parse(localStorage.getItem(CLOUD_SESSION_KEY)||'null');return value&&typeof value==='object'?value:null}catch{return null}
 }
-function writeCloudSession(data){
-  const token=typeof data.token==='string'?data.token:'';
-  if(!token&&!isSameOriginPublisher())throw Object.assign(new Error('当前预览来源不能保存安全登录，请到 onlyevent.cn 主办方后台登录或迁移会话。'),{status:401,code:'COOKIE_REQUIRES_SAME_ORIGIN'});
-  const base={username:data.user?.username||data.username||'',userId:data.user?.id||'',expiresAt:data.expiresAt||'',epoch:newEpoch()};
-  const session=token?{...base,mode:'bearer',token}:{...base,mode:'cookie'};
-  localStorage.setItem(CLOUD_SESSION_KEY,JSON.stringify(session));
-  return session;
+export function readCloudSession(){
+  const session=storedCloudSession();
+  return session?.mode==='cookie'&&(session.username||session.userId)?session:null;
 }
 function writeCookieUser(user,expiresAt=''){
   const previous=readCloudSession();
-  if(previous&&!legacyTokenOf(previous)&&previous.userId===user.id)return previous;
+  if(previous&&previous.userId===user.id)return previous;
   const session={mode:'cookie',username:user?.username||user?.name||'',userId:user?.id||'',expiresAt,epoch:newEpoch()};
   localStorage.setItem(CLOUD_SESSION_KEY,JSON.stringify(session));
   return session;
 }
+function writeCloudSession(data){
+  return writeCookieUser(data.user||{id:data.userId||'',username:data.username||''},data.expiresAt||'');
+}
 export function clearCloudSession(){try{localStorage.removeItem(CLOUD_SESSION_KEY)}catch{}notifySessionChanged()}
 export function sessionEpoch(){
   const s=readCloudSession();
-  return s?(s.epoch||legacyTokenOf(s)||s.userId||s.username||''):'';
+  return s?(s.epoch||s.userId||s.username||''):'';
 }
 
 async function readCookieAccount(){
@@ -58,78 +42,15 @@ async function readCookieAccount(){
   let data={};try{data=await response.json()}catch{}
   return {status:response.status,ok:response.ok&&data?.ok!==false,data};
 }
-async function retireLegacyToken(token){
-  if(!token||!isSameOriginPublisher())return false;
-  try{
-    const response=await fetch(PUBLISHER_ORIGIN+'/api/session/retire-legacy',{method:'POST',headers:{'content-type':'application/json',Authorization:'Bearer '+token},body:'{}',credentials:'include'});
-    if(!response.ok)return false;
-    const data=await response.json().catch(()=>null);
-    return data?.ok===true&&typeof data.revoked==='boolean';
-  }catch{return false}
-}
-let migrationPromise=null;
-async function finishLegacyMigration(user,initial,oldToken){
-  if(!await retireLegacyToken(oldToken)){
-    console.warn('[auth] legacy retirement pending; retry later');
-    return {status:'retire-pending',session:initial};
-  }
-  return {status:'cookie',session:writeCookieUser(user)};
-}
-async function migrateLegacyUnlocked(){
-  const initial=readCloudSession(),oldToken=legacyTokenOf(initial);
-  if(!oldToken)return {status:initial?'cookie':'anonymous',session:initial};
-  let me=await readCookieAccount();
-  if(me.ok&&me.data?.user){
-    if(initial.userId&&me.data.user.id&&initial.userId!==me.data.user.id)return {status:'conflict',session:initial};
-    return finishLegacyMigration(me.data.user,initial,oldToken);
-  }
-  if(me.network||me.status>=500)return {status:'unavailable',session:readCloudSession()};
-  let exchanged;
-  try{
-    exchanged=await fetch(PUBLISHER_ORIGIN+'/api/session/exchange',{method:'POST',headers:{'content-type':'application/json',Authorization:'Bearer '+oldToken},body:'{}',credentials:'include'});
-  }catch{return {status:'unavailable',session:readCloudSession()}}
-  if(exchanged.ok){
-    const verified=await readCookieAccount();
-    if(verified.ok&&verified.data?.user){
-      if(initial.userId&&verified.data.user.id&&initial.userId!==verified.data.user.id)return {status:'conflict',session:readCloudSession()};
-      return finishLegacyMigration(verified.data.user,initial,oldToken);
-    }
-    // Never remove the still-working old credential until the browser proves it
-    // stored and returned the new HttpOnly cookie.
-    return {status:'unavailable',session:readCloudSession()};
-  }
-  if(exchanged.status===401||exchanged.status===403){
-    if(legacyTokenOf(readCloudSession())===oldToken)clearCloudSession();
-    return {status:'anonymous',session:null};
-  }
-  if(exchanged.status===404||exchanged.status===405)return {status:'legacy',session:readCloudSession()};
-  return {status:'unavailable',session:readCloudSession()};
-}
-export async function migrateLegacySession(){
-  if(!isSameOriginPublisher())return {status:'legacy',session:readCloudSession()};
-  const run=()=>migrateLegacyUnlocked();
-  if(typeof navigator!=='undefined'&&navigator.locks?.request)return navigator.locks.request('onlyevent-cloud-session-migration',run);
-  if(migrationPromise)return migrationPromise;
-  migrationPromise=run().finally(()=>{migrationPromise=null});
-  return migrationPromise;
-}
-// Admin calls this on boot, including when localStorage is empty but a valid
-// HttpOnly cookie remains. Studio stays local-first and only calls it on demand.
+// Admin calls this on boot: an HttpOnly Cookie can authenticate even when
+// localStorage was cleared. Obsolete bearer-era hints are removed.
 export async function restoreCloudSession(){
-  if(!isSameOriginPublisher())return readCloudSession();
-  const migrated=await migrateLegacySession();
-  if(migrated.status==='conflict')throw Object.assign(new Error('浏览器中存在两个不同的登录账号，请退出后重新登录。'),{status:409,code:'AUTH_CONFLICT'});
-  if(migrated.status==='cookie')return migrated.session;
-  if(migrated.status==='legacy'||migrated.status==='unavailable'||migrated.status==='retire-pending')return migrated.session;
+  const stored=storedCloudSession();
+  if(stored&&stored.mode!=='cookie'){try{localStorage.removeItem(CLOUD_SESSION_KEY)}catch{}}
   const me=await readCookieAccount();
-  if(me.ok&&me.data?.user){
-    const current=readCloudSession();
-    if(current&&legacyTokenOf(current))return current;
-    return writeCookieUser(me.data.user);
-  }
+  if(me.ok&&me.data?.user)return writeCookieUser(me.data.user);
   if(me.status===401){
-    const current=readCloudSession();
-    if(current&&!legacyTokenOf(current))clearCloudSession();
+    if(readCloudSession())clearCloudSession();
     return null;
   }
   return readCloudSession();
@@ -159,24 +80,16 @@ async function readJson(response,{auth=false,epoch=''}={}){
  * @param {{method?: string, body?: unknown, projectId?: string, auth?: boolean, headers?: Record<string,string>, timeoutMs?: number, timeoutMessage?: string}} [options]
  */
 async function request(path,{method='GET',body,projectId,auth=true,headers:extraHeaders={},timeoutMs=25000,timeoutMessage='网络请求超时，请检查网络后重试'}={}){
-  const sameOrigin=isSameOriginPublisher();
-  if(auth&&sameOrigin&&legacyTokenOf(readCloudSession())){
-    const migrated=await migrateLegacySession();
-    if(migrated.status==='conflict')throw Object.assign(new Error('浏览器中存在两个不同的登录账号，请退出后重新登录。'),{status:409,code:'AUTH_CONFLICT'});
-  }
-  const session=readCloudSession(),legacy=auth?legacyTokenOf(session):'';
-  if(auth&&!session)throw Object.assign(new Error('请先登录主办方账号'),{status:401});
-  if(auth&&!sameOrigin&&!legacy)throw Object.assign(new Error('当前预览来源不能使用安全 Cookie，请到 onlyevent.cn 主办方后台登录。'),{status:401,code:'COOKIE_REQUIRES_SAME_ORIGIN'});
+  if(auth&&!readCloudSession())throw Object.assign(new Error('请先登录主办方账号'),{status:401});
   const headers={...extraHeaders};
   const isForm=typeof FormData!=='undefined'&&body instanceof FormData;
   if(body!==undefined&&!isForm)headers['Content-Type']='application/json';
-  if(legacy)headers.Authorization='Bearer '+legacy;
   if(projectId)headers['X-OnlyEvent-Project']=projectId;
   const controller=new AbortController();
   const timer=setTimeout(()=>controller.abort(),timeoutMs);
   let response;
   const epoch=auth?sessionEpoch():'';
-  try{response=await fetch(PUBLISHER_ORIGIN+path,{method,headers:/** @type {Record<string,string>} */ (/** @type {unknown} */ (headers)),body:body===undefined?undefined:isForm?body:JSON.stringify(body),credentials:sameOrigin?'include':'omit',signal:controller.signal});}
+  try{response=await fetch(PUBLISHER_ORIGIN+path,{method,headers:/** @type {Record<string,string>} */ (/** @type {unknown} */ (headers)),body:body===undefined?undefined:isForm?body:JSON.stringify(body),credentials:'include',signal:controller.signal});}
   catch(err){if(err?.name==='AbortError')throw Object.assign(new Error(timeoutMessage),{status:0,timeout:true});throw err}
   finally{clearTimeout(timer)}
   if(response.status===401&&auth&&sessionEpoch()===epoch)clearCloudSession();
@@ -227,10 +140,9 @@ export async function fetchAccount(){
   return (await api('/api/me')).user;
 }
 export async function logoutAccount(){
-  const legacy=legacyTokenOf(readCloudSession());
   let response;
   try{
-    response=await fetch(PUBLISHER_ORIGIN+'/api/logout',{method:'POST',headers:{'content-type':'application/json',...(legacy?{Authorization:'Bearer '+legacy}:{})},body:'{}',credentials:isSameOriginPublisher()?'include':'omit'});
+    response=await fetch(PUBLISHER_ORIGIN+'/api/logout',{method:'POST',headers:{'content-type':'application/json'},body:'{}',credentials:'include'});
   }catch{
     throw Object.assign(new Error('无法确认退出：网络不可用，登录状态可能仍然有效，请重试。'),{status:0,code:'LOGOUT_UNCONFIRMED'});
   }

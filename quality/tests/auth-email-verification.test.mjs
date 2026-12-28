@@ -17,7 +17,7 @@ function linkToken(link,key='verify'){
 async function register(env,username,email){
   const r=await call(env,'/api/account/register-email',{method:'POST',body:{username,email,password:'secret-123'}});
   assert.equal(r.status,201,JSON.stringify(r.data));
-  return r.data;
+  return {...r.data,token:String(r.headers.get('set-cookie')||'').split(';')[0]};
 }
 const post=(env,path,body,token)=>call(env,path,{method:'POST',token,body});
 const resetRequest=(env,email)=>post(env,'/api/account/request-reset',{email});

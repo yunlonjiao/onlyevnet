@@ -17,7 +17,7 @@ check(source.includes('site_versions')&&source.includes('rollbackSite'),'online 
 check(source.includes('site_aliases')&&source.includes('301'),'old slug redirect support');
 check(source.includes('rateLimit(env,'),'auth and publish endpoints are rate limited');
 check(source.includes("path.startsWith('/admin/')")&&source.includes('no-cache'),'admin assets revalidate instead of serving stale cache');
-check(/location\.hostname/.test(publisher)&&publisher.includes('onlyevent.cn'),'editor uses the same origin on onlyevent.cn');
+check(publisher.includes("PUBLISHER_ORIGIN=typeof location!=='undefined'?location.origin")&&publisher.includes("credentials:'include'")&&!publisher.includes('localStorage.setItem(CLOUD_SESSION_KEY,JSON.stringify({token')&&!publisher.includes('/api/session/exchange'),'editor uses same-origin HttpOnly Cookie API without bearer compatibility');
 // The generated front end must be complete before anything is deployed.
 const web=p=>fs.existsSync(path.join(cloud,'web',p));
 for(const p of ['index.html','robots.txt','admin/index.html','admin/app.js','studio/index.html','studio/render.html','studio/publisher.js','studio/templates/registry.js','studio/renderer/main.js'])check(web(p),'cloud/web/'+p);

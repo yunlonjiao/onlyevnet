@@ -10,11 +10,11 @@ test('SEC-02: declared HTML/SVG upload is rejected; real raster keeps server-dec
   const env=createEnv(),s=await signUp(env,'upload-owner'),pid=await newProject(env,s.token,'Upload checks');
   for(const [name,type,body] of [['evil.png','text/html','<script>document.cookie</script>'],['evil.gif','image/svg+xml','<svg onload="alert(1)"/>']]){
     const fd=new FormData();fd.append('file',new File([body],name,{type}));
-    const r=await worker.fetch(new Request('https://convention-publisher.onlyevents.workers.dev/api/upload',{method:'POST',body:fd,headers:{authorization:'Bearer '+s.token,'x-onlyevent-project':pid}}),env);
+    const r=await worker.fetch(new Request('https://convention-publisher.onlyevents.workers.dev/api/upload',{method:'POST',body:fd,headers:{cookie:s.token,'x-onlyevent-project':pid}}),env);
     assert.equal(r.status,415);
   }
   const fd=new FormData();fd.append('file',new File([new Uint8Array([71,73,70,56,57,97,1,0,1,0])],'real.gif',{type:'text/html'}));
-  const r=await worker.fetch(new Request('https://convention-publisher.onlyevents.workers.dev/api/upload',{method:'POST',body:fd,headers:{authorization:'Bearer '+s.token,'x-onlyevent-project':pid}}),env);
+  const r=await worker.fetch(new Request('https://convention-publisher.onlyevents.workers.dev/api/upload',{method:'POST',body:fd,headers:{cookie:s.token,'x-onlyevent-project':pid}}),env);
   assert.equal(r.status,201);const data=await r.json(),media=await call(env,data.url,{origin:undefined});
   assert.equal(media.headers.get('content-type'),'image/gif');assert.match(media.headers.get('content-security-policy'),/sandbox/);assert.equal(media.headers.get('x-content-type-options'),'nosniff');
 });
@@ -34,7 +34,7 @@ test('SEC-04: no default admin; only explicitly configured stable user id is aut
 });
 
 test('SEC-03: cookie-only mode returns no bearer token; __Host HttpOnly Strict cookie authenticates',async()=>{
-  const env=createEnv();env.COOKIE_SESSION_ONLY='1';
+  const env=createEnv();
   const reg=await call(env,'/api/account/register',{method:'POST',body:{username:'cookie-owner',password:'secret-123'}});
   assert.equal(reg.status,201);assert.equal(reg.data.token,undefined);
   const set=reg.headers.get('set-cookie')||'';assert.match(set,/^__Host-onlyevent_session=/);assert.match(set,/HttpOnly/);assert.match(set,/SameSite=Strict/);assert.match(set,/Secure/);

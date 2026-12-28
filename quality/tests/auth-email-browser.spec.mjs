@@ -4,7 +4,7 @@ import {createEnv} from '../../cloud/scripts/fake-env.mjs';
 
 test('AUTH-01 real browser: email registration notice, verify link, pending change and visible errors',async({page,context})=>{
   const env=createEnv();
-  env.BASE_DOMAIN='onlyevent.localhost';env.EMAIL_DEV_MODE='1';env.COOKIE_SESSION_ONLY='1';
+  env.BASE_DOMAIN='onlyevent.localhost';env.EMAIL_DEV_MODE='1';
   const harness=await startHarness(env);env.PUBLIC_SITE_URL=harness.url;
   try{
     await page.goto(harness.url+'/admin/');

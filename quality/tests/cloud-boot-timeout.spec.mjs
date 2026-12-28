@@ -3,7 +3,7 @@ import {test, expect} from './fixtures.mjs';
 test('editor boots when cloud project lookup stalls', async ({page}) => {
   await page.setViewportSize({width: 1440, height: 900});
   await page.addInitScript(() => {
-    localStorage.setItem('onlyevent-cloud-session-v1', JSON.stringify({token: 'test-token', user: {id: 'u1'}}));
+    localStorage.setItem('onlyevent-cloud-session-v1', JSON.stringify({mode:'cookie',username:'QA',userId:'u1',epoch:'test-u1'}));
   });
   await page.route('**/api/projects?view=summary', async (route) => {
     await new Promise((resolve) => setTimeout(resolve, 5000));
@@ -22,7 +22,7 @@ test('editor boots when cloud project lookup stalls', async ({page}) => {
 test('local project does not wait for a slow cloud lookup', async ({page}) => {
   await page.setViewportSize({width: 1440, height: 900});
   await page.addInitScript(() => {
-    localStorage.setItem('onlyevent-cloud-session-v1', JSON.stringify({token: 'test-token', user: {id: 'u1'}}));
+    localStorage.setItem('onlyevent-cloud-session-v1', JSON.stringify({mode:'cookie',username:'QA',userId:'u1',epoch:'test-u1'}));
     localStorage.setItem('onlyevent-studio-v8:01-ip-only:local-fast:iframe', JSON.stringify({eventName: 'LOCAL FAST'}));
   });
   await page.route('**/api/projects?view=summary', async (route) => {
@@ -41,7 +41,7 @@ test('local project does not wait for a slow cloud lookup', async ({page}) => {
 test('opening an unmodified legacy draft during a failed cloud lookup never uploads the migration',async({page})=>{
   const key='onlyevent-studio-v8:01-ip-only:prj_legacy:iframe';
   await page.addInitScript(key=>{
-    localStorage.setItem('onlyevent-cloud-session-v1',JSON.stringify({token:'test-token'}));
+    localStorage.setItem('onlyevent-cloud-session-v1',JSON.stringify({mode:'cookie',username:'QA',userId:'u1',epoch:'test-u1'}));
     localStorage.setItem(key,JSON.stringify({eventName:'本机旧稿',customPages:[]}));
   },key);
   const requests=[];

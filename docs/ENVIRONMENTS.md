@@ -7,7 +7,7 @@
 - Worker：`convention-publisher`
 - 域名：`onlyevent.cn`（`*.onlyevent.cn` 路由保留原配置）
 - D1：`convention-publisher-db`；R2：`convention-publisher-sites`
-- `page-only` 默认未启用；`ASSET_REGISTRY` 未启用
+- 已部署生产仍为整改前状态；新源码的 `page-only` 默认值已改为开启（见 `docs/v1-baseline/architecture.md`），尚未部署验证；`ASSET_REGISTRY` 未启用
 - 本轮没有生产部署、迁移、数据/对象写入；自动删除/配额/休眠/收费未启用
 
 ## 独立 Staging（用户明确授权创建与验收，月度上限 ¥70）
@@ -44,7 +44,7 @@
 
 ## 开关与回退
 
-- `page-only`：生产默认关闭；如未来评审通过，先在 staging 开启→真人验收→再评审生产
+- `page-only`：新源码默认开启（01/02/03 共享目录），保留 `oeDirectoryPageOnly=0` 与完整 DOM 临时回退；先 staging/真机验收再评审生产部署与旧分支删除
 - `ASSET_REGISTRY`：默认关闭；如未来启用，先在 staging 迁移/回填/只读核对→事实上传与发布验收→再评审生产
 - staging Worker 可用历史 Version 回滚；D1/R2 对象恢复需先恢复备份再校验
 - 不要直接对非空现有库导入完整 dump；使用独立恢复库或可丢弃环境

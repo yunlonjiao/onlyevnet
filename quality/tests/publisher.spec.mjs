@@ -21,7 +21,8 @@ test('01 publishes and updates the visitor site through the Worker account API',
   await expect(page.locator('#publishBtnLabel')).toHaveText('更新网站');
   const create=cloud.requests.find(r=>r.method==='POST'&&r.path==='/api/sites');
   expect(create.status).toBe(201);
-  expect(create.headers.authorization).toMatch(/^Bearer /);
+  expect(create.headers.cookie).toContain('__Host-onlyevent_session=');
+  expect(create.headers.authorization).toBeUndefined();
   expect(create.headers['x-onlyevent-project']).toMatch(/^prj_/);
   expect(JSON.parse(create.body).templateId).toBe('01-ip-only');
   const visit=await visitSite(cloud,'stardust-only');

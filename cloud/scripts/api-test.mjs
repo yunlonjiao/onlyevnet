@@ -132,7 +132,7 @@ test('deleted projects are inaccessible until restored',async()=>{
   const memberRead=await call(env,'/api/config',{token:other.token,project:projectId});
   assert.equal(memberRead.status,404,JSON.stringify(memberRead.data));
   const fd=new FormData();fd.append('file',new File([new Uint8Array([71,73,70,56,57,97])],'a.gif',{type:'image/gif'}));
-  const upload=await worker.fetch(new Request(API+'/api/upload',{method:'POST',body:fd,headers:{authorization:'Bearer '+owner.token,'x-onlyevent-project':projectId}}),env);
+  const upload=await worker.fetch(new Request(API+'/api/upload',{method:'POST',body:fd,headers:{cookie:owner.token,'x-onlyevent-project':projectId}}),env);
   assert.equal(upload.status,404,await upload.text());
   const trash=await call(env,'/api/projects/trash',{token:owner.token});
   assert.ok(trash.data.projects.some(p=>p.id===projectId),'trash route must list deleted project');
@@ -208,7 +208,7 @@ test('purge removes the project and site and delays media reclamation',async()=>
   const created=await call(env,'/api/sites',{method:'POST',token:owner.token,project:projectId,body:{html:'<!doctype html><h1>purge</h1>',title:'PURGE',slug:'purge-site'}});
   assert.equal(created.status,201,JSON.stringify(created.data));
   const fd=new FormData();fd.append('file',new File([new Uint8Array([71,73,70,56,57,97])],'p.gif',{type:'image/gif'}));
-  const up=await worker.fetch(new Request(API+'/api/upload',{method:'POST',body:fd,headers:{authorization:'Bearer '+owner.token,'x-onlyevent-project':projectId}}),env);
+  const up=await worker.fetch(new Request(API+'/api/upload',{method:'POST',body:fd,headers:{cookie:owner.token,'x-onlyevent-project':projectId}}),env);
   const upText=await up.text();
   assert.equal(up.status,201,upText);
   const mediaUrl=JSON.parse(upText).url;
@@ -405,7 +405,7 @@ test('changing the password checks the old one and signs out other devices',asyn
   const env=createEnv();
   const {token}=await signUp(env,'pw-change');
   const other=await call(env,'/api/account/login',{method:'POST',body:{username:'pw-change',password:'secret-123'}});
-  const otherToken=other.data.token;
+  const otherToken=String(other.headers.get('set-cookie')||'').split(';')[0];
   const bad=await call(env,'/api/account/password',{method:'POST',token,body:{oldPassword:'wrong-pass',newPassword:'brand-new-1'}});
   assert.equal(bad.status,400);
   const short=await call(env,'/api/account/password',{method:'POST',token,body:{oldPassword:'secret-123',newPassword:'123'}});
@@ -588,7 +588,7 @@ test('media is a public capability URL with safe headers',async()=>{
   const {token}=await signUp(env,'media-owner');
   const pid=await newProject(env,token,'MEDIA');
   const fd=new FormData();fd.append('file',new File([new Uint8Array([71,73,70,56,57,97])],'a.gif',{type:'image/gif'}));
-  const up=await worker.fetch(new Request(API+'/api/upload',{method:'POST',body:fd,headers:{authorization:'Bearer '+token,'x-onlyevent-project':pid}}),env);
+  const up=await worker.fetch(new Request(API+'/api/upload',{method:'POST',body:fd,headers:{cookie:token,'x-onlyevent-project':pid}}),env);
   assert.equal(up.status,201);
   const {url}=await up.json();
   assert.match(url,/^\/media\/uploads\//);
@@ -616,7 +616,7 @@ test('deleting an account removes its projects, sites and files, and needs the p
   const site=await call(env,'/api/sites',{method:'POST',token,project:pid,body:{html:'<!doctype html><h1>bye</h1>',title:'x',slug:'leaving-site',templateId:'01-ip-only'}});
   assert.equal(site.status,201);
   const fd=new FormData();fd.append('file',new File([new Uint8Array([71,73,70,56,57,97])],'a.gif',{type:'image/gif'}));
-  const up=await worker.fetch(new Request(API+'/api/upload',{method:'POST',body:fd,headers:{authorization:'Bearer '+token,'x-onlyevent-project':pid}}),env);
+  const up=await worker.fetch(new Request(API+'/api/upload',{method:'POST',body:fd,headers:{cookie:token,'x-onlyevent-project':pid}}),env);
   assert.equal(up.status,201);const media=(await up.json()).url;
   assert.equal((await worker.fetch(new Request(API+media),env)).status,200);
   assert.equal((await call(env,'/api/account/delete',{method:'POST',token,body:{password:'wrong-one'}})).status,400);
@@ -1640,7 +1640,7 @@ test('DATA07: uploaded media survives a failed draft save and remains registered
   const project=await newProject(env,token,'Upload then failed save');
   const fd=new FormData();
   fd.append('file',new File([new Uint8Array([71,73,70,56,57,97])],'data07.gif',{type:'image/gif'}));
-  const upload=await worker.fetch(new Request(API+'/api/upload',{method:'POST',body:fd,headers:{authorization:'Bearer '+token,'x-onlyevent-project':project}}),env);
+  const upload=await worker.fetch(new Request(API+'/api/upload',{method:'POST',body:fd,headers:{cookie:token,'x-onlyevent-project':project}}),env);
   assert.equal(upload.status,201);
   const uploaded=await upload.json();
   assert.match(uploaded.url,/^\/media\/uploads\//);
@@ -1716,7 +1716,7 @@ test('51A: collaborator can edit draft and upload media but owner-only managemen
   assert.equal(readable.status,200);
   assert.equal((await call(env,'/api/config',{method:'PUT',token:collab.token,project,body:{baseVersion:readable.data.version,config:{...readable.data.config,eventName:'协作者保存'}}})).status,200);
   const fd=new FormData();fd.append('file',new File([new Uint8Array([71,73,70,56,57,97])],'collab.gif',{type:'image/gif'}));
-  const uploaded=await worker.fetch(new Request(API+'/api/upload',{method:'POST',body:fd,headers:{authorization:'Bearer '+collab.token,'x-onlyevent-project':project}}),env);
+  const uploaded=await worker.fetch(new Request(API+'/api/upload',{method:'POST',body:fd,headers:{cookie:collab.token,'x-onlyevent-project':project}}),env);
   assert.equal(uploaded.status,201);
   assert.equal((await call(env,'/api/projects/'+project+'/members',{token:collab.token})).status,200);
   assert.equal((await call(env,'/api/sites',{token:collab.token,project})).status,200);
