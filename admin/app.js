@@ -267,21 +267,7 @@ async function retryUpload(project){
  }
 }
 const restoreCloudProjects=shareRefresh(()=>sessionEpoch(),runCloudImport);
-function migrateLegacyProject(){
-  if(projects.length)return;
-  let state=null;
-  for(const key of ['onlyevent-studio-v8:01-ip-only:iframe','onlyevent-studio-v8:01:iframe']){
-    try{const raw=localStorage.getItem(key);if(raw){state=JSON.parse(raw);break}}catch{}
-  }
-  if(!state)return;
-  const id='legacy-ip-only',templateId=state.templateId||DEFAULT_TEMPLATE_ID;
-  const migrated={id,name:state.eventName||'STARDUST ONLY',templateId,status:'draft',updatedAt:new Date().toISOString(),legacy:true};
-  localStorage.setItem(projectStateKey(templateId,id),JSON.stringify({...state,projectId:id,templateId}));
-  const oldPublish=localStorage.getItem(projectPublishKey(templateId,undefined));
-  if(oldPublish)localStorage.setItem(projectPublishKey(templateId,id),oldPublish);
-  writeProjects([migrated]);
-}
-migrateLegacyProject();projects=readProjects();
+projects=readProjects();
 
 function renderTemplates(){gallery.render()}
 function openPreview(templateId){gallery.openPreview(templateId)}

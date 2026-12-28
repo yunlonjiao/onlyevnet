@@ -66,9 +66,7 @@ export default {
         headers.set('x-content-type-options','nosniff');headers.set('referrer-policy','strict-origin-when-cross-origin');headers.set('x-frame-options','SAMEORIGIN');headers.set('content-security-policy',CONTENT_SECURITY_POLICY);headers.set('cache-control','no-cache, must-revalidate');
         return new Response(editorResponse.body,{status:editorResponse.status,statusText:editorResponse.statusText,headers});
       }
-      if(/^\/(?:studio|v8)(?:\/index(?:\.html)?|\/)?$/.test(path))return redirect('/'+url.search);
-      if(path==='/v8/preview.html'||path==='/v8/preview')return redirect('/preview'+url.search);
-      if(path.startsWith('/v8/'))return redirect('/studio/'+path.slice(4)+url.search);
+      if(/^\/studio(?:\/index(?:\.html)?|\/)?$/.test(path))return redirect('/'+url.search);
       if(path==='/studio/preview.html')return redirect('/preview'+(url.search||''));
       if(path==='/preview'||path==='/preview/'){
         const editorUrl=new URL('/studio/preview',url);editorUrl.search=url.search;
