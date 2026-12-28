@@ -64,3 +64,23 @@ test('V1 runtime metadata: draft save replaces multi-occurrence references trans
   assert.deepEqual((await refs()).map(row=>row.object_key),[second.key],'stale save must not replace the winning draft references');
   assert.equal((await env.DB.prepare('SELECT COUNT(*) AS n FROM media_objects').bind().first()).n,2,'metadata upsert does not duplicate or delete physical objects');
 });
+
+test('V1 runtime metadata: failure while writing new draft references rolls back both config and shadow references',async()=>{
+  const env=createEnv(),{token}=await signUp(env,'media-ref-rollback-owner'),project=await newProject(env,token,'Media ref rollback');
+  const first=await upload(env,token,project,[71,73,70,56,57,97,21]),second=await upload(env,token,project,[71,73,70,56,57,97,22]);
+  const initial=(await call(env,'/api/config',{token,project})).data;
+  const firstConfig={...initial.config,cover:first.url};
+  const saved=await call(env,'/api/config',{method:'PUT',token,project,body:{baseVersion:initial.version,config:firstConfig}});
+  assert.equal(saved.status,200,JSON.stringify(saved.data));
+  await env.DB.prepare("CREATE TRIGGER inject_media_ref_failure BEFORE INSERT ON media_object_references BEGIN SELECT RAISE(ABORT,'injected media reference failure'); END").run();
+  const failed=await call(env,'/api/config',{method:'PUT',token,project,body:{baseVersion:saved.data.version,config:{...firstConfig,cover:first.url+' '+second.url}}});
+  assert.equal(failed.status,500,'shadow metadata failure fails the same transaction rather than silently diverging');
+  const current=(await call(env,'/api/config',{token,project})).data;
+  assert.equal(current.version,saved.data.version);assert.equal(current.config.cover,first.url);
+  const rows=(await env.DB.prepare("SELECT object_key FROM media_object_references WHERE project_id=? AND scope='draft'").bind(project).all()).results;
+  assert.deepEqual(rows.map(row=>row.object_key),[first.key],'the earlier reference set is restored by the rolled-back save');
+  await env.DB.prepare('DROP TRIGGER inject_media_ref_failure').run();
+  const retried=await call(env,'/api/config',{method:'PUT',token,project,body:{baseVersion:saved.data.version,config:{...firstConfig,cover:first.url+' '+second.url}}});
+  assert.equal(retried.status,200,JSON.stringify(retried.data));
+  assert.equal((await env.DB.prepare('SELECT COUNT(*) AS n FROM media_object_references WHERE project_id=?').bind(project).first()).n,2);
+});
