@@ -121,7 +121,7 @@ async function publish(req, env, siteId) {
     if (replacePage) statements.push(...pageMediaStatements(env,targetId,key,html));
     if (stages) {
       statements.push(...stageStatements(env,targetId,stages,project.id));
-      statements.push(...planStageMediaObjectReferences(env,{projectId:project.id,stages,createdAt:time,guard:siteGuard}));
+      statements.push(...planStageMediaObjectReferences(env,{projectId:project.id,siteId:targetId,stages,createdAt:time,guard:siteGuard}));
     }
     statements.push(...await publicationStatements(env,project,targetId,publicUrlParts(env,req),time,replacePage));
     if(replacePage){

@@ -73,7 +73,7 @@ export async function putSiteStages(req,env,siteId) {
   const body = await bodyJson(req);
   const stages = await prepareStages(env,siteId,project,body.stages);
   const stageRefs=planStageMediaObjectReferences(env,{
-    projectId:project.id,stages,createdAt:now(),
+    projectId:project.id,siteId:site.id,stages,createdAt:now(),
     guard:{sql:`EXISTS (SELECT 1 FROM sites WHERE id=? AND updated_at=? AND status='active' AND ${ACTIVE_PROJECT_SQL})`,params:[site.id,site.updated_at,project.id]}
   });
   let old;

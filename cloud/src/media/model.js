@@ -76,10 +76,15 @@ export function planDraftMediaObjectReferences(env, { projectId, scopeId = 'curr
 
 // Stages are replaced as a whole for a site. Each stage's immutable R2 key is
 // its scope id; all stage refs for the project are replaced under one guard.
-export function planStageMediaObjectReferences(env, { projectId, stages, createdAt, guard }) {
+export function planStageMediaObjectReferences(env, { projectId, siteId, stages, createdAt, guard }) {
   const statements = [
-    env.DB.prepare("DELETE FROM media_object_references WHERE project_id=? AND scope='stage' AND " + guard.sql)
-      .bind(projectId, ...guard.params)
+    env.DB.prepare(`DELETE FROM media_object_references
+      WHERE project_id=? AND scope='stage'
+        AND scope_id NOT IN (
+          SELECT vs.object_key FROM site_version_stages vs
+          JOIN site_versions v ON v.id=vs.version_id WHERE v.site_id=?
+        ) AND ` + guard.sql)
+      .bind(projectId, siteId, ...guard.params)
   ];
   for (const stage of stages || []) {
     if (!stage?.html || !stage.object_key) continue;

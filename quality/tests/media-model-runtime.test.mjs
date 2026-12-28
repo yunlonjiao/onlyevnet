@@ -148,17 +148,19 @@ test('V1 runtime metadata: stage pages write and replace stage refs on publish, 
   assert.equal(stageUpdate.status,200,JSON.stringify(stageUpdate.data));
   keys=await stageKeys();assert.equal(keys.length,1);refs=await stageRefs();
   assert.deepEqual(refs.map(row=>[row.scope_id,row.object_key]),[[keys[0],second.key]],'replacing stages removes old stage references');
+  const stageCKey=keys[0];
 
   const updated=await call(env,site,{method:'PUT',token,project,body:{html:html2,stages:[{at:'2096-01-01T00:00:00.000Z',html:html1}]}});
   assert.equal(updated.status,200,JSON.stringify(updated.data));
   keys=await stageKeys();assert.equal(keys.length,1);refs=await stageRefs();
-  assert.deepEqual(refs.map(row=>[row.scope_id,row.object_key]),[[keys[0],first.key]]);
+  const stageDKey=keys[0];
+  assert.deepEqual(refs.map(row=>[row.scope_id,row.object_key]).sort(),[[stageCKey,second.key],[stageDKey,first.key]].sort(),'archived stage refs are retained alongside new current stage refs');
   const archived=(await call(env,site+'/versions',{token,project})).data.versions[0];
   const rolled=await call(env,site+'/rollback/'+archived.id,{method:'POST',token,project,body:{}});
   assert.equal(rolled.status,200,JSON.stringify(rolled.data));
   const restoredKeys=await stageKeys();assert.equal(restoredKeys.length,1);
   refs=await stageRefs();
-  assert.deepEqual(refs.map(row=>[row.scope_id,row.object_key]),[[restoredKeys[0],second.key]],'rollback restores archived stage refs and removes refs for newly created stages');
+  assert.deepEqual(refs.map(row=>[row.scope_id,row.object_key]).sort(),[[stageCKey,second.key],[stageDKey,first.key]].sort(),'rollback keeps restored current stage refs and archives the displaced stages refs');
   const removed=await call(env,site,{method:'DELETE',token,project});
   assert.equal(removed.status,200,JSON.stringify(removed.data));
   assert.equal((await stageRefs()).length,0,'deleting site removes all stage shadow references');

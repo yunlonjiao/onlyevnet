@@ -58,7 +58,7 @@ export async function rollbackSite(req,env,siteId,versionId){
     statements.push(...planMediaObjectReferencesForScope(env,{
       projectId:p.id,scope:'published',scopeId:siteId,references:htmlMediaObjectReferences(targetHtml),createdAt:t,guard:siteGuard
     }));
-    statements.push(...planStageMediaObjectReferences(env,{projectId:p.id,stages,createdAt:t,guard:siteGuard}));
+    statements.push(...planStageMediaObjectReferences(env,{projectId:p.id,siteId,stages,createdAt:t,guard:siteGuard}));
     let previousHtml='';
     if(rollbackArchive.versionId&&site.object_key){
       const previous=await env.SITES.get(site.object_key);
