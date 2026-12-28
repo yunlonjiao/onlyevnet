@@ -44,10 +44,6 @@ export async function loadStudioBoot(){
   const storedProject=bookmark?.snapshot??await loadStudioProjectAsync({storageKey:STORAGE,projectId,templateId:activeTemplate.id,defaultTemplateId:DEFAULT_TEMPLATE_ID,embedPreview});
   let storagePending=storedProject.source==='pending';
   if(storedProject.source==='indexeddb')largePending=await pendingDraft(STORAGE);
-  if(storedProject.raw && readText('onlyevent-studio-dirty')==='1'){
-    markLocalDirty();
-    removeKey('onlyevent-studio-dirty');
-  }
   if(storedProject.raw){
     try{
       state=openTemplateDraft(activeTemplate,JSON.parse(storedProject.raw));
