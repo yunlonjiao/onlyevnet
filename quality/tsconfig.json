@@ -1,9 +1,0 @@
-{
-  "extends": "./tsconfig.editor.json",
-  "include": [
-    "../studio/**/*.js",
-    "../studio/renderer/globals.d.ts",
-    "./browser-dom.d.ts"
-  ],
-  "exclude": ["../studio/vendor/**", "../studio/visitor/generated/**"]
-}

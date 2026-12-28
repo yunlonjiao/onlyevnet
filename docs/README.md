@@ -25,7 +25,6 @@
 - [模板开发参考](template-references.md)
 - [可编辑项目备份设计](editable-project-backup-design-2026-12-26.md)
 - [内容治理与历史保留政策设计](content-governance-history-policy-design-2026-12-24.md)
-- [测试策略](testing-strategy.md)
 - [界面修复流程](UI-FIX-SOP.md)
 
 ## 正式 V1 基线
@@ -40,7 +39,6 @@
 
 - [渲染与内容契约](../content-rendering-contract.md)
 - [IP-ONLY 模板功能契约](../ip-only-functional-contract.md)
-- [模板 QA 清单](../template-qa-checklist.md)
 - [动效资源](../motion-resources.md)
 - [设计参考](../design-references.md)
 
