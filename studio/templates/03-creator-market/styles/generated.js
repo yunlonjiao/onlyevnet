@@ -279,6 +279,9 @@ export const marketStyle=`
 .cm-product-thumb .directory-product-image{width:100%;height:100%;border:0;padding:0;background:none;display:grid;place-items:center;color:#806db0;font-weight:900;box-shadow:none;border-radius:0}
 .cm-product-thumb img{width:100%;height:100%;object-fit:cover}
 .cm-product-price{position:absolute;right:8px;bottom:8px;background:#000000a0;color:#fff;border-radius:4px;padding:2px 8px;font-size:12px;font-weight:700}
+.cm-product-price:has(>span:empty){display:none}
+.cm-product .product-note{margin:4px 0 0;color:var(--cm-soft);font-size:11px;line-height:1.6;white-space:pre-line;overflow-wrap:anywhere}
+.cm-product .product-note:empty{display:none}
 .cm-product-meta b{font-size:14px;line-height:1.5;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;color:var(--cm-ink)}
 .cm-product-meta small{display:block;color:var(--cm-soft);font-size:12px;margin-top:2px}
 .cm-product-meta footer{display:flex;justify-content:space-between;align-items:center;margin-top:6px}

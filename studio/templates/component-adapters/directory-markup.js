@@ -20,13 +20,13 @@ export function boothMarkup({state,b,i,field,esc,logo,fav,search,productCount,vi
   return '<article class="kimetsu-booth"'+common+'><span>'+no+'</span>'+logo+'<div>'+name+type+intro+'</div><footer>'+buttons+'</footer></article>';
 }
 
-export function productMarkup({state,b,p,i,j,field,esc,img,wished,search}){
+export function productMarkup({state,b,p,i,j,field,esc,img,wished,search,note}){
   const id=tid(state);if(usesBase(id)||OWN_NO_DIRECTORY.has(id))return '';
   const common=' data-directory-card data-kind="product" data-product-id="'+esc(p.id)+'" data-booth-id="'+esc(b.id)+'" data-product-edit-booth="'+i+'" data-product-edit-index="'+j+'" data-search="'+esc(search)+'"';
   const name=field('booths.'+i+'.products.'+j+'.name',p.name||'','b'),tag=field('booths.'+i+'.products.'+j+'.tag',p.tag||'','em','product-tag'),price=field('booths.'+i+'.products.'+j+'.price',p.price||'','span');
   const wish='<button class="wishlist-product'+(wished?' active':'')+'" type="button" data-wishlist-product="'+esc(p.id)+'" data-booth-id="'+esc(b.id)+'" aria-pressed="'+wished+'">'+(wished?'★ 已加入':'☆ 心愿')+'</button>';
   const bNo=esc(b.no||''),bName=esc(b.name||'');
   const adapter=productMarkupAdapterFor(id);
-  if(adapter)return adapter({common,img,name,bNo,bName,tag,price,wish,n:num(j)});
-  return '<article class="kimetsu-product"'+common+'>'+img+'<div>'+tag+name+'<small>'+bNo+' · '+bName+'</small></div><footer>'+price+wish+'</footer></article>';
+  if(adapter)return adapter({common,img,name,bNo,bName,tag,price,wish,n:num(j),note});
+  return '<article class="kimetsu-product"'+common+'>'+img+'<div>'+tag+name+'<small>'+bNo+' · '+bName+'</small>'+note+'</div><footer>'+price+wish+'</footer></article>';
 }

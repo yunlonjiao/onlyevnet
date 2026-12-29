@@ -146,6 +146,8 @@ export const catalogueStyle=`
 .cc-product-info b{font-size:15px;font-weight:1000}
 .cc-product-info small{font-size:11px;color:var(--cc-cyan);font-weight:800}
 .cc-product .product-tag{font-style:normal;align-self:flex-start;font-size:11px;font-weight:900;color:var(--primary)}
+.cc-product .product-note{margin:4px 0 0;color:var(--cc-ink);font-size:11px;line-height:1.55;white-space:pre-line;overflow-wrap:anywhere}
+.cc-product .product-note:empty{display:none}
 .cc-product footer{display:flex;justify-content:space-between;align-items:center;padding:8px 12px 12px;font-weight:1000;color:var(--primary)}
 .cc-product .wishlist-product{border:2px solid var(--cc-ink);border-radius:999px;background:#fff;padding:3px 10px;font-size:11px;font-weight:900;color:var(--cc-ink);box-shadow:none}
 .cc-product .wishlist-product.active{background:#e9c46a}
@@ -180,7 +182,6 @@ export const catalogueStyle=`
 .cc-site #guide .cc-guide-body h3{color:var(--cc-ink)}.cc-site #guide .cc-guide-body p{color:#4a3d66}
 
 .cc-site #guide .guide-venue-nav{background:var(--cc-pink);color:#2b1036;border:2px solid var(--cc-ink);border-radius:999px;box-shadow:3px 3px 0 var(--cc-ink);font-size:12px;font-weight:900;padding:6px 14px}
-
 `;
 export const fullBookStyle=`
 /* 手机端单页固定书高：内容超出时页内滚动，绝不撑出书外 */

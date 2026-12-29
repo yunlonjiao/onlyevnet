@@ -99,3 +99,11 @@
 /* v8.33.64 directory search: explicit clear button,no browser-native cancel conflicts */
 #booths .booth-search{grid-template-columns:auto minmax(0,1fr) auto}#booths .booth-search .booth-search-icon{display:flex;align-items:center;justify-content:center;width:14px;height:14px;color:#6f686d}#booths .booth-search .booth-search-icon svg{width:13px;height:13px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round}#booths .booth-search input::-webkit-search-cancel-button{-webkit-appearance:none;appearance:none}#booths .directory-search-clear{display:inline-grid;place-items:center;width:18px;height:24px;padding:0;border:0;border-radius:0;background:transparent;color:#6f686d;font-size:18px;line-height:1;cursor:pointer}#booths .directory-search-clear[hidden]{display:none}/* v8.33.69: product inline fields are selectable even while optional values are empty */
 #booths .directory-product-copy [data-oe-field]{min-height:1.2em}html:not(.oe-preview) #booths .directory-product-copy [data-oe-field$=".tag"]:empty::before{content:"添加 Tag";color:#aaa1a7;font-style:normal;pointer-events:none}html:not(.oe-preview) #booths .directory-product-copy [data-oe-field$=".price"]:empty::before{content:"填写价格";color:#aaa1a7;pointer-events:none}
+#booths .directory-product-copy .product-note{
+  margin:0;
+  color:#6e646c;
+  font-size:10px;
+  line-height:1.55;
+  white-space:pre-line;
+  overflow-wrap:anywhere;
+}html:not(.oe-preview) #booths .directory-product-copy [data-oe-field$=".note"]:empty::before{content:"添加说明";color:#aaa1a7;pointer-events:none}
