@@ -60,16 +60,3 @@ export function buildDirectoryModel(state, normalizeSearch){
   }
   return model;
 }
-
-/**
- * Locate an entry by its stable visitor-facing id.
- * @param {DirectoryModel} model
- * @param {'booths'|'products'} view
- * @param {unknown} id
- * @returns {number}
- */
-export function findDirectoryRecord(model,view,id){
-  const records=model?.[view==='products'?'products':'booths']||[];
-  const key=view==='products'?'productId':'boothId';
-  return records.findIndex(record=>String(record[key])===String(id));
-}

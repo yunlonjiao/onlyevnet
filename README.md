@@ -22,6 +22,10 @@ repo root, checks, tests, `wrangler deploy`) and verifies onlyevent.cn afterward
 
 Runbook, smoke checks and troubleshooting: [docs/cloudflare-worker-deploy.md](docs/cloudflare-worker-deploy.md).
 
+## Built-in templates
+
+The eight built-in templates are listed in [the manifest](studio/templates/template-manifest.js). See [maintenance notes](docs/MAINTENANCE.md) for registration, preview and generated assets.
+
 ## Layout
 
 | Path | What it is |

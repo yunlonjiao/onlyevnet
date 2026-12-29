@@ -1,9 +1,7 @@
 import {GROUP_BY_ID} from '../templates/template-meta.js';
 
-// These exact IDs belong to the original preset rows, never infer intent from copy.
-const legacyKinds=new Map([['sl2','booth'],['sl3','cosplay'],['sl4','signup']]);
 export function communityKind(link){
-  return link?.kind || legacyKinds.get(link?.id) || 'general';
+  return link?.kind || 'general';
 }
 
 export function communityEntries(state){

@@ -1,6 +1,16 @@
-# OnlyEvent 维护入口（当前事实，2026-12-26）
+# OnlyEvent 维护入口（当前事实，2026-12-29）
 
-这份文档给维护者一条最短路径；阶段报告和历史审计留在 `docs/archive/`/`docs/round*`，不需要先全部读完。
+## 内置模板与清理边界
+
+八套内置模板的完整 ID、编辑器加载器和预览路径以 `studio/templates/template-manifest.js` 为准。
+后台同步注册在 `registry.js`，显示信息在 `template-catalogue.js`，均位于同一目录。三者的 ID 集合必须一致。
+项目根目录的旧设计清单已经移除。扩展注册接口保留，扩展不计入内置模板数量。
+
+- 编辑器使用 `lazy-registry.js`，预览使用 `preview-registry.js`。改动适配器时同步核对导出的游客运行时。
+- 社群入口通过 `kind` 声明用途，未声明时使用 `general`。不得通过链接 ID 或显示名称推断用途。
+- 启动阶段可读取 `document.documentElement.dataset.oeBoot`。旧的启动事件及查询函数已移除。
+- 在依赖已安装的仓库根目录运行 `node cloud/scripts/sync-web.mjs` 重新生成游客包和云端静态文件。不要手改生成文件。
+- 用 Chromium 对照八套模板的编辑、独立预览与社群入口，检查桌面 1440 和手机 390 的加载结果及 Console。
 
 ## 1. 系统边界
 
@@ -8,9 +18,7 @@
 - `admin/`：主办方后台工作台（项目、统计、报名/征集管理）。
 - `cloud/src/`：Worker API、D1/R2 存储、发布/归档、资源与统计（正式后端）。
 - `cloud/db/migrations/`：唯一正式迁移线，当前为冻结的 `0018_v1_baseline.sql` + `0019_media_model_foundation.sql` + `0020_unified_media_boundary.sql`，Worker 要求版本 20；旧 v0 迁移和旧发布/ staging 工具已归档到仓库外 `OnlyEvent-archive/2026-12-28-v0-retired/`，不再维护双轨；`cloud/schema.sql` 是 latest fresh schema 镜像。
-- `quality/`：自动测试、性能/架构守卫、质量脚本（不是产品依赖）。
 - `experiments/`：尚未接线原型；正式源码禁止 import（`npm run boundary:check`）。
-- `docs/archive/`：过期历史报告；`docs/round*` 为阶段记录，不覆盖当前架构文档。
 - 完整可编辑项目备份客户端 ZIP 初版已实现，格式/恢复边界/大型项目限制见 `docs/editable-project-backup-design-2026-12-26.md`；大型逐资源 IndexedDB 恢复仍未实现。
 - 当前生产状态与回退见 `docs/ENVIRONMENTS.md`。
 

@@ -8,9 +8,6 @@ export const mapLinkRegistry=Object.freeze({
   '08-birthday':({common,label})=>'<a class="bd-route"'+common+'><b>'+label+'</b></a>',
   '05-live-poster':({common,n,label})=>'<a class="ls-route-stop"'+common+'><span>'+n+'</span><b>'+label+'</b></a>',
   '02-scrapbook':({common,n,label})=>'<a class="scrap-map-tag"'+common+'><b>'+n+'</b>'+label+'<i>↗</i></a>',
-  '03-school-festival':({common,n,label})=>'<a class="school-map-sign"'+common+'><span>'+n+'</span><b>'+label+'</b><i>→</i></a>',
-  '04-museum-editorial':({common,n,label})=>'<a class="museum-map-index"'+common+'><span>'+n+'</span><b>'+label+'</b><small>VIEW</small></a>',
-  '06-expo-catalogue':({common,n,label})=>'<a class="expo-area-link"'+common+'><span>A-'+n+'</span><b>'+label+'</b><i>→</i></a>'
 });
 
 export function mapLinkAdapterFor(id){

@@ -6,9 +6,6 @@ export const sponsorMarkupRegistry=Object.freeze({
   '07-tea-party':({common,logo,name,level,action})=>'<article class="sponsor-card tp-sponsor"'+common+'>'+logo+'<div>'+name+level+'</div>'+action+'<span class="tp-sponsor-mark">♡</span></article>',
   '08-birthday':({common,logo,name,level,action})=>'<article class="sponsor-card bd-sponsor"'+common+'>'+logo+name+'<div class="bd-sponsor-tag">'+level+'</div>'+action+'</article>',
   '03-creator-market':({common,logo,name,level,action})=>'<article class="sponsor-card cm-sponsor"'+common+'>'+logo+'<div>'+name+level+'</div>'+action+'</article>',
-  '04-museum-editorial':({common,logo,name,level,action})=>'<article class="sponsor-card museum-sponsor"'+common+'><span>'+level+'</span>'+logo+'<div>'+name+action+'</div></article>',
-  '06-expo-catalogue':({common,n,logo,name,level,action})=>'<article class="sponsor-card expo-sponsor"'+common+'><span>S-'+n+'</span>'+logo+'<div>'+name+level+'</div>'+action+'</article>',
-  '07-immersive-character':({common,logo,name,level,action})=>'<article class="sponsor-card kimetsu-sponsor"'+common+'>'+logo+'<div>'+level+name+'</div>'+action+'</article>'
 });
 
 export function sponsorMarkupAdapterFor(id){

@@ -6,14 +6,5 @@ export function markBoot(stage) {
   if (!STAGES.has(stage) || current === stage) return current;
   current = stage;
   document.documentElement.dataset.oeBoot = stage;
-  try {
-    window.dispatchEvent(new CustomEvent('oe-boot-state', {detail: {stage}}));
-  } catch (error) {
-    console.warn('[OnlyEvent boot]', error);
-  }
-  return current;
-}
-
-export function bootStage() {
   return current;
 }

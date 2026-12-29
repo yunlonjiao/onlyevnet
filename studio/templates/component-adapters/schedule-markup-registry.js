@@ -13,18 +13,9 @@ export const scheduleMarkupRegistry=Object.freeze({
   "02-scrapbook":({id,state,x,i,field,esc,day,area,endTime,guestHtml,planLink,reg,time,end,common,title,detail,stage,num}) => {
     return '<article class="scrap-itinerary"'+common+'><span class="scrap-itinerary-no">'+num(i)+'</span><time>'+field('schedule.'+i+'.time',time,'strong')+(end?' – '+field('schedule.'+i+'.endTime',end,'small'):'')+'</time><div><small>'+esc(day)+' / '+stage+'</small>'+title+detail+guestHtml+(planLink||reg?'<footer>'+planLink+reg+'</footer>':'')+'</div></article>'
   },
-  "03-school-festival":({id,state,x,i,field,esc,day,area,endTime,guestHtml,planLink,reg,time,end,common,title,detail,stage,num}) => {
-    return '<article class="school-timetable"'+common+'><div class="school-time">'+field('schedule.'+i+'.time',time,'strong')+(end?'<small>'+field('schedule.'+i+'.endTime',end,'span')+'</small>':'')+'</div><div class="school-period">'+num(i)+'</div><div><span>'+esc(day)+' · '+stage+'</span>'+title+detail+guestHtml+planLink+reg+'</div></article>'
-  },
-  "04-museum-editorial":({id,state,x,i,field,esc,day,area,endTime,guestHtml,planLink,reg,time,end,common,title,detail,stage,num}) => {
-    return '<article class="museum-program-row"'+common+'><span>'+num(i)+'</span><time>'+field('schedule.'+i+'.time',time,'strong')+(end?' — '+field('schedule.'+i+'.endTime',end,'small'):'')+'</time><div>'+title+detail+'</div><aside>'+stage+guestHtml+planLink+reg+'</aside></article>'
-  },
   "05-live-poster":({id,state,x,i,field,esc,day,area,endTime,guestHtml,planLink,reg,time,end,common,title,detail,stage,num}) => {
     return '<article class="live-running-order"'+common+'><div class="live-running-no">'+num(i)+'</div><time>'+field('schedule.'+i+'.time',time,'strong')+(end?'<small>→ '+field('schedule.'+i+'.endTime',end,'span')+'</small>':'')+'</time><div><span>'+stage+'</span>'+title+detail+guestHtml+'</div><aside>'+planLink+reg+'</aside></article>'
   },
-  "06-expo-catalogue":({id,state,x,i,field,esc,day,area,endTime,guestHtml,planLink,reg,time,end,common,title,detail,stage,num}) => {
-    return '<article class="expo-program-row"'+common+'><span>P-'+num(i)+'</span><time>'+field('schedule.'+i+'.time',time,'strong')+(end?' / '+field('schedule.'+i+'.endTime',end,'small'):'')+'</time><div>'+title+detail+'</div><div>'+stage+'</div><div>'+guestHtml+planLink+reg+'</div></article>'
-  }
 });
 
 export function scheduleMarkupAdapterFor(id){

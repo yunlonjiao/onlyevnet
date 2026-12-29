@@ -1,4 +1,4 @@
-/* Single list of the eight official templates. The editor's lazy loader and the
+/* Canonical built-in IDs and load paths. Keep template-catalogue.js and registry.js in sync. The editor's lazy loader and the
    preview registry both derive from this list; the build script uses the preview
    paths here for bundling and modulepreload hints. */
 export const OFFICIAL_TEMPLATES=Object.freeze([
