@@ -4,7 +4,7 @@
 
 - 工程行为与修改边界：`AGENTS.md`；模块依赖：`ARCHITECTURE.md`；协作与提交：`CONTRIBUTING.md`。
 - 日常维护与数据边界：本文件；部署/回滚：`docs/cloudflare-worker-deploy.md`；环境状态：`docs/ENVIRONMENTS.md`。
-- UI/CSS 修复流程：`docs/UI-FIX-SOP.md`；渲染/模板参考：`docs/frontend-modules.md`、`docs/template-references.md`。
+- UI/CSS 修复流程：`docs/UI-FIX-SOP.md`；模板参考：`docs/template-references.md`；模块依赖：`DEPENDENCIES.md`。
 - 常规修改记录由 Git 保存；一次性审查报告、阶段性 `round-*` 文档不进入正式源码。文档与实际实现冲突时以当前源码和上述权威入口为准。
 
 ## 内置模板与清理边界

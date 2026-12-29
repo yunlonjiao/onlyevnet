@@ -143,7 +143,8 @@ UI 操作
 
 ## Frontend module catalog
 
-The current frontend extraction map and strict boundaries are in [docs/frontend-modules.md](docs/frontend-modules.md).
+The current module dependency boundaries are in [DEPENDENCIES.md](DEPENDENCIES.md). The old v8
+module-map note has been archived outside the source tree and is not current guidance.
 
 ## 自动守卫（2026-12-19）
 
