@@ -37,6 +37,8 @@ export function createProjectActions({
   uid,
   defaultTemplateId
 }) {
+  const missingInCloud=error=>[404,410].includes(error?.status);
+
   async function takeSiteOffline(project) {
     const record = getPublishRecord(project);
     if (!record.siteId || !record.cloudProjectId) return false;
@@ -44,7 +46,11 @@ export function createProjectActions({
       await deleteSite({siteId: record.siteId, projectId: record.cloudProjectId});
       localStorage.removeItem(publishStorageKey(project));
       return true;
-    } catch {
+    } catch(error) {
+      if(missingInCloud(error)){
+        localStorage.removeItem(publishStorageKey(project));
+        return true;
+      }
       return false;
     }
   }
@@ -74,7 +80,15 @@ export function createProjectActions({
           recordTrashTime(cloudId,result);
           localStorage.removeItem(publishStorageKey(project));
         }
-        catch { skipped.push(project.name || '未命名活动'); continue; }
+        catch(error) {
+          if(missingInCloud(error)){
+            deletedAt = new Date().toISOString();
+            localStorage.removeItem(publishStorageKey(project));
+          } else {
+            skipped.push(project.name || '未命名活动');
+            continue;
+          }
+        }
       }
       moved.push({...project, deletedAt: deletedAt || new Date().toISOString()});
     }
@@ -98,7 +112,7 @@ export function createProjectActions({
     }
   }
 
-  async function applyTrashAction(list, action, notify = true) {
+  async function applyTrashAction(list, action, notify = true, {missingIsDone = false} = {}) {
     const pending = [];
     const completed = [];
     for (const project of list) {
@@ -111,6 +125,10 @@ export function createProjectActions({
         if (cloudId) await action(cloudId);
         completed.push(project);
       } catch (error) {
+        if (missingIsDone && missingInCloud(error)) {
+          completed.push(project);
+          continue;
+        }
         alert('「' + project.name + '」未同步到云端。' + error.message);
       }
     }
@@ -136,7 +154,7 @@ export function createProjectActions({
   async function purgeFromTrash(list, {ask = true} = {}) {
     if (!list.length) return;
     if (ask && !confirm('永久删除 ' + list.length + ' 个活动？图片也会一起删掉，无法恢复。')) return;
-    list = await applyTrashAction(list,purgeCloudProject,ask);
+    list = await applyTrashAction(list,purgeCloudProject,ask,{missingIsDone:true});
     if (!list.length) return;
     const ids = new Set(list.map(project => project.id));
     for (const project of list) purgeLocalData(project);
