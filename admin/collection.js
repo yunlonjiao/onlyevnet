@@ -286,20 +286,12 @@ export function createCollection({
 
 export function collectionNumbers(booths, entries) {
   const byId = new Map();
-  const legacy = new Map();
-  const approvedNames = new Map();
-  for (const {status, data} of entries) {
-    if (status === 'approved') approvedNames.set(data?.name, (approvedNames.get(data?.name) || 0) + 1);
-  }
-  for (const {id, name, no} of booths) {
+  for (const {id, no} of booths) {
     byId.set(id, no);
-    if (!String(id).startsWith('collect-')) legacy.set(name, legacy.has(name) ? '' : no);
   }
   return entry => {
     if (entry.status !== 'approved') return '';
     const id = 'collect-' + entry.id;
-    if (byId.has(id)) return byId.get(id) ?? '';
-    const name = entry.data?.name;
-    return name && approvedNames.get(name) === 1 ? legacy.get(name) ?? '' : '';
+    return byId.get(id) ?? '';
   };
 }
