@@ -2155,7 +2155,7 @@ body.m-native-open{overflow:hidden}
 #mNativeApp .inspector-body .item-media-row:not(:has(img)) button.media-action-upload::before{content:'＋ 上传';color:#3f5f7a;font-size:13px;font-weight:700;display:block}
 #mNativeApp .inspector-body .item-media-row:not(:has(img)) button.media-action-upload::after{content:none;display:none}
 #mNativeApp .inspector-body #testNavigation,#mNativeApp #testTicketUrl{width:100%;max-width:none;height:56px;min-height:56px;padding:0 16px;border:0;border-radius:12px;background:#fff;color:#17151b;font-size:14px;font-weight:800;box-shadow:0 1px 4px #1a1a2e10;display:inline-flex;align-items:center;justify-content:center}
-#mNativeApp .inspector-body>.row:has(#testTicketUrl){background:transparent;box-shadow:none}
+#mNativeApp .inspector-body>.row:has(#testTicketUrl){display:block;gap:0;margin:12px 0 0;padding:0;border:0;border-radius:0;background:transparent;box-shadow:none}
 #mNativeApp .inspector-body .oe-inspector-row:focus-within,
 .studio-desktop .inspector-body .oe-inspector-row:focus-within,
 #inspector .oe-inspector-row:focus-within{border-color:#a895ff;box-shadow:0 0 0 3px #7c5cff1a}
