@@ -1,4 +1,4 @@
-import {patchFieldCommand,replaceStateCommand} from '../shared/project-commands.js';
+import {replaceStateCommand} from '../shared/project-commands.js';
 import {revealDirectoryCommand} from '../shared/editor-messages.js';
 import {contentThumb} from './studio-content-thumb.js';
 import {presetEntriesForState} from './studio-preset-entries.js';
@@ -7,8 +7,11 @@ import {usesCatalogueGuide} from '../templates/editor-policy.js';
 import {sidebarSearchHtml} from './studio-search-field.js';
 import {editorContractFor} from './studio-template-editor.js';
 import {parseCatalogCsv,confirmCsvPreview,templateCsv} from '../shared/csv-import.js';
+import {boothProductRows} from './studio-collection.js';
+import {boothProductsHtml,catalogCsvHtml} from './studio-booth-products-html.js';
 
-export function createCollectionPanel({ $, getState, contentManagerMeta, collectionArray, setInspector, setPageContentActive, esc, openItemInspector, checkpoint, uid, save, send, GUIDE_PRESETS, PARTICIPATION_PRESETS, setLast, syncContentCounts, syncModuleControls, mutateItem }){
+export function createCollectionPanel({ $, getState, contentManagerMeta, collectionArray, setInspector, setPageContentActive, esc, openItemInspector, openProductInspector, checkpoint, uid, save, send, GUIDE_PRESETS, PARTICIPATION_PRESETS, setLast, syncContentCounts, syncModuleControls, mutateItem, moveBoothProduct }){
+let productBoothId='';
 function addPresetItem(collection,key){
  checkpoint();
  const arr=collectionArray(collection);if(!Array.isArray(arr))return;
@@ -36,11 +39,80 @@ function addPresetItem(collection,key){
  save();send(replaceStateCommand(getState()));
  openCollectionManager(collection,arr.length-1);
 }
-
+function downloadCsvTemplate(kind){
+ const names={booths:'onlyevent-摊位导入模板.csv',products:'onlyevent-制品导入模板.csv'};
+ const url=URL.createObjectURL(new Blob([templateCsv(kind)],{type:'text/csv;charset=utf-8'}));
+ const a=document.createElement('a');a.href=url;a.download=names[kind];a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);
+}
+function bindCsvTools(panel,kind,applyRows){
+ const input=panel.querySelector('[data-csv-file="'+kind+'"]');
+ panel.querySelector('[data-csv-template="'+kind+'"]')?.addEventListener('click',()=>downloadCsvTemplate(kind));
+ panel.querySelector('[data-csv-import="'+kind+'"]')?.addEventListener('click',()=>input?.click());
+ input?.addEventListener('change',async()=>{
+  const file=input.files?.[0];if(!file)return;
+  try{
+   const parsed=parseCatalogCsv(kind,await file.text());
+   if(!confirmCsvPreview(kind,parsed))return;
+   applyRows(parsed.rows);
+  }catch(err){alert('无法读取 CSV：'+err.message)}
+  finally{input.value=''}
+ });
+}
+function renderProductsPanel(selectedIndex,inspect,state){
+ const panel=$('#contentListPanel'),editor=editorContractFor(state.templateId);
+ if(!panel||(editor.hiddenCollections||[]).includes('booths'))return;
+ const booths=state.booths||[],rows=boothProductRows(state);
+ if(selectedIndex>=0&&rows[selectedIndex])productBoothId=rows[selectedIndex].booth.id;
+ if(!booths.some(booth=>booth.id===productBoothId))productBoothId=booths[0]?.id||'';
+ setPageContentActive({collection:'products'});
+ panel.innerHTML=boothProductsHtml({booths,rows,selectedIndex,boothId:productBoothId},esc);
+ panel.querySelector('[data-product-booth-select]')?.addEventListener('change',event=>{
+  if(booths.some(booth=>booth.id===event.target.value))productBoothId=event.target.value;
+ });
+ panel.querySelectorAll('[data-product-open]').forEach(button=>button.addEventListener('click',()=>{
+  const index=Number(button.dataset.productOpen),row=rows[index];if(!row)return;
+  productBoothId=row.booth.id;
+  openCollectionManager('products',index,true);
+ }));
+ panel.querySelectorAll('[data-product-move]').forEach(button=>button.addEventListener('click',()=>{
+  const [boothIndex,productIndex]=button.dataset.productMove.split(':').map(Number);
+  moveBoothProduct(boothIndex,productIndex,Number(button.dataset.dir));
+ }));
+ panel.querySelector('[data-product-add]')?.addEventListener('click',()=>{
+  const current=getState(),target=(current.booths||[]).find(booth=>booth.id===productBoothId);if(!target)return;
+  checkpoint();target.products??=[];const productId=uid('p');
+  target.products.push({id:productId,name:'新制品',tag:'',price:'',note:'',image:''});
+  save();send(replaceStateCommand(getState()));
+  const index=boothProductRows(getState()).findIndex(row=>row.product.id===productId);
+  if(index>=0)openCollectionManager('products',index,true);
+ });
+ bindCsvTools(panel,'products',added=>{
+  const current=getState(),target=(current.booths||[]).find(booth=>booth.id===productBoothId);if(!target)return;
+  checkpoint();target.products??=[];
+  const ids=added.map(row=>{const productId=uid('p');target.products.push({id:productId,name:row.name,tag:row.tag||'',price:row.price||'',note:row.note||'',image:''});return productId});
+  save();send(replaceStateCommand(getState()));
+  const rowsNow=boothProductRows(getState()),first=rowsNow.findIndex(row=>row.product.id===ids[0]);
+  openCollectionManager('products',first>=0?first:-1,true);
+ });
+ if(inspect&&selectedIndex>=0&&rows[selectedIndex])openProductInspector(rows[selectedIndex].boothIndex,rows[selectedIndex].productIndex);
+ if(inspect&&selectedIndex<0)setInspector('内容','制品','<div class="inspector-note">选择左侧条目开始编辑</div>');
+}
+function openProductsManager(boothIndex=-1,productIndex=-1,inspect=false){
+ const state=getState(),rows=boothProductRows(state),booth=boothIndex>=0?state.booths?.[boothIndex]:null;
+ if(booth){
+  productBoothId=booth.id;
+  if(productIndex>=0){
+   const index=rows.findIndex(row=>row.boothIndex===boothIndex&&row.productIndex===productIndex);
+   if(index>=0){openCollectionManager('products',index,inspect);return}
+  }
+ }
+ openCollectionManager('products',-1,inspect);
+}
 function openCollectionManager(collection,selectedIndex=-1,inspect=true){
  const state=getState();
   try{document.dispatchEvent(new CustomEvent('oe-mobile-nested-manager'))}catch(e){console.warn('[OnlyEvent]',e)}
   setLast(collection,selectedIndex);
+  if(collection==='products'){renderProductsPanel(selectedIndex,inspect,state);return}
   if(selectedIndex<0){const m=contentManagerMeta[collection];if(m)try{setInspector('内容',m.title,'<div class="inspector-note">选择左侧条目开始编辑</div>')}catch(e){console.warn('[OnlyEvent]',e)}}
  const presetEntriesFor=key=>presetEntriesForState(key,state.templateId,GUIDE_PRESETS,PARTICIPATION_PRESETS);
  const editor=editorContractFor(state.templateId);
@@ -61,15 +133,15 @@ function openCollectionManager(collection,selectedIndex=-1,inspect=true){
  panel.querySelectorAll('[data-add-preset]').forEach(btn=>btn.onclick=()=>addPresetItem(collection,btn.dataset.addPreset));
  panel.querySelector('[data-sidebar-content-add]')?.addEventListener('click',()=>mutateItem(collection,arr.length-1,'add'));
  if(collection==='booths'){
-  const csvTools=document.createElement('div');csvTools.className='sidebar-content-add';csvTools.style.cssText='display:flex;gap:6px;padding:6px 0;background:transparent;border:0';
-  csvTools.innerHTML='<button type="button" class="ghost" data-csv-import>批量导入摊位 CSV</button><button type="button" class="ghost" data-csv-template>下载模板</button><input type="file" accept=".csv,text/csv" hidden>';
-  panel.append(csvTools);const fileInput=csvTools.querySelector('input');
-  csvTools.querySelector('[data-csv-template]').onclick=()=>{const url=URL.createObjectURL(new Blob([templateCsv('booths')],{type:'text/csv;charset=utf-8'}));const a=document.createElement('a');a.href=url;a.download='onlyevent-摊位导入模板.csv';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)};
-  csvTools.querySelector('[data-csv-import]').onclick=()=>fileInput.click();
-  fileInput.onchange=async()=>{const file=fileInput.files?.[0];if(!file)return;try{const parsed=parseCatalogCsv('booths',await file.text());if(!confirmCsvPreview('booths',parsed))return;checkpoint();const added=parsed.rows.map(r=>({id:uid('b'),no:r.no||'',name:r.name,logo:'',street:r.street||'',type:r.type||'',intro:r.intro||'',products:[]}));arr.push(...added);save();send(replaceStateCommand(getState()));openCollectionManager('booths',arr.length-added.length,true)}catch(err){alert('无法读取 CSV：'+err.message)}finally{fileInput.value=''}};
+  panel.insertAdjacentHTML('beforeend',catalogCsvHtml('booths'));
+  bindCsvTools(panel,'booths',rows=>{
+   checkpoint();
+   const added=rows.map(r=>({id:uid('b'),no:r.no||'',name:r.name,logo:'',street:r.street||'',type:r.type||'',intro:r.intro||'',products:[]}));
+   arr.push(...added);save();send(replaceStateCommand(getState()));openCollectionManager('booths',arr.length-added.length,true);
+  });
  }
  panel.querySelector('[data-sidebar-content-search]')?.addEventListener('input',e=>{const q=e.target.value.trim().toLowerCase();panel.querySelectorAll('[data-open-item]').forEach(row=>row.hidden=!!q&&!String(row.dataset.search||'').includes(q))});if(inspect&&selectedIndex>=0)openItemInspector(collection,selectedIndex);
 }
 
-  return {openCollectionManager, addPresetItem};
+  return {openCollectionManager,openProductsManager,addPresetItem};
 }

@@ -4,6 +4,12 @@
 
 OnlyEvent stores visitor-site media (key visuals, booth images, guide maps, sponsor logos) in R2 and serves it at `/media/uploads/...`.
 
+New uploads (Studio images, circle collection images and sign-up answers) are
+encoded to WebP in the browser before upload; the Worker accepts WebP only for
+these upload paths. Static images keep alpha, and animated GIFs are converted
+to animated WebP when the browser exposes `ImageDecoder`. Existing historical
+PNG/JPEG/GIF objects stay online unchanged and are not migrated automatically.
+
 That URL is intentionally a **public capability URL**:
 
 - Uploads require a signed-in organizer.

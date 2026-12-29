@@ -19,7 +19,7 @@
       <label>社团名称 <small>（必填）</small><input type="text" id="fName" maxlength="40" autocomplete="off" required></label>
       <label>类型 <small>（例如：原创插画、同人志、周边）</small><input type="text" id="fType" maxlength="40"></label>
       <label>一句话介绍<textarea id="fIntro" maxlength="200"></textarea></label>
-      <label>社团标志 <small>（图片，不超过 5MB）</small>
+      <label>社团标志 <small>（图片不超过 5MB，自动转为 WebP）</small>
         <span class="pick"><span class="thumb" id="logoThumb">未上传</span>
         <input type="file" id="logoFile" accept="image/png,image/jpeg,image/webp,image/gif"></span>
       </label>
@@ -34,6 +34,6 @@
     <button class="primary" type="submit" id="submitBtn">提交</button>
   </form>
 </main>
-<script src="/collect/app.js"></script>
+<script type="module" src="/collect/app.js"></script>
 </body>
 </html>

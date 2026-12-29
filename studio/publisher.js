@@ -1,3 +1,4 @@
+import {convertImageToWebp} from './shared/image-webp.js';
 /* Client for the convention-publisher Worker (cloud/src/worker.js).
    Authentication is same-origin HttpOnly Cookie only; no bearer token is stored
    or sent by browser code. Every site belongs to one cloud project selected by
@@ -285,7 +286,9 @@ export async function deleteCloudProject(projectId){
 }
 /* Uploads an image to R2 and returns its absolute, publicly cacheable URL. */
 export async function uploadCloudImageAsset({blob,projectId,filename='image.webp'}){
-  const form=new FormData();form.append('file',blob,filename);
+  const uploadBlob=blob.type==='image/webp'?blob:await convertImageToWebp(blob,{quality:.9,maxEdge:2400});
+  const uploadName=String(filename).replace(/\.[^./\\]+$/,'')+'.webp';
+  const form=new FormData();form.append('file',uploadBlob,uploadName);
   const {response,epoch}=await request('/api/upload',{method:'POST',projectId,body:form,timeoutMs:60000,timeoutMessage:'图片上传超时，请检查网络后重试'});
   const data=await readJson(response,{auth:true,epoch});
   return {url:PUBLISHER_ORIGIN+data.url,assetId:data.assetId||''};

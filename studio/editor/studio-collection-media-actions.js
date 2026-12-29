@@ -4,7 +4,6 @@ export function createCollectionMediaActions({
   commit,
   uid,
   getItemMutations,
-  openProduct,
   openBoothProducts,
   getImageInspectorUi,
   openHeroTitleInspector,
@@ -47,17 +46,6 @@ export function createCollectionMediaActions({
     [products[productIndex], products[next]] = [products[next], products[productIndex]];
     commit();
     openBoothProducts(boothIndex);
-  }
-
-  function addBoothProduct(boothIndex) {
-    const booth = getState().booths?.[boothIndex];
-    if (!booth) return;
-    checkpoint();
-    booth.products ??= [];
-    booth.products.push({id: uid('p'), name: '新制品', tag: '', price: '', note: '', image: ''});
-    const productIndex = booth.products.length - 1;
-    commit();
-    openProduct(boothIndex, productIndex);
   }
 
   function clearExploreItemRef(itemType, itemId) {
@@ -127,7 +115,6 @@ export function createCollectionMediaActions({
     collectionPath,
     extraInspector,
     moveBoothProduct,
-    addBoothProduct,
     cleanupDeletedReferences,
     mutateItem,
     moreMapsMarkup,

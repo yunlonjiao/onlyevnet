@@ -21,7 +21,8 @@ export function extFromType(type, name = '') {
   return match ? match[1] : '';
 }
 
-// Trust the bytes, not the browser-supplied name or MIME. Only raster image formats are accepted.
+// Trust the bytes, not the browser-supplied name or MIME. Clients convert
+// before upload; storage accepts WebP only so every new R2 image is WebP.
 export function sniffImageType(input) {
   const b=input instanceof Uint8Array?input:new Uint8Array(input);
   const ascii=(start,end)=>String.fromCharCode(...b.subarray(start,end));
@@ -65,7 +66,8 @@ export async function uploadImage(req, env) {
   const { file } = parsed;
   const bytes = await file.arrayBuffer();
   const image=sniffImageType(bytes);
-  if(!image)return json({ok:false,error:'文件内容不是受支持的 JPG、PNG、WebP 或 GIF 图片'},415);
+  if(!image)return json({ok:false,error:'文件内容不是有效的 WebP 图片'},415);
+  if(image.mime!=='image/webp')return json({ok:false,error:'图片需要先转换为 WebP，请刷新页面后重试'},415);
   const {ext,mime}=image;
   const key = await putOriginalImage(env, { ownerId: user.id, projectId: project.id, mime, bytes, ext });
   await rememberProjectMedia(env, project.id, key, { kind:'original', bytes:bytes.byteLength, mime });

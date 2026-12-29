@@ -1,13 +1,13 @@
 import {patchFieldCommand,replaceStateCommand} from '../../shared/project-commands.js';
 import {usesCatalogueGuide} from '../../templates/editor-policy.js';
-export function createItemInspector({ $, getState, setLast, collectionMeta, collectionArray, isItemLongField, participationInspectorFields, itemMediaPanels, contentManagerMeta, itemActionsHtml, setInspector, esc, itemInspectorHeadHtml, itemFieldsHtml, extraInspector, fitTextarea, inspector, send, checkpoint, save, collectionPath, cleanValue, setDeep, openCollectionManager, setPageContentActive, mutateItem, addBoothProduct, openBoothProductManager, uid, guestPlatformName }){
+export function createItemInspector({ $, getState, setLast, collectionMeta, collectionArray, isItemLongField, participationInspectorFields, itemMediaPanels, contentManagerMeta, itemActionsHtml, setInspector, esc, itemInspectorHeadHtml, itemFieldsHtml, extraInspector, fitTextarea, inspector, send, checkpoint, save, collectionPath, cleanValue, setDeep, openCollectionManager, setPageContentActive, mutateItem, uid, guestPlatformName }){
 function open(collection,index){
  const state=getState();
   setLast(collection,index);
  const meta=collectionMeta[collection],arr=collectionArray(collection),item=arr?.[index];if(!meta||!item)return;
  const count=arr.length;
  const isLong=isItemLongField;
- let inspectorFields=collection==='participation'?participationInspectorFields(item):meta.fields;
+ let inspectorFields=collection==='participation'?participationInspectorFields(item,state.templateId):meta.fields;
  if(collection==='booths'&&usesCatalogueGuide(state.templateId))inspectorFields=inspectorFields.filter(([key])=>key!=='street');
  const {media,guideMedia}=itemMediaPanels(collection,index,item,esc);
  const itemTitle=contentManagerMeta[collection]?.item?.(item,index)?.[0]||meta.title;
@@ -65,10 +65,6 @@ function open(collection,index){
  inspector.querySelector('[data-edit-featured-source]')?.addEventListener('click',e=>{const i=Number(e.currentTarget.dataset.editFeaturedSource);openCollectionManager('participation',i);setPageContentActive({collection:'participation'});open('participation',i)});
  inspector.querySelectorAll('[data-guest-ref]').forEach(ch=>ch.addEventListener('change',e=>{checkpoint();item.guestIds??=[];item.guestIds=e.target.checked?[...new Set([...item.guestIds,e.target.dataset.guestRef])]:item.guestIds.filter(id=>id!==e.target.dataset.guestRef);save();send(replaceStateCommand(state))}));
  inspector.querySelector('[data-activity-type]')?.addEventListener('change',e=>{checkpoint();item.activityType=e.target.value;save();send(replaceStateCommand(state));open('participation',index)});
- inspector.querySelectorAll('[data-activity-extra-key]').forEach(input=>{
-   let started=false;
-   input.addEventListener('input',e=>{if(!started){checkpoint();started=true}item[e.target.dataset.activityExtraKey]=e.target.value;save();send(replaceStateCommand(state))});
- });
  
  if(collection==='guests'){
    inspector.querySelectorAll('[data-guest-plan-ref]').forEach(ch=>ch.addEventListener('change',e=>{
@@ -112,10 +108,6 @@ function open(collection,index){
  inspector.querySelectorAll('[data-op]').forEach(btn=>btn.addEventListener('click',()=>mutateItem(collection,index,btn.dataset.op)));
  inspector.querySelectorAll('[data-media-path]').forEach(btn=>btn.addEventListener('click',()=>{$('#imageInput').dataset.path=btn.dataset.mediaPath;$('#imageInput').dataset.returnCollection=collection;$('#imageInput').dataset.returnIndex=String(index);$('#imageInput').click()}));
  inspector.querySelectorAll('[data-remove-media]').forEach(btn=>btn.addEventListener('click',()=>{checkpoint();setDeep(btn.dataset.removeMedia,'');save();send(replaceStateCommand(state));setTimeout(()=>open(collection,index),60)}));
- if(collection==='booths'){
-   inspector.querySelector('[data-booth-product-add]')?.addEventListener('click',()=>addBoothProduct(index));
-   inspector.querySelector('[data-booth-products-manage]')?.addEventListener('click',()=>openBoothProductManager(index));
- }
 }
   return {open};
 }

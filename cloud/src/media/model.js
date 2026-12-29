@@ -114,3 +114,12 @@ export function planCollectMediaObjectReferences(env, { projectId, entryId, data
     projectId, scope:'collect', scopeId:entryId, references:draftMediaObjectReferences(data), createdAt, guard
   });
 }
+
+// Sign-up uploads use the same public-submission reference scope as circle
+// collection (the schema has one public-form scope); their object keys live
+// under uploads/signup/ and their owner is the signup entry.
+export function planSignupMediaObjectReferences(env, { projectId, entryId, data, createdAt, guard }) {
+  return planMediaObjectReferencesForScope(env, {
+    projectId, scope:'collect', scopeId:entryId, references:draftMediaObjectReferences(data), createdAt, guard
+  });
+}

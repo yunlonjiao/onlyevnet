@@ -8,9 +8,9 @@ import { chinaDay } from './stats.js';
 /* ---- overview numbers for the organizer's start page ---- */
 export async function listFeedback(req,env){
   const u=await requireUser(req,env);
-  // Stable user IDs only. No default account and no username-based elevation.
-  const admins=String(env.PLATFORM_ADMIN_IDS||'').split(',').map(x=>x.trim()).filter(Boolean);
-  if(!admins.includes(u.id))return json({ok:false,error:'只有平台管理员可以查看反馈。'},403);
+  // Product decision: the single organizer account named "admin" is the
+  // platform administrator. Usernames are unique case-insensitively.
+  if(String(u.username||'').toLowerCase()!=='admin')return json({ok:false,error:'只有平台管理员可以查看反馈。'},403);
   const rows=await env.DB.prepare('SELECT id,username,message,created_at FROM feedback ORDER BY created_at DESC LIMIT 200').all();
   return json({ok:true,items:rows.results||[]});
 }

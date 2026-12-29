@@ -1,32 +1,15 @@
+import {uploadPublicFormImage} from '/studio/shared/public-form-image.js';
 (()=>{
   const $=s=>document.querySelector(s),token=(location.search.match(/[?&]t=([a-f0-9]{20})/)||[])[1]||'';
   const api='/api/collect/'+token,MAX=8;
   let logo='',busy=0,requestKey='';
   function show(title,text){$('#collectForm').hidden=true;$('#stateBox').hidden=false;$('#stateTitle').textContent=title;$('#stateText').textContent=text||''}
   function msg(text,kind=''){const el=$('#formMsg');el.textContent=text;el.className='msg '+kind}
-  // Large phone photos are scaled down first; GIFs are sent as they are to keep animation.
-  async function shrink(file){
-    if(file.type==='image/gif'||file.size<600*1024)return file;
-    try{
-      const bmp=await createImageBitmap(file),scale=Math.min(1,1600/Math.max(bmp.width,bmp.height));
-      const c=document.createElement('canvas');c.width=Math.round(bmp.width*scale);c.height=Math.round(bmp.height*scale);
-      c.getContext('2d').drawImage(bmp,0,0,c.width,c.height);
-      const blob=await new Promise(r=>c.toBlob(r,'image/webp',.85));
-      return blob&&blob.size<file.size?new File([blob],'image.webp',{type:'image/webp'}):file;
-    }catch{return file}
-  }
-  async function upload(file){
-    if(file.size>20*1024*1024)throw new Error('图片太大了，请换一张小一点的');
-    const f=await shrink(file),fd=new FormData();fd.append('file',f,f.name);
-    const res=await fetch(api+'/image',{method:'POST',body:fd}),data=await res.json().catch(()=>({}));
-    if(!res.ok||!data.url)throw new Error(data.error||'图片上传失败，请稍后再试');
-    return data.url;
-  }
   function thumb(el,url){el.style.backgroundImage=url?'url("'+url+'")':'';el.textContent=url?'':'未上传'}
   async function pickImage(input,thumbEl,onUrl){
     const file=input.files[0];if(!file)return;
     busy++;$('#submitBtn').disabled=true;msg('图片上传中…');
-    try{const url=await upload(file);onUrl(url);thumb(thumbEl,url);msg('')}
+    try{const url=await uploadPublicFormImage(api+'/image',file);onUrl(url);thumb(thumbEl,url);msg('')}
     catch(e){msg(e.message,'error');input.value=''}
     finally{busy--;$('#submitBtn').disabled=busy>0}
   }

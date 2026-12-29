@@ -14,7 +14,7 @@ import { listSiteVersions, rollbackSite, deleteSite } from '../sites/manage.js';
 import { putSiteStages } from '../sites/stages.js';
 import { listSites, systemLinks } from '../sites/list.js';
 import { collectOverview, collectManage, collectEntryUpdate, collectInfo, collectImage, collectSubmit } from '../forms/collect.js';
-import { signupList, signupCreate, signupUpdate, signupEntries, signupEntryUpdate, signupInfo, signupSubmit } from '../forms/signup.js';
+import { signupList, signupCreate, signupUpdate, signupEntries, signupEntryUpdate, signupInfo, signupImage, signupSubmit } from '../forms/signup.js';
 import { askPublic, askSubmit, askOverview, askManage, askQuestionUpdate } from '../forms/questions.js';
 import { projectStats, trackClick } from '../stats.js';
 import { listFeedback, sendFeedback, accountOverview } from '../overview.js';
@@ -61,6 +61,7 @@ const endpoints = new Map(Object.entries({
 /** @type {Array<[RegExp, Record<string, Function>]>} */
 const resourceRoutes = [
   [/^\/api\/signup\/([a-f0-9]+)$/, {GET:signupInfo, POST:signupSubmit}],
+  [/^\/api\/signup\/([a-f0-9]+)\/image$/, {POST:signupImage}],
   [/^\/api\/ask\/([a-zA-Z0-9_-]+)$/, {GET:askPublic, POST:askSubmit}],
   [/^\/api\/collect\/([a-f0-9]+)$/, {GET:collectInfo, POST:collectSubmit}],
   [/^\/api\/collect\/([a-f0-9]+)\/image$/, {POST:collectImage}],

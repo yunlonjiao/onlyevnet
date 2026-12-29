@@ -119,8 +119,8 @@
  * }} SiteRecord
  */
 
-/** @typedef {{key: string, label: string, required: boolean, long: boolean}} SignupField */
-/** @typedef {{id: string, label: string}} SignupFieldSnapshot */
+/** @typedef {{key: string, label: string, required: boolean, long: boolean, image?: boolean}} SignupField */
+/** @typedef {{id: string, label: string, image?: boolean}} SignupFieldSnapshot */
 /** @typedef {{fieldId?: string, label: string, value: string}} SignupAnswer */
 /** @typedef {'pending'|'approved'|'rejected'|'cancelled'} SignupStatus */
 

@@ -84,7 +84,7 @@ function Verify-Live {
   if ($admin -match 'authQuickName') { Ok '/admin/ 是新的 Studio 后台（含注册表单）' } else { Bad '/admin/ 看起来还是旧后台' }
 
   $pub = curl.exe -s -m 20 "https://$domain/studio/publisher.js"
-  if ($pub -match 'cn\|localhost') { Ok '编辑器在 onlyevent.cn 下使用同源接口' } else { Bad '编辑器客户端不是最新版本' }
+  if ($pub -match 'location\.origin:NODE_WORKER_ORIGIN') { Ok '编辑器在 onlyevent.cn 下使用同源接口' } else { Bad '编辑器客户端不是最新版本' }
 
   $hdr = (curl.exe -s -m 20 -I "https://$domain/admin/") -join "`n"
   foreach ($h in 'x-frame-options: SAMEORIGIN','x-content-type-options: nosniff') {

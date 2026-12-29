@@ -1,10 +1,13 @@
 import { ApiError } from '../core/errors.js';
 import { json } from '../core/http.js';
-import { insertSignup, insertSignupForm } from './submissions.js';
+import { now, id } from '../core/ids.js';
+import { signupInsertStatement, insertSignupForm } from './submissions.js';
 import { bodyJson } from '../core/validation.js';
 import { ownedProject } from '../projects/access.js';
 import { rateLimit, clientIp } from '../auth/rate-limit.js';
 import { collectText } from './text.js';
+import { savePublicFormImage } from './public-upload.js';
+import { planSignupMediaObjectReferences } from '../media/model.js';
 
 /* ---- sign-up forms ---- */
 const SIGNUP_MAX_FORMS=8,SIGNUP_MAX_ENTRIES=500,SIGNUP_MAX_FIELDS=8,SIGNUP_KINDS=new Set(['cos','photographer','volunteer','custom']);
@@ -25,7 +28,8 @@ function cleanSignupConfig(c,previous=null){
     let key=raw && (!previous||previous.some(x=>x.key===raw)) && !fields.some(x=>x.key===raw)?raw:'';
     if(!key)key=previous?newFieldKey():'f'+(fields.length+1);
     while(fields.some(x=>x.key===key))key=newFieldKey();
-    fields.push({key,label,required:!!f.required,long:!!f.long});
+    const image=f?.image===true;
+    fields.push({key,label,required:!!f.required,long:image?false:!!f.long,image});
   }
   const admissionLimit=c.admissionLimit??null;
   if(admissionLimit!==null&&(!Number.isInteger(admissionLimit)||admissionLimit<1||admissionLimit>SIGNUP_MAX_ENTRIES))
@@ -59,7 +63,13 @@ export async function signupCreate(req,env,pid){
 export async function signupUpdate(req,env,pid,fid){
   await ownedProject(req,env,pid);
   const form=await ownedSignup(env,pid,fid);if(!form)return json({ok:false,error:'没有找到这个报名表'},404);
-  if(req.method==='DELETE'){await env.DB.prepare('DELETE FROM signup_forms WHERE id=?').bind(fid).run();return json({ok:true})}
+  if(req.method==='DELETE'){
+    await env.DB.batch([
+      env.DB.prepare("DELETE FROM media_object_references WHERE project_id=? AND scope='collect' AND scope_id IN (SELECT id FROM signup_entries WHERE form_id=?)").bind(pid,fid),
+      env.DB.prepare('DELETE FROM signup_forms WHERE id=?').bind(fid)
+    ]);
+    return json({ok:true});
+  }
   const b=await bodyJson(req);
   const current=signupView(form).config;
   let config=current;
@@ -95,7 +105,13 @@ export async function signupEntryUpdate(req,env,pid,fid,eid){
   if(!await ownedSignup(env,pid,fid))return json({ok:false,error:'没有找到这个报名表'},404);
   const row=await env.DB.prepare('SELECT id FROM signup_entries WHERE id=? AND form_id=?').bind(eid,fid).first();
   if(!row)return json({ok:false,error:'没有找到这条报名'},404);
-  if(req.method==='DELETE'){await env.DB.prepare('DELETE FROM signup_entries WHERE id=?').bind(eid).run();return json({ok:true})}
+  if(req.method==='DELETE'){
+    await env.DB.batch([
+      env.DB.prepare("DELETE FROM media_object_references WHERE project_id=? AND scope='collect' AND scope_id=?").bind(pid,eid),
+      env.DB.prepare('DELETE FROM signup_entries WHERE id=? AND form_id=?').bind(eid,fid)
+    ]);
+    return json({ok:true});
+  }
   const status=String((await bodyJson(req)).status||'');
   if(!['pending','approved','rejected','cancelled'].includes(status))return json({ok:false,error:'状态不对'},400);
   const updated=await env.DB.prepare(
@@ -115,7 +131,18 @@ export async function signupInfo(req,env,token){
   const v=signupView(f);
   return json({ok:true,open:v.open,revision:v.revision,capacityFull:f.total>=SIGNUP_MAX_ENTRIES,
     admissionFull:v.config.admissionLimit!=null&&f.approved>=v.config.admissionLimit,
-    allowWaitlist:!!v.config.allowWaitlist,eventName:f.project_name,title:v.config.title,intro:v.config.intro,fields:v.config.fields.map(x=>({key:x.key,label:x.label,required:x.required,long:x.long}))},200,{'cache-control':'no-store'});
+    allowWaitlist:!!v.config.allowWaitlist,eventName:f.project_name,title:v.config.title,intro:v.config.intro,fields:v.config.fields.map(x=>({key:x.key,label:x.label,required:x.required,long:x.long,image:!!x.image}))},200,{'cache-control':'no-store'});
+}
+export async function signupImage(req,env,token){
+  const f=await signupPublicForm(env,token);if(!f)return json({ok:false,error:'这个报名链接无效'},404);
+  if(!f.open)return json({ok:false,error:'报名已经关闭'},403);
+  if(!signupView(f).config.fields?.some(field=>field.image))return json({ok:false,error:'这个报名表没有图片上传项'},400);
+  if(f.total>=SIGNUP_MAX_ENTRIES)return json({ok:false,error:'报名表已达到提交上限'},429);
+  await rateLimit(env,'signup-img:'+clientIp(req),100,3600);
+  await rateLimit(env,'signup-img-form:'+f.project_id,600,86400);
+  const saved=await savePublicFormImage(req,env,{projectId:f.project_id,folder:'signup'});
+  if(saved.error)return saved.error;
+  return json({ok:true,url:saved.url},201);
 }
 export async function signupSubmit(req,env,token){
   await rateLimit(env,'signup:'+clientIp(req),20,3600);
@@ -133,14 +160,24 @@ export async function signupSubmit(req,env,token){
   if(Number(body.revision)!==Number(f.revision))
     return json({ok:false,code:'FORM_CHANGED',error:'报名表刚刚有更新，请刷新页面后重新确认填写内容。',revision:Number(f.revision)||0},409);
   const config=signupView(f).config,values=body.values||{},answers=[];
+  const imageUrl=value=>{
+    const text=String(value??'').trim(),prefix='/media/uploads/signup/'+f.project_id+'/';
+    return text.startsWith(prefix)&&/^[a-zA-Z0-9_\/.-]+$/.test(text)?text:'';
+  };
   for(const field of config.fields){
-    const value=collectText(values[field.key],field.long?500:100);
-    if(field.required&&!value)return json({ok:false,error:'请填写：'+field.label},400);
+    let value=field.image?imageUrl(values[field.key]):collectText(values[field.key],field.long?500:100);
+    if(field.required&&!value)return json({ok:false,error:(field.image?'请上传：':'请填写：')+field.label},400);
+    if(field.image&&String(values[field.key]??'').trim()&&!value)return json({ok:false,error:'图片地址无效：'+field.label},400);
     answers.push({fieldId:field.key,label:field.label,value});
   }
-  const snapshot={answers,fields:config.fields.map(field=>({id:field.key,label:field.label})),...(requestKey?{requestId:requestKey}:{})};
-  const inserted=await insertSignup(env.DB,f.id,snapshot,SIGNUP_MAX_ENTRIES,Number(f.revision)||0,requestKey);
-  if(!inserted){
+  const snapshot={answers,fields:config.fields.map(field=>({id:field.key,label:field.label,image:!!field.image})),...(requestKey?{requestId:requestKey}:{})};
+  const entryId=id('se'),createdAt=now();
+  const [inserted]=await env.DB.batch([
+    signupInsertStatement(env.DB,entryId,f.id,snapshot,SIGNUP_MAX_ENTRIES,Number(f.revision)||0,requestKey),
+    ...planSignupMediaObjectReferences(env,{projectId:f.project_id,entryId,data:snapshot,createdAt,guard:{sql:'EXISTS (SELECT 1 FROM signup_entries WHERE id=? AND form_id=?)',params:[entryId,f.id]}})
+  ]);
+  const row=inserted?.results?.[0];
+  if(!row){
     if(requestKey){const existing=await env.DB.prepare("SELECT id,status,json_extract(data_json,'$.waitlisted') AS waitlisted FROM signup_entries WHERE form_id=? AND json_extract(data_json,'$.requestId')=?").bind(f.id,requestKey).first();if(existing)return json({ok:true,duplicate:true,waitlisted:!!existing.waitlisted},200)}
     const current=await signupPublicForm(env,token);
     if(!current)return json({ok:false,error:'这个报名链接无效'},404);
@@ -150,5 +187,5 @@ export async function signupSubmit(req,env,token){
     if(current.total<SIGNUP_MAX_ENTRIES)return json({ok:false,error:'录取名额已满'},409);
     return json({ok:false,error:'报名表已达到提交上限，请联系主办方'},429);
   }
-  return json({ok:true,waitlisted:!!inserted.waitlisted},201);
+  return json({ok:true,waitlisted:!!row.waitlisted},201);
 }

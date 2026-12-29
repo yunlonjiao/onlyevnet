@@ -146,10 +146,11 @@ button.primary,.primary{border:0;border-radius:10px;background:#18181d;color:#ff
 .bin-card .mini-site{filter:grayscale(.7);opacity:.75}
 .bin-card .project-actions{grid-template-columns:minmax(0,1fr) auto}
 .project-actions .duplicate-project{padding:0 12px}
-.settings-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:18px;max-width:1000px}
-.settings-card{display:flex;flex-direction:column;gap:12px;padding:22px;border:1px solid var(--line);border-radius:16px;background:#fff}
+.settings-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;max-width:none}
+.settings-card{display:flex;flex-direction:column;gap:12px;min-width:0;padding:22px;border:1px solid var(--line);border-radius:16px;background:#fff}
 .settings-card h2{margin:0;font-size:16px}.settings-card p{margin:0;font-size:12px;line-height:1.7;color:var(--muted)}
 .settings-card .auth-form{display:flex;flex-direction:column;gap:12px}
+.settings-card .auth-result-actions{grid-template-columns:repeat(auto-fit,minmax(0,1fr))}
 .settings-card .auth-code-display{display:flex;flex-direction:column;gap:6px}
 .settings-card .auth-code-display strong{font-size:20px;letter-spacing:.12em;font-family:ui-monospace,Consolas,monospace}
 .project-actions{grid-template-columns:minmax(0,1fr) auto auto auto}
@@ -214,6 +215,8 @@ button.primary,.primary{border:0;border-radius:10px;background:#18181d;color:#ff
 .danger-outline:hover{background:#fff1ef;border-color:#e8aaa2}
 .danger-card .auth-form{align-items:flex-start}
 .danger-card .auth-form label{align-self:stretch}
+@media(max-width:1180px){.settings-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:680px){.settings-grid{grid-template-columns:1fr}}
 
 /* template cards for 05 and 06 */
 .template-art-live-stage .template-preview{background:#0b0a1c}
@@ -292,14 +295,14 @@ button.primary,.primary{border:0;border-radius:10px;background:#18181d;color:#ff
 .admin-sidebar nav button{min-height:46px;border-radius:999px;padding:0 14px;gap:12px}
 .admin-sidebar nav button span{display:grid;place-items:center;width:22px;height:22px}
 .admin-sidebar nav button b{font-size:14px;font-weight:700}
-.admin-sidebar nav button.nav-last{margin-top:auto;border-top:1px solid var(--line);border-radius:0 0 999px 999px}
+.admin-sidebar nav button.nav-last{margin-top:auto;border:0;border-radius:999px}
 @media(max-width:760px){.admin-sidebar nav .nav-group{display:none}.admin-sidebar nav button.nav-last{margin-top:0;border-top:0;border-radius:10px}.admin-sidebar nav button b{font-size:10px}}
 
 .admin-sidebar nav .nav-help{display:flex;align-items:center;gap:12px;min-height:46px;border-radius:999px;padding:0 14px;color:#676771;text-decoration:none;margin-top:auto}
 .admin-sidebar nav .nav-help span{display:grid;place-items:center;width:22px;height:22px}
 .admin-sidebar nav .nav-help b{font-size:14px;font-weight:700}
 .admin-sidebar nav .nav-help:hover{background:#eeeef3;color:#222}
-.admin-sidebar nav .nav-help+button.nav-last{margin-top:4px}
+.admin-sidebar nav .nav-help+button.nav-last{margin-top:4px;border-radius:999px}
 @media(max-width:760px){.admin-sidebar nav .nav-help{display:none}}
 
 .project-status.stale-pill{background:#fff1dc;color:#b45f06}
@@ -352,13 +355,15 @@ button.primary,.primary{border:0;border-radius:10px;background:#18181d;color:#ff
 .signup-actions{display:flex;flex-wrap:wrap;gap:8px;align-items:center}.signup-actions em{font-style:normal;color:#8f8f99;font-size:13px;margin-right:auto}
 .signup-edit{display:grid;gap:10px;margin-top:10px}.signup-edit label{display:grid;gap:4px;font-size:13px}
 .signup-edit input[type=number],.signup-edit input[type=text],.signup-edit input:not([type]),.signup-edit textarea{border:1px solid #d8d4ea;border-radius:10px;padding:8px 10px;font:inherit}
-.signup-field{display:grid;grid-template-columns:minmax(0,1fr) auto auto 32px;gap:8px;align-items:center;margin-bottom:6px}.signup-field label{display:flex;gap:4px;align-items:center;white-space:nowrap}
+.signup-field{display:grid;grid-template-columns:minmax(0,1fr) auto 32px;gap:8px;align-items:center;margin-bottom:6px}.signup-field label{display:flex;gap:4px;align-items:center;white-space:nowrap}
+.signup-field-options{display:flex;align-items:center;flex-wrap:wrap;gap:4px 10px}.signup-field-options label{font-size:12px}.signup-field-options input{accent-color:#7c5cff}
 .signup-entry{border-top:1px solid var(--line);padding:10px 0;display:grid;gap:8px}.signup-entry.is-rejected{opacity:.55}
 .signup-pager{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:8px 0;font-size:12px;color:#8f8f99}
 .signup-pager button:disabled{opacity:.35;cursor:not-allowed}
 .signup-entry-count{margin-left:auto;color:#8f8f99;font-size:12px}
 .signup-answers{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:6px 14px;font-size:14px}.signup-answers small{display:block;color:#8f8f99;font-size:11px}
-@media(max-width:760px){.signup-field{grid-template-columns:minmax(0,1fr) auto auto}.signup-field>button{grid-column:3}}
+.signup-answer-image{display:inline-block;max-width:180px;margin-top:5px;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:#f7f5fb}.signup-answer-image img{display:block;max-width:100%;max-height:160px;object-fit:cover}
+@media(max-width:760px){.signup-field{grid-template-columns:minmax(0,1fr) 32px}.signup-field-options{grid-column:1/-1;grid-row:2}.signup-field>button{grid-column:2;grid-row:1}}
 .create-shell textarea{width:100%;box-sizing:border-box;border:1px solid #d8d4ea;border-radius:12px;padding:12px;font:inherit;resize:vertical;min-height:120px}
 
 

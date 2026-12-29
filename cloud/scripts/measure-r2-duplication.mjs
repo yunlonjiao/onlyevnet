@@ -4,11 +4,11 @@ import {createEnv} from './fake-env.mjs';
 import worker from '../src/worker.js';
 import {API,call,signUp,newProject} from './worker-fixture.mjs';
 const env=createEnv(),{token}=await signUp(env,'r2-cost-owner'),project=await newProject(env,token,'R2 cost probe');
-async function upload(){const bytes=new Uint8Array([71,73,70,56,57,97,1,2,3,4]);const fd=new FormData();fd.append('file',new File([bytes],'same.gif',{type:'image/gif'}));const res=await worker.fetch(new Request(API+'/api/upload',{method:'POST',body:fd,headers:{cookie:token,'x-onlyevent-project':project}}),env);return {status:res.status,data:await res.json()}}
+async function upload(){const bytes=Uint8Array.from(atob('UklGRiAAAABXRUJQVlA4TBQAAAAvAAAAAAdQgVQIIAAKmv7HiIj+Bw=='),c=>c.charCodeAt(0));const fd=new FormData();fd.append('file',new File([bytes],'same.webp',{type:'image/webp'}));const res=await worker.fetch(new Request(API+'/api/upload',{method:'POST',body:fd,headers:{cookie:token,'x-onlyevent-project':project}}),env);return {status:res.status,data:await res.json()}}
 const before=[...env.SITES.objects.keys()].filter(key=>key.startsWith('uploads/')).length;
 const uploads=[];for(let i=0;i<3;i++)uploads.push(await upload());
 const uploadKeys=[...env.SITES.objects.keys()].filter(key=>key.startsWith('uploads/'));
-const uploadResult={sameInputBytes:10,uploadCount:uploads.length,statuses:uploads.map(u=>u.status),urls:uploads.map(u=>u.data.url),distinctUrls:new Set(uploads.map(u=>u.data.url)).size,uploadsObjectsBefore:before,uploadsObjectsAfter:uploadKeys.length,uploadsBytesAdded:uploadKeys.reduce((sum,key)=>sum+env.SITES.objects.get(key).bytes.byteLength,0),dedupe:'none; keys include randomUUID'};
+const uploadResult={sameInputBytes:40,uploadCount:uploads.length,statuses:uploads.map(u=>u.status),urls:uploads.map(u=>u.data.url),distinctUrls:new Set(uploads.map(u=>u.data.url)).size,uploadsObjectsBefore:before,uploadsObjectsAfter:uploadKeys.length,uploadsBytesAdded:uploadKeys.reduce((sum,key)=>sum+env.SITES.objects.get(key).bytes.byteLength,0),dedupe:'none; keys include randomUUID'};
 const html='<!doctype html><html><body><h1>same edition</h1></body></html>';
 const created=await call(env,'/api/sites',{method:'POST',token,project,body:{slug:'r2-cost-probe',html,title:'R2 cost probe'}});
 if(created.status!==201)throw new Error(JSON.stringify(created.data));

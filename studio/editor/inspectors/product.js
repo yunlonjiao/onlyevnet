@@ -1,21 +1,21 @@
-import {patchFieldCommand,replaceStateCommand} from '../../shared/project-commands.js';
-import {revealDirectoryCommand} from '../../shared/editor-messages.js';
+import {replaceStateCommand} from '../../shared/project-commands.js';
 import {productInspectorHtml} from './product-html.js';
-import {boothProductsHtml} from '../studio-booth-products-html.js';
-import {parseCatalogCsv,confirmCsvPreview,templateCsv} from '../../shared/csv-import.js';
 
 export function createProductInspector({
   $, getState, setInspector, inspector, esc, fitTextarea, checkpoint, save, send,
-  cleanValue, openBoothProductManager, openImageCropper, openItemInspector,
-  moveBoothProduct, addBoothProduct
+  cleanValue, openBoothProductManager, openImageCropper
 }) {
   function product(boothIndex, productIndex, {focusImage = false} = {}) {
     const state = getState();
     const booth = state.booths?.[boothIndex], item = booth?.products?.[productIndex];
     if (!booth || !item) return;
     const path = 'booths.' + boothIndex + '.products.' + productIndex;
+    const showProductList = () => {
+      openBoothProductManager(boothIndex);
+      if (document.querySelector('#mNativeApp')) document.dispatchEvent(new CustomEvent('oe-mobile-open-items'));
+    };
     setInspector('制品', '编辑制品', productInspectorHtml(booth, item, esc));
-    inspector.querySelector('[data-direct-product-back]')?.addEventListener('click', () => openBoothProductManager(boothIndex));
+    inspector.querySelector('[data-direct-product-back]')?.addEventListener('click', showProductList);
     inspector.querySelectorAll('textarea').forEach(fitTextarea);
     try {
       const h = inspector.querySelector('textarea[data-key="setlist"]');
@@ -88,30 +88,10 @@ export function createProductInspector({
       checkpoint(); item.image = ''; save(); send(replaceStateCommand(state)); product(boothIndex, productIndex);
     });
     inspector.querySelector('[data-direct-product-delete]')?.addEventListener('click', () => {
-      checkpoint(); booth.products.splice(productIndex, 1); save(); send(replaceStateCommand(state)); openBoothProductManager(boothIndex);
+      checkpoint(); booth.products.splice(productIndex, 1); save(); send(replaceStateCommand(state)); showProductList();
     });
     if (focusImage) requestAnimationFrame(() => inspector.querySelector('[data-direct-product-image]')?.focus());
   }
 
-  function booth(boothIndex) {
-    const state = getState();
-    const item = state.booths?.[boothIndex];
-    if (!item) return;
-    setInspector('制品', '制品管理 · ' + (item.no || item.name || '摊位'), boothProductsHtml(item, boothIndex, esc));
-    inspector.querySelector('[data-booth-product-back]')?.addEventListener('click', () => openItemInspector('booths', boothIndex));
-    inspector.querySelector('[data-booth-product-add]')?.addEventListener('click', () => addBoothProduct(boothIndex));
-    const csvFile=inspector.querySelector('[data-booth-products-file]');
-    inspector.querySelector('[data-booth-product-import]')?.addEventListener('click',()=>csvFile?.click());
-    inspector.querySelector('[data-booth-product-template]')?.addEventListener('click',()=>{const a=document.createElement('a'),url=URL.createObjectURL(new Blob([templateCsv('products')],{type:'text/csv;charset=utf-8'}));a.href=url;a.download='onlyevent-制品导入模板.csv';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)});
-    csvFile?.addEventListener('change',async()=>{const file=csvFile.files?.[0];if(!file)return;try{const parsed=parseCatalogCsv('products',await file.text());if(!confirmCsvPreview('products',parsed))return;checkpoint();item.products??=[];item.products.push(...parsed.rows.map(r=>({id:'p-'+Date.now().toString(36)+'-'+Math.random().toString(36).slice(2,8),name:r.name,tag:r.tag||'',price:r.price||'',note:r.note||'',image:''})));save();send(replaceStateCommand(state));booth(boothIndex)}catch(err){alert('无法读取 CSV：'+err.message)}finally{csvFile.value=''}});
-    inspector.querySelectorAll('[data-booth-product-open]').forEach((btn) => btn.addEventListener('click', () => {
-      const productIndex = Number(btn.dataset.boothProductOpen);
-      const id = item.products?.[productIndex]?.id;
-      if (id !== undefined) send(revealDirectoryCommand('products', String(id)));
-      product(boothIndex, productIndex);
-    }));
-    inspector.querySelectorAll('[data-booth-product-move]').forEach((btn) => btn.addEventListener('click', () => moveBoothProduct(boothIndex, Number(btn.dataset.boothProductMove), Number(btn.dataset.dir))));
-  }
-
-  return {product, booth};
+  return {product};
 }

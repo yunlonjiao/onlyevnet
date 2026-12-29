@@ -3,6 +3,7 @@ import {patchFieldCommand,replaceStateCommand} from '../shared/project-commands.
 import {readStatePath,imageTwinPath} from './studio-image-variants.js';
 import {editorContractFor} from './studio-template-editor.js';
 import {canvasToBlob} from './studio-canvas-download.js';
+import {convertImageToWebp} from '../shared/image-webp.js';
 
 export function createImageCropper({ $, getState, send, setDeep, checkpoint, save, finishSave, toast, storeCroppedImage, imageSlotConfig, imageSlotConfigForTwin, createStudioCropper, loadStudioCropper, openImageInspector, refreshHero, renderRecapDialog, openEntryAnimationInspector, openCustomPageItemInspector, openProductInspector, openItemInspector }){
 let activeCropper=null,cropContext=null,cropStageObserver=null;
@@ -194,8 +195,9 @@ $('#imageInput').addEventListener('change',async e=>{
  e.target.value='';delete e.target.dataset.returnCollection;delete e.target.dataset.returnIndex;
  if(!file||!path)return;
  const contract=editorContractFor(getState().templateId);
- if(contract.bannerNoCrop&&/^(?:heroImage|mobileHeroImage)$/.test(path)){
-  const data=await new Promise((resolve,reject)=>{const reader=new FileReader();reader.onload=()=>resolve(String(reader.result||''));reader.onerror=()=>reject(reader.error);reader.readAsDataURL(file)});
+  if(contract.bannerNoCrop&&/^(?:heroImage|mobileHeroImage)$/.test(path)){
+   const upload=await convertImageToWebp(file,{quality:.9,maxEdge:2400});
+   const data=await new Promise((resolve,reject)=>{const reader=new FileReader();reader.onload=()=>resolve(String(reader.result||''));reader.onerror=()=>reject(reader.error);reader.readAsDataURL(upload)});
   checkpoint();setDeep('heroImage',data);setDeep('mobileHeroImage',data);save();send(replaceStateCommand(getState()));toast('横幅已更新');return;
  }
  const cfg=imageSlotConfig(path);

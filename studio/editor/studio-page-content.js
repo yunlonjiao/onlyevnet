@@ -13,14 +13,14 @@ export const PAGE_CONTENT_CONFIG={
    {collection:'socialLinks',label:'社群'},
    {collection:'sponsors',label:'赞助'}
  ],
- booths:[{collection:'booths',label:'摊位与制品'},{tool:'streets',label:'街道'}],
+ booths:[{collection:'booths',label:'摊位'},{collection:'products',label:'制品'},{tool:'streets',label:'街道'}],
  activities:[{collection:'schedule',label:'日程'},{collection:'participation',label:'活动详情'}],
  guests:[{collection:'guests',label:'嘉宾'}],
  guide:[{collection:'guide',label:'指南内容'}]
 };
 export const COLLECTION_PAGE={
  ribbonItems:'home',tickets:'home',featuredActivities:'home',explore:'home',updates:'home',socialLinks:'home',sponsors:'home',
- booths:'booths',participation:'activities',schedule:'activities',guests:'guests',guide:'guide'
+ booths:'booths',products:'booths',participation:'activities',schedule:'activities',guests:'guests',guide:'guide'
 };
 
 export const INLINE_HOME_COLLECTIONS=new Set(['activities','guests','guide']);

@@ -42,11 +42,7 @@ function formatTime(value){
   return new Intl.DateTimeFormat('zh-CN',{month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',hour12:false}).format(d);
 }
 function projectOptionLabel(p){
- const parts=[String(p?.name||'未命名活动').trim()];
- const date=String(p?.eventDate||'').trim();if(date)parts.push(date);
- const slug=String(p?.siteUrl||'').replace(/^https?:\/\//,'').split('.onlyevent.cn')[0];if(slug)parts.push(slug);
- const ref=p?.cloudProjectId||p?.id||'';if(!slug&&ref)parts.push(String(ref).replace(/^prj_/,'').slice(0,8));
- return parts.join(' · ');
+ return String(p?.name||'未命名活动').trim()||'未命名活动';
 }
 function studioUrl(project){
   const q=new URLSearchParams({template:project.templateId||DEFAULT_TEMPLATE_ID,project:project.id});

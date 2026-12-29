@@ -192,6 +192,7 @@ import {setModeCommand} from '../shared/editor-messages.js';
       app.classList.toggle('is-fields', next === 'fields');
     }
     document.addEventListener('oe-mobile-open-fields', () => show('fields'));
+    document.addEventListener('oe-mobile-open-items', () => show('items'));
     function schedulePreviewScroll(path) {
       const token = scrollToken;
       [80, 350, 800, 1500].forEach((delay) => setTimeout(() => scrollPreviewToPath(path, token), delay));
@@ -279,8 +280,6 @@ import {setModeCommand} from '../shared/editor-messages.js';
       if (screen === 'fields') {
         const productBack = /** @type {HTMLButtonElement} */ (app.querySelector('[data-direct-product-back]'));
         if (productBack) { productBack.click(); return; }
-        const boothProductsBack = /** @type {HTMLButtonElement} */ (app.querySelector('[data-booth-product-back]'));
-        if (boothProductsBack) { boothProductsBack.click(); return; }
       }
       if (screen === 'fields') { const p = lastEditPath || lastSection; show(fromManager ? 'items' : 'contents'); revealMobileItem(); schedulePreviewScroll(p); return; }
       else if (screen === 'items') { show('contents'); schedulePreviewScroll(lastSection); }

@@ -1,3 +1,11 @@
 :root{--field-gap:14px;--textarea-height:90px}
 .event{margin:0 0 4px;color:var(--muted);font-size:13px}
 .lead{white-space:pre-line}
+.signup-image-pick{display:flex;align-items:center;gap:12px;margin-top:6px;padding:10px;border:1px dashed #bdb6e6;border-radius:12px;background:#faf9ff;cursor:pointer}
+.signup-image-pick:focus-within{outline:2px solid #7c5cff55;border-color:var(--accent)}
+.signup-image-pick input[type=file]{position:absolute;width:1px;height:1px;margin:0;opacity:0;pointer-events:none}
+.signup-image-preview{display:grid;place-items:center;flex:none;width:64px;height:64px;border-radius:12px;border:1px dashed #bdb6e6;background:#fff;color:var(--muted);font-size:11px;text-align:center}
+.signup-image-preview.has-file{border-style:solid;background:#efeaff;color:var(--accent)}
+.signup-image-copy{display:grid;gap:3px;min-width:0}
+.signup-image-copy b{font-size:13px;overflow-wrap:anywhere}
+.signup-image-copy small{margin:0;font-size:12px;line-height:1.5}

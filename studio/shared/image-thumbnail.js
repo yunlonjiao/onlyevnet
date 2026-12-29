@@ -1,6 +1,6 @@
-// Round66K prototype only; never imported by upload/runtime yet. Generates
-// width-constrained WebP derivatives in the browser without touching original.
-// GIF/WebP animation is intentionally out of scope: a bitmap is one frame.
+// Generates width-constrained WebP card variants in the browser without
+// touching the original upload. Animated images are intentionally out of scope
+// here: a bitmap is one frame. Upload conversion lives in image-webp.js.
 export async function generateBrowserThumbnailVariants(blob,{widths=[400,480],quality=0.82,type='image/webp'}={}){
   let bitmap;
   try{bitmap=await createImageBitmap(blob,{imageOrientation:'from-image'})}catch{bitmap=await createImageBitmap(blob)}

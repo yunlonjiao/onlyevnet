@@ -4,7 +4,7 @@ export function createCanvasActions({
   $,inspector,getPage,setWorkspace,syncStudioPageUI,renderPageContentNav,showInspectorEmpty,
   syncCanvasSelection,checkpoint,setDeep,openFieldInspector,openBannerInspector,openImageInspector,
   bannerOnly,openCustomPageSettings,openCustomPageItemsManager,openCustomPageItemInspector,
-  collectionStudioPage,openCollectionManager,openProductInspector,clearSelection
+  collectionStudioPage,openCollectionManager,openProductInspector,openProductCollection,clearSelection
 }){
   let focused=false;
   function navigate(page){
@@ -69,7 +69,7 @@ export function createCanvasActions({
     onProduct(booth,product,focusImage){
       if(!Number.isInteger(booth)||!Number.isInteger(product))return;
       navigate('booths');
-      openCollectionManager('booths',booth,false);
+      openProductCollection(booth,product);
       openProductInspector(booth,product,{focusImage});
     }
   };

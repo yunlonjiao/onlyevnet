@@ -86,14 +86,13 @@ function syncAdminProject(extra={}){
 }
 const collectionMedia=createCollectionMediaActions({
  getState:()=>state,checkpoint,commit:(...args)=>projectStore.commit(...args),uid,getItemMutations:()=>itemMutations,
- openProduct:openProductInspector,openBoothProducts:openBoothProductManager,getImageInspectorUi:()=>imageInspectorUi,openHeroTitleInspector,isTitleInspectorPath:path=>path==='heroImage'&&activeTemplate.presentationProfile?.heroTitleInspector!==false&&!activeTemplate.editor?.bannerOnly,
+ openBoothProducts:openBoothProductManager,getImageInspectorUi:()=>imageInspectorUi,openHeroTitleInspector,isTitleInspectorPath:path=>path==='heroImage'&&activeTemplate.presentationProfile?.heroTitleInspector!==false&&!activeTemplate.editor?.bannerOnly,
  inspector,$,setDeep,cleanupDeletedReferencesIn,escapeHtml:esc,guideLabelText,customPageKey,guestPlatformName,collectionArrayFor,collectionPathFor,extraInspectorHtml
 });
 const collectionArray=collectionMedia.collectionArray;
 const collectionPath=collectionMedia.collectionPath;
 const extraInspector=collectionMedia.extraInspector;
 const moveBoothProduct=collectionMedia.moveBoothProduct;
-const addBoothProduct=collectionMedia.addBoothProduct;
 const cleanupDeletedReferences=collectionMedia.cleanupDeletedReferences;
 const mutateItem=collectionMedia.mutateItem;
 const moreMapsMarkup=collectionMedia.moreMapsMarkup;
@@ -115,7 +114,7 @@ const storeCroppedImageImpl=createCroppedImageStore({
 async function storeCroppedImage(blob,options){return storeCroppedImageImpl(blob,options)}
 function openItemInspector(collection,index){return ensureSelectionInspectors().then(x=>x.itemInspectorUi.open(collection,index))}
 function openProductInspector(boothIndex,productIndex,opts){return ensureSelectionInspectors().then(x=>x.productUi.product(boothIndex,productIndex,opts))}
-function openBoothProductManager(boothIndex){return ensureSelectionInspectors().then(x=>x.productUi.booth(boothIndex))}
+function openBoothProductManager(boothIndex){return panelUi.openProductsManager(boothIndex)}
 
 function openCollectionManager(collection,index=-1,inspect=true){panelUi.openCollectionManager(collection,index,inspect)}
 
@@ -180,6 +179,7 @@ bindRendererMessages({
    syncCanvasSelection,checkpoint,setDeep,openFieldInspector,openBannerInspector,openImageInspector,
    bannerOnly:activeTemplate.editor?.bannerOnly,openCustomPageSettings,openCustomPageItemsManager,
    openCustomPageItemInspector,collectionStudioPage,openCollectionManager,openProductInspector,
+   openProductCollection:(boothIndex,productIndex)=>panelUi.openProductsManager(boothIndex,productIndex,false),
    clearSelection:()=>historyRestore.clear()
  }),
  onExport:html=>publishing.onExport(html)
@@ -237,11 +237,11 @@ const streetUi=createStreetManager({$,getState:()=>state,setInspector,inspector,
 const itemMutations=createItemMutations({getState:()=>state,collectionArray,checkpoint,cleanupDeletedReferences,projectStore,openCollectionManager,openItemInspector,showInspectorEmpty,uid,syncModuleControls:()=>syncModuleControls(),toast});
 const visibleCollectionMeta=state.presentationProfile?.boothStreetField===false?{...collectionMeta,booths:{...collectionMeta.booths,fields:collectionMeta.booths.fields.filter(([key])=>key!=='street')}}:collectionMeta;
 const ensureSelectionInspectors=lazyInspector(inspectorChunks.selection,mod=>{
-  const productUi=mod.createProductInspector({$,getState:()=>state,setInspector,inspector,esc,fitTextarea,checkpoint,save,send,cleanValue,openBoothProductManager,openImageCropper,openItemInspector,moveBoothProduct,addBoothProduct});
-  const itemInspectorUi=mod.createItemInspector({$,getState:()=>state,setLast:historyRestore.select,collectionMeta:visibleCollectionMeta,collectionArray,isItemLongField,participationInspectorFields,itemMediaPanels,contentManagerMeta,itemActionsHtml,setInspector,esc,itemInspectorHeadHtml,itemFieldsHtml,extraInspector,fitTextarea,inspector,send,checkpoint,save,collectionPath,cleanValue,setDeep,openCollectionManager,setPageContentActive,mutateItem,addBoothProduct,openBoothProductManager,uid,guestPlatformName});
+  const productUi=mod.createProductInspector({$,getState:()=>state,setInspector,inspector,esc,fitTextarea,checkpoint,save,send,cleanValue,openBoothProductManager,openImageCropper});
+  const itemInspectorUi=mod.createItemInspector({$,getState:()=>state,setLast:historyRestore.select,collectionMeta:visibleCollectionMeta,collectionArray,isItemLongField,participationInspectorFields,itemMediaPanels,contentManagerMeta,itemActionsHtml,setInspector,esc,itemInspectorHeadHtml,itemFieldsHtml,extraInspector,fitTextarea,inspector,send,checkpoint,save,collectionPath,cleanValue,setDeep,openCollectionManager,setPageContentActive,mutateItem,uid,guestPlatformName});
   return {itemInspectorUi,productUi};
 },productionAssets);
-const panelUi=createCollectionPanel({$,getState:()=>state,contentManagerMeta,collectionArray,setInspector,setPageContentActive,esc,openItemInspector,checkpoint,uid,save,send,GUIDE_PRESETS,PARTICIPATION_PRESETS,setLast:historyRestore.select,syncContentCounts,syncModuleControls:()=>syncModuleControls(),mutateItem});
+const panelUi=createCollectionPanel({$,getState:()=>state,contentManagerMeta,collectionArray,setInspector,setPageContentActive,esc,openItemInspector,openProductInspector,checkpoint,uid,save,send,GUIDE_PRESETS,PARTICIPATION_PRESETS,setLast:historyRestore.select,syncContentCounts,syncModuleControls:()=>syncModuleControls(),mutateItem,moveBoothProduct});
 const fieldInspectorUi=createFieldInspector({$,getState:()=>state,setInspector,inspector,esc,setWorkspace,syncStudioPageUI,renderPageContentNav,openCollectionManager,setPageContentActive,openItemInspector,openTicketSettingsInspector,openAddressInspector,openLifecycleInspector,openSeoInspector,openHeroTitleInspector,openBannerInspector,setDeep,send,getDeep,fitTextarea,cleanValue,save,checkpoint});
 const ensurePageInspectors=lazyInspector(inspectorChunks.page,mod=>
   mod.createSimpleInspectors({$,getState:()=>state,getTemplate:()=>activeTemplate,setInspector,inspector,esc,bindInspectorStateInput,checkpoint,setDeep,save,send,toast,projectStore}),productionAssets);
