@@ -16,7 +16,7 @@ import {createTemplateGallery} from '/admin/templates.js';
 import {createProjectActions} from '/admin/project-actions.js';
 import {createAuth} from '/admin/auth.js';
 import {createOverview} from '/admin/overview.js';
-import {listTemplates,TEMPLATE_GROUPS,DEFAULT_TEMPLATE_ID,getTemplate,historicalTemplateIds} from '/studio/templates/registry.js';
+import {listTemplates,TEMPLATE_GROUPS,DEFAULT_TEMPLATE_ID,getTemplate} from '/studio/templates/registry.js';
 import {mountCost,copyCost,removeCost} from '/admin/cost.js';
 import {mountDeadlines} from '/admin/deadlines.js';
 import {createCollaborators} from './collaborators.js';
@@ -100,7 +100,7 @@ const projectSync=createProjectSync({
   commitTrash:writeTrash,
   listTrash:listTimedTrash,
   listProjects:()=>listCloudProjects({summary:true}),
-  getTemplateIds:()=>[...listTemplates().map(t=>t.id),...historicalTemplateIds],
+  getTemplateIds:()=>listTemplates().map(t=>t.id),
   publishKeyFor:(item,local)=>publishStorageKey(local||{templateId:item.templateId||DEFAULT_TEMPLATE_ID,id:item.id}),
   getSite:getCloudSite,
   loadConfig:loadCloudConfig,
@@ -398,7 +398,7 @@ $('#importProjectBackupFile').addEventListener('change',async e=>{
   const result=await restoreProjectBackup(data,localStorage,{
    largeStore:{read:idbRead,write:idbWrite,remove:idbRemove},
    existingProjects:projects,
-   allowedTemplateIds:[...listTemplates().map(template=>template.id),...historicalTemplateIds],
+   allowedTemplateIds:listTemplates().map(template=>template.id),
    makeId:uid
   });
   projects=result.projects;
@@ -424,7 +424,7 @@ $('#importEditableArchiveFile').addEventListener('change',async e=>{
  const file=e.target.files?.[0];e.target.value='';if(!file)return;
  try{
   const restored=await prepareRestoreFromEditableArchive(new Uint8Array(await file.arrayBuffer()));if(!confirm('从完整项目包导入 '+restored.backup.records.length+' 个可编辑项目？\n不会覆盖已有项目，也不会恢复账号、发布凭证或私人报名资料。图片将内嵌保存并可在上传时重新登记。'))return;
-  const result=await restoreProjectBackup(restored.backup,localStorage,{largeStore:{read:idbRead,write:idbWrite,remove:idbRemove},existingProjects:projects,allowedTemplateIds:[...listTemplates().map(template=>template.id),...historicalTemplateIds],makeId:uid});
+  const result=await restoreProjectBackup(restored.backup,localStorage,{largeStore:{read:idbRead,write:idbWrite,remove:idbRemove},existingProjects:projects,allowedTemplateIds:listTemplates().map(template=>template.id),makeId:uid});
   projects=result.projects;renderProjects($('#projectSearch').value);showPage('projects');alert('已恢复 '+result.added.length+' 个项目（'+restored.mediaCount+' 个图片资源已内嵌）。请进入 Studio 核对内容，后续上传时会重新登记图片。');
  }catch(error){alert('导入完整项目包失败：'+(error?.message||error))}
 });
