@@ -151,3 +151,12 @@ another install. Check `(Get-Command node).Source` when a similar error shows up
   `-Force` skips it, `-RollbackTo <version-id>` targets a specific one).
 
 Note: `/health` shows the Worker (API) version, e.g. 7.27.x; the editor has its own v8.x number.
+
+## Deployment log — 2026-12-29
+- Commit `4871348f` (organizer feedback, sign-up image fields, Studio product/activity field fixes and WebP upload conversion) deployed as Worker `7.28.0` / Studio `8.54.0`.
+- Worker version: `552bca94-23a5-4b14-935a-f0aaf6d61da0`. Rollback version: `1e09bfc6-7c44-4541-93a1-b9322d85cc6f`.
+- D1 backup before deploy: `C:\Users\32224\Documents\OnlyEvent-backups\2026-12-29\d1-2026-12-29_191921.sql` (57 INSERT rows, 51 KB). `last-deploy.json` records the previous Worker version.
+- Release gate: schema 20, 3 applied migrations, 0 pending, no database schema change. Wrangler uploaded 283 changed static assets and the Worker.
+- Post-deploy checks passed: `/health` 7.28.0 schema ready 20/20; `/admin/` has “复制” and no “复制为下一届”; `/studio/version.js` 8.54.0; new WebP converter and sign-up assets return 200; unauthenticated `/api/upload` returns 401; headers, robots and unpublished-slug 404 as expected.
+- Also fixed `deploy.ps1`'s stale editor same-origin assertion so the verification phase matches the Cookie-only `PUBLISHER_ORIGIN` contract.
+- Read-only verification only on production (no throwaway account was created). The WebP conversion/enforcement flow was tested locally through Chromium and the Worker API logic tests before release.
