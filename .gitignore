@@ -21,7 +21,6 @@ cloud/web/
 # Local experiments, ad-hoc review output and personal backups stay outside source.
 /tmp/
 /backups/
-/experiments/
 *.tmp
 *.bak
 *.orig
