@@ -160,3 +160,9 @@ Note: `/health` shows the Worker (API) version, e.g. 7.27.x; the editor has its 
 - Post-deploy checks passed: `/health` 7.28.0 schema ready 20/20; `/admin/` has “复制” and no “复制为下一届”; `/studio/version.js` 8.54.0; new WebP converter and sign-up assets return 200; unauthenticated `/api/upload` returns 401; headers, robots and unpublished-slug 404 as expected.
 - Also fixed `deploy.ps1`'s stale editor same-origin assertion so the verification phase matches the Cookie-only `PUBLISHER_ORIGIN` contract.
 - Read-only verification only on production (no throwaway account was created). The WebP conversion/enforcement flow was tested locally through Chromium and the Worker API logic tests before release.
+
+## Deployment log — 2026-12-29 mobile navigation fix
+- Commit `01b2e426` deployed as Worker `7.28.1` / Studio `8.54.1+c25d6ea1df6e`; Worker version `307d8e62-8e11-4236-983b-67cc761f3e15`, rollback `552bca94-23a5-4b14-935a-f0aaf6d61da0`.
+- Pre-deploy D1 backup: `C:\Users\32224\Documents\OnlyEvent-backups\2026-12-29\d1-2026-12-29_194251.sql` (57 INSERT rows, 51 KB); schema remained 20 with 3 applied migrations and 0 pending.
+- Root cause: a stray `#mNativeApp .page-nav,` selector made the mobile page list inherit the canvas wrapper's `position: fixed; overflow: hidden;` rule, collapsing the list to 2px in the 32dvh editor drawer. Removed the stale selector and compacted the page grid (68px rows, 4px row gap, tighter drawer padding) so both rows fit at 390×844 (page screen scrollHeight = clientHeight = 210).
+- Verified 8 templates at 390×844 with zero console errors and visible `[data-page="home"]` hit targets; production Chromium loads with Studio `v8.54.1`, page nav height 142px and `position: static`. Read-only checks again pass; the script's immediate post-upload probe briefly returned the previous cached version, and the repeated Verify returned `7.28.1` with all checks green.
