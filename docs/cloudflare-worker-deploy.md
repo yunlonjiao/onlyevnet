@@ -179,3 +179,10 @@ Note: `/health` shows the Worker (API) version, e.g. 7.27.x; the editor has its 
 - Pre-deploy D1 backup: `C:\Users\32224\Documents\OnlyEvent-backups\2026-12-29\d1-2026-12-29_205327.sql` (61 INSERT rows, 53 KB); schema 20, no pending migrations.
 - Product manager: the booth dropdown now actually filters by its selected booth and re-renders the header count/list; selected global row indexes are mapped correctly after filtering, and adding a product opens its editor.
 - Mobile product rows: removed the nested card wrapper/padding; product cards now measure 366×64px with 14px radius, matching the booth list cards at 390×844. Verified A01 shows 2 products and A12 shows 1 product, add/move/back flows work, and desktop filtering/inspector work with no console errors. Production Chromium confirms Studio v8.54.3 and the same filtered A12 list; read-only Verify passes with `/health` 7.28.3 and schema ready 20/20.
+
+## Deployment log — 2026-12-29 mobile add-product position and booth selector size
+- Commit `70a5b4f1` deployed as Worker `7.28.4` / Studio `8.54.4+eba7d2495e62`; Worker version `c7dd1bd8-b1da-4fdd-99cb-b7538e05bc26`, rollback `83754ba6-648c-4e36-9a5e-894a57048b5f`.
+- Pre-deploy D1 backup: `C:\Users\32224\Documents\OnlyEvent-backups\2026-12-29\d1-2026-12-29_221755.sql` (61 INSERT rows, 53 KB); schema 20, 3 applied, 0 pending.
+- Mobile product manager now moves “添加制品” above the booth selector (same position and 366×52px, 14px-radius geometry as “添加摊位” at y=674), including after filter re-renders and for a booth with zero products. The `MutationObserver` pins the button inside the mobile items screen only.
+- The mobile “所属摊位” label grew from 9px to 12px (weight 700) and its select from 34px/9px to 44px/15px with 12px radius; both remain 366px wide.
+- Verified in production Chromium at 390×844 (Studio v8.54.4, no console errors): initial A01 state has 2 products and selecting A12 yields 1 product while the add button stays pinned above the enlarged selector. Read-only Verify passed with `/health` 7.28.4 and schema ready 20/20; the first immediate health probe after upload was temporarily empty and the repeated Verify passed.
