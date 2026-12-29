@@ -1,8 +1,5 @@
 import {TEMPLATE_INFO} from './template-catalogue.js';
 export const DEFAULT_TEMPLATE_ID='01-ip-only';
-export const historicalTemplateIds=Object.freeze([
-  '03-school-festival','04-museum-editorial','06-expo-catalogue','07-immersive-character'
-]);
 
 // Gallery sections, in display order.
 export const TEMPLATE_GROUPS=Object.freeze([

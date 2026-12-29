@@ -12,8 +12,6 @@ import {template08} from '/studio/templates/08-birthday.js';
 
 export {DEFAULT_TEMPLATE_ID,TEMPLATE_GROUPS,GROUP_BY_ID} from './template-meta.js';
 import {DEFAULT_TEMPLATE_ID,decorateTemplate} from './template-meta.js';
-import {historicalTemplates} from './historical.js';
-export {historicalTemplateIds} from './template-meta.js';
 
 const all=[template01,template02,template03,template04,template05,template06,template07,template08];
 const contractErrors=all.flatMap(template=>validateIpOnlyTemplateDefinition(template).map(message=>template.id+': '+message));
@@ -25,7 +23,7 @@ export const templateRegistry=Object.freeze(Object.fromEntries(
 ));
 
 export function getTemplate(id=DEFAULT_TEMPLATE_ID){
-  return templateRegistry[id]||historicalTemplates.get(id)||templateRegistry[DEFAULT_TEMPLATE_ID];
+  return templateRegistry[id]||templateRegistry[DEFAULT_TEMPLATE_ID];
 }
 
 export function listTemplates(){

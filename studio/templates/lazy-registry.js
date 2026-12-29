@@ -1,4 +1,4 @@
-import {DEFAULT_TEMPLATE_ID,decorateTemplate,historicalTemplateIds} from './template-meta.js';
+import {DEFAULT_TEMPLATE_ID,decorateTemplate} from './template-meta.js';
 import {OFFICIAL_TEMPLATES,OFFICIAL_TEMPLATE_IDS} from './template-manifest.js';
 export {DEFAULT_TEMPLATE_ID};
 
@@ -16,10 +16,9 @@ export function registerTemplateExtension(template){
 export function unregisterTemplateExtension(id){extensions.delete(id);loaded.delete(id)}
 export function listTemplateIds(){return [...templateIds,...extensions.keys()]}
 export async function ensureTemplate(id){
- const historical=historicalTemplateIds.includes(id);
- const key=historical||loaders[id]||extensions.has(id)?id:DEFAULT_TEMPLATE_ID;
+ const key=loaders[id]||extensions.has(id)?id:DEFAULT_TEMPLATE_ID;
  if(!loaded.has(key)){
-   const template=historical ? (await import('./historical.js')).historicalTemplates.get(id) : await loaders[key]();
+   const template=await loaders[key]();
    loaded.set(key,decorateTemplate(template));
  }
  if(!extensions.has(key)&&!loaded.has(DEFAULT_TEMPLATE_ID)&&key!==DEFAULT_TEMPLATE_ID)loaded.set(DEFAULT_TEMPLATE_ID,decorateTemplate(await loaders[DEFAULT_TEMPLATE_ID]()));
