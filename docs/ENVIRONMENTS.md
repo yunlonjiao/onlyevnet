@@ -8,6 +8,7 @@
 - R2：`onlyevent-production-v1-sites`
 - 2026-12-29 已从提交 `4871348f` 部署 Worker `7.28.0` / Studio `8.54.0`，Worker version `552bca94-23a5-4b14-935a-f0aaf6d61da0`；部署前版本 `1e09bfc6-7c44-4541-93a1-b9322d85cc6f`，部署前 D1 备份 `Documents/OnlyEvent-backups/2026-12-29/d1-2026-12-29_191921.sql`
 - 2026-12-29 手机端页面导航修复从提交 `01b2e426` 部署为 Worker `7.28.1` / Studio `8.54.1`，Worker version `307d8e62-8e11-4236-983b-67cc761f3e15`；回滚版本 `552bca94-23a5-4b14-935a-f0aaf6d61da0`，部署前 D1 备份 `Documents/OnlyEvent-backups/2026-12-29/d1-2026-12-29_194251.sql`
+- 2026-12-29 购票按钮宽度对齐从提交 `891f2bef` 部署为 Worker `7.28.2` / Studio `8.54.2`，Worker version `e3dc13cb-51ff-4dcf-9abc-ec9e21c37e41`；回滚版本 `307d8e62-8e11-4236-983b-67cc761f3e15`，部署前 D1 备份 `Documents/OnlyEvent-backups/2026-12-29/d1-2026-12-29_201045.sql`
 - 2026-12-28 已从统一干净基线部署；当前生产包含 Cookie-only 会话、page-only 默认、唯一媒体引用模型与清理器
 - 旧 v0 D1 已备份到 `Documents/OnlyEvent-backups/2026-12-28-pre-v1-production/`；旧 R2 `convention-publisher-sites` 保留但不再被 Worker 读取
 - 旧 v0 迁移、v0 发布门、旧 staging 配置和补偿工具已移出当前源码树，归档在 `Documents/OnlyEvent-archive/2026-12-28-v0-retired/`；不再维护旧版双轨
