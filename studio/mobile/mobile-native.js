@@ -312,7 +312,7 @@ import {setModeCommand} from '../shared/editor-messages.js';
       if (event.target.closest('[data-street-open]')) { fromManager = true; scheduleScreen('fields', 0); }
       if (event.target.closest('[data-custom-item-index]')) { fromManager = true; scheduleScreen('fields', 0); }
       if (event.target.closest('[data-add-custom-item]')) { fromManager = true; scheduleScreen('fields', 160); }
-      if (event.target.closest('[data-sidebar-content-add]')) { fromManager = true; scheduleScreen('fields', 160); }
+      if (event.target.closest('[data-sidebar-content-add],[data-product-add]')) { fromManager = true; scheduleScreen('fields', 160); }
     });
 
     app.querySelector('[data-mn-preview]').addEventListener('click', () => document.getElementById('previewBtn')?.click());

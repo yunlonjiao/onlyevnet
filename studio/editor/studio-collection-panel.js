@@ -61,18 +61,21 @@ function bindCsvTools(panel,kind,applyRows){
 function renderProductsPanel(selectedIndex,inspect,state){
  const panel=$('#contentListPanel'),editor=editorContractFor(state.templateId);
  if(!panel||(editor.hiddenCollections||[]).includes('booths'))return;
- const booths=state.booths||[],rows=boothProductRows(state);
- if(selectedIndex>=0&&rows[selectedIndex])productBoothId=rows[selectedIndex].booth.id;
+ const booths=state.booths||[],allRows=boothProductRows(state);
+ if(selectedIndex>=0&&allRows[selectedIndex])productBoothId=allRows[selectedIndex].booth.id;
  if(!booths.some(booth=>booth.id===productBoothId))productBoothId=booths[0]?.id||'';
+ const rows=allRows.filter(row=>row.booth.id===productBoothId);
+ const selected=selectedIndex>=0?allRows[selectedIndex]:null;
+ const selectedRow=selected&&selected.booth.id===productBoothId?rows.indexOf(selected):-1;
  setPageContentActive({collection:'products'});
- panel.innerHTML=boothProductsHtml({booths,rows,selectedIndex,boothId:productBoothId},esc);
+ panel.innerHTML=boothProductsHtml({booths,rows,selectedIndex:selectedRow,boothId:productBoothId},esc);
  panel.querySelector('[data-product-booth-select]')?.addEventListener('change',event=>{
-  if(booths.some(booth=>booth.id===event.target.value))productBoothId=event.target.value;
+  if(booths.some(booth=>booth.id===event.target.value)){productBoothId=event.target.value;renderProductsPanel(-1,true,getState());}
  });
  panel.querySelectorAll('[data-product-open]').forEach(button=>button.addEventListener('click',()=>{
   const index=Number(button.dataset.productOpen),row=rows[index];if(!row)return;
   productBoothId=row.booth.id;
-  openCollectionManager('products',index,true);
+  const globalIndex=allRows.indexOf(row);if(globalIndex>=0)openCollectionManager('products',globalIndex,true);
  }));
  panel.querySelectorAll('[data-product-move]').forEach(button=>button.addEventListener('click',()=>{
   const [boothIndex,productIndex]=button.dataset.productMove.split(':').map(Number);
@@ -94,7 +97,7 @@ function renderProductsPanel(selectedIndex,inspect,state){
   const rowsNow=boothProductRows(getState()),first=rowsNow.findIndex(row=>row.product.id===ids[0]);
   openCollectionManager('products',first>=0?first:-1,true);
  });
- if(inspect&&selectedIndex>=0&&rows[selectedIndex])openProductInspector(rows[selectedIndex].boothIndex,rows[selectedIndex].productIndex);
+ if(inspect&&selectedIndex>=0&&allRows[selectedIndex])openProductInspector(allRows[selectedIndex].boothIndex,allRows[selectedIndex].productIndex);
  if(inspect&&selectedIndex<0)setInspector('内容','制品','<div class="inspector-note">选择左侧条目开始编辑</div>');
 }
 function openProductsManager(boothIndex=-1,productIndex=-1,inspect=false){

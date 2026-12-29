@@ -1690,6 +1690,12 @@ body.m-native-view .canvas-stage,body.m-native-view .canvas{height:100%;margin:0
 #mNativeApp .product-manager-name-row{display:flex;align-items:center;width:100%;flex:1 1 auto;padding:0 14px;min-height:56px}
 #mNativeApp .product-manager-name-row .sidebar-content-copy{flex:1 1 auto;width:auto;max-width:none;min-width:0;display:block}
 #mNativeApp .product-manager-name-row b{display:block;width:100%;max-width:none;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+/* phone product list uses the same full-width card size as the booth list */
+#mNativeApp .mn-screen[data-mn-screen="items"] .product-editor{margin:0;padding:0;border:0;border-radius:0;background:transparent;box-shadow:none}
+#mNativeApp .mn-screen[data-mn-screen="items"] .product-manager-row{display:flex;align-items:center;gap:4px;min-height:64px;margin:0 0 10px;padding:0 8px 0 0;background:#fff;border:1px solid #e7e7ec;border-radius:14px}
+#mNativeApp .mn-screen[data-mn-screen="items"] .product-manager-name-row{flex:1 1 auto;min-width:0;min-height:62px;margin:0;padding:12px 10px 12px 14px;border:0;border-radius:0;background:transparent;box-shadow:none}
+#mNativeApp .mn-screen[data-mn-screen="items"] .product-manager-tools{gap:4px}
+#mNativeApp .mn-screen[data-mn-screen="items"] .product-manager-tools button{width:32px;min-width:32px;height:32px;min-height:32px}
 
 #mNativeApp .inspector-body{flex:1 1 auto;overflow:auto;padding-left:0;padding-bottom:calc(28px + env(safe-area-inset-bottom));padding-right:12px;background:#f7f7f8;height:auto;max-height:none;min-height:0;width:100%;box-sizing:border-box;scrollbar-width:none}
 #mNativeApp .page-content-nav{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;background:transparent;border-radius:0;overflow:visible;padding:0 0 10px;grid-auto-flow:row;grid-template-rows:none;grid-auto-columns:calc((100% - 24px)/4);overflow-x:hidden;overflow-y:auto;scroll-snap-type:none;grid-auto-rows:62px}
