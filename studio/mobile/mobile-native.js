@@ -247,11 +247,18 @@ import {setModeCommand} from '../shared/editor-messages.js';
     }
     function pinItemsAddButton() {
       const add = screens.items.querySelector('.sidebar-content-add, [data-add-custom-item]');
+      if (!add) return;
       const rows = screens.items.querySelector('.sidebar-content-rows');
-      if (add && rows && add.parentElement === rows.parentElement && rows.previousElementSibling !== add) {
-        add.parentElement.insertBefore(add, rows);
+      if (rows && add.parentElement === rows.parentElement) {
+        if (rows.previousElementSibling !== add) add.parentElement.insertBefore(add, rows);
+        return;
+      }
+      const select = screens.items.querySelector('.sidebar-content-select');
+      if (select && add.parentElement === select.parentElement && select.previousElementSibling !== add) {
+        add.parentElement.insertBefore(add, select);
       }
     }
+    new MutationObserver(pinItemsAddButton).observe(screens.items, {childList: true, subtree: true});
 
     function ensureViewBar() {
       if (mnViewBar) return mnViewBar;

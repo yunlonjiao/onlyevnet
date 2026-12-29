@@ -1489,7 +1489,7 @@ body.m-native-open .studio-topbar,body.m-native-open .sidebar,body.m-native-open
 #mNativeApp .mn-screen[data-mn-screen="items"] .sidebar-content-row{display:flex;align-items:center;gap:12px;min-height:64px;margin:0 0 10px;padding:12px 14px;background:#fff;border:1px solid #e7e7ec;border-radius:14px}
 #mNativeApp .mn-screen[data-mn-screen="items"] .sidebar-content-row b{font-size:15px}
 #mNativeApp .mn-screen[data-mn-screen="items"] .sidebar-content-empty{font-size:14px;color:#8a8a94;padding:18px 0}
-#mNativeApp .mn-screen[data-mn-screen="items"] [data-sidebar-content-add]{width:100%;min-height:52px;border:1px dashed #cfcfd8;border-radius:14px;background:#fff;font:800 14px inherit}
+#mNativeApp .mn-screen[data-mn-screen="items"] :is([data-sidebar-content-add],[data-product-add]){width:100%;min-height:52px;border:1px dashed #cfcfd8;border-radius:14px;background:#fff;font:800 14px inherit}
 
 /* mobile crop single pane */
 @media(max-width:820px){
@@ -1696,6 +1696,8 @@ body.m-native-view .canvas-stage,body.m-native-view .canvas{height:100%;margin:0
 #mNativeApp .mn-screen[data-mn-screen="items"] .product-manager-name-row{flex:1 1 auto;min-width:0;min-height:62px;margin:0;padding:12px 10px 12px 14px;border:0;border-radius:0;background:transparent;box-shadow:none}
 #mNativeApp .mn-screen[data-mn-screen="items"] .product-manager-tools{gap:4px}
 #mNativeApp .mn-screen[data-mn-screen="items"] .product-manager-tools button{width:32px;min-width:32px;height:32px;min-height:32px}
+#mNativeApp .mn-screen[data-mn-screen="items"] .sidebar-content-select{gap:6px;margin:0 0 8px;font-size:12px;font-weight:700}
+#mNativeApp .mn-screen[data-mn-screen="items"] .sidebar-content-select select{height:44px;border-radius:12px;padding:0 12px;font-size:15px;font-weight:700}
 
 #mNativeApp .inspector-body{flex:1 1 auto;overflow:auto;padding-left:0;padding-bottom:calc(28px + env(safe-area-inset-bottom));padding-right:12px;background:#f7f7f8;height:auto;max-height:none;min-height:0;width:100%;box-sizing:border-box;scrollbar-width:none}
 #mNativeApp .page-content-nav{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;background:transparent;border-radius:0;overflow:visible;padding:0 0 10px;grid-auto-flow:row;grid-template-rows:none;grid-auto-columns:calc((100% - 24px)/4);overflow-x:hidden;overflow-y:auto;scroll-snap-type:none;grid-auto-rows:62px}
