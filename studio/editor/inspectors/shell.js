@@ -15,10 +15,8 @@ export function createInspectorShell({inspector, escapeHtml, fitMobileInspectorT
     stripMediaActions(inspector);
     inspector?.querySelectorAll('button').forEach(btn => btn.classList.add('oe-inspector-action'));
     inspector?.querySelectorAll('.inspector-body label').forEach(el => el.classList.add('oe-inspector-row'));
-    inspector?.querySelectorAll('.inspector-body input:not([type=checkbox]):not([type=radio]),.inspector-body select,.inspector-body textarea').forEach(el => el.classList.add('oe-inspector-control'));
     requestAnimationFrame(() => {
       inspector?.querySelectorAll('.inspector-body label').forEach(el => el.classList.add('oe-inspector-row'));
-      inspector?.querySelectorAll('.inspector-body input:not([type=checkbox]):not([type=radio]),.inspector-body select,.inspector-body textarea').forEach(el => el.classList.add('oe-inspector-control'));
     });
     requestAnimationFrame(fitMobileInspectorTextareas);
     setTimeout(fitMobileInspectorTextareas, 60);
