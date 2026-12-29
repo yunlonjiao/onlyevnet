@@ -22,6 +22,11 @@ repo root, checks, tests, `wrangler deploy`) and verifies onlyevent.cn afterward
 
 Runbook, smoke checks and troubleshooting: [docs/cloudflare-worker-deploy.md](docs/cloudflare-worker-deploy.md).
 
+Before changing code, read [AGENTS.md](AGENTS.md) (AI and contributor engineering rules),
+[ARCHITECTURE.md](ARCHITECTURE.md), and [CONTRIBUTING.md](CONTRIBUTING.md). Architecture and data
+changes must update the relevant document; one-off review reports and round-by-round logs stay out
+of the repository.
+
 ## Built-in templates
 
 The eight built-in templates are listed in [the manifest](studio/templates/template-manifest.js). See [maintenance notes](docs/MAINTENANCE.md) for registration, preview and generated assets.

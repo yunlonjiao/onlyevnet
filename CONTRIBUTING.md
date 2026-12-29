@@ -1,92 +1,30 @@
-# 开发约定
+# 开发与协作约定
 
-UI/样式/布局修复必须遵守：[docs/UI-FIX-SOP.md](docs/UI-FIX-SOP.md)。
+先读 [AGENTS.md](AGENTS.md)（统一工程行为）、[ARCHITECTURE.md](ARCHITECTURE.md)（模块依赖）和 [docs/MAINTENANCE.md](docs/MAINTENANCE.md)（维护入口）。UI、样式、布局修改同时遵守 [docs/UI-FIX-SOP.md](docs/UI-FIX-SOP.md)。本文件只列协作要点，不重复整套规范。
 
-## 新功能放哪里
+## 模块归属
 
-- 项目数据、保存、撤销、成本、发布：共享业务层
-- 桌面界面：桌面 UI，根节点 `.studio-desktop`
-- 手机界面：手机 UI，根节点 `#mNativeApp`
-- 模板美术：`studio/templates/`，只提供展示
-- 渲染逻辑：`studio/renderer/`，不反向操作编辑器
+- 项目数据、保存、撤销、成本、发布：共享业务层；
+- 桌面界面：根节点 `.studio-desktop`；手机界面：根节点 `#mNativeApp`；
+- 模板默认数据和展示：`studio/templates/`，只承担展示，禁止导入 `studio/editor/`、`studio/app.js`，禁止直接读写存储或操作编辑器 DOM；
+- 渲染逻辑：`studio/renderer/`，只读项目状态，不反向操作编辑器。
 
-## 修改功能前
+改功能前先判断属于哪一层：展示 → 模板/渲染器；项目数据 → 共享业务层；单端布局 → 对应桌面/手机 UI。禁止为了修一端直接移动另一端 DOM，也禁止用共享 CSS 掩盖单个模板的问题。
 
-先判断它属于哪一层：
+## CSS 与模板
 
-- 只影响展示 → 模板 / 渲染器
-- 影响项目数据 → 共享业务层
-- 只影响桌面布局 → 桌面 UI
-- 只影响手机布局 → 手机 UI
+- 共享控件只保留一份基础外观，组件语义 class 和自定义属性表达差异；响应式只负责必要变化。
+- 不新增 `!important`、不虚构 ID、不堆重复 class、不在文件尾追加长期覆盖补丁；修改前查原始规则并删除已被替代的声明。
+- 特殊控件（日期、颜色、textarea、checkbox、复选行、制品紧凑按钮等）保留自身规则，不强行套用普通输入尺寸。
+- 当前唯一内置模板为 01–08；不重新引入已退役历史模板、旧视觉变体或旧格式兼容。当前模板以 `studio/templates/template-manifest.js` 为准。
 
-禁止为了修一个端，直接移动另一个端的 DOM。
+## 验证与提交
 
-## CSS 规则
+- 不自动运行完整测试套件；前端/样式/模板改动用真实 Chromium 检查 1440px 桌面、390px 手机及涉及临界宽度、八套模板加载、Console error/pageerror。
+- 改 JS 先 `node --check`；改共享/构建逻辑后运行 `node cloud/scripts/sync-web.mjs` 并验证生成模块能解析。`cloud/web/` 是生成目录，不手工编辑。
+- 一次提交只解决一个问题；提交前看 `git status`、`git diff --check` 和相关真实验证结果。不提交日志、截图、临时脚本、个人备份、zip、密钥或生成物替代源码。
+- 未经明确授权不得推送或部署生产。验证失败先修复或回滚本批，不保留半完成提交；未运行的项目如实标注。
 
-允许：
+## 每次收尾
 
-```css
-.studio-desktop .oe-inspector-row { ... }
-#mNativeApp .oe-inspector-row { ... }
-```
-
-禁止：
-
-```css
-.inspector-body button { ... }
-#mNativeApp div { ... }
-```
-
-新增控件必须带语义类。  
-特殊控件单独处理，不套通用高度/圆角。
-
-不新增 `!important`。  
-如果必须覆盖旧 `!important`，先删除或迁移旧规则，不要继续加权重。
-
-## 模板规则
-
-模板只能做展示：
-
-- 默认数据
-- previewBody
-- previewStyle
-- 渲染契约
-
-模板禁止：
-
-- 导入 `studio/editor/`
-- 导入 `studio/app.js`
-- 直接读写 localStorage
-- 调用发布接口
-- 操作编辑器 DOM
-
-## 测试
-
-每次改动至少运行：
-
-```bash
-node tools/check-architecture.mjs
-node quality/tests/regression-audit.mjs
-```
-
-涉及界面时还必须：
-
-- 桌面 1440 截图
-- 手机 393 截图
-- 关键控件 `getComputedStyle()` 对比
-
-涉及项目数据时还必须：
-
-- 复制
-- 移入回收站
-- 恢复
-- 永久删除
-
-## 提交前检查
-
-- 没有新增 `!important`
-- 没有新增泛化 CSS 选择器
-- 没有跨端 DOM 查询
-- 没有模板引用编辑器
-- 回归通过
-- 样式迁移时删除了已确认被替代的旧规则
+只清理本次 diff 引入的问题：重复实现、无消费者 CSS/导出/事件、旧实现残留、不必要覆盖、无依据兼容、重复数据源、临时文件、文档遗漏和范围外改动。不要借机重构其他模块，不新增产品政策。
