@@ -21,14 +21,6 @@ export function createProjectStorage(defaultTemplate) {
     const large = await idbRead(key);
     if (large) return large;
     if (!project.id) return null;
-    // Older projects may still be stored under a previous template.
-    const needle = ':' + project.id + ':iframe';
-    for (let i = 0; i < localStorage.length; i++) {
-      const candidate = localStorage.key(i) || '';
-      if (!candidate.startsWith('onlyevent-studio-v8:') || !candidate.endsWith(needle)) continue;
-      const state = readJson(candidate);
-      if (state && typeof state === 'object') return state;
-    }
     return null;
   }
   return {projectStorageKey, publishStorageKey, getPublishRecord, readLocalProjectState};
