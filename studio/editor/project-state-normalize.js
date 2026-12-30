@@ -13,11 +13,16 @@ export function applyLoadedProjectNormalization(state,{
   activeTemplate,projectId,hasSavedProject,initialProjectName,storagePending,cloudBoot,
   markLocalDirty,writeJson,STORAGE,uid,customPageLayouts
 }){
+  const hadLegacyGuideTraffic=activeTemplate.id==='03-creator-market'&&Array.isArray(state.guide?.items)&&state.guide.items.some(x=>x.preset==='traffic');
   state=normalizeTemplateState(state,{activeTemplate,projectId,hasSavedProject,initialProjectName});
   if(migrateDeviceImageTwins(state)&&!storagePending){
     if(!cloudBoot?.error)markLocalDirty();
     if(!writeJson(STORAGE,state))console.warn('[OnlyEvent]','project state not saved');
   }
   state=normalizeProjectState({state,template:activeTemplate,uid,customPageLayouts});
+  if(hadLegacyGuideTraffic&&!storagePending){
+    if(!cloudBoot?.error)markLocalDirty();
+    if(!writeJson(STORAGE,state))console.warn('[OnlyEvent]','project state not saved');
+  }
   return state;
 }

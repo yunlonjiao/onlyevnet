@@ -1,4 +1,4 @@
-import {usesCatalogueGuide} from '../templates/editor-policy.js';
+import {hidesGuideTraffic} from '../templates/editor-policy.js';
 import {streetGroups} from '/studio/renderer/street-spotlight.js';
 
 export function createContentCounts({collectionArray,getState}){
@@ -10,7 +10,7 @@ export function createContentCounts({collectionArray,getState}){
         return;
       }
       let arr=collectionArray(key);
-      if(key==='guide'&&usesCatalogueGuide(getState()?.templateId)&&Array.isArray(arr))arr=arr.filter(x=>x.preset!=='traffic');
+      if(key==='guide'&&hidesGuideTraffic(getState()?.templateId)&&Array.isArray(arr))arr=arr.filter(x=>x.preset!=='traffic');
       el.textContent=String(Array.isArray(arr)?arr.length:0);
     });
   };

@@ -55,6 +55,24 @@ export function createTrafficInspector({$, getState, setInspector, inspector, es
       navTimer = setTimeout(commitNav, 250);
     });
     nav?.addEventListener('blur', commitNav);
+    const text = $('#trafficTransitText');
+    let textTimer = null, textStarted = false;
+    const commitText = () => {
+      clearTimeout(textTimer);
+      textTimer = null;
+      if (!text) return;
+      const value = String(text.value || '').replace(/\r\n/g, '\n');
+      getState().venueMap.transitText = value;
+      save();
+      send(replaceStateCommand(getState()));
+      textStarted = false;
+    };
+    text?.addEventListener('input', () => {
+      if (!textStarted) { checkpoint(); textStarted = true; }
+      clearTimeout(textTimer);
+      textTimer = setTimeout(commitText, 250);
+    });
+    text?.addEventListener('blur', commitText);
   }
   return {open};
 }

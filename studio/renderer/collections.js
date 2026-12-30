@@ -172,7 +172,15 @@ export function createCollections({qs:$,qsa:qa,escapeHtml:esc,getState,getMode,s
     if(trafficBox||rulesBox){
       const indexed=items.map((x,i)=>({x,i}));
       const traffic=indexed.filter(o=>o.x.preset==='traffic'),rules=indexed.filter(o=>o.x.preset!=='traffic');
-      if(trafficBox)trafficBox.innerHTML='<div class="guide-detail-content">'+traffic.map(o=>card(o.x,o.i,'detail-traffic')).join('')+'</div>';
+      if(trafficBox){
+        let trafficHtml=traffic.map(o=>card(o.x,o.i,'detail-traffic')).join('');
+        if(!traffic.length&&state.templateId==='03-creator-market'){
+          const transitText=String(state.venueMap?.transitText||'');
+          const navigationHref=externalHref(state.navigationUrl),navigation=navigationHref?'<a class="btn guide-venue-nav" data-navigation-settings href="'+esc(navigationHref)+'" target="_blank" rel="noopener">导航到场馆 <span>↗</span></a>':'<button class="btn guide-venue-nav guide-venue-nav-empty" type="button" data-navigation-settings>设置场馆导航 <span>↗</span></button>';
+          if(transitText.trim()||navigationHref)trafficHtml='<article class="cm-guide guide-kind-traffic" id="guide-detail-traffic"><div class="cm-guide-icon">01</div><div class="cm-guide-body"><small>ACCESS</small><h3>交通到达</h3>'+field('venueMap.transitText',transitText,'p')+navigation+'</div></article>';
+        }
+        trafficBox.innerHTML='<div class="guide-detail-content">'+trafficHtml+'</div>';
+      }
       if(rulesBox)rulesBox.innerHTML='<div class="guide-detail-content">'+rules.map(o=>card(o.x,o.i,'detail-rules')).join('')+'</div>';
     }
     // 05/06 keep the guide inline: prefer the home section over any leftover hidden page, because

@@ -581,6 +581,7 @@ export const overrideStyle=`
 /* Traffic: image optional; without it the copy takes the full row. */
 .cm-site .cm-transit-map.empty{display:none}
 .cm-site .cm-transit:has(.cm-transit-map.empty){grid-template-columns:1fr}
+.cm-site #traffic:not(:has(.cm-guide)){display:none}
 
 /* Desktop street banners: half of the old two-column size. */
 @media(min-width:721px){.cm-site .cm-street-banners{grid-template-columns:repeat(4,minmax(0,1fr))}}

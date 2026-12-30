@@ -2,6 +2,11 @@ export function normalizeProjectState({state,template,uid,customPageLayouts}){
 if(state.edition===undefined)state.edition=template.defaults.edition;
 if(state.navigationUrl===undefined)state.navigationUrl=template.defaults.navigationUrl;
 if(!state.guide||!Array.isArray(state.guide.items))state.guide=structuredClone(template.defaults.guide);
+if(template.id==='03-creator-market'){
+ const traffic=(state.guide.items||[]).find(x=>x.preset==='traffic');
+ if(state.venueMap&&state.venueMap.transitText===undefined&&traffic)state.venueMap.transitText=String(traffic.text||'');
+ state.guide.items=(state.guide.items||[]).filter(x=>x.preset!=='traffic');
+}
  state.guide.items=(state.guide.items||[]).map((x,i)=>{
  const preset=x.preset||template.defaults.guide.items[i]?.preset||'custom';
  const defaultLabel={traffic:'ACCESS',admission:'ENTRY',facilities:'FACILITY',cosplay:'COSPLAY',safety:'SAFETY'}[preset]||'GUIDE';

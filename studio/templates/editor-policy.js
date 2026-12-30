@@ -1,6 +1,7 @@
 const targets = {'03-creator-market':['top','tickets','booths','map-home','guide','community'],'04-creator-catalogue':['top','tickets','booths','map-home','guide','community'],'05-live-poster':['top','tickets','activities','map-home','schedule-home','guests','guide','community'],'06-band-live':['top','tickets','activities','map-home','schedule-home','guests','guide','community'],'07-tea-party':['top','tickets','activities','map-home','schedule-home','guests','guide','community'],'08-birthday':['top','tickets','activities','map-home','schedule-home','guests','guide','community']};
 export const linkTargets = id => targets[id];
 export const usesCatalogueGuide = id => id === '04-creator-catalogue';
+export const hidesGuideTraffic = id => id === '03-creator-market' || usesCatalogueGuide(id);
 
 export const squareGuestImage = id => id === '07-tea-party';
 
