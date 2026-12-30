@@ -34,6 +34,7 @@
 - 2026-12-30 03 模板票卡去掉左侧蓝边从提交 `b9106335` 部署为 Worker `7.28.25` / Studio `8.54.25`，Worker version `8243e518-fc16-4c69-962a-e8b52dad7152`；回滚版本 `34f4614f-fff1-4561-8a06-d0e16aaf10bf`，部署前 D1 备份 `Documents/OnlyEvent-backups/2026-12-30/d1-2026-12-30_171142.sql`
 - 2026-12-30 03 模板去掉手机端空社群头像的加号从提交 `baa96a68` 部署为 Worker `7.28.26` / Studio `8.54.26`，Worker version `5d04830a-d8c4-4b0a-933b-289e5cd0531c`；回滚版本 `8243e518-fc16-4c69-962a-e8b52dad7152`，部署前 D1 备份 `Documents/OnlyEvent-backups/2026-12-30/d1-2026-12-30_171447.sql`
 - 2026-12-30 03 模板手机端合作伙伴改三列并让 Logo 铺满从提交 `20b4ba74` 部署为 Worker `7.28.27` / Studio `8.54.27`，Worker version `e6280341-54b0-49eb-bad0-e973826ea73b`；回滚版本 `5d04830a-d8c4-4b0a-933b-289e5cd0531c`，部署前 D1 备份 `Documents/OnlyEvent-backups/2026-12-30/d1-2026-12-30_172135.sql`
+- 2026-12-30 03 模板首页横幅轮播只显示上传的横幅从提交 `e7416b62` 部署为 Worker `7.28.28` / Studio `8.54.28`，Worker version `864a2e61-bfb8-48ea-bfa5-d7d0dd9586b6`；回滚版本 `e6280341-54b0-49eb-bad0-e973826ea73b`，部署前 D1 备份 `Documents/OnlyEvent-backups/2026-12-30/d1-2026-12-30_184002.sql`
 - 2026-12-28 已从统一干净基线部署；当前生产包含 Cookie-only 会话、page-only 默认、唯一媒体引用模型与清理器
 - 旧 v0 D1 已备份到 `Documents/OnlyEvent-backups/2026-12-28-pre-v1-production/`；旧 R2 `convention-publisher-sites` 保留但不再被 Worker 读取
 - 旧 v0 迁移、v0 发布门、旧 staging 配置和补偿工具已移出当前源码树，归档在 `Documents/OnlyEvent-archive/2026-12-28-v0-retired/`；不再维护旧版双轨
