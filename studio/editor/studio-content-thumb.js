@@ -1,8 +1,11 @@
 import {esc} from './studio-format.js';
 
-export function contentThumb(collection,item){
+export function contentThumb(collection,item,templateId=''){
  let src='';
- if(collection==='booths')src=(item.products||[]).find(p=>p.image)?.image||'';
+ if(collection==='booths'){
+  const productImage=(item.products||[]).find(p=>p.image)?.image||'';
+  src=(templateId==='03-creator-market'&&item.logo)||productImage;
+ }
  if(collection==='guests')src=item.image||'';
  if(collection==='tickets')src=item.image||'';
  if(collection==='participation')src=item.image||'';
