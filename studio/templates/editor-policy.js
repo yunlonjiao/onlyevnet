@@ -42,6 +42,7 @@ export function venueMapImageFormat(id, viewportWidth = 1600) {
 }
 
 export function imageShape(id, path) {
+  if (id === '03-creator-market' && /^booths\.\d+\.logo$/.test(path)) return 'circle';
   if (id === '07-tea-party' && /^(?:participation|featuredActivities|socialLinks)\.\d+\.image$/.test(path)) return 'circle';
   if (id === '08-birthday' && /^(?:heroImage|mobileHeroImage)$/.test(path)) return 'circle';
   return '';
