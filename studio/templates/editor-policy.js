@@ -23,22 +23,6 @@ export function activityImageFormat(id, featured, viewportWidth = 1600) {
   return {ratio:16/9,ratioLabel:'裁剪框可移动 · 比例 16:9',width:1440,height:810};
 }
 
-export function guideImageFormat(id, viewportWidth = 1600) {
-  if (id === '05-live-poster' && viewportWidth <= 820) {
-    const width = viewportWidth - 70;
-    return frameRatio(width / Math.max(width * 9 / 16,220),'活动须知图 · 与当前展示框比例一致');
-  }
-  if (id === '06-band-live' && viewportWidth <= 820) {
-    const width = viewportWidth - 74;
-    return frameRatio(width / Math.max(width * 9 / 16,220),'入场须知图 · 与当前展示框比例一致');
-  }
-  if (id === '08-birthday' && viewportWidth <= 820) {
-    const width = viewportWidth - 100;
-    return frameRatio(width / Math.max(width * 9 / 16,260),'入场须知图 · 与当前展示框比例一致');
-  }
-  return {ratio:16/9,ratioLabel:'与展示框比例一致',width:1600,height:900};
-}
-
 export function socialImageFormat(id, viewportWidth = 1600) {
   if (id !== '02-scrapbook') return {ratio:1,ratioLabel:'裁剪框可移动 · 比例 1:1',width:900,height:900};
   if (viewportWidth <= 760) return frameRatio(230/190,'与当前展示框比例一致');

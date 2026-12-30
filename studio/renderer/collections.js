@@ -156,8 +156,8 @@ export function createCollections({qs:$,qsa:qa,escapeHtml:esc,getState,getMode,s
       const preset=x.preset||'custom',traffic=preset==='traffic';
       if(scope.startsWith('detail')&&traffic){
         const image=x.image
-          ?'<button class="guide-access-media" type="button" data-product-lightbox="'+esc(x.image)+'" data-oe-image="guide.items.'+i+'.image"><img src="'+esc(x.image)+'" alt="'+esc(x.title||'交通路线图')+'"></button>'
-          :(getMode()==='edit'?'<button class="guide-access-media guide-access-media-empty" type="button" data-oe-image="guide.items.'+i+'.image"><span>ROUTE / MAP</span><small>上传交通路线图或入口示意图</small></button>':'');
+          ?'<button class="guide-access-media" type="button" data-product-lightbox="'+esc(x.image)+'" data-oe-image="guide.items.'+i+'.image" style="aspect-ratio:auto;height:auto;min-height:0;max-height:none;padding:0;align-self:start"><img src="'+esc(x.image)+'" alt="'+esc(x.title||'交通路线图')+'" style="display:block;width:100%;height:auto;min-height:0;max-height:none;aspect-ratio:auto;object-fit:contain;margin:0"></button>'
+          :'';
         const navigationHref=externalHref(state.navigationUrl),navigation=navigationHref?'<a class="btn guide-venue-nav" data-navigation-settings href="'+esc(navigationHref)+'" target="_blank" rel="noopener">导航到场馆 <span>↗</span></a>':'<button class="btn guide-venue-nav guide-venue-nav-empty" type="button" data-navigation-settings>设置场馆导航 <span>↗</span></button>';
         const adapted=guideMarkup({state,x,i,field,esc,image,navigation,preset,kindLabel,scope});
         if(adapted)return adapted;

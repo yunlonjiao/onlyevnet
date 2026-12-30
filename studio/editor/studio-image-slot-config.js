@@ -1,4 +1,4 @@
-import {activityImageFormat, guideImageFormat, socialImageFormat, squareGuestImage, venueMapImageFormat} from '../templates/editor-policy.js';
+import {activityImageFormat, socialImageFormat, squareGuestImage, venueMapImageFormat} from '../templates/editor-policy.js';
 import {editorContractFor} from './studio-template-editor.js';
 export function imageSlotConfigBaseFor(path,{templateId,template,state,viewportWidth,presets}){
  const slot=(template&&template.editor&&template.editor.imageSlots&&template.editor.imageSlots[path])||(editorContractFor(templateId).imageSlots||{})[path];
@@ -21,7 +21,7 @@ export function imageSlotConfigBaseFor(path,{templateId,template,state,viewportW
  if(/^venueMap\.more\.\d+\.image$/.test(path)){
   return {label:'场地图',ratio:16/9,ratioLabel:'场地图 · 与展示框比例一致',width:1600,height:900,fixed:true};
  }
- if(/^guide\.items\.\d+\.image$/.test(path)){const i=Number(path.match(/^guide\.items\.(\d+)\.image$/)?.[1]||-1),item=state.guide?.items?.[i];return {label:item?.preset==='traffic'?'交通路线图 / 入口示意图':'指南图片',...guideImageFormat(templateId,viewportWidth),fixed:true}};
+ if(/^guide\.items\.\d+\.image$/.test(path)){const i=Number(path.match(/^guide\.items\.(\d+)\.image$/)?.[1]||-1),item=state.guide?.items?.[i];return {label:item?.preset==='traffic'?'交通路线图 / 入口示意图':'指南图片',ratio:16/9,ratioLabel:'与展示框比例一致',width:1600,height:900,fixed:true}};
  if(/^(freewalk|itasha)\.image$/.test(path))return {label:'活动图片',ratio:.8,ratioLabel:'裁剪框可移动 · 比例 4:5',width:960,height:1200,fixed:true};
  if(/^booths\.\d+\.logo$/.test(path))return {label:'社团 Logo',ratio:1,ratioLabel:'裁剪框可移动 · 比例 1:1',width:700,height:700,fixed:true};
  if(/^socialLinks\.\d+\.image$/.test(path))return {label:'二维码 / 社群图片',...socialImageFormat(templateId,viewportWidth),fixed:true};
