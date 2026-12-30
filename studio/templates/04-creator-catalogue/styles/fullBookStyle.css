@@ -105,10 +105,10 @@ html{background:#e3d4b8}
 .cc-site .cb-kind-tickets .cb-ticket-stub-top span{font-size:11px;font-weight:700;line-height:1.4;letter-spacing:.02em;color:var(--cb-ticket-accent)}
 .cc-site .cb-kind-tickets .cb-ticket-stub-top small{font-size:8.5px;line-height:1.4;font-weight:700;letter-spacing:.02em;color:#665649}
 .cc-site .cb-kind-tickets .cb-ticket-stub>strong{font-family:Georgia,"Times New Roman",serif;font-size:22px;font-weight:700;line-height:1;color:var(--cb-ticket-accent)}
-.cc-site .cb-kind-tickets .cb-ticket-art{position:relative;display:block;flex:0 0 auto;width:90px;height:106px;margin:1px 0 0;padding:4px 4px 3px;border:1.5px solid var(--cc-ink);border-radius:2px;background:#fffaf0;overflow:visible;transform:rotate(-2.1deg);box-shadow:3px 3px 0 #d9c8aa}
+.cc-site .cb-kind-tickets .cb-ticket-art{position:relative;display:block;flex:0 0 auto;width:90px;height:90px;margin:1px 0 0;padding:4px 4px 3px;border:1.5px solid var(--cc-ink);border-radius:2px;background:#fffaf0;overflow:visible;transform:rotate(-2.1deg);box-shadow:3px 3px 0 #d9c8aa}
 .cc-site .cb-kind-tickets .cb-ticket-stub.has-art .cb-ticket-art{position:relative;top:auto;left:auto;transform:rotate(-2.1deg);margin:1px 0 0}
 .cc-site .cb-kind-tickets .cb-ticket-art:before{content:"";position:absolute;top:-6px;left:25px;width:36px;height:10px;background:#f0d8b2c2;box-shadow:0 1px 1px #5b2e1d1a;transform:rotate(2deg);pointer-events:none}
-.cc-site .cb-kind-tickets .cb-ticket-art img{display:block;width:100%;height:100%;object-fit:cover;border-radius:1px}
+.cc-site .cb-kind-tickets .cb-ticket-art img{display:block;width:100%;height:100%;object-fit:contain;border-radius:1px}
 .cc-site .cb-kind-tickets .cb-ticket-seal{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;flex:0 0 auto;width:98px;height:98px;margin:1px 0;border:1.6px solid var(--cb-ticket-accent);border-radius:50%;outline:1px solid rgba(197,72,48,.52);outline-offset:-7px;color:var(--cb-ticket-accent);text-align:center;transform:rotate(-5deg)}
 .cc-site .cb-kind-tickets .cb-ticket-seal span{margin-top:-2px;font-size:23px;font-weight:900;line-height:1}
 .cc-site .cb-kind-tickets .cb-ticket-seal b{font-family:Georgia,"Times New Roman",serif;font-size:10px;font-weight:700;line-height:1;letter-spacing:.02em;white-space:nowrap}
@@ -136,7 +136,7 @@ html{background:#e3d4b8}
  .cc-site .cb-kind-tickets .cb-ticket-stub-top span{font-size:9.5px}
  .cc-site .cb-kind-tickets .cb-ticket-stub-top small{display:none}
  .cc-site .cb-kind-tickets .cb-ticket-stub>strong{font-size:18px}
- .cc-site .cb-kind-tickets .cb-ticket-art{width:72px;height:86px;padding:3px 3px 2px}
+ .cc-site .cb-kind-tickets .cb-ticket-art{width:72px;height:72px;padding:3px 3px 2px}
  .cc-site .cb-kind-tickets .cb-ticket-art:before{top:-5px;left:20px;width:28px;height:8px}
  .cc-site .cb-kind-tickets .cb-ticket-seal{width:84px;height:84px}
  .cc-site .cb-kind-tickets .cb-ticket-seal span{font-size:18px}
