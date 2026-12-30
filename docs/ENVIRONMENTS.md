@@ -26,6 +26,7 @@
 - 2026-12-30 03 模板最新公告列表左对齐从提交 `58e4f1b6` 部署为 Worker `7.28.17` / Studio `8.54.17`，Worker version `ec12baa7-eaa3-44c7-98b3-8531868607c8`；回滚版本 `3ff407aa-b75a-4f80-a9e6-fd7f7067e51a`，部署前 D1 备份 `Documents/OnlyEvent-backups/2026-12-30/d1-2026-12-30_162209.sql`
 - 2026-12-30 03 模板社群头像改方形并铺满从提交 `687c0e80` 部署为 Worker `7.28.18` / Studio `8.54.18`，Worker version `d7eca41f-9ec1-4e24-bfc2-0ef2fcc36762`；回滚版本 `ec12baa7-eaa3-44c7-98b3-8531868607c8`，部署前 D1 备份 `Documents/OnlyEvent-backups/2026-12-30/d1-2026-12-30_162849.sql`
 - 2026-12-30 03 模板社团 Logo 裁剪预览改圆形从提交 `678c4659` 部署为 Worker `7.28.19` / Studio `8.54.19`，Worker version `99276e66-23aa-48bb-9e44-3ef6e273728e`；回滚版本 `d7eca41f-9ec1-4e24-bfc2-0ef2fcc36762`，部署前 D1 备份 `Documents/OnlyEvent-backups/2026-12-30/d1-2026-12-30_163527.sql`
+- 2026-12-30 03 模板制品 Tag 与心愿右对齐从提交 `23fc0458` 部署为 Worker `7.28.20` / Studio `8.54.20`，Worker version `4df19b6c-b83b-448d-8470-dcef9fa91c1c`；回滚版本 `99276e66-23aa-48bb-9e44-3ef6e273728e`，部署前 D1 备份 `Documents/OnlyEvent-backups/2026-12-30/d1-2026-12-30_164656.sql`
 - 2026-12-28 已从统一干净基线部署；当前生产包含 Cookie-only 会话、page-only 默认、唯一媒体引用模型与清理器
 - 旧 v0 D1 已备份到 `Documents/OnlyEvent-backups/2026-12-28-pre-v1-production/`；旧 R2 `convention-publisher-sites` 保留但不再被 Worker 读取
 - 旧 v0 迁移、v0 发布门、旧 staging 配置和补偿工具已移出当前源码树，归档在 `Documents/OnlyEvent-archive/2026-12-28-v0-retired/`；不再维护旧版双轨
