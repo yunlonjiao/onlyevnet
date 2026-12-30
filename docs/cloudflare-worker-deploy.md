@@ -218,3 +218,9 @@ Note: `/health` shows the Worker (API) version, e.g. 7.27.x; the editor has its 
 - Pre-deploy D1 backup: `C:\Users\32224\Documents\OnlyEvent-backups\2026-12-30\d1-2026-12-30_092558.sql` (81 INSERT rows, 70 KB); schema 20, 3 applied, 0 pending.
 - Template 02 sponsor cards are now 160px wide (centered in their grid column) instead of stretching to the 255px column, while keeping the new 82×82 logo frame and 14px card radius. At 390px the two-column grid caps the card at 144px; logo frame is 65×65.
 - Verified source at 1440, 820 and 390 (card 160/160/144 wide, card radius 14px, logo radius 12px; no console errors) and production 1440 card 160×170 at Studio v8.54.9. `/health` returned 7.28.9 with schema ready 20/20.
+
+## Deployment log — 2026-12-30 scrapbook activity detail image frame
+- Commit `e2937a8a` deployed as Worker `7.28.10` / Studio `8.54.10+5a4606193d17`; Worker version `635ea500-0d0b-49c5-a56a-19d5f5ed2820`, rollback `3227f66b-4869-4c9e-b642-4d9e2f7e8143`.
+- Pre-deploy D1 backup: `C:\Users\32224\Documents\OnlyEvent-backups\2026-12-30\d1-2026-12-30_094918.sql` (88 INSERT rows, 73 KB); schema 20, 3 applied, 0 pending.
+- Template 02 activity detail photos were forced to 300px high at ≥821px (1025×300 → 3.42:1) and square at mobile, while the upload cropper is 16:9. The `.activity-project-list .scrap-activity-photo` frame now keeps `aspect-ratio:16/9` at all widths; the inner `.activity-feature-media` and img fill it with `object-fit:cover` so the uploaded 16:9 crop is not reshaped.
+- Verified with the uploaded 786×536 image: 1440 → 1025×576 (16:9), 820 → 711×400, 390 → 312×176; all `aspect-ratio:16/9`, image `object-fit:cover`. Production Chromium at 1440 shows 1025×576 with Studio v8.54.10, no console errors; `/health` reports 7.28.10 with schema ready 20/20.
