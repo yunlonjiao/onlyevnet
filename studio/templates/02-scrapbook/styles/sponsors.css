@@ -13,13 +13,13 @@ body[data-oe-template="02-scrapbook"] .trip-sponsors .sponsors{
  background:#fff;box-shadow:none;
 }body[data-oe-template="02-scrapbook"] .trip-sponsors .sponsor-logo{
  display:flex;align-items:center;justify-content:center;
- width:100%;max-width:190px;height:82px;
+ width:82px;max-width:100%;height:82px;
  max-height:82px;padding:0;margin:0;
- border:0;background:transparent;flex:none;
+ border:0;border-radius:12px;background:transparent;flex:none;
 }body[data-oe-template="02-scrapbook"] .trip-sponsors .sponsor-logo img,body[data-oe-template="02-scrapbook"] .trip-sponsors .sponsor-card img{
  display:block;width:auto;max-width:100%;
  height:auto;max-height:82px;object-fit:contain;
- padding:0;margin:auto;
+ padding:0;margin:auto;border-radius:12px;
 }body[data-oe-template="02-scrapbook"] .trip-sponsors .sponsor-card b{
  color:#293946;font:650 13px/1.35 "Microsoft YaHei",sans-serif;
  margin:0;text-align:center;
@@ -27,6 +27,6 @@ body[data-oe-template="02-scrapbook"] .trip-sponsors .sponsors{
  color:#69777e;font-size:11px;text-align:center;
 }@media(max-width:900px){body[data-oe-template="02-scrapbook"] .trip-sponsors .sponsors{grid-template-columns:repeat(2,minmax(0,1fr))}
 }@media(max-width:430px){body[data-oe-template="02-scrapbook"] .trip-sponsors .sponsor-card{min-height:122px;padding:14px 8px}
-}@media(max-width:430px){body[data-oe-template="02-scrapbook"] .trip-sponsors .sponsor-logo{height:65px}
+}@media(max-width:430px){body[data-oe-template="02-scrapbook"] .trip-sponsors .sponsor-logo{width:65px;height:65px}
 }@media(max-width:430px){body[data-oe-template="02-scrapbook"] .trip-sponsors .sponsor-logo img{max-height:65px}
 }
