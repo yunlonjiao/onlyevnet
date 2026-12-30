@@ -17,7 +17,7 @@ export function createCanvasSelection({getState,getTemplate,syncStudioPageUI,set
       [/^guests\./,guestsPage(),'guests'],
       [/^socialLinks\./,'home','socialLinks'],
       [/^sponsors\./,'home','sponsors'],
-      [/^booths\./,'booths','booths'],
+      [/^booths\./,collectionStudioPage('booths'),'booths'],
       [/^participation\./,collectionStudioPage('activities'),'participation'],
       [/^schedule\./,collectionStudioPage('activities'),'schedule'],
       [/^guide\.items\./,collectionStudioPage('guide'),'guide']

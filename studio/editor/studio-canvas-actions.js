@@ -68,7 +68,7 @@ export function createCanvasActions({
     },
     onProduct(booth,product,focusImage){
       if(!Number.isInteger(booth)||!Number.isInteger(product))return;
-      navigate('booths');
+      navigate(collectionStudioPage('products'));
       openProductCollection(booth,product);
       openProductInspector(booth,product,{focusImage});
     }

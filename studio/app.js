@@ -135,7 +135,7 @@ function customPageIndex(id){return pageIndexFor(state.customPages||[],id)}
 const contentManagerMeta=createContentManagerMeta({getState:()=>state,pageLabel,guideLabelText});
 
 function guideLabelText(){return guideLabelFor(activeTemplate?.id||'')}
-function collectionStudioPage(collection){return collectionStudioPageFor(collection,{currentPage,templateId:activeTemplate.id})}
+function collectionStudioPage(collection){return collectionStudioPageFor(collection,{currentPage,templateId:activeTemplate.id,template:activeTemplate})}
 
 function openOptionalPageInspector(key){optionalPageUi.open(key)}
 function openHeroTitleInspector(){return ensurePageInspectors().then(x=>x.hero())}
