@@ -284,9 +284,9 @@ export const marketStyle=`
 .cm-product .product-note:empty{display:none}
 .cm-product-meta b{font-size:14px;line-height:1.5;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;color:var(--cm-ink)}
 .cm-product-meta small{display:block;color:var(--cm-soft);font-size:12px;margin-top:2px}
-.cm-product-meta footer{display:flex;justify-content:space-between;align-items:center;margin-top:6px}
+.cm-product-meta footer{display:flex;justify-content:flex-end;align-items:center;gap:10px;margin-top:6px}
 .cm-product .product-tag{font-style:normal;font-size:11px;color:var(--cm-accent-ink);background:#e8f7ff;border-radius:4px;padding:2px 6px}
-.cm-product .wishlist-product{border:0;background:none;color:var(--cm-soft);font-size:12px;box-shadow:none;padding:0}
+.cm-product .wishlist-product{flex:0 0 auto;width:auto;border:0;background:none;color:var(--cm-soft);font-size:12px;box-shadow:none;padding:0}
 .cm-product .wishlist-product.active{color:#fb7299}
 /* 03 guide: two-column help-centre list (no oversized first card) */
 .cm-site .guide-detail-content{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
