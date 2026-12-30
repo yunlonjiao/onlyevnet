@@ -249,3 +249,9 @@ Note: `/health` shows the Worker (API) version, e.g. 7.27.x; the editor has its 
 - Pre-deploy D1 backup: `C:\Users\32224\Documents\OnlyEvent-backups\2026-12-30\d1-2026-12-30_120209.sql` (88 INSERT rows, 74 KB); schema 20, 3 applied, 0 pending.
 - Template 02's generated `.scrap-pass:has(.scrap-pass-art img)` rules re-applied `border-top:1px dashed #b7acaa` to the ticket aside at ≤560px. Removed that border-top; the existing no-border rule now applies. Without an uploaded image this rule never matched, so only the uploaded state changes.
 - Verified with a square gift image at 390/560/561/901/1440: ticket aside border-top is `0px none` at every width and the 390 screenshot has no horizontal dashed line; the rest of the ticket layout unchanged. Console errors 0.
+
+## Deployment log — 2026-12-30 restore mobile guest polaroid photo
+- Commit `939cab10` deployed as Worker `7.28.15` / Studio `8.54.15+86dadb950326`; Worker version `548183bb-41ce-475e-be1e-0a7edc2b29dd`, rollback `71430987-62bf-4d97-b5c2-bd6b5963576a`.
+- Pre-deploy D1 backup: `C:\Users\32224\Documents\OnlyEvent-backups\2026-12-30\d1-2026-12-30_134722.sql` (88 INSERT rows, 74 KB); schema 20, 3 applied, 0 pending. Earlier deploy attempts hit transient Wrangler/Cloudflare API failures before the release step succeeded; no schema migrations were applied.
+- Template 02's ≤900px home-guests rule set `.scrap-polaroid .guest-image` to `width:50%` while desktop used 100%. Restored the mobile override to `width:100%;max-width:260px`, keeping the 3:4 aspect and white border.
+- Verified with an uploaded 3:4 guest image: 390 → image 160.95×214.59 inside polaroid 180.95×278.80 (was 80.47×107.28); 560/768 → 228.55×304.72; 900/901 → 281.70×375.59; 1440 unchanged at 281.70×375.59. 390 screenshot confirms restored visual; console errors 0.
