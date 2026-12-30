@@ -25,7 +25,7 @@ body[data-oe-template="02-scrapbook"] .trip-ticket-list .scrap-pass aside::befor
 @media(max-width:560px){
  @@{grid-template-columns:1fr;grid-template-areas:none;grid-template-rows:auto auto;min-height:0;position:relative}
  @@ .scrap-pass-main{grid-area:auto;padding:18px 122px 6px 18px}
- @@ aside{grid-area:auto;padding:0 18px 18px;border-top:1px dashed #b7acaa}
+ @@ aside{grid-area:auto;padding:0 18px 18px}
  @@ .scrap-pass-art{
   grid-area:auto;position:absolute;top:14px;right:18px;width:92px;height:92px;
   margin:0;align-self:auto;justify-self:auto;z-index:2
