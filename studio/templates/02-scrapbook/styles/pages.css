@@ -485,6 +485,7 @@ body[data-oe-template="02-scrapbook"] .trip-site :is(#booths,#activities,#guide,
 @@ body[data-oe-template="02-scrapbook"] #activities .activity-project-list .activity-feature-media{position:absolute;inset:0;width:100%;height:100%;min-height:0;max-height:none;display:block}
 @@ body[data-oe-template="02-scrapbook"] #activities .activity-project-list .activity-feature-media img{position:static;inset:auto;display:block;width:100%;height:100%;min-height:0;max-height:none;object-fit:cover;object-position:center}
 }
+html[data-oe-template="02-scrapbook"] body[data-oe-template="02-scrapbook"] #activities .activity-project-list .scrap-activity-photo:empty{display:none}
 /* C: guest identity band + detail, mobile only. */
 body[data-oe-template="02-scrapbook"] .trip-site #home-guests#home-guests .scrap-guest-identity>small{display:block;font:800 10px/1.2 "Courier New",monospace;letter-spacing:.16em;color:var(--trip-pink);margin-bottom:8px}
 body[data-oe-template="02-scrapbook"] .trip-site #home-guests#home-guests .scrap-guest-identity>.guest-poster-name{display:block;margin:8px 0 16px;font-family:Arial,"Noto Sans SC",sans-serif;font-weight:900;font-size:clamp(26px,2.8vw,50px);line-height:1.08;letter-spacing:-.06em}

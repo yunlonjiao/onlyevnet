@@ -20,7 +20,7 @@ export const activityMarkupRegistry=Object.freeze({
     const setlist=String(x.setlist||'').split(/\n+/).map(s=>s.trim()).filter(Boolean).join(' / ');
     const head=time?'<div class="live-activity-head">'+field('participation.'+i+'.time',time,'time','live-activity-time')+'<span class="live-activity-type">'+esc(typeLabel)+'</span></div>':'<div class="live-activity-head"><span class="live-activity-type">'+esc(typeLabel)+'</span></div>';
     const programme=setlist?field('participation.'+i+'.setlist',setlist,'p','live-activity-setlist'):'';
-    return '<article class="live-activity"'+common+'><div class="live-activity-visual">'+(image||'<span>PROGRAMME</span>')+'</div><div class="live-activity-copy">'+head+title+programme+summary+action+'</div></article>';
+    return '<article class="live-activity"'+common+'><div class="live-activity-visual">'+image+'</div><div class="live-activity-copy">'+head+title+programme+summary+action+'</div></article>';
   
   },
 });
