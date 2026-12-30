@@ -17,7 +17,7 @@
 .cc-site .cb-cover-badge{background:#fbf6ea;color:var(--cc-ink);border-radius:2px;box-shadow:none;border:1px solid var(--cc-ink)}
 .cc-site .cb-cover-star{color:#fbf6ea;text-shadow:none}
 .cc-site .cb-ribbon{background:var(--cc-pink)}
-.cc-site .cb-bubble p,.cc-site .cb-cut,.cc-site .cb-news-item,.cc-site .cb-ticket,.cc-site .cc-site .cb-social,.cc-site .cb-sponsor{box-shadow:none;border-color:var(--cc-ink);border-radius:3px}
+.cc-site .cb-bubble p,.cc-site .cb-cut,.cc-site .cb-news-item,.cc-site .cb-ticket,.cc-site .cc-site .cb-social{box-shadow:none;border-color:var(--cc-ink);border-radius:3px}
 .cc-site .cb-avatar,.cc-site .cb-news-no,.cc-site .cb-ticket-stub{background:var(--cc-pink);color:#fff;border-color:var(--cc-ink)}
 .cc-site .cb-buy{background:var(--cc-ink);box-shadow:none;border-radius:3px}
 .cc-site .cb-space{background:var(--cc-ink);color:#fbf6ea}

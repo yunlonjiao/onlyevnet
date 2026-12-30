@@ -13,5 +13,8 @@
 .cc-site .cb-social{background:#fff;color:var(--cc-ink);border:2px solid var(--cc-ink);border-radius:12px}
 .cc-site .cb-social-art{background:linear-gradient(135deg,var(--cc-lilac),#d9a066);border-radius:8px;color:#fff}
 .cc-site .cb-social a{color:var(--primary)}
-.cc-site .cb-sponsor{background:#fff;color:var(--cc-ink);border:2px solid var(--cc-ink);border-radius:999px}
+.cc-site .cb-sponsor{background:#fff;color:var(--cc-ink);border:2px solid var(--cc-ink);border-radius:16px}
+.cc-site .cb-thanks{gap:8px}
+.cc-site .cb-sponsor-logo{width:64px;height:64px;flex:0 0 64px;border-radius:16px;overflow:hidden}
+.cc-site .cb-sponsor-logo img{display:block;width:100%;height:100%;max-height:none;object-fit:cover}
 .cc-site .cb-page{color:var(--cc-ink)}
