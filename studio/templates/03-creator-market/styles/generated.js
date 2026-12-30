@@ -442,9 +442,13 @@ export const overrideStyle=`
 /* 合作伙伴：正方形 logo 墙（参考 B 站会员购的漫展宣传图） */
 .cm-site #sponsors .sponsors{display:grid;grid-template-columns:repeat(auto-fill,minmax(132px,1fr));gap:14px}
 .cm-site #sponsors .sponsor-logo{display:block;width:100%;aspect-ratio:1/1;border:1px solid var(--cm-line);border-radius:12px;overflow:hidden;background:#fff;padding:0}
-.cm-site #sponsors .sponsor-logo img{width:100%;height:100%;object-fit:cover}
+.cm-site #sponsors .sponsor-logo img{width:100%;height:100%;max-height:none;object-fit:cover}
 @media(max-width:900px){.cm-site .cm-street-banners{grid-template-columns:1fr 1fr}}
 @media(max-width:600px){.cm-site .cm-street-banners{grid-template-columns:1fr}}
+@media(max-width:480px){
+ .cm-site #sponsors .sponsors{grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+ .cm-site #sponsors .cm-sponsor{gap:6px;padding:10px}
+}
 
 .cm-site .cm-street-card{aspect-ratio:auto;height:clamp(240px,21vw,340px);box-sizing:border-box;width:100%}
 .cm-site .cm-market-right{aspect-ratio:auto;height:clamp(240px,21vw,340px);grid-template-rows:repeat(2,minmax(0,1fr));grid-auto-rows:minmax(0,1fr)}
