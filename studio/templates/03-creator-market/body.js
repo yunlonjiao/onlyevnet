@@ -25,7 +25,6 @@ export const previewBody=`<div class="cm-site">${loader}
 <section class="section" id="sponsors"><div class="wrap">${head('SPONSORS','合作伙伴')}<div class="sponsors"></div></div></section>
 <section class="section oe-page-view" id="booths"><div class="wrap">${pageHead('CIRCLES & WORKS','参展社团与制品')}<div class="cm-street-banners" data-oe-mount="street-banners" aria-label="街道宣传图"></div><div class="cm-street-filter" data-oe-mount="street-filter" aria-label="按街道筛选"></div><div class="booth-directory-rich" id="booth-directory"></div></div></section>
 
-<section class="section oe-page-view" id="guide"><div class="wrap">${pageHead('GUIDE','创作展指南')}<div class="cm-rules guide-detail-grid" data-oe-mount="guide-detail"></div></div></section>
 </main>
 
 </div>`;

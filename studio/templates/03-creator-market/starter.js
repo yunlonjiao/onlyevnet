@@ -19,7 +19,7 @@ export function configureStarter(d) {
     {id:'p3',name:'同人志',tag:'本子',price:'¥50',note:'',image:''},
     {id:'p6',name:'独立创作画册',tag:'画册',price:'¥60',note:'',image:''}]}
   ];
-  d.venueMap={image:'',links:[{id:'ml2',label:'社团摊位',target:'booths',itemType:'page',itemId:''},{id:'ml3',label:'观展指南',target:'guide',itemType:'page',itemId:''}]};
+  d.venueMap={image:'',links:[{id:'ml2',label:'社团摊位',target:'booths',itemType:'page',itemId:''}]};
   d.updates=[{id:'u1',date:'10/01',title:'参展社团名单公开',target:'booths'}];
   d.socialLinks=[{id:'sl1',kind:'general',label:'游客群',note:'游客交流与活动信息',url:'',image:''},{id:'sl2',kind:'booth',label:'摊主群',note:'摊主沟通与布撤展信息',url:'',image:''}];
   d.featuredActivities=[];
