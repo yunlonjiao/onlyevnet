@@ -212,3 +212,9 @@ Note: `/health` shows the Worker (API) version, e.g. 7.27.x; the editor has its 
 - Pre-deploy D1 backup: `C:\Users\32224\Documents\OnlyEvent-backups\2026-12-30\d1-2026-12-30_091820.sql` (80 INSERT rows, 69 KB); schema 20, 3 applied, 0 pending.
 - Template 02 sponsor logo had inherited the shared top-only `.sponsor-logo{border-radius:9px 9px 0 0}` and could grow to 190px wide. The template override now makes the logo frame square (`82×82`, `65×65` at ≤430px) and rounds the logo container and image to 12px on every corner. Wide source artwork remains contained at its aspect ratio (`82×41` desktop) instead of stretching the card.
 - Verified with the user's wide sponsor image at 1440 and 390, then on production Chromium: card 255×170 radius 14px, logo frame 82×82 radius 12px, contained image 82×41 radius 12px; no console errors. `/health` reports 7.28.8 and schema ready 20/20.
+
+## Deployment log — 2026-12-30 compact scrapbook sponsor card
+- Commit `91359c5d` deployed as Worker `7.28.9` / Studio `8.54.9+a098316456f5`; Worker version `3227f66b-4869-4c9e-b642-4d9e2f7e8143`, rollback `68f22170-76e0-487f-b7ec-b271d031ffe4`.
+- Pre-deploy D1 backup: `C:\Users\32224\Documents\OnlyEvent-backups\2026-12-30\d1-2026-12-30_092558.sql` (81 INSERT rows, 70 KB); schema 20, 3 applied, 0 pending.
+- Template 02 sponsor cards are now 160px wide (centered in their grid column) instead of stretching to the 255px column, while keeping the new 82×82 logo frame and 14px card radius. At 390px the two-column grid caps the card at 144px; logo frame is 65×65.
+- Verified source at 1440, 820 and 390 (card 160/160/144 wide, card radius 14px, logo radius 12px; no console errors) and production 1440 card 160×170 at Studio v8.54.9. `/health` returned 7.28.9 with schema ready 20/20.
