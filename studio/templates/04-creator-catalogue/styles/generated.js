@@ -211,7 +211,7 @@ export const fullBookStyle=`
 .cc-site .cb-cut{padding:5px;gap:2px}
 .cc-site .cb-cut b{font-size:12px}.cc-site .cb-cut small{--oe-small-size:10px}
 /* 制品 12 个/页：4 列 3 行，图标卡片只保留名称与所属社团 */
-.cc-site .cb-works{align-content:start;grid-auto-rows:auto;gap:8px;grid-template-columns:repeat(4,minmax(0,1fr));grid-template-rows:none}
+.cc-site .cb-works{align-content:start;grid-auto-rows:auto;gap:20px 8px;grid-template-columns:repeat(4,minmax(0,1fr));grid-template-rows:none}
 .cc-site .cb-work b{font-size:12px}.cc-site .cb-work small{--oe-small-size:10px}
 /* 交通到达：图在上、文字在下 */
 .cc-site .cb-transit{min-height:0;flex:0 0 auto;max-height:52%}
