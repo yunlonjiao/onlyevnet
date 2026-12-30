@@ -34,7 +34,8 @@ export function createParticipation({qs:$,escapeHtml:esc,getState,getMode,send,i
       }).join('');
     }
 
-    const page=mount('activity-projects','#activities .activity-project-list');
+    const page=document.querySelector('#activities .activity-project-list')||mount('activity-projects','#activities .activity-project-list');
+    const programmeMounts=[...new Set([page,...document.querySelectorAll('[data-oe-mount="activity-projects"],#activities .activity-project-list')])].filter(Boolean);
     // 05 现场活动 is a single-page programme list, so it is ordered by start time (other templates keep state order).
     const ordered=items.map((x,i)=>({x,i}));
     if(state.presentationProfile?.featuredSortByTime===true)ordered.sort((a,b)=>String(a.x.time||'99:99').localeCompare(String(b.x.time||'99:99')));
@@ -77,11 +78,16 @@ export function createParticipation({qs:$,escapeHtml:esc,getState,getMode,send,i
         '</div>'+image+
       '</article>';
     }).join('');
-    if(interactive)page?.querySelectorAll('[data-oe-item="participation"]').forEach(card=>card.addEventListener('click',e=>{
+    if(page)programmeMounts.forEach(mountPoint=>{
+      if(mountPoint===page)return;
+      mountPoint.innerHTML=page.innerHTML;
+      mountPoint.querySelectorAll('[id]').forEach(el=>el.removeAttribute('id'));
+    });
+    if(interactive)programmeMounts.forEach(page=>page.querySelectorAll('[data-oe-item="participation"]').forEach(card=>card.addEventListener('click',e=>{
       if(getMode()!=='edit'||e.target.closest?.('[data-oe-field],a[href],input,select,textarea,label'))return;
       e.preventDefault();e.stopPropagation();
       send?.({type:'OE_SELECT_ITEM',collection:'participation',index:Number(card.dataset.oeIndex)});
-    }));
+    })));
   }
 
   return {renderParticipation};
