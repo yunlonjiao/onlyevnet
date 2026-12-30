@@ -628,7 +628,7 @@ export const referenceStyle=`
 .cm-cols .head .ey{display:none}
 .cm-feed .section{background:#fff;border:1px solid var(--cm-line);border-radius:12px;padding:16px}
 .cm-feed .cm-spotlight{background:none;border:0;padding:0}
-.cm-rail .updates-list{border:0;border-radius:0;counter-reset:rank;background:none}
+.cm-rail .updates-list{align-items:stretch;border:0;border-radius:0;counter-reset:rank;background:none}
 .cm-rail .cm-update{counter-increment:rank;padding:9px 0;gap:10px;align-items:flex-start;flex-wrap:wrap}
 .cm-rail .cm-update:before{content:counter(rank);flex:0 0 20px;height:20px;border-radius:4px;background:var(--cm-line);color:#61666d;font-size:12px;font-weight:800;display:grid;place-items:center}
 .cm-rail .cm-update:nth-child(-n+3):before{background:#fb7299;color:#fff}
@@ -660,7 +660,6 @@ export const referenceStyle=`
 .cm-site .cm-ticket:before,.cm-site .cm-ticket:after{display:none}
 
 .cm-site .kv{box-shadow:0 3px 14px #0c1a2e40}
-
 `;
 export const spaceStyle=`
 /* spotlight: tiles no longer stretch to the height of the carousel */
