@@ -49,6 +49,7 @@
 - 2026-12-30 04 模板合作伙伴固定每行 4 个并改为等分网格、间隙 10px 从提交 `fc1f4247` 部署为 Worker `7.28.40` / Studio `8.54.40`，Worker version `b1ebf75e-0f72-450f-8265-cd0c9ff3dc25`；回滚版本 `c3a5ecbe-93a3-4175-82a8-eaf44f55d3af`，部署前 D1 备份 `Documents/OnlyEvent-backups/2026-12-30/d1-2026-12-30_220353.sql`
 - 2026-12-30 04 模板合作伙伴 Logo 恢复与 9:5 裁剪结果一致的显示比例从提交 `67f3760e` 部署为 Worker `7.28.41` / Studio `8.54.41`，Worker version `666055b5-d0c0-4bdb-a923-deb78192f33b`；回滚版本 `b1ebf75e-0f72-450f-8265-cd0c9ff3dc25`，部署前 D1 备份 `Documents/OnlyEvent-backups/2026-12-30/d1-2026-12-30_221134.sql`
 - 2026-12-30 修复 05 模板暖色背景上「当天节目」时间/节目名/嘉宾名仍为白色的问题从提交 `d089e4bd` 部署为 Worker `7.28.42` / Studio `8.54.42`，Worker version `c72c244d-bfb4-4940-a15e-6c50ed31709b`；回滚版本 `666055b5-d0c0-4bdb-a923-deb78192f33b`，部署前 D1 备份 `Documents/OnlyEvent-backups/2026-12-30/d1-2026-12-30_221606.sql`
+- 2026-12-30 修复 05 模板「企划详情」标签空白（共享活动列表被首页同名挂载抢先消费）从提交 `a4872a7e` 部署为 Worker `7.28.43` / Studio `8.54.43`，Worker version `81ca2b5b-3e26-43ba-86cf-103ef0d3d412`；回滚版本 `c72c244d-bfb4-4940-a15e-6c50ed31709b`，部署前 D1 备份 `Documents/OnlyEvent-backups/2026-12-30/d1-2026-12-30_222135.sql`
 - 2026-12-28 已从统一干净基线部署；当前生产包含 Cookie-only 会话、page-only 默认、唯一媒体引用模型与清理器
 - 旧 v0 D1 已备份到 `Documents/OnlyEvent-backups/2026-12-28-pre-v1-production/`；旧 R2 `convention-publisher-sites` 保留但不再被 Worker 读取
 - 旧 v0 迁移、v0 发布门、旧 staging 配置和补偿工具已移出当前源码树，归档在 `Documents/OnlyEvent-archive/2026-12-28-v0-retired/`；不再维护旧版双轨
