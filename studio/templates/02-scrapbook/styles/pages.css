@@ -481,8 +481,9 @@ body[data-oe-template="02-scrapbook"] .trip-site :is(#booths,#activities,#guide,
  overflow-wrap:anywhere;
  word-break:normal}
 @media(min-width:821px){
-@@ body[data-oe-template="02-scrapbook"] #activities .scrap-activity-photo,@@ body[data-oe-template="02-scrapbook"] #activities .activity-feature-media{aspect-ratio:auto;height:var(--activity-media-height,auto);min-height:var(--activity-media-height,0);max-height:var(--activity-media-height,none);display:block;position:relative}
-@@ body[data-oe-template="02-scrapbook"] #activities .scrap-activity-photo img,@@ body[data-oe-template="02-scrapbook"] #activities .activity-feature-media img{position:static;inset:auto;display:block;width:100%;height:var(--activity-media-height,auto);max-height:var(--activity-media-height,none);object-fit:cover;object-position:center}
+@@ body[data-oe-template="02-scrapbook"] #activities .activity-project-list .scrap-activity-photo{aspect-ratio:16/9;height:auto;min-height:0;max-height:none;display:block;position:relative}
+@@ body[data-oe-template="02-scrapbook"] #activities .activity-project-list .activity-feature-media{position:absolute;inset:0;width:100%;height:100%;min-height:0;max-height:none;display:block}
+@@ body[data-oe-template="02-scrapbook"] #activities .activity-project-list .activity-feature-media img{position:static;inset:auto;display:block;width:100%;height:100%;min-height:0;max-height:none;object-fit:cover;object-position:center}
 }
 /* C: guest identity band + detail, mobile only. */
 body[data-oe-template="02-scrapbook"] .trip-site #home-guests#home-guests .scrap-guest-identity>small{display:block;font:800 10px/1.2 "Courier New",monospace;letter-spacing:.16em;color:var(--trip-pink);margin-bottom:8px}
