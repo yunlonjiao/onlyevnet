@@ -16,8 +16,8 @@ export const bookPagesStyle=`
 .cc-site .cb-social a{color:var(--primary)}
 .cc-site .cb-sponsor{background:#fff;color:var(--cc-ink);border:2px solid var(--cc-ink);border-radius:16px}
 .cc-site .cb-thanks{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
-.cc-site .cb-sponsor-logo{width:64px;height:64px;flex:0 0 64px;border-radius:16px;overflow:hidden}
-.cc-site .cb-sponsor-logo img{display:block;width:100%;height:100%;max-height:none;object-fit:cover}
+.cc-site .cb-sponsor-logo{width:100%;height:auto;aspect-ratio:9/5;flex:0 0 auto;border-radius:12px;overflow:hidden;background:#fbf6ea}
+.cc-site .cb-sponsor-logo img{display:block;width:100%;height:100%;max-height:none;object-fit:contain}
 @media(max-width:560px){.cc-site .cb-sponsor{padding:8px 0}}
 .cc-site .cb-page{color:var(--cc-ink)}
 `;
