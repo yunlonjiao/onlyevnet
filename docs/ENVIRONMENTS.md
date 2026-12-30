@@ -14,6 +14,7 @@
 - 2026-12-30 制品说明显示修复从提交 `29631491` 部署为 Worker `7.28.5` / Studio `8.54.5`，Worker version `8f78f0dd-6508-47e8-8985-5b9c792b3272`；回滚版本 `c7dd1bd8-b1da-4fdd-99cb-b7538e05bc26`，部署前 D1 备份 `Documents/OnlyEvent-backups/2026-12-30/d1-2026-12-30_075238.sql`
 - 2026-12-30 04–08 模板遗漏字段显示修复从提交 `abe8a3c8` 部署为 Worker `7.28.6` / Studio `8.54.6`，Worker version `41769277-adb2-4772-aba5-478adbbf7216`；回滚版本 `8f78f0dd-6508-47e8-8985-5b9c792b3272`，部署前 D1 备份 `Documents/OnlyEvent-backups/2026-12-30/d1-2026-12-30_082548.sql`
 - 2026-12-30 02 模板活动简介标题字号对齐从提交 `7a6ef995` 部署为 Worker `7.28.7` / Studio `8.54.7`，Worker version `6438fdd2-c916-4f1d-b746-5956daa899a7`；回滚版本 `41769277-adb2-4772-aba5-478adbbf7216`，部署前 D1 备份 `Documents/OnlyEvent-backups/2026-12-30/d1-2026-12-30_090509.sql`
+- 2026-12-30 02 模板赞助商 logo 圆角与尺寸修复从提交 `ed25e6f7` 部署为 Worker `7.28.8` / Studio `8.54.8`，Worker version `68f22170-76e0-487f-b7ec-b271d031ffe4`；回滚版本 `6438fdd2-c916-4f1d-b746-5956daa899a7`，部署前 D1 备份 `Documents/OnlyEvent-backups/2026-12-30/d1-2026-12-30_091820.sql`
 - 2026-12-28 已从统一干净基线部署；当前生产包含 Cookie-only 会话、page-only 默认、唯一媒体引用模型与清理器
 - 旧 v0 D1 已备份到 `Documents/OnlyEvent-backups/2026-12-28-pre-v1-production/`；旧 R2 `convention-publisher-sites` 保留但不再被 Worker 读取
 - 旧 v0 迁移、v0 发布门、旧 staging 配置和补偿工具已移出当前源码树，归档在 `Documents/OnlyEvent-archive/2026-12-28-v0-retired/`；不再维护旧版双轨

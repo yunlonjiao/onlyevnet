@@ -206,3 +206,9 @@ Note: `/health` shows the Worker (API) version, e.g. 7.27.x; the editor has its 
 - Pre-deploy D1 backup: `C:\Users\32224\Documents\OnlyEvent-backups\2026-12-30\d1-2026-12-30_090509.sql` (67 INSERT rows, 64 KB); schema 20, 3 applied, 0 pending.
 - Template 02 intro rail now shares the news heading scale: Chinese `clamp(27px,2.6vw,48px)` / 38px at ≤900px with weight 900 and the news title font; English caption uses the same readability formula as the news caption. Verified computed sizes at 1440, 1920, 821, 820 and 390: ZH 30.68/30.67/30.68/38/38 vs news equal at every width; EN 14/14/14/12/12 vs news equal at every width.
 - Production Chromium after deploy confirms intro/news computed font sizes match (30.68/30.68px and 14px/14px at 1440), with no console errors. `/health` returned 7.28.7 with schema ready 20/20 after edge propagation.
+
+## Deployment log — 2026-12-30 scrapbook sponsor logo
+- Commit `ed25e6f7` deployed as Worker `7.28.8` / Studio `8.54.8+fe631eae985b`; Worker version `68f22170-76e0-487f-b7ec-b271d031ffe4`, rollback `6438fdd2-c916-4f1d-b746-5956daa899a7`.
+- Pre-deploy D1 backup: `C:\Users\32224\Documents\OnlyEvent-backups\2026-12-30\d1-2026-12-30_091820.sql` (80 INSERT rows, 69 KB); schema 20, 3 applied, 0 pending.
+- Template 02 sponsor logo had inherited the shared top-only `.sponsor-logo{border-radius:9px 9px 0 0}` and could grow to 190px wide. The template override now makes the logo frame square (`82×82`, `65×65` at ≤430px) and rounds the logo container and image to 12px on every corner. Wide source artwork remains contained at its aspect ratio (`82×41` desktop) instead of stretching the card.
+- Verified with the user's wide sponsor image at 1440 and 390, then on production Chromium: card 255×170 radius 14px, logo frame 82×82 radius 12px, contained image 82×41 radius 12px; no console errors. `/health` reports 7.28.8 and schema ready 20/20.
