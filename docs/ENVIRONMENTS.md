@@ -20,6 +20,7 @@
 - 2026-12-30 各模板裁剪预览按实际展示框比例修正从提交 `00496ce2` 部署为 Worker `7.28.11` / Studio `8.54.11`，Worker version `61009ddd-571c-458c-b821-7086b5c38a12`；回滚版本 `635ea500-0d0b-49c5-a56a-19d5f5ed2820`，部署前 D1 备份 `Documents/OnlyEvent-backups/2026-12-30/d1-2026-12-30_104545.sql`
 - 2026-12-30 活动详情未上传图片时隐藏图片占位从提交 `cec6b650` 部署为 Worker `7.28.12` / Studio `8.54.12`，Worker version `a383d497-2906-440c-9979-787422ba8b3e`；回滚版本 `61009ddd-571c-458c-b821-7086b5c38a12`，部署前 D1 备份 `Documents/OnlyEvent-backups/2026-12-30/d1-2026-12-30_111843.sql`
 - 2026-12-30 交通到达未上传图片时隐藏占位、上传后按自然画幅完整显示从提交 `d471536e` 部署为 Worker `7.28.13` / Studio `8.54.13`，Worker version `2cde02a1-3b35-4266-b711-05fa21b03029`；回滚版本 `a383d497-2906-440c-9979-787422ba8b3e`，部署前 D1 备份 `Documents/OnlyEvent-backups/2026-12-30/d1-2026-12-30_113812.sql`
+- 2026-12-30 02 模板手机端已上传赠品票卡的虚线分隔去除从提交 `51fe9acd` 部署为 Worker `7.28.14` / Studio `8.54.14`，Worker version `71430987-62bf-4d97-b5c2-bd6b5963576a`；回滚版本 `2cde02a1-3b35-4266-b711-05fa21b03029`，部署前 D1 备份 `Documents/OnlyEvent-backups/2026-12-30/d1-2026-12-30_120209.sql`
 - 2026-12-28 已从统一干净基线部署；当前生产包含 Cookie-only 会话、page-only 默认、唯一媒体引用模型与清理器
 - 旧 v0 D1 已备份到 `Documents/OnlyEvent-backups/2026-12-28-pre-v1-production/`；旧 R2 `convention-publisher-sites` 保留但不再被 Worker 读取
 - 旧 v0 迁移、v0 发布门、旧 staging 配置和补偿工具已移出当前源码树，归档在 `Documents/OnlyEvent-archive/2026-12-28-v0-retired/`；不再维护旧版双轨
