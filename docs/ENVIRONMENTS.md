@@ -30,6 +30,7 @@
 - 2026-12-30 03 模板真正删除指南中的交通到达条目并保留首页交通到达从提交 `5cf63e65` 部署为 Worker `7.28.21` / Studio `8.54.21`，Worker version `b98d5e23-fe82-4e9e-a52d-f3a1b26525d8`；回滚版本 `4df19b6c-b83b-448d-8470-dcef9fa91c1c`，部署前 D1 备份 `Documents/OnlyEvent-backups/2026-12-30/d1-2026-12-30_165500.sql`
 - 2026-12-30 03 模板社群头像恢复 10px 圆角从提交 `27e581da` 部署为 Worker `7.28.22` / Studio `8.54.22`，Worker version `6abcfd4d-51eb-4bcd-9cdb-5f7f0bb59f24`；回滚版本 `b98d5e23-fe82-4e9e-a52d-f3a1b26525d8`，部署前 D1 备份 `Documents/OnlyEvent-backups/2026-12-30/d1-2026-12-30_165751.sql`
 - 2026-12-30 03 模板左侧摊位列表显示社团 Logo 从提交 `1cde0a83` 部署为 Worker `7.28.23` / Studio `8.54.23`，Worker version `f7f7df89-9da8-4464-863d-e0c10096d38b`；回滚版本 `6abcfd4d-51eb-4bcd-9cdb-5f7f0bb59f24`，部署前 D1 备份 `Documents/OnlyEvent-backups/2026-12-30/d1-2026-12-30_170026.sql`
+- 2026-12-30 03 模板制品列表卡片去掉 tag、详情卡 tag 保持从提交 `c44e19bf` 部署为 Worker `7.28.24` / Studio `8.54.24`，Worker version `34f4614f-fff1-4561-8a06-d0e16aaf10bf`；回滚版本 `f7f7df89-9da8-4464-863d-e0c10096d38b`，部署前 D1 备份 `Documents/OnlyEvent-backups/2026-12-30/d1-2026-12-30_170500.sql`
 - 2026-12-28 已从统一干净基线部署；当前生产包含 Cookie-only 会话、page-only 默认、唯一媒体引用模型与清理器
 - 旧 v0 D1 已备份到 `Documents/OnlyEvent-backups/2026-12-28-pre-v1-production/`；旧 R2 `convention-publisher-sites` 保留但不再被 Worker 读取
 - 旧 v0 迁移、v0 发布门、旧 staging 配置和补偿工具已移出当前源码树，归档在 `Documents/OnlyEvent-archive/2026-12-28-v0-retired/`；不再维护旧版双轨
