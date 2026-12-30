@@ -44,6 +44,7 @@
 - 2026-12-30 04 模板社群卡片改为每行 3 个从提交 `452c05c1` 部署为 Worker `7.28.35` / Studio `8.54.35`，Worker version `f9a9c416-376b-47a2-85b8-fd68eb21771c`；回滚版本 `62344ed1-3d2f-42a9-9d9f-15dc0e4d049a`，部署前 D1 备份 `Documents/OnlyEvent-backups/2026-12-30/d1-2026-12-30_205925.sql`
 - 2026-12-30 04 模板封底改为与封面同尺寸的整页单页居中从提交 `c15de0e3` 部署为 Worker `7.28.36` / Studio `8.54.36`，Worker version `596d49b8-a787-4bdb-8b1f-5ce3f66d3269`；回滚版本 `f9a9c416-376b-47a2-85b8-fd68eb21771c`，部署前 D1 备份 `Documents/OnlyEvent-backups/2026-12-30/d1-2026-12-30_210425.sql`
 - 2026-12-30 04 模板手机版编辑模式恢复显示前翻/后翻/页码跳转控件从提交 `619e0ba3` 部署为 Worker `7.28.37` / Studio `8.54.37`，Worker version `543b6092-8b7d-4cb8-b5e9-b8a6ba4981d1`；回滚版本 `596d49b8-a787-4bdb-8b1f-5ce3f66d3269`，部署前 D1 备份 `Documents/OnlyEvent-backups/2026-12-30/d1-2026-12-30_213224.sql`
+- 2026-12-30 04 模板手机版编辑模式恢复显示购票平台 CTA 并压缩票页间距使其不被翻页控件遮挡从提交 `7ccd944f` 部署为 Worker `7.28.38` / Studio `8.54.38`，Worker version `667d32ea-1248-46d9-92f9-e4385e786beb`；回滚版本 `543b6092-8b7d-4cb8-b5e9-b8a6ba4981d1`，部署前 D1 备份 `Documents/OnlyEvent-backups/2026-12-30/d1-2026-12-30_215440.sql`
 - 2026-12-28 已从统一干净基线部署；当前生产包含 Cookie-only 会话、page-only 默认、唯一媒体引用模型与清理器
 - 旧 v0 D1 已备份到 `Documents/OnlyEvent-backups/2026-12-28-pre-v1-production/`；旧 R2 `convention-publisher-sites` 保留但不再被 Worker 读取
 - 旧 v0 迁移、v0 发布门、旧 staging 配置和补偿工具已移出当前源码树，归档在 `Documents/OnlyEvent-archive/2026-12-28-v0-retired/`；不再维护旧版双轨
