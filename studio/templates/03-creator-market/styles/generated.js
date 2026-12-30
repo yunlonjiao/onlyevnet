@@ -299,7 +299,7 @@ export const marketStyle=`
 .cm-guide .guide-access-media-empty{display:none}
 /* 03 tickets, announcements, community, sponsors, map */
 .cm-site .ticket-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:14px}
-.cm-site .cm-ticket{position:relative;display:flex;align-items:center;gap:16px;background:#fff;border:1px solid var(--cm-line);border-left:4px solid var(--cm-accent);border-radius:10px;padding:18px 20px;box-shadow:none;min-height:0}
+.cm-site .cm-ticket{position:relative;display:flex;align-items:center;gap:16px;background:#fff;border:1px solid var(--cm-line);border-radius:10px;padding:18px 20px;box-shadow:none;min-height:0}
 .cm-ticket-badge{flex:0 0 auto;font-size:11px;font-weight:800;color:#fff;background:var(--cm-accent);border-radius:4px;padding:3px 8px}
 .cm-ticket-body{flex:1;display:flex;flex-direction:column;gap:4px}
 .cm-ticket-body h3{margin:0;font-size:16px}
