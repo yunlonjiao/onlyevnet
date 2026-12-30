@@ -298,3 +298,9 @@ Note: `/health` shows the Worker (API) version, e.g. 7.27.x; the editor has its 
 - Pre-deploy D1 backup: `C:\Users\32224\Documents\OnlyEvent-backups\2026-12-30\d1-2026-12-30_165751.sql` (121 INSERT rows, 98 KB); schema 20, 3 applied, 0 pending.
 - Template 03 `.cm-social-avatar`, its image/upload button and `.cm-social-avatar>.social-image` now use `border-radius:10px` instead of `0`, keeping the square 44×44 layout and full-cover image fill.
 - Verified with an uploaded square image at 1440, 720 and 390: avatar, `.social-image` button and img are each 44×44 with computed border-radius 10px, padding 0px and margin 0px; screenshot at 390 confirms rounded corners without exposing the blue background. Console errors 0.
+
+## Deployment log — 2026-12-30 template 03 sidebar booth logo thumbnails
+- Commit `1cde0a83` deployed as Worker `7.28.23` / Studio `8.54.23+342affae31e9`; Worker version `f7f7df89-9da8-4464-863d-e0c10096d38b`, rollback `6abcfd4d-51eb-4bcd-9cdb-5f7f0bb59f24`.
+- Pre-deploy D1 backup: `C:\Users\32224\Documents\OnlyEvent-backups\2026-12-30\d1-2026-12-30_170026.sql` (121 INSERT rows, 98 KB); schema 20, 3 applied, 0 pending.
+- Shared `contentThumb('booths', item)` only looked for the first product image, so booths 2 and 3 (no product image) showed a placeholder even though their `.logo` was set and the booth cards showed the logo. For template 03 only, the sidebar thumbnail now prefers `item.logo` and falls back to the first product image; other templates keep their existing product-thumbnail behavior.
+- Verified at 1440 with distinct uploaded SVG logos on all three booths: sidebar booths list shows 3/3 `.sidebar-content-thumb.has-image` with img sources matching each logo; screenshot confirms 浮光工房 / 月见社 / 星野制作所 all show images. `contentThumb('booths', item)` unit checks confirm logo-first for 03, product fallback when logo empty, unchanged product image for 04, and placeholder only when both are empty. Console/page errors 0.
