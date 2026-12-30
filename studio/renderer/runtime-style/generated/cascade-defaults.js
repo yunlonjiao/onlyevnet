@@ -2881,7 +2881,7 @@ export const catalogueBookStyle=`
 .cb-jump{width:64px;height:30px;padding:0 6px;text-align:center;font:800 12px/1 inherit;color:inherit;background:#fff8;border:1px solid currentColor;border-radius:8px}
 .cb-jump::-webkit-outer-spin-button,.cb-jump::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
 .cb-buy-empty{display:none;padding:8px 14px;font-size:12px;font-weight:800;border:1px dashed currentColor;border-radius:8px;opacity:.6}
-@media(min-width:821px){html.oe-edit .cb-buy-empty{display:inline-block}}
+html.oe-edit .cb-buy-empty{display:inline-block}
 .cb-traffic-copy{margin:0;font-size:13px;line-height:1.8;white-space:pre-line}
 .cb-backcover{position:absolute;inset:0;border-radius:inherit;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:32px;text-align:center;background:linear-gradient(160deg,#9a3a28,#6e2418);color:#fbf6ea}
 .cb-backcover-mark{font-size:26px;opacity:.85}

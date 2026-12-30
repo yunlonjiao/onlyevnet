@@ -116,11 +116,13 @@ html{background:#e3d4b8}
 .cc-site .cb-kind-tickets .cb-buy{align-self:flex-end;margin-top:12px;padding:12px 21px;border:0;border-radius:999px;background:var(--cc-ink);color:#fffbf3;box-shadow:0 4px 0 var(--cb-ticket-accent);font-size:12.5px;font-weight:700;letter-spacing:.05em}
 .cc-site .cb-kind-tickets .cb-buy-empty{opacity:1}
 @media(max-width:560px){
+ .cc-site .cb-book.is-single .cb-kind-tickets{padding-top:8px;padding-bottom:50px}
+ .cc-site .cb-kind-tickets{gap:8px}
  .cc-site .cb-kind-tickets .cb-page-head{border-bottom:0;padding-bottom:9px}
  .cc-site .cb-kind-tickets .cb-page-head small{font-size:10.5px;letter-spacing:.2em}
  .cc-site .cb-kind-tickets .cb-page-head b{font-size:30px}
  .cc-site .cb-kind-tickets .cb-page-head:after{width:44px}
- .cc-site .cb-kind-tickets .cb-tickets{gap:16px}
+ .cc-site .cb-kind-tickets .cb-tickets{gap:12px}
  .cc-site .cb-kind-tickets .cb-ticket{grid-template-columns:minmax(0,1fr) clamp(112px,34%,164px);box-shadow:0 3px 0 #d9c8aa}
  .cc-site .cb-kind-tickets .cb-ticket-main{padding:10px 12px 10px 14px}
  .cc-site .cb-kind-tickets .cb-ticket-main small{letter-spacing:.01em;white-space:normal}
@@ -140,5 +142,5 @@ html{background:#e3d4b8}
  .cc-site .cb-kind-tickets .cb-ticket-seal span{font-size:18px}
  .cc-site .cb-kind-tickets .cb-ticket-seal b{font-size:12px;letter-spacing:0}
  .cc-site .cb-kind-tickets .cb-ticket-seal small{font-size:12px;letter-spacing:.06em}
- .cc-site .cb-kind-tickets .cb-buy{margin-top:4px;padding:10px 17px;font-size:12px}
+ .cc-site .cb-kind-tickets .cb-buy{margin-top:0;padding:8px 17px;font-size:12px}
 }
