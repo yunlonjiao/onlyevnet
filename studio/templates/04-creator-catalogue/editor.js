@@ -5,7 +5,7 @@ export const editor = {hideStreets:true,guideLabel:"创作展指南",hiddenColle
   {collection:'updates',label:'最新公告'},
   {collection:'tickets',label:'入场票'},
   {tool:'map',label:'场地图'},
-  {collection:'booths',label:'参展社团与制品'},
+  {collection:'booths',label:'参展社团'},
   {collection:'products',label:'制品'},
   {tool:'traffic',label:'交通到达'},
   {collection:'guide',label:'入场与须知'},
