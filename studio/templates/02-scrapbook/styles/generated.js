@@ -1722,6 +1722,18 @@ body[data-oe-template="02-scrapbook"] .trip-site :is(.oe-editorial-rail,.trip-ne
 }body[data-oe-template="02-scrapbook"] .trip-site :is(.oe-editorial-rail,.trip-news>header)>small{
  font-family:"Courier New",monospace;
  --oe-small-size:clamp(11px,1vw,14px);font-weight:700;letter-spacing:.14em
+}/* Intro rail uses the same heading scale as the news block below. */
+body[data-oe-template="02-scrapbook"] .trip-site #event-introduction>.oe-editorial-rail>span{
+ font-family:"Microsoft YaHei","PingFang SC",sans-serif;font-size:clamp(27px,2.6vw,48px);font-weight:900;line-height:1.2;letter-spacing:0
+}
+body[data-oe-template="02-scrapbook"] .trip-site #event-introduction>.oe-editorial-rail>small{
+ --oe-reading-size:clamp(12px,1vw,14px)
+}
+@media(min-width:821px){
+ body[data-oe-template="02-scrapbook"] .trip-site #event-introduction>.oe-editorial-rail>small{--oe-reading-size:clamp(14px,1.15vw,16px)}
+}
+@media(max-width:900px){
+ body[data-oe-template="02-scrapbook"] .trip-site #event-introduction>.oe-editorial-rail>span{font-size:38px}
 }/* Event facts: one label and one value style for all four cells. */
 body[data-oe-template="02-scrapbook"] .trip-site .trip-event-fact>span{
  font-family:"Courier New",monospace;font-size:clamp(10px,1vw,12px);
@@ -1729,7 +1741,8 @@ body[data-oe-template="02-scrapbook"] .trip-site .trip-event-fact>span{
 }body[data-oe-template="02-scrapbook"] .trip-site .trip-event-fact strong,body[data-oe-template="02-scrapbook"] .trip-site .trip-event-fact .venue-nav,body[data-oe-template="02-scrapbook"] .trip-site .trip-event-fact .venue-nav strong{
  font-family:Inter,"Noto Sans SC","Microsoft YaHei",system-ui,sans-serif;
  font-size:clamp(16px,1.4vw,21px);font-weight:800;line-height:1.25
-}`;
+}
+`;
 export const qaSocialStyle=`/* 02 community artwork fills the whole face; no coral frame or corner arrow. */
 body[data-oe-template="02-scrapbook"] .trip-site .trip-community .scrap-social-face:has(img){
  padding:0;border:0;background:transparent
