@@ -39,6 +39,7 @@
 - 2026-12-30 修复 04 模板画布点选摊位/制品后误跳到隐藏的摊位页（右侧单独出来摊位内容）从提交 `f09c65ce` 部署为 Worker `7.28.30` / Studio `8.54.30`，Worker version `d796e1d1-2c14-4637-be69-c3a9aef315cc`；回滚版本 `9a7617d7-be89-4c78-a7e6-bf9f6a95bfde`，部署前 D1 备份 `Documents/OnlyEvent-backups/2026-12-30/d1-2026-12-30_200309.sql`
 - 2026-12-30 04 模板首页内容恢复「制品」管理入口从提交 `a91b9de5` 部署为 Worker `7.28.31` / Studio `8.54.31`，Worker version `394659cc-0cc2-4640-a22d-10b3af7dadc1`；回滚版本 `d796e1d1-2c14-4637-be69-c3a9aef315cc`，部署前 D1 备份 `Documents/OnlyEvent-backups/2026-12-30/d1-2026-12-30_201518.sql`
 - 2026-12-30 04 模板新刊与制品改每页最多12个/3行、仅显示名称与所属社团，并把首页入口改名为参展社团从提交 `775bd95e` 部署为 Worker `7.28.32` / Studio `8.54.32`，Worker version `84f12e1e-57a5-435f-8106-9deb5bbbd596`；回滚版本 `394659cc-0cc2-4640-a22d-10b3af7dadc1`，部署前 D1 备份 `Documents/OnlyEvent-backups/2026-12-30/d1-2026-12-30_202544.sql`
+- 2026-12-30 04 模板新刊与制品加大行间距（行距 8px→20px）从提交 `51d9f6d6` 部署为 Worker `7.28.33` / Studio `8.54.33`，Worker version `87e8a1f0-7d0b-4c9d-b9b3-924cbb2be410`；回滚版本 `84f12e1e-57a5-435f-8106-9deb5bbbd596`，部署前 D1 备份 `Documents/OnlyEvent-backups/2026-12-30/d1-2026-12-30_204419.sql`
 - 2026-12-28 已从统一干净基线部署；当前生产包含 Cookie-only 会话、page-only 默认、唯一媒体引用模型与清理器
 - 旧 v0 D1 已备份到 `Documents/OnlyEvent-backups/2026-12-28-pre-v1-production/`；旧 R2 `convention-publisher-sites` 保留但不再被 Worker 读取
 - 旧 v0 迁移、v0 发布门、旧 staging 配置和补偿工具已移出当前源码树，归档在 `Documents/OnlyEvent-archive/2026-12-28-v0-retired/`；不再维护旧版双轨
