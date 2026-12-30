@@ -1,19 +1,10 @@
 // These functions are also serialized into the standalone visitor page.
+// Template 03's hero shows only the uploaded event banner; booth logos and
+// product images belong to their own sections and must not join this slideshow.
 export function heroCarouselItems(state) {
   const src = String(state?.heroImage || state?.mobileHeroImage || '').trim();
   if (!src) return [];
-  const items = [{src,label:String(state.eventName || '活动主视觉'),kind:'主视觉'}];
-  const seen = new Set([src]);
-  function add(image, label, kind) {
-    if (!image || seen.has(image)) return;
-    seen.add(image);
-    items.push({src:image,label:label || kind,kind});
-  }
-  for (const booth of state.booths || []) {
-    add(booth.logo,booth.name,'社团');
-    for (const product of booth.products || []) add(product.image,product.name,'制品');
-  }
-  return items;
+  return [{src,label:String(state.eventName || '活动主视觉'),kind:'主视觉'}];
 }
 
 export function mountHeroCarousel(root,state,{autoplay=false,esc=v=>String(v??''),items=null}={}) {
