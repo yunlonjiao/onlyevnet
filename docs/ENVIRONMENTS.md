@@ -17,6 +17,7 @@
 - 2026-12-30 02 模板赞助商 logo 圆角与尺寸修复从提交 `ed25e6f7` 部署为 Worker `7.28.8` / Studio `8.54.8`，Worker version `68f22170-76e0-487f-b7ec-b271d031ffe4`；回滚版本 `6438fdd2-c916-4f1d-b746-5956daa899a7`，部署前 D1 备份 `Documents/OnlyEvent-backups/2026-12-30/d1-2026-12-30_091820.sql`
 - 2026-12-30 02 模板赞助商白卡随 logo 收紧从提交 `91359c5d` 部署为 Worker `7.28.9` / Studio `8.54.9`，Worker version `3227f66b-4869-4c9e-b642-4d9e2f7e8143`；回滚版本 `68f22170-76e0-487f-b7ec-b271d031ffe4`，部署前 D1 备份 `Documents/OnlyEvent-backups/2026-12-30/d1-2026-12-30_092558.sql`
 - 2026-12-30 02 模板活动详情图片按 16:9 画幅展示从提交 `e2937a8a` 部署为 Worker `7.28.10` / Studio `8.54.10`，Worker version `635ea500-0d0b-49c5-a56a-19d5f5ed2820`；回滚版本 `3227f66b-4869-4c9e-b642-4d9e2f7e8143`，部署前 D1 备份 `Documents/OnlyEvent-backups/2026-12-30/d1-2026-12-30_094918.sql`
+- 2026-12-30 各模板裁剪预览按实际展示框比例修正从提交 `00496ce2` 部署为 Worker `7.28.11` / Studio `8.54.11`，Worker version `61009ddd-571c-458c-b821-7086b5c38a12`；回滚版本 `635ea500-0d0b-49c5-a56a-19d5f5ed2820`，部署前 D1 备份 `Documents/OnlyEvent-backups/2026-12-30/d1-2026-12-30_104545.sql`
 - 2026-12-28 已从统一干净基线部署；当前生产包含 Cookie-only 会话、page-only 默认、唯一媒体引用模型与清理器
 - 旧 v0 D1 已备份到 `Documents/OnlyEvent-backups/2026-12-28-pre-v1-production/`；旧 R2 `convention-publisher-sites` 保留但不再被 Worker 读取
 - 旧 v0 迁移、v0 发布门、旧 staging 配置和补偿工具已移出当前源码树，归档在 `Documents/OnlyEvent-archive/2026-12-28-v0-retired/`；不再维护旧版双轨
