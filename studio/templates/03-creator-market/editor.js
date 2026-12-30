@@ -1,4 +1,4 @@
-export const editor = {mobileHiddenPages:["guide"],hideStreets:false,guideLabel:"创作展指南",bannerOnly:true,imageSlots:{heroImage:{label:"首页横幅",ratio:2.5,ratioLabel:"首页横幅 · 比例 5:2（宽幅）",width:1800,height:720,fixed:true},mobileHeroImage:{label:"横幅",ratio:1.5,ratioLabel:"横幅 · 比例 3:2",width:1200,height:800,fixed:true}},homeContent:[
+export const editor = {mobileHiddenPages:["guide"],hideStreets:false,guideLabel:"创作展指南",bannerOnly:true,imageSlots:{heroImage:({viewportWidth})=>viewportWidth<=820?{label:"首页横幅",ratio:16/9,ratioLabel:"首页横幅 · 与手机展示框比例一致",width:1600,height:900,fixed:true}:{label:"首页横幅",ratio:1132/240,ratioLabel:"首页横幅 · 与桌面展示框比例一致",width:1600,height:339,fixed:true},mobileHeroImage:{label:"横幅",ratio:1.5,ratioLabel:"横幅 · 比例 3:2",width:1200,height:800,fixed:true}},homeContent:[
   {tool:'basic',label:'基本信息'},
   {tool:'banner',label:'横幅'},
   {tool:'lifecycle',label:'活动状态'},
