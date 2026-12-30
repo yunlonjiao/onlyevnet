@@ -5,7 +5,7 @@ import {editorContractFor} from './studio-template-editor.js';
 import {canvasToBlob} from './studio-canvas-download.js';
 import {convertImageToWebp} from '../shared/image-webp.js';
 
-export function createImageCropper({ $, getState, send, setDeep, checkpoint, save, finishSave, toast, storeCroppedImage, imageSlotConfig, imageSlotConfigForTwin, createStudioCropper, loadStudioCropper, openImageInspector, refreshHero, renderRecapDialog, openEntryAnimationInspector, openCustomPageItemInspector, openProductInspector, openItemInspector }){
+export function createImageCropper({ $, getState, send, setDeep, checkpoint, save, finishSave, toast, storeCroppedImage, imageSlotConfig, imageSlotConfigForTwin, createStudioCropper, loadStudioCropper, openImageInspector, openTrafficInspector, refreshHero, renderRecapDialog, openEntryAnimationInspector, openCustomPageItemInspector, openProductInspector, openItemInspector }){
 let activeCropper=null,cropContext=null,cropStageObserver=null;
 const getCropperModule=loadStudioCropper;
 async function prepareCropFile(file,cfg){
@@ -173,8 +173,9 @@ async function apply(){
    const entryImage=/^entryAnimation\./.test(croppedPath)||(editorContractFor(getState().templateId).bookHeroCrop&&croppedPath==='heroImage');
    if(entryImage)openEntryAnimationInspector?.();
    else if(croppedPath==='heroImage'||croppedPath==='mobileHeroImage')refreshHero?.();
-   if(/^venueMap\.(?:image|more\.\d+\.image)$/.test(croppedPath))openImageInspector('venueMap.image');
-   if(/^recap\./.test(croppedPath))renderRecapDialog();
+ if(/^venueMap\.(?:image|more\.\d+\.image)$/.test(croppedPath))openImageInspector('venueMap.image');
+ if(croppedPath==='venueMap.transitImage')openTrafficInspector?.();
+ if(/^recap\./.test(croppedPath))renderRecapDialog();
    if(c&&Number.isInteger(i)){if(c.startsWith('custom:'))openCustomPageItemInspector(c.slice(7),i);else if(c.startsWith('product:'))openProductInspector(Number(c.slice(8)),i);else openItemInspector(c,i)}
  }catch(err){console.error('[OnlyEvent crop apply]',err);toast('裁剪失败，请重试')}
  finally{const b=$('#cropApply');if(b){b.disabled=false;if(b.dataset.label){b.textContent=b.dataset.label;delete b.dataset.label}b.classList.remove('is-busy')}}
