@@ -2907,7 +2907,6 @@ export const catalogueBookStyle=`
 .cb-controls{display:flex;align-items:center;justify-content:center;gap:14px;margin-top:18px}
 .cb-controls button{width:42px;height:42px;border-radius:50%;cursor:pointer;font-size:24px;line-height:1}
 .cb-controls span{min-width:110px;text-align:center;font-weight:900;font-size:13px;letter-spacing:.08em}
-@media(max-width:760px){.is-editing .cb-controls{display:none}}
 .cb-page-head{display:flex;flex-direction:column;gap:2px}
 .cb-page-head small{font-size:10px;font-weight:900;letter-spacing:.2em}
 .cb-page-head b{font-size:clamp(18px,2.2vw,26px);font-weight:1000}
