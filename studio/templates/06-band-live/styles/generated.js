@@ -21,7 +21,7 @@ html[data-oe-template="06-band-live"] #home-guide .guide-card .bl-note-body{widt
 
 
 /* Keep the 4:5 hero inside the first screen without changing its crop ratio. */
-html[data-oe-template="06-band-live"] .bl-bill .hero-art{width:min(100%,max(240px,calc(80vh - 352px)));max-height:calc(100vh - 440px);height:auto;margin-left:auto;margin-right:auto}
+html[data-oe-template="06-band-live"] .bl-bill .hero-art{width:min(100%,max(240px,calc(80vh - 352px)));height:auto;margin-left:auto;margin-right:auto}
 `;
 export const featuredFix=`
 .bl-site .featured-activity-card{display:flex;flex-direction:column;align-items:stretch;height:100%}
