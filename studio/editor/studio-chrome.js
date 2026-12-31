@@ -11,6 +11,7 @@ export function studioTemplateTitle(template){
 }
 export function syncStudioIdentity(template,eventName,root=document){
  const title=studioTemplateTitle(template);
+ const doc=root.documentElement?root:root.ownerDocument;if(doc?.documentElement)doc.documentElement.dataset.studioTemplate=template.id;
  const workspace=root.querySelector('#workspaceTemplateName');if(workspace)workspace.textContent=title;
  const project=root.querySelector('#projectTemplateName');if(project)project.textContent=title;
  const event=root.querySelector('#projectEventName');if(event)event.textContent=String(eventName||'未命名活动');

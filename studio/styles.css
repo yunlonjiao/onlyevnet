@@ -1048,6 +1048,7 @@ html.embed-preview body.previewing .canvas:not(.mobile){height:100%}
   
   
 }
+html[data-studio-template="06-band-live"] .canvas-stage .canvas:not(.mobile){border-top-right-radius:0}
 @media(min-width:1001px){.item-fields label>span{font-size:13px;font-weight:700;color:#55525f}}
 
 /* share and promote dialog */
