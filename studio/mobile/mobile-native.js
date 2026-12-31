@@ -58,6 +58,10 @@ import {setModeCommand} from '../shared/editor-messages.js';
       }
     }
     screens.pages.append(projectBar, pageNav);
+    const pagesHint=document.createElement('p');
+    pagesHint.className='mn-pages-hint';
+    pagesHint.textContent='点按页面，展开可编辑内容';
+    screens.pages.insertBefore(pagesHint,pageNav);
     placeProjectControls();
     const createPageBtn=pageNav.querySelector('#createCustomPageBtn');
     if(createPageBtn){const sp=createPageBtn.querySelectorAll('span');if(sp[1])sp[1].textContent='新建页面'}
@@ -271,7 +275,7 @@ import {setModeCommand} from '../shared/editor-messages.js';
       mnViewBar.id = 'mnViewBar';
       mnViewBar.setAttribute('role','navigation');
       mnViewBar.setAttribute('aria-label','预览操作');
-      mnViewBar.innerHTML = '<button type="button" data-view-back aria-label="返回">←</button><button type="button" data-view-edit aria-label="编辑页面">编辑</button>';
+      mnViewBar.innerHTML = '<button type="button" data-view-back aria-label="返回">←</button><button type="button" data-view-edit aria-label="返回编辑">返回编辑</button>';
       mnViewBar.querySelector('[data-view-back]').addEventListener('click', () => document.getElementById('backAdminBtn').click());
       mnViewBar.querySelector('[data-view-edit]').addEventListener('click', () => show(viewReturnScreen || 'pages'));
       document.body.appendChild(mnViewBar);
@@ -327,7 +331,7 @@ import {setModeCommand} from '../shared/editor-messages.js';
       if (event.target.closest('[data-sidebar-content-add],[data-product-add]')) { fromManager = true; scheduleScreen('fields', 160); }
     });
 
-    app.querySelector('[data-mn-preview]').addEventListener('click', () => document.getElementById('previewBtn')?.click());
+    app.querySelector('[data-mn-preview]').addEventListener('click', () => hide());
     app.querySelector('[data-mn-publish]').addEventListener('click', () => document.getElementById('publishBtn')?.click());
     const sourceUndo=document.getElementById('undoBtn'),sourceRedo=document.getElementById('redoBtn');
     const mobileUndo=app.querySelector('[data-mn-undo]'),mobileRedo=app.querySelector('[data-mn-redo]');
