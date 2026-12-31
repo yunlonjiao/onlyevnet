@@ -78,10 +78,10 @@
 .bl-site .bl-activity{border:2px solid var(--bl-ink);background:#fffdf5;margin-bottom:16px;box-shadow:none}
 .bl-site .bl-activity>header{display:flex;gap:12px;align-items:center;padding:8px 16px;background:var(--bl-ink);color:#fff;font-weight:900;letter-spacing:.14em;font-size:12px}
 .bl-site .bl-activity>header span{color:var(--bl-yellow);font-family:Impact,sans-serif;font-size:18px;letter-spacing:.06em}
-.bl-site .bl-activity-body{display:grid;grid-template-columns:minmax(0,1fr) 200px;gap:18px;padding:18px}
-.bl-site .bl-activity-copy{grid-column:1;grid-row:1}
-.bl-site .bl-activity-visual{grid-column:2;grid-row:1}
-.bl-site .bl-activity-visual:empty{display:none}.bl-site .bl-activity-body:has(.bl-activity-visual:empty){grid-template-columns:1fr}
+.bl-site .bl-activity-body{display:grid;grid-template-columns:minmax(0,1fr);gap:18px;padding:18px}
+.bl-site .bl-activity-visual:empty{display:none}
+.bl-site #activities .bl-activity-visual .activity-feature-media{display:block;width:100%;height:auto;min-height:0;max-height:none;border:0;border-radius:0}
+.bl-site #activities .bl-activity-visual .activity-feature-media img{width:100%;height:auto;min-height:0;max-height:none;aspect-ratio:16/9;object-fit:cover;display:block}
 .bl-site .bl-activity-visual img{width:100%;display:block;filter:none}
 .bl-site .bl-activity h3{margin:0 0 8px;font-size:22px;font-weight:900}
 .bl-site .bl-activity p{color:#4a4a46;line-height:1.75}
@@ -141,7 +141,5 @@
  .bl-site .lineup-card{grid-template-columns:64px minmax(0,1fr);gap:14px}.bl-site .lineup-img{width:64px;height:64px}.bl-site .lineup-card small{display:none}
  .bl-site .timeline-row{grid-template-columns:104px minmax(0,1fr)}.bl-site .timeline-row time{font-size:20px}.bl-site .timeline-row b{font-size:16px}
  .bl-site .bl-set{grid-template-columns:1fr}.bl-site .bl-set-time{flex-direction:row;align-items:baseline;gap:10px}
-  .bl-site .bl-activity-body{grid-template-columns:1fr}
-  .bl-site .bl-activity-copy,.bl-site .bl-activity-visual{grid-column:auto;grid-row:auto}
  .bl-site .bl-band{grid-template-columns:100px minmax(0,1fr)}.bl-site .bl-update{grid-template-columns:64px minmax(0,1fr)}.bl-site .bl-update i{display:none}
 }
