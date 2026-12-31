@@ -552,3 +552,9 @@ Note: `/health` shows the Worker (API) version, e.g. 7.27.x; the editor has its 
 - Pre-deploy D1 backup: `C:\Users\32224\Documents\OnlyEvent-backups\2026-12-31\d1-2026-12-31_210928.sql` (211 INSERT rows, 171 KB); wrapper deploy and live verification passed.
 - Root: 07 mobile `.updates-strip` padding was `30px 20px 6px` while its `.head` had `margin-bottom:28px`, producing a 28px gap above the notice pills but only 6px below the last pill. Added `.tp-menu .updates-strip{padding-bottom:28px}` inside the existing `≤820px` rule only; desktop remains 40px/10px.
 - Verified 390 and 820: `.head` bottom → list top gap 28px and list bottom → section bottom 28px (padding 30px 20px 28px); at 1440 unchanged gapTop 28 / gapBottom 10. Console error and pageerror 0. Screenshot confirms equal whitespace above and below the two pills.
+
+## Deployment log — 2026-12-31 template 07 view-all button centering
+- Commit `b64d2117` deployed as Worker `7.28.63` / Studio `8.54.63+7ef31f722616`; Worker version `7433903a-d116-4e8d-b829-6214b73e4a07`, rollback `4cf8f6b9-d4c0-4af4-b592-4fc6a43cf99d`.
+- Pre-deploy D1 backup: `C:\Users\32224\Documents\OnlyEvent-backups\2026-12-31\d1-2026-12-31_211242.sql` (211 INSERT rows, 171 KB); wrapper deploy and live verification passed.
+- `.featured-all-link` is horizontally centered via auto margins; vertically it had 24px above from `margin-top` but section bottom padding was 6px mobile / 10px desktop, and the pill's 4px bottom shadow made the bottom look tighter. Added `.tp-menu #participation{padding-bottom:28px}` so visual whitespace (including the 4px shadow) is 24px above and 24px below on both layouts.
+- Verified 390: button centerX 195 = section centerX 195; gapAbove 24, gapBelowBorder 28, gapBelowShadow 24; 1440: centerX 590 = section centerX 590; same gaps. Console error and pageerror 0.
