@@ -7,7 +7,7 @@ export function heroTitleInspectorHtml(state,escapeHtml,template){
   const editor=template?.editor||{};
   const isTravel=editor.heroTitleMode==='travel';
   const threeLine=editor.heroTitleMode==='three-line';
-  const title=isTravel?'主标题与主图':(threeLine?'标题与主图':'主标题、图片与裁切');
+  const title=isTravel?'活动名称与主图':(threeLine?'标题与主图':'活动名称、图片与裁切');
   const mobileCanvas=!!document.querySelector('#canvas')?.classList.contains('mobile');
   const heroMedia=threeLine
     ?media('heroImage','主图',desktop)
@@ -18,6 +18,6 @@ export function heroTitleInspectorHtml(state,escapeHtml,template){
       fieldRow('第二行','<input data-sync-path="heroTitle2" value="'+escapeHtml(state.heroTitle2||'')+'">'),
       fieldRow('第三行','<input data-sync-path="heroTitle3" value="'+escapeHtml(state.heroTitle3||'')+'">')
     ])
-    :fieldsBlock([fieldRow('主标题','<input data-sync-path="eventName" value="'+escapeHtml(state.eventName||'')+'">')]);
+    :fieldsBlock([fieldRow('活动名称','<input data-sync-path="eventName" value="'+escapeHtml(state.eventName||'')+'">')]);
   return {title,html:titleFields+heroMedia};
 }
