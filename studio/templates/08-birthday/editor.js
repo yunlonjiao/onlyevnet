@@ -1,4 +1,4 @@
-export const editor = {hideStreets:false,guideLabel:"活动须知",hideAddCollections:["featuredActivities"],homeContent:[
+export const editor = {hideStreets:false,guideLabel:"活动须知",homeContent:[
   {tool:'basic',label:'基本信息'},
   {tool:'lifecycle',label:'活动状态'},
   {tool:'hero',label:'主视觉'},

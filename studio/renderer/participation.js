@@ -14,7 +14,7 @@ export function createParticipation({qs:$,escapeHtml:esc,getState,getMode,send,i
 
     const home=mount('featured-activities','#participation .featured-activity-grid');
     if(home){
-      const directActivityList=state.templateId==='07-tea-party';
+      const directActivityList=state.templateId==='07-tea-party'||state.templateId==='08-birthday';
       const slots=Array.isArray(state.featuredActivities)?state.featuredActivities.slice(0,Number(state.presentationProfile?.featuredLimit)||3):[];
       const fallback=items.slice(0,3).map((x,i)=>({id:'fa'+(i+1),participationId:x.id}));
       const allPicks=directActivityList

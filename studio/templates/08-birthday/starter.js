@@ -18,7 +18,6 @@ export function configureStarter(d) {
    {id:'pa3',preset:'guest',activityType:'general',title:'赠品领取',meta:'入口处 · 11:00 开始',text:'凭预约号领取生日明信片和挂件。',detail:'预约号会在预约成功后发给你。领取时报预约号即可，不用排太久的队。',participationMode:'凭预约号领取',requirements:'请提前预约。',rules:'一个预约号只能领取一次。',target:'activities',url:'',guestIds:[]},
    {id:'pa4',preset:'guest',activityType:'general',title:'一起唱生日歌',meta:'一楼展区 · 14:00',text:'下午两点，大家一起给 TA 唱生日歌。',detail:'主持人会带大家倒数。歌词会投在墙上，不会唱也可以跟着哼。',participationMode:'现场参加',requirements:'无。',rules:'请把手机调成静音。',target:'activities',url:'',guestIds:['g2']}
   ];
-  d.featuredActivities=[{id:'fa1',participationId:'pa1',image:''},{id:'fa2',participationId:'pa2',image:''},{id:'fa3',participationId:'pa3',image:''},{id:'fa4',participationId:'',image:''},{id:'fa5',participationId:'',image:''},{id:'fa6',participationId:'',image:''}];
   d.schedule=[
    {id:'s1',day:'生日当天',time:'10:00',endTime:'',title:'布置区开放',stage:'一楼展区',category:'参观',detail:'可以开始参观和拍照。',guestIds:['g2'],registrationUrl:''},
    {id:'s2',day:'生日当天',time:'11:00',endTime:'17:00',title:'赠品领取',stage:'入口处',category:'领取',detail:'凭预约号领取，送完为止。',guestIds:[],registrationUrl:''},

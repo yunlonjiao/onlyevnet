@@ -94,7 +94,7 @@ export async function loadStudioBoot(){
     if(bookmark||remoteTemplateId===activeTemplate.id)next.searchParams.set('template',activeTemplate.id);
     if(next.href!==location.href)history.replaceState(null,'',next.href);
   }
-  const dropsHiddenFeatured=activeTemplate.id==='07-tea-party'||(activeTemplate.studioPages?.hiddenContent||[]).includes('featuredActivities');
+  const dropsHiddenFeatured=activeTemplate.id==='07-tea-party'||activeTemplate.id==='08-birthday'||(activeTemplate.studioPages?.hiddenContent||[]).includes('featuredActivities');
   const ribbonOff=(state.modules?.ribbon??activeTemplate.defaults?.modules?.ribbon)===false;
   const dropsActivities=activeTemplate.id==='03-creator-market'||activeTemplate.id==='04-creator-catalogue';
   const hadLegacyHiddenData=(dropsHiddenFeatured&&Object.hasOwn(state,'featuredActivities'))||Object.hasOwn(state,'freewalk')||Object.hasOwn(state,'itasha')||(ribbonOff&&Object.hasOwn(state,'ribbonItems'))||(dropsActivities&&(Object.hasOwn(state,'guests')||Object.hasOwn(state,'participation')||Object.hasOwn(state,'schedule')||Object.hasOwn(state.modules||{},'guests')||Object.hasOwn(state.modules||{},'activities')));
