@@ -100,11 +100,20 @@ async function centerCropFromSource(src,cfg){
 }
 async function open(src,path,returnCollection='',returnIndex='',ownedUrl=''){
  const dlg=$('#imageCropDialog'),stage=$('#cropStage'),img=$('#cropImage'),cfg=imageSlotConfig(path);
+ img.src=src;
+ try{
+   await img.decode();
+ }catch(err){
+   console.warn('[OnlyEvent image decode]',err);
+   toast('图片无法读取，请选择其他图片');
+   img.removeAttribute('src');
+   if(ownedUrl)URL.revokeObjectURL(ownedUrl);
+   return;
+ }
  cropContext={path,returnCollection,returnIndex,cfg,src,ownedUrl};
  $('#cropSlotLabel').textContent=cfg.label;
  dlg.dataset.cropShape=cfg.shape==='circle'?'circle':'rect';
  $('#cropRatioLabel').textContent=cfg.ratioLabel;
- img.src=src;
  dlg.showModal();
  send(cropActiveCommand(true));
  stage.classList.add('loading');
