@@ -161,7 +161,7 @@ const syncCanvasSelection=createCanvasSelection({
  syncStudioPageUI,
  setPageContentActive,
  collectionStudioPage,
- guestsPage:()=>state.presentationProfile?.guestHome===true?'home':'guests'
+ guestsPage:()=>collectionStudioPage('guests')
 });
 
 bindRendererMessages({
