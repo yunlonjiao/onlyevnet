@@ -58,6 +58,7 @@
 - 2026-12-31 后台创建活动时遇到 localStorage 已满：自动把旧项目草稿转入 IndexedDB 后重试并提示；从提交 `6586414b` 部署为 Worker `7.28.49` / Studio `8.54.49`，Worker version `ca0e0fbf-6cdd-4a2a-8243-ff3a96d4a03d`；回滚版本 `843eebe3-295c-433c-acee-760f571ff006`，部署前 D1 备份 `Documents/OnlyEvent-backups/2026-12-31/d1-2026-12-31_153235.sql`
 - 2026-12-31 项目草稿统一迁移到 IndexedDB，localStorage 只留小型索引/设置；从提交 `dd733cab` 部署为 Worker `7.28.50` / Studio `8.54.50`，Worker version `5379b2f1-ffa0-419e-b698-e4ba396c4b42`；回滚版本 `ca0e0fbf-6cdd-4a2a-8243-ff3a96d4a03d`，部署前 D1 备份 `Documents/OnlyEvent-backups/2026-12-31/d1-2026-12-31_154557.sql`
 - 2026-12-31 06 模板「现场企划」有图活动卡改文字在左、图片在右；无图卡保持文字整行；从提交 `1cb06440` 部署为 Worker `7.28.51` / Studio `8.54.51`，Worker version `8b545e78-b403-446e-a2c1-afb4ff249dda`；回滚版本 `5379b2f1-ffa0-419e-b698-e4ba396c4b42`，部署前 D1 备份 `Documents/OnlyEvent-backups/2026-12-31/d1-2026-12-31_155713.sql`
+- 2026-12-31 06 模板手机首屏：移除会截短 hero 外层高度但保留 4:5 图片子元素的 max-height，修复图片盖住 TODAY'S EVENT 等文字和异常空白；从提交 `cd4557f5` 部署为 Worker `7.28.52` / Studio `8.54.52`，Worker version `ffc3555a-43a5-4c41-937b-a61000da05e8`；回滚版本 `8b545e78-b403-446e-a2c1-afb4ff249dda`，部署前 D1 备份 `Documents/OnlyEvent-backups/2026-12-31/d1-2026-12-31_160330.sql`
 - 2026-12-28 已从统一干净基线部署；当前生产包含 Cookie-only 会话、page-only 默认、唯一媒体引用模型与清理器
 - 旧 v0 D1 已备份到 `Documents/OnlyEvent-backups/2026-12-28-pre-v1-production/`；旧 R2 `convention-publisher-sites` 保留但不再被 Worker 读取
 - 旧 v0 迁移、v0 发布门、旧 staging 配置和补偿工具已移出当前源码树，归档在 `Documents/OnlyEvent-archive/2026-12-28-v0-retired/`；不再维护旧版双轨
