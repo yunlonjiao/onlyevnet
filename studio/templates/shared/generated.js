@@ -534,7 +534,7 @@ html[data-oe-template="06-band-live"] #home-guide .guide-venue-nav{align-self:fl
 
 html[data-oe-template="05-live-poster"] .live-pass .ticket-gift-image,
 html[data-oe-template="06-band-live"] .live-pass .ticket-gift-image{width:120px;max-width:120px;align-self:center;margin:0 18px 0 0}
-html[data-oe-template="05-live-poster"] .live-pass .ticket-gift-image img,
+html[data-oe-template="05-live-poster"] .live-pass .ticket-gift-image img{width:120px;height:120px;aspect-ratio:1/1;object-fit:contain;border-radius:8px}
 html[data-oe-template="06-band-live"] .live-pass .ticket-gift-image img{width:120px;height:90px;aspect-ratio:4/3;object-fit:cover;border-radius:8px}
 html[data-oe-template="05-live-poster"] #tickets [data-ticket-settings],
 html[data-oe-template="06-band-live"] #tickets [data-ticket-settings]{margin-top:20px}
