@@ -173,8 +173,10 @@ html[data-oe-template="08-birthday"] #guide .guide-access-media img{position:sta
 .bd-site #activities{--oe-active-tab-border:var(--bd-accent)}
 .bd-site #activities .activity-view-tabs button.active,.bd-site #activities .activity-day-tabs button.active{background:var(--bd-accent);border-color:var(--bd-accent);color:#fff}
 .bd-site #activities [data-activity-panel]>.activity-page-subhead{border-color:var(--bd-line)}
-.bd-site .bd-activity{display:grid;grid-template-columns:240px minmax(0,1fr);gap:22px;padding:18px;margin-bottom:20px;background:var(--bd-paper);border:2px solid var(--bd-line);border-radius:22px;box-shadow:0 7px 0 #fde4ec}
+.bd-site .bd-activity{display:grid;grid-template-columns:minmax(0,1fr);gap:22px;padding:18px;margin-bottom:20px;background:var(--bd-paper);border:2px solid var(--bd-line);border-radius:22px;box-shadow:0 7px 0 #fde4ec}
 .bd-site .bd-activity-visual:empty{display:none}.bd-site .bd-activity:has(.bd-activity-visual:empty){grid-template-columns:1fr}
+.bd-site #activities .bd-activity-visual .activity-feature-media{display:block;width:100%;height:auto;min-height:0;max-height:none;border:0;border-radius:0}
+.bd-site #activities .bd-activity-visual .activity-feature-media img{width:100%;height:auto;min-height:0;max-height:none;aspect-ratio:16/9;object-fit:cover;display:block}
 .bd-site .bd-activity-visual img{width:100%;border-radius:14px;display:block}
 .bd-site .bd-tag{display:inline-block;padding:3px 12px;border-radius:999px;background:var(--bd-mint);color:#2c6a53;font-size:12px;font-weight:800}
 .bd-site .bd-activity h3{margin:8px 0;font-family:"Noto Serif SC",serif;font-size:22px;font-weight:900}.bd-site .bd-activity p{color:var(--bd-soft);line-height:1.8}
@@ -258,14 +260,6 @@ html[data-oe-template="08-birthday"] #guide .guide-access-media img{position:sta
 .bd-site .bd-gift .bd-gift-price{grid-column:1;grid-row:2;align-self:start;margin-top:4px;justify-self:start}
 .bd-site .bd-gift>.ticket-gift-image{grid-column:2;grid-row:1 / span 2;align-self:center;justify-self:end;width:150px;height:150px;margin:0}
 @media(max-width:560px){.bd-site .bd-gift{grid-template-columns:minmax(0,1fr) 110px;column-gap:12px}.bd-site .bd-gift>.ticket-gift-image{width:110px;height:110px}}
-
-/* 08 activity detail (desktop): copy on the left, artwork on the right. */
-@media(min-width:821px){
-  .bd-site .bd-activity{grid-template-columns:minmax(0,1fr) 240px}
-  .bd-site .bd-activity:has(.bd-activity-visual:empty){grid-template-columns:1fr}
-  .bd-site .bd-activity .bd-activity-copy{order:1;grid-column:1}
-  .bd-site .bd-activity .bd-activity-visual{order:2;grid-column:2;align-self:start}
-}
 
 /* 08 guests: two wide cards on desktop and fill the rounded photo frame with the image. */
 @media(min-width:821px){.bd-site #guests .guest-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
