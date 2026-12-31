@@ -629,3 +629,10 @@ Note: `/health` shows the Worker (API) version, e.g. 7.27.x; the editor has its 
 - Found by blind test 05 mobile: editing 主视觉 activity name then clicking undo changed IndexedDB/state and canvas to BILIBILI ONLY but the inspector input still showed 舞台星夜2027; redo left input visually unchanged. R1-03 only refreshed `#fieldInput`; 05 uses regular `input[data-sync-path]`.
 - Fix: in `studio-history-restore.js` after replace(next), sync every `#inspector [data-sync-path]` input to the new state (checkbox checked, other value string).
 - Verified: 05 mobile undo → input/state/canvas all BILIBILI ONLY, redo → all 舞台星夜2027, 0 errors; 05 desktop hero inspector same; 08 mobile item `data-key=title` undo/redo still passes; 8 templates x1440/390 smoke 16/16, no errors/overflow.
+
+## Deployment log — 2027-01-01 desktop undo/redo accessible names
+- Commit `527ac208` deployed as Worker `7.28.75` / Studio `8.54.75+c3fd14347ebb`; Worker version `aaeea728-a7fa-44c7-888e-7ee9c07d8bda`, rollback `6e15c057-9e0c-4b2c-8087-c64fc783e3f3`.
+- Pre-deploy D1 backup: `C:\Users\32224\Documents\OnlyEvent-backups\2027-01-01\d1-2027-01-01_014805.sql` (230 INSERT rows, 179 KB); wrapper live verification passed.
+- Before: 07 desktop AX tree listed `undoBtn`/`redoBtn` accessible names as the arrow glyphs ↶/↷ (visible text beats title), not 撤销/重做.
+- Fix: add explicit aria-label="撤销"/"重做" to `studio/index.html` desktop buttons; visual glyphs/layout unchanged.
+- After: AX tree on all eight templates shows 撤销 for undo; zero interactive roles with empty accessible names across 50/49/41/41/41/42/47/47 nodes; zero console/page errors in prior smoke. This only checks names, not full screen-reader journey or contrast.
