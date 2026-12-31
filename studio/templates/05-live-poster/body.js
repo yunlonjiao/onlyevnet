@@ -5,10 +5,13 @@ import {visualBody as localBody} from './styles/visual-body.js';
 /* 05 live-poster body helpers and markup. */
 
 const more = (href,page,text) => moreLink('ls',page,text,href);
-const timetableSection=activitySection(localBody,{
+const timetableMarkup=activitySection(localBody,{
   ey:'TIME TABLE', title:'节目表', timeline:'节目表', programs:'企划详情',
   schedule:'RUNNING ORDER', dayTitle:'当天节目', programTitle:'特别企划'
 });
+const timetableSection=timetableMarkup
+  .replace(/<div class="activity-view-tabs">[\s\S]*?<\/div>/,'')
+  .replace(/<div class="activity-page-block" data-activity-panel="programs"[\s\S]*?<\/div><\/div>(?=<\/div><\/section>)/,'');
 
 /* Love Live! live special sites: centred logo header, title bar, portrait KV with info table, tab pills, day cards */
 const newsSection=`<section class="section ls-news" id="updates"><div class="wrap"><div class="ls-news-head"><span class="ls-ey">NEWS</span><h2>最新公告</h2></div><div class="ls-news-list" data-oe-mount="updates"></div></div></section>`;

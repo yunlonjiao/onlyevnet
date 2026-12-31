@@ -103,6 +103,7 @@
 /* map */
 /* activities page (TIME TABLE detail) */
 .ls-site .activity-switch-row{display:flex;flex-wrap:wrap;gap:14px;align-items:center;margin-bottom:22px}
+html[data-oe-template="05-live-poster"] #activities .activity-switch-row:has(.activity-day-tabs[hidden]){display:none}
 .ls-site .activity-view-tabs,.ls-site .activity-day-tabs{display:flex;gap:8px;flex-wrap:wrap}
 .ls-site .activity-view-tabs button,.ls-site .activity-day-tabs button{border:1px solid #ffffff44;background:none;color:#fff;border-radius:0;padding:9px 20px;font-weight:900;font-size:14px;cursor:pointer;clip-path:polygon(8px 0,100% 0,calc(100% - 8px) 100%,0 100%);box-shadow:none}
 

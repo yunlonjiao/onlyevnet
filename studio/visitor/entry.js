@@ -127,7 +127,7 @@ void import('./features.js').then(({mountVisitorFeatures})=>{
           nextFrame(()=>revealScheduleRow(doc.querySelector('#activities [data-activity-index="'+Number(a.dataset.activityIndex)+'"]')));
           return;
         }
-        if(a.dataset.activityPlanId){
+        if(a.dataset.activityPlanId&&doc.querySelector('#activities [data-activity-panel="programs"]')){
           show("activities");resetActivityFilters();
           nextFrame(()=>$("#participation-"+CSS.escape(a.dataset.activityPlanId))?.scrollIntoView({behavior:"smooth",block:"start"}));
           return;

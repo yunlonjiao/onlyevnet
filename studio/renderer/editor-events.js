@@ -96,7 +96,7 @@ export function bindEditorEvents({getMode,getState,setDeep,send,router,openGiftL
       requestAnimationFrame(()=>document.querySelector('#guest-'+CSS.escape(guestJump.dataset.guestId))?.scrollIntoView({behavior:'smooth',block:'start'}));
       return
     }
-    const planJump=e.target.closest?.('a[data-activity-plan-id]');if(planJump&&getMode()==='preview'){e.preventDefault();router.showPage('activities');applyActivityFilters();setActivityView('programs');requestAnimationFrame(()=>document.querySelector('#participation-'+CSS.escape(planJump.dataset.activityPlanId))?.scrollIntoView({behavior:'smooth',block:'start'}));return}
+    const planJump=e.target.closest?.('a[data-activity-plan-id]');if(planJump&&getMode()==='preview'&&document.querySelector('#activities [data-activity-panel="programs"]')){e.preventDefault();router.showPage('activities');applyActivityFilters();setActivityView('programs');requestAnimationFrame(()=>document.querySelector('#participation-'+CSS.escape(planJump.dataset.activityPlanId))?.scrollIntoView({behavior:'smooth',block:'start'}));return}
     if(e.target.closest?.('.brand')){e.preventDefault();router.showPage('home');return}
     const venueLink=e.target.closest?.('.venue-nav');
     if(venueLink&&getMode()==='edit'){e.preventDefault();send({type:'OE_SELECT_FIELD',path:'edition'});return}
