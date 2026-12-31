@@ -333,9 +333,45 @@ function openCreate(templateId=DEFAULT_TEMPLATE_ID){
   $('#createDialog').showModal();
   setTimeout(()=>$('#createProjectName').focus(),0);
 }
-function createProject(name){
+function isStorageQuotaError(error){
+  return error?.name==='QuotaExceededError'||error?.name==='NS_ERROR_DOM_QUOTA_REACHED'||error?.code===22||error?.code===1014;
+}
+async function spillProjectDraftsToIdb(){
+  let moved=0;
+  for(const project of [...projects,...trash]){
+    if(!project?.templateId)continue;
+    let key,raw;
+    try{key=projectStorageKey(project);raw=localStorage.getItem(key)}catch{continue}
+    if(raw==null)continue;
+    try{
+      const value=JSON.parse(raw);
+      await idbWrite(key,value);
+      localStorage.removeItem(key);
+      moved++;
+    }catch(error){console.warn('[OnlyEvent] local draft spill failed',project.id,error)}
+  }
+  return moved;
+}
+async function createProject(name){
   const project={id:uid(),name:name.trim()||'未命名活动',templateId:selectedTemplateId,status:'draft',updatedAt:new Date().toISOString(),siteUrl:''};
-  writeProjects([...projects,project]);
+  const existingProjects=projects;
+  try{writeProjects([...existingProjects,project])}
+  catch(error){
+    if(!isStorageQuotaError(error)){
+      alert('创建活动失败：'+(error?.message||'未知错误'));
+      console.error('[OnlyEvent] create project failed',error);
+      return;
+    }
+    console.warn('[OnlyEvent] local storage full; moving project drafts to IndexedDB',error);
+    const moved=await spillProjectDraftsToIdb();
+    try{writeProjects([...existingProjects,project])}
+    catch(still){
+      alert('创建活动失败：浏览器本地存储空间不足。已尝试把 '+moved+' 个旧项目草稿转入本机索引库，原数据没有删除。请先在管理后台导出备份，再清理本站的浏览器存储后重试。');
+      console.error('[OnlyEvent] create project after storage spill failed',still);
+      return;
+    }
+    console.info('[OnlyEvent] moved '+moved+' project draft(s) to IndexedDB to free localStorage');
+  }
   location.href=studioUrl(project);
 }
 qa('[data-admin-page]').forEach(b=>b.onclick=()=>showPage(b.dataset.adminPage));
@@ -355,7 +391,14 @@ $('#previewUse').onclick=()=>{const id=gallery.previewId();closePreview();openCr
 const closeCreate=()=>$('#createDialog').close();
 $('#createCancel').onclick=closeCreate;
 $('#createClose').onclick=closeCreate;
-$('#createForm').addEventListener('submit',e=>{e.preventDefault();createProject($('#createProjectName').value)});
+$('#createForm').addEventListener('submit',async e=>{
+  e.preventDefault();
+  const submit=e.submitter||$('#createForm button[type="submit"]');
+  if(submit?.disabled)return;
+  if(submit){submit.disabled=true;submit.textContent='正在创建…'}
+  try{await createProject($('#createProjectName').value)}
+  finally{if(submit&&document.contains(submit)){submit.disabled=false;submit.textContent='使用此模板创建'}}
+});
 let projectSearchTimer=0;
 $('#projectSearch').addEventListener('input',e=>{const value=e.target.value;clearTimeout(projectSearchTimer);projectSearchTimer=setTimeout(()=>renderProjects(value),120)});
 
