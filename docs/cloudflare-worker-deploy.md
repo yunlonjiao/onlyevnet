@@ -609,3 +609,9 @@ Note: `/health` shows the Worker (API) version, e.g. 7.27.x; the editor has its 
 - Pre-deploy D1 backup: `C:\Users\32224\Documents\OnlyEvent-backups\2027-01-01\d1-2027-01-01_004847.sql` (230 INSERT rows, 179 KB); wrapper live verification passed.
 - Before: uploading a corrupt PNG to 07 hero opened `#imageCropDialog`, emitted Cropper warnings (`EncodingError` / crop preview failed) and showed no toast; heroImage stayed empty. After: `open()` sets the real crop image and awaits `img.decode()` before assigning cropContext/showModal. On failure it warns `[OnlyEvent image decode]`, runs `toast('图片无法读取，请选择其他图片')`, clears the img src, revokes the owned object URL, and returns without opening the dialog.
 - Verified 07 desktop: corrupt file → dialog false, toast exact message, heroImage unchanged, Console error/pageerror 0 (one console warning from our intentional decode log); then valid PNG → dialog true, 0 errors. No half-open crop state.
+
+## Deployment log — 2027-01-01 pending-autosave unload guard
+- Commit `9ac3c5c2` deployed as Worker `7.28.72` / Studio `8.54.72+1b66f3708df6`; Worker version `1b3474f4-5c4a-4c43-b0d4-72bad82d40b3`, rollback `3fae55b7-3e60-4ab1-801c-9e492f438a2a`.
+- Pre-deploy D1 backup: `C:\Users\32224\Documents\OnlyEvent-backups\2027-01-01\d1-2027-01-01_005606.sql` (230 INSERT rows, 179 KB); wrapper live verification passed.
+- Before: editing 07 eventName then reloading at 0/30/80ms lost the value at 1440 and 390; at 150ms desktop saved but mobile still lost; 250ms+ both saved. Save state was 保存中… during 180ms debounce; no unload protection.
+- After: `createSaveController` registers `beforeunload`; when `save.isSaved()` is false it calls `preventDefault()` and sets `returnValue`. 1440/390 immediate reload now shows beforeunload; dismissing keeps the edited value and it saves; a later clean reload has no extra prompt. All 8 templates x1440/390 smoke: 0 errors, no overflow, initial save status 已保存.
