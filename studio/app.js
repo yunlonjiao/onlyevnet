@@ -72,6 +72,12 @@ function openCustomPageItemsManager(pageId,selectedIndex=-1){return ensureCustom
 function openCustomPageItemInspector(pageId,index){return ensureCustomPages().then(x=>x.openCustomPageItemInspector(pageId,index))}
 function customPageFieldLabels(page){return customPagePreset(page)}
 const canvas=$('#canvas'),inspector=$('#inspector'),saveState=$('#saveState'),toastEl=$('#toast');
+let lastInspectorClickTarget=null;
+inspector.addEventListener('click',event=>{
+ const repeated=event.detail>1&&event.target!==lastInspectorClickTarget;
+ lastInspectorClickTarget=event.target;
+ if(repeated){event.preventDefault();event.stopImmediatePropagation();}
+},true);
 const canvasFrame=createCanvasFrame(canvas),fitCanvasFrame=canvasFrame.fit;
 const previewFrame=createPreviewFrame({canvas,fitCanvasFrame,origin:location.origin});
 const boot=await loadStudioBoot();
