@@ -8,7 +8,7 @@ export const template04=makeIpOnlyTemplate({
   structureProfile:'catalogue',artDirection:'illustrated-catalogue',motionProfile:'catalogue',
  theme:'#ff7eb6',heroTitleColor:'#ffffff',heroTitleAccentColor:'#ff7eb6',
   presentationProfile:{entryAnimation:true,quickAccess:false,ribbon:false,mobileDock:false,scrollProgress:false,floatingStickers:false,passportProgress:false,decorativeSectionOrbits:false,catalogueBook:true,exportEntryPreview:false,clearLegacyBoothStreets:true,heroTitleInspector:false},
- studioPages:{hidden:['activities','animation','booths','guide'],hiddenContent:['ribbonItems','featuredActivities','explore'],customPages:false},
+ studioPages:{hidden:['animation','booths','guide'],hiddenContent:['ribbonItems','featuredActivities','explore'],customPages:false},
   editor,
  design:{hero:'split-framed-art+title',motif:'rays-and-stars'},
   configureStarter

@@ -1,7 +1,7 @@
 export function configureStarter(d) {
   d.tagline='以创作者和同人作品为主角的交流活动。';
   d.entryAnimation={...d.entryAnimation,style:'bilibili-splash',subtitle:'同人创作展 / DOUJIN ONLY',duration:1900,autoSkipMs:2000};
-  d.modules={...d.modules,activities:false,guests:false,ribbon:false,sponsors:true};
+  d.modules={...d.modules,ribbon:false,sponsors:true};delete d.modules.activities;delete d.modules.guests;
   d.tickets=[
    {id:'t1',name:'一日票',price:'¥40',gift:'当天入场资格\n入场手环一枚',note:'购买与退票规则以主办方指定售票平台为准',image:''},
    {id:'t2',name:'两日通票',price:'¥70',gift:'两天入场资格\n限定社团特典一份',note:'仅限两日举办的活动\n入场时出示订单截图',image:''}
@@ -26,5 +26,5 @@ export function configureStarter(d) {
   d.featuredActivities=[];
   /* 纯摊位展：指南内容只保留须知；交通文字单独存到 venueMap.transitText 供首页交通到达板块使用。 */
   d.guide={...d.guide,items:(d.guide.items||[]).filter(x=>x.preset!=='cosplay'&&x.preset!=='traffic')};
-  d.participation=(d.participation||[]).filter(x=>!/COS|自由行|痛车/i.test(String(x.title||'')));
+  delete d.guests;delete d.participation;delete d.schedule;
 }

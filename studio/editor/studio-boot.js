@@ -96,7 +96,8 @@ export async function loadStudioBoot(){
   }
   const dropsHiddenFeatured=activeTemplate.id==='07-tea-party'||(activeTemplate.studioPages?.hiddenContent||[]).includes('featuredActivities');
   const ribbonOff=(state.modules?.ribbon??activeTemplate.defaults?.modules?.ribbon)===false;
-  const hadLegacyHiddenData=(dropsHiddenFeatured&&Object.hasOwn(state,'featuredActivities'))||Object.hasOwn(state,'freewalk')||Object.hasOwn(state,'itasha')||(ribbonOff&&Object.hasOwn(state,'ribbonItems'));
+  const dropsActivities=activeTemplate.id==='03-creator-market'||activeTemplate.id==='04-creator-catalogue';
+  const hadLegacyHiddenData=(dropsHiddenFeatured&&Object.hasOwn(state,'featuredActivities'))||Object.hasOwn(state,'freewalk')||Object.hasOwn(state,'itasha')||(ribbonOff&&Object.hasOwn(state,'ribbonItems'))||(dropsActivities&&(Object.hasOwn(state,'guests')||Object.hasOwn(state,'participation')||Object.hasOwn(state,'schedule')||Object.hasOwn(state.modules||{},'guests')||Object.hasOwn(state.modules||{},'activities')));
   state=applyLoadedProjectNormalization(state,{activeTemplate,projectId,hasSavedProject,initialProjectName,storagePending,cloudBoot,markLocalDirty,writeJson,STORAGE,uid,customPageLayouts:CUSTOM_PAGE_LAYOUTS});
   if(hadLegacyHiddenData&&!storagePending){
     if(!cloudBoot?.error)markLocalDirty();
