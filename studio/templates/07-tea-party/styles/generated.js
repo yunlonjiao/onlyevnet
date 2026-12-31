@@ -7,6 +7,7 @@ export const featuredFix=`
 .tp-site .featured-activity-media.is-empty span{position:static;font-size:11px;letter-spacing:.22em}
 .tp-site .featured-activity-copy{position:static;display:flex;flex-direction:column;gap:6px;padding:16px 18px 18px;text-align:left;align-self:stretch;width:100%;margin:0;grid-column:auto}
 .tp-site .featured-all-link.btn{display:flex;width:auto;margin:24px auto 0;align-self:center;justify-self:center}
+.tp-menu #participation{padding-bottom:28px}
 .tp-site .featured-activity-grid{align-items:stretch}
 `;
 export const featuredShape=`
