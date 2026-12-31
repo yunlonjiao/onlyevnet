@@ -24,20 +24,12 @@ export function createShareDialog({
     });
     body.querySelectorAll('[data-seo-field]').forEach((input) => {
       bindInspectorStateInput(input, 'seo.' + input.dataset.seoField, {clean: true});
-      input.addEventListener('input', () => {
-        const t = state.seo, card = body.querySelector('.share-card-text');
-        if (!card) return;
-        card.querySelector('b').textContent = t.ogTitle || t.pageTitle || state.eventName || '活动网站';
-        card.querySelector('small').textContent = t.ogDescription || t.metaDescription || state.tagline || '';
-      });
     });
     const copy = async (text) => {
       try { await navigator.clipboard.writeText(text); toast('已复制'); }
       catch { toast('复制失败'); }
     };
-    body.querySelector('[data-share-copy-url]')?.addEventListener('click', () => copy(url));
     body.querySelectorAll('[data-share-channel]').forEach((b) => b.addEventListener('click', () => copy(url.replace(/\/$/, '') + '/?from=' + b.dataset.shareChannel)));
-    body.querySelector('[data-share-open]')?.addEventListener('click', () => window.open(url, '_blank', 'noopener'));
     body.querySelector('[data-share-copy-text]')?.addEventListener('click', () => copy($('#shareMessage').value));
     body.querySelector('[data-seo-image]')?.addEventListener('click', () => {
       $('#imageInput').dataset.path = 'seo.ogImage';
