@@ -1539,6 +1539,8 @@ body.m-native-open .studio-topbar{display:none}
 
 #mNativeApp .mn-actions button{min-height:30px;padding:0 10px;border-radius:15px;font-size:12px}
 #mNativeApp .mn-actions button.primary{background:#07c160;border-color:#07c160}
+#mNativeApp .mn-actions button.mn-history{width:30px;padding:0;font-size:18px;line-height:1}
+#mNativeApp .mn-actions button:disabled{opacity:.32;cursor:not-allowed}
 
 #mNativeApp .page-tree-row button .nav-icon{font-size:24px;line-height:1}
 

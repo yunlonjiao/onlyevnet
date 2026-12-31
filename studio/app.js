@@ -217,7 +217,7 @@ $('.page-nav')?.addEventListener('click',e=>{
 const historyRestore=bindHistoryRestore({
  undo:$('#undoBtn'),redo:$('#redoBtn'),getState:()=>state,replace:projectStore.replace,
  renderCustomPageRows,getPage:()=>currentPage,customPageByKey,setStudioPage,renderPageContentNav,
- collectionArray,openCollectionManager
+ collectionArray,openCollectionManager,openFieldInspector
 });
 $('#backAdminBtn')?.addEventListener('click',async()=>{
  await saveImpl.finish();

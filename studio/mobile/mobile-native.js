@@ -20,6 +20,8 @@ import {setModeCommand} from '../shared/editor-messages.js';
         <button type="button" class="mn-back" data-mn-back aria-label="返回">←</button>
         <div class="mn-title"><b data-mn-title>编辑内容</b></div>
         <div class="mn-actions">
+          <button type="button" class="mn-history" data-mn-undo aria-label="撤销" title="撤销" disabled>↶</button>
+          <button type="button" class="mn-history" data-mn-redo aria-label="重做" title="重做" disabled>↷</button>
           <button type="button" data-mn-preview>预览</button>
           <button type="button" class="primary" data-mn-publish>发布</button>
         </div>
@@ -123,6 +125,9 @@ import {setModeCommand} from '../shared/editor-messages.js';
     }
     if (inspector) {
       new MutationObserver(() => { if (screen === 'fields') { syncTitle(); autoGrowTextareas(); } }).observe(inspector, {childList: true});
+      inspector.addEventListener('oe-inspector-title-change', (event) => {
+        if (screen === 'fields') titleEl.textContent = event.detail;
+      });
     }
     screens.fields.addEventListener('input', (event) => {
       if (event.target instanceof HTMLTextAreaElement) autoGrowTextareas();
@@ -324,6 +329,14 @@ import {setModeCommand} from '../shared/editor-messages.js';
 
     app.querySelector('[data-mn-preview]').addEventListener('click', () => document.getElementById('previewBtn')?.click());
     app.querySelector('[data-mn-publish]').addEventListener('click', () => document.getElementById('publishBtn')?.click());
+    const sourceUndo=document.getElementById('undoBtn'),sourceRedo=document.getElementById('redoBtn');
+    const mobileUndo=app.querySelector('[data-mn-undo]'),mobileRedo=app.querySelector('[data-mn-redo]');
+    const syncHistory=()=>{mobileUndo.disabled=!!sourceUndo?.disabled;mobileRedo.disabled=!!sourceRedo?.disabled};
+    if(sourceUndo)new MutationObserver(syncHistory).observe(sourceUndo,{attributes:true,attributeFilter:['disabled']});
+    if(sourceRedo)new MutationObserver(syncHistory).observe(sourceRedo,{attributes:true,attributeFilter:['disabled']});
+    mobileUndo.addEventListener('click',()=>{sourceUndo?.click();syncHistory()});
+    mobileRedo.addEventListener('click',()=>{sourceRedo?.click();syncHistory()});
+    syncHistory();
 
     // Swipe the editor drawer left/right between page → content → field.
     let sx = 0, sy = 0, swiping = false;

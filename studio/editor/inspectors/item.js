@@ -14,6 +14,23 @@ function open(collection,index){
  const itemActions=itemActionsHtml(collection);
  setInspector('内容',meta.title+' · '+itemTitle,itemInspectorHeadHtml(index,count)+'<div class="item-fields">'+itemFieldsHtml(inspectorFields,item,esc,isLong)+'</div>'+media+guideMedia+extraInspector(collection,index,item)+itemActions);
  inspector.querySelectorAll('textarea').forEach(fitTextarea);
+ const syncItemIdentity=()=>{
+  const [title='',subtitle='']=contentManagerMeta[collection]?.item?.(item,index)||[];
+  const headerTitle=meta.title+' · '+(title||meta.title);
+  const header=inspector.querySelector('.inspector-header b');
+  if(header&&header.textContent!==headerTitle){header.textContent=headerTitle;inspector.dispatchEvent(new CustomEvent('oe-inspector-title-change',{bubbles:true,detail:headerTitle}))}
+  const row=document.querySelector('#contentListPanel [data-open-item="'+index+'"]');
+  if(!row)return;
+  const copy=row.querySelector('.sidebar-content-copy');if(!copy)return;
+  const titleEl=copy.querySelector('b');
+  if(titleEl&&titleEl.textContent!==title)titleEl.textContent=title;
+  let subtitleEl=copy.querySelector('small');
+  if(subtitle){
+   if(!subtitleEl){subtitleEl=document.createElement('small');copy.appendChild(subtitleEl)}
+   if(subtitleEl.textContent!==subtitle)subtitleEl.textContent=subtitle;
+  }else subtitleEl?.remove();
+  row.dataset.search=(title+' '+subtitle).toLowerCase();
+ };
  let previewRefreshTimer=0;
  const refreshPreviewSoon=()=>{clearTimeout(previewRefreshTimer);previewRefreshTimer=setTimeout(()=>send(replaceStateCommand(getState())),180)};
  try{const h=inspector.querySelector('textarea[data-key="setlist"]');
@@ -46,13 +63,13 @@ function open(collection,index){
      if(!started){checkpoint();started=true}
      const key=e.target.dataset.key;
      let value=e.target.value;
-     item[key]=value;save();if(key==='url'||key==='target'||key==='kind')send(replaceStateCommand(getState()));else{send(patchFieldCommand(collectionPath(collection,index,key),value));refreshPreviewSoon()}
+     item[key]=value;save();syncItemIdentity();if(key==='url'||key==='target'||key==='kind')send(replaceStateCommand(getState()));else{send(patchFieldCommand(collectionPath(collection,index,key),value));refreshPreviewSoon()}
      if(e.target.tagName==='TEXTAREA')fitTextarea(e.target);
    });
    input.addEventListener('blur',e=>{
      if(e.target.type==='color')return;
      const key=e.target.dataset.key,cleaned=cleanValue(e.target.value);
-     if(cleaned!==e.target.value){e.target.value=cleaned;item[key]=cleaned;save();if(key==='url'||key==='target'||key==='kind')send(replaceStateCommand(getState()));else send(patchFieldCommand(collectionPath(collection,index,key),cleaned));if(e.target.tagName==='TEXTAREA')fitTextarea(e.target)}
+     if(cleaned!==e.target.value){e.target.value=cleaned;item[key]=cleaned;save();syncItemIdentity();if(key==='url'||key==='target'||key==='kind')send(replaceStateCommand(getState()));else send(patchFieldCommand(collectionPath(collection,index,key),cleaned));if(e.target.tagName==='TEXTAREA')fitTextarea(e.target)}
    send(replaceStateCommand(getState()));
    });
  });
