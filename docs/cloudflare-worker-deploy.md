@@ -636,3 +636,10 @@ Note: `/health` shows the Worker (API) version, e.g. 7.27.x; the editor has its 
 - Before: 07 desktop AX tree listed `undoBtn`/`redoBtn` accessible names as the arrow glyphs ↶/↷ (visible text beats title), not 撤销/重做.
 - Fix: add explicit aria-label="撤销"/"重做" to `studio/index.html` desktop buttons; visual glyphs/layout unchanged.
 - After: AX tree on all eight templates shows 撤销 for undo; zero interactive roles with empty accessible names across 50/49/41/41/41/42/47/47 nodes; zero console/page errors in prior smoke. This only checks names, not full screen-reader journey or contrast.
+
+## Deployment log — 2027-01-01 usability slice 1 (keyboard focus + mobile touch/preview)
+- Commits `97df481e` (image inspector keyboard focus), `7c430556` (mobile touch targets + in-page preview/edit toggle + hint), `c51fc797` (7.28.76/8.54.76 versions) deployed as Worker `7.28.76` / Studio `8.54.76+31d5ca9b3d9e`; Worker version `e4a1f22e-4cd3-4615-82ae-3a8d660b3351`, rollback `aaeea728-a7fa-44c7-888e-7ee9c07d8bda`.
+- Pre-deploy D1 backup: `C:\Users\32224\Documents\OnlyEvent-backups\2027-01-01\d1-2027-01-01_075242.sql` (233 INSERT rows, 179 KB); wrapper verification passed.
+- Keyboard: 07 hero opens focus in 活动名称 → Tab1 上传; 01 opens heroTitle1 → Tab3 上传; 03 横幅/04 封面 open focus directly on upload (0 Tab); Enter opens filechooser, Esc returns focus to upload. Image inspector paths focus replace/remove button.
+- Mobile: 390 all8 head buttons min 44×44 (47 wide etc slight), gap8, no overflow, 0 errors. 07 preview toggle enters in-page preview, viewbar "返回编辑" returns to pages. Hints visible. Remaining product title/terms/temp-add/320/twin work not in this slice.
+- Production test account `test` login succeeded (admin shows 0 projects); only read-only inspection, no production project created or modified.
