@@ -26,6 +26,8 @@ export function createSimpleInspectors({
       send(patchFieldCommand(btn.dataset.heroImageRemove,''));
       hero();
     }));
+    const firstTitle=inspector.querySelector('[data-sync-path="heroTitle1"],[data-sync-path="eventName"]');
+    firstTitle?.focus({preventScroll:true});
   }
 
   function lifecycle() {

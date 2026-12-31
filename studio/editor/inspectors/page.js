@@ -17,6 +17,7 @@ export function createBannerInspector({$, getState, setInspector, inspector, esc
       send(replaceStateCommand(getState()));
       open();
     }));
+    requestAnimationFrame(()=>inspector.querySelector('[data-banner-image],[data-banner-remove]')?.focus({preventScroll:true}));
   }
   return {open};
 }

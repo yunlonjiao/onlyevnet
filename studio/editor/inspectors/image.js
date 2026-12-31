@@ -12,6 +12,7 @@ export function createImageInspector({
     const button = $('#replaceImage');
     if (button) button.onclick = () => { $('#imageInput').dataset.path = path; $('#imageInput').click(); };
   };
+  const focusMedia=()=>requestAnimationFrame(()=>inspector.querySelector('#replaceImage,#removeImage')?.focus({preventScroll:true}));
   function open(path) {
     const state = getState();
     const current = getDeep(path);
@@ -19,6 +20,7 @@ export function createImageInspector({
       setInspector('封面', '封面图', mediaFieldHtml({label:'封面图',src:current,extraClass:'hero-media-field',upload:'id="replaceImage"',remove:'id="removeImage"'}));
       bindReplace(path);
        $('#removeImage')?.addEventListener('click', () => { checkpoint(); const old=getDeep(path); setDeep(path, ''); clearImageTwin(state, path, old); setDeep('mobileHeroImage', ''); save(); send(replaceStateCommand(state)); open(path); });
+      focusMedia();
       return;
     }
     if (path === 'venueMap.image' || /^guide\.items\.\d+\.image$/.test(path)) {
@@ -42,12 +44,14 @@ export function createImageInspector({
       }
       bindReplace(path);
       $('#removeImage')?.addEventListener('click', () => { checkpoint(); setDeep(path, ''); save(); send(replaceStateCommand(state)); open(path); });
+      focusMedia();
       return;
     }
     const label=/^tickets\./.test(path)?'票务图片':/^sponsors\./.test(path)?'赞助图':/^guests\./.test(path)?'嘉宾图片':/^socialLinks\./.test(path)?'社群图片':/^booths\./.test(path)?'社团图片':/^products\./.test(path)?'制品图片':/^updates\./.test(path)?'公告图片':'图片';
     setInspector('媒体', label, mediaFieldHtml({label,src:current,extraClass:'hero-media-field',upload:'id="replaceImage"',remove:'id="removeImage"'}));
     bindReplace(path);
      $('#removeImage')?.addEventListener('click', () => { checkpoint(); const old=getDeep(path); setDeep(path, ''); clearImageTwin(state, path, old); save(); send(replaceStateCommand(state)); toast('图片已移除'); open(path); });
+    focusMedia();
   }
   return {open};
 }
