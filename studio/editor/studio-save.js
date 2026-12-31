@@ -60,5 +60,10 @@ export function createSaveController({
   save.flush = flush;
   save.revision = () => revision;
   save.isSaved = () => revision === savedRevision;
+  window.addEventListener('beforeunload', event=>{
+    if(save.isSaved())return;
+    event.preventDefault();
+    event.returnValue='';
+  });
   return save;
 }
