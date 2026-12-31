@@ -37,6 +37,7 @@
 | 0.27 | S06 损坏图片上传提示 | 07 主视觉真实文件选择（损坏 PNG） | 完成 | 修复前会打开空裁剪窗；修复后弹 toast、dialog不打开、原图未改；有效PNG仍打开裁剪；详见 `docs/acceptance-s06-invalid-upload.md` |
 | 0.28 | 反向操作：保存中刷新保护 | 07 桌面/手机保存防抖窗口内刷新 | 部分 | 修复前0–80ms丢失、150ms手机仍丢失；修复后beforeunload确认，取消保留并保存；8模板smoke通过；详见 `docs/acceptance-save-reload-guard.md` |
 | 0.29 | 双标签页并发修改（本地） | 同 Context 两个 07 编辑器，无登录/云同步 | 部分（发现风险） | A已保存后B仍旧；B修改后整份旧状态覆盖A，A仍显示已保存；无冲突提示，0错误；生产云端未测；详见 `docs/acceptance-two-tab-conflict.md` |
+| 0.30 | 反向操作：双击删除的穿透点击修复 | 07 桌面 guest 删除 + 复核单击/双击 | 完成 | 修复前双击误取消 g2 的参与活动；修复后 guests=[g2]且 g2 guestIds保留；0错误；详见 `docs/acceptance-inspector-double-click.md` |
 
 ## 1. 六套固定测试资料（S01–S06）
 
