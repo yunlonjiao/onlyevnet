@@ -34,10 +34,6 @@ export function venueMapImageFormat(id, viewportWidth = 1600) {
   if (id === '05-live-poster' && viewportWidth <= 820) return {...frameRatio((viewportWidth - 34) / 220,'场地图 · 与手机展示框比例一致'),lockRatio:true};
   if (id === '05-live-poster' && viewportWidth < 1280) return {...frameRatio(852/220,'场地图 · 与展示框比例一致'),lockRatio:true};
   if (id === '06-band-live' && viewportWidth <= 820) return {...frameRatio((viewportWidth - 36) / 220,'场地图 · 与手机展示框比例一致'),lockRatio:true};
-  if (id === '07-tea-party') {
-    if (viewportWidth <= 820) return {...frameRatio((viewportWidth - 68) / 220,'场地图 · 与手机展示框比例一致'),lockRatio:true};
-    return {...frameRatio(860/220,'场地图 · 与桌面展示框比例一致'),lockRatio:true};
-  }
   return {ratio:16/9,ratioLabel:'场地图 · 与展示框比例一致',width:1600,height:900};
 }
 

@@ -137,7 +137,7 @@ html body .tp-site .nav .links{justify-content:center;margin-left:0;margin-right
 @media(max-width:820px){.tp-site .nav{height:auto;padding:14px 0 0;background:#fffdf8;border-bottom:3px solid var(--tp-brown)}.tp-site .nav .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:8px 18px;height:auto}.tp-site .nav .brand{margin:0 auto;flex:0 0 auto;max-width:72%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.tp-site .nav .links{position:static;left:auto;transform:none;order:3;flex:1 1 100%;width:100%;display:flex;justify-content:center;gap:0;margin:0;white-space:normal;overflow:auto;border-top:1px solid var(--tp-line);border-radius:0;padding:0}.tp-site .nav .links a{padding:12px 16px;font-size:12px}}`;
 export const ownStyle=`
 
-.tp-map-box{position:relative;min-height:220px;display:flex;align-items:center;justify-content:center}
+.tp-map-box{position:relative;min-height:0;aspect-ratio:16/9;display:flex;align-items:center;justify-content:center}
 .tp-map-box .map-image-view{display:block;width:100%;padding:0;border:0;background:none;cursor:zoom-in;position:relative}
 .tp-map-box .map-image-view span{position:absolute;right:10px;bottom:10px;font-size:12px;padding:4px 10px;background:#000a;color:#fff;border-radius:999px}
 .tp-map-box .map-static-placeholder{display:grid;gap:4px;text-align:center;padding:40px 16px;opacity:.7}

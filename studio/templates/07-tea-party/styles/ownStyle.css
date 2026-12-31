@@ -1,6 +1,6 @@
 
 
-.tp-map-box{position:relative;min-height:220px;display:flex;align-items:center;justify-content:center}
+.tp-map-box{position:relative;min-height:0;aspect-ratio:16/9;display:flex;align-items:center;justify-content:center}
 .tp-map-box .map-image-view{display:block;width:100%;padding:0;border:0;background:none;cursor:zoom-in;position:relative}
 .tp-map-box .map-image-view span{position:absolute;right:10px;bottom:10px;font-size:12px;padding:4px 10px;background:#000a;color:#fff;border-radius:999px}
 .tp-map-box .map-static-placeholder{display:grid;gap:4px;text-align:center;padding:40px 16px;opacity:.7}
