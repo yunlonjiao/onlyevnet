@@ -128,7 +128,7 @@ void import('./features.js').then(({mountVisitorFeatures})=>{
           return;
         }
         if(a.dataset.activityPlanId&&doc.querySelector('#activities [data-activity-panel="programs"]')){
-          show("activities");resetActivityFilters();
+          show("activities");visitorActivities.setView("programs");resetActivityFilters();
           nextFrame(()=>$("#participation-"+CSS.escape(a.dataset.activityPlanId))?.scrollIntoView({behavior:"smooth",block:"start"}));
           return;
         }

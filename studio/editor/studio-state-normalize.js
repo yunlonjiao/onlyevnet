@@ -84,7 +84,14 @@ state.participation=(state.participation||[]).map(item=>{
    guestIds:Array.isArray(item.guestIds)?item.guestIds:[]
  };
 });
-if(!Array.isArray(state.featuredActivities)||state.featuredActivities.length!==3){
+if(template.id==='07-tea-party'){
+ const legacy=Array.isArray(state.featuredActivities)?state.featuredActivities:[];
+ const coverById=new Map(legacy.filter(slot=>slot?.participationId&&slot.image).map(slot=>[slot.participationId,slot.image]));
+ state.participation=(state.participation||[]).map(item=>({...item,image:coverById.get(item.id)||item.image||''}));
+ delete state.featuredActivities;
+}else if((template.studioPages?.hiddenContent||[]).includes('featuredActivities')){
+ delete state.featuredActivities;
+}else if(!Array.isArray(state.featuredActivities)||state.featuredActivities.length!==3){
  const picked=(state.participation||[]).map(x=>x.id).slice(0,3);
  state.featuredActivities=Array.from({length:3},(_,i)=>({id:'fa'+(i+1),participationId:picked[i]||'',image:''}));
 }else{

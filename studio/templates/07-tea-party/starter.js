@@ -16,7 +16,7 @@ export function configureStarter(d) {
    {id:'pa3',preset:'guest',activityType:'general',title:'小卡交换',meta:'交换角 · 16:00 开始',text:'带一张自己的小卡来，换一张别人的。',detail:'可以是画的、拍的、自己做的小卡。交换时请当面说一句喜欢它的理由。',participationMode:'自带小卡参加',requirements:'请自备 1 至 3 张小卡。',rules:'不接受转卖和二次转赠。',target:'activities',url:'',guestIds:[]},
    {id:'pa4',preset:'guest',activityType:'guest',title:'签名小卡抽选',meta:'茶桌区 · 15:30 开始',text:'白雪带来的手绘签名小卡，抽中就能带走。',detail:'凭入场号码牌抽选，共 10 张，每人最多中一张。',participationMode:'凭号码牌抽选',requirements:'请保管好入场时领取的号码牌。',rules:'抽选结果以现场公布为准。',target:'activities',url:'',guestIds:['g2']}
   ];
-  d.featuredActivities=[{id:'fa1',participationId:'pa1',image:''},{id:'fa2',participationId:'pa2',image:''},{id:'fa3',participationId:'pa3',image:''}];
+  delete d.featuredActivities;
   d.schedule=[
    {id:'s1',day:'DAY 1',time:'13:30',endTime:'14:00',title:'入场与领茶点',stage:'入口',category:'入场',detail:'核对名字，领取号码牌、饮品和茶点。',guestIds:[],registrationUrl:''},
    {id:'s2',day:'DAY 1',time:'14:00',endTime:'15:00',title:'自由茶话',stage:'茶桌区',category:'交流',detail:'主持开场，自由聊天。',guestIds:['g1'],registrationUrl:''},
