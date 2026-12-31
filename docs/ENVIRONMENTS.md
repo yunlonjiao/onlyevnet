@@ -72,6 +72,7 @@
 - 2026-12-31 07 模板「查看全部活动」按钮在其分区空白中垂直居中：分区底部留白调为 28px，抵消按钮右下 4px 阴影后上下视觉间距均为 24px；从提交 `b64d2117` 部署为 Worker `7.28.63` / Studio `8.54.63`，Worker version `7433903a-d116-4e8d-b829-6214b73e4a07`；回滚版本 `4cf8f6b9-d4c0-4af4-b592-4fc6a43cf99d`，部署前 D1 备份 `Documents/OnlyEvent-backups/2026-12-31/d1-2026-12-31_211242.sql`
 - 2026-12-31 07 模板「怎么过来」交通指南的「导航到场馆」按钮与下方路线图之间增加 12px 间距（原来手机端 0、桌面端 4）；从提交 `a059e989` 部署为 Worker `7.28.64` / Studio `8.54.64`，Worker version `015656f9-36d6-4f3c-a63f-d2159cf098ae`；回滚版本 `7433903a-d116-4e8d-b829-6214b73e4a07`，部署前 D1 备份 `Documents/OnlyEvent-backups/2026-12-31/d1-2026-12-31_211830.sql`
 - 2026-12-31 08 模板首页「应援内容」直接展示全部真实活动（4 项），点击卡片选中左侧「应援内容」而非隐藏的「活动精选」；旧精选封面迁到对应活动；从提交 `5327060c` 部署为 Worker `7.28.65` / Studio `8.54.65`，Worker version `88bb2495-2bc9-459e-b245-a28dd637b202`；回滚版本 `015656f9-36d6-4f3c-a63f-d2159cf098ae`，部署前 D1 备份 `Documents/OnlyEvent-backups/2026-12-31/d1-2026-12-31_213848.sql`
+- 2026-12-31 08 模板活动详情采用 06 的 `7894ba8c-cb62-4d36-8497-6e20b321ec2a` 布局操作：桌面和手机均为全宽 16:9 横图在上、文字在下，无图卡片保持整行文字；从提交 `72082177` 部署为 Worker `7.28.66` / Studio `8.54.66`，Worker version `53205b10-effd-4d05-8ffe-257ef6b33d68`；回滚版本 `88bb2495-2bc9-459e-b245-a28dd637b202`，部署前 D1 备份 `Documents/OnlyEvent-backups/2026-12-31/d1-2026-12-31_214757.sql`
 - 2026-12-28 已从统一干净基线部署；当前生产包含 Cookie-only 会话、page-only 默认、唯一媒体引用模型与清理器
 - 旧 v0 D1 已备份到 `Documents/OnlyEvent-backups/2026-12-28-pre-v1-production/`；旧 R2 `convention-publisher-sites` 保留但不再被 Worker 读取
 - 旧 v0 迁移、v0 发布门、旧 staging 配置和补偿工具已移出当前源码树，归档在 `Documents/OnlyEvent-archive/2026-12-28-v0-retired/`；不再维护旧版双轨
