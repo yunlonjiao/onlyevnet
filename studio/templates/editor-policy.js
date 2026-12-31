@@ -14,7 +14,6 @@ function frameRatio(ratio, ratioLabel, width = 1600) {
 
 export function activityImageFormat(id, featured, viewportWidth = 1600) {
   if (id === '07-tea-party') {
-    if (!featured && viewportWidth > 820) return frameRatio(4/5,'活动宣传图 · 与桌面展示框比例一致（4:5）',1000);
     return {ratio:1,ratioLabel:'裁剪框可移动 · 比例 1:1',width:1000,height:1000};
   }
   if (!featured && id === '06-band-live') return {ratio:2/3,ratioLabel:'裁剪框可移动 · 比例 2:3',width:1000,height:1500};

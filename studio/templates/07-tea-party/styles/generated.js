@@ -394,13 +394,9 @@ export const style=`
 /* Desktop members: two wide cards per row; mobile keeps auto/single column. */
 @media(min-width:821px){.tp-site #guests .guest-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 
-/* 07 activity detail: make the inner media button and the image itself share the circular square. */
-.tp-site .tp-activity-visual .activity-feature-media{position:absolute;inset:0;display:block;width:240px;height:240px;aspect-ratio:1;border-radius:50%;overflow:hidden;clip-path:circle(50% at 50% 50%)}
-.tp-site .tp-activity-visual .activity-feature-media img{position:absolute;inset:0;display:block;width:100%;height:100%;max-width:none;max-height:none;aspect-ratio:1;object-fit:cover;border-radius:50%;clip-path:circle(50% at 50% 50%)}
-
-/* The activity media button itself must be a 240px square, not a 300px-tall ellipse. */
-.tp-site .activity-feature-media{position:relative;display:block;width:240px;height:240px;max-width:100%;aspect-ratio:1;border-radius:50%;overflow:hidden;clip-path:circle(50% at 50% 50%)}
-.tp-site .activity-feature-media img{position:absolute;inset:0;display:block;width:100%;height:100%;max-width:none;max-height:none;object-fit:cover;border-radius:50%;clip-path:circle(50% at 50% 50%)}
+/* 07 activity detail: beat the shared #activities 300px media height lock so the crop stays circular. */
+.tp-site #activities .tp-activity-visual .activity-feature-media{position:absolute;inset:0;display:block;width:240px;height:240px;min-height:0;max-height:none;aspect-ratio:1;border:0;border-radius:50%;overflow:hidden;clip-path:circle(50% at 50% 50%)}
+.tp-site #activities .tp-activity-visual .activity-feature-media img{position:absolute;inset:0;display:block;width:100%;height:100%;min-height:0;max-height:none;max-width:none;aspect-ratio:1;object-fit:cover;border-radius:0}
 `;
 export const visualBody=`<div class="loader" id="loader"><div class="gate" role="button" tabindex="0" aria-label="点击纪念票进入活动网站"><section class="ticket-half left"><div class="entry-photo" aria-label="活动KV"></div></section><aside class="ticket-half right"><div class="entry-ticket-label">MEMORIAL TICKET</div><div class="entry-ticket-title">BILIBILI ONLY</div><div class="entry-ticket-subtitle"></div><div class="entry-ticket-meta"><div class="entry-ticket-date-wrap"><span>DATE</span><b class="entry-ticket-date">2030.01.01</b></div><div class="entry-ticket-time-wrap"><span>TIME</span><b class="entry-ticket-time"></b></div><div class="entry-ticket-location-wrap"><span>PLACE</span><b class="entry-ticket-location">杭州</b></div></div><div class="stub-barcode" aria-hidden="true"></div><div class="stub-code"><span class="entry-serial stub-number">NO. 048271</span></div></aside></div><button class="skip" id="skip">跳过动画 →</button></div>
 <header class="nav"><div class="wrap"><a class="brand" href="#top" data-oe-field="eventName" contenteditable="false">BILIBILI ONLY</a><nav class="links"><a href="#top" data-page-link="home">首页</a><a href="#booths" data-target-mode="page" data-page-link="booths">摊位</a><a href="#activities" data-target-mode="page" data-page-link="activities">活动</a><a href="#guests" data-target-mode="page" data-page-link="guests">嘉宾</a><a href="#guide" data-target-mode="page" data-page-link="guide">观展指南</a></nav><a class="btn ticket-purchase-link" data-ticket-settings href="#" target="_blank" rel="noopener">前往购票平台 ↗</a></div></header>
