@@ -19,6 +19,13 @@ export function bindHistoryRestore({
     const previous=selection;
     const fieldPath=document.querySelector('#fieldInput')?.dataset.path;
     replace(next);
+    const state=getState();
+    document.querySelectorAll('#inspector [data-sync-path]').forEach(el=>{
+      if(!('value' in el))return;
+      const value=String(el.dataset.syncPath||'').split('.').reduce((o,k)=>o?.[/^\d+$/.test(k)?Number(k):k],state);
+      if(el.type==='checkbox')el.checked=!!value;
+      else el.value=value==null?'':String(value);
+    });
     renderCustomPageRows();
     if(fieldPath){openFieldInspector(fieldPath);return;}
     const page=getPage();
