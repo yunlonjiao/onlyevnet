@@ -249,7 +249,9 @@ export const style=`
 .bl-site .bl-activity{border:2px solid var(--bl-ink);background:#fffdf5;margin-bottom:16px;box-shadow:none}
 .bl-site .bl-activity>header{display:flex;gap:12px;align-items:center;padding:8px 16px;background:var(--bl-ink);color:#fff;font-weight:900;letter-spacing:.14em;font-size:12px}
 .bl-site .bl-activity>header span{color:var(--bl-yellow);font-family:Impact,sans-serif;font-size:18px;letter-spacing:.06em}
-.bl-site .bl-activity-body{display:grid;grid-template-columns:200px minmax(0,1fr);gap:18px;padding:18px}
+.bl-site .bl-activity-body{display:grid;grid-template-columns:minmax(0,1fr) 200px;gap:18px;padding:18px}
+.bl-site .bl-activity-copy{grid-column:1;grid-row:1}
+.bl-site .bl-activity-visual{grid-column:2;grid-row:1}
 .bl-site .bl-activity-visual:empty{display:none}.bl-site .bl-activity-body:has(.bl-activity-visual:empty){grid-template-columns:1fr}
 .bl-site .bl-activity-visual img{width:100%;display:block;filter:none}
 .bl-site .bl-activity h3{margin:0 0 8px;font-size:22px;font-weight:900}
@@ -310,9 +312,11 @@ export const style=`
  .bl-site .lineup-card{grid-template-columns:64px minmax(0,1fr);gap:14px}.bl-site .lineup-img{width:64px;height:64px}.bl-site .lineup-card small{display:none}
  .bl-site .timeline-row{grid-template-columns:104px minmax(0,1fr)}.bl-site .timeline-row time{font-size:20px}.bl-site .timeline-row b{font-size:16px}
  .bl-site .bl-set{grid-template-columns:1fr}.bl-site .bl-set-time{flex-direction:row;align-items:baseline;gap:10px}
- .bl-site .bl-activity-body{grid-template-columns:1fr}
+  .bl-site .bl-activity-body{grid-template-columns:1fr}
+  .bl-site .bl-activity-copy,.bl-site .bl-activity-visual{grid-column:auto;grid-row:auto}
  .bl-site .bl-band{grid-template-columns:100px minmax(0,1fr)}.bl-site .bl-update{grid-template-columns:64px minmax(0,1fr)}.bl-site .bl-update i{display:none}
-}`;
+}
+`;
 export const visualBody=`<div class="loader" id="loader"><div class="gate" role="button" tabindex="0" aria-label="点击纪念票进入活动网站"><section class="ticket-half left"><div class="entry-photo" aria-label="活动KV"></div></section><aside class="ticket-half right"><div class="entry-ticket-label">MEMORIAL TICKET</div><div class="entry-ticket-title">BILIBILI ONLY</div><div class="entry-ticket-subtitle"></div><div class="entry-ticket-meta"><div class="entry-ticket-date-wrap"><span>DATE</span><b class="entry-ticket-date">2030.01.01</b></div><div class="entry-ticket-time-wrap"><span>TIME</span><b class="entry-ticket-time"></b></div><div class="entry-ticket-location-wrap"><span>PLACE</span><b class="entry-ticket-location">杭州</b></div></div><div class="stub-barcode" aria-hidden="true"></div><div class="stub-code"><span class="entry-serial stub-number">NO. 048271</span></div></aside></div><button class="skip" id="skip">跳过动画 →</button></div>
 <header class="nav"><div class="wrap"><a class="brand" href="#top" data-oe-field="eventName" contenteditable="false">BILIBILI ONLY</a><nav class="links"><a href="#top" data-page-link="home">首页</a><a href="#booths" data-target-mode="page" data-page-link="booths">摊位</a><a href="#activities" data-target-mode="page" data-page-link="activities">活动</a><a href="#guests" data-target-mode="page" data-page-link="guests">嘉宾</a><a href="#guide" data-target-mode="page" data-page-link="guide">观展指南</a></nav><a class="btn ticket-purchase-link" data-ticket-settings href="#" target="_blank" rel="noopener">前往购票平台 ↗</a></div></header>
 <main id="top">
