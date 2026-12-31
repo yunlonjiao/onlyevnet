@@ -20,6 +20,7 @@
 .tp-menu #participation .featured-activity-copy h3,.tp-menu #participation .featured-activity-copy b{font-size:17px}
 .tp-menu .tp-agenda-body,.tp-menu .tp-activity,.tp-menu .tp-guest{box-shadow:none}
 .tp-site .footer{margin-top:40px}
+html[data-oe-template="07-tea-party"] #guide .tp-rule-card .guide-venue-nav.btn{margin-bottom:12px}
 .tp-site.tp-tight-nav .nav .links{width:auto;gap:2px;justify-content:center}
 .tp-site.tp-tight-nav .nav .links>a,.tp-site.tp-tight-nav .nav .links>button{flex:0 0 auto;min-width:0;width:auto;padding:0 6px;margin:0 -7px;display:inline-flex;align-items:center;justify-content:center}
 .tp-site.tp-nav-tall .nav{padding-top:18px;padding-bottom:18px}
