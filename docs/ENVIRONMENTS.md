@@ -61,6 +61,7 @@
 - 2026-12-31 06 模板手机首屏：移除会截短 hero 外层高度但保留 4:5 图片子元素的 max-height，修复图片盖住 TODAY'S EVENT 等文字和异常空白；从提交 `cd4557f5` 部署为 Worker `7.28.52` / Studio `8.54.52`，Worker version `ffc3555a-43a5-4c41-937b-a61000da05e8`；回滚版本 `8b545e78-b403-446e-a2c1-afb4ff249dda`，部署前 D1 备份 `Documents/OnlyEvent-backups/2026-12-31/d1-2026-12-31_160330.sql`
 - 2026-12-31 06 模板滚动公告双端圆角统一：桌面预览框右上圆角不再裁切滚动条；从提交 `4ee23693` 部署为 Worker `7.28.53` / Studio `8.54.53`，Worker version `c0e41a92-93f7-4ffe-ac91-4e3ea4d365b9`；回滚版本 `ffc3555a-43a5-4c41-937b-a61000da05e8`，部署前 D1 备份 `Documents/OnlyEvent-backups/2026-12-31/d1-2026-12-31_161001.sql`
 - 2026-12-31 06 模板桌面版现场企划活动卡与手机一致：有图时 16:9 横图在上、文字在下，无图保持整行文字；从提交 `4a80bc7a` 部署为 Worker `7.28.54` / Studio `8.54.54`，Worker version `7894ba8c-cb62-4d36-8497-6e20b321ec2a`；回滚版本 `c0e41a92-93f7-4ffe-ac91-4e3ea4d365b9`，部署前 D1 备份 `Documents/OnlyEvent-backups/2026-12-31/d1-2026-12-31_161543.sql`
+- 2026-12-31 06 模板手机首屏只保留与桌面一致的右上黄色胶带；从提交 `954bb69d` 部署为 Worker `7.28.55` / Studio `8.54.55`，Worker version `bd02a32c-a4de-4475-9ebd-71c2bd4e6f5d`；回滚版本 `7894ba8c-cb62-4d36-8497-6e20b321ec2a`，部署前 D1 备份 `Documents/OnlyEvent-backups/2026-12-31/d1-2026-12-31_161936.sql`
 - 2026-12-28 已从统一干净基线部署；当前生产包含 Cookie-only 会话、page-only 默认、唯一媒体引用模型与清理器
 - 旧 v0 D1 已备份到 `Documents/OnlyEvent-backups/2026-12-28-pre-v1-production/`；旧 R2 `convention-publisher-sites` 保留但不再被 Worker 读取
 - 旧 v0 迁移、v0 发布门、旧 staging 配置和补偿工具已移出当前源码树，归档在 `Documents/OnlyEvent-archive/2026-12-28-v0-retired/`；不再维护旧版双轨
