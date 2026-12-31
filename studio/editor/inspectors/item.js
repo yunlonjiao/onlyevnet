@@ -5,6 +5,7 @@ function open(collection,index){
  const state=getState();
   setLast(collection,index);
  const meta=collectionMeta[collection],arr=collectionArray(collection),item=arr?.[index];if(!meta||!item)return;
+ const inspectorKind=contentManagerMeta[collection]?.title||meta.title;
  const count=arr.length;
  const isLong=isItemLongField;
  let inspectorFields=collection==='participation'?participationInspectorFields(item,state.templateId):meta.fields;
@@ -12,11 +13,11 @@ function open(collection,index){
  const {media,guideMedia}=itemMediaPanels(collection,index,item,esc);
  const itemTitle=contentManagerMeta[collection]?.item?.(item,index)?.[0]||meta.title;
  const itemActions=itemActionsHtml(collection);
- setInspector('内容',meta.title+' · '+itemTitle,itemInspectorHeadHtml(index,count)+'<div class="item-fields">'+itemFieldsHtml(inspectorFields,item,esc,isLong)+'</div>'+media+guideMedia+extraInspector(collection,index,item)+itemActions);
+ setInspector('内容',inspectorKind+' · '+itemTitle,itemInspectorHeadHtml(index,count)+'<div class="item-fields">'+itemFieldsHtml(inspectorFields,item,esc,isLong)+'</div>'+media+guideMedia+extraInspector(collection,index,item)+itemActions);
  inspector.querySelectorAll('textarea').forEach(fitTextarea);
  const syncItemIdentity=()=>{
   const [title='',subtitle='']=contentManagerMeta[collection]?.item?.(item,index)||[];
-  const headerTitle=meta.title+' · '+(title||meta.title);
+  const headerTitle=(contentManagerMeta[collection]?.title||meta.title)+' · '+(title||meta.title);
   const header=inspector.querySelector('.inspector-header b');
   if(header&&header.textContent!==headerTitle){header.textContent=headerTitle;inspector.dispatchEvent(new CustomEvent('oe-inspector-title-change',{bubbles:true,detail:headerTitle}))}
   const row=document.querySelector('#contentListPanel [data-open-item="'+index+'"]');

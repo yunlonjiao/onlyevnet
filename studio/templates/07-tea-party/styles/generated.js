@@ -136,7 +136,9 @@ export const navFix=`@media(max-width:820px){.tp-site .nav .links a,.tp-site .na
 html body .tp-site .nav .links{justify-content:center;margin-left:0;margin-right:0}
 
 /* mobile-fixes-tea relocation: same rules now owned by template07 final nav layer */
-@media(max-width:820px){.tp-site .nav{height:auto;padding:14px 0 0;background:#fffdf8;border-bottom:3px solid var(--tp-brown)}.tp-site .nav .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:8px 18px;height:auto}.tp-site .nav .brand{margin:0 auto;flex:0 0 auto;max-width:72%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.tp-site .nav .links{position:static;left:auto;transform:none;order:3;flex:1 1 100%;width:100%;display:flex;justify-content:center;gap:0;margin:0;white-space:normal;overflow:auto;border-top:1px solid var(--tp-line);border-radius:0;padding:0}.tp-site .nav .links a{padding:12px 16px;font-size:12px}}`;
+@media(max-width:820px){.tp-site .nav{height:auto;padding:14px 0 0;background:#fffdf8;border-bottom:3px solid var(--tp-brown)}.tp-site .nav .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:8px 18px;height:auto}.tp-site .nav .brand{margin:0 auto;flex:0 0 auto;max-width:72%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.tp-site .nav .links{position:static;left:auto;transform:none;order:3;flex:1 1 100%;width:100%;display:flex;justify-content:center;gap:0;margin:0;white-space:normal;overflow:auto;border-top:1px solid var(--tp-line);border-radius:0;padding:0}.tp-site .nav .links a{padding:12px 16px;font-size:12px}}
+@media(max-width:820px){.tp-site .nav .brand a{display:block;width:fit-content;max-width:100%;height:44px;line-height:44px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}}
+`;
 export const ownStyle=`
 
 .tp-map-box{position:relative;min-height:0;aspect-ratio:16/9;display:flex;align-items:center;justify-content:center}

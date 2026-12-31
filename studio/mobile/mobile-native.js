@@ -20,8 +20,8 @@ import {setModeCommand} from '../shared/editor-messages.js';
         <button type="button" class="mn-back" data-mn-back aria-label="返回">←</button>
         <div class="mn-title"><b data-mn-title>编辑内容</b></div>
         <div class="mn-actions">
-          <button type="button" class="mn-history" data-mn-undo aria-label="撤销" title="撤销" disabled>↶</button>
-          <button type="button" class="mn-history" data-mn-redo aria-label="重做" title="重做" disabled>↷</button>
+          <button type="button" class="mn-history" data-mn-undo aria-label="撤销" title="撤销" disabled>撤销</button>
+          <button type="button" class="mn-history" data-mn-redo aria-label="重做" title="重做" disabled>重做</button>
           <button type="button" data-mn-preview>预览</button>
           <button type="button" class="primary" data-mn-publish>发布</button>
         </div>

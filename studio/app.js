@@ -132,7 +132,7 @@ function customPageByKey(key){return findCustomPage(state.customPages||[],key)}
 function pageLabel(key){return pageLabelFor(key,state.customPages||[],moduleLabels)}
 function customPageIndex(id){return pageIndexFor(state.customPages||[],id)}
 
-const contentManagerMeta=createContentManagerMeta({getState:()=>state,pageLabel,guideLabelText});
+const contentManagerMeta=createContentManagerMeta({getState:()=>state,pageLabel,guideLabelText,getParticipationTitle:()=>pageContentItems({page:currentPage,state,template:activeTemplate,desktop:window.matchMedia('(min-width:821px)').matches,config:PAGE_CONTENT_CONFIG}).find(x=>x.collection==='participation')?.label||'活动'});
 
 function guideLabelText(){return guideLabelFor(activeTemplate?.id||'')}
 function collectionStudioPage(collection){return collectionStudioPageFor(collection,{currentPage,templateId:activeTemplate.id,template:activeTemplate})}

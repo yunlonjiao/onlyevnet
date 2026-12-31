@@ -1,5 +1,5 @@
-export function createContentManagerMeta({getState,pageLabel,guideLabelText}){
- return {
+export function createContentManagerMeta({getState,pageLabel,guideLabelText,getParticipationTitle}){
+ const meta={
  ribbonItems:{title:'滚动公告',empty:'还没有滚动公告',item:(x,i)=>[x.text||('公告 '+(i+1)),'']},
  explore:{title:'继续探索',empty:'还没有探索入口',item:(x,i)=>[x.label||('入口 '+(i+1)),pageLabel(x.target)]},
  tickets:{title:'票务',empty:'还没有票种',item:(x,i)=>[x.name||('票种 '+(i+1)),x.price||'']},
@@ -12,5 +12,7 @@ export function createContentManagerMeta({getState,pageLabel,guideLabelText}){
  updates:{title:'重要更新',empty:'还没有重要更新',item:(x,i)=>[x.title||('更新 '+(i+1)),x.date||'']},
  socialLinks:{title:'社群入口',empty:'还没有社群入口',item:(x,i)=>[x.label||('入口 '+(i+1)),x.url?'已设置链接':'未设置链接']},
  sponsors:{title:'赞助支持',empty:'还没有赞助信息',item:(x,i)=>[x.name||('赞助 '+(i+1)),x.level||'']}
-};
+ };
+ Object.defineProperty(meta.participation,'title',{enumerable:true,configurable:true,get:()=>getParticipationTitle?.()||'活动'});
+ return meta;
 }
