@@ -558,3 +558,9 @@ Note: `/health` shows the Worker (API) version, e.g. 7.27.x; the editor has its 
 - Pre-deploy D1 backup: `C:\Users\32224\Documents\OnlyEvent-backups\2026-12-31\d1-2026-12-31_211242.sql` (211 INSERT rows, 171 KB); wrapper deploy and live verification passed.
 - `.featured-all-link` is horizontally centered via auto margins; vertically it had 24px above from `margin-top` but section bottom padding was 6px mobile / 10px desktop, and the pill's 4px bottom shadow made the bottom look tighter. Added `.tp-menu #participation{padding-bottom:28px}` so visual whitespace (including the 4px shadow) is 24px above and 24px below on both layouts.
 - Verified 390: button centerX 195 = section centerX 195; gapAbove 24, gapBelowBorder 28, gapBelowShadow 24; 1440: centerX 590 = section centerX 590; same gaps. Console error and pageerror 0.
+
+## Deployment log — 2026-12-31 template 07 guide nav button spacing
+- Commit `a059e989` deployed as Worker `7.28.64` / Studio `8.54.64+ac952006c58e`; Worker version `015656f9-36d6-4f3c-a63f-d2159cf098ae`, rollback `7433903a-d116-4e8d-b829-6214b73e4a07`.
+- Pre-deploy D1 backup: `C:\Users\32224\Documents\OnlyEvent-backups\2026-12-31\d1-2026-12-31_211830.sql` (211 INSERT rows, 171 KB); wrapper deploy and live verification passed.
+- In 07's 怎么过来 traffic guide, the image follows the text card; shared guide CSS zeroed the button bottom margin at mobile (gap to image 0) and left 4px desktop. Added scoped `html[data-oe-template="07-tea-party"] #guide .tp-rule-card .guide-venue-nav.btn{margin-bottom:12px}` so the button has breathing room above the image.
+- Verified with guide image fixture at 390 and 1440: button bottom 593.2 / image top 605.2 on mobile and 541.5 / 553.5 desktop → 12px gap both; computed margin bottom 12px. Console error and pageerror 0.

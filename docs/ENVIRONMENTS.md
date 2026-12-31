@@ -70,6 +70,7 @@
 - 2026-12-31 07 模板场地图统一为 16:9：裁剪框与展示框都改为 16:9，移除旧的 860:220 细长比例；从提交 `09bcff66` 部署为 Worker `7.28.61` / Studio `8.54.61`，Worker version `35ecc045-6da2-4c40-93aa-f451e742994c`；回滚版本 `bd198bfc-c7bd-4c69-8396-66c8523fba26`，部署前 D1 备份 `Documents/OnlyEvent-backups/2026-12-31/d1-2026-12-31_203531.sql`
 - 2026-12-31 07 模板手机端茶会通知上下留白统一为 28px（标题到公告列表与列表到分区底边）；从提交 `ace2ab89` 部署为 Worker `7.28.62` / Studio `8.54.62`，Worker version `4cf8f6b9-d4c0-4af4-b592-4fc6a43cf99d`；回滚版本 `35ecc045-6da2-4c40-93aa-f451e742994c`，部署前 D1 备份 `Documents/OnlyEvent-backups/2026-12-31/d1-2026-12-31_210928.sql`
 - 2026-12-31 07 模板「查看全部活动」按钮在其分区空白中垂直居中：分区底部留白调为 28px，抵消按钮右下 4px 阴影后上下视觉间距均为 24px；从提交 `b64d2117` 部署为 Worker `7.28.63` / Studio `8.54.63`，Worker version `7433903a-d116-4e8d-b829-6214b73e4a07`；回滚版本 `4cf8f6b9-d4c0-4af4-b592-4fc6a43cf99d`，部署前 D1 备份 `Documents/OnlyEvent-backups/2026-12-31/d1-2026-12-31_211242.sql`
+- 2026-12-31 07 模板「怎么过来」交通指南的「导航到场馆」按钮与下方路线图之间增加 12px 间距（原来手机端 0、桌面端 4）；从提交 `a059e989` 部署为 Worker `7.28.64` / Studio `8.54.64`，Worker version `015656f9-36d6-4f3c-a63f-d2159cf098ae`；回滚版本 `7433903a-d116-4e8d-b829-6214b73e4a07`，部署前 D1 备份 `Documents/OnlyEvent-backups/2026-12-31/d1-2026-12-31_211830.sql`
 - 2026-12-28 已从统一干净基线部署；当前生产包含 Cookie-only 会话、page-only 默认、唯一媒体引用模型与清理器
 - 旧 v0 D1 已备份到 `Documents/OnlyEvent-backups/2026-12-28-pre-v1-production/`；旧 R2 `convention-publisher-sites` 保留但不再被 Worker 读取
 - 旧 v0 迁移、v0 发布门、旧 staging 配置和补偿工具已移出当前源码树，归档在 `Documents/OnlyEvent-archive/2026-12-28-v0-retired/`；不再维护旧版双轨
