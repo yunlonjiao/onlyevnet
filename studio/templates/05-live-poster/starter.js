@@ -3,7 +3,6 @@ export function configureStarter(d) {
   d.socialLinks=[{id:'s1',label:'游客群',note:'活动信息与现场问答',url:''},{id:'s2',label:'B站',note:'PV 与出演公开',url:''},{id:'s3',label:'小红书',note:'返图与攻略',url:''}];
   d.tagline='喜欢的乐队和声优都在台上，来现场听。';
   d.modules={...d.modules,booths:false,sponsors:true,ribbon:false,featuredActivities:false,explore:false,guests:true,activities:true};
-  d.ribbonItems=[{id:'rb1',text:'出演阵容公开'},{id:'rb2',text:'节目表已更新'},{id:'rb3',text:'票务开售中'},{id:'rb4',text:'应援规则见指南'}];
   d.tickets=[
    {id:'t1',name:'一般席',price:'¥280',gift:'入场资格',note:'购买与退票规则以售票平台为准',image:''},
    {id:'t2',name:'前排席',price:'¥480',gift:'入场资格\n前排座位\n纪念票根',note:'限量发售',image:''},

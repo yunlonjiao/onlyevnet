@@ -98,9 +98,11 @@ if(template.id==='07-tea-party'){
  state.featuredActivities=state.featuredActivities.slice(0,3).map((x,i)=>({id:x?.id||('fa'+(i+1)),participationId:x?.participationId||'',image:x?.image||''}));
 }
 state.modules??={};
-for(const k of ['booths','activities','guide','freewalk','itasha','ribbon','guests','community','sponsors']){
+for(const k of ['booths','activities','guide','ribbon','guests','community','sponsors']){
  if(state.modules[k]===undefined)state.modules[k]=template.defaults.modules?.[k]!==false;
 }
+delete state.freewalk;delete state.itasha;delete state.modules.freewalk;delete state.modules.itasha;
+if(state.modules.ribbon===false)delete state.ribbonItems;
 if(!Array.isArray(state.updates))state.updates=structuredClone(template.defaults.updates);
  state.updates=(state.updates||[]).map(item=>({...item,target:item.target||'top'}));
 

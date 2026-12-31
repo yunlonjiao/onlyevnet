@@ -95,9 +95,10 @@ export async function loadStudioBoot(){
     if(next.href!==location.href)history.replaceState(null,'',next.href);
   }
   const dropsHiddenFeatured=activeTemplate.id==='07-tea-party'||(activeTemplate.studioPages?.hiddenContent||[]).includes('featuredActivities');
-  const hadLegacyFeatured=dropsHiddenFeatured&&Object.hasOwn(state,'featuredActivities');
+  const ribbonOff=(state.modules?.ribbon??activeTemplate.defaults?.modules?.ribbon)===false;
+  const hadLegacyHiddenData=(dropsHiddenFeatured&&Object.hasOwn(state,'featuredActivities'))||Object.hasOwn(state,'freewalk')||Object.hasOwn(state,'itasha')||(ribbonOff&&Object.hasOwn(state,'ribbonItems'));
   state=applyLoadedProjectNormalization(state,{activeTemplate,projectId,hasSavedProject,initialProjectName,storagePending,cloudBoot,markLocalDirty,writeJson,STORAGE,uid,customPageLayouts:CUSTOM_PAGE_LAYOUTS});
-  if(hadLegacyFeatured&&!storagePending){
+  if(hadLegacyHiddenData&&!storagePending){
     if(!cloudBoot?.error)markLocalDirty();
     try{await writeProjectState(STORAGE,state)}catch(error){console.warn('[OnlyEvent]','project state not saved',error)}
   }

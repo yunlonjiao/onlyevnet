@@ -54,7 +54,7 @@ export const ipOnlyDefaults={
       {id:'t2',name:'特典票',price:'¥128',gift:'入场资格\n限定徽章\n纪念票根',note:'限量发售',image:''},
       {id:'t3',name:'VIP 票',price:'¥198',gift:'优先入场\n限定礼包\n舞台优先区',note:'赠品内容由主办方填写',image:''}
     ],
-    modules:{ribbon:true,booths:true,activities:true,guide:true,guests:true,freewalk:false,itasha:false,community:true,sponsors:false},
+    modules:{ribbon:true,booths:true,activities:true,guide:true,guests:true,community:true,sponsors:false},
     participation:[
       {id:'pa1',preset:'stage',activityType:'general',title:'舞台活动',meta:'主舞台 · 时间待定',text:'主舞台节目、Talk、表演或特别企划。',detail:'这里填写舞台活动的完整介绍，例如节目内容、出演阵容、流程亮点和观众可以参与的环节。',participationMode:'现场自由观看',requirements:'如有座位区、排队、年龄或入场限制，请在这里填写。',rules:'请听从现场工作人员引导；具体开始时间以当天现场为准。',target:'activities',url:'',guestIds:[]},
       {id:'pa2',preset:'guest',activityType:'guest',title:'嘉宾见面会',meta:'主舞台 · 时间待定',text:'嘉宾见面、访谈、Q&A 与现场互动。',detail:'这里填写嘉宾互动的主题、访谈内容、现场问答或特别环节。',participationMode:'按现场规则入场',requirements:'如设置内场席位、号码牌或提问征集，可在这里说明。',rules:'请尊重嘉宾与现场秩序；拍照、录像及互动方式以主办方现场规则为准。',target:'activities',url:'',guestIds:[]}
@@ -119,16 +119,6 @@ export const ipOnlyDefaults={
         {id:'gd5',preset:'safety',title:'安全与禁止事项',label:'SAFETY',text:'禁止携带枪支、管制刀具、易燃易爆品、有毒危险品及场馆明确禁止的其他物品入场。\n请勿堵塞消防通道、紧急出口和主要通行区域，不攀爬场馆设施，不进行可能影响他人安全的危险动作。\n请妥善保管手机、钱包、证件、相机等个人物品。\n如发生身体不适、人员走失、物品遗失或其他紧急情况，请及时联系附近 Staff 或前往【医疗点 / 服务台】。\n紧急联系电话 / Staff 联系方式：【填写】。'}
       ]
     },
-    freewalk:{
-      title:'COS自由行',
-      text:'自由行报名、集合方式与参与规则由主办方填写。',
-      image:''
-    },
-    itasha:{
-      title:'痛车展示',
-      text:'痛车报名、展示区域与现场规则由主办方填写。',
-      image:''
-    }
   };
 
 export function createIpOnlyDefaults(){
