@@ -16,7 +16,7 @@ export function createSaveController({
       if (requested !== revision) return false;
       syncAdminProject();
       onSaved(storage);
-      saveStateEl.textContent = storage === 'indexeddb' ? '已保存到本机大存储' : '已保存';
+      saveStateEl.textContent = '已保存';
       savedRevision = requested;
       scheduleCloudSync();
       return true;

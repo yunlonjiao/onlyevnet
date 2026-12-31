@@ -345,6 +345,7 @@ async function spillProjectDraftsToIdb(){
     if(raw==null)continue;
     try{
       const value=JSON.parse(raw);
+      if(await idbRead(key)!=null)continue;
       await idbWrite(key,value);
       localStorage.removeItem(key);
       moved++;
@@ -560,6 +561,7 @@ $('#collectExport').onclick=()=>collection.exportCsv();
 function authSetMessage(id,text,type=''){auth.setMessage(id,text,type)}
 function authNetworkMessage(err){return auth.networkMessage(err)}
 auth.boot();
+spillProjectDraftsToIdb().then(moved=>{if(moved)console.info('[OnlyEvent] moved '+moved+' project draft(s) from localStorage to IndexedDB')}).catch(error=>console.warn('[OnlyEvent] local draft migration failed',error));
 
 /* ---- feedback ---- */
 $('#feedbackBtn').onclick=()=>{$('#feedbackText').value='';$('#feedbackMessage').textContent='';$('#feedbackDialog').showModal()};

@@ -153,23 +153,24 @@ const MAX_LOCAL_CHARS = 4.5 * 1024 * 1024;
 export async function writeProjectState(key, state, writeLarge = idbWrite, pending = null) {
   const text = JSON.stringify(state);
   const tooLarge = text.length > MAX_LOCAL_CHARS;
-  if (!tooLarge) {
-    try {
-      localStorage.setItem(key, text);
-      idbRemove(key).catch(() => {});
-      return 'local';
-    } catch {
-      // Other projects can already occupy the browser's local storage quota.
-    }
-  }
   try {
     await writeLarge(key, state, pending);
+    try { localStorage.removeItem(key); } catch (error) { console.warn('[OnlyEvent]', error); }
+    return 'indexeddb';
   } catch (error) {
+    // Keep a last-resort fallback only when the browser cannot use IndexedDB.
+    if (!tooLarge) {
+      try {
+        localStorage.setItem(key, text);
+        idbRemove(key).catch(() => {});
+        return 'local';
+      } catch (localError) {
+        console.warn('[OnlyEvent] local draft fallback failed', localError);
+      }
+    }
     if (tooLarge) throw Object.assign(new Error('LOCAL_STORAGE_TOO_LARGE'), {
       size:text.length, limit:MAX_LOCAL_CHARS, cause:error
     });
     throw error;
   }
-  localStorage.removeItem(key);
-  return 'indexeddb';
 }
