@@ -693,3 +693,8 @@ Note: `/health` shows the Worker (API) version, e.g. 7.27.x; the editor has its 
 - `.87` regression found same stale inspector on venue map: upload `oe-red.png`→ crop→cloud venueMap.image 39d95640… webp; remove→empty; undo→cloud URL restored but inspector still显示＋上传/#replaceImage with no #removeImage. `.87` only handled [data-hero-image]; map panel is `#addMoreMap` opened via openImageInspector('venueMap.image').
 - `.88` commit `aa6dbfa1`: pass openImageInspector into bindHistoryRestore and if current inspector has #addMoreMap, reopen venueMap.image after state restore. Worker7.28.88/Studio8.54.88, version80fd4bf5-8434-4eb6-b2b1-116d0740d257, rollback8b48380e…, backup d1-2027-01-01_123552.sql.
 - `.88` regression: remove→cloud empty; undo→same map URL restored and inspector shows removeImage/addMoreMap; remove again→empty, save云端已同步,0errors. Original map left empty, public site not republished for test.
+
+## Deployment log — 2027-01-01 generic last-image inspector undo refresh (.89)
+- `.89` commit `336ae130`: collect last open image path in createCollectionMediaActions.openImageInspector; pass getter to bindHistoryRestore. For current #replaceImage panels after undo, reopen via openImageInspector(currentImageInspectorPath()); keep hero data-hero-image branch. This replaces map-only special case with generic path handling for common image inspector.
+- Worker7.28.89/Studio8.54.89, version e3eefc4e-dd78-4cdc-b86e-bb1e4308c0f4, rollback80fd4bf5…, backup d1-2027-01-01_123937.sql.
+- Regression: map upload7c978a1c…→remove→undo restores URL and inspector shows #removeImage/#addMoreMap via tracked path; cleanup removes map back to empty, save synced,0errors. Other common image slot types not individually UI-tested.

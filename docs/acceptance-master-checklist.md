@@ -1,6 +1,6 @@
 # OnlyEvent 全量验收覆盖账
 
-- 全量验收继续中：最近已部署 Worker `7.28.88` / Studio `8.54.88`（`.81/.82` 项目名、`.83` admin并发、`.84–.86` 带图完整包导入、`.87/.88` 撤销后主视觉/场地图inspector重绘；见 `docs/acceptance-map-undo-088.md`）。下表旧行仍保留原范围；新增行见 0.54–0.89。
+- 全量验收继续中：最近已部署 Worker `7.28.89` / Studio `8.54.89`（`.81/.82` 项目名、`.83` admin并发、`.84–.86` 带图完整包导入、`.87/.88` 撤销后主视觉/场地图inspector重绘、`.89` 通用图片path记录/重开；见 `docs/acceptance-generic-image-inspector-undo-089.md`）。下表旧行仍保留原范围；新增行见 0.54–0.90。
 - 状态标记：`完成`、`部分`、`未开始`、`受阻/待确认`。
 - “完成”只表示下表写的那个范围完成，不代表整层完成。
 
@@ -97,6 +97,7 @@
 | 0.87 | 购票链接点击热度 + 临时URL设置/恢复 | Studio票务购票平台设临时同源ticketUrl→云端确认→更新网站→普通UA公开票务点击→查stats→清空再更新 | 完成（该范围） | 首次冲突「云端有更新，已暂停同步」无PUT；重载后PUTconfig200/同步、PUTsites200；公开ticket链接2→点击后track POST×2=200，stats.clicks.ticket views1、total9；清空再发布后可见链接0；跨日/重复点击>1未测 |
 | 0.88 | 主视觉上传→移除→撤销后 inspector 不重绘缺陷（.87） | 原件Studio上传PNG→移除→撤销；发现cloud已恢复但panel仍尚未设置/无移除；修restore重开图片inspector后再次完整回归 | 完成（该缺陷/hero图片panel） | `.86`复现cloud hero恢复但panel陈旧；`.87`提交`c2079749`，Worker version `8b48380e…`；回归撤销后panel显示移除/可再清理，cloud hero同URL恢复再移除回空，0错误；其它banner/集合图片undo未逐一测 |
 | 0.89 | 场地图上传→移除→撤销后 inspector 同类不重绘缺陷（.88） | `.87`原件Studio场地图上传→移除→撤销；cloud map恢复但panel仍＋上传；修后回归再移除清理 | 完成（该缺陷/venueMap图片panel） | `.87`复现map 39d95640…恢复但#removeImage消失；`.88`提交`aa6dbfa1`，Worker version `80fd4bf5…`；回归撤销后panel重新显示移除#removeImage，cloud map同URL，再移除空，0错误；其它图片槽位未逐一测 |
+| 0.90 | 通用图片inspector撤销重绘收敛（.89） | collectionMedia记录lastImageInspectorPath；history restore对任意#replaceImage面板按记录path重开；map真实回归 | 完成（机制及map代表） | `.89`提交`336ae130`，version e3eefc4e…；map上传7c978a1c…→移除→撤销cloud恢复同URL且panel重现移除/#removeImage/#addMoreMap→清理回空，0错误；guide/票券/嘉宾/制品等未逐一手测（同一path代码路径） |
 
 ## 1. 六套固定测试资料（S01–S06）
 
