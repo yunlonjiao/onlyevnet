@@ -20,6 +20,8 @@
 > **带图报名已补测：** 匿名PNG上传自动转WebP（520bytes image/webp），报名条目缩略图可打开，根域/游客域GET200；CSV图片列输出内部媒体路径；已删除测试报名表。仍剩必填图/非法文件/孤儿媒体/删除回收、收集带图、product/ticket点击、跨日统计、带图完整包等。
 >
 > **带图完整项目包已补测并修3层缺陷（`.84–.86`）：** 先给副本Studio上传PNG并导出79,610-byte ZIP（manifest/内嵌3492-byte WebP hash一致）。真实导入暴露：渲染dedupe按metadata误吞4新副本→`.84`只按稳定ID去重；sync未注入uploadCloudImage导致inline data URL保存云端→`.85`注入；replaceInlineImages的`fetch(dataURL)`被CSP connect-src阻止→`.86`用atob构造Blob。最终同一ZIP导入：8本地卡→reload自动4 POST项目+1 POST upload+4 PUT config；hero转https媒体URL、GET200 image/webp3492 bytes且sha256与归档内嵌一致，字段保真，0warning/pageerror；已清理导入副本回到原4。未测多图/其他图片格式/导入后重发布的页面实际显示。
+>
+> **收集带图与公开更新已补测：** 匿名提交D含logo+制品图→2×collect/image201、最终201；后台Z98通过；booth logo/products.image均webp520且GET200。回Studio「更新网站」PUT sites200；公开摊位页6卡含D Z98，logo/详情制品图均natural800×600可见，0pageerror。未测收集图非法/必填/大文件、关闭态上传、重置后旧媒体、导出图列。
 
 ## A. 风险/数据语义（优先）
 

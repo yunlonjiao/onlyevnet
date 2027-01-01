@@ -1,6 +1,6 @@
 # OnlyEvent 全量验收覆盖账
 
-- 全量验收继续中：最近已部署 Worker `7.28.86` / Studio `8.54.86`（`.81/.82` 项目名、`.83` admin并发、`.84–.86` 带图完整包导入三层修复；见 `docs/acceptance-image-archive-084-086.md`）。下表旧行仍保留原范围；新增行见 0.54–0.78。
+- 全量验收继续中：最近已部署 Worker `7.28.86` / Studio `8.54.86`（`.81/.82` 项目名、`.83` admin并发、`.84–.86` 带图完整包导入三层修复；见 `docs/acceptance-image-archive-084-086.md`）。下表旧行仍保留原范围；新增行见 0.54–0.80。
 - 状态标记：`完成`、`部分`、`未开始`、`受阻/待确认`。
 - “完成”只表示下表写的那个范围完成，不代表整层完成。
 
@@ -86,6 +86,8 @@
 | 0.76 | 带图完整包导出 + 导入后模糊去重缺陷（.84） | 副本Studio上传PNG→裁切确定→云同步；下载ZIP；导入4项目；挂钩localStorage | 完成（导出+去重修复） | ZIP79,610 bytes含project.json+内嵌3492WebP/manifest hash一致；导入先写8→被metadata去重写回4；.84只认稳定身份，导入后8卡保留；见084-086报告 |
 | 0.77 | 导入内嵌图片自动上传未注入（.85） | .84回归后查云端hero=data:image；审createProjectSync注入 | 完成（缺陷修复） | .84云端hero仍4,679字符data URL；.85注入uploadCloudImage；仍因CSP fetch失败抛错，见0.78 |
 | 0.78 | data URL fetch被CSP阻断（.86）+带图完整包最终恢复 | 捕获project-sync warning与CSP；atob解码Blob后重测同一ZIP | 完成（带单图归档） | .86出现POST /api/upload201；4新config完整；hero=https://…webp 113字符，GET200 image/webp3492 bytes，sha256=归档内嵌；字段保真；0warning/error；清理回原4；多图/实际重发布展示未测 |
+| 0.79 | 收集带社团logo/制品图提交→Z98通过→booth图片字段/媒体 | 匿名390真实上传两张PNG并提交D；后台通过；API/config/media检查 | 完成（该链路） | 2×POST image201+最终POST201；D logo/制品image均/ media webp520GET200；booth no Z98/type/intro/products正确；首脚本误判提交提前关导致未送，重试成功后记录 |
+| 0.80 | 收集审批后回Studio更新网站→公开摊位/详情实际显示图片 | Studio「更新网站」PUT site200；游客1440摊位页6卡，点D详情 | 完成（该范围） | 公开卡显示Z98/D/带图社团；D logo natural800×600；detail含图片徽章¥39与制品图natural800×600；0pageerror；A无号发布前提醒真实；关闭态上传/重置媒体未测 |
 
 ## 1. 六套固定测试资料（S01–S06）
 
