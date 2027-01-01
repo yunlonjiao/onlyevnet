@@ -1,6 +1,6 @@
 # OnlyEvent 全量验收覆盖账
 
-- 全量验收继续中：最近已部署 Worker `7.28.89` / Studio `8.54.89`（`.81/.82` 项目名、`.83` admin并发、`.84–.86` 带图完整包导入、`.87/.88` 撤销后主视觉/场地图inspector重绘、`.89` 通用图片path记录/重开；见 `docs/acceptance-generic-image-inspector-undo-089.md`）。下表旧行仍保留原范围；新增行见 0.54–0.94。
+- 全量验收继续中：最近已部署 Worker `7.28.89` / Studio `8.54.89`（`.81/.82` 项目名、`.83` admin并发、`.84–.86` 带图完整包导入、`.87/.88` 撤销后主视觉/场地图inspector重绘、`.89` 通用图片path记录/重开；见 `docs/acceptance-generic-image-inspector-undo-089.md`）。下表旧行仍保留原范围；新增行见 0.54–0.95。
 - 状态标记：`完成`、`部分`、`未开始`、`受阻/待确认`。
 - “完成”只表示下表写的那个范围完成，不代表整层完成。
 
@@ -102,6 +102,7 @@
 | 0.92 | 观展指南item图上传/移除/撤销（非map通用图片槽） | guide页打开交通到达item，真实PNG上传→移除→撤销→再移除清理 | 完成（该槽位） | cloud guide.items[0].image=370d6515…webp→空→撤销恢复同URL且inspector重绘显示移除→再移除空；0错误；票务赠品图item不稳定未判，其它槽位未逐一测 |
 | 0.93 | 多图片完整包导出+导入恢复（1项目2张collect图） | 原件含Dlogo/制品图导出23,245byte ZIP、manifest校验、同context导入→等待→检查两URL→清理 | 完成（该范围） | ZIP manifest/project/2webp520bytes哈希全匹配；alert恢复1项目2图片；reload后2次upload201，新prj_e394…config hasData=false，logo516efc7f…/product758c2acd…均https GET200webp520；0warning/error；新copy purge回1；多项目多图未测 |
 | 0.94 | 转码后仍超过5MB的真实高熵大图拒绝 | 生成15.3MB noise PNG，临时开启原收集表匿名选logo，观察错误/请求；恢复关闭 | 完成（该边界） | 约2.3秒显示「图片转换后仍超过 5MB，请换一张小一点的图片」，无上传请求、0业务错误、未提交；收集恢复open=false entries仍3 A/B/D；验证了客户端转码后大小检查 |
+| 0.95 | 含两张收集图的离线网站ZIP file://独立运行 + 最终清理未发布标识 | 后台下载离线ZIP；manifest/hash/assets相对引用；桌面1440/手机390 file://看D卡/详情图；再次更新网站 | 完成（该范围） | ZIP458,217bytes含index/source/manifest+2assets520，4文件hash匹配；HTML相对assets无remote/data；D卡logo与详情两图natural800×600，0外网/0错误，390无横向溢出；再次PUT sites200卡从有未发布修改→已发布；无新代码部署 |
 
 ## 1. 六套固定测试资料（S01–S06）
 

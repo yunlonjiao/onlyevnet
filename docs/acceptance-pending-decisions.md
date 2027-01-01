@@ -48,6 +48,8 @@
 > **多图片完整包已补测（`.89`）：** 原件含收集D logo/制品图导出23,245-byte ZIP：manifest/project.json+2张520-byte WebP的sha256全部匹配，project.json含两处引用。同context导入提示1项目2图片；reload后新remote prj_e394…出现2次POST upload201，新config D logo=516efc7f…、product=758c2acd…均https WebP520 GET200，hasData:false，字段还原，0warning/pageerror。测后新copy已purge，projects/localStorage回1仅原件。多项目多图/各类格式未测。
 >
 > **转码后仍>5MB已实测：** 15.3MB高熵2200×2200 PNG上传收集logo：约2.3秒提示「图片转换后仍超过5MB，请换一张小一点的图片」，无image上传请求/0错误/未提交。补零小图之所以成功是转码后变小，不矛盾。测后收集恢复关闭，entries3 A/B/D不变；真实大尺寸/损坏图/中断等仍未测。
+>
+> **含图离线归档已补测：** ZIP458,217bytes含index/source/manifest+两collect WebP520，hash全部匹配；HTML相对assets无远程/data。file:// Chromium1440/390 D卡logo/详情两图natural800×600，0外网请求/0错误，390无横向溢出。测完后再次Studio更新网站200，后台「有未发布修改」回到「已发布」，云端/公开站一致；账号仍1原件。
 
 ## A. 风险/数据语义（优先）
 
