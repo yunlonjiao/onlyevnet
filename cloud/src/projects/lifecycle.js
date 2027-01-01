@@ -45,6 +45,7 @@ function duplicatePlan(source){
   cfg.visitorSiteUrl='';
   const name=cleanText((source.name||'活动')+' - 副本',160);
   cfg.eventName=name;
+  cfg.projectName=name;
   return{cfg,name};
 }
 async function insertProjectCopy(env,{user,newId,name,cfg,created}){

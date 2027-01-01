@@ -48,7 +48,7 @@ export function saveDraft(env,p,b,approvalId=null){
 async function persistConfig(env,p,cfg,baseVersion,approvalId=null) {
   const configJson=JSON.stringify(cfg);
   if(new TextEncoder().encode(configJson).byteLength>MAX_PROJECT_CONFIG_BYTES)return json({ok:false,error:'项目数据超过 1.9MB，请把图片上传到云端后再保存'},413);
-  const name=cleanText(cfg.eventName||p.name,160)||p.name;
+  const name=cleanText(cfg.projectName||cfg.eventName||p.name,160)||p.name;
   let updated=now();
   if(Date.parse(updated)<=Date.parse(baseVersion))updated=new Date(Date.parse(baseVersion)+1).toISOString();
   // The public address belongs to the site and may change between draft saves.
