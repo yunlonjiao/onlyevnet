@@ -234,7 +234,7 @@ $('.page-nav')?.addEventListener('click',e=>{
 const historyRestore=bindHistoryRestore({
  undo:$('#undoBtn'),redo:$('#redoBtn'),getState:()=>state,replace:projectStore.replace,
  renderCustomPageRows,getPage:()=>currentPage,customPageByKey,setStudioPage,renderPageContentNav,
- collectionArray,openCollectionManager,openFieldInspector,openImageInspector
+ collectionArray,openCollectionManager,openFieldInspector,openImageInspector,currentImageInspectorPath:collectionMedia.getImageInspectorPath
 });
 $('#backAdminBtn')?.addEventListener('click',async()=>{
  await saveImpl.finish();

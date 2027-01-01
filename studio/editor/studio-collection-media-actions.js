@@ -75,7 +75,9 @@ export function createCollectionMediaActions({
       '<button type="button" class="ghost" id="addMoreMap">+ 添加一张场地地图</button></div>';
   }
 
+  let lastImageInspectorPath='';
   function openImageInspector(path) {
+    lastImageInspectorPath=path;
     if (isTitleInspectorPath(path)) {
       openHeroTitleInspector();
       return;
@@ -119,6 +121,7 @@ export function createCollectionMediaActions({
     mutateItem,
     moreMapsMarkup,
     bindMoreMaps,
-    openImageInspector
+    openImageInspector,
+    getImageInspectorPath:()=>lastImageInspectorPath
   };
 }
