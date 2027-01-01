@@ -31,7 +31,8 @@ export function createCroppedImageStore({
         return variant?{url:uploaded.url,imageThumb}:uploaded.url;
       } catch (err) {
         console.warn('[OnlyEvent image upload]', err);
-        toast('云端上传失败，图片已保存在本机');
+        toast('图片上传失败，原图未更改，请稍后重试');
+        throw err;
       }
     }
     return blobToDataUrl(blob);
