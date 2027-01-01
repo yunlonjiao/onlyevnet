@@ -74,3 +74,12 @@
 - 重新读 `/stats`：今日/累计由5变6；`clicks.booth=[{key:"b1",label:"星屑工房",views:1}]`，product/ticket数组仍空。游客点击热度已真实记账。
 - 另一次带 `?from=direct-test` 访问使统计 total 5、channels新增 direct-test:1（有效渠道token）。之前 Headless 的访问仍不计数，继续符合BOT_UA口径。
 - 仍未造数验证：product/ticket 点击热度（需先进入对应可追踪列表）、跨日重置/北京时间边界、渠道token长度/非法字符拒绝、超过30天后滚动窗口。
+
+## 报名名额/候补真实闭环（同 `.83`，追加）
+
+- admin 新建自定义报名表 `sf_ae969aea4fd74d99b5d4998db14ad5f0`（token `160c5b9201eb45ddb3b7`），在「修改内容」将标题改为「名额候补验收报名」、录取名额=1、勾选「满额后接受候补」保存：POST signups 更新200，config `{admissionLimit:1, allowWaitlist:true}`。原默认三字段昵称/联系方式/上传图片保留。
+- 匿名甲（候补测试甲/wait-a@example.com）提交 → `201 {ok:true,waitlisted:false}`，页面「已提交…」。后台显示共1/待审核1/已录取0 / 1人；查看报名后通过 → 已通过，汇总「已录取1 / 1人，接受候补」。
+- 匿名乙（候补测试乙/wait-b@example.com）提交 → `201 {ok:true,waitlisted:true}`，页面明确「候补报名已提交」。后台查看2条：乙=待审核 · 候补，甲=已通过。乙按钮仍有通过/拒绝/删除。
+- 在已录取1/1时点乙通过：POST 返回 **409**，后台消息「录取名额已满」，乙仍待审核·候补，无错误崩溃。
+- 取消录取甲（200）：甲「已取消」，汇总已录取0 / 1人。再通过乙（200）：乙「已通过 · 原候补」，汇总已录取1 / 1人、接受候补；合计共2份、待审核0。
+- 0 console/pageerror。测试结束后 DELETE 名额报名表200（连带2条报名），GET signups forms=0，后台显示「还没有报名表」；测试记录已清理。带图片报名的候补/审核/导出列仍未验证。
