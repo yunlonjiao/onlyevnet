@@ -6,6 +6,7 @@ register at `/admin/`, create an event, pick a template, edit it in `/studio/`, 
 
 - Live organizer platform: https://onlyevent.cn/admin/
 - Worker + D1 + R2 backend: `cloud/` (`src/worker.js`, `schema.sql`, `wrangler.jsonc`)
+- Acceptance status (frozen 2027-01-01, `.97`): [验收四清单](docs/acceptance-README.md) — decisions, open issues, verified results and accepted limitations.
 
 ## Releasing a change
 
