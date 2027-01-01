@@ -44,6 +44,8 @@
 > **guide item图撤销已补测：** 观展指南「交通到达」item图上传cloud370d6515…webp→移除→撤销恢复同URL且inspector正确重显移除→清理回空，0错误。票务赠品图item多次尝试仍不稳定（一次面板移除但save暂停、cloud空；后续重试无PUT/回到上传），云端从未写入，未判bug未列通过。
 >
 > **票务赠品图补充观察（未定论）：** 读studio-image-cropper确认ticket图片在非book模板会跳过iframe的replaceStateCommand（仅预览发送），仍应finishSave后重开item；无证据该分支导致保存异常。去掉响应体诊断日志、延长初始等待后再次尝试时，票务管理打开后item inspector尚未就绪即断言失败，未真正上传，不构成行为证据。最终只读核对云端 version仍2027-01-01T05:02:57.504Z，projects1，ticket0image/guide0image/heroImage/venueMap.image/ticketUrl全空。票务赠品图撤销/上游保存仍未验证；需要稳定可重复复现后再判断是否缺陷。
+>
+> **多图片完整包已补测（`.89`）：** 原件含收集D logo/制品图导出23,245-byte ZIP：manifest/project.json+2张520-byte WebP的sha256全部匹配，project.json含两处引用。同context导入提示1项目2图片；reload后新remote prj_e394…出现2次POST upload201，新config D logo=516efc7f…、product=758c2acd…均https WebP520 GET200，hasData:false，字段还原，0warning/pageerror。测后新copy已purge，projects/localStorage回1仅原件。多项目多图/各类格式未测。
 
 ## A. 风险/数据语义（优先）
 
