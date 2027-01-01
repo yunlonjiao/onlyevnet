@@ -99,3 +99,4 @@
 - 直接 GET 该媒体：onlyevent.cn 根域200 `image/webp` 520 bytes；`test-20270101.onlyevent.cn` 同路径也200 image/webp 520 bytes。说明PNG已转WebP且报名媒体可跨域读取（鉴权/隐私由随机URL承载，未进一步测试越权）。
 - 报名详情「导出名单」：`报名.csv`，UTF-8 BOM，列为提交时间/昵称/联系方式/上传图片/状态；图片列输出上述 `/media/uploads/signup/…webp` 内部路径（不是完整URL），昵称/联系方式/待审核正确。随后通过后台删除报名表（confirm「删除这个报名表和里面的全部报名？」），GET signups forms=0，清理该测试报名。
 - 仍未验证：必填图片项缺图拦截、非法mime/超大文件/尺寸限制、上传后取消提交是否产生孤儿媒体、删除表单后媒体对象是否回收、公开报名已完成端再查看等。
+- 补充只读查证：删除报名表/记录后立即 GET 该 WebP 仍为200/520bytes。核对 `cloud/src/media/model.js`：signup媒体以统一公共表单 `scope:'collect'`、`scopeId:entryId`登记；删除表单/条目的SQL确实删除该scope引用。`media/cleanup.js`对无引用对象采用7天宽限后回收，所以立即200是预期lease，不是错scope或未清理。未做7天后物理回收的时间验证。
