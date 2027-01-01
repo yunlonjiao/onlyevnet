@@ -4,6 +4,7 @@ export const homeBody = `  <main id="top">
 <div class="kv"></div>
         
 </div>
+<button class="trip-scroll-cue" type="button" data-trip-scroll-cue aria-label="向下浏览活动信息"><span>向下浏览</span><span class="trip-scroll-cue-arrow" aria-hidden="true">↓</span></button>
 </section>
 
 <div class="trip-route-ticker ribbon oe-home-only"><div class="trip-route-ticker-track ribbon-track"></div></div>

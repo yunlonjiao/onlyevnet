@@ -151,6 +151,13 @@ void import('./features.js').then(({mountVisitorFeatures})=>{
 
       mountVisitorEntryAnimation({doc,$,S,addListener,after});
 
+      const tripScrollCue=$('.trip-scroll-cue');
+      if(tripScrollCue){
+        const view=doc.defaultView||globalThis;
+        addListener(tripScrollCue,'click',()=>$('.trip-event-facts')?.scrollIntoView({behavior:'smooth',block:'start'}));
+        addListener(view,'scroll',()=>{if((view.scrollY||0)>0)tripScrollCue.classList.add('is-hidden')},{passive:true});
+      }
+
       addListener($(".brand"),"click",e=>{e.preventDefault();show("home")});
       const initial=(location.hash||"#home").slice(1);
       if(homeSections.some(([id])=>id===initial))goHomeSection(initial);

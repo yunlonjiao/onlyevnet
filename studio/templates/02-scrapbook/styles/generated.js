@@ -1744,6 +1744,16 @@ body[data-oe-template="02-scrapbook"] .trip-site .trip-event-fact>span{
  font-family:Inter,"Noto Sans SC","Microsoft YaHei",system-ui,sans-serif;
  font-size:clamp(16px,1.4vw,21px);font-weight:800;line-height:1.25
 }
+
+/* Keep the travel KV intact; expose a small strip of the next section and offer a dismissible scroll cue. */
+html[data-oe-template="02-scrapbook"] body[data-oe-current-page="home"] .trip-site .trip-hero,
+html[data-oe-template="02-scrapbook"] body:not([data-oe-current-page]) .trip-site .trip-hero{height:calc(100svh - clamp(24px,4svh,42px));min-height:580px}
+.trip-site .trip-scroll-cue{position:absolute;left:50%;bottom:20px;z-index:3;display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;border:1px solid #ffffffcc;border-radius:999px;background:#ffffffe6;color:#263e4b;font:700 12px/1 Arial,"Noto Sans SC",sans-serif;letter-spacing:.03em;box-shadow:0 4px 16px #17343f2b;cursor:pointer;transform:translateX(-50%);transition:opacity .22s ease,transform .22s ease,visibility .22s ease}
+.trip-site .trip-scroll-cue:hover,.trip-site .trip-scroll-cue:focus-visible{background:#fff;outline:2px solid #263e4b;outline-offset:3px}
+.trip-site .trip-scroll-cue.is-hidden{opacity:0;visibility:hidden;pointer-events:none;transform:translate(-50%,6px)}
+.trip-site .trip-scroll-cue-arrow{display:inline-block;font-size:15px;line-height:1;animation:tripScDo 1.6s ease-in-out infinite}
+@keyframes tripScDo{0%,100%{transform:translateY(-1px)}50%{transform:translateY(4px)}}
+@media(prefers-reduced-motion:reduce){.trip-site .trip-scroll-cue-arrow{animation:none}}
 `;
 export const qaSocialStyle=`/* 02 community artwork fills the whole face; no coral frame or corner arrow. */
 body[data-oe-template="02-scrapbook"] .trip-site .trip-community .scrap-social-face:has(img){
