@@ -24,6 +24,8 @@
 > **收集带图与公开更新已补测：** 匿名提交D含logo+制品图→2×collect/image201、最终201；后台Z98通过；booth logo/products.image均webp520且GET200。回Studio「更新网站」PUT sites200；公开摊位页6卡含D Z98，logo/详情制品图均natural800×600可见，0pageerror。未测收集图非法/必填/大文件、关闭态上传、重置后旧媒体、导出图列。
 >
 > **回收站与product热度已补测：** `prj_df` UI移入→回收站显示可恢复30天→永久删除confirm→DELETE+purge200，active4→3，旧ID config404 PROJECT_NOT_FOUND。`prj_e333` UI移入→#binEmptyBtn→active3→2，最终仅原件+带图副本。普通UA切制品目录点「图片徽章」→clicks.product views1，booth b1/D各1；ticket无可见链接仍空；自动到期/跨日未测。
+>
+> **多步撤销已补测：** 副本Studio主视觉同一字段在同一inspector连续input合并为1个历史点（field.js started会话设计）；重新打开inspector形成3个checkpoint，undo true值依次三→二→一→空、redo回一→二，分支输入后redoDisabled且撤销回步骤二。最终回基线空并云端config确认heroImage/其余字段未损。80步/4MB淘汰/跨刷/多字段交错未测。
 
 ## A. 风险/数据语义（优先）
 

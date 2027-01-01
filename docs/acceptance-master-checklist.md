@@ -1,6 +1,6 @@
 # OnlyEvent 全量验收覆盖账
 
-- 全量验收继续中：最近已部署 Worker `7.28.86` / Studio `8.54.86`（`.81/.82` 项目名、`.83` admin并发、`.84–.86` 带图完整包导入三层修复；见 `docs/acceptance-image-archive-084-086.md`）。下表旧行仍保留原范围；新增行见 0.54–0.83。
+- 全量验收继续中：最近已部署 Worker `7.28.86` / Studio `8.54.86`（`.81/.82` 项目名、`.83` admin并发、`.84–.86` 带图完整包导入三层修复；见 `docs/acceptance-image-archive-084-086.md`）。下表旧行仍保留原范围；新增行见 0.54–0.84。
 - 状态标记：`完成`、`部分`、`未开始`、`受阻/待确认`。
 - “完成”只表示下表写的那个范围完成，不代表整层完成。
 
@@ -91,6 +91,7 @@
 | 0.81 | 回收站UI单卡永久删除 | 旧导入副本prj_df移入→回收站显示可恢复30天→点永久删除 | 完成（该范围） | 移入DELETE200，purge200，确认「无法恢复」，active4→3，config GET404 PROJECT_NOT_FOUND；0pageerror；到期自动purge未测 |
 | 0.82 | UI清空回收站批量移入/移除 | 旧复制副本prj_e333移入→#binEmptyBtn清空→核对剩余2项目 | 完成（该范围） | 两DELETE200，bin空，active最终仅原件prj_448+带图副本prj_67；未做到期时间旅行/取消确认 |
 | 0.83 | 统计 product 点击热度 | 普通UA→摊位→制品目录6卡→点「图片徽章」→查stats | 完成（product类别） | /api/track两次200，clicks.product={key:oe-mych09ky-ji3cj,label:图片徽章,views:1}；booth b1/D各1，ticket[]因无可见票务链接；跨日未测 |
+| 0.84 | 连续多步撤销/重做/撤销分支 | 副本Studio主视觉heroTitle1，分inspector session输入3次；逐步undo/redo；分支输入后redo清空；云端复核恢复 | 完成（该文本字段范围） | 同inspector连续input合并1步按设计；重现3独立checkpoint：undo三→二→一→空，redo回一→二，分支值后redoDisabled，撤销回步骤二，最终恢复空并云端确认；0错误；80步/4MB/跨刷/多字段未测 |
 
 ## 1. 六套固定测试资料（S01–S06）
 
