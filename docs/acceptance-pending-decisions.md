@@ -42,6 +42,8 @@
 > **统计报告CSV已含点击热度（补充）：** 后台页面购票链接1次；CSV含星屑工房社团1、D社团1、图片徽章制品1、前往官方售票平台↗购票链接1。并确认 `ticketUrl=""`、`tickets[0].image=""`、`heroImage=""`、`venueMap.image=""` 无测试美术残留。票务赠品图item inspector的撤销实验因保存冲突/不稳定未取得可重复结论，未判为bug，未列通过。
 >
 > **guide item图撤销已补测：** 观展指南「交通到达」item图上传cloud370d6515…webp→移除→撤销恢复同URL且inspector正确重显移除→清理回空，0错误。票务赠品图item多次尝试仍不稳定（一次面板移除但save暂停、cloud空；后续重试无PUT/回到上传），云端从未写入，未判bug未列通过。
+>
+> **票务赠品图补充观察（未定论）：** 读studio-image-cropper确认ticket图片在非book模板会跳过iframe的replaceStateCommand（仅预览发送），仍应finishSave后重开item；无证据该分支导致保存异常。去掉响应体诊断日志、延长初始等待后再次尝试时，票务管理打开后item inspector尚未就绪即断言失败，未真正上传，不构成行为证据。最终只读核对云端 version仍2027-01-01T05:02:57.504Z，projects1，ticket0image/guide0image/heroImage/venueMap.image/ticketUrl全空。票务赠品图撤销/上游保存仍未验证；需要稳定可重复复现后再判断是否缺陷。
 
 ## A. 风险/数据语义（优先）
 
