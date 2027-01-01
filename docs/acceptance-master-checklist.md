@@ -1,6 +1,6 @@
 # OnlyEvent 全量验收覆盖账
 
-- 全量验收继续中：最近已部署 Worker `7.28.86` / Studio `8.54.86`（`.81/.82` 项目名、`.83` admin并发、`.84–.86` 带图完整包导入三层修复；见 `docs/acceptance-image-archive-084-086.md`）。下表旧行仍保留原范围；新增行见 0.54–0.87。
+- 全量验收继续中：最近已部署 Worker `7.28.87` / Studio `8.54.87`（`.81/.82` 项目名、`.83` admin并发、`.84–.86` 带图完整包导入、`.87` 撤销后主视觉inspector重绘；见 `docs/acceptance-image-remove-undo-087.md`）。下表旧行仍保留原范围；新增行见 0.54–0.88。
 - 状态标记：`完成`、`部分`、`未开始`、`受阻/待确认`。
 - “完成”只表示下表写的那个范围完成，不代表整层完成。
 
@@ -95,6 +95,7 @@
 | 0.85 | 收集图片非法内容/超大原始PNG边界 | 匿名表单选text文件、全0 fake PNG、有效PNG补0到5MB+；不提交 | 完成（该边界） | 非图片明确错误且0请求、已填名称保留；全0仍按内容错误；有效原>5MB PNG自动转码后201成功（压缩后体积未核实，非应拒断言）；未提交无新条目；未测解码后WebP>5MB |
 | 0.86 | test账号最终清理（保留原项目/发布证据） | 关闭原项目收集；UI移入并永久删除带图副本；核对active数量 | 完成（清理原项目之外副本） | 原项目collect open=false已有3条保留；带图副本DELETE+purge200；active从2→1仅原件prj_448，发布站/已发布booths留作证据；回收站空；不把清理当全量完成 |
 | 0.87 | 购票链接点击热度 + 临时URL设置/恢复 | Studio票务购票平台设临时同源ticketUrl→云端确认→更新网站→普通UA公开票务点击→查stats→清空再更新 | 完成（该范围） | 首次冲突「云端有更新，已暂停同步」无PUT；重载后PUTconfig200/同步、PUTsites200；公开ticket链接2→点击后track POST×2=200，stats.clicks.ticket views1、total9；清空再发布后可见链接0；跨日/重复点击>1未测 |
+| 0.88 | 主视觉上传→移除→撤销后 inspector 不重绘缺陷（.87） | 原件Studio上传PNG→移除→撤销；发现cloud已恢复但panel仍尚未设置/无移除；修restore重开图片inspector后再次完整回归 | 完成（该缺陷/hero图片panel） | `.86`复现cloud hero恢复但panel陈旧；`.87`提交`c2079749`，Worker version `8b48380e…`；回归撤销后panel显示移除/可再清理，cloud hero同URL恢复再移除回空，0错误；其它banner/集合图片undo未逐一测 |
 
 ## 1. 六套固定测试资料（S01–S06）
 
