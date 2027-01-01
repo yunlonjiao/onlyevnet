@@ -28,6 +28,7 @@ export function bindHistoryRestore({
     });
     renderCustomPageRows();
     if(fieldPath){openFieldInspector(fieldPath);return;}
+    if(document.querySelector('#inspector [data-hero-image]')){openFieldInspector('heroImage');return;}
     const page=getPage();
     if(page.startsWith('custom-')){
       if(!customPageByKey(page))setStudioPage('home');
