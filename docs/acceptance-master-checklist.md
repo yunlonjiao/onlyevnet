@@ -1,6 +1,6 @@
 # OnlyEvent 全量验收覆盖账
 
-- 全量验收继续中：最近已部署 Worker `7.28.89` / Studio `8.54.89`（`.81/.82` 项目名、`.83` admin并发、`.84–.86` 带图完整包导入、`.87/.88` 撤销后主视觉/场地图inspector重绘、`.89` 通用图片path记录/重开；见 `docs/acceptance-generic-image-inspector-undo-089.md`）。下表旧行仍保留原范围；新增行见 0.54–0.97。
+- 全量验收继续中：最近已部署 Worker `7.28.89` / Studio `8.54.89`（`.81/.82` 项目名、`.83` admin并发、`.84–.86` 带图完整包导入、`.87/.88` 撤销后主视觉/场地图inspector重绘、`.89` 通用图片path记录/重开；见 `docs/acceptance-generic-image-inspector-undo-089.md`）。下表旧行仍保留原范围；新增行见 0.54–0.98。
 - 状态标记：`完成`、`部分`、`未开始`、`受阻/待确认`。
 - “完成”只表示下表写的那个范围完成，不代表整层完成。
 
@@ -105,6 +105,7 @@
 | 0.95 | 含两张收集图的离线网站ZIP file://独立运行 + 最终清理未发布标识 | 后台下载离线ZIP；manifest/hash/assets相对引用；桌面1440/手机390 file://看D卡/详情图；再次更新网站 | 完成（该范围） | ZIP458,217bytes含index/source/manifest+2assets520，4文件hash匹配；HTML相对assets无remote/data；D卡logo与详情两图natural800×600，0外网/0错误，390无横向溢出；再次PUT sites200卡从有未发布修改→已发布；无新代码部署 |
 | 0.96 | 票务普通票赠品图item上传→移除→撤销最终确认 | 等正确item inspector就绪并刷新本地云版本；真实PNG上传→移除→撤销→清理 | 完成（该item） | cloud ticket0.image 3fd9fdeb…webp→空→撤销同URL且inspector重显`data-remove-media=tickets.0.image`移除→再移除空；save云端已同步，0错误；此前不稳定为测试等待/缓存，不判bug |
 | 0.97 | 多项目×多图完整包导出/导入（2项目各引用2共享媒体） | 复制原件得2带图项目→导出43,288ZIP/manifest records2校验→同context导入→等2新项目4上传→核对→清理回1 | 完成（共享媒体组合） | alert恢复2项目2图片；cards2→4；新prj_d055/c1c8各两次upload共4×201，D logo/product全变各自https webp520 GET200，hasData:false，0warning/error；清理新2+临时复制回1原件并再次更新网站200回已发布；各项目不同图未测 |
+| 0.98 | 最终账号/原件状态审计（只读） | API核对projects/config/signups/questions/collect及公开站URL；admin发布状态 | 完成（最终盘点） | active projects1原件；hero/map/ticket/guide图/ticketUrl空；booths6（原3+A/B/D），signup forms0，questions enabled=false items0，collect open=false entries3 approved；admin已发布；未声称全量完成 |
 
 ## 1. 六套固定测试资料（S01–S06）
 
