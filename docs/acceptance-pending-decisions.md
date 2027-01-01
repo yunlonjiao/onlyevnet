@@ -50,6 +50,8 @@
 > **转码后仍>5MB已实测：** 15.3MB高熵2200×2200 PNG上传收集logo：约2.3秒提示「图片转换后仍超过5MB，请换一张小一点的图片」，无image上传请求/0错误/未提交。补零小图之所以成功是转码后变小，不矛盾。测后收集恢复关闭，entries3 A/B/D不变；真实大尺寸/损坏图/中断等仍未测。
 >
 > **含图离线归档已补测：** ZIP458,217bytes含index/source/manifest+两collect WebP520，hash全部匹配；HTML相对assets无远程/data。file:// Chromium1440/390 D卡logo/详情两图natural800×600，0外网请求/0错误，390无横向溢出。测完后再次Studio更新网站200，后台「有未发布修改」回到「已发布」，云端/公开站一致；账号仍1原件。
+>
+> **票务赠品图item已最终确认通过：** 之前不稳定源于测试等待/缓存；等`button[data-open-item="0"]`可见且inspector含普通票再操作，并刷新本地config版本后，上传真实PNG成功 cloud ticket0.image=3fd9fdeb…webp且save云端已同步。移除→cloud空；撤销→同URL恢复且inspector正确重显`data-remove-media="tickets.0.image"`移除；再移除清理空。0pageerror。此前的未定论记录保留作过程，不列缺陷。
 
 ## A. 风险/数据语义（优先）
 

@@ -25,4 +25,11 @@
 - 点移除→cloud img空，save同步，inspector「＋上传」。
 - 点 `#undoBtn`→cloud恢复同URL，version变，save同步；**inspector正确重新显示「移除」按钮**，按钮带 `data-remove-media="guide.items.0.image"`，0pageerror。再点移除清理→cloud img空、save同步。
 - 说明`.89`不仅map，一个非map的指南item图片也通过了撤销重绘。其它票务/嘉宾/社团制品图等仍未逐一确认。
-- 票务「普通票」赠品图item尝试仍不稳定：多次从 `data-media-path="tickets.0.image"` 上传后，有一次面板变「移除」但save状态显示暂停同步、cloud空；加入诊断日志/重开后几次又表现为保存普通已保存、面板回＋上传、无config PUT。因不能稳定复现且云端从未被写入，不判缺陷，也不列通过；保留为待查。测试后cloud tickets[0].image="" 且guide0.image=""。
+- 当时票务「普通票」赠品图item尝试不稳定：多次从 `data-media-path="tickets.0.image"` 上传后，有一次面板变「移除」但save状态显示暂停同步、cloud空；加入诊断日志/重开后几次又表现为保存普通已保存、面板回＋上传、无config PUT。当时暂不判缺陷、不列通过；随后下节已解明为测试等待/缓存并确认通过。当时测试后cloud tickets[0].image="" 且guide0.image=""。
+
+## 票务赠品图 item 最终确认（同 `.89`，追加）
+
+- 后续查明前几次不稳定主要来自测试时序/缓存，不是产品行为已证实失败：打开「票务」管理后需要等 `button[data-open-item="0"]` 可见；点击后需等 inspector 文本含「普通票」才可操作；另外云版本已前进时，state里的 `onlyevent-cloud-config-version:prj_448…` 必须刷新为云端version，否则Studio保存会短暂按旧版本暂停。
+- 真正等item inspector就绪后再次上传 `oe-red.png`→裁切「票务赠品图」→确定：**成功**，cloud `tickets[0].image=https://onlyevent.cn/media/uploads/usr_e83600c64afb433985eab958f6e18db1/3fd9fdeb-96eb-4a6a-99b4-75b962586e18.webp`，version前进，save「已保存·云端已同步」，inspector显示带 `data-remove-media="tickets.0.image"` 的「移除」。
+- 随后用云端ticket图重新载入并刷新本地version：移除→cloud img空、save同步、inspector「＋上传」；撤销→cloud恢复同一URL、version变、save同步、**inspector正确重新显示「移除」按钮**；再移除清理→cloud空、save同步，0pageerror。
+- 结论：票务赠品图item的上传、移除、撤销重绘、清理均真实通过；此前“未定论”是测试等待/缓存问题，不列产品缺陷。其它未测槽位仍未一一验证。
