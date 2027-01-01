@@ -28,6 +28,8 @@
 > **多步撤销已补测：** 副本Studio主视觉同一字段在同一inspector连续input合并为1个历史点（field.js started会话设计）；重新打开inspector形成3个checkpoint，undo true值依次三→二→一→空、redo回一→二，分支输入后redoDisabled且撤销回步骤二。最终回基线空并云端config确认heroImage/其余字段未损。80步/4MB淘汰/跨刷/多字段交错未测。
 >
 > **收集图片校验已补测：** 非图片(txt/全0伪PNG)被内容校验拦截无请求并保留已填名称；有效PNG原始>5MB经自动转码后POST image201成功（页面提示不超过5MB、自动转WebP；压缩后字节/服务端限制未核实）。未提交表单，无新条目。真实解码后WebP仍超限/损坏图/中断/放弃清理未测。
+>
+> **最终清理已做：** 原项目社团收集关闭（open=false，既有A/B/D3条保留）；带图副本prj_67移入回收站后永久删除。云端active最终1=仅原项目prj_448（仍已发布test-20270101，报名表0、问题入口关闭、资料3）；回收站空；其余验收副本均已purge。仍有上列多项未测，全量目标active，未标完成。详见 `docs/acceptance-final-account-cleanup-086.md`。
 
 ## A. 风险/数据语义（优先）
 
