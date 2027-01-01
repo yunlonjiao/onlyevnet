@@ -2,6 +2,8 @@
 
 ## Production（唯一在线环境）
 
+> 2027-01-01 `.96` 修Studio在缩放/≤1180桌面宽度下inspector参与grid挤塌画布：提交 `d6d216ab`，Worker `7.28.96` / Studio `8.54.96`，Worker version `dd148d9c-6ce4-4419-bb0b-c631c8193685`，回滚 `.95` `050ddd47…`；备份 `d1-2027-01-01_172143.sql`；125/150等效视口生产回归通过（详见`docs/acceptance-zoom-1366-096.md`）。
+
 > 2027-01-01 B12 本地开发工具（非生产部署）：`cloud/scripts/preview-server.mjs` 补 `/studio/preview.html`→302 `/preview`保query、`/preview`/`/preview/`/`/studio/preview`映射`studio/preview.html`；真实本地8模板预览 route/visitor ready通过。线上路由未改、仍 `.95`；详见`docs/acceptance-local-preview-route-095.md`。
 
 - 2027-01-01 `.94` 日程空日期展示DAY序号且normalize不写回DAY1：提交 `28fd3ce1`，Worker `7.28.94` / Studio `8.54.94`，Worker version `6cdbd372-a8d0-4683-b5f8-32e2c139a018`，回滚 `.93` `98749b16…`；备份 `d1-2027-01-01_170016.sql`

@@ -135,3 +135,5 @@
 > **收尾第4轮日程DAY序号回退（.94–.95）：** normalize不再写DAY1，保留空字符串；01日程渲染空第1/2条分别DAY1/DAY2，tabs分开，填5月1日显示日期、清空恢复DAY1；输入placeholder按序号「留空时自动显示 DAY n」。.94发现清空真实日期后placeholder残留旧日期，.95修为按序号并回归。真实生产Studio逐次核对cloud raw和画布，0pageerror；原件四DAY1恢复并更新网站200回已发布。08时间线镜像/关联活动meta未实机触达。
 >
 > **收尾第5轮B12本地预览路由（仅本地工具）：** 旧本地preview-server缺路由导致`/preview`404；已加`/studio/preview.html`→302`/preview`保query，`/preview`/`/preview/`/`/studio/preview`→studio/preview.html，未知路径仍404。真实Chromium本地8模板顶部预览全部title/visitor ready/fail none/loading hidden，0pageerror；02 cue true其余false。线上test原件独立点预览`https://onlyevent.cn/preview?...`200、visitor ready、loading hidden、0pageerror、cloud version未变。无需生产部署，仍.95。
+>
+> **收尾第6轮缩放/1366×768（.96）：** 采用真Chromium CDP等效视口/DPR（125=1092×614 dpr1.25；150=910×512 dpr1.5；菜单zoom自动化不可用，报告已说明）。admin三档通过；公开站三档控件无越界、raw80px为clip装饰实际scrollX0。Studio在.95的125/150出现画布高0、inspector压在左上空白→`.96`修复高specificity media规则后125/150恢复画布/inspector固定右侧，0pageerror，生产回归通过；提交d6d216ab，Worker version dd148d9c…，备份d1-2027-01-01_172143.sql。
