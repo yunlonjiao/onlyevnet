@@ -2,6 +2,8 @@
 
 ## Production（唯一在线环境）
 
+- 2027-01-01 `.88` 修Studio撤销后场地图图片inspector不重绘：提交 `aa6dbfa1`，Worker `7.28.88` / Studio `8.54.88`，Worker version `80fd4bf5-8434-4eb6-b2b1-116d0740d257`，回滚 `.87` `8b48380e-dc4e-4d8a-b8ef-f0576deaa8ff`；备份 `d1-2027-01-01_123552.sql`；场地图移除→撤销后panel重绘显示移除，云map恢复同URL再清理空
+
 - 2027-01-01 `.87` 修复Studio撤销后主视觉图片inspector不重绘：提交 `c2079749`，Worker `7.28.87` / Studio `8.54.87`，Worker version `8b48380e-dc4e-4d8a-b8ef-f0576deaa8ff`，回滚 `.86` `a48e27d7-fe59-4f8f-a520-5185cfd81a22`；备份 `d1-2027-01-01_122612.sql`；真实上传→移除→撤销后panel恢复移除控件，cloud hero恢复并清理回空
 
 - 2027-01-01 `.84` 修完整项目包导入后被模糊 metadata 去重吞掉：提交 `5c725857`，Worker `7.28.84` / Studio `8.54.84`，Worker version `09344436-7312-49a9-9571-7eca618320a5`，回滚 `.83` `96a89f30-5ba1-4685-8c05-37c350a36855`；部署前备份 `d1-2027-01-01_114234.sql`

@@ -34,6 +34,8 @@
 > **ticket点击热度已补测：** Studio购票平台临时设同源ticketUrl（陈旧本地态时出现「云端有更新，已暂停同步」且无PUT；重载后成功PUTconfig200并已同步、更新网站PUTsites200）。普通UA公开票务点击2个可见链接之一→track POST×2均200→stats.clicks.ticket key ticket label「前往官方售票平台 ↗」views1，total9。测后清空ticketUrl并更新网站，公开可见链接0。跨日/同一目标重复点击>1未测。
 >
 > **主视觉撤销后inspector陈旧缺陷已修（`.87`）：** `.86`真实上传→移除→撤销后cloud hero恢复但panel仍「尚未设置主图」且无移除按钮，重开才正常；根因historyRestore不重绘hero图片panel。`.87`提交`c2079749`在restore检测hero panel并走openFieldInspector('heroImage')重开。回归上传dc1c4fb8…→移除空→撤销同URL且panel显示移除→再移除回空，0错误；其它banner/集合图片撤销未逐一测。
+>
+> **场地图同类inspector陈旧已修（`.88`）：** `.87`场地图上传→移除→撤销后cloud venueMap.image恢复同URL但panel仍＋上传，无#removeImage；`bindHistoryRestore`不认#addMoreMap。`.88`提交`aa6dbfa1`注入openImageInspector并在restore对#addMoreMap重开venueMap.image。回归撤销后panel显示移除，再次移除回空，0错误。其它guide/票券/社团制品图片撤销重绘未逐一测。
 
 ## A. 风险/数据语义（优先）
 
