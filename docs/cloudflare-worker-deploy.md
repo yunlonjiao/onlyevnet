@@ -698,3 +698,8 @@ Note: `/health` shows the Worker (API) version, e.g. 7.27.x; the editor has its 
 - `.89` commit `336ae130`: collect last open image path in createCollectionMediaActions.openImageInspector; pass getter to bindHistoryRestore. For current #replaceImage panels after undo, reopen via openImageInspector(currentImageInspectorPath()); keep hero data-hero-image branch. This replaces map-only special case with generic path handling for common image inspector.
 - Worker7.28.89/Studio8.54.89, version e3eefc4e-dd78-4cdc-b86e-bb1e4308c0f4, rollback80fd4bf5…, backup d1-2027-01-01_123937.sql.
 - Regression: map upload7c978a1c…→remove→undo restores URL and inspector shows #removeImage/#addMoreMap via tracked path; cleanup removes map back to empty, save synced,0errors. Other common image slot types not individually UI-tested.
+
+## Deployment log — 2027-01-01 corrupt PNG decode error localization (.90)
+- `.89` test broken.png (PNG signature + malformed IHDR) in open collect form: no upload request, but UI showed raw English `The source image could not be decoded.`. Source: createImageBitmap decode error passed through uploadPublicFormImage.
+- `.90` commit `0546eced` in studio/shared/public-form-image.js catches only decode-ish messages and displays 图片已损坏或无法解码，请换一张图片; other validation errors unchanged. Worker7.28.90/Studio8.54.90, version07196940-13cb-4ec7-8a97-6458d87bbebd, rollback e3eefc4e…, backup d1-2027-01-01_133156.sql.
+- Regression: broken PNG→Chinese message,0 requests/no console errors; valid oe-red.png still 201; collection restored closed entries3.

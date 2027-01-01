@@ -2,6 +2,8 @@
 
 ## Production（唯一在线环境）
 
+- 2027-01-01 `.90` 修公共表单损坏图片解码错误英文化：提交 `0546eced`，Worker `7.28.90` / Studio `8.54.90`，Worker version `07196940-13cb-4ec7-8a97-6458d87bbebd`，回滚 `.89` `e3eefc4e-dd78-4cdc-b86e-bb1e4308c0f4`；备份 `d1-2027-01-01_133156.sql`；坏PNG中文提示且0请求，有效PNG仍201
+
 - 2027-01-01 `.89` 通用化撤销后图片inspector重绘（记录lastImageInspectorPath并按path重开）：提交 `336ae130`，Worker `7.28.89` / Studio `8.54.89`，Worker version `e3eefc4e-dd78-4cdc-b86e-bb1e4308c0f4`，回滚 `.88` `80fd4bf5-8434-4eb6-b2b1-116d0740d257`；备份 `d1-2027-01-01_123937.sql`；map真实回归通过
 
 - 2027-01-01 `.88` 修Studio撤销后场地图图片inspector不重绘：提交 `aa6dbfa1`，Worker `7.28.88` / Studio `8.54.88`，Worker version `80fd4bf5-8434-4eb6-b2b1-116d0740d257`，回滚 `.87` `8b48380e-dc4e-4d8a-b8ef-f0576deaa8ff`；备份 `d1-2027-01-01_123552.sql`；场地图移除→撤销后panel重绘显示移除，云map恢复同URL再清理空

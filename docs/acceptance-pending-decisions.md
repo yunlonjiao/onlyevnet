@@ -56,6 +56,8 @@
 > **多项目多图归档已补测：** admin复制原件得临时带图副本`prj_241…`（异步pending需清理元数据后reload回云副本），导出2记录+2唯一WebP share keys：43,288 bytes、records2、project.json40309、hash全匹配。导入同ZIP提示恢复2项目2图片→cards2→4→新prj_d055与prj_c1c8各4次upload共201；各项目D logo/product皆https GET200 webp520，hasData:false，0warning/error。测后清理所有副本回原件1并再次更新网站200→已发布。每项目不同图/更多记录未测。
 >
 > **最终状态审计：** projects1仅原件；eventName/projectName/brandName正确，heroImage/mobileHeroImage/venueMap.image/ticketUrl/tickets[0].image/guide0.image全空；booths6（原3+A无号+B Z99+D Z98）；signupForms0，questions enabledfalse/items0，collect openfalse entries3 approved。admin卡片已发布，公开站HTTP200。保留验收数据为证据；全量目标active。
+>
+> **损坏PNG错误提示已中文化（`.90`）：** broken.png在收集表选图时0上传请求但显示英文The source image could not be decoded.；`.90`提交0546eced在public-form-image仅解码异常转中文「图片已损坏或无法解码，请换一张图片」，其它中文校验保持不变。回归坏图中文提示0请求，有效PNG仍201，收集恢复openfalse entries3。0pageerror。
 
 ## A. 风险/数据语义（优先）
 
