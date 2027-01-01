@@ -2,6 +2,7 @@
 import {listSignups,createSignup,updateSignup,deleteSignup,listSignupEntries,setSignupEntryStatus,deleteSignupEntry,signupLink,cloudMediaUrl} from '/studio/publisher.js';
 import {exportCsv,SIGNUP_STATUS} from './signup-export.js';
 export {exportCsv};
+let loadSignupsSerial=0;
 
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 export const SIGNUP_PRESETS={
@@ -24,14 +25,17 @@ function signupSummary(form) {
 
 // deps: {$, getProject(), cloudIdFor(project), message(text,kind), onCount(n), download(text,name), copy(text)}
 export async function loadSignups(deps){
+  const serial=++loadSignupsSerial,isCurrent=()=>serial===loadSignupsSerial;
   const {$,getProject,cloudIdFor,message,onCount}=deps,root=$('#signupRoot');
   root.innerHTML='';message('');
   const project=getProject();
   if(!project){message('还没有活动，先去「模板库」新建一个。');return}
-  let cid;try{cid=await cloudIdFor(project)}catch(err){message(err?.message||'无法连接账号服务，请检查网络后重试。','error');return}
+  let cid;try{cid=await cloudIdFor(project)}catch(err){if(isCurrent())message(err?.message||'无法连接账号服务，请检查网络后重试。','error');return}
+  if(!isCurrent())return;
   const reload=()=>loadSignups(deps);
   const fail=err=>message(err?.message||'没成功，请稍后再试。','error');
-  let forms;try{forms=(await listSignups(cid)).forms}catch(err){fail(err);return}
+  let forms;try{forms=(await listSignups(cid)).forms}catch(err){if(isCurrent())fail(err);return}
+  if(!isCurrent())return;
   onCount(forms.reduce((n,f)=>n+f.pending,0));
   root.innerHTML=
     '<section class="settings-card"><h2>新建报名表</h2><div class="signup-new">'+Object.entries(SIGNUP_PRESETS).map(([k,p])=>'<button type="button" class="quiet" data-new="'+k+'">＋ '+p.label+'</button>').join('')+'</div><p>每个报名表有自己的链接，发给对方就能填，不用登录。一个活动最多 8 个。待审核、已通过和已拒绝的记录都计入提交总数，删除记录后才会释放容量。修改内容里可以为填写项开启图片上传。</p></section>'+
@@ -42,15 +46,15 @@ export async function loadSignups(deps){
   const formById=id=>forms.find(f=>f.id===id);
   root.onchange=async e=>{
     if(!e.target.hasAttribute('data-open'))return;const f=formById(e.target.closest('.signup-card').dataset.id);
-    e.target.disabled=true;try{await updateSignup(cid,f.id,{open:e.target.checked,revision:f.revision});message(e.target.checked?'已开始接受报名。':'已停止接受报名。','ok')}catch(err){e.target.checked=!e.target.checked;fail(err)}finally{e.target.disabled=false}
+    e.target.disabled=true;try{await updateSignup(cid,f.id,{open:e.target.checked,revision:f.revision});if(isCurrent())message(e.target.checked?'已开始接受报名。':'已停止接受报名。','ok')}catch(err){if(isCurrent()){e.target.checked=!e.target.checked;fail(err)}}finally{e.target.disabled=false}
   };
   root.onclick=async e=>{
     const b=e.target.closest('button');if(!b)return;
     try{
-      if(b.dataset.new){await createSignup(cid,b.dataset.new,toConfig(SIGNUP_PRESETS[b.dataset.new]));reload();return}
+      if(b.dataset.new){await createSignup(cid,b.dataset.new,toConfig(SIGNUP_PRESETS[b.dataset.new]));if(isCurrent())reload();return}
       const card=b.closest('.signup-card');if(!card)return;const f=formById(card.dataset.id),detail=card.querySelector('.signup-detail');
       if(b.hasAttribute('data-copy')){deps.copy(signupLink(f.token));message('链接已复制。','ok')}
-      else if(b.hasAttribute('data-delete')){if(!confirm('删除这个报名表和里面的全部报名？'))return;await deleteSignup(cid,f.id);reload()}
+      else if(b.hasAttribute('data-delete')){if(!confirm('删除这个报名表和里面的全部报名？'))return;await deleteSignup(cid,f.id);if(isCurrent())reload()}
       else if(b.hasAttribute('data-edit'))renderEditor(detail,f);
       else if(b.hasAttribute('data-entries'))await renderEntries(detail,f);
     }catch(err){fail(err)}
@@ -84,6 +88,7 @@ export async function loadSignups(deps){
   }
   async function renderEntries(detail,f,page=1){
     const {entries}=await listSignupEntries(cid,f.id);
+    if(!isCurrent())return;
     f.total=entries.length;
     f.approved=entries.filter(entry=>entry.status==='approved').length;
     f.pending=entries.filter(entry=>entry.status==='pending').length;
@@ -113,6 +118,7 @@ export async function loadSignups(deps){
         if(bt.dataset.st)await setSignupEntryStatus(cid,f.id,eid,bt.dataset.st);
         else if(bt.hasAttribute('data-del')){if(!confirm('删除这条报名？'))return;await deleteSignupEntry(cid,f.id,eid)}
         else return;
+        if(!isCurrent())return;
         await renderEntries(detail,f,current);
       }catch(err){fail(err)}
     };
