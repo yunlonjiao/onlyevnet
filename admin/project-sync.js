@@ -9,6 +9,15 @@ import {projectStateKey,templateStateKey,sharedStateKey,activeTemplateKey} from 
  * idempotent POST /api/projects (localProjectId), so retries and repeated
  * refreshes cannot create duplicates.
  */
+function inlineImageBlob(value){
+  const match=/^data:([^;,]+)(;base64)?,([\s\S]*)$/.exec(value);
+  if(!match)return null;
+  const type=match[1]||'application/octet-stream';
+  if(!match[2])return new Blob([decodeURIComponent(match[3])],{type});
+  const binary=atob(match[3]),bytes=new Uint8Array(binary.length);
+  for(let i=0;i<binary.length;i++)bytes[i]=binary.charCodeAt(i);
+  return new Blob([bytes],{type});
+}
 export function createProjectSync({
   session,
   getProjects,
@@ -40,7 +49,8 @@ export function createProjectSync({
   async function replaceInlineImages(value, projectId) {
     if (!uploadImage) return value;
     if (typeof value === 'string' && value.startsWith('data:image/')) {
-      const blob = await (await fetch(value)).blob();
+      const blob = inlineImageBlob(value);
+      if (!blob) throw new Error('无法读取内嵌图片数据');
       return await uploadImage({blob, projectId, filename: 'migrated.webp'});
     }
     if (Array.isArray(value)) {
