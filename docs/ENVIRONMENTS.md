@@ -2,6 +2,8 @@
 
 ## Production（唯一在线环境）
 
+> 2027-01-01 B12 本地开发工具（非生产部署）：`cloud/scripts/preview-server.mjs` 补 `/studio/preview.html`→302 `/preview`保query、`/preview`/`/preview/`/`/studio/preview`映射`studio/preview.html`；真实本地8模板预览 route/visitor ready通过。线上路由未改、仍 `.95`；详见`docs/acceptance-local-preview-route-095.md`。
+
 - 2027-01-01 `.94` 日程空日期展示DAY序号且normalize不写回DAY1：提交 `28fd3ce1`，Worker `7.28.94` / Studio `8.54.94`，Worker version `6cdbd372-a8d0-4683-b5f8-32e2c139a018`，回滚 `.93` `98749b16…`；备份 `d1-2027-01-01_170016.sql`
 - 2027-01-01 `.95` 日程日placeholder始终按序号、避免清空后残留旧日期：提交 `9d2420bc`，Worker `7.28.95` / Studio `8.54.95`，Worker version `050ddd47-d122-4708-9608-9dd67e1e56ce`，回滚 `.94` `6cdbd372…`；备份 `d1-2027-01-01_170813.sql`；首次部署inspect-db瞬态失败后重试成功
 

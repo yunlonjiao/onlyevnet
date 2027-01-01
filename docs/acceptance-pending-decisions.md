@@ -133,3 +133,5 @@
 > **收尾第3轮02模板轻量提示（.93）：** 改动前1180×1049下hero/facts均从100svh设计而来（全屏KV），确认非布局异常。已加原生「向下浏览 ↓」按钮；hero高度最多让出24–42px露出事实栏，KV仍铺满不改美术；点击实滚到facts，首次滚动后隐藏且回顶不复现。真实visitor预览桌面hero814/848露34px；手机hero760.312/792露32px、overflow0；01模板cue0。0pageerror。本地/preview404留第5轮（B12）。
 >
 > **收尾第4轮日程DAY序号回退（.94–.95）：** normalize不再写DAY1，保留空字符串；01日程渲染空第1/2条分别DAY1/DAY2，tabs分开，填5月1日显示日期、清空恢复DAY1；输入placeholder按序号「留空时自动显示 DAY n」。.94发现清空真实日期后placeholder残留旧日期，.95修为按序号并回归。真实生产Studio逐次核对cloud raw和画布，0pageerror；原件四DAY1恢复并更新网站200回已发布。08时间线镜像/关联活动meta未实机触达。
+>
+> **收尾第5轮B12本地预览路由（仅本地工具）：** 旧本地preview-server缺路由导致`/preview`404；已加`/studio/preview.html`→302`/preview`保query，`/preview`/`/preview/`/`/studio/preview`→studio/preview.html，未知路径仍404。真实Chromium本地8模板顶部预览全部title/visitor ready/fail none/loading hidden，0pageerror；02 cue true其余false。线上test原件独立点预览`https://onlyevent.cn/preview?...`200、visitor ready、loading hidden、0pageerror、cloud version未变。无需生产部署，仍.95。
