@@ -19,9 +19,13 @@ export function pageContentItems({page,state,template,config,desktop=false}){
     if(mapIndex>=0&&!items.some(x=>x.collection==='explore'))items.splice(mapIndex+1,0,{collection:'explore',label:'继续探索'});
   }
   const hidden=new Set(template.studioPages?.hiddenContent||[]);
+  const businessLabels={participation:'现场企划',schedule:'活动日程',guests:'嘉宾',booths:'摊位',map:'场地图',hero:'主视觉',banner:'主视觉',cover:'主视觉'};
   return items.filter(item=>{
     const key=item.collection||item.tool;
     if(hidden.has(key))return false;
     return !(editor.hideStreets&&item.tool==='streets');
+  }).map(item=>{
+    const key=item.collection||item.tool;
+    return businessLabels[key]?{...item,label:businessLabels[key]}:item;
   });
 }

@@ -312,7 +312,7 @@ export function createCollections({qs:$,qsa:qa,escapeHtml:esc,getState,getMode,s
     };
     const on=k=>mods[k]!==false&&(editing||has(k));
     const link=(href,label,mode='home')=>'<a href="#'+href+'" data-target-mode="'+mode+'" data-page-link="'+href+'">'+esc(label)+'</a>';
-    const brand=mount('footer-brand','.footer-brand');if(brand)brand.innerHTML='<h2>'+esc(state.eventName||'OnlyEvent')+'</h2><p>'+esc(state.date||'')+' · '+esc(state.edition||state.location||'')+'</p>';
+    const brand=mount('footer-brand','.footer-brand');if(brand)brand.innerHTML='<h2>'+esc(state.brandName||state.eventName||'OnlyEvent')+'</h2><p>'+esc(state.date||'')+' · '+esc(state.edition||state.location||'')+'</p>';
     const participate=mount('footer-participate','.footer-participate');if(participate){
       const links=[
         ...(on('booths')?[link('booths','摊位','page')]:[]),

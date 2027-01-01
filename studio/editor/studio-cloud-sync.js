@@ -35,7 +35,7 @@ export function createCloudSync({
       const state = getState(), template = getTemplate();
       const revision = getRevision();
       const config = structuredClone({...state, templateId:template.id});
-      cloudProjectId = await ensureCloudProjectFor({templateId: template.id, projectId: getProjectId(), name: state.eventName});
+      cloudProjectId = await ensureCloudProjectFor({templateId: template.id, projectId: getProjectId(), name: state.projectName||state.eventName});
       let baseVersion = sessionVersion;
       if (!baseVersion) {
         const remote = await loadCloudConfig(cloudProjectId);

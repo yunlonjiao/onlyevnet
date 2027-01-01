@@ -1,4 +1,6 @@
 import {createCanvasActions} from '/studio/editor/studio-canvas-actions.js';
+import {splitHeroTitleLines,hasCustomHeroTitle} from '/studio/shared/hero-title-lines.js';
+import {replaceStateCommand} from '/studio/shared/project-commands.js';
 import {bindHistoryRestore} from '/studio/editor/studio-history-restore.js';
 import {socialPlatformName as guestPlatformName} from '/studio/shared/social-platform.js';
 import {createProjectStore} from '/studio/editor/studio-project-store.js';
@@ -86,9 +88,9 @@ let state=boot.state;
 let publishRecord=boot.publishRecord;
 let currentPage='home';
 const toast=createToast(toastEl);
-function syncStudioIdentity(){renderStudioIdentity(activeTemplate,state.eventName)}
+function syncStudioIdentity(){renderStudioIdentity(activeTemplate,state.projectName||state.eventName)}
 function syncAdminProject(extra={}){
- upsertAdminProject({projectId,templateId:activeTemplate.id,name:state.eventName,extra});
+ upsertAdminProject({projectId,templateId:activeTemplate.id,name:state.projectName||state.eventName,extra});
 }
 const collectionMedia=createCollectionMediaActions({
  getState:()=>state,checkpoint,commit:(...args)=>projectStore.commit(...args),uid,getItemMutations:()=>itemMutations,
@@ -125,7 +127,16 @@ function openBoothProductManager(boothIndex){return panelUi.openProductsManager(
 function openCollectionManager(collection,index=-1,inspect=true){panelUi.openCollectionManager(collection,index,inspect)}
 
 function checkpoint(){historyRestore.checkpoint()}
-function setDeep(path,value){projectStore.set(path,value)}
+function setDeep(path,value){
+ let hydrateHeroLines=false;
+ if(/^heroTitle[1-3]$/.test(path)&&state.templateId==='01-ip-only'&&!hasCustomHeroTitle(state)){
+   const lines=splitHeroTitleLines(state.eventName,3);
+   for(const i of [1,2,3])if('heroTitle'+i!==path)state['heroTitle'+i]=lines[i-1]||'';
+   hydrateHeroLines=true;
+ }
+ projectStore.set(path,value);
+ if(hydrateHeroLines)send(replaceStateCommand(state));
+}
 function getDeep(path){return path.split('.').reduce((o,k)=>o?.[/^\d+$/.test(k)?Number(k):k],state)}
 function send(message){previewFrame.send(message)}
 const inspectorShell=createInspectorShell({inspector,escapeHtml:esc,fitMobileInspectorTextareas,renderInspector});
@@ -133,12 +144,12 @@ const setInspector=inspectorShell.setInspector;
 const showInspectorEmpty=inspectorShell.showEmpty;
 const setWorkspace=inspectorShell.setWorkspace;
 
-const moduleLabels={booths:'摊位',activities:'活动',guests:'嘉宾',guide:guideLabelText()};
+const moduleLabels={booths:'摊位',activities:'现场企划',guests:'嘉宾',guide:guideLabelText()};
 function customPageByKey(key){return findCustomPage(state.customPages||[],key)}
 function pageLabel(key){return pageLabelFor(key,state.customPages||[],moduleLabels)}
 function customPageIndex(id){return pageIndexFor(state.customPages||[],id)}
 
-const contentManagerMeta=createContentManagerMeta({getState:()=>state,pageLabel,guideLabelText,getParticipationTitle:()=>pageContentItems({page:currentPage,state,template:activeTemplate,desktop:window.matchMedia('(min-width:821px)').matches,config:PAGE_CONTENT_CONFIG}).find(x=>x.collection==='participation')?.label||'活动'});
+const contentManagerMeta=createContentManagerMeta({getState:()=>state,pageLabel,guideLabelText,getParticipationTitle:()=>pageContentItems({page:currentPage,state,template:activeTemplate,desktop:window.matchMedia('(min-width:821px)').matches,config:PAGE_CONTENT_CONFIG}).find(x=>x.collection==='participation')?.label||'现场企划'});
 
 function guideLabelText(){return guideLabelFor(activeTemplate?.id||'')}
 function collectionStudioPage(collection){return collectionStudioPageFor(collection,{currentPage,templateId:activeTemplate.id,template:activeTemplate})}

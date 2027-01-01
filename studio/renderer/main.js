@@ -177,6 +177,7 @@ async function handleMessage(m){
   if(m.type==='OE_INIT_STATE'){
     readyAck=true;clearInterval(readyPing);
     await pageRenderer.mountTemplate(m.state?.templateId||DEFAULT_TEMPLATE_ID,m.state);
+    fields.prepareTitleBindings();
     router.setCurrentPage(m.page||'home');
     fields.setMode(m.mode||'edit');
     applyState(m.state||{});
@@ -203,6 +204,7 @@ async function handleMessage(m){
   }
   if(m.type==='OE_REPLACE_STATE'){
     await pageRenderer.mountTemplate(m.state?.templateId||DEFAULT_TEMPLATE_ID,m.state);
+    fields.prepareTitleBindings();
     state=applyProjectCommand(state,m);
     applyState(state);
     if(!visitorOnly)runtime.initRuntime();

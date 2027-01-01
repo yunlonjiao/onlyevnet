@@ -1,8 +1,11 @@
 import {mountHeroCarousel} from '/studio/renderer/hero-carousel.js';
+import {splitHeroTitleLines,hasCustomHeroTitle} from '/studio/shared/hero-title-lines.js';
 export function createFields({qs:$,qsa:qa,getMode,setModeState,setDeep,renderTickets,getState}){
   const liveField=path=>document.querySelector('.trip-site [data-oe-field="'+path+'"]')||document.querySelector('[data-oe-field="'+path+'"]');
   const fieldMap={
     eventName:()=>liveField('eventName'),
+    heroTitle:()=>liveField('heroTitle'),
+    brandName:()=>liveField('brandName'),
     tagline:()=> $('[data-oe-field="tagline"]') || $('.hero-copy p'),
     date:()=>liveField('date')||$('.hero .meta .pill:first-child'),
     location:()=>liveField('location')||$('.hero .meta .pill:nth-child(2)'),
@@ -42,7 +45,39 @@ export function createFields({qs:$,qsa:qa,getMode,setModeState,setDeep,renderTic
     kv.classList.remove('image-failed');
   }
 
+  function applyHeroTitleDisplay(state=getState?.()||{}){
+    if(state.templateId==='01-ip-only'){
+      const custom=hasCustomHeroTitle(state),lines=custom?['heroTitle1','heroTitle2','heroTitle3'].map(k=>String(state[k]??'')):splitHeroTitleLines(state.eventName,3);
+      [1,2,3].forEach((n,i)=>{
+        const primary=fieldMap['heroTitle'+n]?.();
+        if(primary&&primary!==document.activeElement)primary.textContent=lines[i]||'';
+        qa('[data-oe-field="heroTitle'+n+'"]').forEach(el=>{if(el!==document.activeElement)el.textContent=lines[i]||''});
+      });
+      return;
+    }
+    const text=String(state.heroTitle??'').trim()?String(state.heroTitle):String(state.eventName??'');
+    qa('[data-oe-field="heroTitle"]').forEach(el=>{if(el!==document.activeElement)el.textContent=text});
+  }
+
+  function applyBrandNameDisplay(state=getState?.()||{}){
+    const text=String(state.brandName??'').trim()?String(state.brandName):String(state.eventName??'');
+    qa('[data-oe-field="brandName"]').forEach(el=>{if(el!==document.activeElement)el.textContent=text});
+    const footerTitle=$('.footer-brand h2');if(footerTitle)footerTitle.textContent=text;
+  }
+
+  function prepareTitleBindings(){
+    const tpl=document.documentElement.dataset.oeTemplate||getState?.()?.templateId;
+    qa('[data-oe-field="eventName"]').forEach(el=>{
+      const brand=tpl!=='02-scrapbook'&&tpl!=='07-tea-party'&&!el.matches('h1')&&!el.closest('.hero');
+      el.dataset.oeField=brand?'brandName':'heroTitle';
+    });
+  }
+
   function applyField(path,value){
+    const currentState=getState?.()||{};
+    if(path==='heroTitle'||/^heroTitle[1-3]$/.test(path)){applyHeroTitleDisplay(currentState);return;}
+    if(path==='brandName'){applyBrandNameDisplay(currentState);return;}
+    if(path==='eventName'){applyHeroTitleDisplay(currentState);applyBrandNameDisplay(currentState);}
     if(path.includes('.')){
       setDeep(path,value);
       const parts=path.split('.'),collection=parts[0],index=Number(parts[1]),key=parts[2];
@@ -106,10 +141,6 @@ export function createFields({qs:$,qsa:qa,getMode,setModeState,setDeep,renderTic
     const el=fieldMap[path]?.();
     if(!el)return;
 
-    if(path==='eventName'){
-      const footerTitle=$('.footer-brand h2');
-      if(footerTitle)footerTitle.textContent=value??'';
-    }
     if(path==='date'||path==='edition'||path==='location'){
       const footerMeta=$('.footer-brand p');
       if(footerMeta){
@@ -156,5 +187,5 @@ export function createFields({qs:$,qsa:qa,getMode,setModeState,setDeep,renderTic
     qa('[data-oe-field]').forEach(el=>el.contentEditable=(next==='edit'&&!el.closest('#loader'))?'true':'false');
   }
 
-  return {fieldMap,extraStatePaths,applyField,markEditable,setMode};
+  return {fieldMap,extraStatePaths,applyField,markEditable,setMode,prepareTitleBindings};
 }

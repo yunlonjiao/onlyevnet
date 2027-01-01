@@ -1,6 +1,9 @@
 /* Normalizes a loaded template state before the Studio mounts. */
 export function normalizeTemplateState(state,{activeTemplate,projectId,hasSavedProject,initialProjectName}){
 if(!hasSavedProject&&initialProjectName)state.eventName=initialProjectName;
+if(state.projectName===undefined)state.projectName=String(state.eventName||'');
+if(state.brandName===undefined)state.brandName=String(state.eventName||'');
+if(activeTemplate.id!=='01-ip-only'&&state.heroTitle===undefined)state.heroTitle='';
 state.templateId=activeTemplate.id;
 state.projectId=projectId;
 state.presentationProfile={...structuredClone(activeTemplate.defaults.presentationProfile||{}),...(state.presentationProfile||{})};

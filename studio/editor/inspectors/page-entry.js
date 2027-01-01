@@ -5,13 +5,27 @@ import {lifecycleInspectorHtml} from './lifecycle-html.js';
 import {addressInspectorHtml} from './address-html.js';
 import {ticketSettingsInspectorHtml} from './ticket-html.js';
 import {PALETTE_DEFAULTS} from '../studio-palettes.js';
+import {hasCustomHeroTitle} from '../../shared/hero-title-lines.js';
 
 export function createSimpleInspectors({
   $, getState, getTemplate, setInspector, inspector, esc,
   bindInspectorStateInput, checkpoint, setDeep, save, send, toast, projectStore
 }) {
+  function bindHeroTitleReset(rerender){
+    inspector.querySelector('[data-reset-hero-title]')?.addEventListener('click',()=>{
+      if(!hasCustomHeroTitle(getState()))return;
+      checkpoint();
+      if(getTemplate()?.editor?.heroTitleMode==='three-line'){
+        setDeep('heroTitle1','');setDeep('heroTitle2','');setDeep('heroTitle3','');
+      }else setDeep('heroTitle','');
+      save();
+      send(replaceStateCommand(getState()));
+      rerender();
+    });
+  }
   function hero() {
     const state = getState();
+    const focusOnOpen=document.activeElement?.tagName!=='IFRAME';
     const view = heroTitleInspectorHtml(state, esc, getTemplate());
     setInspector('主视觉', view.title, view.html);
     inspector.querySelectorAll('[data-sync-path]').forEach((input) => bindInspectorStateInput(input, input.dataset.syncPath, {clean: input.type !== 'color'}));
@@ -26,8 +40,9 @@ export function createSimpleInspectors({
       send(patchFieldCommand(btn.dataset.heroImageRemove,''));
       hero();
     }));
-    const firstTitle=inspector.querySelector('[data-sync-path="heroTitle1"],[data-sync-path="eventName"]');
-    firstTitle?.focus({preventScroll:true});
+    bindHeroTitleReset(hero);
+    const firstTitle=inspector.querySelector('[data-sync-path="heroTitle1"]')||inspector.querySelector('[data-sync-path="heroTitle"]')||inspector.querySelector('[data-sync-path="eventName"]');
+    if(focusOnOpen)firstTitle?.focus({preventScroll:true});
   }
 
   function lifecycle() {
@@ -47,7 +62,8 @@ export function createSimpleInspectors({
 
   function address() {
     const state = getState();
-    setInspector('基础信息', '时间、场馆与导航', addressInspectorHtml(state, esc));
+    const template=getTemplate();
+    setInspector('基础信息', '活动名称、时间与场馆', addressInspectorHtml(state, esc, template));
     const tplId = getTemplate()?.id || '';
     const num = (tplId.match(/^0\d/) || [])[0];
     if (num && PALETTE_DEFAULTS[num]) {
@@ -77,9 +93,13 @@ export function createSimpleInspectors({
         value.textContent = '原色';
       });
     }
-    for (const path of ['eventStartDateTime', 'eventEndDateTime', 'date', 'location', 'edition', 'navigationUrl']) {
+    const threeLine=template?.editor?.heroTitleMode==='three-line';
+    const hasHeroTitle=true;
+    const titlePaths=['eventName',...(threeLine?['heroTitle1','heroTitle2','heroTitle3']:(hasHeroTitle?['heroTitle']:[])),'projectName','brandName'];
+    for (const path of [...titlePaths,'eventStartDateTime', 'eventEndDateTime', 'date', 'location', 'edition', 'navigationUrl']) {
       bindInspectorStateInput(inspector.querySelector('[data-sync-path="' + path + '"]'), path, {clean: true});
     }
+    bindHeroTitleReset(address);
     $('#testNavigation').onclick = () => {
       const url = String(state.navigationUrl || '').trim();
       if (url.startsWith('https://') || url.startsWith('http://')) window.open(url, '_blank', 'noopener');

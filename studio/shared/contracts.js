@@ -37,6 +37,8 @@
  * `project-state-contract.js` is the runtime field ownership source of truth.
  * @typedef {Record<string, any> & {
  *   projectId?: string,
+ *   projectName?: string,
+ *   brandName?: string,
  *   eventName?: string,
  *   tagline?: string,
  *   date?: string,
@@ -75,6 +77,7 @@
  *   heroTitle1?: string,
  *   heroTitle2?: string,
  *   heroTitle3?: string,
+ *   heroTitle?: string,
  *   heroTitleColor?: string,
  *   heroTitleAccentColor?: string,
  *   heroTitleSize?: number | string,
