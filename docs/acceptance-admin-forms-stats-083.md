@@ -1,0 +1,51 @@
+# 全量验收续跑：报名/问题/收集、数据统计、离线网站、admin异步竞态（.83）
+
+- 2027-01-01；线上 Worker `7.28.82` → `.83`；账号 `test`，原项目 `prj_448d530a9a4e4141bda5d14d83e6d0e3` 已用原 slug `test-20270101` 重新发布并测试。
+- 测试数据：原项目新增了一条自定义报名表+1条报名、1条观众提问及回复、开启社团收集+1条社团提交已通过加入摊位、离线归档文件；测试后原项目仍为已发布，后续可清理/下线。
+
+## 发布/离线网站
+
+- 恢复原项目 projectName=`test验收-20270101-标题规则` → `PUT /api/config` 200 → `已保存 · 云端已同步`；点击发布，对话框 slug仍`test-20270101`，`201 POST /api/sites` 重新上线。
+- 后台卡片点「下载离线网站」：`onlyevent-offline-test-20270101-2027-01-01.zip`，448,189 bytes，签名504b0304，`GET /api/projects/prj_448d…/archive` 200；包含 `index.html`(223,628 bytes)、`source.html`(同字节/同sha256)、`manifest.json`（format=onlyevent-offline-archive, version1, entry index.html, source source.html）。HTML含最新活动名、内联脚本，无外链script；源备份无图片所以无图片资源。
+- 解压到临时目录，用 Chromium `file://` 直接打开 index.html：1440 与390 均 title/test验收活动名/三行`test验收/活动-202/70101`/状态活动未开始，scrollWidth=clientWidth，0外网请求，0 console/pageerror。未声称带云端图片的离线归档已验证。
+
+## 观众问题闭环
+
+- 后台选择原项目开启提问：API GET `/questions` enabled=true，游客站左下出现 `.oe-ask-btn`「有问题？问主办方」。
+- 匿名游客1440打开、skip入场、点按钮，面板 textarea placeholder「没找到答案？在这里写下你的问题」+「发送给主办方」；提交文本「全量验收测试问题：现场有寄存处吗？」页面显示已发给主办方；接口 POST 保存成功。
+- 后台「观众问题」列表出现该问题（待回复）；填写回复「有，入口右侧设有临时寄存处。」默认“公开成常见问题”勾选，保存后 POST200，列表变待回复消失。
+- 认证 API GET questions 返回 enabled=true, item {answer,published:true}。游客新开页面打开提问面板，常见问题区显示问题标题；点击 `<summary>` 后展开并可见答案，0错误。问题删除未执行（保留验收数据）。
+
+## 数据统计与报告（PV，不是UV）
+
+- 后台「数据统计」可选活动、刷新、下载报告。初次用默认 HeadlessChrome UA访问没有被计数（0），查[stats.js](file:///C:/Users/32224/Documents/GitHub/onlyevnet/cloud/src/stats.js)确认 `BOT_UA` 排除 `HeadlessChrome` 且不记 prefetch，是设计非bug。
+- 用普通 Chrome UA（Windows桌面）访问 `?from=xhs` 与不带来源各一次、Android手机UA访问 `?from=wechat` 一次；每次 `/api/track` POST200。
+- 再刷新统计：今天/近7天/近30天/累计=3；来源微信1、小红书1、直接访问1；设备手机1、平板0、桌面2。`GET /projects/prj_448d…/stats` JSON一致（channels wechat1/xhs1，devices mobile1/tablet0/desktop2）。
+- 点击下载统计报告保存到临时备份：UTF-8 BOM CSV，活动名、导出时间、口径、累计3、wechat1、xhs1、手机1、平板0、桌面2；中文设备名与渠道token分别按报告设计。点击热度本次未触发，仍为空；没有验证其增长。
+
+## 报名管理闭环
+
+- 原项目后台「报名管理」→＋自定义：`201 POST …/signups`，表单id `sf_d43d341771b24eb88548b4291431214a`、token `ba7ab57697a7414baeab`；默认字段昵称(必填)、联系方式(必填)、上传图片(可选)，容量500。链接 `https://onlyevent.cn/signup/?t=ba7ab57697a7414baeab`。
+- 匿名390打开：标题「报名 · test验收-20270101-标题规则」；空提交提示「请填写：昵称」，无POST；填昵称「全量验收游客」、联系 `acceptance-test@example.com`，可选图不传 → `201 POST /api/signup/…`，显示「已提交 主办方审核后会联系你」。favicon 404为非功能资源，无pageerror。
+- 后台稳定等待后显示共1份/待审核1/还可提交499；点「查看报名」后 `.signup-entry` 显示昵称、联系方式、图片—、待审核。点击通过 → 状态「已通过」、按钮变拒绝/取消录取/删除，汇总为共1份、待审核0、已录取1人（不限名额），0错误。
+- 导出名单 button 下载 `报名.csv` 159 bytes，UTF-8 BOM，列 `提交时间,昵称,联系方式,上传图片,状态`，行值分别对应全量验收游客/acceptance-test@example.com/空/已通过。未测试拒绝/取消/删除、名额满额候补、图片上传报名。
+
+## 报名/问题 admin 异步竞态缺陷与 .83 修复
+
+- 复现：打开「报名管理」选中原项目（`selectOption`触发load）后很快又点「刷新」；在慢响应期间多次load返回顺序反转，旧 `loadSignups` 仍执行 `root.innerHTML=...`，把已打开并渲染的 `.signup-detail`（共1份、昵称等）整块清空回 base 卡片；网络 entries已200、有无报错，UI却空白。切项目时旧响应也可能覆盖新项目数据，属真实缺陷。
+- 同类 `loadAsk`/问题开关也存在旧响应晚到覆盖当前DOM的风险。修复：`admin/signups.js`增加 `loadSignupsSerial` 与 `isCurrent`，每个 await 后丢弃非最新 load；消息/checkbox回滚只允许当前load；创建/删除/审核后的 reload 仅当前有效。`admin/ask.js`同加 `loadAskSerial`，问题读取/开关保存/删除/回复重载都受守卫。注意外层谓词改名 `isCurrent`，renderEntries里页码 `current` 保持整数，避免变量遮蔽。
+- `.83`提交 `960f3fc6`，Worker `7.28.83` / Studio `8.54.83`，Worker version `96a89f30-5ba1-4685-8c05-37c350a36855`，回滚 `d4e2843f-3845-43e0-bb1a-d9dfea006fa2`；部署前 D1 备份 `d1-2027-01-01_105527.sql`。wrapper/健康/schema20通过。
+- 确定性回归：把原项目请求挂起4秒，立即切到无报名表的完整包导入副本拿到新响应（空态）；旧原项目响应晚到后 selection仍是副本、signup cards=0、无原始报名卡片，0错误。正常节奏再看原项目：`.signup-entry`显示；通过后统计更新正确。之前同项目两个请求的测试时序不可判定，未用它作为守卫证据。
+
+## 社团收集闭环
+
+- 原项目「社团收集」点开启：`200 POST …/collect`，返回 form.token `dc4afa01046247e6bb0a`、open:true；后台显示填写链接、收集中、关闭收集、换新链接。链接 `https://onlyevent.cn/collect/?t=dc4afa01046247e6bb0a`。
+- 匿名390打开：标题「test验收-20270101-标题规则 · 社团信息填写」，字段社团名称(必填)、类型、一句话介绍、社团标志图片≤5MB、联系方式(必填仅主办方可见)、摊位制品最多8件。填社团名称「全量验收社团」、联系 `acceptance-club@example.com`，不填图片/制品提交 → `201 POST /api/collect/dc4a…`，页面「提交成功」。
+- 后台刷新显示待审核条目（全量验收社团、01/01 11:02、联系方式、摊位号输入、通过并加入摊位/不通过/删除）。第一次点通过后2秒内无响应即结束脚本，误以为没成功；稍后只读 API 查询确认实际已成功：entry status=approved，config.booths从3→4，新增 `{id:"collect-ce_05bd038e875a4478b8ae6180cec73b14", no:"", name:"全量验收社团", type:"",intro:"", products:0}`，id由entry生成，无重复。实际未填摊位号所以no为空；带号审批/拒绝/恢复待审未测。
+- 该批准提示还要求回编辑器「更新网站」；本次未再更新公开站，因此摊位只在云端草稿config，公开旧HTML可能尚未显示。未验证完整发布同步。
+
+## 仍未完成 / 后续
+
+- 报名拒绝/取消/删除、名额限制/候补、图片上传与导出；收集带摊位号审批/拒绝/恢复/换新链接/关闭旧链失效/带制品图片；观众问题删除/关闭入口/编辑未测。
+- 统计点击热度（booth/product/ticket）、跨日/时区边界、更多设备类别等未造数；报告只验证当前数据与口径。
+- 账号最终清理：原项目现为发布态并含验收数据（报名表/问题/收集/新增摊位），另有3个测试副本；应保留证据后决定下线/清理/保留原件。全量目标保持 active。

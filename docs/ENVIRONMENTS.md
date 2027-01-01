@@ -2,6 +2,8 @@
 
 ## Production（唯一在线环境）
 
+- 2027-01-01 `.83` 修复报名/观众问题 admin 并发旧响应覆盖：提交 `960f3fc6`，Worker `7.28.83` / Studio `8.54.83`，Worker version `96a89f30-5ba1-4685-8c05-37c350a36855`，回滚 `d4e2843f-3845-43e0-bb1a-d9dfea006fa2`；部署前 D1 备份 `Documents/OnlyEvent-backups/2027-01-01/d1-2027-01-01_105527.sql`
+
 - 2027-01-01 全量验收发现云端 projectName 被 eventName 覆盖：Worker提交 `aa00da41` 修 `persistConfig` 优先 cfg.projectName、duplicatePlan 同步 projectName；部署 .81 / Worker version `6926ce36-aac3-4d20-bf13-1e84425b1149`（系统 Node24.16 多次 libuv 断言后，用 bundled Node24.22.3 直接执行官方 database.mjs release --apply 成功；schema20 ready）
 - 2027-01-01 admin 复制路径补 `projectName:name`：提交 `c9218923` 部署 Worker `7.28.82` / Studio `8.54.82`（bundled Node PATH 跑 wrapper 成功；回滚 `6926ce36-aac3-4d20-bf13-1e84425b1149`；部署前 D1 备份 `Documents/OnlyEvent-backups/2027-01-01/d1-2027-01-01_103511.sql`）
 
