@@ -26,6 +26,8 @@
 > **回收站与product热度已补测：** `prj_df` UI移入→回收站显示可恢复30天→永久删除confirm→DELETE+purge200，active4→3，旧ID config404 PROJECT_NOT_FOUND。`prj_e333` UI移入→#binEmptyBtn→active3→2，最终仅原件+带图副本。普通UA切制品目录点「图片徽章」→clicks.product views1，booth b1/D各1；ticket无可见链接仍空；自动到期/跨日未测。
 >
 > **多步撤销已补测：** 副本Studio主视觉同一字段在同一inspector连续input合并为1个历史点（field.js started会话设计）；重新打开inspector形成3个checkpoint，undo true值依次三→二→一→空、redo回一→二，分支输入后redoDisabled且撤销回步骤二。最终回基线空并云端config确认heroImage/其余字段未损。80步/4MB淘汰/跨刷/多字段交错未测。
+>
+> **收集图片校验已补测：** 非图片(txt/全0伪PNG)被内容校验拦截无请求并保留已填名称；有效PNG原始>5MB经自动转码后POST image201成功（页面提示不超过5MB、自动转WebP；压缩后字节/服务端限制未核实）。未提交表单，无新条目。真实解码后WebP仍超限/损坏图/中断/放弃清理未测。
 
 ## A. 风险/数据语义（优先）
 
