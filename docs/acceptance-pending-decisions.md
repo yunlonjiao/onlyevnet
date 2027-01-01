@@ -52,6 +52,8 @@
 > **含图离线归档已补测：** ZIP458,217bytes含index/source/manifest+两collect WebP520，hash全部匹配；HTML相对assets无远程/data。file:// Chromium1440/390 D卡logo/详情两图natural800×600，0外网请求/0错误，390无横向溢出。测完后再次Studio更新网站200，后台「有未发布修改」回到「已发布」，云端/公开站一致；账号仍1原件。
 >
 > **票务赠品图item已最终确认通过：** 之前不稳定源于测试等待/缓存；等`button[data-open-item="0"]`可见且inspector含普通票再操作，并刷新本地config版本后，上传真实PNG成功 cloud ticket0.image=3fd9fdeb…webp且save云端已同步。移除→cloud空；撤销→同URL恢复且inspector正确重显`data-remove-media="tickets.0.image"`移除；再移除清理空。0pageerror。此前的未定论记录保留作过程，不列缺陷。
+>
+> **多项目多图归档已补测：** admin复制原件得临时带图副本`prj_241…`（异步pending需清理元数据后reload回云副本），导出2记录+2唯一WebP share keys：43,288 bytes、records2、project.json40309、hash全匹配。导入同ZIP提示恢复2项目2图片→cards2→4→新prj_d055与prj_c1c8各4次upload共201；各项目D logo/product皆https GET200 webp520，hasData:false，0warning/error。测后清理所有副本回原件1并再次更新网站200→已发布。每项目不同图/更多记录未测。
 
 ## A. 风险/数据语义（优先）
 
