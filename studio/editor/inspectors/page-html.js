@@ -1,10 +1,11 @@
 import {mediaFieldHtml} from '../media-field-html.js';
 import {fieldRow, fieldsBlock} from './primitives.js';
+import {heroMediaStateHtml} from './hero-media-state-html.js';
 
 export function bannerInspectorHtml(state,escapeHtml){
   const slot=(key)=>{const v=String(state[key]||'').trim();return mediaFieldHtml({label:'横幅',src:v,upload:'data-banner-image="'+key+'"',remove:'data-banner-remove="'+key+'"'});};
   const mobile=!!document.querySelector('#canvas')?.classList.contains('mobile');
-  return '<div class="entry-animation-inspector">'+slot(mobile?'mobileHeroImage':'heroImage')+'</div>';
+  return '<div class="entry-animation-inspector">'+heroMediaStateHtml(state)+slot(mobile?'mobileHeroImage':'heroImage')+'</div>';
 }
 
 export function trafficInspectorHtml(state,escapeHtml){

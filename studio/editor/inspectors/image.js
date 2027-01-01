@@ -1,5 +1,4 @@
 import {patchFieldCommand,replaceStateCommand} from '../../shared/project-commands.js';
-import {clearImageTwin} from '../studio-image-variants.js';
 import {mediaFieldHtml} from '../media-field-html.js';
 import {editorContractFor} from '../studio-template-editor.js';
 
@@ -19,7 +18,7 @@ export function createImageInspector({
     if (path === 'heroImage' && editorContractFor(state.templateId).bookHeroCrop) {
       setInspector('封面', '封面图', mediaFieldHtml({label:'封面图',src:current,extraClass:'hero-media-field',upload:'id="replaceImage"',remove:'id="removeImage"'}));
       bindReplace(path);
-       $('#removeImage')?.addEventListener('click', () => { checkpoint(); const old=getDeep(path); setDeep(path, ''); clearImageTwin(state, path, old); setDeep('mobileHeroImage', ''); save(); send(replaceStateCommand(state)); open(path); });
+       $('#removeImage')?.addEventListener('click', () => { checkpoint(); setDeep(path, ''); save(); send(replaceStateCommand(state)); open(path); });
       focusMedia();
       return;
     }
@@ -50,7 +49,7 @@ export function createImageInspector({
     const label=/^tickets\./.test(path)?'票务图片':/^sponsors\./.test(path)?'赞助图':/^guests\./.test(path)?'嘉宾图片':/^socialLinks\./.test(path)?'社群图片':/^booths\./.test(path)?'社团图片':/^products\./.test(path)?'制品图片':/^updates\./.test(path)?'公告图片':'图片';
     setInspector('媒体', label, mediaFieldHtml({label,src:current,extraClass:'hero-media-field',upload:'id="replaceImage"',remove:'id="removeImage"'}));
     bindReplace(path);
-     $('#removeImage')?.addEventListener('click', () => { checkpoint(); const old=getDeep(path); setDeep(path, ''); clearImageTwin(state, path, old); save(); send(replaceStateCommand(state)); toast('图片已移除'); open(path); });
+     $('#removeImage')?.addEventListener('click', () => { checkpoint(); setDeep(path, ''); save(); send(replaceStateCommand(state)); toast('图片已移除'); open(path); });
     focusMedia();
   }
   return {open};

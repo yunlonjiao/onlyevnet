@@ -71,6 +71,10 @@ import {setModeCommand} from '../shared/editor-messages.js';
 
     const titleEl = app.querySelector('[data-mn-title]');
     const track = /** @type {HTMLElement} */ (app.querySelector('.mn-track'));
+    titleEl.tabIndex=0;titleEl.setAttribute('role','button');titleEl.setAttribute('aria-expanded','false');
+    const setMnTitle=(text)=>{titleEl.textContent=text;titleEl.title=text;titleEl.setAttribute('aria-label',text);titleEl.classList.remove('is-expanded');titleEl.setAttribute('aria-expanded','false')};
+    titleEl.addEventListener('click',()=>{const on=titleEl.classList.toggle('is-expanded');titleEl.setAttribute('aria-expanded',String(on))});
+    titleEl.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();titleEl.click()}});
     let mnViewBar = null;
     let screen = 'pages';
     let fromManager = false;
@@ -89,16 +93,16 @@ import {setModeCommand} from '../shared/editor-messages.js';
     }, true);
     const order = ['pages', 'contents', 'items', 'fields'];
     function syncTitle() {
-      if (screen === 'pages') titleEl.textContent = '页面';
+      if (screen === 'pages') setMnTitle('页面');
       else if (screen === 'contents') {
         localizeContentLabels();
-        titleEl.textContent = (document.querySelector('#pageContentTitle')?.textContent || '页面内容').trim();
+        setMnTitle((document.querySelector('#pageContentTitle')?.textContent || '页面内容').trim());
       } else if (screen === 'items') {
         const t = document.querySelector('#contentListPanel .sidebar-content-head b')?.textContent || '条目';
-        titleEl.textContent = t;
+        setMnTitle(t);
       }
       else {
-        titleEl.textContent = (inspector.querySelector('.inspector-header b')?.textContent || '编辑').trim();
+        setMnTitle((inspector.querySelector('.inspector-header b')?.textContent || '编辑').trim());
         localizeFields();
       setTimeout(autoGrowTextareas, 80);
       }
@@ -130,7 +134,7 @@ import {setModeCommand} from '../shared/editor-messages.js';
     if (inspector) {
       new MutationObserver(() => { if (screen === 'fields') { syncTitle(); autoGrowTextareas(); } }).observe(inspector, {childList: true});
       inspector.addEventListener('oe-inspector-title-change', (event) => {
-        if (screen === 'fields') titleEl.textContent = event.detail;
+        if (screen === 'fields') setMnTitle(event.detail);
       });
     }
     screens.fields.addEventListener('input', (event) => {

@@ -1,19 +1,18 @@
 import {mediaFieldHtml} from '../media-field-html.js';
 import {fieldRow, fieldsBlock} from './primitives.js';
 import {splitHeroTitleLines} from '../../shared/hero-title-lines.js';
+import {heroMediaStateHtml} from './hero-media-state-html.js';
 
 export function heroTitleInspectorHtml(state,escapeHtml,template){
   const desktop=String(state.heroImage||'').trim(),mobile=String(state.mobileHeroImage||'').trim();
   const media=(path,label,src)=>mediaFieldHtml({label,src,extraClass:'hero-media-field',upload:'data-hero-image="'+path+'"',remove:'data-hero-image-remove="'+path+'"'});
   const editor=template?.editor||{};
-  const isTravel=editor.heroTitleMode==='travel';
   const threeLine=editor.heroTitleMode==='three-line';
   const hasHeroTitle=true;
   const title=threeLine?'标题与主图':'活动名称、主标题与主图';
   const mobileCanvas=!!document.querySelector('#canvas')?.classList.contains('mobile');
-  const heroMedia=threeLine
-    ?media('heroImage','主图',desktop)
-    :(mobileCanvas?media('mobileHeroImage','主图',mobile):media('heroImage','主图',desktop));
+  const heroMedia=heroMediaStateHtml(state)+
+    (mobileCanvas?media('mobileHeroImage','主图（手机）',mobile):media('heroImage','主图（桌面）',desktop));
   const activity=fieldRow('活动名称','<input data-sync-path="eventName" value="'+escapeHtml(state.eventName||'')+'">');
   let titleFields;
   if(threeLine){

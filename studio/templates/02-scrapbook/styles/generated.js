@@ -159,7 +159,7 @@ body[data-oe-current-page="home"] .trip-site .trip-logo,body:not([data-oe-curren
 @@ body[data-oe-current-page="home"] .trip-site .trip-hero-visual,@@ body:not([data-oe-current-page]) .trip-site .trip-hero-visual{position:absolute;inset:0;height:100%;padding:0}
 @@ body[data-oe-current-page="home"] .trip-site .trip-hero-visual .kv,@@ body:not([data-oe-current-page]) .trip-site .trip-hero-visual .kv{position:absolute;inset:0;width:100%;height:100%;aspect-ratio:auto;box-shadow:none;background-size:cover;background-position:var(--oe-hero-focal-mobile,center)}
 @@ body[data-oe-current-page="home"] .trip-site .trip-logo,@@ body:not([data-oe-current-page]) .trip-site .trip-logo{max-width:calc(100vw - 120px);top:25px}
-@@ body[data-oe-current-page="home"] .trip-logo b,@@ body:not([data-oe-current-page]) .trip-logo b{font-size:clamp(14px,3.3vw,23px)}
+@@ body[data-oe-current-page="home"] .trip-logo b,@@ body:not([data-oe-current-page]) .trip-logo b{font-size:clamp(14px,3.3vw,23px);white-space:normal;overflow:visible;text-overflow:clip;overflow-wrap:anywhere;word-break:break-word}
 @@ .trip-site .trip-news{grid-template-rows:auto auto auto}
 @@ .trip-site .trip-news>header{grid-row:1;min-height:135px}
 @@ .trip-site .trip-news-columns{grid-row:2}

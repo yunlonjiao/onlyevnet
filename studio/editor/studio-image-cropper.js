@@ -1,11 +1,10 @@
 import {cropActiveCommand} from '../shared/editor-messages.js';
 import {patchFieldCommand,replaceStateCommand} from '../shared/project-commands.js';
-import {readStatePath,imageTwinPath} from './studio-image-variants.js';
 import {editorContractFor} from './studio-template-editor.js';
 import {canvasToBlob} from './studio-canvas-download.js';
 import {convertImageToWebp} from '../shared/image-webp.js';
 
-export function createImageCropper({ $, getState, send, setDeep, checkpoint, save, finishSave, toast, storeCroppedImage, imageSlotConfig, imageSlotConfigForTwin, createStudioCropper, loadStudioCropper, openImageInspector, openTrafficInspector, refreshHero, renderRecapDialog, openEntryAnimationInspector, openCustomPageItemInspector, openProductInspector, openItemInspector }){
+export function createImageCropper({ $, getState, send, setDeep, checkpoint, save, finishSave, toast, storeCroppedImage, imageSlotConfig, createStudioCropper, loadStudioCropper, openImageInspector, openTrafficInspector, refreshHero, renderRecapDialog, openEntryAnimationInspector, openCustomPageItemInspector, openProductInspector, openItemInspector }){
 let activeCropper=null,cropContext=null,cropStageObserver=null;
 const getCropperModule=loadStudioCropper;
 async function prepareCropFile(file,cfg){
@@ -87,17 +86,6 @@ async function renderCropPreview(){
  }catch(err){console.warn('[OnlyEvent crop preview]',err)}
 }
 
-async function centerCropFromSource(src,cfg){
- const img=await new Promise((resolve,reject)=>{const im=new Image();im.onload=()=>resolve(im);im.onerror=reject;im.src=src});
- const iw=img.naturalWidth||img.width,ih=img.naturalHeight||img.height;
- const ratio=cfg.width&&cfg.height?cfg.width/cfg.height:(Number(cfg.ratio)||1);
- let sw=iw,sh=iw/ratio;if(sh>ih){sh=ih;sw=ih*ratio}
- const outW=Math.max(1,Math.min(2000,Math.round(cfg.width||1600))),outH=Math.max(1,Math.round(outW/ratio));
- const canvas=document.createElement('canvas');canvas.width=outW;canvas.height=outH;
- const ctx=canvas.getContext('2d',{alpha:false});ctx.fillStyle='#fff';ctx.fillRect(0,0,outW,outH);
- ctx.drawImage(img,(iw-sw)/2,(ih-sh)/2,sw,sh,0,0,outW,outH);
- return canvasToBlob(canvas,'image/webp',.9);
-}
 async function open(src,path,returnCollection='',returnIndex='',ownedUrl=''){
  const dlg=$('#imageCropDialog'),stage=$('#cropStage'),img=$('#cropImage'),cfg=imageSlotConfig(path);
  img.src=src;
@@ -164,14 +152,6 @@ async function apply(){
     const data=typeof stored==='string'?stored:stored.url;
     checkpoint();setDeep(cropContext.path,data);
     if(productImage)setDeep(cropContext.path.replace(/\.image$/,'.imageThumb'),typeof stored==='object'?stored.imageThumb||'':'');
-   const twinPath=imageTwinPath(cropContext.path);
-   if(twinPath&&!readStatePath(getState(),twinPath)){
-     try{
-       const twinCfg=imageSlotConfigForTwin(twinPath,/Desktop$/.test(twinPath)||twinPath==='heroImage'?1440:390);
-       const twinBlob=await centerCropFromSource(cropContext.src,twinCfg);
-       setDeep(twinPath,await storeCroppedImage(twinBlob));
-     }catch(err){console.warn('[OnlyEvent twin crop]',err);setDeep(twinPath,data)}
-   }
    const croppedHero=/^(?:heroImage|mobileHeroImage)$/.test(cropContext.path);
  if(croppedHero&&editorContractFor(getState().templateId).bannerOnly)send(replaceStateCommand(getState()));
  const isTicketImage=/^tickets\.\d+\.image$/.test(cropContext.path);
@@ -208,7 +188,7 @@ $('#imageInput').addEventListener('change',async e=>{
   if(contract.bannerNoCrop&&/^(?:heroImage|mobileHeroImage)$/.test(path)){
    const upload=await convertImageToWebp(file,{quality:.9,maxEdge:2400});
    const data=await new Promise((resolve,reject)=>{const reader=new FileReader();reader.onload=()=>resolve(String(reader.result||''));reader.onerror=()=>reject(reader.error);reader.readAsDataURL(upload)});
-  checkpoint();setDeep('heroImage',data);setDeep('mobileHeroImage',data);save();send(replaceStateCommand(getState()));toast('横幅已更新');return;
+  checkpoint();setDeep(path,data);save();send(replaceStateCommand(getState()));toast('横幅已更新');return;
  }
  const cfg=imageSlotConfig(path);
  try{

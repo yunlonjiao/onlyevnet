@@ -10,7 +10,7 @@ import {parseCatalogCsv,confirmCsvPreview,templateCsv} from '../shared/csv-impor
 import {boothProductRows} from './studio-collection.js';
 import {boothProductsHtml,catalogCsvHtml} from './studio-booth-products-html.js';
 
-export function createCollectionPanel({ $, getState, contentManagerMeta, collectionArray, setInspector, setPageContentActive, esc, openItemInspector, openProductInspector, checkpoint, uid, save, send, GUIDE_PRESETS, PARTICIPATION_PRESETS, setLast, syncContentCounts, syncModuleControls, mutateItem, moveBoothProduct }){
+export function createCollectionPanel({ $, getState, contentManagerMeta, collectionArray, setInspector, setPageContentActive, esc, openItemInspector, openProductInspector, checkpoint, uid, save, send, GUIDE_PRESETS, PARTICIPATION_PRESETS, setLast, syncContentCounts, syncModuleControls, mutateItem, moveBoothProduct, openNewItemDraft }){
 let productBoothId='';
 function addPresetItem(collection,key){
  checkpoint();
@@ -82,13 +82,16 @@ function renderProductsPanel(selectedIndex,inspect,state){
   moveBoothProduct(boothIndex,productIndex,Number(button.dataset.dir));
  }));
  panel.querySelector('[data-product-add]')?.addEventListener('click',()=>{
-  const current=getState(),target=(current.booths||[]).find(booth=>booth.id===productBoothId);if(!target)return;
-  checkpoint();target.products??=[];const productId=uid('p');
-  target.products.push({id:productId,name:'新制品',tag:'',price:'',note:'',image:''});
-  save();send(replaceStateCommand(getState()));
-  const index=boothProductRows(getState()).findIndex(row=>row.product.id===productId);
-  if(index>=0)openCollectionManager('products',index,true);
- });
+   Promise.resolve(openNewItemDraft('products')).then(draft=>{
+     if(!draft){openCollectionManager('products',-1);return;}
+     const current=getState(),target=(current.booths||[]).find(booth=>booth.id===productBoothId);if(!target)return;
+     checkpoint();target.products??=[];const productId=uid('p');
+     target.products.push({id:productId,name:draft.value,tag:'',price:'',note:'',image:''});
+     save();send(replaceStateCommand(getState()));
+     const index=boothProductRows(getState()).findIndex(row=>row.product.id===productId);
+     if(index>=0)openCollectionManager('products',index,true);
+   });
+  });
  bindCsvTools(panel,'products',added=>{
   const current=getState(),target=(current.booths||[]).find(booth=>booth.id===productBoothId);if(!target)return;
   checkpoint();target.products??=[];

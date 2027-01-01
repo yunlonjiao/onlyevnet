@@ -213,7 +213,7 @@ html[data-oe-template="05-live-poster"] #activities .activity-switch-row:has(.ac
 .ls-entry .ls-entry-meta,.ls-entry .ls-entry-hint{width:auto}
 .ls-site .ls-info{display:block}
 @media(max-width:820px){
- .ls-site .hero-grid{grid-template-columns:minmax(0,1fr)}.ls-site .hero-art{aspect-ratio:16/11;order:-1}
+ .ls-site .hero-grid{grid-template-columns:minmax(0,1fr)}.ls-site .hero h1{overflow-wrap:anywhere;word-break:normal}.ls-site .hero-art{aspect-ratio:16/11;order:-1}
  .ls-site .nav .links{display:none}.ls-site .nav .wrap>.btn{margin-left:auto;padding:9px 16px}
  .ls-site .timeline-row{grid-template-columns:96px minmax(0,1fr);gap:4px 14px}.ls-site .timeline-row time{font-size:24px;grid-row:span 2}.ls-site .timeline-row b{font-size:16px}
  .ls-site .live-running-order{grid-template-columns:44px minmax(0,1fr);row-gap:8px}

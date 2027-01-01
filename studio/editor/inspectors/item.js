@@ -22,6 +22,7 @@ function open(collection,index){
   if(header&&header.textContent!==headerTitle){header.textContent=headerTitle;inspector.dispatchEvent(new CustomEvent('oe-inspector-title-change',{bubbles:true,detail:headerTitle}))}
   const row=document.querySelector('#contentListPanel [data-open-item="'+index+'"]');
   if(!row)return;
+  row.title=title;
   const copy=row.querySelector('.sidebar-content-copy');if(!copy)return;
   const titleEl=copy.querySelector('b');
   if(titleEl&&titleEl.textContent!==title)titleEl.textContent=title;

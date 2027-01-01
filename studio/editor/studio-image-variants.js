@@ -1,6 +1,4 @@
 const IMAGE_TWINS={
-  heroImage:'mobileHeroImage',
-  mobileHeroImage:'heroImage',
   'entryAnimation.kvDesktop':'entryAnimation.kvMobile',
   'entryAnimation.kvMobile':'entryAnimation.kvDesktop'
 };
@@ -9,11 +7,11 @@ export function imageTwinPath(path){
   return IMAGE_TWINS[path]||'';
 }
 
-export function readStatePath(state,path){
+function readStatePath(state,path){
   return path.split('.').reduce((value,key)=>value?.[/^\d+$/.test(key)?Number(key):key],state);
 }
 
-export function writeStatePath(state,path,value){
+function writeStatePath(state,path,value){
   const keys=path.split('.'),last=keys.pop();
   let target=state;
   for(const key of keys){
@@ -24,19 +22,9 @@ export function writeStatePath(state,path,value){
 }
 
 /**
- * Device-specific images share one upload when the other side is empty.
- * Returns the twin path that was filled, or ''.
- */
-export function mirrorImageIfEmpty(state,path,value){
-  const twin=imageTwinPath(path);
-  if(!twin||readStatePath(state,twin))return '';
-  writeStatePath(state,twin,value);
-  return twin;
-}
-
-/**
- * Remove the twin only when it still holds the same image, so an intentional
- * separate desktop/mobile image is never cleared by accident.
+ * Entry-animation key visuals keep their paired fill behavior. Hero images are
+ * intentionally not in this map: their mobile view reads the desktop image as
+ * a display fallback, but the persisted fields never copy each other.
  */
 export function clearImageTwin(state,path,value){
   const twin=imageTwinPath(path);

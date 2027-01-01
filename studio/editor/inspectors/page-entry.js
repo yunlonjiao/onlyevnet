@@ -40,6 +40,14 @@ export function createSimpleInspectors({
       send(patchFieldCommand(btn.dataset.heroImageRemove,''));
       hero();
     }));
+    inspector.querySelector('[data-restore-mobile-hero]')?.addEventListener('click',()=>{
+      if(!String(getState().mobileHeroImage||'').trim())return;
+      checkpoint();
+      setDeep('mobileHeroImage','');
+      save();
+      send(replaceStateCommand(getState()));
+      hero();
+    });
     bindHeroTitleReset(hero);
     const firstTitle=inspector.querySelector('[data-sync-path="heroTitle1"]')||inspector.querySelector('[data-sync-path="heroTitle"]')||inspector.querySelector('[data-sync-path="eventName"]');
     if(focusOnOpen)firstTitle?.focus({preventScroll:true});

@@ -41,6 +41,7 @@ import {createOptionalPageInspector} from '/studio/editor/studio-optional-page.j
 import {createPageTool} from '/studio/editor/studio-page-tool.js';
 import {createCollectionPanel} from '/studio/editor/studio-collection-panel.js';
 import {createItemMutations} from '/studio/editor/studio-item-mutations.js';
+import {createNewItemDraft} from '/studio/editor/studio-new-item-draft.js';
 import {createStreetManager} from '/studio/editor/studio-street-manager.js';
 import {createEntryAnimationInspector} from '/studio/editor/studio-entry-animation.js';
 import {bindStudioScale} from '/studio/editor/studio-scale.js';
@@ -220,8 +221,7 @@ function openFieldInspector(path){fieldInspectorUi.open(path)}
 
 const imageSlotController=createImageSlotController({getState:()=>state,getTemplate:()=>activeTemplate,getFrame:()=>previewFrame.frame,presets:CUSTOM_PAGE_PRESETS,resolveImageSlotConfig,imageSlotConfigBaseFor});
 const imageSlotConfig=imageSlotController.config;
-const imageSlotConfigForTwin=imageSlotController.base;
-const cropperController=createCropperController({$,getState:()=>state,send,setDeep,checkpoint,save,finishSave:()=>saveImpl.finish(),toast,storeCroppedImage,imageSlotConfig,imageSlotConfigForTwin,createStudioCropper,loadStudioCropper,openImageInspector,openTrafficInspector,refreshHero:()=>activeTemplate.editor?.bannerOnly?openBannerInspector():openHeroTitleInspector(),renderRecapDialog,openEntryAnimationInspector,openCustomPageItemInspector,openProductInspector,openItemInspector});
+const cropperController=createCropperController({$,getState:()=>state,send,setDeep,checkpoint,save,finishSave:()=>saveImpl.finish(),toast,storeCroppedImage,imageSlotConfig,createStudioCropper,loadStudioCropper,openImageInspector,openTrafficInspector,refreshHero:()=>activeTemplate.editor?.bannerOnly?openBannerInspector():openHeroTitleInspector(),renderRecapDialog,openEntryAnimationInspector,openCustomPageItemInspector,openProductInspector,openItemInspector});
 const openImageCropper=cropperController.open;
 
 cropperController.warm();
@@ -251,14 +251,15 @@ const pageTool=createPageTool({$,setPageContentActive,openEntryAnimationInspecto
 const imageInspectorUi=createImageInspector({$,getState:()=>state,getDeep,setInspector,inspector,esc,moreMapsMarkup,bindMoreMaps,openCollectionManager,setPageContentActive,mutateItem,checkpoint,setDeep,save,send,toast});
 const entryAnimationUi=createEntryAnimationInspector({$,getState:()=>state,setInspector,inspector,esc,checkpoint,save,send,setDeep});
 const streetUi=createStreetManager({$,getState:()=>state,setInspector,inspector,esc,checkpoint,projectStore});
-const itemMutations=createItemMutations({getState:()=>state,collectionArray,checkpoint,cleanupDeletedReferences,projectStore,openCollectionManager,openItemInspector,showInspectorEmpty,uid,syncModuleControls:()=>syncModuleControls(),toast});
+const newItemDraft=createNewItemDraft({inspector,setInspector,esc,contentManagerMeta,collectionMeta});
+const itemMutations=createItemMutations({getState:()=>state,collectionArray,checkpoint,cleanupDeletedReferences,projectStore,openCollectionManager,openItemInspector,showInspectorEmpty,uid,syncModuleControls:()=>syncModuleControls(),toast,openNewItemDraft:newItemDraft.open});
 const visibleCollectionMeta=state.presentationProfile?.boothStreetField===false?{...collectionMeta,booths:{...collectionMeta.booths,fields:collectionMeta.booths.fields.filter(([key])=>key!=='street')}}:collectionMeta;
 const ensureSelectionInspectors=lazyInspector(inspectorChunks.selection,mod=>{
   const productUi=mod.createProductInspector({$,getState:()=>state,setInspector,inspector,esc,fitTextarea,checkpoint,save,send,cleanValue,openBoothProductManager,openImageCropper});
   const itemInspectorUi=mod.createItemInspector({$,getState:()=>state,setLast:historyRestore.select,collectionMeta:visibleCollectionMeta,collectionArray,isItemLongField,participationInspectorFields,itemMediaPanels,contentManagerMeta,itemActionsHtml,setInspector,esc,itemInspectorHeadHtml,itemFieldsHtml,extraInspector,fitTextarea,inspector,send,checkpoint,save,collectionPath,cleanValue,setDeep,openCollectionManager,setPageContentActive,mutateItem,uid,guestPlatformName});
   return {itemInspectorUi,productUi};
 },productionAssets);
-const panelUi=createCollectionPanel({$,getState:()=>state,contentManagerMeta,collectionArray,setInspector,setPageContentActive,esc,openItemInspector,openProductInspector,checkpoint,uid,save,send,GUIDE_PRESETS,PARTICIPATION_PRESETS,setLast:historyRestore.select,syncContentCounts,syncModuleControls:()=>syncModuleControls(),mutateItem,moveBoothProduct});
+const panelUi=createCollectionPanel({$,getState:()=>state,contentManagerMeta,collectionArray,setInspector,setPageContentActive,esc,openItemInspector,openProductInspector,checkpoint,uid,save,send,GUIDE_PRESETS,PARTICIPATION_PRESETS,setLast:historyRestore.select,syncContentCounts,syncModuleControls:()=>syncModuleControls(),mutateItem,moveBoothProduct,openNewItemDraft:newItemDraft.open});
 const fieldInspectorUi=createFieldInspector({$,getState:()=>state,setInspector,inspector,esc,setWorkspace,syncStudioPageUI,renderPageContentNav,openCollectionManager,setPageContentActive,openItemInspector,openTicketSettingsInspector,openAddressInspector,openLifecycleInspector,openSeoInspector,openHeroTitleInspector,openBannerInspector,setDeep,send,getDeep,fitTextarea,cleanValue,save,checkpoint});
 const ensurePageInspectors=lazyInspector(inspectorChunks.page,mod=>
   mod.createSimpleInspectors({$,getState:()=>state,getTemplate:()=>activeTemplate,setInspector,inspector,esc,bindInspectorStateInput,checkpoint,setDeep,save,send,toast,projectStore}),productionAssets);
