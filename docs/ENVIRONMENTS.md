@@ -2,6 +2,8 @@
 
 ## Production（唯一在线环境）
 
+> 2027-01-01 `.97` 修05/06内联单页模板日程嘉宾链接误入无返回guests视图：提交`68eaae2b`，Worker`7.28.97` / Studio`8.54.97`，Worker version`9e987e37-107c-4295-a4b0-06e34c2f4702`，回滚`.96` `dd148d9c…`；备份`d1-2027-01-01_173558.sql`；本地/生产preview05/06点击后保持home并滚到目标guest卡。
+
 > 2027-01-01 `.96` 修Studio在缩放/≤1180桌面宽度下inspector参与grid挤塌画布：提交 `d6d216ab`，Worker `7.28.96` / Studio `8.54.96`，Worker version `dd148d9c-6ce4-4419-bb0b-c631c8193685`，回滚 `.95` `050ddd47…`；备份 `d1-2027-01-01_172143.sql`；125/150等效视口生产回归通过（详见`docs/acceptance-zoom-1366-096.md`）。
 
 > 2027-01-01 B12 本地开发工具（非生产部署）：`cloud/scripts/preview-server.mjs` 补 `/studio/preview.html`→302 `/preview`保query、`/preview`/`/preview/`/`/studio/preview`映射`studio/preview.html`；真实本地8模板预览 route/visitor ready通过。线上路由未改、仍 `.95`；详见`docs/acceptance-local-preview-route-095.md`。

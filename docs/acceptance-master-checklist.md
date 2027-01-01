@@ -1,6 +1,6 @@
 # OnlyEvent 全量验收覆盖账
 
-- 全量验收收尾八轮进行中（用户最新裁定）：最近已部署 Worker `7.28.96` / Studio `8.54.96`；第1轮直接更换+上传失败保留原图见 `docs/acceptance-image-direct-replace-092.md`；第2轮重裁可行性见 `docs/acceptance-image-recrop-decision-092.md`；第3轮02模板轻量滚动提示见 `docs/acceptance-template02-scroll-cue-093.md`；第4轮01日程DAY序号回退见 `docs/acceptance-schedule-day-fallback-095.md`；第5轮本地预览路由见 `docs/acceptance-local-preview-route-095.md`；第6轮1366/125/150缩放验收见 `docs/acceptance-zoom-1366-096.md`。旧行保留；新增行见 0.54–0.105。
+- 全量验收收尾八轮进行中（用户最新裁定）：最近已部署 Worker `7.28.97` / Studio `8.54.97`；第1轮直接更换+上传失败保留原图见 `docs/acceptance-image-direct-replace-092.md`；第2轮重裁可行性见 `docs/acceptance-image-recrop-decision-092.md`；第3轮02模板轻量滚动提示见 `docs/acceptance-template02-scroll-cue-093.md`；第4轮01日程DAY序号回退见 `docs/acceptance-schedule-day-fallback-095.md`；第5轮本地预览路由见 `docs/acceptance-local-preview-route-095.md`；第6轮1366/125/150缩放验收见 `docs/acceptance-zoom-1366-096.md`；第7轮八模板复核+05/06嘉宾导航修复见 `docs/acceptance-eight-templates-core-097.md`。旧行保留；新增行见 0.54–0.106。
 - 状态标记：`完成`、`部分`、`未开始`、`受阻/待确认`。
 - “完成”只表示下表写的那个范围完成，不代表整层完成。
 
@@ -113,6 +113,7 @@
 | 0.103 | 01日程空日期显示DAY序号+placeholder不写真实值（B11,.94–.95） | 生产真实Studio编辑原件日程：清空第1/2条→看cloud raw/画布/tabs/reopen placeholder→填5月1日→清空→恢复 | 完成（01主日程UI；共享路径备注） | raw清空后仍""未写回DAY1；row0空显示DAY1，row1空显示DAY2，tabs DAY1/DAY2；填5月1日显示日期；清空回DAY1。.94发现placeholder残留旧日期，.95修为始终序号；0pageerror；恢复原件四DAY1并更新网站200回已发布；08时间线镜像/关联meta未实机触达 |
 | 0.104 | B12本地预览`/preview`404；线下独立验证生产预览 | 对照线上entry路由→本地preview-server补302/别名映射→HTTP+浏览器8模板→线上test点击→等pvLoading hidden | 完成（本地路由/线上只读） | `/preview`200 html no-store；HTML入口302保留query；未知路径仍404；本地8模板top preview title正确/visitor ready/fail none/loadingHidden true，0pageerror；02 cue true others false；线上test `/preview?...template01/project...`200、name测试活动、visitor ready、frame848、0pageerror、cloud version未变；无需部署仍.95 |
 | 0.105 | 1366×768与125%/150%缩放等效视口（.96） | 真实Chromium CDP等效DPR/视口；admin+Studio原件+公开站三档metrics+raw截图；发现Studio canvas塌陷→修specificity→生产回归 | 完成（等效缩放；非Chrome菜单zoom） | admin三档overflow0、30控件无越界、0error。Studio`.95`在125/150 liveFrame高0/inspector相对x-10空白→`.96` d6d216ab后125 frame566×464 inspector fixed x796 w286h530；150 frame384×362 inspectorx614 w286h428；overflow0、0error、截图正常。公开站三档控件无越界/0error，raw80px是clip的ribbon装饰、实际scrollX0。方法限制见报告 |
+| 0.106 | 八套模板最终核心流程复核；05/06单页嘉宾链接陷阱（.97） | 本地visitor8模板桌面+手机等runtime.ready→量测/主交互→发现05/06点击日程嘉宾名入guests无返回→改inline分支→本地+生产复测；补08空日镜像 | 完成（8模板smoke+该缺陷修复） | 16页面template匹配、docW=innerWidth、实际横滚X0、visible imgs0、broken0、pageerror0；04场刊封面→2-3/12→4-5/12，手机1/12→2/12；06活动更新滚#activities top0；08清空前2day镜像DAY1/DAY2/生日当天。.97 68eaae2b：05/06嘉宾点击后page仍home目标top0，生产`.97`05 y3404→2502，06target2105→0；0error；唯一console404本地favicon；02手机横向滑轨为设计 |
 
 ## 1. 六套固定测试资料（S01–S06）
 
