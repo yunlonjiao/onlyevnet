@@ -1921,6 +1921,7 @@ body.m-native-open{overflow:hidden}
 :is(.inspector-body,.share-body) .item-media-row button.media-action-remove,
 #mNativeApp .item-media-row button.media-action-remove,
 .media-action-remove{display:inline-flex;align-items:center;justify-content:center;width:auto;height:32px;min-height:32px;--inspector-button-padding:0 8px;padding:var(--inspector-button-padding);border:0;border-radius:0;background:transparent;color:#d14343;font-size:12px;font-weight:700;box-shadow:none}
+.item-media-row button.media-action-replace{display:inline-flex;align-items:center;justify-content:center;width:auto;min-width:0;height:32px;min-height:32px;padding:0 10px;border:1px solid #d5dce8;border-radius:999px;background:#eef3f8;color:#3f5f7a;font-size:12px;font-weight:700;box-shadow:none}
 
 /* Desktop inspector card contract: fields and media use one surface, one radius, one gap. */
 @media(min-width:821px){.inspector-body{padding-top:0}
