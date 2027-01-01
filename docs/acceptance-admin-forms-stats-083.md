@@ -91,3 +91,11 @@
 - 匿名提交C「全量验收社团C」201→后台待审核→点不通过：POST200，状态「未通过」，按钮有恢复待审/通过并加入摊位/不通过/删除→点恢复待审：POST200，回待审核→点删除：confirm「删除这条提交？删除后找不回来。」，DELETE entries/ce_692c…200，C从列表消失，A/B保留。0错误。
 - 后台「导出名单」下载 `test验收-20270101-标题规则-社团名单.csv`，340 bytes，UTF-8 BOM；列「摊位号,社团名称,类型,介绍,联系方式,制品,状态,提交时间」。A行摊位号空、状态已通过；B行 `Z99,全量验收社团B,原创插画,带制品的收集验收社团,acceptance-club-b@example.com,验收徽章 ¥25,已通过`，与API/UI一致。
 - 收集仍开着（token `9fc97a…`），已有A/B两条已通过；C已清理。未测：拒绝后导出是否含未通过/是否按状态过滤、带图片logo/制品图片、公开站更新后显示新摊位（审批后提示需回编辑器更新网站）。
+
+## 带图片报名上传/后台查看/CSV导出（同 `.83`，追加）
+
+- admin再次新建自定义表 `sf_e1e547ddf8cc4d33915a2c6ec2b356cd`（token `4f3ee7d74c974b708b2e`，默认昵称/联系方式/可选图片字段）。匿名390填「图片报名验收」/acceptance-image@example.com，选择真实2730-byte `oe-red.png`：等待约4s，页面显示「已选择 oe-red.png」；未选择时无图片错误。上传完成时产生 `201 POST /api/signup/4f3ee7…/image`，随后提交 `201 POST /api/signup/4f3ee7…`，页面「已提交」。控制台唯一错误是favicon 404，无pageerror。
+- 后台查看该报名：`.signup-entry`有「上传图片」缩略图 `<img>` 与外链`<a target="_blank">`，链接为 `https://onlyevent.cn/media/uploads/signup/prj_448d530a9a4e4141bda5d14d83e6d0e3/4ddccd3e-0acc-4154-ad0c-4ec059c76fb8.webp`。详情API answers：fieldId f3, value `/media/uploads/signup/prj_448d530a9a4e4141bda5d14d83e6d0e3/4ddccd3e-0acc-4154-ad0c-4ec059c76fb8.webp`；fields中f3 image=true。
+- 直接 GET 该媒体：onlyevent.cn 根域200 `image/webp` 520 bytes；`test-20270101.onlyevent.cn` 同路径也200 image/webp 520 bytes。说明PNG已转WebP且报名媒体可跨域读取（鉴权/隐私由随机URL承载，未进一步测试越权）。
+- 报名详情「导出名单」：`报名.csv`，UTF-8 BOM，列为提交时间/昵称/联系方式/上传图片/状态；图片列输出上述 `/media/uploads/signup/…webp` 内部路径（不是完整URL），昵称/联系方式/待审核正确。随后通过后台删除报名表（confirm「删除这个报名表和里面的全部报名？」），GET signups forms=0，清理该测试报名。
+- 仍未验证：必填图片项缺图拦截、非法mime/超大文件/尺寸限制、上传后取消提交是否产生孤儿媒体、删除表单后媒体对象是否回收、公开报名已完成端再查看等。
