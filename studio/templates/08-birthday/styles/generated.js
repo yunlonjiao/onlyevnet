@@ -139,7 +139,8 @@ html[data-oe-template="08-birthday"] #activities .bd-step-body{width:auto;max-wi
 
 @media(max-width:1279px){html[data-oe-template="08-birthday"] #guide .guide-detail-content .bd-tip{flex:0 0 100%;max-width:100%;width:100%}}
 @media(max-width:760px){html[data-oe-template="08-birthday"] #guide .guide-detail-content .bd-tip{flex:0 0 100%;max-width:100%;width:100%}html[data-oe-template="08-birthday"] #guide .guide-detail-content{display:block}html[data-oe-template="08-birthday"] #guide .bd-tip{width:100%}}
-@media(max-width:760px){html[data-oe-template="08-birthday"] .mobile-dock{display:flex;left:0;right:0;width:auto}html[data-oe-template="08-birthday"] .mobile-dock a{flex:1 1 0;min-width:0;text-align:center;justify-content:center;padding:11px 4px}}
+@media(max-width:820px){html[data-oe-template="08-birthday"] .mobile-dock{display:flex;width:auto}html[data-oe-template="08-birthday"] .mobile-dock a{flex:1 1 0;min-width:0;text-align:center;justify-content:center;padding:11px 4px}}
+@media(min-width:821px){html[data-oe-template="08-birthday"] .mobile-dock{display:none}}
 html[data-oe-template="08-birthday"].oe-edit .mobile-dock{display:none}
 
 html[data-oe-template="08-birthday"] #activities .timetable-time strong,html[data-oe-template="08-birthday"] #activities .timetable-time,html[data-oe-template="08-birthday"] #activities .bd-step-time{white-space:nowrap}

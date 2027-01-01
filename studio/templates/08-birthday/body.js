@@ -10,7 +10,7 @@ const stepsSection=activitySection(localBody,{
 
 /* hero composition: what the first screen is built from differs from every other template */
 export const previewBody=`<div class="bd-site bd-clean08 bd-final08">
-<header class="nav"><div class="wrap"><a class="brand" href="#top" data-oe-field="eventName"><span class="bd-cake" aria-hidden="true">🎂</span>BILIBILI ONLY</a><nav class="links" data-oe-mount="nav-links"><a href="#top" data-page-link="home">首页</a><a href="#activities" data-target-mode="page" data-page-link="activities">当天安排</a><a href="#guests" data-target-mode="page" data-page-link="guests">协力的人</a><a href="#guide" data-target-mode="page" data-page-link="guide">须知</a></nav></div></header>
+<header class="nav"><div class="wrap"><a class="brand" href="#top" data-oe-field="eventName"><span class="bd-cake" aria-hidden="true">🎂</span>BILIBILI ONLY</a><nav class="links" data-oe-mount="nav-links"><a href="#top" data-page-link="home">首页</a><a href="#activities" data-target-mode="page" data-page-link="activities">当天安排</a><a href="#guests" data-target-mode="page" data-page-link="guests">协力的人</a><a href="#guide" data-target-mode="page" data-page-link="guide">须知</a></nav></div><nav class="mobile-dock"><a href="#top" data-page-link="home">首页</a><a href="#activities" data-target-mode="page" data-page-link="activities">安排</a><a href="#guests" data-target-mode="page" data-page-link="guests">协力</a><a href="#guide" data-target-mode="page" data-page-link="guide">须知</a></nav></header>
 <main id="top">
 <section class="hero"><div class="wrap hero-grid"><div class="hero-copy bd-title"><span class="hero-kicker">HAPPY BIRTHDAY</span><h1 data-oe-field="eventName">BILIBILI ONLY</h1><p data-oe-field="tagline"></p></div><div class="hero-art"><div class="kv"></div></div><div class="hero-copy bd-detail"><div class="meta"><span class="pill" data-oe-field="date"></span><span class="pill" data-oe-field="location"></span><a class="pill venue-nav" href="#map-home" data-oe-field="edition"></a></div></div></div></section>
 <div class="bd-board">
@@ -26,7 +26,6 @@ ${coreSection(localBody,'guide',{ey:'NOTICE',title:'入场须知'}).replace('cla
 ${ownCommunitySection('bd',{ey:'CONTACT',title:'联系与交流'})}
 ${ownSponsorsSection('bd',{ey:'PARTNERS',title:'赞助支持'})}
 </div></main>
-<nav class="mobile-dock"><a href="#top" data-page-link="home">首页</a><a href="#activities" data-target-mode="page" data-page-link="activities">安排</a><a href="#guests" data-target-mode="page" data-page-link="guests">协力</a><a href="#guide" data-target-mode="page" data-page-link="guide">须知</a></nav>
 <a class="bd-top" href="#top">PAGE TOP</a>
 
 </div>`;
