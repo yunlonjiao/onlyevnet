@@ -1,6 +1,6 @@
 # OnlyEvent 全量验收覆盖账
 
-- 全量验收继续中：最近已部署 Worker `7.28.83` / Studio `8.54.83`（`.81` 修云端 projectName 覆盖、`.82` 修 admin 复制 projectName、`.83` 修报名/问题admin旧响应覆盖；见 `docs/acceptance-cloud-project-name-and-import-081-082.md`、`docs/acceptance-admin-forms-stats-083.md`）。下表旧行仍保留原范围；新增行见 0.54–0.67。
+- 全量验收继续中：最近已部署 Worker `7.28.86` / Studio `8.54.86`（`.81/.82` 项目名、`.83` admin并发、`.84–.86` 带图完整包导入三层修复；见 `docs/acceptance-image-archive-084-086.md`）。下表旧行仍保留原范围；新增行见 0.54–0.78。
 - 状态标记：`完成`、`部分`、`未开始`、`受阻/待确认`。
 - “完成”只表示下表写的那个范围完成，不代表整层完成。
 
@@ -83,6 +83,9 @@
 | 0.73 | 社团收集带摊位号/制品审批 | 新链提交B带类型/简介/制品；后台填摊位号Z99通过；云端booth核对 | 完成（该链路） | B菜单/类型/验收徽章¥25；POST approvals200；booth no Z99/products验收徽章¥25；0错误；logo/图片未测 |
 | 0.74 | 社团收集拒绝→恢复待审→删除 + CSV导出 | 匿名C提交→不通过→恢复待审→删除；下载A/B社团名单 | 完成（该范围） | POST/DELETE200；C删除；C已清理；CSV340 bytes BOM列含摊位号/制品/状态，A/B行值正确；带图/公开更新后展示未测 |
 | 0.75 | 带图片报名上传→后台缩略图/媒体URL→CSV→删除表单 | 自定义表默认可选图片；匿名PNG上传并提交；后台/API/media/CSV检查；清理 | 完成（该链路） | image201，PNG转WebP520 bytes、image/webp根域+游客域200；条目缩略图/外链；CSV图片列内部路径；forms=0；0pageerror；必填图/非法文件/孤儿清理未测 |
+| 0.76 | 带图完整包导出 + 导入后模糊去重缺陷（.84） | 副本Studio上传PNG→裁切确定→云同步；下载ZIP；导入4项目；挂钩localStorage | 完成（导出+去重修复） | ZIP79,610 bytes含project.json+内嵌3492WebP/manifest hash一致；导入先写8→被metadata去重写回4；.84只认稳定身份，导入后8卡保留；见084-086报告 |
+| 0.77 | 导入内嵌图片自动上传未注入（.85） | .84回归后查云端hero=data:image；审createProjectSync注入 | 完成（缺陷修复） | .84云端hero仍4,679字符data URL；.85注入uploadCloudImage；仍因CSP fetch失败抛错，见0.78 |
+| 0.78 | data URL fetch被CSP阻断（.86）+带图完整包最终恢复 | 捕获project-sync warning与CSP；atob解码Blob后重测同一ZIP | 完成（带单图归档） | .86出现POST /api/upload201；4新config完整；hero=https://…webp 113字符，GET200 image/webp3492 bytes，sha256=归档内嵌；字段保真；0warning/error；清理回原4；多图/实际重发布展示未测 |
 
 ## 1. 六套固定测试资料（S01–S06）
 

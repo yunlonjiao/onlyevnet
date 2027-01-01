@@ -18,6 +18,8 @@
 > **收集边界已补测：** B 带类型/简介/制品提交，后台摊位号 Z99 通过，cloud booth字段一致；C拒绝→恢复待审→删除；社团名单 CSV 340bytes含A/B，B Z99/验收徽章¥25正确。仍剩带图片报名/候补导出列、收集带图/关闭后导出状态、product/ticket点击、跨日统计、带图完整包等。
 >
 > **带图报名已补测：** 匿名PNG上传自动转WebP（520bytes image/webp），报名条目缩略图可打开，根域/游客域GET200；CSV图片列输出内部媒体路径；已删除测试报名表。仍剩必填图/非法文件/孤儿媒体/删除回收、收集带图、product/ticket点击、跨日统计、带图完整包等。
+>
+> **带图完整项目包已补测并修3层缺陷（`.84–.86`）：** 先给副本Studio上传PNG并导出79,610-byte ZIP（manifest/内嵌3492-byte WebP hash一致）。真实导入暴露：渲染dedupe按metadata误吞4新副本→`.84`只按稳定ID去重；sync未注入uploadCloudImage导致inline data URL保存云端→`.85`注入；replaceInlineImages的`fetch(dataURL)`被CSP connect-src阻止→`.86`用atob构造Blob。最终同一ZIP导入：8本地卡→reload自动4 POST项目+1 POST upload+4 PUT config；hero转https媒体URL、GET200 image/webp3492 bytes且sha256与归档内嵌一致，字段保真，0warning/pageerror；已清理导入副本回到原4。未测多图/其他图片格式/导入后重发布的页面实际显示。
 
 ## A. 风险/数据语义（优先）
 
