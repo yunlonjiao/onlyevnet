@@ -2,6 +2,8 @@
 
 ## Production（唯一在线环境）
 
+- 2027-01-01 生产测试账号验收（不改代码版本）：`test` 登录 → 新建草稿 `test验收-20270101-标题规则` (`prj_448d530a9a4e4141bda5d14d83e6d0e3`) → 改活动名/项目名并 `PUT /api/config` 云同步 → 全新上下文读回 → 手动进行中云同步/恢复自动 → 发布 `test-20270101.onlyevent.cn` (`POST /api/sites` 201，公开站1440/390 HTTP200) → 下线 (`DELETE /api/sites/site_08e567…`，URL 404) → 导出草稿/已发布备份。项目现保留为 test 账号下线下草稿（1 活动/已发布0）。详见 `docs/acceptance-test-account-lifecycle-078.md`
+
 - 2027-01-01 标题体系/术语统一从提交 `709d4fc2` 部署为 Worker `7.28.77` / Studio `8.54.77`，Worker version `f84d7f3d-8311-4278-b940-934fa3a71acb`；回滚版本 `e4a1f22e-4cd3-4615-82ae-3a8d660b3351`，部署前 D1 备份 `Documents/OnlyEvent-backups/2027-01-01/d1-2027-01-01_080707.sql`
 - 2027-01-01 双端主图独立/临时新增/320 长标题从提交 `82f6275d` 部署为 Worker `7.28.78` / Studio `8.54.78`（线上标识 `8.54.78+fb1f820f258d`），Worker version `02f13ab1-93db-42e5-9a9d-969df33b04ab`；回滚版本 `f84d7f3d-8311-4278-b940-934fa3a71acb`，部署前 D1 备份 `Documents/OnlyEvent-backups/2027-01-01/d1-2027-01-01_081911.sql`。测试账号 `test` 登录成功（当时0项目，只读查看）。
 - Worker：`convention-publisher`
