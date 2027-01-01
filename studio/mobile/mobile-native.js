@@ -58,10 +58,6 @@ import {setModeCommand} from '../shared/editor-messages.js';
       }
     }
     screens.pages.append(projectBar, pageNav);
-    const pagesHint=document.createElement('p');
-    pagesHint.className='mn-pages-hint';
-    pagesHint.textContent='点按页面，展开可编辑内容';
-    screens.pages.insertBefore(pagesHint,pageNav);
     placeProjectControls();
     const createPageBtn=pageNav.querySelector('#createCustomPageBtn');
     if(createPageBtn){const sp=createPageBtn.querySelectorAll('span');if(sp[1])sp[1].textContent='新建页面'}

@@ -1722,7 +1722,6 @@ body.m-native-view .canvas-stage,body.m-native-view .canvas{height:100%;margin:0
 #mNativeApp .inspector-header{min-height:56px;padding:0 14px;background:#fff;border-bottom:1px solid #e7e7ec;display:none;align-items:center;gap:10px;position:sticky;top:0;z-index:4}
 #mNativeApp .inspector-body input:not(:where([data-guest-social-url])):not([type=checkbox]):not([type=radio]),#mNativeApp .inspector-body textarea:not(label textarea),#mNativeApp .inspector-body select{width:100%;min-height:28px;font-size:17px;border-radius:0;border:0;background:transparent;padding:4px 0;box-shadow:none}
 #mNativeApp .mn-head{position:relative;background:#fff;border-bottom:1px solid #ededf0;min-height:52px;padding:4px 10px}
-.mn-pages-hint{margin:0 0 10px;padding:8px 10px;border-radius:10px;background:#f1eefc;color:#5c536f;font-size:12px;line-height:1.4}
 #mNativeApp .mn-title{text-align:left;margin-left:4px}
 #mNativeApp .mn-title b{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;white-space:normal;text-overflow:ellipsis;overflow-wrap:anywhere;word-break:break-word;font-size:15px;font-weight:700;letter-spacing:-.01em;line-height:1.22}
 #mNativeApp .mn-title b.is-expanded{position:absolute;z-index:30;left:10px;right:10px;top:calc(100% + 4px);display:block;max-height:50vh;overflow:auto;-webkit-line-clamp:unset;text-overflow:clip;white-space:normal;padding:10px 12px;border:1px solid #e7e3f4;border-radius:12px;background:#fff;box-shadow:0 12px 30px rgba(42,31,83,.18)}
