@@ -17,3 +17,12 @@
 - 撤销→cloud map恢复同一URL、version变、save同步；**inspector重新显示「移除」，`#removeImage`和`#addMoreMap`按钮都恢复**（说明 `getImageInspectorPath()`=venueMap.image起作用）。0pageerror。
 - 再移除清理→cloud map空、save同步。最终恢复原件无场地图状态。
 - 未逐一手测其它通用槽位（guide item图、票务图、嘉宾图、社团制品图、公告图等）；它们代码走同一`openImageInspector`记录/History重开路径，但需后续真实UI复核。Hero分支此前`.87`已单独回归，仍保留。
+
+## 追加真实回归：guide item图片（同 `.89`，非map槽位）
+
+- 在Studio页面导航 `.page-nav [data-page="guide"]`→侧栏 `button.sidebar-content-row[data-open-item="0"]`「交通到达」。Item inspector有 `data-media-path="guide.items.0.image"` 上传/`data-remove-media="guide.items.0.image"` 移除（通用collection媒体按钮，撤销由historyRestore的collection selection路径重开）。
+- 真实上传 `oe-red.png`→裁切弹窗标题「交通路线图 / 入口示意图」→确定：cloud `guide.items[0].image=https://onlyevent.cn/media/uploads/usr_e836…/370d6515-d40e-45e7-8d89-0305c6dba696.webp`，save「已保存·云端已同步」，inspector显示「移除」。
+- 点移除→cloud img空，save同步，inspector「＋上传」。
+- 点 `#undoBtn`→cloud恢复同URL，version变，save同步；**inspector正确重新显示「移除」按钮**，按钮带 `data-remove-media="guide.items.0.image"`，0pageerror。再点移除清理→cloud img空、save同步。
+- 说明`.89`不仅map，一个非map的指南item图片也通过了撤销重绘。其它票务/嘉宾/社团制品图等仍未逐一确认。
+- 票务「普通票」赠品图item尝试仍不稳定：多次从 `data-media-path="tickets.0.image"` 上传后，有一次面板变「移除」但save状态显示暂停同步、cloud空；加入诊断日志/重开后几次又表现为保存普通已保存、面板回＋上传、无config PUT。因不能稳定复现且云端从未被写入，不判缺陷，也不列通过；保留为待查。测试后cloud tickets[0].image="" 且guide0.image=""。

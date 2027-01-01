@@ -40,6 +40,8 @@
 > **撤销图片inspector重绘泛化（`.89`）：** collectionMedia记录openImageInspector最后path，getter传入bindHistoryRestore；当前#replaceImage窗口按记录path重开，map真实回归通过，hero保留单独分支。提交`336ae130`，version e3eefc4e…；map上传→移除→撤销后panel恢复移除并清理回空。guide/票券/嘉宾/社团制品等未逐一手测，同代码路径。
 >
 > **统计报告CSV已含点击热度（补充）：** 后台页面购票链接1次；CSV含星屑工房社团1、D社团1、图片徽章制品1、前往官方售票平台↗购票链接1。并确认 `ticketUrl=""`、`tickets[0].image=""`、`heroImage=""`、`venueMap.image=""` 无测试美术残留。票务赠品图item inspector的撤销实验因保存冲突/不稳定未取得可重复结论，未判为bug，未列通过。
+>
+> **guide item图撤销已补测：** 观展指南「交通到达」item图上传cloud370d6515…webp→移除→撤销恢复同URL且inspector正确重显移除→清理回空，0错误。票务赠品图item多次尝试仍不稳定（一次面板移除但save暂停、cloud空；后续重试无PUT/回到上传），云端从未写入，未判bug未列通过。
 
 ## A. 风险/数据语义（优先）
 
