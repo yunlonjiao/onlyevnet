@@ -2,6 +2,9 @@
 
 ## Production（唯一在线环境）
 
+- 2027-01-01 `.94` 日程空日期展示DAY序号且normalize不写回DAY1：提交 `28fd3ce1`，Worker `7.28.94` / Studio `8.54.94`，Worker version `6cdbd372-a8d0-4683-b5f8-32e2c139a018`，回滚 `.93` `98749b16…`；备份 `d1-2027-01-01_170016.sql`
+- 2027-01-01 `.95` 日程日placeholder始终按序号、避免清空后残留旧日期：提交 `9d2420bc`，Worker `7.28.95` / Studio `8.54.95`，Worker version `050ddd47-d122-4708-9608-9dd67e1e56ce`，回滚 `.94` `6cdbd372…`；备份 `d1-2027-01-01_170813.sql`；首次部署inspect-db瞬态失败后重试成功
+
 - 2027-01-01 `.93` 02模板轻量滚动提示（hero最多让出42px露出下一屏；visitor首次滚动隐藏）：提交 `fd722e3b`，Worker `7.28.93` / Studio `8.54.93`，Worker version `98749b16-29fb-4f50-bee9-771ebecf66c3`，回滚 `.92` `8ba1f58c…`；备份 `d1-2027-01-01_165700.sql`；真实visitor桌面/手机点击滚动及隐藏通过，01无cue
 
 - 2027-01-01 `.91` 已有图直接“更换图片”共享media字段：提交 `0f75d5dc`，Worker `7.28.91` / Studio `8.54.91`，Worker version `26a07937-c4b4-4474-8dc4-f3d45baec445`，回滚 `.90` `07196940…`；备份 `d1-2027-01-01_163845.sql`

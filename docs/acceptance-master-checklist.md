@@ -1,6 +1,6 @@
 # OnlyEvent 全量验收覆盖账
 
-- 全量验收收尾八轮进行中（用户最新裁定）：最近已部署 Worker `7.28.93` / Studio `8.54.93`；第1轮直接更换+上传失败保留原图见 `docs/acceptance-image-direct-replace-092.md`；第2轮重裁可行性见 `docs/acceptance-image-recrop-decision-092.md`；第3轮02模板轻量滚动提示见 `docs/acceptance-template02-scroll-cue-093.md`。旧行保留；新增行见 0.54–0.102。
+- 全量验收收尾八轮进行中（用户最新裁定）：最近已部署 Worker `7.28.95` / Studio `8.54.95`；第1轮直接更换+上传失败保留原图见 `docs/acceptance-image-direct-replace-092.md`；第2轮重裁可行性见 `docs/acceptance-image-recrop-decision-092.md`；第3轮02模板轻量滚动提示见 `docs/acceptance-template02-scroll-cue-093.md`；第4轮01日程DAY序号回退见 `docs/acceptance-schedule-day-fallback-095.md`。旧行保留；新增行见 0.54–0.103。
 - 状态标记：`完成`、`部分`、`未开始`、`受阻/待确认`。
 - “完成”只表示下表写的那个范围完成，不代表整层完成。
 
@@ -110,6 +110,7 @@
 | 0.100 | 已有图直接「更换图片」+失败保留原图（.91–.92） | hero桌面/手机各上传独立图；取消选择/取消裁切/成功替换/撤销；模拟上传abort→发现dataURL回退bug并修→回归 | 完成（hero真实流程；共享组件改动） | .91 0f75d5dc：有图同时显示更换图片+移除；取消选择/取消裁切原图不变；换绿后仅desktop URL变、mobile不动；撤销恢复原URL和缩略图。.92 215c8d1c：abort上传曾把hero写成7387字符dataURL；修为抛错中止、回归原桌面/移动/缩略图保持，0pageerror；其它槽位未逐一 |
 | 0.101 | 重新裁切可行性（A3分支）；若原始不可用只保留更换 | 审计cropper会话objectURL/state/config是否有原图或裁剪几何；实测有图按钮 | 完成（可行性结论） | 源文件objectURL关闭即revoke、上传仅裁剪blob，config无original/crop/source字段只有final URLs/focal；不能无损重裁，按用户裁定不新增原图持久化，只保留更换+移除；临时hero测试图已清空并更新网站200 |
 | 0.102 | 02模板首屏轻量滚动提示（B10,.93） | 本地真实visitor预览：先量测原100svh全屏KV设计；加向下浏览按钮/最大42px下一屏露出/点击滚动/首次滚动隐藏；桌面+手机+01隔离 | 完成（02模板该范围） | 改动前1180×1049 hero1049 facts1049=设计；后桌面1440×848 hero814露34px、cue99×44；点击scrollY814到facts顶、cue is-hidden，回顶仍隐藏；手机390×792 hero760.312露32px、cue99×44、点击scrollY760隐藏、overflow0；0pageerror；01 cue0；本地/preview404留第5轮 |
+| 0.103 | 01日程空日期显示DAY序号+placeholder不写真实值（B11,.94–.95） | 生产真实Studio编辑原件日程：清空第1/2条→看cloud raw/画布/tabs/reopen placeholder→填5月1日→清空→恢复 | 完成（01主日程UI；共享路径备注） | raw清空后仍""未写回DAY1；row0空显示DAY1，row1空显示DAY2，tabs DAY1/DAY2；填5月1日显示日期；清空回DAY1。.94发现placeholder残留旧日期，.95修为始终序号；0pageerror；恢复原件四DAY1并更新网站200回已发布；08时间线镜像/关联meta未实机触达 |
 
 ## 1. 六套固定测试资料（S01–S06）
 
