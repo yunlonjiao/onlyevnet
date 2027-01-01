@@ -23,3 +23,9 @@
 
 - 已真实验证view/booth/product/ticket四类或类别（view在total，其他在clics），渠道xhs/wechat/direct-test/直接访问，设备desktop/mobile、tablet0历史。
 - 未测跨日/跨月北京时间重置、prefetch/bot各类边界、重复点击同一目标>1的递增（本次仅views1）、购票链接ticket被删除后排名清理等。全量目标保持active。
+
+## 统计报告CSV确认（同批追加）
+
+- ticket点击热度造数后从后台「数据统计」选原项目刷新，页面「点击热度」显示「购票链接／前往官方售票平台 ↗／1 次」。
+- 点下载统计报告保存临时CSV：包含行 `星屑工房,社团,1`、`全量验收社团D,社团,1`、`图片徽章,制品,1`、`前往官方售票平台 ↗,购票链接,1`；证明 booth/product/ticket 点击热度均进入导出报告。
+- 同时GET cloud config确认 `ticketUrl=""`、`tickets[0].image=""`、`heroImage=""`、`venueMap.image=""`，临时美术测试状态均已回空；报表证据保存在系统临时/备份目录不入库。
