@@ -112,7 +112,12 @@ void import('./features.js').then(({mountVisitorFeatures})=>{
           return;
         }
         const guestJump=e.target.closest('a[data-guest-id]');
-        if(guestJump){e.preventDefault();show("guests");nextFrame(()=>$("#guest-"+CSS.escape(guestJump.dataset.guestId))?.scrollIntoView({behavior:"smooth",block:"start"}));return}
+        if(guestJump){
+          e.preventDefault();
+          if(!hasInlineNavigationCapability(S.presentationProfile))show("guests");
+          nextFrame(()=>$("#guest-"+CSS.escape(guestJump.dataset.guestId))?.scrollIntoView({behavior:"smooth",block:"start"}));
+          return;
+        }
         const rich=e.target.closest("[data-product-lightbox]");
         if(rich){e.preventDefault();visitorMedia.openLightbox(rich);return}
         const pin=e.target.closest(".pin");
