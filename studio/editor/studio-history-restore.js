@@ -4,7 +4,7 @@ import {createHistoryUi} from './studio-history-ui.js';
 // Record selection when the panel opens, before a mutation can reorder its rows.
 export function bindHistoryRestore({
   undo,redo,getState,replace,renderCustomPageRows,getPage,customPageByKey,
-  setStudioPage,renderPageContentNav,collectionArray,openCollectionManager,openFieldInspector
+  setStudioPage,renderPageContentNav,collectionArray,openCollectionManager,openFieldInspector,openImageInspector
 }){
   const history=createStudioHistory({limit:80,onChange:()=>ui.sync()});
   const ui=createHistoryUi(history,undo,redo);
@@ -29,6 +29,7 @@ export function bindHistoryRestore({
     renderCustomPageRows();
     if(fieldPath){openFieldInspector(fieldPath);return;}
     if(document.querySelector('#inspector [data-hero-image]')){openFieldInspector('heroImage');return;}
+    if(document.querySelector('#inspector #addMoreMap')){openImageInspector('venueMap.image');return;}
     const page=getPage();
     if(page.startsWith('custom-')){
       if(!customPageByKey(page))setStudioPage('home');
