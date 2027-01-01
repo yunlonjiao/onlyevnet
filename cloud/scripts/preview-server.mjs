@@ -21,7 +21,13 @@ const types = {
 createServer(async (req, res) => {
   try {
     const url = new URL(req.url, 'http://localhost');
-    let file = normalize(join(root, decodeURIComponent(url.pathname)));
+    let pathname = decodeURIComponent(url.pathname);
+    if (pathname === '/studio/preview.html') {
+      res.writeHead(302, {location: '/preview' + (url.search || ''), 'cache-control': 'no-store'});
+      return res.end();
+    }
+    if (pathname === '/preview' || pathname === '/preview/' || pathname === '/studio/preview' || pathname === '/studio/preview/') pathname = '/studio/preview.html';
+    let file = normalize(join(root, pathname));
     if (!file.startsWith(root)) { res.writeHead(403); return res.end('forbidden'); }
     let info = await stat(file).catch(() => null);
     if (info && info.isDirectory()) { file = join(file, 'index.html'); info = await stat(file).catch(() => null); }
