@@ -2,6 +2,9 @@
 
 ## Production（唯一在线环境）
 
+- 2027-01-01 全量验收发现云端 projectName 被 eventName 覆盖：Worker提交 `aa00da41` 修 `persistConfig` 优先 cfg.projectName、duplicatePlan 同步 projectName；部署 .81 / Worker version `6926ce36-aac3-4d20-bf13-1e84425b1149`（系统 Node24.16 多次 libuv 断言后，用 bundled Node24.22.3 直接执行官方 database.mjs release --apply 成功；schema20 ready）
+- 2027-01-01 admin 复制路径补 `projectName:name`：提交 `c9218923` 部署 Worker `7.28.82` / Studio `8.54.82`（bundled Node PATH 跑 wrapper 成功；回滚 `6926ce36-aac3-4d20-bf13-1e84425b1149`；部署前 D1 备份 `Documents/OnlyEvent-backups/2027-01-01/d1-2027-01-01_103511.sql`）
+
 - 2027-01-01 08模板手机四项导航未吸附修复（用户反馈图1/图2）：提交 `4d5f5cca` 把 `.mobile-dock` 移入吸顶 `header.nav` 字标下、≤820显示并四等分、>820隐藏；部署为 Worker `7.28.80` / Studio `8.54.80+bf8db5cffc4c`，Worker version `046963b2-bd7a-4257-9246-133592e2245d`；回滚 `c59b8471-dc57-4fe3-abdb-2b68c15bfdeb`，部署前 D1 备份 `Documents/OnlyEvent-backups/2027-01-01/d1-2027-01-01_090315.sql`
 
 - 2027-01-01 删除手机页面编辑提示条（用户来图要求删图3）：提交 `367cc634` 部署为 Worker `7.28.79` / Studio `8.54.79+962cb30d83c5`，Worker version `c59b8471-dc57-4fe3-abdb-2b68c15bfdeb`；回滚 `02f13ab1-93db-42e5-9a9d-969df33b04ab`，部署前 D1 备份 `Documents/OnlyEvent-backups/2027-01-01/d1-2027-01-01_085407.sql`
