@@ -195,7 +195,7 @@ export function createProjectActions({
           state = await readLocalState(project);
         }
         if (state) {
-          state = {...state, projectId:id, templateId, eventName:name};
+          state = {...state, projectId:id, templateId, eventName:name, projectName:name};
           delete state.visitorSiteUrl;
           const key = projectStorageKey({templateId,id});
           await writeProjectState(key,state,writeLargeState);
