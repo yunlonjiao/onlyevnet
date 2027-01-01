@@ -1,4 +1,5 @@
 import {activityMarkup} from '/studio/renderer/ip-only-component-adapters-lazy.js';
+import {scheduleDayLabel} from '/studio/shared/schedule-day.js';
 export function createParticipation({qs:$,escapeHtml:esc,getState,getMode,send,interactive=true}){
   const mount=(name,fallback)=>document.querySelector('[data-oe-mount="'+name+'"]')||(fallback?$(fallback):null);
   const externalHref=value=>{const raw=String(value||'').trim();if(!raw)return '';if(/^https?:\/\//i.test(raw))return raw;if(/^www\./i.test(raw)||/^[\w.-]+\.[a-z]{2,}(?:[\/:?#]|$)/i.test(raw))return 'https://'+raw;return ''};
@@ -52,7 +53,7 @@ export function createParticipation({qs:$,escapeHtml:esc,getState,getMode,send,i
         :'';
       const scheduleInfo=linkedSchedule.length?'<div class="activity-feature-meta">'+linkedSchedule.map(({row})=>{
         const time=[row.time,row.endTime].filter(Boolean).join('–');
-        return '<div class="activity-meta-item"><span>'+esc(row.day||'DAY 1')+'</span><b>'+esc(time||'时间待定')+'</b><small>'+esc(row.stage||'地点待定')+'</small></div>';
+        return '<div class="activity-meta-item"><span>'+esc(scheduleDayLabel(row,index))+'</span><b>'+esc(time||'时间待定')+'</b><small>'+esc(row.stage||'地点待定')+'</small></div>';
       }).join('')+'</div>':'';
       const venueInfo=type==='venue'?'<div class="activity-feature-meta"><div class="activity-meta-item"><span>VENUE</span><b>'+esc(x.activityLocation||'地点待定')+'</b><small>'+esc(x.availabilityNote||'全天开放')+'</small></div></div>':'';
       const typeLabel={guest:'GUEST EVENT',live:'LIVE / BAND',signing:'SIGNING',venue:'VENUE EVENT',interactive:'INTERACTIVE',general:'ACTIVITY'}[type]||'ACTIVITY';

@@ -13,7 +13,7 @@ function open(collection,index){
  const {media,guideMedia}=itemMediaPanels(collection,index,item,esc);
  const itemTitle=contentManagerMeta[collection]?.item?.(item,index)?.[0]||meta.title;
  const itemActions=itemActionsHtml(collection);
- setInspector('内容',inspectorKind+' · '+itemTitle,itemInspectorHeadHtml(index,count)+'<div class="item-fields">'+itemFieldsHtml(inspectorFields,item,esc,isLong)+'</div>'+media+guideMedia+extraInspector(collection,index,item)+itemActions);
+ setInspector('内容',inspectorKind+' · '+itemTitle,itemInspectorHeadHtml(index,count)+'<div class="item-fields">'+itemFieldsHtml(inspectorFields,item,esc,isLong,collection,index)+'</div>'+media+guideMedia+extraInspector(collection,index,item)+itemActions);
  inspector.querySelectorAll('textarea').forEach(fitTextarea);
  const syncItemIdentity=()=>{
   const [title='',subtitle='']=contentManagerMeta[collection]?.item?.(item,index)||[];

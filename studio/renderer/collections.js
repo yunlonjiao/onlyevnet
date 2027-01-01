@@ -3,6 +3,7 @@ import {getDirectoryController} from './directory-controller.js';
 import {createCustomPageRenderer} from './custom-pages.js';
 import {communityHtml} from './community.js';
 import {communityLinks,hasCommunity} from '../shared/community-links.js';
+import {scheduleDayLabel} from '../shared/schedule-day.js';
 import {refreshPublication} from './publication.js';
 import {applyActivityFilters} from './activity-filters.js';
 import {socialPlatformHost as guestPlatformHost, socialPlatformMeta as guestPlatformMeta, socialPlatformName as guestPlatformName} from '/studio/shared/social-platform.js';
@@ -109,7 +110,7 @@ export function createCollections({qs:$,qsa:qa,escapeHtml:esc,getState,getMode,s
       const plan=(state.participation||[]).find(p=>p.id===x.participationId);
       return {
         x,i,plan,
-        day:String(x.day||'DAY 1').trim()||'DAY 1',
+        day:scheduleDayLabel(x,i),
         area:String(x.stage||plan?.area||'活动区域').trim()||'活动区域',
         endTime:String(x.endTime||'').trim()
       };
@@ -408,11 +409,11 @@ export function createCollections({qs:$,qsa:qa,escapeHtml:esc,getState,getMode,s
     }
     const timeline=$('[data-oe-mirror="timetable"]');
     if(timeline){
-      const items=(state.schedule||[]).map((x,i)=>({x,i})),section=timeline.closest('section');
-      const days=[];items.forEach(it=>{const d=it.x.day||'';if(!days.includes(d))days.push(d)});
+      const items=(state.schedule||[]).map((x,i)=>({x,i,day:scheduleDayLabel(x,i)})),section=timeline.closest('section');
+      const days=[];items.forEach(it=>{if(!days.includes(it.day))days.push(it.day)});
       timeline.innerHTML=days.map(d=>{
-        const rows=items.filter(it=>(it.x.day||'')===d).sort((a,b)=>String(a.x.time||'').localeCompare(String(b.x.time||'')));
-        return '<div class="timeline-day">'+(d?'<h3>'+esc(d)+'</h3>':'')+rows.map(({x,i})=>'<a class="timeline-row" href="#activities" data-target-mode="page" data-page-link="activities" data-activity-index="'+i+'" data-oe-item="schedule" data-oe-index="'+i+'"><time>'+esc(x.time||'')+(x.endTime?'<small>'+esc(x.endTime)+'</small>':'')+'</time><span class="timeline-stage">'+esc(x.stage||'')+'</span><b>'+esc(x.title||'')+'</b></a>').join('')+'</div>';
+        const rows=items.filter(it=>it.day===d).sort((a,b)=>String(a.x.time||'').localeCompare(String(b.x.time||'')));
+        return '<div class="timeline-day"><h3>'+esc(d)+'</h3>'+rows.map(({x,i})=>'<a class="timeline-row" href="#activities" data-target-mode="page" data-page-link="activities" data-activity-index="'+i+'" data-oe-item="schedule" data-oe-index="'+i+'"><time>'+esc(x.time||'')+(x.endTime?'<small>'+esc(x.endTime)+'</small>':'')+'</time><span class="timeline-stage">'+esc(x.stage||'')+'</span><b>'+esc(x.title||'')+'</b></a>').join('')+'</div>';
       }).join('')||(edit?'<p class="mirror-empty">还没有节目，在左侧「活动」里添加。</p>':'');
       if(section)section.hidden=!on('activities')||(!items.length&&!edit);
     }
