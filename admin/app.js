@@ -21,7 +21,7 @@ import {mountCost,copyCost,removeCost} from '/admin/cost.js';
 import {mountDeadlines} from '/admin/deadlines.js';
 import {createCollaborators} from './collaborators.js';
 import {createFormPages} from './form-pages.js';
-import {deleteSite,readCloudSession,sessionEpoch,restoreCloudSession,loginAccount,registerAccount,registerEmailAccount,requestEmailReset,resetEmailPassword,verifyEmail,updateAccountEmail,resendEmailVerification,recoverAccount,fetchAccount,logoutAccount,listCloudProjects,listCloudTrash,loadCloudConfig,deleteCloudProject,restoreCloudProject,purgeCloudProject,getCloudProjectId,setCloudProjectId,getCloudSite,ensureCloudProjectFor,saveCloudConfig,changeAccountPassword,rotateRecoveryCode,deleteAccount,getOverview,sendFeedback,listFeedback,channelLabel,getProjectStats,getCollect,manageCollect,setCollectEntryStatus,deleteCollectEntry,collectLink,cloudMediaUrl,downloadCloudSiteArchive,duplicateCloudProject,PUBLISHER_ORIGIN} from '/studio/publisher.js';
+import {deleteSite,readCloudSession,sessionEpoch,restoreCloudSession,loginAccount,registerAccount,registerEmailAccount,requestEmailReset,resetEmailPassword,verifyEmail,updateAccountEmail,resendEmailVerification,recoverAccount,fetchAccount,logoutAccount,listCloudProjects,listCloudTrash,loadCloudConfig,deleteCloudProject,restoreCloudProject,purgeCloudProject,getCloudProjectId,setCloudProjectId,getCloudSite,ensureCloudProjectFor,saveCloudConfig,changeAccountPassword,rotateRecoveryCode,deleteAccount,getOverview,sendFeedback,listFeedback,channelLabel,getProjectStats,getCollect,manageCollect,setCollectEntryStatus,deleteCollectEntry,collectLink,cloudMediaUrl,downloadCloudSiteArchive,duplicateCloudProject,uploadCloudImage,PUBLISHER_ORIGIN} from '/studio/publisher.js';
 
 /** @type {(selector:string)=>any} */
 const $=s=>document.querySelector(s);
@@ -103,6 +103,7 @@ const projectSync=createProjectSync({
   saveConfig:saveCloudConfig,
   ensureProject:ensureCloudProjectFor,
   duplicateProject:duplicateCloudProject,
+  uploadImage:uploadCloudImage,
   getCloudId:getCloudProjectId,
   setCloudId:setCloudProjectId,
   readLocalState:readLocalProjectState,
