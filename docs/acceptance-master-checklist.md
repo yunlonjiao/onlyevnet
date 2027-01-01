@@ -1,6 +1,6 @@
 # OnlyEvent 全量验收覆盖账
 
-- 全量验收继续中：最近已部署 Worker `7.28.90` / Studio `8.54.90`（`.81/.82` 项目名、`.83` admin并发、`.84–.86` 带图完整包导入、`.87/.88` 撤销后图片inspector重绘、`.89` 通用图片path重开、`.90` 损坏PNG中文错误提示；见 `docs/acceptance-corrupt-image-localization-090.md`）。下表旧行仍保留原范围；新增行见 0.54–0.99。
+- 全量验收收尾八轮进行中（用户最新裁定）：最近已部署 Worker `7.28.92` / Studio `8.54.92`；第1轮已有图片直接更换+上传失败保留原图见 `docs/acceptance-image-direct-replace-092.md`。旧行保留；新增行见 0.54–0.100。
 - 状态标记：`完成`、`部分`、`未开始`、`受阻/待确认`。
 - “完成”只表示下表写的那个范围完成，不代表整层完成。
 
@@ -107,6 +107,7 @@
 | 0.97 | 多项目×多图完整包导出/导入（2项目各引用2共享媒体） | 复制原件得2带图项目→导出43,288ZIP/manifest records2校验→同context导入→等2新项目4上传→核对→清理回1 | 完成（共享媒体组合） | alert恢复2项目2图片；cards2→4；新prj_d055/c1c8各两次upload共4×201，D logo/product全变各自https webp520 GET200，hasData:false，0warning/error；清理新2+临时复制回1原件并再次更新网站200回已发布；各项目不同图未测 |
 | 0.98 | 最终账号/原件状态审计（只读） | API核对projects/config/signups/questions/collect及公开站URL；admin发布状态 | 完成（最终盘点） | active projects1原件；hero/map/ticket/guide图/ticketUrl空；booths6（原3+A/B/D），signup forms0，questions enabled=false items0，collect open=false entries3 approved；admin已发布；未声称全量完成 |
 | 0.99 | 损坏PNG错误英文化UX缺陷（.90） | 生成broken.png→收集表选图；检查英文原文/无请求→修public-form-image仅解码错误中文化→回归坏图+有效小图 | 完成（该缺陷/该范围） | `.89`显示The source image could not be decoded.且0请求；`.90`提交0546eced，version07196940…显示「图片已损坏或无法解码，请换一张图片」0请求；有效PNG仍201；收集恢复openfalse entries3；0错误 |
+| 0.100 | 已有图直接「更换图片」+失败保留原图（.91–.92） | hero桌面/手机各上传独立图；取消选择/取消裁切/成功替换/撤销；模拟上传abort→发现dataURL回退bug并修→回归 | 完成（hero真实流程；共享组件改动） | .91 0f75d5dc：有图同时显示更换图片+移除；取消选择/取消裁切原图不变；换绿后仅desktop URL变、mobile不动；撤销恢复原URL和缩略图。.92 215c8d1c：abort上传曾把hero写成7387字符dataURL；修为抛错中止、回归原桌面/移动/缩略图保持，0pageerror；其它槽位未逐一 |
 
 ## 1. 六套固定测试资料（S01–S06）
 

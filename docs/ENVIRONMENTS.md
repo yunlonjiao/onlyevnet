@@ -2,6 +2,9 @@
 
 ## Production（唯一在线环境）
 
+- 2027-01-01 `.91` 已有图直接“更换图片”共享media字段：提交 `0f75d5dc`，Worker `7.28.91` / Studio `8.54.91`，Worker version `26a07937-c4b4-4474-8dc4-f3d45baec445`，回滚 `.90` `07196940…`；备份 `d1-2027-01-01_163845.sql`
+- 2027-01-01 `.92` 修云端图片上传失败时回退dataURL替换原图：提交 `215c8d1c`，Worker `7.28.92` / Studio `8.54.92`，Worker version `8ba1f58c-43c9-499f-a5b0-a1227fbc1acd`，回滚 `.91` `26a07937…`；备份 `d1-2027-01-01_164350.sql`；真实abort上传后原桌面/移动hero URL、缩略图保持不变
+
 - 2027-01-01 `.90` 修公共表单损坏图片解码错误英文化：提交 `0546eced`，Worker `7.28.90` / Studio `8.54.90`，Worker version `07196940-13cb-4ec7-8a97-6458d87bbebd`，回滚 `.89` `e3eefc4e-dd78-4cdc-b86e-bb1e4308c0f4`；备份 `d1-2027-01-01_133156.sql`；坏PNG中文提示且0请求，有效PNG仍201
 
 - 2027-01-01 `.89` 通用化撤销后图片inspector重绘（记录lastImageInspectorPath并按path重开）：提交 `336ae130`，Worker `7.28.89` / Studio `8.54.89`，Worker version `e3eefc4e-dd78-4cdc-b86e-bb1e4308c0f4`，回滚 `.88` `80fd4bf5-8434-4eb6-b2b1-116d0740d257`；备份 `d1-2027-01-01_123937.sql`；map真实回归通过
